@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-105.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-105.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-105" HPOS="598" VPOS="1694" WIDTH="3545" HEIGHT="5122"><TextLine ID="mz_4-105_l1" HPOS="1893" VPOS="1694" WIDTH="950" HEIGHT="147" BASELINE="1898 1780 2843 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2808 1720 2569 1720 2543 1698 2504 1698 2461 1698 2418 1698 2396 1694 1898 1702 1898 1780 1893 1815 1941 1837 1945 1837 1950 1837 2201 1819 2231 1841 2236 1841 2240 1841 2244 1841 2838 1824 2843 1793 2838 1776 2808 1720"/>
+                        </Shape>
+                        <String CONTENT="VII. — WARFARE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l2" HPOS="801" VPOS="1932" WIDTH="3337" HEIGHT="113" BASELINE="806 2006 4138 2014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4121 1945 806 1932 806 2006 801 2032 4130 2045 4138 2014 4134 1954 4121 1945"/>
+                        </Shape>
+                        <String CONTENT="The weapons of the Thompson Indians were bow and arrow, spear, knife,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l3" HPOS="598" VPOS="2045" WIDTH="3545" HEIGHT="117" BASELINE="602 2127 4143 2119" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2101 602 2127 602 2162 4138 2162 4143 2119 4134 2054 832 2045 827 2045 615 2067 598 2101"/>
+                        </Shape>
+                        <String CONTENT="war-club, and tomahawk. For defence, shields and armors were used. Bows and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l4" HPOS="1291" VPOS="2162" WIDTH="2852" HEIGHT="134" BASELINE="1295 2244 4143 2231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 2244 1295 2275 2166 2296 2171 2296 2175 2296 2179 2296 2179 2292 2201 2275 2882 2292 2886 2292 2890 2292 2895 2292 2925 2270 3103 2292 3107 2292 3111 2292 3116 2292 3116 2288 3137 2270 3904 2288 3909 2288 3913 2288 3917 2288 3917 2283 3939 2266 4082 2288 4086 2288 4091 2288 4143 2262 4143 2231 4134 2179 2244 2162 2240 2162 2236 2162 2231 2162 2201 2184 1612 2166 1607 2166 1291 2188 1295 2244"/>
+                        </Shape>
+                        <String CONTENT="arrows have already been described (pp. 239-243). Some war-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l5" HPOS="1291" VPOS="2275" WIDTH="2847" HEIGHT="117" BASELINE="1295 2357 4138 2348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 2357 1295 2392 4134 2383 4138 2348 4130 2296 2717 2275 2713 2275 2708 2275 2660 2296 1347 2279 1343 2279 1339 2279 1291 2296 1295 2357"/>
+                        </Shape>
+                        <String CONTENT="riors named their arrows after fierce animals or birds, whose pic-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l6" HPOS="1291" VPOS="2392" WIDTH="2852" HEIGHT="117" BASELINE="1295 2478 4143 2465" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 2478 1295 2509 4138 2500 4143 2465 4134 2409 2253 2392 2249 2392 2244 2392 2240 2392 2205 2413 1326 2396 1321 2396 1317 2396 1313 2396 1291 2409 1295 2478"/>
+                        </Shape>
+                        <String CONTENT="tures they painted on the shafts. They also poisoned their arrows"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l7" HPOS="1295" VPOS="2504" WIDTH="2843" HEIGHT="122" BASELINE="1300 2591 4138 2582" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 2591 1300 2626 4134 2621 4138 2582 4130 2526 2726 2504 2721 2504 2717 2504 2713 2504 2713 2509 2708 2509 2695 2526 1378 2509 1373 2509 1369 2509 1295 2530 1300 2591"/>
+                        </Shape>
+                        <String CONTENT="with the juice of a small yellow flower (Ranunculus sp.), or with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l8" HPOS="1295" VPOS="2643" WIDTH="2848" HEIGHT="104" BASELINE="1300 2708 4143 2699" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 2708 1300 2747 4138 2743 4143 2699 4130 2643 1295 2647 1300 2708"/>
+                        </Shape>
+                        <String CONTENT="rattlesnake poison. The common kind of spear was from three"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l9" HPOS="1295" VPOS="2756" WIDTH="1526" HEIGHT="117" BASELINE="1300 2816 2821 2829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 2816 1295 2851 1308 2864 1308 2868 1313 2868 1317 2868 1321 2868 1768 2851 1802 2873 1807 2873 1811 2873 1815 2873 2817 2855 2821 2829 2817 2769 1300 2756 1300 2816"/>
+                        </Shape>
+                        <String CONTENT="to four or even six feet in length."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l10" HPOS="1300" VPOS="2855" WIDTH="1530" HEIGHT="122" BASELINE="1304 2946 2830 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 2946 1304 2977 2825 2977 2830 2933 2821 2877 2400 2855 2396 2855 2392 2855 2305 2881 1300 2881 1304 2946"/>
+                        </Shape>
+                        <String CONTENT="Short spears were preferred in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l11" HPOS="1300" VPOS="2968" WIDTH="1538" HEIGHT="134" BASELINE="1304 3046 2838 3059" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3046 1300 3085 1321 3102 1326 3102 1330 3102 1334 3102 2834 3089 2838 3059 2838 2998 2756 2977 2752 2977 2747 2977 2608 2998 2106 2972 2101 2972 1924 2994 1672 2994 1651 2972 1651 2968 1646 2968 1642 2968 1638 2968 1633 2968 1590 2990 1542 2968 1538 2968 1534 2968 1529 2968 1525 2968 1486 2990 1304 2990 1304 3046"/>
+                        </Shape>
+                        <String CONTENT="wooded parts of the country. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l12" HPOS="1295" VPOS="3107" WIDTH="1535" HEIGHT="112" BASELINE="1300 3167 2830 3176" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3167 1295 3202 1317 3219 1321 3219 1326 3219 1330 3219 2825 3202 2830 3176 2825 3115 1300 3107 1300 3167"/>
+                        </Shape>
+                        <String CONTENT="spear-heads were similar in shape"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l13" HPOS="1291" VPOS="3224" WIDTH="1539" HEIGHT="99" BASELINE="1295 3293 2830 3284" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 3293 1295 3319 2821 3323 2830 3284 2817 3224 1291 3228 1295 3293"/>
+                        </Shape>
+                        <String CONTENT="and material to the arrow-heads,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l14" HPOS="1295" VPOS="3323" WIDTH="1539" HEIGHT="117" BASELINE="1300 3410 2834 3401" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3410 1300 3440 2830 3431 2834 3401 2825 3345 2266 3323 2262 3323 1295 3349 1300 3410"/>
+                        </Shape>
+                        <String CONTENT="except that they were larger. Iron"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l15" HPOS="1300" VPOS="3436" WIDTH="1538" HEIGHT="125" BASELINE="1304 3522 2838 3514" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3522 1304 3561 2834 3553 2838 3514 2830 3457 2067 3436 2062 3436 2058 3436 1963 3457 1560 3440 1555 3440 1300 3462 1304 3522"/>
+                        </Shape>
+                        <String CONTENT="spear-heads, and knives attached to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l16" HPOS="1300" VPOS="3579" WIDTH="1538" HEIGHT="91" BASELINE="1300 3635 2838 3635" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3635 1300 3670 2838 3670 2838 3635 2838 3579 1300 3579 1300 3635"/>
+                        </Shape>
+                        <String CONTENT="shafts, became common in later"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l17" HPOS="1300" VPOS="3696" WIDTH="1538" HEIGHT="91" BASELINE="1300 3752 2838 3752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3752 1300 3787 2838 3787 2838 3752 2838 3696 1300 3696 1300 3752"/>
+                        </Shape>
+                        <String CONTENT="days. The base of the spear-points"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l18" HPOS="1304" VPOS="3813" WIDTH="1534" HEIGHT="91" BASELINE="1304 3869 2838 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3869 1304 3904 2838 3904 2838 3869 2838 3813 1304 3813 1304 3869"/>
+                        </Shape>
+                        <String CONTENT="was often ornamented with hawk-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l19" HPOS="1300" VPOS="3930" WIDTH="1534" HEIGHT="108" BASELINE="1300 3982 2834 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3982 1300 4016 2192 4016 2214 4034 2214 4038 2218 4038 2223 4038 2227 4038 2231 4038 2327 4016 2431 4038 2435 4038 2834 4012 2834 3982 2834 3930 1300 3930 1300 3982"/>
+                        </Shape>
+                        <String CONTENT="feathers or hair. Fig. 245 repre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l20" HPOS="1295" VPOS="4038" WIDTH="1535" HEIGHT="100" BASELINE="1300 4103 2830 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 4103 1300 4138 2825 4129 2830 4094 2817 4038 1295 4042 1300 4103"/>
+                        </Shape>
+                        <String CONTENT="sents a short spear with stone point."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l21" HPOS="1304" VPOS="4134" WIDTH="2245" HEIGHT="117" BASELINE="1304 4216 3549 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 4216 1304 4251 3549 4251 3549 4216 3549 4155 3458 4134 3454 4134 3449 4134 3445 4134 3363 4155 3059 4134 3055 4134 2934 4155 2882 4134 2877 4134 2873 4134 2869 4134 2791 4155 2682 4134 2678 4134 2513 4155 2387 4134 2383 4134 2379 4134 2296 4155 2249 4134 2244 4134 2240 4134 2088 4155 2045 4134 2041 4134 2036 4134 1902 4155 1854 4134 1850 4134 1846 4134 1737 4155 1672 4134 1668 4134 1664 4134 1516 4155 1460 4134 1456 4134 1451 4134 1447 4134 1399 4155 1334 4134 1330 4134 1326 4134 1321 4134 1317 4134 1317 4138 1304 4151 1304 4216"/>
+                        </Shape>
+                        <String CONTENT="It is painted red and white with the design of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l22" HPOS="1304" VPOS="4277" WIDTH="2241" HEIGHT="91" BASELINE="1304 4333 3545 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 4333 1304 4368 3545 4368 3545 4333 3545 4277 1304 4277 1304 4333"/>
+                        </Shape>
+                        <String CONTENT="skeleton. The white spots on the blade represent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l23" HPOS="1300" VPOS="4363" WIDTH="2245" HEIGHT="117" BASELINE="1304 4454 3545 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 4454 1304 4480 3545 4476 3545 4446 3540 4389 3480 4363 3475 4363 3471 4363 3467 4363 3393 4385 3345 4363 3341 4363 3337 4363 3332 4363 3276 4385 3150 4363 3146 4363 3142 4363 3090 4385 3072 4368 3072 4363 3068 4363 3064 4363 3059 4363 3055 4363 2986 4385 2353 4368 2348 4368 2344 4368 2340 4368 2340 4372 2322 4389 2270 4368 2266 4368 2262 4368 1412 4389 1352 4368 1347 4368 1343 4368 1339 4368 1334 4368 1300 4385 1304 4454"/>
+                        </Shape>
+                        <String CONTENT="the orbits; the middle line, the nose of the skull;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l24" HPOS="1300" VPOS="4480" WIDTH="2240" HEIGHT="126" BASELINE="1304 4571 3540 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 4571 1304 4606 3536 4597 3540 4563 3532 4502 2418 4480 2413 4480 2409 4480 2405 4480 2405 4485 2400 4485 2387 4502 1347 4485 1343 4485 1339 4485 1300 4502 1304 4571"/>
+                        </Shape>
+                        <String CONTENT="the red and white rings and the shaft, the ribs. Large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l25" HPOS="1304" VPOS="4597" WIDTH="2236" HEIGHT="126" BASELINE="1308 4688 3540 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 4688 1308 4723 3536 4714 3540 4680 3532 4623 3358 4597 3354 4597 3350 4597 3302 4619 3146 4597 3142 4597 3137 4597 3085 4623 2912 4623 2890 4602 2890 4597 2886 4597 2882 4597 2877 4597 2873 4597 2812 4619 2639 4597 2634 4597 2387 4623 2361 4602 2357 4602 2353 4602 2348 4602 2344 4602 2279 4623 2188 4602 2184 4602 2179 4602 2175 4602 2132 4623 2084 4602 2080 4602 2075 4602 2071 4602 2023 4623 1742 4602 1737 4602 1733 4602 1638 4623 1304 4619 1308 4688"/>
+                        </Shape>
+                        <String CONTENT="knives, often made by the Indians themselves from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l26" HPOS="1300" VPOS="4719" WIDTH="2236" HEIGHT="121" BASELINE="1304 4801 3536 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 4801 1304 4840 3532 4836 3536 4792 3527 4736 1482 4719 1477 4719 1300 4740 1304 4801"/>
+                        </Shape>
+                        <String CONTENT="steel traps, hoop iron, files, etc., with handles of antler,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l27" HPOS="1300" VPOS="4836" WIDTH="2240" HEIGHT="134" BASELINE="1304 4922 3540 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 4922 1304 4948 1698 4970 1703 4970 1950 4948 2002 4970 2006 4970 2010 4970 2140 4944 2444 4966 2448 4966 2556 4944 2713 4966 2717 4966 2721 4966 2804 4940 2912 4961 2916 4961 2921 4961 3016 4940 3315 4961 3319 4961 3324 4961 3380 4940 3501 4961 3506 4961 3510 4961 3514 4961 3540 4935 3540 4909 3532 4853 2045 4836 2041 4836 1300 4862 1304 4922"/>
+                        </Shape>
+                        <String CONTENT="were used. The handles often had spikes for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l28" HPOS="1300" VPOS="4957" WIDTH="2240" HEIGHT="117" BASELINE="1304 5039 3540 5022" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5039 1304 5074 3536 5057 3540 5022 3532 4966 1369 4957 1365 4957 1360 4957 1300 4979 1304 5039"/>
+                        </Shape>
+                        <String CONTENT="striking the enemy. Fig. 246 shows a common style"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l29" HPOS="1304" VPOS="5061" WIDTH="2241" HEIGHT="121" BASELINE="1308 5152 3545 5143" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 5152 1308 5182 3540 5174 3545 5143 3536 5087 3181 5061 3176 5061 3072 5083 3029 5061 3025 5061 3020 5061 2752 5083 2686 5061 2682 5061 2678 5061 2673 5061 2669 5061 2669 5065 2647 5087 2496 5087 2439 5061 2435 5061 2431 5061 2426 5061 2422 5061 2422 5065 2418 5065 2400 5087 2348 5065 2344 5065 2340 5065 2335 5065 2331 5065 2296 5087 2253 5065 2249 5065 2244 5065 1828 5087 1616 5065 1612 5065 1607 5065 1547 5087 1382 5065 1378 5065 1373 5065 1304 5091 1308 5152"/>
+                        </Shape>
+                        <String CONTENT="of war-knife. The blade is made out of a file; the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l30" HPOS="1308" VPOS="5187" WIDTH="2232" HEIGHT="117" BASELINE="1308 5269 3540 5269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 5269 1308 5304 3540 5304 3540 5269 3536 5187 1308 5195 1308 5269"/>
+                        </Shape>
+                        <String CONTENT="handle, out of a gun-barrel; the guard and ring, of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l31" HPOS="1300" VPOS="5299" WIDTH="2245" HEIGHT="135" BASELINE="1304 5386 3545 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5386 1304 5412 2340 5429 2344 5429 2348 5429 2422 5408 3012 5408 3033 5425 3033 5429 3038 5429 3042 5429 3046 5434 3510 5434 3510 5429 3514 5429 3519 5429 3545 5403 3545 5377 3536 5317 1317 5299 1313 5299 1308 5299 1304 5299 1304 5304 1300 5304 1304 5386"/>
+                        </Shape>
+                        <String CONTENT="brass welded with lead. The Lower Thompsons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l32" HPOS="1304" VPOS="5412" WIDTH="2232" HEIGHT="121" BASELINE="1308 5503 3536 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 5503 1308 5533 3532 5529 3536 5494 3527 5434 2418 5412 2413 5412 2409 5412 2327 5434 1477 5416 1473 5416 1304 5438 1308 5503"/>
+                        </Shape>
+                        <String CONTENT="used a double-edged war-knife with a simple handle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l33" HPOS="1304" VPOS="5529" WIDTH="2232" HEIGHT="126" BASELINE="1308 5616 3536 5607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 5616 1308 5655 3532 5655 3536 5607 3527 5551 2422 5529 2418 5529 2413 5529 2340 5551 1321 5533 1317 5533 1313 5533 1308 5533 1308 5538 1304 5538 1308 5616"/>
+                        </Shape>
+                        <String CONTENT="Formerly double-pointed bone daggers were used,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l34" HPOS="1300" VPOS="5650" WIDTH="2240" HEIGHT="117" BASELINE="1304 5737 3540 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5737 1304 5767 3536 5750 3540 5720 3532 5663 1859 5650 1854 5650 1850 5650 1846 5650 1807 5672 1386 5655 1382 5655 1378 5655 1300 5676 1304 5737"/>
+                        </Shape>
+                        <String CONTENT="with a hand-grip in the middle. These were un-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l35" HPOS="1300" VPOS="5763" WIDTH="2240" HEIGHT="117" BASELINE="1304 5850 3540 5841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5850 1304 5880 3536 5871 3540 5841 3532 5785 2908 5763 2903 5763 1300 5785 1304 5850"/>
+                        </Shape>
+                        <String CONTENT="known to the Lower Thompsons. A kind of war-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l36" HPOS="1300" VPOS="5880" WIDTH="2240" HEIGHT="121" BASELINE="1304 5967 3540 5954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5967 1304 6001 3536 5993 3540 5954 3532 5897 2067 5880 2062 5880 2058 5880 2015 5902 1356 5884 1352 5884 1347 5884 1300 5902 1304 5967"/>
+                        </Shape>
+                        <String CONTENT="club, consisting of a round stone enclosed firmly in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l37" HPOS="1304" VPOS="6019" WIDTH="2236" HEIGHT="95" BASELINE="1304 6079 3540 6079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 6079 1304 6114 3540 6114 3540 6079 3540 6019 1304 6019 1304 6079"/>
+                        </Shape>
+                        <String CONTENT="thick hide, and fastened to a handle which was at-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l38" HPOS="1300" VPOS="6110" WIDTH="2240" HEIGHT="130" BASELINE="1304 6201 3540 6192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 6201 1304 6231 3532 6240 3540 6192 3532 6131 2418 6110 2413 6110 2301 6131 1438 6114 1434 6114 1300 6136 1304 6201"/>
+                        </Shape>
+                        <String CONTENT="tached to the hand and wrist by a thong, was swung"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l39" HPOS="1300" VPOS="6231" WIDTH="2223" HEIGHT="117" BASELINE="1304 6318 3523 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 6318 1304 6344 3514 6348 3523 6309 3514 6248 1586 6231 1581 6231 1300 6253 1304 6318"/>
+                        </Shape>
+                        <String CONTENT="around for striking the enemy on the head (Fig."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l40" HPOS="1304" VPOS="6339" WIDTH="2232" HEIGHT="126" BASELINE="1308 6439 3536 6426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 6439 1308 6465 3532 6452 3536 6426 3527 6365 3415 6339 3410 6339 3241 6361 3211 6339 3207 6339 3202 6339 3198 6339 3094 6361 3046 6339 3042 6339 3038 6339 3033 6339 2990 6361 2925 6339 2921 6339 2916 6339 2912 6339 2851 6361 2791 6339 2786 6339 2782 6339 2778 6339 2713 6365 2621 6344 2617 6344 2613 6344 2474 6365 2314 6344 2309 6344 2305 6344 2266 6365 2249 6348 2249 6344 2244 6344 2240 6344 2049 6344 2045 6344 2041 6344 2036 6344 2036 6348 2032 6348 2015 6370 1854 6348 1850 6348 1716 6370 1664 6348 1659 6348 1655 6348 1521 6370 1460 6348 1456 6348 1451 6348 1304 6374 1308 6439"/>
+                        </Shape>
+                        <String CONTENT="247). Another kind differed only in having the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l41" HPOS="1295" VPOS="6474" WIDTH="2241" HEIGHT="121" BASELINE="1300 6552 3536 6539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 6552 1300 6582 3506 6595 3510 6595 3514 6595 3519 6595 3519 6591 3536 6573 3536 6539 3523 6474 1295 6482 1300 6552"/>
+                        </Shape>
+                        <String CONTENT="stone loose in the skin (Fig. 248). Sometimes balls"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l42" HPOS="1300" VPOS="6599" WIDTH="1616" HEIGHT="104" BASELINE="1304 6664 2916 6656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 6664 1304 6703 2912 6694 2916 6656 2903 6599 1300 6604 1304 6664"/>
+                        </Shape>
+                        <String CONTENT="of wood were used in place of stone."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-105_l43" HPOS="2257" VPOS="6694" WIDTH="226" HEIGHT="122" BASELINE="2266 6777 2483 6768" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2266 6777 2266 6816 2478 6816 2483 6768 2470 6694 2257 6699 2266 6777"/>
+                        </Shape>
+                        <String CONTENT="[263]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

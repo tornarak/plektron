@@ -1,0 +1,202 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "103"
+    },
+    "2": {
+      "text": "torches and went along the path of the Sun; but very soon he lighted all"
+    },
+    "3": {
+      "text": "the torches. It became very hot on the earth. The woods began to burn,"
+    },
+    "4": {
+      "text": "and the rocks to crack, and many people died. But his mother waved her"
+    },
+    "5": {
+      "text": "hands, and thus kept her own house cool. The people who had entered her"
+    },
+    "6": {
+      "text": "house were safe."
+    },
+    "7": {
+      "text": "When the Sun saw what the boy was doing, he caught him and threw"
+    },
+    "8": {
+      "text": "him down to the earth, and said, “Henceforth you shall be the mink.”"
+    },
+    "9": {
+      "text": "THE WOLVES."
+    },
+    "10": {
+      "text": "There were two chiefs in the village Sᴇnxʟ. The name of the one was",
+      "native": "Sᴇnxʟ",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F",
+      "second": {
+        "60": {
+          "read": "Sᴇnxʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "Sᴇnxalōˊʟᴇla. The name of the other was Nutsxoāˊsᴇnᴇm. They had two",
+      "native": "Sᴇnxalōˊʟᴇla Nutsxoāˊsᴇnᴇm",
+      "resolved": "ᴇ = U+1D07 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304",
+      "as_printed": {
+        "Sᴇnxalōˊʟᴇla": "curled comma ʼ, heavy at its head; scan shows ʼ, not thin stress stroke ˊ"
+      },
+      "second": {
+        "9": {
+          "read": "Sᴇnxalōˊʟᴇla.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "10": {
+          "read": "Sᴇnxalōˊʟᴇla.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "Nutsxoāˊsᴇnᴇm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "sons, who were gamblers. One day when they were playing, Sᴇnxalōˊʟᴇla’s",
+      "native": "Sᴇnxalōˊʟᴇla’s",
+      "resolved": "ᴇ = U+1D07 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "90": {
+          "read": "Sᴇnxalōˊʟᴇla’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "son was winning all the time. Nutsxoāˊsᴇnᴇm’s son staked all his property",
+      "native": "Nutsxoāˊsᴇnᴇm’s",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "51": {
+          "read": "Nutsxoāˊsᴇnᴇm’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "and lost it. Finally he lost even his father’s house. Then he staked his"
+    },
+    "15": {
+      "text": "father, his mother, his wife, and he lost them. At last he had not even a"
+    },
+    "16": {
+      "text": "blanket left. Then Sᴇnxalōˊʟᴇla felt much annoyed. He told the people to",
+      "native": "Sᴇnxalōˊʟᴇla",
+      "resolved": "ᴇ = U+1D07 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "35": {
+          "read": "Sᴇnxalōˊʟᴇla",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "leave the village, and to move to another place; and he ordered them to pack"
+    },
+    "18": {
+      "text": "all their property, and to leave Nutsxoāˊsᴇnᴇm’s son to starve to death.",
+      "native": "Nutsxoāˊsᴇnᴇm’s",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "56": {
+          "read": "Nutsxoāˊsᴇnᴇm’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "On the following morning the people took down the walls of the houses,"
+    },
+    "20": {
+      "text": "loaded their canoes, and burnt what they were not able to carry away."
+    },
+    "21": {
+      "text": "They extinguished the fires, and deserted the young man. His sole property"
+    },
+    "22": {
+      "text": "was the set of gambling-sticks by means of which he had lost his all."
+    },
+    "23": {
+      "text": "Before the people left, a friend of the young man had taken some glowing"
+    },
+    "24": {
+      "text": "embers and hidden them in the sand; and before he went aboard he told"
+    },
+    "25": {
+      "text": "his friend secretly where the fire was hidden. As soon as the people had"
+    },
+    "26": {
+      "text": "started, the youth went, took out the glowing embers, and kindled a fire."
+    },
+    "27": {
+      "text": "He staid there for four days without partaking of any food. Then he began",
+      "as_printed": {
+        "staid": "stayed"
+      },
+      "second": {
+        "7": {
+          "read": "staid",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "to feel the pangs of hunger. He went out and dug some clover-roots."
+    },
+    "29": {
+      "text": "Thus he kept himself from starving. He went about in the woods, gathering"
+    },
+    "30": {
+      "text": "fuel for his fire, and moss to cover himself during the cold night."
+    },
+    "31": {
+      "text": "One morning, when he awoke, he found that a heavy snow had fallen,"
+    },
+    "32": {
+      "text": "and had extinguished his fire. Then he began to cry, and thought, “I wish"
+    },
+    "33": {
+      "text": "I might die, because I cannot live without fire!” He lay down again"
+    },
+    "34": {
+      "text": "under the moss, and cried until he fell asleep. The next morning he"
+    },
+    "35": {
+      "text": "awoke, and he continued to cry. Finally he became so weak that he could"
+    },
+    "36": {
+      "text": "hardly move."
+    },
+    "37": {
+      "text": "One morning when he awoke, he heard the voice of a woman, who"
+    },
+    "38": {
+      "text": "called him by name, and said, “What are you doing here?” He replied,"
+    },
+    "39": {
+      "text": "“My father and his tribe left me to starve. I have been living here for"
+    },
+    "40": {
+      "text": "nearly four months, and I am near death.” Then the young woman stepped"
+    },
+    "41": {
+      "text": "up to him and said, “My father sent me to invite you to his house.” But"
+    }
+  }
+}

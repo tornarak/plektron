@@ -1,0 +1,258 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "footnotes": {
+    "note": "Line 43 carries a raised 7 after “Buffalo,”; the note itself is not printed on this page (291, whose last line is body text), so its other half falls on the following page."
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "291"
+    },
+    "2": {
+      "text": "from either its father’s or mother’s ancestors or people. The most honorable"
+    },
+    "3": {
+      "text": "and satisfactory method of giving a name is that of calling the neighboring peo-"
+    },
+    "4": {
+      "text": "ple together, giving a feast, and proclaiming before them the name by which"
+    },
+    "5": {
+      "text": "the child is to be known. This was also the custom when grown-up people"
+    },
+    "6": {
+      "text": "changed their names, although it is not much in vogue now. The name generally"
+    },
+    "7": {
+      "text": "chosen is that of some deceased relative, such as father, brother, uncle, etc., in the"
+    },
+    "8": {
+      "text": "case of males. Through this custom some Indians have been known by four or"
+    },
+    "9": {
+      "text": "five different names during their lifetime. The name of a deceased relative is not"
+    },
+    "10": {
+      "text": "taken until at least a year or more after his death; and it is a matter of pure"
+    },
+    "11": {
+      "text": "choice, among a group of relations, who shall take the name of the deceased"
+    },
+    "12": {
+      "text": "relative, or whether it shall be taken at all. However, the nearest of kin gener-"
+    },
+    "13": {
+      "text": "ally takes it, and the older takes precedence of the younger. No two persons in"
+    },
+    "14": {
+      "text": "the same tribal division bear the same name. Even in the whole tribe there are"
+    },
+    "15": {
+      "text": "few persons bearing the same name."
+    },
+    "16": {
+      "text": "New names are being invented all the time, and these are often transmitted"
+    },
+    "17": {
+      "text": "to children and grandchildren. Such names are nicknames, like “Struck-on-the-"
+    },
+    "18": {
+      "text": "head,” the name of a man who when a boy had been struck over the head by a"
+    },
+    "19": {
+      "text": "warrior; “Shot-back,” a man who had been shot in his back by an arrow;"
+    },
+    "20": {
+      "text": "“Hairy-face,” a man who had heavy whiskers. Other names were taken from sig-"
+    },
+    "21": {
+      "text": "nificant dreams that a person had had. “Lakes-similar-to-each-other,” “Reached-",
+      "second": {
+        "74": {
+          "read": "“Lakes-similar-to-each-other,” “Reached-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "the-top,” “Able-to-make-a-blaze,” are names of this kind. The names used by men"
+    },
+    "23": {
+      "text": "and those used by women are distinct. The majority of names of men of the Upper"
+    },
+    "24": {
+      "text": "Thompsons end with the nominal suffixes -êskit (“day”), -qain (“head”), -êlst",
+      "native": "-êskit -qain -êlst",
+      "resolved": "ê = e+U+0302",
+      "meaning": {
+        "-êskit": "day",
+        "-qain": "head",
+        "-êlst": "stone"
+      },
+      "as_printed": {
+        "-êlst": "print shows -êlst, no ʼ between ê and l (4-134 prints -êʼlst)"
+      },
+      "second": {
+        "96": {
+          "read": "-êlst",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "55": {
+          "read": "-êskit (“",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "-qain (“",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "(“stone”). Such names were, for instance, “Bright-day,” “Knife-day,” which latter"
+    },
+    "26": {
+      "text": "was taken by a man who had the knife for his guardian spirit; “Grisly-bear-day,” a"
+    },
+    "27": {
+      "text": "war-chief whose guardian spirit was the grisly bear. The last two names originated"
+    },
+    "28": {
+      "text": "three generations ago, and have since been used by the descendants of their bearers."
+    },
+    "29": {
+      "text": "Others are “Arrow-day,” “Straight-day,” “Slow-moving-cloud-day,” “Young-",
+      "second": {
+        "44": {
+          "read": "“Straight-day,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "man-day,” “Wet-day,” “Sleepy-day.” Compounded with the suffix “head” are",
+      "second": {
+        "93": {
+          "read": "“head” are",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "such names as “Evening-head,” “Many-heads,” “Flying-head,” “Little-head,”",
+      "second": {
+        "90": {
+          "read": "“Little-head,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "“Coyote-head,” and “Head.” Compounded with “stone” are such names as"
+    },
+    "33": {
+      "text": "“Running-stone,” “Iron-stone,” “Dance-stone,” “Flame-stone,” “Walking-stone,”"
+    },
+    "34": {
+      "text": "“Arrow-stone.” Most of the women’s names end with the suffixes -ko (“water”)",
+      "native": "-ko",
+      "meaning": {
+        "-ko": "water"
+      },
+      "note": "a small ink speck sits just below the o of -ko; it is not a diacritic and is not keyed",
+      "class": "artifact",
+      "second": {
+        "84": {
+          "read": "(“",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "and -inek (“bow”): as “Returning-water,” “Dried-up-water,” “High-water,”",
+      "native": "-inek",
+      "meaning": {
+        "-inek": "bow"
+      },
+      "second": {
+        "68": {
+          "read": "“Dried-up-water,”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "-inek",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "“Twin-waters,” “Walk-in-the-water,” “Dance-in-the-water,” “One-bow,” “Big-",
+      "second": {
+        "70": {
+          "read": "“Dance-in-the-water,” “One-bow,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "bow,” “Revolving-bow,” “Red-bow,” “Standing-bows,” “In-view-bow.” Names",
+      "second": {
+        "81": {
+          "read": "“In-view-bow.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "of both men and women end in -itsa (“skin” or ‘robe”), as “White-skin,”",
+      "native": "-itsa",
+      "meaning": {
+        "-itsa": "skin or robe"
+      },
+      "second": {
+        "90": {
+          "read": "“White-skin,”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "44": {
+          "read": "-itsa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "“Veratrum-Californicum-Durand-Robe,” “Stabbed-skin.” Some men have",
+      "second": {
+        "27": {
+          "read": "“Veratrum-Californicum-Durand-Robe,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "names taken from objects in nature, mostly those of their guardian spirits. Such"
+    },
+    "41": {
+      "text": "are “Sun,” “Sky,” “Sunset,” “Stars,” “Moon,” “Mountain-range.” Names"
+    },
+    "42": {
+      "text": "taken from animals are less frequent among the Upper Thompsons, while they"
+    },
+    "43": {
+      "text": "are common among the Lower Thompsons, as “Goat-sucker,” “Buffalo,” “Black-",
+      "second": {
+        "87": {
+          "read": "“Buffalo,” “Black-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "bear,” “Weasel,” “Dog,” “Humming-bird.” The Lower Thompsons also take"
+    }
+  }
+}

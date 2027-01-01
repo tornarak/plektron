@@ -1,0 +1,182 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "as_printed": {
+        "ARCHÆOLOGY": "the scan shows the Æ ligature"
+      },
+      "second": {
+        "25": {
+          "read": "ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "417"
+    },
+    "2": {
+      "text": "Some pieces of slate with rubbed edges, found at Kamloops, may have"
+    },
+    "3": {
+      "text": "served the same purpose; but pieces of sandstone similar to those found at Lyt-"
+    },
+    "4": {
+      "text": "ton were entirely absent. It may be that nephrite implements were not manu-"
+    },
+    "5": {
+      "text": "factured at any of the places investigated, as is also suggested by the scarcity of"
+    },
+    "6": {
+      "text": "cut bowlders, of which a single specimen only was found; and this would account"
+    },
+    "7": {
+      "text": "for the absence of these sandstone cutters. Some of the grooved bowlders found"
+    },
+    "8": {
+      "text": "at Lytton have small artificial scratches on them, resembling glacial striæ, such as"
+    },
+    "9": {
+      "text": "would be made by a few large grains of sand under a rubbing-stone."
+    },
+    "10": {
+      "text": "The specimens shown in Fig. 349, a and b, have either been battered at one"
+    },
+    "11": {
+      "text": "end and afterwards rubbed smooth purposely or by continued use, or one end had"
+    },
+    "12": {
+      "text": "never been fully sharpened, leaving part of the fractured sur-"
+    },
+    "13": {
+      "text": "face unpolished, while the edge itself was much rubbed. The"
+    },
+    "14": {
+      "text": "specimen shown in Fig. 349 c has been cut across at its upper"
+    },
+    "15": {
+      "text": "end by a groove on each side. The end was broken off at that"
+    },
+    "16": {
+      "text": "point, and part of the fractured surface was rubbed smooth."
+    },
+    "17": {
+      "text": "The implement with slanting edge, shown in Fig. 350 a, might"
+    },
+    "18": {
+      "text": "well have served for a knife, even without hafting. Some speci-"
+    },
+    "19": {
+      "text": "mens were much worn by use, handling, or by sand being"
+    },
+    "20": {
+      "text": "blown against them. Several have one side convex, the other"
+    },
+    "21": {
+      "text": "flat."
+    },
+    "22": {
+      "text": "A few fragments of siliceous sandstone rubbed on the flat sides were found,"
+    },
+    "23": {
+      "text": "which probably served as rough whetstones and for grinding implements into shape."
+    },
+    "24": {
+      "text": "Whetstones, some of them similar to those found at Lytton, were frequently"
+    },
+    "25": {
+      "text": "obtained on the surface and in graves. Sometimes several were found in a single"
+    },
+    "26": {
+      "text": "grave. One of these (Fig. 351, a) is flat, and a groove runs diagonally across it, as"
+    },
+    "27": {
+      "text": "if it had been used to sharpen a chisel-like object. Another one (Fig. 351, b) has"
+    },
+    "28": {
+      "text": "also deep scratches. It is nearly square in cross-sec-"
+    },
+    "29": {
+      "text": "tion. Still another one (Fig. 351, c) is of fine-grained"
+    },
+    "30": {
+      "text": "schist rubbed on the edge, somewhat as are the grit-"
+    },
+    "31": {
+      "text": "stones used for cutting serpentine and nephrite; but"
+    },
+    "32": {
+      "text": "it is concave in",
+      "second": {
+        "59": {
+          "read": "concave",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "places, as if rubbed"
+    },
+    "34": {
+      "text": "upon rather than",
+      "second": {
+        "65": {
+          "read": "rather than",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "used in ploughing a"
+    },
+    "36": {
+      "text": "groove. Many of",
+      "second": {
+        "93": {
+          "read": "Many of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "these whetstones",
+      "second": {
+        "16": {
+          "read": "these",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "were simple, finger-"
+    },
+    "39": {
+      "text": "shaped pieces of slate"
+    },
+    "40": {
+      "text": "or fine-grained schist"
+    },
+    "41": {
+      "text": "rubbed on all sides."
+    },
+    "42": {
+      "text": "The frequent presence of beaver-teeth, not made into dice, in the caches and"
+    },
+    "43": {
+      "text": "graves, although they were not cut, as were some found at Lytton,¹ suggests that"
+    },
+    "44": {
+      "text": "¹ See Part III, Fig. 49.",
+      "second": {
+        "10": {
+          "read": "¹ See Part III,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

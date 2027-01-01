@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-131.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-131.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-131" HPOS="572" VPOS="1845" WIDTH="3549" HEIGHT="5023"><TextLine ID="mz_4-131_l1" HPOS="1022" VPOS="1845" WIDTH="2653" HEIGHT="139" BASELINE="1022 1945 3675 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1022 1893 1022 1945 1022 1984 3675 1984 3675 1945 3675 1871 2296 1871 2140 1845 2136 1845 2132 1845 2075 1871 1144 1871 1074 1845 1070 1845 1066 1845 1061 1845 1057 1845 1022 1893"/>
+                        </Shape>
+                        <String CONTENT="X. — SOCIAL ORGANIZATION AND FESTIVALS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l2" HPOS="775" VPOS="2114" WIDTH="3342" HEIGHT="96" BASELINE="775 2175 4117 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 2175 775 2210 4117 2210 4117 2175 4117 2114 775 2114 775 2175"/>
+                        </Shape>
+                        <String CONTENT="SOCIAL ORGANIZATION. — The Thompson Indians had neither hereditary"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l3" HPOS="580" VPOS="2210" WIDTH="3537" HEIGHT="121" BASELINE="580 2292 4117 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2292 580 2331 4112 2331 4117 2292 4117 2236 4060 2210 4056 2210 4052 2210 3913 2231 3883 2210 3878 2210 3874 2210 3870 2210 3714 2231 3358 2210 3354 2210 3350 2210 3345 2210 3315 2236 2812 2236 2765 2210 2760 2210 2756 2210 2617 2231 2574 2210 2569 2210 2565 2210 2561 2210 2474 2231 2426 2210 2422 2210 2418 2210 2205 2231 2075 2210 2071 2210 1945 2231 1720 2210 1716 2210 1711 2210 1664 2231 1421 2210 1417 2210 849 2231 637 2210 632 2210 628 2210 580 2231 580 2292"/>
+                        </Shape>
+                        <String CONTENT="chiefs nor a recognized nobility. The rank of each person was determined by his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l4" HPOS="576" VPOS="2340" WIDTH="3541" HEIGHT="121" BASELINE="580 2405 4117 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2405 576 2431 771 2457 775 2457 2192 2439 2353 2461 2357 2461 4112 2439 4117 2413 4112 2348 580 2340 580 2405"/>
+                        </Shape>
+                        <String CONTENT="wealth and his personal qualities. Their “chiefs” were therefore men of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l5" HPOS="576" VPOS="2457" WIDTH="2999" HEIGHT="104" BASELINE="580 2522 3575 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2522 576 2552 3566 2561 3575 2530 3571 2465 580 2457 580 2522"/>
+                        </Shape>
+                        <String CONTENT="tribe noted for wealth, wisdom, oratorical powers, or prowess in war."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l6" HPOS="784" VPOS="2582" WIDTH="3337" HEIGHT="100" BASELINE="784 2639 4121 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 2639 784 2682 4117 2682 4121 2639 4117 2582 784 2582 784 2639"/>
+                        </Shape>
+                        <String CONTENT="A war-party, for better management, had a war-chief, who was the one con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l7" HPOS="576" VPOS="2691" WIDTH="3541" HEIGHT="99" BASELINE="580 2751 4117 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2751 576 2782 4108 2790 4117 2760 4112 2699 580 2691 580 2751"/>
+                        </Shape>
+                        <String CONTENT="sidered by his companions best qualified to act as a leader. As the Indian is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l8" HPOS="580" VPOS="2799" WIDTH="3537" HEIGHT="113" BASELINE="580 2877 4117 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2877 580 2912 4112 2912 4117 2877 4108 2799 580 2812 580 2877"/>
+                        </Shape>
+                        <String CONTENT="naturally fond of power and honor, he seldom refused the offer. The chief"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l9" HPOS="576" VPOS="2903" WIDTH="3536" HEIGHT="126" BASELINE="580 2994 4112 2985" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2994 580 3029 4108 3020 4112 2985 4108 2929 4039 2903 4034 2903 4030 2903 4026 2903 3965 2925 2994 2903 2990 2903 2817 2925 2682 2903 2678 2903 2470 2925 2426 2903 2422 2903 2418 2903 2413 2903 2335 2929 2244 2907 2240 2907 2236 2907 2123 2929 1794 2907 1789 2907 1633 2929 1555 2907 1551 2907 1547 2907 1295 2929 910 2907 905 2907 901 2907 897 2907 862 2929 758 2907 754 2907 576 2933 580 2994"/>
+                        </Shape>
+                        <String CONTENT="rarely decided a question without asking the opinion of his fellow-warriors. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l10" HPOS="580" VPOS="3037" WIDTH="3537" HEIGHT="109" BASELINE="580 3107 4117 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3107 580 3146 4112 3146 4117 3107 4112 3046 580 3037 580 3107"/>
+                        </Shape>
+                        <String CONTENT="hunting-parties, the most efficient man took the lead and directed the others, at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l11" HPOS="580" VPOS="3163" WIDTH="3537" HEIGHT="100" BASELINE="580 3224 4117 3224" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3224 580 3263 4112 3263 4117 3224 4112 3163 580 3163 580 3224"/>
+                        </Shape>
+                        <String CONTENT="their request, but subject to their approval. In religious ceremonies, a capable"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l12" HPOS="580" VPOS="3276" WIDTH="3537" HEIGHT="99" BASELINE="585 3340 4117 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3340 585 3375 4112 3366 4117 3332 4104 3276 580 3280 585 3340"/>
+                        </Shape>
+                        <String CONTENT="man who was looked upon as taking the most prominent part was called the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l13" HPOS="598" VPOS="3379" WIDTH="3514" HEIGHT="122" BASELINE="602 3436 4112 3457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 3436 598 3470 680 3496 684 3496 689 3496 1274 3479 1295 3496 1295 3501 1300 3501 1304 3501 1308 3501 4108 3492 4112 3457 4108 3384 602 3379 602 3436"/>
+                        </Shape>
+                        <String CONTENT="“chief” of the ceremonies and dances. Orators possessed great influence and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l14" HPOS="576" VPOS="3488" WIDTH="3536" HEIGHT="125" BASELINE="580 3574 4112 3566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3574 580 3613 4108 3600 4112 3566 4104 3509 2470 3488 2465 3488 2335 3509 962 3492 957 3492 576 3514 580 3574"/>
+                        </Shape>
+                        <String CONTENT="power, often swaying the mass of the people as they chose. Most of these are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l15" HPOS="576" VPOS="3613" WIDTH="3541" HEIGHT="126" BASELINE="580 3683 4117 3691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3683 576 3709 2353 3739 2357 3739 4112 3717 4117 3691 4108 3613 580 3618 580 3683"/>
+                        </Shape>
+                        <String CONTENT="said to have favored peace and harmony. When at the same time wise and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l16" HPOS="585" VPOS="3735" WIDTH="3532" HEIGHT="108" BASELINE="585 3800 4117 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3800 585 3843 4117 3843 4117 3800 4112 3735 585 3739 585 3800"/>
+                        </Shape>
+                        <String CONTENT="wealthy, they exerted a very great influence over the people, who willingly obeyed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l17" HPOS="576" VPOS="3852" WIDTH="3536" HEIGHT="104" BASELINE="580 3912 4112 3921" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3912 576 3947 4104 3956 4112 3921 4108 3860 580 3852 580 3912"/>
+                        </Shape>
+                        <String CONTENT="them. Some of them were looked upon as the chief men of certain large districts,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l18" HPOS="580" VPOS="3982" WIDTH="3537" HEIGHT="95" BASELINE="580 4038 4117 4038" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4038 580 4077 4112 4077 4117 4038 4112 3982 580 3982 580 4038"/>
+                        </Shape>
+                        <String CONTENT="the people negotiating through them with strangers; yet they seldom or never"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l19" HPOS="576" VPOS="4068" WIDTH="3545" HEIGHT="126" BASELINE="580 4155 4121 4147" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4155 580 4194 4117 4186 4121 4147 4112 4090 2348 4068 2344 4068 2214 4090 702 4073 697 4073 576 4094 580 4155"/>
+                        </Shape>
+                        <String CONTENT="acted in matters of public interest without obtaining the consent of all their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l20" HPOS="580" VPOS="4216" WIDTH="347" HEIGHT="117" BASELINE="580 4277 927 4277" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4277 580 4311 784 4333 788 4333 927 4307 927 4277 927 4216 580 4216 580 4277"/>
+                        </Shape>
+                        <String CONTENT="people."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l21" HPOS="784" VPOS="4294" WIDTH="3337" HEIGHT="134" BASELINE="788 4389 4121 4376" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="788 4389 788 4428 4117 4415 4121 4376 4112 4320 3952 4294 3948 4294 3943 4294 3848 4320 3562 4320 3536 4294 3532 4294 3527 4294 3523 4294 3397 4316 2981 4298 2977 4298 2973 4298 2968 4298 2938 4320 2851 4298 2847 4298 2843 4298 2838 4298 2834 4298 2799 4320 2652 4298 2647 4298 2543 4324 2262 4324 2214 4298 2210 4298 2205 4298 2201 4298 2106 4320 1937 4298 1932 4298 1720 4324 1642 4303 1638 4303 1633 4303 1629 4303 1555 4324 784 4316 788 4389"/>
+                        </Shape>
+                        <String CONTENT="Wealthy persons also held prominent positions in the tribe. The more liber-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l22" HPOS="576" VPOS="4420" WIDTH="3541" HEIGHT="125" BASELINE="580 4506 4117 4498" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4506 580 4545 4112 4537 4117 4498 4108 4441 2348 4420 2344 4420 2214 4441 637 4424 632 4424 628 4424 576 4441 580 4506"/>
+                        </Shape>
+                        <String CONTENT="ally they gave of their riches, the more highly were they thought of: hence public"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l23" HPOS="576" VPOS="4558" WIDTH="3541" HEIGHT="113" BASELINE="580 4623 4117 4615" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4623 580 4658 4108 4671 4117 4615 4104 4558 576 4563 580 4623"/>
+                        </Shape>
+                        <String CONTENT="feasts and presents were frequently given. They made a point of treating"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l24" HPOS="585" VPOS="4680" WIDTH="3527" HEIGHT="99" BASELINE="585 4736 4112 4736" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4736 585 4779 4112 4779 4112 4736 4112 4680 585 4680 585 4736"/>
+                        </Shape>
+                        <String CONTENT="strangers well, that they might become known among the people of other tribes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l25" HPOS="780" VPOS="4771" WIDTH="3337" HEIGHT="117" BASELINE="784 4853 4117 4844" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 4853 784 4888 4112 4879 4117 4844 4108 4788 806 4771 801 4771 797 4771 793 4771 793 4775 780 4784 784 4853"/>
+                        </Shape>
+                        <String CONTENT="Under these conditions the title of “chief” could not be hereditary; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l26" HPOS="576" VPOS="4892" WIDTH="3545" HEIGHT="117" BASELINE="580 4974 4121 4961" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4974 580 5009 4117 4996 4121 4961 4112 4905 615 4892 611 4892 606 4892 602 4892 576 4905 580 4974"/>
+                        </Shape>
+                        <String CONTENT="the fact that a man was the son of a chief gained him a certain amount of popu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l27" HPOS="580" VPOS="5018" WIDTH="3537" HEIGHT="108" BASELINE="585 5087 4117 5074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5087 585 5126 4112 5113 4117 5074 4108 5018 580 5018 585 5087"/>
+                        </Shape>
+                        <String CONTENT="larity. If, however, he failed to possess or attain the necessary qualifications, he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l28" HPOS="580" VPOS="5117" WIDTH="3537" HEIGHT="122" BASELINE="585 5204 4117 5191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5204 585 5239 4112 5226 4117 5191 4108 5135 1967 5117 1963 5117 580 5143 585 5204"/>
+                        </Shape>
+                        <String CONTENT="was not called “chief,” nor would he be considered in any way different from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l29" HPOS="580" VPOS="5256" WIDTH="3537" HEIGHT="100" BASELINE="580 5317 4117 5317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 5317 580 5356 4112 5356 4117 5317 4112 5256 580 5256 580 5317"/>
+                        </Shape>
+                        <String CONTENT="mass of the people. Nevertheless chieftaincy has descended in some instances,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l30" HPOS="572" VPOS="5356" WIDTH="3549" HEIGHT="121" BASELINE="576 5442 4121 5425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 5442 576 5477 4117 5460 4121 5425 4112 5369 1460 5356 1456 5356 1451 5356 1447 5356 1417 5377 741 5360 736 5360 572 5382 576 5442"/>
+                        </Shape>
+                        <String CONTENT="particularly among the Lower Thompsons, from father to son for several genera-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l31" HPOS="580" VPOS="5473" WIDTH="3541" HEIGHT="117" BASELINE="585 5551 4121 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5551 585 5590 4117 5577 4121 5538 4112 5486 615 5473 611 5473 606 5473 602 5473 580 5486 585 5551"/>
+                        </Shape>
+                        <String CONTENT="tions. There were no female chiefs. No particular costumes or ornaments were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l32" HPOS="576" VPOS="5585" WIDTH="819" HEIGHT="117" BASELINE="580 5663 1395 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 5663 576 5694 1386 5702 1395 5672 1395 5607 1369 5585 1365 5585 1360 5585 1356 5585 580 5598 580 5663"/>
+                        </Shape>
+                        <String CONTENT="worn by the chief."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l33" HPOS="775" VPOS="5698" WIDTH="3346" HEIGHT="126" BASELINE="780 5785 4121 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 5785 780 5824 4117 5815 4121 5776 4112 5715 801 5698 797 5698 793 5698 788 5698 788 5702 775 5711 780 5785"/>
+                        </Shape>
+                        <String CONTENT="It has been mentioned before that the influential men always consulted with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l34" HPOS="576" VPOS="5819" WIDTH="3541" HEIGHT="122" BASELINE="580 5906 4117 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 5906 580 5941 4112 5928 4117 5889 4108 5819 1529 5819 1525 5819 1265 5841 619 5824 615 5824 611 5824 606 5824 576 5837 580 5906"/>
+                        </Shape>
+                        <String CONTENT="the men of the tribe, but there were no formal councils. Whenever a man had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l35" HPOS="580" VPOS="5945" WIDTH="3541" HEIGHT="113" BASELINE="585 6023 4121 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 6023 585 6058 4117 6040 4121 6006 4108 5945 580 5958 585 6023"/>
+                        </Shape>
+                        <String CONTENT="an undertaking in view that concerned the band, he invited the men of the village"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l36" HPOS="576" VPOS="6066" WIDTH="3545" HEIGHT="104" BASELINE="580 6136 4121 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6136 580 6170 4117 6157 4121 6123 4108 6066 576 6075 580 6136"/>
+                        </Shape>
+                        <String CONTENT="to discuss it. At these councils such subjects as the organizing of war-expedi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l37" HPOS="576" VPOS="6175" WIDTH="3545" HEIGHT="117" BASELINE="580 6257 4121 6235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6257 580 6292 4117 6270 4121 6235 4112 6179 615 6175 611 6175 606 6175 602 6175 576 6188 580 6257"/>
+                        </Shape>
+                        <String CONTENT="tions, marriages, or other matters of public interest, were discussed, each man"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l38" HPOS="576" VPOS="6274" WIDTH="3545" HEIGHT="139" BASELINE="580 6374 4121 6352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6374 580 6404 2700 6413 2704 6413 4117 6383 4121 6352 4112 6296 3731 6274 3727 6274 576 6300 580 6374"/>
+                        </Shape>
+                        <String CONTENT="having a voice in the matter. Generally the advice of the oldest or the most"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l39" HPOS="576" VPOS="6396" WIDTH="3545" HEIGHT="125" BASELINE="580 6482 4121 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6482 580 6521 4117 6508 4121 6469 4112 6413 1759 6396 1755 6396 1750 6396 1655 6417 827 6400 823 6400 576 6422 580 6482"/>
+                        </Shape>
+                        <String CONTENT="experienced was taken. If the advice or the help of some leading man noted for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l40" HPOS="580" VPOS="6530" WIDTH="3537" HEIGHT="108" BASELINE="585 6604 4117 6586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 6604 585 6638 4112 6621 4117 6586 4108 6530 580 6530 585 6604"/>
+                        </Shape>
+                        <String CONTENT="his wisdom, who lived at some distance, were desired, a messenger was sent to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l41" HPOS="576" VPOS="6621" WIDTH="3545" HEIGHT="143" BASELINE="580 6720 4121 6699" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6720 580 6764 4117 6742 4121 6699 4112 6643 3553 6621 3549 6621 3402 6643 2804 6625 2799 6625 2682 6647 1997 6630 1993 6630 1989 6630 1984 6630 1958 6656 576 6656 580 6720"/>
+                        </Shape>
+                        <String CONTENT="him. The man who had called the meeting, and his immediate friends, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-131_l42" HPOS="2227" VPOS="6746" WIDTH="234" HEIGHT="122" BASELINE="2236 6833 2461 6824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2236 6833 2236 6868 2461 6863 2461 6824 2448 6746 2227 6751 2236 6833"/>
+                        </Shape>
+                        <String CONTENT="[289]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

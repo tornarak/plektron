@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-026.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-026.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-026" HPOS="1019" VPOS="1018" WIDTH="3577" HEIGHT="5248"><TextLine ID="mz_6-026_l1" HPOS="1049" VPOS="1018" WIDTH="217" HEIGHT="108" BASELINE="1053 1083 1266 1074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 1031 1179 1022 1170 1018 1049 1022 1053 1083 1053 1105 1127 1126 1131 1126 1136 1126 1261 1096 1266 1074 1253 1031 1222 1031"/>
+                        </Shape>
+                        <String CONTENT="422"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l2" HPOS="1621" VPOS="1018" WIDTH="2780" HEIGHT="104" BASELINE="1621 1087 4401 1087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4397 1018 1639 1018 1621 1027 1621 1087 1621 1122 4401 1122 4401 1087 4401 1074 4397 1018"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l3" HPOS="1040" VPOS="1235" WIDTH="3552" HEIGHT="130" BASELINE="1045 1326 4592 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 1326 1045 1365 4588 1356 4592 1317 4583 1256 2818 1235 2814 1235 2810 1235 2753 1256 1084 1239 1079 1239 1075 1239 1071 1239 1040 1252 1045 1326"/>
+                        </Shape>
+                        <String CONTENT="A second specimen, bearing four bands, but similar in all other details, was found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l4" HPOS="1045" VPOS="1352" WIDTH="1652" HEIGHT="121" BASELINE="1049 1430 2697 1438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 1430 1045 1464 2688 1473 2697 1438 2693 1382 2259 1356 2255 1356 2133 1378 2064 1356 2059 1356 2055 1356 1895 1378 1739 1352 1734 1352 1730 1352 1673 1373 1621 1352 1617 1352 1613 1352 1049 1369 1049 1430"/>
+                        </Shape>
+                        <String CONTENT="together with the one described here."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l5" HPOS="1257" VPOS="1495" WIDTH="3335" HEIGHT="99" BASELINE="1257 1555 4592 1555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1555 1257 1594 4592 1594 4592 1555 4592 1495 1257 1495 1257 1555"/>
+                        </Shape>
+                        <String CONTENT="War. — Besides the objects which may have been used in war as well as in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l6" HPOS="1040" VPOS="1594" WIDTH="3556" HEIGHT="117" BASELINE="1045 1668 4596 1676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 1668 1040 1702 4588 1711 4596 1676 4592 1616 1045 1594 1045 1668"/>
+                        </Shape>
+                        <String CONTENT="hunting (such as chipped points for spears, arrows, and knives), and others that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l7" HPOS="2246" VPOS="1733" WIDTH="2346" HEIGHT="91" BASELINE="2246 1793 4592 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2246 1793 2246 1824 4592 1824 4592 1793 4592 1733 2246 1733 2246 1793"/>
+                        </Shape>
+                        <String CONTENT="may have been tools as well as weapons (such as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l8" HPOS="2246" VPOS="1824" WIDTH="2346" HEIGHT="134" BASELINE="2246 1906 4592 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2246 1906 2246 1932 2701 1958 2706 1958 2710 1958 2758 1936 3347 1958 3352 1958 3356 1958 3452 1936 4354 1936 4553 1958 4557 1958 4562 1958 4566 1958 4592 1936 4592 1906 4592 1850 4427 1850 4406 1828 4406 1824 4401 1824 4397 1824 4393 1824 4388 1824 4336 1845 3820 1824 3816 1824 3677 1845 3573 1824 3569 1824 3564 1824 3560 1824 3525 1850 3308 1850 3230 1824 3226 1824 3222 1824 3105 1845 3053 1824 3048 1824 3044 1824 3040 1824 2979 1845 2922 1824 2918 1824 2914 1824 2719 1845 2645 1824 2641 1824 2636 1824 2532 1845 2510 1828 2510 1824 2506 1824 2502 1824 2311 1824 2307 1824 2302 1824 2246 1845 2246 1906"/>
+                        </Shape>
+                        <String CONTENT="club-heads, and the long celts said to have been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l9" HPOS="2242" VPOS="1936" WIDTH="2346" HEIGHT="122" BASELINE="2246 2027 4588 2014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2246 2027 2246 2058 4583 2045 4588 2014 4579 1958 4119 1936 4115 1936 2242 1962 2246 2027"/>
+                        </Shape>
+                        <String CONTENT="battle-axes), there are some specimens which were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l10" HPOS="2242" VPOS="2049" WIDTH="2346" HEIGHT="135" BASELINE="2246 2149 4588 2136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2246 2149 2246 2184 4583 2179 4588 2136 4579 2075 4080 2075 4015 2049 4011 2049 4007 2049 3885 2071 3807 2049 3803 2049 3798 2049 3794 2049 3790 2049 3742 2075 3074 2054 3070 2054 3066 2054 2979 2080 2935 2058 2931 2058 2927 2058 2649 2080 2398 2058 2393 2058 2242 2084 2246 2149"/>
+                        </Shape>
+                        <String CONTENT="probably useful only in warfare. Prominent among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l11" HPOS="2246" VPOS="2166" WIDTH="2337" HEIGHT="143" BASELINE="2250 2249 4583 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2250 2249 2246 2279 2263 2296 2263 2301 2268 2301 2272 2301 2276 2301 2797 2279 3191 2305 3196 2305 3660 2283 4479 2309 4484 2309 4488 2309 4579 2283 4583 2262 4579 2201 4349 2175 4345 2175 3807 2192 3716 2171 3712 2171 3707 2171 3703 2171 3647 2192 3534 2171 3530 2171 2901 2188 2879 2171 2879 2166 2875 2166 2870 2166 2866 2166 2862 2166 2797 2192 2350 2192 2324 2166 2320 2166 2315 2166 2311 2166 2307 2166 2250 2184 2250 2249"/>
+                        </Shape>
+                        <String CONTENT="these were three large clubs found at Kamloops."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l12" HPOS="2255" VPOS="2288" WIDTH="2333" HEIGHT="121" BASELINE="2255 2374 4588 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2255 2374 2255 2409 4588 2409 4588 2374 4588 2314 4440 2288 4436 2288 4315 2309 4193 2288 4189 2288 4184 2288 4119 2309 4093 2288 4089 2288 4085 2288 4080 2288 4076 2288 3989 2309 3890 2288 3885 2288 3881 2288 3829 2309 3811 2292 3811 2288 3807 2288 3803 2288 3798 2288 3794 2288 3716 2314 3499 2314 3478 2292 3478 2288 3473 2288 3469 2288 3465 2288 3460 2288 3417 2309 3400 2292 3400 2288 3395 2288 3391 2288 3386 2288 3382 2288 3295 2309 3209 2288 3204 2288 3200 2288 3196 2288 3135 2309 2961 2288 2957 2288 2953 2288 2905 2309 2857 2288 2853 2288 2849 2288 2844 2288 2792 2309 2255 2301 2255 2374"/>
+                        </Shape>
+                        <String CONTENT="They are made from the rib-bones of the whale. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l13" HPOS="2246" VPOS="2422" WIDTH="2342" HEIGHT="100" BASELINE="2250 2487 4588 2496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2250 2487 2246 2513 4579 2522 4588 2496 4583 2431 2250 2422 2250 2487"/>
+                        </Shape>
+                        <String CONTENT="vary from about nineteen inches to two feet in length."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l14" HPOS="2246" VPOS="2517" WIDTH="2346" HEIGHT="143" BASELINE="2250 2600 4592 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2250 2600 2246 2630 3655 2660 3660 2660 4588 2639 4592 2608 4592 2548 4497 2522 4492 2522 4488 2522 4484 2522 4414 2543 4328 2522 4323 2522 4319 2522 4206 2548 3937 2548 3916 2526 3916 2522 3911 2522 3907 2522 3903 2522 3898 2522 3842 2543 3790 2522 3785 2522 3781 2522 3395 2539 3373 2522 3373 2517 3369 2517 3365 2517 3360 2517 3356 2517 3300 2539 3274 2517 3269 2517 3265 2517 3261 2517 3256 2517 3174 2539 2250 2535 2250 2600"/>
+                        </Shape>
+                        <String CONTENT="For the greater part of their length they are like the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l15" HPOS="2242" VPOS="2634" WIDTH="2346" HEIGHT="117" BASELINE="2246 2717 4588 2725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2246 2717 2242 2743 4579 2751 4588 2725 4588 2665 4527 2639 4523 2639 4518 2639 4514 2639 4427 2660 4067 2639 4063 2639 4059 2639 4054 2639 4054 2643 4033 2665 3885 2665 3816 2639 3811 2639 3807 2639 3452 2660 3321 2634 3317 2634 3313 2634 3265 2656 3178 2634 3174 2634 3170 2634 3165 2634 3096 2656 3053 2634 3048 2634 3044 2634 2931 2656 2896 2634 2892 2634 2888 2634 2883 2634 2879 2634 2823 2660 2649 2660 2628 2639 2628 2634 2623 2634 2619 2634 2615 2634 2246 2652 2246 2717"/>
+                        </Shape>
+                        <String CONTENT="natural bone, lenticular in cross-section. The handle"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l16" HPOS="2237" VPOS="2769" WIDTH="2351" HEIGHT="104" BASELINE="2242 2838 4588 2829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2242 2838 2242 2873 4583 2864 4588 2829 4575 2769 2237 2773 2242 2838"/>
+                        </Shape>
+                        <String CONTENT="occupies nearly, if not quite, the upper third of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l17" HPOS="2242" VPOS="2868" WIDTH="2350" HEIGHT="139" BASELINE="2246 2951 4592 2959" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2246 2951 2242 2977 2341 3003 2346 3003 3274 2985 3486 3007 3491 3007 4588 2985 4592 2959 4592 2894 4501 2873 4497 2873 4492 2873 4488 2873 4423 2894 4371 2873 4367 2873 4362 2873 4141 2894 3959 2873 3955 2873 3950 2873 3946 2873 3946 2877 3924 2899 3755 2899 3651 2873 3647 2873 3421 2894 3347 2868 3343 2868 3339 2868 3334 2868 3274 2890 3252 2868 3248 2868 3243 2868 3239 2868 3235 2868 3148 2894 2801 2894 2779 2873 2779 2868 2775 2868 2771 2868 2766 2868 2762 2868 2714 2894 2445 2894 2406 2868 2402 2868 2398 2868 2393 2868 2246 2886 2246 2951"/>
+                        </Shape>
+                        <String CONTENT="object; and on two of the specimens (Fig. 359) the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l18" HPOS="2246" VPOS="3003" WIDTH="2342" HEIGHT="104" BASELINE="2246 3072 4588 3072" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4566 3007 2246 3003 2246 3072 2246 3107 4588 3107 4588 3072 4588 3046 4566 3007"/>
+                        </Shape>
+                        <String CONTENT="knob of the handle is carved to represent a human"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l19" HPOS="2242" VPOS="3124" WIDTH="2350" HEIGHT="100" BASELINE="2242 3189 4592 3189" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2242 3189 2242 3224 4592 3224 4592 3189 4592 3128 2242 3124 2242 3189"/>
+                        </Shape>
+                        <String CONTENT="head, adorned with what is apparently a feather head-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l20" HPOS="2237" VPOS="3215" WIDTH="2355" HEIGHT="143" BASELINE="2242 3306 4592 3297" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2242 3306 2242 3332 3135 3358 3139 3358 3144 3358 3187 3336 3846 3353 3851 3353 3855 3353 3859 3353 3859 3349 3881 3332 4315 3353 4319 3353 4323 3353 4328 3353 4358 3332 4527 3353 4531 3353 4536 3353 4592 3323 4592 3297 4583 3241 3642 3215 3638 3215 3404 3241 2597 3219 2593 3219 2476 3241 2281 3219 2276 3219 2272 3219 2268 3219 2237 3237 2242 3306"/>
+                        </Shape>
+                        <String CONTENT="dress. The carvings are practically bilaterally sym-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l21" HPOS="2242" VPOS="3336" WIDTH="2341" HEIGHT="113" BASELINE="2242 3423 4583 3423" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2242 3423 2242 3449 4583 3449 4583 3423 4583 3358 4518 3336 4514 3336 4510 3336 4505 3336 4445 3358 4358 3336 4354 3336 4349 3336 4345 3336 4284 3358 3612 3336 3608 3336 3603 3336 3599 3336 3599 3340 3582 3358 3534 3336 3530 3336 3525 3336 3413 3358 3360 3336 3356 3336 3352 3336 3200 3358 3148 3336 3144 3336 3139 3336 3135 3336 3066 3358 3001 3336 2996 3336 2992 3336 2866 3358 2740 3336 2736 3336 2641 3358 2619 3340 2619 3336 2615 3336 2610 3336 2463 3336 2458 3336 2242 3358 2242 3423"/>
+                        </Shape>
+                        <String CONTENT="metrical. The feather head-dress may be clearly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l22" HPOS="2237" VPOS="3444" WIDTH="2351" HEIGHT="139" BASELINE="2242 3531 4588 3540" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2242 3531 2237 3557 2307 3583 2311 3583 2315 3583 4583 3566 4588 3540 4588 3470 4540 3449 4536 3449 4531 3449 4527 3449 4462 3470 4397 3449 4393 3449 4388 3449 4384 3449 4332 3470 4263 3449 4258 3449 4254 3449 4250 3449 4184 3470 4115 3449 4111 3449 4106 3449 4102 3449 4046 3470 3725 3449 3720 3449 3308 3466 3269 3444 3265 3444 3261 3444 3256 3444 3252 3444 3161 3470 2961 3470 2940 3449 2940 3444 2935 3444 2931 3444 2927 3444 2922 3444 2862 3466 2784 3444 2779 3444 2775 3444 2771 3444 2766 3444 2740 3462 2719 3444 2714 3444 2710 3444 2706 3444 2701 3444 2697 3444 2667 3466 2567 3444 2563 3444 2558 3444 2554 3444 2523 3466 2242 3466 2242 3531"/>
+                        </Shape>
+                        <String CONTENT="recognized in the smaller club (Fig. 359, a), the beak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l23" HPOS="2233" VPOS="3583" WIDTH="2355" HEIGHT="100" BASELINE="2237 3648 4588 3657" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2237 3648 2233 3674 4579 3683 4588 3657 4588 3592 2237 3583 2237 3648"/>
+                        </Shape>
+                        <String CONTENT="forming a crest over the human face. The eye in this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l24" HPOS="2233" VPOS="3678" WIDTH="2350" HEIGHT="126" BASELINE="2237 3774 4583 3761" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2237 3774 2237 3804 4579 3791 4583 3761 4575 3700 3816 3678 3811 3678 3807 3678 3803 3678 3772 3700 3170 3683 3165 3683 2233 3709 2237 3774"/>
+                        </Shape>
+                        <String CONTENT="crest may belong to the bird from the skin of which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l25" HPOS="2242" VPOS="3826" WIDTH="2346" HEIGHT="95" BASELINE="2242 3886 4588 3886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2242 3886 2242 3921 4588 3921 4588 3886 4588 3826 2242 3826 2242 3886"/>
+                        </Shape>
+                        <String CONTENT="the head-dress is made, or the whole may be a head-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l26" HPOS="2242" VPOS="3943" WIDTH="2346" HEIGHT="91" BASELINE="2242 4003 4588 4003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2242 4003 2242 4034 4588 4034 4588 4003 4588 3943 2242 3943 2242 4003"/>
+                        </Shape>
+                        <String CONTENT="mask. The lips of the human figure are apart, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l27" HPOS="2233" VPOS="4029" WIDTH="2350" HEIGHT="122" BASELINE="2237 4121 4583 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2237 4121 2237 4151 4579 4142 4583 4112 4575 4055 4384 4029 4380 4029 4375 4029 4371 4029 4371 4034 4349 4055 4119 4055 4080 4029 4076 4029 4072 4029 4067 4029 4063 4029 4059 4029 4024 4055 3677 4055 3625 4029 3621 4029 3616 4029 3612 4029 3608 4029 3586 4051 3538 4029 3534 4029 3530 4029 3317 4055 3287 4034 3282 4034 3278 4034 3274 4034 3269 4034 3213 4055 3031 4034 3027 4034 2844 4055 2775 4034 2771 4034 2766 4034 2762 4034 2758 4034 2758 4038 2736 4060 2346 4060 2285 4034 2281 4034 2276 4034 2272 4034 2268 4034 2233 4051 2237 4121"/>
+                        </Shape>
+                        <String CONTENT="the tongue is pushed forward between them. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l28" HPOS="2233" VPOS="4147" WIDTH="2355" HEIGHT="143" BASELINE="2237 4242 4588 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2237 4242 2237 4268 2324 4290 2328 4290 3187 4268 3278 4290 3282 4290 3287 4290 3291 4290 3295 4290 3330 4268 3400 4290 3404 4290 3408 4290 3413 4290 3521 4264 4046 4285 4050 4285 4583 4259 4588 4233 4583 4173 4484 4147 4479 4147 4475 4147 4471 4147 4419 4168 4375 4147 4371 4147 4367 4147 4362 4147 4358 4147 4323 4168 3950 4147 3946 4147 3942 4147 3851 4168 3794 4147 3790 4147 3785 4147 3781 4147 3694 4168 3564 4147 3560 4147 3400 4173 3005 4151 3001 4151 2996 4151 2992 4151 2992 4155 2970 4177 2831 4177 2719 4151 2714 4151 2545 4173 2432 4151 2428 4151 2233 4177 2237 4242"/>
+                        </Shape>
+                        <String CONTENT="specimen shown in Fig. 359 b is the largest of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l29" HPOS="2237" VPOS="4264" WIDTH="2346" HEIGHT="121" BASELINE="2242 4355 4583 4346" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2242 4355 2242 4385 4579 4376 4583 4346 4579 4290 4510 4264 4505 4264 4501 4264 4497 4264 4423 4285 4171 4264 4167 4264 4163 4264 4111 4290 3811 4290 3755 4264 3751 4264 3746 4264 3629 4285 3512 4264 3508 4264 3330 4290 3209 4268 3204 4268 2749 4290 2563 4268 2558 4268 2554 4268 2476 4290 2281 4268 2276 4268 2272 4268 2268 4268 2237 4285 2242 4355"/>
+                        </Shape>
+                        <String CONTENT="three clubs, and retains the lateral curve of the rib."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l30" HPOS="2242" VPOS="4385" WIDTH="2346" HEIGHT="113" BASELINE="2242 4472 4588 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2242 4472 2242 4498 4588 4498 4588 4472 4588 4407 4492 4385 4488 4385 4484 4385 4479 4385 4414 4411 4128 4411 4106 4389 4106 4385 4102 4385 4098 4385 4093 4385 4089 4385 4024 4411 3881 4411 3859 4389 3859 4385 3855 4385 3851 4385 3846 4385 3842 4385 3777 4407 3569 4385 3382 4385 3378 4385 3373 4385 3369 4385 3369 4389 3347 4407 3209 4385 3204 4385 3200 4385 3144 4407 3083 4385 3079 4385 3074 4385 2892 4407 2710 4385 2706 4385 2701 4385 2654 4407 2242 4402 2242 4472"/>
+                        </Shape>
+                        <String CONTENT="The carving, while less intricate than that on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l31" HPOS="2233" VPOS="4493" WIDTH="2346" HEIGHT="126" BASELINE="2237 4589 4579 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2237 4589 2237 4619 4575 4606 4579 4576 4570 4519 4041 4493 4037 4493 4033 4493 4028 4493 4028 4498 4007 4519 3855 4519 3798 4493 3794 4493 3790 4493 3582 4519 3287 4498 3282 4498 3135 4519 3066 4498 3061 4498 3057 4498 3053 4498 3048 4498 3001 4524 2411 4502 2406 4502 2233 4528 2237 4589"/>
+                        </Shape>
+                        <String CONTENT="smaller specimen, is quite as striking. The former"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l32" HPOS="2233" VPOS="4615" WIDTH="2346" HEIGHT="125" BASELINE="2237 4701 4579 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2237 4701 2237 4736 4570 4740 4579 4693 4570 4636 3499 4615 3495 4615 3334 4636 2432 4619 2428 4619 2233 4641 2237 4701"/>
+                        </Shape>
+                        <String CONTENT="specimen shows distinct marks of the handle having"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l33" HPOS="2233" VPOS="4753" WIDTH="2350" HEIGHT="96" BASELINE="2233 4814 4583 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2233 4814 2233 4849 4583 4849 4583 4814 4583 4753 2233 4753 2233 4814"/>
+                        </Shape>
+                        <String CONTENT="been wound with cord. The winding probably served"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l34" HPOS="2229" VPOS="4844" WIDTH="2350" HEIGHT="122" BASELINE="2233 4935 4579 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4570 4875 4562 4862 3543 4844 3538 4844 2229 4870 2233 4935 2233 4966 4575 4957 4579 4927 4570 4866 4570 4875"/>
+                        </Shape>
+                        <String CONTENT="to give a better hold, and ended in a loop by which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l35" HPOS="2233" VPOS="4966" WIDTH="2346" HEIGHT="112" BASELINE="2233 5048 4579 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2233 5048 2233 5078 4579 5078 4579 5048 4579 4983 4544 4966 4540 4966 4536 4966 4531 4966 4410 4987 4345 4966 4341 4966 4336 4966 4332 4966 4280 4987 4223 4966 4219 4966 4215 4966 4063 4987 4041 4970 4041 4966 4037 4966 4033 4966 3885 4966 3881 4966 3681 4987 3625 4966 3621 4966 3616 4966 3456 4987 3339 4966 3334 4966 3330 4966 3326 4966 3295 4987 3148 4966 3144 4966 3139 4966 3135 4966 3135 4970 3113 4992 2602 4992 2463 4966 2458 4966 2341 4987 2294 4966 2289 4966 2285 4966 2281 4966 2233 4987 2233 5048"/>
+                        </Shape>
+                        <String CONTENT="the club was suspended from the wrist.¹ A fourth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l36" HPOS="2233" VPOS="5083" WIDTH="2350" HEIGHT="117" BASELINE="2233 5165 4583 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2233 5165 2233 5200 4583 5200 4583 5165 4583 5104 4527 5083 4523 5083 4518 5083 4514 5083 4471 5104 4436 5083 4432 5083 4427 5083 4423 5083 3725 5104 3668 5083 3664 5083 3660 5083 3655 5083 3651 5083 3616 5104 3564 5083 3560 5083 3556 5083 3456 5104 3378 5083 3373 5083 3369 5083 3365 5083 3360 5083 3360 5087 3339 5109 3183 5109 3031 5083 3027 5083 3022 5083 3018 5083 2996 5104 2948 5083 2944 5083 2940 5083 2432 5104 2294 5083 2289 5083 2285 5083 2233 5104 2233 5165"/>
+                        </Shape>
+                        <String CONTENT="club, not carved, but made of the same material, is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l37" HPOS="2229" VPOS="5195" WIDTH="2354" HEIGHT="117" BASELINE="2233 5286 4583 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2233 5286 2233 5312 4579 5304 4583 5278 4579 5221 4531 5195 4527 5195 4523 5195 4518 5195 4458 5217 3569 5195 3564 5195 3560 5195 3556 5195 3556 5200 3538 5213 3521 5200 3517 5200 3512 5200 3508 5200 3269 5221 2896 5200 2892 5200 2888 5200 2844 5221 2771 5200 2766 5200 2762 5200 2528 5221 2411 5200 2406 5200 2402 5200 2328 5221 2255 5200 2250 5200 2246 5200 2242 5200 2237 5200 2237 5204 2233 5204 2229 5204 2233 5286"/>
+                        </Shape>
+                        <String CONTENT="in the provincial Museum at Victoria. It was col-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l38" HPOS="2229" VPOS="5308" WIDTH="2164" HEIGHT="143" BASELINE="2233 5395 4393 5403" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2233 5395 2229 5425 2285 5447 2289 5447 2294 5447 3261 5429 3352 5451 3356 5451 3360 5451 4388 5429 4393 5403 4388 5338 4236 5312 4232 5312 4102 5334 4059 5312 4054 5312 4050 5312 4046 5312 3972 5334 3937 5312 3933 5312 3929 5312 3924 5312 3920 5312 3842 5334 3764 5312 3759 5312 3755 5312 3226 5330 3178 5308 3174 5308 3170 5308 3165 5308 3122 5330 2892 5308 2888 5308 2788 5330 2736 5308 2732 5308 2727 5308 2723 5308 2632 5330 2493 5308 2489 5308 2484 5308 2480 5308 2445 5334 2302 5334 2281 5312 2281 5308 2276 5308 2272 5308 2268 5308 2263 5308 2233 5321 2233 5395"/>
+                        </Shape>
+                        <String CONTENT="lected at Kamloops, in 1893, by Mr. C. G. King."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l39" HPOS="2445" VPOS="5429" WIDTH="2138" HEIGHT="117" BASELINE="2445 5512 4583 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2445 5512 2445 5546 4583 5546 4583 5512 4583 5455 4310 5455 4289 5434 4289 5429 4284 5429 4280 5429 4276 5429 4271 5429 4228 5451 4210 5434 4210 5429 4206 5429 4202 5429 4197 5429 4193 5429 4137 5455 3946 5455 3924 5434 3924 5429 3920 5429 3916 5429 3911 5429 3907 5429 3846 5451 3820 5429 3816 5429 3811 5429 3807 5429 3803 5429 3720 5451 3569 5429 3564 5429 3452 5451 3321 5429 3317 5429 3313 5429 3235 5451 3152 5429 3148 5429 3144 5429 2992 5451 2896 5429 2892 5429 2888 5429 2883 5429 2818 5451 2792 5429 2788 5429 2784 5429 2779 5429 2775 5429 2680 5451 2445 5442 2445 5512"/>
+                        </Shape>
+                        <String CONTENT="The whole style of carving of these clubs sug-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l40" HPOS="1023" VPOS="5564" WIDTH="3560" HEIGHT="117" BASELINE="1023 5633 4583 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 5633 1023 5681 4583 5663 4583 5633 4579 5564 1023 5568 1023 5633"/>
+                        </Shape>
+                        <String CONTENT="gests imitation of the art of the Coast tribes, from whose territory the material"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l41" HPOS="1019" VPOS="5668" WIDTH="3556" HEIGHT="121" BASELINE="1023 5754 4575 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 5754 1023 5789 4570 5789 4575 5741 4566 5681 1053 5668 1049 5668 1045 5668 1040 5668 1019 5681 1023 5754"/>
+                        </Shape>
+                        <String CONTENT="for the objects came. Bone clubs as narrow as this, or with handles of this type,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l42" HPOS="1023" VPOS="5798" WIDTH="3556" HEIGHT="112" BASELINE="1027 5871 4579 5854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 5871 1027 5897 3686 5910 3690 5910 3694 5910 3790 5889 4579 5889 4579 5854 4570 5798 1023 5798 1027 5871"/>
+                        </Shape>
+                        <String CONTENT="have not been found on the coast. The general style of the carving of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l43" HPOS="1019" VPOS="5915" WIDTH="3556" HEIGHT="104" BASELINE="1023 5984 4575 5975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 5984 1023 6019 4575 6014 4575 5975 4566 5915 1019 5915 1023 5984"/>
+                        </Shape>
+                        <String CONTENT="handles is most closely approached on the southeastern part of Vancouver Island,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l44" HPOS="1019" VPOS="6032" WIDTH="2363" HEIGHT="164" BASELINE="1023 6097 3382 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 6097 1023 6196 3378 6192 3382 6088 3369 6032 1019 6032 1023 6097"/>
+                        </Shape>
+                        <String CONTENT="but there the carving usually represents a bird’s head."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-026_l45" HPOS="2406" VPOS="6170" WIDTH="668" HEIGHT="96" BASELINE="2406 6222 3074 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2406 6222 2406 6266 3074 6266 3074 6222 3074 6170 2406 6170 2406 6222"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part IV, p. 263."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

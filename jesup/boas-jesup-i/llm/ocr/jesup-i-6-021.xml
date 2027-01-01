@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-021.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-021.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-021" HPOS="850" VPOS="1031" WIDTH="3569" HEIGHT="5248"><TextLine ID="mz_6-021_l1" HPOS="1231" VPOS="1031" WIDTH="2819" HEIGHT="100" BASELINE="1231 1096 4050 1096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4007 1048 3963 1048 3920 1048 3877 1044 3833 1044 3790 1044 3746 1044 3703 1044 3660 1044 3616 1040 3573 1040 3530 1040 3486 1040 3443 1040 3400 1040 3356 1035 3313 1035 3269 1035 3226 1035 3183 1035 3139 1035 3096 1031 3053 1031 3009 1031 2966 1031 2922 1031 2879 1031 1231 1031 1231 1096 1231 1131 4050 1131 4050 1096 4050 1048 4007 1048"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l2" HPOS="4219" VPOS="1053" WIDTH="178" HEIGHT="78" BASELINE="4219 1105 4397 1105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4393 1053 4349 1053 4306 1053 4263 1053 4219 1053 4219 1105 4219 1131 4397 1131 4397 1105 4393 1053 4393 1053"/>
+                        </Shape>
+                        <String CONTENT="417"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l3" HPOS="858" VPOS="1265" WIDTH="3561" HEIGHT="121" BASELINE="863 1326 4419 1334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 1326 858 1356 954 1382 958 1382 962 1382 2580 1365 2649 1386 2654 1386 2658 1386 4414 1365 4419 1334 4414 1274 863 1265 863 1326"/>
+                        </Shape>
+                        <String CONTENT="Some pieces of slate with rubbed edges, found at Kamloops, may have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l4" HPOS="854" VPOS="1391" WIDTH="3556" HEIGHT="99" BASELINE="858 1456 4410 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1456 858 1490 4406 1482 4410 1447 4397 1391 854 1395 858 1456"/>
+                        </Shape>
+                        <String CONTENT="served the same purpose; but pieces of sandstone similar to those found at Lyt-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l5" HPOS="863" VPOS="1512" WIDTH="3551" HEIGHT="95" BASELINE="863 1573 4414 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 1573 863 1607 4414 1607 4414 1573 4414 1512 863 1512 863 1573"/>
+                        </Shape>
+                        <String CONTENT="ton were entirely absent. It may be that nephrite implements were not manu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l6" HPOS="854" VPOS="1616" WIDTH="3560" HEIGHT="108" BASELINE="858 1676 4414 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1676 854 1711 4406 1724 4414 1689 4410 1616 858 1616 858 1676"/>
+                        </Shape>
+                        <String CONTENT="factured at any of the places investigated, as is also suggested by the scarcity of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l7" HPOS="854" VPOS="1737" WIDTH="3560" HEIGHT="100" BASELINE="858 1798 4414 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1798 854 1828 4406 1837 4414 1806 4410 1746 858 1737 858 1798"/>
+                        </Shape>
+                        <String CONTENT="cut bowlders, of which a single specimen only was found; and this would account"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l8" HPOS="854" VPOS="1854" WIDTH="3560" HEIGHT="100" BASELINE="858 1915 4414 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1915 854 1945 4406 1954 4414 1923 4410 1854 858 1854 858 1915"/>
+                        </Shape>
+                        <String CONTENT="for the absence of these sandstone cutters. Some of the grooved bowlders found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l9" HPOS="858" VPOS="1980" WIDTH="3556" HEIGHT="100" BASELINE="858 2040 4414 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2040 858 2080 4414 2080 4414 2040 4414 1980 858 1980 858 2040"/>
+                        </Shape>
+                        <String CONTENT="at Lytton have small artificial scratches on them, resembling glacial striæ, such as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l10" HPOS="858" VPOS="2084" WIDTH="2984" HEIGHT="108" BASELINE="863 2140 3842 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 2140 858 2179 3833 2192 3842 2153 3838 2097 863 2084 863 2140"/>
+                        </Shape>
+                        <String CONTENT="would be made by a few large grains of sand under a rubbing-stone."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l11" HPOS="1066" VPOS="2192" WIDTH="3348" HEIGHT="113" BASELINE="1071 2262 4414 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1071 2262 1066 2296 4406 2305 4414 2270 4410 2214 1071 2192 1071 2262"/>
+                        </Shape>
+                        <String CONTENT="The specimens shown in Fig. 349, a and b, have either been battered at one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l12" HPOS="850" VPOS="2322" WIDTH="3560" HEIGHT="104" BASELINE="854 2383 4410 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="854 2383 850 2418 4401 2426 4410 2392 4406 2322 863 2322 854 2383"/>
+                        </Shape>
+                        <String CONTENT="end and afterwards rubbed smooth purposely or by continued use, or one end had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l13" HPOS="858" VPOS="2439" WIDTH="2745" HEIGHT="100" BASELINE="863 2496 3603 2504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 2496 858 2530 3595 2539 3603 2504 3599 2448 863 2439 863 2496"/>
+                        </Shape>
+                        <String CONTENT="never been fully sharpened, leaving part of the fractured sur-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l14" HPOS="854" VPOS="2552" WIDTH="2749" HEIGHT="121" BASELINE="858 2613 3603 2621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2613 854 2643 2341 2673 2346 2673 3599 2652 3603 2621 3599 2561 858 2552 858 2613"/>
+                        </Shape>
+                        <String CONTENT="face unpolished, while the edge itself was much rubbed. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l15" HPOS="854" VPOS="2669" WIDTH="2749" HEIGHT="108" BASELINE="858 2730 3603 2747" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2730 854 2760 3595 2777 3603 2747 3599 2686 858 2669 858 2730"/>
+                        </Shape>
+                        <String CONTENT="specimen shown in Fig. 349 c has been cut across at its upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l16" HPOS="854" VPOS="2790" WIDTH="2754" HEIGHT="96" BASELINE="858 2851 3608 2860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2851 854 2877 3599 2886 3608 2860 3603 2799 858 2790 858 2851"/>
+                        </Shape>
+                        <String CONTENT="end by a groove on each side. The end was broken off at that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l17" HPOS="858" VPOS="2890" WIDTH="2745" HEIGHT="121" BASELINE="863 2977 3603 2968" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 2977 863 3011 3599 2998 3603 2968 3595 2912 2246 2890 2242 2890 2133 2912 975 2894 971 2894 858 2916 863 2977"/>
+                        </Shape>
+                        <String CONTENT="point, and part of the fractured surface was rubbed smooth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l18" HPOS="863" VPOS="3016" WIDTH="2740" HEIGHT="130" BASELINE="867 3081 3603 3094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="867 3081 863 3111 2922 3146 2927 3146 3599 3124 3603 3094 3599 3033 867 3016 867 3081"/>
+                        </Shape>
+                        <String CONTENT="The implement with slanting edge, shown in Fig. 350 a, might"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l19" HPOS="858" VPOS="3124" WIDTH="2745" HEIGHT="117" BASELINE="863 3198 3603 3211" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3198 858 3228 3595 3241 3603 3211 3599 3150 2740 3150 2693 3124 2688 3124 2684 3124 863 3133 863 3198"/>
+                        </Shape>
+                        <String CONTENT="well have served for a knife, even without hafting. Some speci-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l20" HPOS="858" VPOS="3258" WIDTH="2741" HEIGHT="121" BASELINE="863 3319 3599 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3319 858 3340 980 3371 984 3371 1110 3349 1240 3371 1244 3371 1353 3349 1812 3371 1817 3371 1938 3353 1990 3375 1994 3375 1999 3375 2003 3375 2072 3353 2688 3379 2693 3379 2697 3379 2701 3379 2740 3358 2918 3358 2944 3379 2948 3379 2953 3379 2957 3379 2961 3379 3048 3358 3590 3362 3599 3332 3595 3271 863 3258 863 3319"/>
+                        </Shape>
+                        <String CONTENT="mens were much worn by use, handling, or by sand being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l21" HPOS="858" VPOS="3358" WIDTH="2741" HEIGHT="125" BASELINE="863 3427 3599 3444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3427 858 3462 876 3479 876 3483 880 3483 884 3483 889 3483 3595 3475 3599 3444 3595 3388 863 3358 863 3427"/>
+                        </Shape>
+                        <String CONTENT="blown against them. Several have one side convex, the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l22" HPOS="858" VPOS="3470" WIDTH="195" HEIGHT="122" BASELINE="858 3553 1053 3553" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 3553 858 3592 1053 3592 1053 3553 1053 3496 893 3470 889 3470 884 3470 880 3470 858 3483 858 3553"/>
+                        </Shape>
+                        <String CONTENT="flat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l23" HPOS="1058" VPOS="3613" WIDTH="3343" HEIGHT="100" BASELINE="1058 3674 4401 3674" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1058 3674 1058 3713 4401 3713 4401 3674 4401 3613 1058 3613 1058 3674"/>
+                        </Shape>
+                        <String CONTENT="A few fragments of siliceous sandstone rubbed on the flat sides were found,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l24" HPOS="854" VPOS="3717" WIDTH="3543" HEIGHT="113" BASELINE="858 3778 4397 3795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 3778 854 3813 4388 3830 4397 3795 4393 3735 858 3717 858 3778"/>
+                        </Shape>
+                        <String CONTENT="which probably served as rough whetstones and for grinding implements into shape."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l25" HPOS="1053" VPOS="3830" WIDTH="3344" HEIGHT="113" BASELINE="1058 3899 4397 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1058 3899 1053 3934 4388 3943 4397 3908 4393 3847 1058 3830 1058 3899"/>
+                        </Shape>
+                        <String CONTENT="Whetstones, some of them similar to those found at Lytton, were frequently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l26" HPOS="850" VPOS="3956" WIDTH="3551" HEIGHT="104" BASELINE="854 4012 4401 4025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="854 4012 850 4047 4393 4060 4401 4025 4397 3969 863 3956 854 4012"/>
+                        </Shape>
+                        <String CONTENT="obtained on the surface and in graves. Sometimes several were found in a single"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l27" HPOS="854" VPOS="4055" WIDTH="3547" HEIGHT="148" BASELINE="854 4147 4401 4138" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="854 4147 854 4186 1765 4177 1830 4199 1834 4199 1838 4199 1843 4199 1847 4199 1877 4177 1903 4199 1908 4199 1912 4199 1916 4203 2311 4203 2311 4199 2428 4177 2597 4199 2602 4199 3426 4173 3530 4194 3534 4199 4263 4199 4263 4194 4397 4168 4401 4138 4393 4081 4193 4055 4189 4055 4184 4055 4180 4055 4150 4081 3864 4081 3785 4055 3781 4055 3777 4055 3556 4077 3465 4055 3460 4055 3456 4055 3452 4055 3447 4055 3417 4081 2814 4081 2766 4055 2762 4055 2758 4055 2619 4081 2497 4060 2493 4060 2489 4060 2419 4081 2276 4060 2272 4060 2268 4060 2263 4060 2233 4086 1990 4086 1799 4060 1795 4060 1791 4060 1786 4060 1756 4081 1474 4060 1470 4060 1465 4060 1409 4081 1227 4060 1222 4060 1218 4060 1214 4060 1183 4081 958 4064 954 4064 871 4081 854 4147"/>
+                        </Shape>
+                        <String CONTENT="grave. One of these (Fig. 351, a) is flat, and a groove runs diagonally across it, as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l28" HPOS="850" VPOS="4186" WIDTH="3551" HEIGHT="112" BASELINE="854 4246 4401 4259" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="854 4246 850 4285 4393 4298 4401 4259 4397 4199 880 4186 854 4246"/>
+                        </Shape>
+                        <String CONTENT="if it had been used to sharpen a chisel-like object. Another one (Fig. 351, b) has"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l29" HPOS="2038" VPOS="4303" WIDTH="2363" HEIGHT="112" BASELINE="2042 4385 4401 4372" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2042 4385 2042 4415 4397 4402 4401 4372 4393 4316 2094 4303 2090 4303 2085 4303 2038 4320 2042 4385"/>
+                        </Shape>
+                        <String CONTENT="also deep scratches. It is nearly square in cross-sec-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l30" HPOS="2051" VPOS="4411" WIDTH="2350" HEIGHT="121" BASELINE="2051 4493 4401 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2051 4493 2051 4532 4401 4532 4401 4493 4401 4433 3816 4411 3811 4411 3807 4411 3729 4433 3664 4411 3660 4411 3655 4411 3651 4411 3647 4411 3647 4415 3629 4433 3586 4411 3582 4411 3577 4411 3573 4411 3569 4411 3569 4415 3547 4437 3304 4437 3126 4411 3122 4411 3118 4411 3113 4411 3113 4415 3092 4437 2814 4437 2766 4411 2762 4411 2758 4411 2567 4433 2545 4415 2545 4411 2541 4411 2536 4411 2372 4411 2367 4411 2363 4411 2359 4411 2359 4415 2337 4437 2177 4437 2107 4411 2103 4411 2098 4411 2094 4411 2051 4433 2051 4493"/>
+                        </Shape>
+                        <String CONTENT="tion. Still another one (Fig. 351, c) is of fine-grained"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l31" HPOS="2038" VPOS="4528" WIDTH="2359" HEIGHT="121" BASELINE="2042 4615 4397 4602" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2042 4615 2042 4649 4393 4636 4397 4602 4388 4545 2849 4528 2844 4528 2840 4528 2836 4528 2805 4550 2133 4532 2129 4532 2125 4532 2038 4554 2042 4615"/>
+                        </Shape>
+                        <String CONTENT="schist rubbed on the edge, somewhat as are the grit-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l32" HPOS="2038" VPOS="4662" WIDTH="2363" HEIGHT="109" BASELINE="2042 4727 4401 4719" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2038 4714 2042 4727 2042 4771 4397 4762 4401 4719 4388 4662 2055 4667 2038 4714"/>
+                        </Shape>
+                        <String CONTENT="stones used for cutting serpentine and nephrite; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l33" HPOS="3452" VPOS="4758" WIDTH="941" HEIGHT="134" BASELINE="3456 4849 4393 4836" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3456 4849 3456 4870 3660 4892 3664 4892 3668 4892 3725 4870 3751 4892 3755 4892 3759 4892 3764 4892 3768 4892 3772 4892 3803 4870 4388 4870 4393 4836 4384 4779 4276 4758 4271 4758 3452 4784 3456 4849"/>
+                        </Shape>
+                        <String CONTENT="it is concave in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l34" HPOS="3452" VPOS="4879" WIDTH="945" HEIGHT="121" BASELINE="3456 4961 4397 4948" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3456 4961 3456 5000 4393 4983 4397 4948 4388 4892 3512 4879 3508 4879 3504 4879 3452 4896 3456 4961"/>
+                        </Shape>
+                        <String CONTENT="places, as if rubbed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l35" HPOS="3452" VPOS="5009" WIDTH="949" HEIGHT="113" BASELINE="3456 5070 4401 5078" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3456 5070 3452 5104 3473 5122 3478 5122 3482 5122 3486 5122 4397 5100 4401 5078 4397 5018 3456 5009 3456 5070"/>
+                        </Shape>
+                        <String CONTENT="upon rather than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l36" HPOS="3456" VPOS="5109" WIDTH="945" HEIGHT="138" BASELINE="3456 5195 4401 5195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3456 5195 3456 5226 3803 5226 3825 5243 3825 5247 3829 5247 3833 5247 3838 5247 4401 5221 4401 5195 4401 5135 4085 5109 4080 5109 3976 5130 3898 5109 3894 5109 3890 5109 3790 5130 3725 5109 3720 5109 3716 5109 3712 5109 3707 5109 3707 5113 3690 5130 3647 5109 3642 5109 3638 5109 3634 5109 3629 5109 3629 5113 3608 5135 3456 5135 3456 5195"/>
+                        </Shape>
+                        <String CONTENT="used in ploughing a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l37" HPOS="3452" VPOS="5226" WIDTH="941" HEIGHT="130" BASELINE="3456 5312 4393 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3456 5312 3456 5351 4189 5356 4193 5356 4197 5356 4250 5334 4284 5356 4289 5356 4293 5356 4297 5356 4302 5356 4393 5330 4393 5304 4380 5226 3452 5252 3456 5312"/>
+                        </Shape>
+                        <String CONTENT="groove. Many of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l38" HPOS="3447" VPOS="5360" WIDTH="950" HEIGHT="108" BASELINE="3452 5425 4397 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3452 5425 3452 5451 4362 5468 4367 5468 4371 5468 4375 5468 4375 5464 4397 5442 4397 5416 4384 5360 3447 5364 3452 5425"/>
+                        </Shape>
+                        <String CONTENT="these whetstones"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l39" HPOS="3452" VPOS="5477" WIDTH="949" HEIGHT="117" BASELINE="3456 5542 4401 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3456 5542 3456 5568 3920 5594 3924 5594 3929 5594 4054 5564 4189 5590 4193 5590 4397 5559 4401 5533 4388 5477 3452 5481 3456 5542"/>
+                        </Shape>
+                        <String CONTENT="were simple, finger-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l40" HPOS="3456" VPOS="5594" WIDTH="945" HEIGHT="100" BASELINE="3456 5655 4401 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3456 5655 3456 5694 4401 5694 4401 5655 4401 5594 3456 5594 3456 5655"/>
+                        </Shape>
+                        <String CONTENT="shaped pieces of slate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l41" HPOS="3456" VPOS="5711" WIDTH="945" HEIGHT="100" BASELINE="3456 5772 4401 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3456 5772 3456 5811 4401 5811 4401 5772 4401 5711 3456 5711 3456 5772"/>
+                        </Shape>
+                        <String CONTENT="or fine-grained schist"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l42" HPOS="3443" VPOS="5798" WIDTH="893" HEIGHT="125" BASELINE="3447 5893 4336 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3447 5893 3447 5923 4332 5915 4336 5884 4328 5819 3989 5798 3985 5798 3981 5798 3976 5798 3937 5819 3556 5802 3551 5802 3443 5824 3447 5893"/>
+                        </Shape>
+                        <String CONTENT="rubbed on all sides."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l43" HPOS="1049" VPOS="5928" WIDTH="3348" HEIGHT="112" BASELINE="1053 5993 4397 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1053 5993 1049 6027 4388 6040 4397 6006 4397 5932 1053 5928 1053 5993"/>
+                        </Shape>
+                        <String CONTENT="The frequent presence of beaver-teeth, not made into dice, in the caches and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l44" HPOS="850" VPOS="6062" WIDTH="3543" HEIGHT="147" BASELINE="850 6123 4393 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="850 6123 850 6209 4393 6209 4393 6123 4393 6062 850 6062 850 6123"/>
+                        </Shape>
+                        <String CONTENT="graves, although they were not cut, as were some found at Lytton,¹ suggests that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-021_l45" HPOS="2233" VPOS="6140" WIDTH="715" HEIGHT="139" BASELINE="2237 6235 2948 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2237 6235 2237 6279 2944 6279 2948 6231 2940 6140 2233 6140 2237 6235"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part III, Fig. 49."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

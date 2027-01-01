@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-123.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-123.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-123" HPOS="559" VPOS="1278" WIDTH="3562" HEIGHT="5321"><TextLine ID="mz_4-123_l2" HPOS="988" VPOS="1278" WIDTH="2678" HEIGHT="104" BASELINE="988 1352 3666 1343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3627 1295 3584 1295 3540 1295 3497 1295 3454 1295 3410 1291 3367 1291 3324 1291 3280 1291 3237 1291 3194 1291 3150 1291 3107 1291 3064 1287 3020 1287 2977 1287 2934 1287 2890 1287 2847 1287 2804 1287 2760 1287 2717 1282 2673 1282 2630 1282 2587 1282 2543 1282 2500 1282 2457 1282 2413 1282 2387 1278 1014 1278 988 1334 988 1352 988 1382 3662 1373 3666 1343 3653 1295 3627 1295"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l1" HPOS="3900" VPOS="1300" WIDTH="191" HEIGHT="91" BASELINE="3904 1347 4091 1339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4073 1300 4030 1300 3987 1300 3943 1300 3900 1300 3904 1347 3904 1369 3991 1391 3995 1391 4000 1391 4091 1365 4091 1339 4086 1334 4073 1300"/>
+                        </Shape>
+                        <String CONTENT="281"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l3" HPOS="754" VPOS="1512" WIDTH="3341" HEIGHT="121" BASELINE="758 1594 4095 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="767 1512 754 1525 758 1594 758 1633 4091 1633 4095 1586 4086 1529 784 1512 780 1512 775 1512 767 1512"/>
+                        </Shape>
+                        <String CONTENT="Swimming was also a favorite amusement. Almost all the men, women,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l4" HPOS="559" VPOS="1625" WIDTH="3545" HEIGHT="121" BASELINE="563 1715 4104 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 1715 563 1746 4099 1737 4104 1707 4095 1646 2773 1625 2769 1625 559 1646 563 1715"/>
+                        </Shape>
+                        <String CONTENT="boys, and girls could swim. Some of them were able to swim across lakes three"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l5" HPOS="563" VPOS="1746" WIDTH="3536" HEIGHT="121" BASELINE="567 1832 4099 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 1832 567 1867 4095 1858 4099 1819 4091 1746 1950 1746 1945 1746 1664 1767 706 1750 702 1750 563 1772 567 1832"/>
+                        </Shape>
+                        <String CONTENT="or four miles wide, and across the widest rivers of the country. Their mode of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l6" HPOS="563" VPOS="1863" WIDTH="3532" HEIGHT="125" BASELINE="567 1954 4095 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 1954 567 1988 4091 1980 4095 1941 4086 1884 2929 1863 2925 1863 2778 1884 1776 1867 1772 1867 1768 1867 1724 1889 680 1871 676 1871 563 1893 567 1954"/>
+                        </Shape>
+                        <String CONTENT="swimming was, as a rule, animal fashion, very few of them using a breast stroke."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l7" HPOS="576" VPOS="1993" WIDTH="3528" HEIGHT="108" BASELINE="576 2067 4104 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2067 576 2101 4104 2101 4104 2067 4104 2006 576 1993 576 2067"/>
+                        </Shape>
+                        <String CONTENT="They turned partly over on their left side, and drew the left arm underneath"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l8" HPOS="567" VPOS="2123" WIDTH="3532" HEIGHT="95" BASELINE="567 2184 4099 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 2184 567 2218 4099 2218 4099 2184 4099 2123 567 2123 567 2184"/>
+                        </Shape>
+                        <String CONTENT="them, at the same time reaching above water and forward with their right."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l9" HPOS="567" VPOS="2227" WIDTH="3537" HEIGHT="108" BASELINE="572 2305 4104 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 2305 572 2335 4099 2331 4104 2296 4091 2227 567 2231 572 2305"/>
+                        </Shape>
+                        <String CONTENT="This was in turn drawn underneath, palms backward, the hand being held"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l10" HPOS="563" VPOS="2331" WIDTH="3545" HEIGHT="126" BASELINE="567 2426 4108 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 2426 567 2457 4104 2444 4108 2413 4099 2353 2934 2331 2929 2331 2925 2331 2921 2331 2895 2353 1937 2335 1932 2335 563 2361 567 2426"/>
+                        </Shape>
+                        <String CONTENT="somewhat cup shape. Then they turned on their right side, raising the left"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l11" HPOS="563" VPOS="2448" WIDTH="3549" HEIGHT="130" BASELINE="567 2543 4112 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 2543 567 2578 4108 2561 4112 2526 4104 2470 3285 2448 3280 2448 3276 2448 3215 2474 563 2474 567 2543"/>
+                        </Shape>
+                        <String CONTENT="hand as they had the right, and so on. The legs were sometimes shoved back-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l12" HPOS="567" VPOS="2578" WIDTH="3541" HEIGHT="117" BASELINE="572 2660 4108 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 2660 572 2695 4104 2686 4108 2652 4099 2587 754 2578 749 2578 567 2600 572 2660"/>
+                        </Shape>
+                        <String CONTENT="wards together, but just as frequently one after the other; while some shoved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l13" HPOS="567" VPOS="2695" WIDTH="3541" HEIGHT="113" BASELINE="572 2777 4108 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 2777 572 2808 4104 2803 4108 2769 4099 2704 676 2695 671 2695 567 2717 572 2777"/>
+                        </Shape>
+                        <String CONTENT="only one leg, the other foot striking the surface of the water. The men and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l14" HPOS="567" VPOS="2812" WIDTH="3541" HEIGHT="117" BASELINE="572 2894 4108 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 2894 572 2929 4104 2925 4108 2886 4099 2821 979 2812 975 2812 567 2834 572 2894"/>
+                        </Shape>
+                        <String CONTENT="women always bathed in different places. During the months of July and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l15" HPOS="567" VPOS="2920" WIDTH="3545" HEIGHT="130" BASELINE="572 3016 4112 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 3016 572 3050 4108 3037 4112 3003 4108 2946 4008 2920 4004 2920 4000 2920 3995 2920 3952 2942 3904 2920 3900 2920 3896 2920 3891 2920 3844 2946 3402 2946 3341 2920 3337 2920 3332 2920 3328 2920 3246 2942 3185 2920 3181 2920 3176 2920 3055 2942 2929 2920 2925 2920 2921 2920 2916 2920 2886 2946 2843 2925 2838 2925 2834 2925 2830 2925 2743 2946 2015 2925 2010 2925 1902 2946 1750 2925 1746 2925 1534 2951 1456 2929 1451 2929 1447 2929 918 2951 611 2929 606 2929 602 2929 598 2929 567 2946 572 3016"/>
+                        </Shape>
+                        <String CONTENT="August, many of the Indians still indulge in gambolling in the waters of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l16" HPOS="580" VPOS="3059" WIDTH="789" HEIGHT="108" BASELINE="580 3133 1369 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3133 580 3167 1369 3167 1369 3133 1369 3068 580 3059 580 3133"/>
+                        </Shape>
+                        <String CONTENT="Thompson River."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l17" HPOS="775" VPOS="3176" WIDTH="3337" HEIGHT="126" BASELINE="775 3245 4112 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 3245 775 3276 975 3302 979 3302 983 3302 1057 3280 1473 3302 1477 3302 1785 3280 2049 3302 2054 3302 2348 3280 2418 3302 2422 3302 2426 3302 2431 3302 2496 3280 3129 3302 3133 3302 3241 3280 3445 3302 3449 3302 4108 3276 4112 3245 4108 3185 775 3176 775 3245"/>
+                        </Shape>
+                        <String CONTENT="Many children’s games were played by the smaller boys and girls. “Cat’s-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l18" HPOS="563" VPOS="3276" WIDTH="3549" HEIGHT="121" BASELINE="567 3358 4112 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 3358 563 3388 4104 3397 4112 3366 4108 3306 3627 3280 3623 3280 3419 3302 3324 3280 3319 3280 3315 3280 3311 3280 3241 3302 3185 3280 3181 3280 3176 3280 3020 3302 2968 3280 2964 3280 2960 3280 2955 3280 2886 3302 2795 3280 2791 3280 2786 3280 2782 3280 2778 3280 2747 3306 2431 3306 2279 3276 2275 3276 2270 3276 2192 3297 2067 3276 2062 3276 1906 3297 1794 3276 1789 3276 1633 3297 1451 3276 1447 3276 1300 3302 940 3302 910 3276 905 3276 901 3276 897 3276 892 3276 836 3297 788 3276 784 3276 780 3276 567 3293 567 3358"/>
+                        </Shape>
+                        <String CONTENT="cradle” was one of these (Fig. 270). Strings were fixed on the fingers in different"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l19" HPOS="567" VPOS="3418" WIDTH="3541" HEIGHT="96" BASELINE="572 3488 4108 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 3488 572 3514 4104 3505 4108 3479 4095 3418 567 3423 572 3488"/>
+                        </Shape>
+                        <String CONTENT="ways, so as to present many forms, such as the “beaver,” the “deer,” the “buck-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l20" HPOS="567" VPOS="3540" WIDTH="3537" HEIGHT="95" BASELINE="567 3605 4104 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 3605 567 3635 4099 3635 4104 3605 4099 3540 567 3540 567 3605"/>
+                        </Shape>
+                        <String CONTENT="skin,” the “conical lodge,” the “women’s house,” the “man stealing wood,” etc."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l21" HPOS="576" VPOS="3657" WIDTH="3536" HEIGHT="99" BASELINE="576 3722 4112 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 3722 576 3756 4108 3756 4112 3722 4108 3657 576 3657 576 3722"/>
+                        </Shape>
+                        <String CONTENT="Games of hide-and-seek were often indulged in. Slings were used by the boys"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l22" HPOS="567" VPOS="3769" WIDTH="3541" HEIGHT="109" BASELINE="572 3843 4108 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 3843 572 3878 4104 3873 4108 3830 4095 3769 567 3769 572 3843"/>
+                        </Shape>
+                        <String CONTENT="in just the same manner as among the whites. They were made of Indian-hemp"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l23" HPOS="572" VPOS="3869" WIDTH="3532" HEIGHT="121" BASELINE="576 3960 4104 3951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 3960 576 3990 4099 3986 4104 3951 4095 3891 2340 3869 2335 3869 2331 3869 2275 3891 741 3873 736 3873 572 3895 576 3960"/>
+                        </Shape>
+                        <String CONTENT="cord or of thong, with a piece of buckskin, in which the pebble was placed."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l24" HPOS="580" VPOS="4003" WIDTH="3532" HEIGHT="105" BASELINE="580 4073 4112 4073" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4073 580 4108 4112 4108 4112 4073 4112 4016 580 4003 580 4073"/>
+                        </Shape>
+                        <String CONTENT="They were never used to hit or to kill, but only for throwing to as great a dis-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l25" HPOS="576" VPOS="4134" WIDTH="3536" HEIGHT="95" BASELINE="576 4194 4112 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 4194 576 4229 4108 4229 4112 4194 4108 4134 576 4134 576 4194"/>
+                        </Shape>
+                        <String CONTENT="tance as possible. Tops or whirligigs were used. These were generally made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l26" HPOS="572" VPOS="4251" WIDTH="3545" HEIGHT="95" BASELINE="572 4311 4117 4311" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 4311 572 4346 4117 4346 4117 4311 4117 4251 572 4251 572 4311"/>
+                        </Shape>
+                        <String CONTENT="of a thin circular piece of wood, or more frequently a piece of yellow-pine"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l27" HPOS="576" VPOS="4359" WIDTH="3536" HEIGHT="104" BASELINE="576 4428 4112 4428" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 4428 576 4463 4108 4463 4112 4428 4108 4368 576 4359 576 4428"/>
+                        </Shape>
+                        <String CONTENT="bark, through the centre of which was inserted a pin a fourth to half an inch"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l28" HPOS="576" VPOS="4480" WIDTH="3536" HEIGHT="113" BASELINE="576 4550 4112 4550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 4550 576 4580 4104 4593 4112 4550 4108 4485 576 4480 576 4550"/>
+                        </Shape>
+                        <String CONTENT="in diameter, and about five or six inches long, the circular piece of wood being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l29" HPOS="576" VPOS="4580" WIDTH="3536" HEIGHT="121" BASELINE="576 4667 4112 4667" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 4667 576 4697 4104 4701 4112 4667 4108 4606 3779 4580 3774 4580 3770 4580 3727 4602 3662 4580 3657 4580 3653 4580 3410 4602 3350 4580 3345 4580 3341 4580 3020 4602 2847 4580 2843 4580 2713 4602 2639 4580 2634 4580 2630 4580 2526 4602 2318 4580 2314 4580 2201 4602 2002 4580 1997 4580 1837 4602 1776 4580 1772 4580 1768 4580 1560 4602 1499 4580 1495 4580 1490 4580 1486 4580 1395 4602 1321 4580 1317 4580 1313 4580 1308 4580 1304 4580 1265 4606 944 4606 892 4580 888 4580 884 4580 741 4602 637 4580 632 4580 628 4580 576 4602 576 4667"/>
+                        </Shape>
+                        <String CONTENT="allowed to remain about the middle of the pin. The one who made his top"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l30" HPOS="576" VPOS="4723" WIDTH="3541" HEIGHT="95" BASELINE="576 4784 4117 4784" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 4784 576 4818 4117 4818 4117 4784 4117 4723 576 4723 576 4784"/>
+                        </Shape>
+                        <String CONTENT="spin the longest won. Bull-roarers were made of a circular piece of wood, with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l31" HPOS="572" VPOS="4844" WIDTH="3545" HEIGHT="96" BASELINE="572 4905 4117 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 4905 572 4940 4117 4940 4117 4905 4117 4844 572 4844 572 4905"/>
+                        </Shape>
+                        <String CONTENT="two holes near the centre, through which a string passed. All these games are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l32" HPOS="572" VPOS="4961" WIDTH="1711" HEIGHT="100" BASELINE="572 5022 2283 5022" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 5022 572 5061 2283 5061 2283 5022 2283 4961 572 4961 572 5022"/>
+                        </Shape>
+                        <String CONTENT="occasionally played at the present day."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l33" HPOS="788" VPOS="5057" WIDTH="3333" HEIGHT="117" BASELINE="788 5139 4121 5139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="788 5139 788 5174 4121 5174 4121 5139 4121 5070 788 5057 788 5139"/>
+                        </Shape>
+                        <String CONTENT="Tobogganing was a favorite amusement, and was indulged in by boys and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l34" HPOS="572" VPOS="5165" WIDTH="3549" HEIGHT="139" BASELINE="576 5260 4121 5252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 5260 576 5304 4117 5282 4121 5252 4112 5191 4008 5165 4004 5165 4000 5165 3943 5187 3878 5165 3874 5165 3870 5165 3865 5165 3813 5187 3584 5165 3579 5165 3441 5187 3397 5165 3393 5165 3389 5165 3384 5165 3315 5187 3289 5165 3285 5165 3280 5165 3276 5165 3272 5165 3267 5165 3233 5191 2899 5191 2730 5165 2726 5165 2721 5165 2652 5187 2461 5165 2457 5165 2262 5191 949 5169 944 5169 784 5191 645 5169 641 5169 637 5169 572 5191 576 5260"/>
+                        </Shape>
+                        <String CONTENT="girls until full grown. At the present day little sleds are used; but formerly flat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l35" HPOS="572" VPOS="5286" WIDTH="3545" HEIGHT="122" BASELINE="576 5373 4117 5364" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 5373 576 5408 4112 5403 4117 5364 4108 5308 2361 5286 2357 5286 572 5312 576 5373"/>
+                        </Shape>
+                        <String CONTENT="stones, planks, and pieces of thick birch-bark turned up in front, were used. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l36" HPOS="572" VPOS="5403" WIDTH="3540" HEIGHT="126" BASELINE="576 5494 4112 5486" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 5494 576 5529 4108 5520 4112 5486 4104 5425 2569 5403 2565 5403 2322 5425 1096 5408 1092 5408 572 5429 576 5494"/>
+                        </Shape>
+                        <String CONTENT="very steep places fir-branches tied together at their thick ends served as toboggans."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l37" HPOS="576" VPOS="5533" WIDTH="3545" HEIGHT="113" BASELINE="580 5603 4121 5611" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 5603 576 5637 4112 5646 4121 5611 4117 5551 580 5533 580 5603"/>
+                        </Shape>
+                        <String CONTENT="These latter were sometimes used by men for sliding down mountain-sides when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l38" HPOS="572" VPOS="5663" WIDTH="1170" HEIGHT="100" BASELINE="576 5733 1742 5724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 5733 576 5763 1737 5754 1742 5724 1729 5663 572 5668 576 5733"/>
+                        </Shape>
+                        <String CONTENT="the snow was frozen hard."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l39" HPOS="780" VPOS="5785" WIDTH="3341" HEIGHT="99" BASELINE="780 5845 4121 5845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 5845 780 5884 4121 5884 4121 5845 4121 5785 780 5785 780 5845"/>
+                        </Shape>
+                        <String CONTENT="Snowballing, making snow men, rolling large snowballs, making hobby-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l40" HPOS="576" VPOS="5893" WIDTH="3541" HEIGHT="104" BASELINE="580 5958 4117 5967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 5958 576 5988 4108 5997 4117 5967 4112 5906 580 5893 580 5958"/>
+                        </Shape>
+                        <String CONTENT="horses on which to run races, were all amusements of the boys and girls. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l41" HPOS="576" VPOS="6019" WIDTH="3541" HEIGHT="99" BASELINE="580 6084 4117 6075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6084 580 6118 4112 6110 4117 6075 4108 6019 576 6019 580 6084"/>
+                        </Shape>
+                        <String CONTENT="horses were small poles, which they straddled, and dragged along underneath"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l42" HPOS="576" VPOS="6110" WIDTH="3541" HEIGHT="130" BASELINE="580 6205 4117 6192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6205 580 6240 4112 6227 4117 6192 4112 6136 4013 6110 4008 6110 4004 6110 4000 6110 3956 6131 3930 6110 3926 6110 3922 6110 3917 6110 3913 6110 3870 6131 3753 6110 3748 6110 3532 6131 3484 6110 3480 6110 3475 6110 3471 6110 3467 6110 3432 6131 3389 6110 3384 6110 3380 6110 3376 6110 3371 6110 3341 6136 2934 6136 2899 6114 2895 6114 2890 6114 2886 6114 2882 6114 2808 6136 2717 6114 2713 6114 2708 6114 2704 6114 2656 6136 940 6118 936 6118 931 6118 927 6118 897 6140 628 6118 624 6118 619 6118 615 6118 576 6136 580 6205"/>
+                        </Shape>
+                        <String CONTENT="them. They had miniature tails and manes made of grass; and the ends of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l43" HPOS="576" VPOS="6231" WIDTH="3541" HEIGHT="134" BASELINE="580 6326 4117 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6326 580 6365 4112 6348 4117 6313 4108 6253 2942 6231 2938 6231 2934 6231 2886 6253 693 6240 689 6240 576 6261 580 6326"/>
+                        </Shape>
+                        <String CONTENT="poles were bent down, or carved rudely in imitation of horses’ heads. They ran"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l44" HPOS="580" VPOS="6357" WIDTH="2709" HEIGHT="121" BASELINE="585 6439 3289 6435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 6439 585 6474 3280 6478 3289 6435 3280 6378 996 6357 992 6357 580 6378 585 6439"/>
+                        </Shape>
+                        <String CONTENT="races on their pole steeds, whipping them as they went along."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-123_l45" HPOS="780" VPOS="6469" WIDTH="3337" HEIGHT="130" BASELINE="784 6547 4117 6560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 6547 780 6586 4108 6599 4117 6560 4112 6495 3007 6469 3003 6469 784 6478 784 6547"/>
+                        </Shape>
+                        <String CONTENT="Indian children made, and often do yet, figures of birds, people, canoes, etc.,"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

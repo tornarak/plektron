@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-1-026.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-1-026.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+                <TextBlock ID="text_1-026" HPOS="893" VPOS="1081" WIDTH="3547" HEIGHT="4515"><TextLine ID="mz_1-026_l1" HPOS="1089" VPOS="1081" WIDTH="3351" HEIGHT="137" BASELINE="1093 1163 4440 1171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4420 1159 4381 1092 4369 1092 4342 1092 4311 1092 4283 1104 4158 1092 4146 1092 4107 1092 4068 1092 4044 1092 4009 1104 3934 1088 3911 1088 3880 1088 3742 1104 3546 1084 3542 1084 3539 1084 3495 1104 3437 1084 3433 1084 3429 1084 3425 1084 3358 1104 2880 1084 2876 1084 2770 1104 2723 1081 2719 1081 2716 1081 2567 1104 2300 1104 2269 1081 2265 1081 2261 1081 2257 1081 2167 1100 2116 1081 2112 1081 2108 1081 2010 1100 1987 1081 1983 1081 1979 1081 1975 1081 1881 1100 1626 1081 1622 1081 1524 1100 1473 1081 1469 1081 1465 1081 1093 1088 1093 1163 1089 1190 2770 1218 2774 1218 4436 1198 4440 1171 4436 1128 4420 1159"/>
+                        </Shape>
+                        <String CONTENT="The following method of transcribing Indian words is used in the pub-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l2" HPOS="893" VPOS="1225" WIDTH="1583" HEIGHT="118" BASELINE="893 1308 2476 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="893 1292 893 1308 893 1343 2476 1343 2476 1308 2476 1249 1924 1225 1920 1225 1916 1225 1912 1225 1912 1229 1892 1249 1720 1249 1642 1225 1638 1225 1634 1225 1528 1245 1391 1225 1387 1225 1383 1225 1379 1225 1379 1229 1359 1249 1175 1249 1105 1225 1101 1225 1097 1225 1093 1225 1015 1245 924 1225 893 1292"/>
+                        </Shape>
+                        <String CONTENT="lications of the Jesup Expedition:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l3" HPOS="1187" VPOS="1500" WIDTH="2116" HEIGHT="105" BASELINE="1187 1554 3303 1554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3280 1504 1187 1500 1187 1554 1191 1605 1234 1586 1316 1605 1320 1605 1324 1605 1328 1605 1371 1586 1438 1605 1442 1605 1446 1605 1450 1605 1501 1586 1583 1605 1587 1605 1591 1605 1595 1605 1642 1586 1732 1605 1736 1605 1740 1605 1787 1586 3272 1605 3276 1605 3280 1605 3284 1605 3303 1586 3303 1554 3303 1551 3280 1504"/>
+                        </Shape>
+                        <String CONTENT="a, e, i, o, u, have their continental sounds (short)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l5" HPOS="950" VPOS="1586" WIDTH="850" HEIGHT="117" BASELINE="950 1656 1800 1656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 1586 1800 1586 1800 1703 950 1703"/>
+                        </Shape>
+                        <String CONTENT="ā, ē, ī, ō, ū,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l4" HPOS="1818" VPOS="1601" WIDTH="549" HEIGHT="83" BASELINE="1822 1652 2367 1648" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1822 1652 1822 1680 2359 1684 2367 1648 2355 1601 1818 1601 1822 1652"/>
+                        </Shape>
+                        <String CONTENT="long vowels."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l7" HPOS="950" VPOS="1695" WIDTH="1545" HEIGHT="102" BASELINE="950 1754 2495 1754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 1695 2495 1695 2495 1797 950 1797"/>
+                        </Shape>
+                        <String CONTENT="ᴀ, ᴇ, ɪ, ᴏ, ᴜ, obscure vowels."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l8" HPOS="1830" VPOS="1789" WIDTH="2418" HEIGHT="94" BASELINE="1834 1848 4248 1856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4221 1852 4189 1793 1834 1789 1834 1848 1830 1876 4240 1883 4248 1856 4244 1813 4221 1852"/>
+                        </Shape>
+                        <String CONTENT="vowels not articulated, but indicated by position of the mouth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l9" HPOS="950" VPOS="1883" WIDTH="1560" HEIGHT="102" BASELINE="950 1954 2510 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 1883 2510 1883 2510 1985 950 1985"/>
+                        </Shape>
+                        <String CONTENT="ä, in German Bär."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l10" HPOS="1230" VPOS="2005" WIDTH="1082" HEIGHT="82" BASELINE="1230 2052 2312 2052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1230 2052 1230 2087 2312 2079 2312 2052 2312 2005 1230 2005 1230 2052"/>
+                        </Shape>
+                        <String CONTENT="aw in law."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l11" HPOS="1250" VPOS="2107" WIDTH="1313" HEIGHT="86" BASELINE="1250 2154 2563 2154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 2154 1258 2193 1277 2173 1332 2193 1336 2193 1340 2193 1344 2193 1348 2193 1379 2173 1434 2193 1438 2193 1442 2193 1446 2193 1450 2193 1481 2173 1536 2193 1540 2193 1544 2193 1548 2193 1552 2193 1583 2173 1638 2193 1642 2193 1646 2193 1650 2193 1653 2193 1681 2173 1736 2193 1740 2193 1744 2193 1747 2193 1751 2193 1783 2173 1842 2193 1845 2193 1849 2193 1853 2193 1857 2193 1881 2177 1896 2189 1896 2193 1900 2193 1904 2193 1908 2193 1912 2193 1947 2173 1975 2193 1979 2193 1983 2193 1987 2193 1990 2193 2065 2173 2092 2193 2096 2193 2100 2193 2104 2193 2563 2177 2563 2154 2563 2107 1250 2107 1250 2154"/>
+                        </Shape>
+                        <String CONTENT="ô, in German voll."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l13" HPOS="950" VPOS="2205" WIDTH="1282" HEIGHT="86" BASELINE="950 2252 2232 2252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 2205 2232 2205 2232 2291 950 2291"/>
+                        </Shape>
+                        <String CONTENT="ê, e in bell."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l14" HPOS="950" VPOS="2275" WIDTH="1270" HEIGHT="114" BASELINE="950 2353 2220 2353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 2275 2220 2275 2220 2389 950 2389"/>
+                        </Shape>
+                        <String CONTENT="î, i in hill."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l17" HPOS="1418" VPOS="2397" WIDTH="2281" HEIGHT="105" BASELINE="1422 2451 3699 2455" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3695 2428 3656 2404 3648 2397 1422 2397 1422 2451 1418 2475 1544 2498 1548 2498 1552 2498 1555 2498 1555 2494 1575 2479 1638 2498 1642 2498 1646 2498 1650 2498 1653 2498 1673 2479 1740 2498 1744 2498 1747 2498 1751 2498 1755 2498 1783 2479 1916 2498 1920 2498 2230 2479 2304 2498 2308 2498 2312 2502 2480 2502 2480 2498 2484 2498 2488 2498 2488 2494 2508 2479 3625 2498 3629 2498 3633 2498 3695 2475 3699 2455 3695 2428 3695 2428"/>
+                        </Shape>
+                        <String CONTENT="separates vowels which do not form diphthongs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l18" HPOS="1113" VPOS="2491" WIDTH="1199" HEIGHT="86" BASELINE="1116 2553 2312 2545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1116 2553 1116 2569 2304 2577 2312 2545 2300 2491 1113 2498 1116 2553"/>
+                        </Shape>
+                        <String CONTENT="ai, i in island."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l19" HPOS="1120" VPOS="2604" WIDTH="1200" HEIGHT="71" BASELINE="1120 2651 2320 2651" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1120 2651 1120 2675 2320 2671 2320 2651 2320 2604 1120 2604 1120 2651"/>
+                        </Shape>
+                        <String CONTENT="au, ow in how."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l20" HPOS="950" VPOS="2682" WIDTH="1493" HEIGHT="118" BASELINE="950 2753 2443 2753" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 2682 2443 2682 2443 2800 950 2800"/>
+                        </Shape>
+                        <String CONTENT="l, as in English."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l21" HPOS="950" VPOS="2780" WIDTH="3245" HEIGHT="122" BASELINE="950 2859 4195 2859" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 2780 4195 2780 4195 2902 950 2902"/>
+                        </Shape>
+                        <String CONTENT="ll, very long, slightly palatized by allowing a greater portion of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l23" HPOS="1963" VPOS="2882" WIDTH="1638" HEIGHT="86" BASELINE="1963 2933 3601 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1963 2933 1963 2957 3597 2968 3601 2933 3601 2882 1963 2882 1963 2933"/>
+                        </Shape>
+                        <String CONTENT="the back of the tongue to touch the palate."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l24" HPOS="1132" VPOS="2972" WIDTH="3049" HEIGHT="90" BASELINE="1136 3039 4181 3027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1136 3039 1136 3062 4181 3055 4181 3027 4173 2972 1132 2972 1136 3039"/>
+                        </Shape>
+                        <String CONTENT="ꞁ, posterior palatal l; the tip of the tongue touches the alveoli"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l25" HPOS="1967" VPOS="3062" WIDTH="2210" HEIGHT="87" BASELINE="1967 3113 4177 3113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4170 3062 1967 3062 1967 3113 1967 3149 4177 3149 4177 3113 4177 3074 4170 3062"/>
+                        </Shape>
+                        <String CONTENT="of the lower jaw, the back of the tongue is pressed against"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l26" HPOS="1967" VPOS="3141" WIDTH="901" HEIGHT="86" BASELINE="1967 3196 2868 3196" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1967 3196 1967 3227 2868 3227 2868 3196 2868 3141 1967 3141 1967 3196"/>
+                        </Shape>
+                        <String CONTENT="the hard palate, sonant."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l27" HPOS="1116" VPOS="3231" WIDTH="2172" HEIGHT="113" BASELINE="1120 3305 3288 3293" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1120 3305 1120 3321 1164 3344 1167 3344 1171 3344 1175 3344 1214 3325 1751 3340 1755 3340 2041 3321 2245 3340 2249 3340 2253 3340 2257 3340 2257 3337 2277 3321 2559 3337 2563 3337 2567 3337 2649 3317 2739 3337 2743 3340 2986 3340 2986 3337 2990 3337 2994 3337 2994 3333 3009 3321 3025 3337 3029 3337 3033 3337 3037 3340 3264 3340 3264 3337 3268 3337 3272 3337 3272 3333 3276 3333 3288 3317 3288 3293 3280 3243 1132 3231 1128 3231 1124 3231 1120 3231 1120 3235 1116 3235 1120 3305"/>
+                        </Shape>
+                        <String CONTENT="ʟ, the same, short and exploded (surd)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l28" HPOS="1140" VPOS="3337" WIDTH="1031" HEIGHT="101" BASELINE="1144 3407 2171 3395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 3407 1144 3438 1265 3419 1450 3438 1454 3438 1457 3438 1461 3438 1485 3415 1536 3434 1540 3434 1544 3434 1548 3434 1552 3434 1583 3415 1857 3431 1861 3431 1865 3431 1869 3431 1869 3427 1885 3415 1908 3431 1912 3431 1916 3431 1920 3431 2171 3427 2171 3395 2159 3337 1140 3340 1144 3407"/>
+                        </Shape>
+                        <String CONTENT="q, velar k."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l29" HPOS="1199" VPOS="3434" WIDTH="1074" HEIGHT="106" BASELINE="1203 3501 2273 3493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1203 3501 1203 3513 1305 3513 1336 3536 1340 3536 1344 3536 1348 3536 1352 3536 1410 3513 1438 3536 1442 3536 1446 3536 1450 3536 1454 3536 1508 3513 1532 3536 1532 3540 1536 3540 1540 3540 1544 3540 1548 3540 1552 3540 1583 3513 1634 3536 1638 3536 1642 3536 1646 3536 1650 3536 1685 3513 1736 3536 1740 3536 1744 3536 1747 3536 1751 3536 1783 3509 1838 3536 1842 3536 1845 3536 1849 3536 1853 3536 1877 3517 1900 3536 1904 3536 1908 3536 1912 3540 2171 3540 2171 3536 2175 3536 2179 3536 2179 3532 2198 3517 2261 3536 2273 3493 2261 3434 1199 3450 1203 3501"/>
+                        </Shape>
+                        <String CONTENT="English k."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l30" HPOS="1124" VPOS="3536" WIDTH="1615" HEIGHT="98" BASELINE="1128 3603 2739 3587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1128 3603 1128 3634 2735 3615 2739 3587 2731 3540 1124 3536 1128 3603"/>
+                        </Shape>
+                        <String CONTENT="k˙, palatized k, almost ky."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l31" HPOS="1124" VPOS="3634" WIDTH="2203" HEIGHT="98" BASELINE="1128 3701 3327 3693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1128 3701 1128 3732 3323 3716 3327 3693 3319 3642 1124 3634 1128 3701"/>
+                        </Shape>
+                        <String CONTENT="kx, posterior palatal k, between k and k˙."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l35" HPOS="950" VPOS="3748" WIDTH="1225" HEIGHT="78" BASELINE="950 3799 2175 3799" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 3748 2175 3748 2175 3826 950 3826"/>
+                        </Shape>
+                        <String CONTENT="ᵷ, velar g."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l36" HPOS="1120" VPOS="3822" WIDTH="1576" HEIGHT="122" BASELINE="1124 3912 2696 3893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1124 3912 1124 3944 1461 3924 1747 3940 1751 3940 1755 3940 1759 3940 1759 3936 1763 3936 1775 3920 1892 3944 1896 3944 2672 3936 2676 3936 2680 3936 2680 3932 2684 3932 2696 3916 2696 3893 2688 3842 2359 3822 2355 3822 2351 3822 2347 3822 2316 3846 2049 3826 2045 3826 1881 3854 1120 3854 1124 3912"/>
+                        </Shape>
+                        <String CONTENT="g˙, palatized g, almost gy."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l37" HPOS="1136" VPOS="3940" WIDTH="1525" HEIGHT="98" BASELINE="1140 4006 2661 3991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4006 1140 4038 2657 4018 2661 3991 2653 3944 1136 3940 1140 4006"/>
+                        </Shape>
+                        <String CONTENT="x, ch in German Bach."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l38" HPOS="1136" VPOS="4038" WIDTH="2610" HEIGHT="109" BASELINE="1140 4108 3746 4092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4108 1140 4147 1755 4147 1755 4143 1759 4143 1763 4143 1798 4124 1955 4124 1975 4139 1975 4143 1979 4143 1983 4143 1987 4143 2426 4124 2814 4139 2817 4139 2821 4139 2876 4120 3088 4139 3092 4139 3096 4139 3147 4116 3190 4136 3194 4136 3198 4136 3202 4136 3260 4116 3715 4136 3719 4136 3723 4136 3727 4136 3727 4132 3746 4112 3746 4092 3738 4042 1136 4038 1140 4108"/>
+                        </Shape>
+                        <String CONTENT="x̣, x pronounced at posterior border of hard palate."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l39" HPOS="1116" VPOS="4143" WIDTH="1815" HEIGHT="102" BASELINE="1120 4210 2931 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1120 4210 1120 4230 1822 4222 1842 4237 1842 4241 1845 4241 1849 4241 1853 4245 2022 4245 2022 4241 2241 4218 2324 4237 2328 4237 2331 4237 2335 4237 2339 4237 2359 4218 2433 4237 2437 4237 2441 4237 2445 4237 2449 4237 2473 4218 2492 4233 2496 4233 2500 4233 2504 4233 2927 4230 2931 4194 2919 4143 1116 4151 1120 4210"/>
+                        </Shape>
+                        <String CONTENT="x˙, palatal x as in German ich."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l40" HPOS="1132" VPOS="4226" WIDTH="3022" HEIGHT="117" BASELINE="1136 4316 2081 4296 4154 4300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1136 4316 1136 4343 1305 4324 4146 4335 4154 4300 4150 4245 3151 4226 3147 4226 3045 4249 1132 4249 1136 4316"/>
+                        </Shape>
+                        <String CONTENT="s, c, are evidently the same sound, and might be written s˙ or c˙,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l41" HPOS="1959" VPOS="4308" WIDTH="2214" HEIGHT="98" BASELINE="1963 4382 4173 4374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1963 4382 1963 4406 4170 4398 4173 4374 4166 4324 1979 4308 1975 4308 1971 4308 1967 4308 1967 4312 1963 4312 1959 4312 1963 4382"/>
+                        </Shape>
+                        <String CONTENT="both being palatized; c (English sh) is pronounced with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l42" HPOS="1959" VPOS="4398" WIDTH="2207" HEIGHT="90" BASELINE="1963 4461 4166 4449" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1963 4461 1963 4488 4162 4476 4166 4449 4154 4398 1959 4406 1963 4461"/>
+                        </Shape>
+                        <String CONTENT="open teeth, the tongue almost touching the palate immedi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l43" HPOS="1959" VPOS="4488" WIDTH="2214" HEIGHT="82" BASELINE="1959 4539 4173 4539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1959 4539 1959 4570 4173 4570 4173 4539 4173 4488 1959 4488 1959 4539"/>
+                        </Shape>
+                        <String CONTENT="ately behind the alveoli; s is modified in the same manner."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l44" HPOS="1218" VPOS="4586" WIDTH="1208" HEIGHT="78" BASELINE="1222 4641 2426 4633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4641 1222 4653 2418 4664 2426 4633 2414 4586 1218 4590 1222 4641"/>
+                        </Shape>
+                        <String CONTENT="th as in thick."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l45" HPOS="1422" VPOS="4739" WIDTH="2759" HEIGHT="129" BASELINE="1426 4829 4181 4813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4166 4794 4158 4754 4107 4739 4103 4739 4099 4739 3637 4758 3492 4739 3488 4739 3350 4762 2120 4747 2116 4747 2112 4747 2108 4747 2108 4750 2085 4770 2010 4750 2006 4750 2002 4750 1998 4750 1994 4750 1971 4774 1422 4774 1426 4829 1426 4852 2398 4868 2402 4868 2935 4844 3170 4864 3174 4864 3343 4844 3374 4864 3378 4864 3382 4864 3386 4864 4177 4841 4181 4813 4177 4762 4166 4758 4166 4794"/>
+                        </Shape>
+                        <String CONTENT="as in English, but surd and sonant are difficult to distinguish."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l46" HPOS="950" VPOS="4699" WIDTH="440" HEIGHT="239" BASELINE="950 4907 1390 4907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 4699 1390 4699 1390 4938 950 4938"/>
+                        </Shape>
+                        <String CONTENT="d, t, b, p, g, k,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l48" HPOS="1234" VPOS="4958" WIDTH="24" HEIGHT="86" BASELINE="1234 5005 1258 5005" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1234 5005 1238 5044 1258 5036 1258 5005 1258 4958 1234 4958 1234 5005"/>
+                        </Shape>
+                        <String CONTENT=""/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l47" HPOS="1309" VPOS="4935" WIDTH="1246" HEIGHT="109" BASELINE="1312 5005 2555 4985" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 5005 1312 5025 1336 5044 1340 5044 1344 5044 1348 5044 1352 5044 1410 5017 1442 5044 1446 5044 1450 5044 1454 5044 1457 5044 1512 5017 1544 5044 1548 5044 1552 5044 1555 5044 1559 5044 1563 5044 1563 5040 1591 5009 1873 5009 1924 5040 1928 5040 1932 5040 1936 5040 1940 5040 1994 5017 2049 5040 2053 5040 2057 5040 2061 5040 2065 5040 2100 5017 2120 5032 2120 5036 2124 5036 2128 5036 2132 5036 2555 5009 2555 4985 2543 4935 1309 4950 1312 5005"/>
+                        </Shape>
+                        <String CONTENT="as in English."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l49" HPOS="950" VPOS="5048" WIDTH="1360" HEIGHT="90" BASELINE="950 5103 2310 5103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="950 5048 2310 5048 2310 5138 950 5138"/>
+                        </Shape>
+                        <String CONTENT="y, as in year."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l50" HPOS="1128" VPOS="5185" WIDTH="1309" HEIGHT="165" BASELINE="1128 5283 2437 5283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1128 5283 1128 5322 1175 5346 1179 5346 1183 5350 1328 5350 1328 5346 1332 5346 1336 5346 1336 5342 1383 5299 1438 5326 1442 5326 1446 5326 1450 5326 1454 5326 1485 5299 1536 5322 1540 5322 1544 5322 1548 5322 1610 5299 1638 5322 1638 5326 1642 5326 1646 5326 1650 5326 1653 5326 1657 5326 1689 5299 1744 5326 1747 5326 1751 5326 1755 5326 1759 5326 1791 5299 1916 5326 1920 5326 1924 5326 1998 5303 2077 5322 2081 5322 2085 5322 2088 5322 2092 5322 2092 5318 2116 5299 2257 5342 2261 5342 2265 5342 2410 5326 2414 5326 2418 5326 2418 5322 2437 5303 2437 5283 2437 5232 2371 5201 2367 5201 2363 5201 2233 5228 2143 5201 2139 5201 2135 5201 2132 5201 2128 5201 2088 5232 2034 5201 2030 5201 2026 5201 2022 5201 2018 5201 2018 5205 1987 5236 1371 5236 1324 5189 1324 5185 1320 5185 1316 5185 1128 5185 1128 5283"/>
+                        </Shape>
+                        <String CONTENT="w, m, n, as in English."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l51" HPOS="1258" VPOS="5385" WIDTH="2183" HEIGHT="121" BASELINE="1261 5467 3441 5455" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3421 5401 2712 5385 2708 5385 2704 5385 2661 5405 2014 5389 2010 5389 1258 5412 1261 5467 1261 5487 1614 5487 1642 5506 1646 5506 1650 5506 1653 5506 1657 5506 1720 5487 1744 5506 1747 5506 1751 5506 1755 5506 1759 5506 1822 5487 1842 5506 1845 5506 1849 5506 1853 5506 1857 5506 1861 5506 1892 5487 1963 5506 1967 5506 1971 5506 2273 5483 2621 5502 2625 5502 2629 5502 2633 5502 2633 5499 2649 5483 2684 5502 2688 5502 2692 5502 2872 5479 2955 5499 2959 5499 2962 5499 2966 5499 2970 5499 2990 5483 3006 5495 3006 5499 3009 5499 3013 5499 3017 5502 3437 5502 3441 5455 3437 5452 3421 5401"/>
+                        </Shape>
+                        <String CONTENT="designates increased stress of articulation."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-026_l52" HPOS="1136" VPOS="5487" WIDTH="2085" HEIGHT="109" BASELINE="1140 5577 3221 5553" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5577 1140 5596 3217 5589 3221 5553 3213 5506 2923 5487 2919 5487 2798 5510 1136 5510 1140 5577"/>
+                        </Shape>
+                        <String CONTENT="ᵋ, is a very deep laryngeal intonation."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

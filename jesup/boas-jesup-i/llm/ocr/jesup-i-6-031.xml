@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-031.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-031.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-031" HPOS="854" VPOS="1035" WIDTH="3569" HEIGHT="5248"><TextLine ID="mz_6-031_l2" HPOS="1218" VPOS="1040" WIDTH="2828" HEIGHT="108" BASELINE="1222 1113 4046 1105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 1113 1222 1148 4041 1139 4046 1105 4033 1040 1218 1044 1222 1113"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l1" HPOS="4197" VPOS="1035" WIDTH="204" HEIGHT="130" BASELINE="4206 1113 4401 1100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4206 1113 4206 1139 4263 1165 4267 1165 4271 1165 4371 1157 4375 1157 4380 1157 4380 1152 4384 1152 4401 1126 4401 1100 4388 1035 4197 1044 4206 1113"/>
+                        </Shape>
+                        <String CONTENT="427"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l3" HPOS="854" VPOS="1282" WIDTH="3556" HEIGHT="109" BASELINE="858 1352 4410 1343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="897 1295 854 1300 858 1352 858 1391 4406 1382 4410 1343 4397 1282 919 1287 897 1295"/>
+                        </Shape>
+                        <String CONTENT="may have served as nose-ornaments, to be inserted horizontally through a hole in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l4" HPOS="854" VPOS="1399" WIDTH="789" HEIGHT="104" BASELINE="858 1464 1643 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1464 854 1495 1634 1503 1643 1473 1639 1408 858 1399 858 1464"/>
+                        </Shape>
+                        <String CONTENT="the nasal septum."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l5" HPOS="1053" VPOS="1490" WIDTH="3357" HEIGHT="135" BASELINE="1058 1594 4410 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1058 1594 1058 1625 4406 1607 4410 1577 4401 1516 3820 1490 3816 1490 3651 1512 3586 1490 3582 1490 3577 1490 3573 1490 3569 1490 3534 1516 3365 1495 3360 1495 3135 1516 3066 1495 3061 1495 3057 1495 2732 1521 2701 1499 2697 1499 2693 1499 2688 1499 2684 1499 2610 1521 2536 1499 2532 1499 2528 1499 2393 1521 2285 1499 2281 1499 2103 1521 1053 1521 1058 1594"/>
+                        </Shape>
+                        <String CONTENT="Fig. 371 shows the use of the rolls of copper in combination with dentalium"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l6" HPOS="854" VPOS="1616" WIDTH="3556" HEIGHT="121" BASELINE="858 1698 4410 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1698 858 1737 4410 1724 4410 1685 4401 1616 2155 1616 2151 1616 2025 1638 906 1620 902 1620 897 1620 854 1638 858 1698"/>
+                        </Shape>
+                        <String CONTENT="shells for necklaces. These beads are strung on strings made of fibre, some of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l7" HPOS="858" VPOS="1737" WIDTH="1952" HEIGHT="130" BASELINE="858 1819 2810 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1819 858 1845 1157 1845 1183 1867 1188 1867 1192 1867 1196 1867 1327 1845 1392 1867 1396 1867 1400 1867 2810 1841 2810 1819 2810 1754 2120 1737 2116 1737 1968 1759 1912 1737 1908 1737 1903 1737 1717 1759 1665 1737 1660 1737 1656 1737 1652 1737 1647 1737 1647 1741 1626 1759 1487 1737 1483 1737 1136 1759 1114 1741 1114 1737 1110 1737 1105 1737 941 1737 936 1737 932 1737 858 1759 858 1819"/>
+                        </Shape>
+                        <String CONTENT="which are twisted to the right. A small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l8" HPOS="854" VPOS="1850" WIDTH="1951" HEIGHT="121" BASELINE="858 1936 2805 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1936 858 1971 2801 1958 2805 1923 2797 1867 1504 1850 1500 1850 1305 1871 876 1854 871 1854 867 1854 863 1854 863 1858 858 1858 854 1858 858 1936"/>
+                        </Shape>
+                        <String CONTENT="fragment of this ornament shows dentalium"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l9" HPOS="854" VPOS="1984" WIDTH="1960" HEIGHT="113" BASELINE="858 2040 2814 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2040 854 2080 880 2097 884 2097 889 2097 893 2097 2810 2080 2814 2049 2810 1993 858 1984 858 2040"/>
+                        </Shape>
+                        <String CONTENT="shells arranged on small cords twisted to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l10" HPOS="854" VPOS="2080" WIDTH="1960" HEIGHT="134" BASELINE="858 2166 2814 2158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2166 858 2197 2766 2214 2771 2214 2775 2214 2779 2214 2814 2188 2814 2158 2805 2106 2207 2080 2203 2080 2042 2101 1994 2080 1990 2080 1986 2080 1821 2106 1066 2084 1062 2084 1058 2084 1014 2106 906 2084 902 2084 897 2084 893 2084 854 2101 858 2166"/>
+                        </Shape>
+                        <String CONTENT="the left. There is a cord at right angles to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l11" HPOS="854" VPOS="2197" WIDTH="1964" HEIGHT="121" BASELINE="858 2288 2818 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2288 858 2318 2814 2309 2818 2279 2810 2223 2619 2197 2615 2197 2610 2197 2606 2197 2576 2223 2406 2223 2359 2197 2354 2197 2350 2197 2120 2218 2068 2197 2064 2197 2059 2197 2055 2197 2051 2197 2051 2201 2029 2218 1088 2201 1084 2201 1079 2201 1014 2223 906 2201 902 2201 897 2201 893 2201 854 2218 858 2288"/>
+                        </Shape>
+                        <String CONTENT="the shells which serves to keep the strings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l12" HPOS="854" VPOS="2314" WIDTH="1960" HEIGHT="125" BASELINE="858 2409 2814 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2409 858 2439 2810 2426 2814 2396 2805 2335 2155 2314 2151 2314 2146 2314 2090 2335 1643 2318 1639 2318 854 2344 858 2409"/>
+                        </Shape>
+                        <String CONTENT="apart. This specimen is probably a portion"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l13" HPOS="858" VPOS="2431" WIDTH="1956" HEIGHT="117" BASELINE="863 2517 2814 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 2517 863 2548 2810 2539 2814 2509 2805 2452 1860 2431 1856 2431 1695 2452 932 2435 928 2435 923 2435 858 2457 863 2517"/>
+                        </Shape>
+                        <String CONTENT="of a large breast-shield, the rest of which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l14" HPOS="858" VPOS="2569" WIDTH="1956" HEIGHT="100" BASELINE="858 2634 2814 2634" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2634 858 2669 2814 2669 2814 2634 2814 2574 858 2569 858 2634"/>
+                        </Shape>
+                        <String CONTENT="had fallen to pieces. Numerous dentalium"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l15" HPOS="858" VPOS="2669" WIDTH="1960" HEIGHT="113" BASELINE="863 2751 2818 2743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 2751 863 2782 2814 2773 2818 2743 2810 2686 906 2669 902 2669 897 2669 858 2686 863 2751"/>
+                        </Shape>
+                        <String CONTENT="shells found in the same grave were prob-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l16" HPOS="858" VPOS="2777" WIDTH="3552" HEIGHT="130" BASELINE="863 2868 4410 2860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4371 2803 4367 2799 2814 2777 2810 2777 2506 2782 2502 2782 2497 2782 2476 2803 2450 2782 2445 2782 2441 2782 2437 2782 2432 2782 2367 2803 2263 2782 2259 2782 2255 2782 2250 2782 2220 2808 1678 2808 1435 2782 1431 2782 1426 2782 1379 2808 1075 2808 919 2782 915 2782 910 2782 858 2803 863 2868 863 2899 4401 2907 4410 2860 4401 2812 4371 2803"/>
+                        </Shape>
+                        <String CONTENT="ably parts of this ornament. Such breast-shields are frequently seen among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l17" HPOS="858" VPOS="2894" WIDTH="3552" HEIGHT="122" BASELINE="863 2981 4410 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 2981 863 3016 4406 3007 4410 2972 4401 2916 2636 2894 2632 2894 2628 2894 2623 2894 2584 2916 910 2899 906 2899 902 2899 858 2916 863 2981"/>
+                        </Shape>
+                        <String CONTENT="the present Indians of the North Pacific coast. In the graves at the large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l18" HPOS="858" VPOS="3011" WIDTH="3556" HEIGHT="122" BASELINE="863 3102 4414 3094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3102 863 3133 4410 3124 4414 3094 4406 3037 4302 3011 4297 3011 4293 3011 4250 3033 4054 3011 4050 3011 4046 3011 4002 3033 3937 3011 3933 3011 3929 3011 3755 3033 3664 3011 3660 3011 3655 3011 3651 3011 3603 3033 3465 3011 3460 3011 3456 3011 3391 3037 3096 3037 3061 3011 3057 3011 3053 3011 3048 3011 2849 3033 2662 3011 2658 3011 2654 3011 2563 3033 2393 3016 2389 3016 2385 3016 2380 3016 2350 3042 1886 3042 1838 3016 1834 3016 1830 3016 858 3029 863 3102"/>
+                        </Shape>
+                        <String CONTENT="burial-place at Kamloops some dentalium shells were found which bear in-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l19" HPOS="858" VPOS="3124" WIDTH="3561" HEIGHT="147" BASELINE="863 3219 4419 3206" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3219 863 3250 1348 3271 1353 3271 1483 3250 2146 3267 2151 3267 2155 3267 2216 3245 2875 3245 3226 3267 3230 3267 3235 3267 3295 3241 3677 3263 3681 3263 4414 3237 4419 3206 4414 3150 4332 3124 4328 3124 4323 3124 4319 3124 4271 3146 3647 3124 3642 3124 3517 3146 3386 3124 3382 3124 3217 3150 2476 3128 2471 3128 2467 3128 2463 3128 2428 3154 2168 3154 2046 3128 2042 3128 2038 3128 2033 3128 1990 3154 1951 3133 1947 3133 1942 3133 1938 3133 1877 3154 1578 3133 1574 3133 1452 3154 923 3133 919 3133 915 3133 858 3154 863 3219"/>
+                        </Shape>
+                        <String CONTENT="cised designs. These designs are shown in Fig. 379. The objects were prob-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l20" HPOS="863" VPOS="3271" WIDTH="3556" HEIGHT="95" BASELINE="863 3332 4419 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3332 863 3366 4419 3366 4419 3332 4419 3271 863 3271 863 3332"/>
+                        </Shape>
+                        <String CONTENT="ably nose-ornaments, ear-pendants, or parts of ornaments similar to that last"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l21" HPOS="858" VPOS="3379" WIDTH="521" HEIGHT="104" BASELINE="863 3444 1379 3453" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3444 858 3475 1370 3483 1379 3453 1374 3388 863 3379 863 3444"/>
+                        </Shape>
+                        <String CONTENT="mentioned."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l22" HPOS="1071" VPOS="3492" WIDTH="3348" HEIGHT="113" BASELINE="1071 3561 4419 3561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1071 3561 1071 3605 4419 3605 4419 3561 4419 3501 1071 3492 1071 3561"/>
+                        </Shape>
+                        <String CONTENT="Besides simple shell beads made from sections of dentalium shells cut from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l23" HPOS="858" VPOS="3592" WIDTH="3561" HEIGHT="125" BASELINE="863 3683 4419 3674" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3683 863 3717 4414 3709 4419 3674 4410 3613 2671 3592 2667 3592 2554 3613 928 3596 923 3596 919 3596 858 3613 863 3683"/>
+                        </Shape>
+                        <String CONTENT="about a thirty-second of an inch to an eighth of an inch in length, there were also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l24" HPOS="858" VPOS="3709" WIDTH="3561" HEIGHT="125" BASELINE="863 3795 4419 3787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3795 863 3834 4414 3826 4419 3787 4410 3730 2641 3709 2636 3709 2510 3730 884 3713 880 3713 876 3713 871 3713 871 3717 858 3726 863 3795"/>
+                        </Shape>
+                        <String CONTENT="found on the surface of the large burial-place at Kamloops perforated disks or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l25" HPOS="858" VPOS="3830" WIDTH="3561" HEIGHT="117" BASELINE="863 3917 4419 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 3917 863 3947 4414 3938 4419 3908 4410 3847 915 3830 910 3830 906 3830 858 3847 863 3917"/>
+                        </Shape>
+                        <String CONTENT="short cylinders of shell described as approximately an eighth of an inch in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l26" HPOS="867" VPOS="3960" WIDTH="3552" HEIGHT="104" BASELINE="867 4029 4419 4029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="867 4029 867 4064 4419 4064 4419 4029 4414 3960 867 3964 867 4029"/>
+                        </Shape>
+                        <String CONTENT="diameter, a thirty-second of an inch thick or long, with a bore a thirty-second"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l27" HPOS="863" VPOS="4073" WIDTH="3551" HEIGHT="104" BASELINE="867 4138 4414 4151" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="867 4138 863 4164 4406 4177 4414 4151 4410 4086 867 4073 867 4138"/>
+                        </Shape>
+                        <String CONTENT="of an inch in diameter. These are drilled from each side in the usual manner,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l28" HPOS="867" VPOS="4190" WIDTH="3552" HEIGHT="104" BASELINE="867 4259 4419 4259" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="867 4259 867 4294 4419 4294 4419 4259 4414 4190 867 4199 867 4259"/>
+                        </Shape>
+                        <String CONTENT="tapering towards the centre. There are also beads similar to these, but of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l29" HPOS="867" VPOS="4320" WIDTH="3556" HEIGHT="95" BASELINE="867 4381 4423 4381" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="867 4381 867 4415 4423 4415 4423 4381 4423 4320 867 4320 867 4381"/>
+                        </Shape>
+                        <String CONTENT="about twice the diameter, and with a much less tapering perforation. From the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l30" HPOS="871" VPOS="4437" WIDTH="3552" HEIGHT="95" BASELINE="871 4493 4423 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="871 4493 871 4532 4423 4532 4423 4493 4423 4437 871 4437 871 4493"/>
+                        </Shape>
+                        <String CONTENT="surface of the Government Hill a number of beads were secured, each made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l31" HPOS="867" VPOS="4550" WIDTH="3556" HEIGHT="99" BASELINE="867 4610 4423 4610" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="867 4610 867 4649 4423 4649 4423 4610 4423 4550 867 4550 867 4610"/>
+                        </Shape>
+                        <String CONTENT="of a basal ring of a barnacle. The ends and edges had been rubbed to give"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l32" HPOS="1960" VPOS="4649" WIDTH="2459" HEIGHT="113" BASELINE="1964 4732 4419 4719" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1964 4732 1964 4762 4414 4749 4419 4719 4410 4662 1994 4649 1990 4649 1986 4649 1981 4649 1960 4662 1964 4732"/>
+                        </Shape>
+                        <String CONTENT="the beads a somewhat symmetrical form. No beads"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l33" HPOS="1964" VPOS="4753" WIDTH="1535" HEIGHT="126" BASELINE="1968 4836 3499 4844" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1968 4836 1964 4870 3491 4879 3499 4844 3499 4779 3465 4758 3460 4758 3456 4758 3452 4758 3447 4758 3395 4779 3252 4758 3248 4758 3243 4758 3187 4784 2948 4784 2909 4758 2905 4758 2901 4758 2896 4758 2667 4775 2632 4753 2628 4753 2623 4753 2619 4753 2615 4753 2528 4775 2471 4753 2467 4753 2463 4753 2458 4753 2372 4775 2341 4753 2337 4753 2333 4753 2328 4753 2324 4753 2320 4753 2285 4775 2164 4753 2159 4753 1968 4771 1968 4836"/>
+                        </Shape>
+                        <String CONTENT="made of olivella shells were found."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l34" HPOS="2177" VPOS="4866" WIDTH="2242" HEIGHT="139" BASELINE="2181 4953 4419 4966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2181 4953 2177 4983 2233 5005 2237 5005 2242 5005 4414 4992 4419 4966 4419 4901 4297 4875 4293 4875 4289 4875 4219 4896 3846 4875 3842 4875 3681 4896 3621 4870 3616 4870 3612 4870 3608 4870 3560 4896 3265 4896 3226 4870 3222 4870 3217 4870 3213 4870 2801 4888 2775 4866 2771 4866 2766 4866 2762 4866 2758 4866 2710 4888 2463 4866 2458 4866 2454 4866 2450 4866 2424 4888 2181 4883 2181 4953"/>
+                        </Shape>
+                        <String CONTENT="The object shown in Fig. 372 a is made of fluorite,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l35" HPOS="1964" VPOS="4992" WIDTH="2455" HEIGHT="121" BASELINE="1968 5078 4419 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1968 5078 1968 5113 4414 5104 4419 5070 4410 5013 3391 4992 3386 4992 3161 5018 1964 5018 1968 5078"/>
+                        </Shape>
+                        <String CONTENT="has an almond shape with one side flat, while over the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l36" HPOS="1968" VPOS="5135" WIDTH="2455" HEIGHT="91" BASELINE="1968 5191 4423 5191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1968 5191 1968 5226 4423 5226 4423 5191 4423 5135 1968 5135 1968 5191"/>
+                        </Shape>
+                        <String CONTENT="curved upper side a groove is cut not far above the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l37" HPOS="1968" VPOS="5221" WIDTH="2455" HEIGHT="139" BASELINE="1973 5304 4423 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1973 5304 1968 5334 2020 5356 2025 5356 2029 5356 3187 5338 3209 5356 3209 5360 3213 5360 3217 5360 3222 5360 4419 5338 4423 5312 4419 5252 4050 5252 3994 5226 3989 5226 3985 5226 3595 5247 3547 5226 3543 5226 3538 5226 3534 5226 3486 5247 3443 5226 3439 5226 3434 5226 3430 5226 3426 5226 3400 5252 3200 5252 3109 5221 3105 5221 3100 5221 2975 5247 2797 5247 2766 5221 2762 5221 2758 5221 2753 5221 2619 5243 2502 5221 2497 5221 2493 5221 2432 5243 2233 5221 2229 5221 1973 5239 1973 5304"/>
+                        </Shape>
+                        <String CONTENT="middle of the object. Fig. 372 b shows another stone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l38" HPOS="1968" VPOS="5369" WIDTH="2451" HEIGHT="91" BASELINE="1968 5425 4419 5425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1968 5425 1968 5460 4419 5460 4419 5425 4419 5369 1968 5369 1968 5425"/>
+                        </Shape>
+                        <String CONTENT="object. It is well worked on all surfaces, and apparently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l39" HPOS="1968" VPOS="5486" WIDTH="2451" HEIGHT="95" BASELINE="1968 5546 4419 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1968 5546 1968 5581 4419 5581 4419 5546 4419 5486 1968 5486 1968 5546"/>
+                        </Shape>
+                        <String CONTENT="polished by use. A perforation, as usual tapering from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l40" HPOS="1968" VPOS="5598" WIDTH="2455" HEIGHT="96" BASELINE="1968 5659 4423 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1968 5659 1968 5694 4423 5694 4423 5659 4423 5598 1968 5598 1968 5659"/>
+                        </Shape>
+                        <String CONTENT="each end towards the middle, extends through it from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l41" HPOS="1964" VPOS="5707" WIDTH="2459" HEIGHT="121" BASELINE="1968 5767 4423 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1968 5767 1964 5802 1986 5819 1990 5819 1994 5819 1999 5824 2151 5824 2151 5819 2155 5819 2159 5819 2159 5815 2177 5798 2224 5819 2229 5819 2233 5819 2237 5819 2311 5798 2359 5819 2363 5819 2367 5824 2545 5824 2545 5819 2550 5819 2554 5819 2554 5815 2576 5798 3087 5819 3092 5819 3096 5819 3139 5798 3191 5824 3196 5824 3200 5824 3204 5824 3209 5824 3243 5802 3282 5824 3287 5824 3291 5828 3439 5828 3439 5824 3443 5824 3447 5824 3447 5819 3465 5802 3521 5824 3525 5824 3530 5824 3668 5802 3712 5824 3716 5824 3720 5824 4419 5798 4423 5776 4419 5715 1968 5707 1968 5767"/>
+                        </Shape>
+                        <String CONTENT="side to side. The base is flat, and the ends rather"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l42" HPOS="867" VPOS="5811" WIDTH="3556" HEIGHT="117" BASELINE="871 5893 4423 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="871 5893 871 5928 4419 5919 4423 5884 4414 5828 919 5811 915 5811 910 5811 867 5828 871 5893"/>
+                        </Shape>
+                        <String CONTENT="sharp. The entire object is square in cross-section, except that the upper corners"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l43" HPOS="876" VPOS="5949" WIDTH="3547" HEIGHT="96" BASELINE="876 6010 4423 6010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="876 6010 876 6045 4423 6045 4423 6010 4423 5949 876 5949 876 6010"/>
+                        </Shape>
+                        <String CONTENT="are rounded and their edges notched. It suggests at once the bird-shaped stones"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l44" HPOS="871" VPOS="6032" WIDTH="3548" HEIGHT="125" BASELINE="876 6118 4419 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="876 6118 871 6149 4410 6157 4419 6127 4414 6062 3534 6036 3530 6036 3525 6036 3521 6036 3491 6062 3087 6062 3040 6036 3035 6036 3031 6036 2896 6058 2823 6036 2818 6036 2814 6036 2810 6036 2758 6058 2710 6036 2706 6036 2701 6036 2697 6036 2649 6058 2550 6032 2545 6032 2541 6032 2441 6053 2372 6032 2367 6032 2363 6032 2359 6032 2285 6053 2242 6032 2237 6032 2233 6032 2020 6053 1860 6032 1856 6032 876 6049 876 6118"/>
+                        </Shape>
+                        <String CONTENT="of the Mississippi Valley, which Cushing believed were used in the head-dress."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-031_l45" HPOS="876" VPOS="6170" WIDTH="3534" HEIGHT="113" BASELINE="880 6235 4410 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="880 6235 876 6270 4401 6283 4410 6244 4406 6179 880 6170 880 6235"/>
+                        </Shape>
+                        <String CONTENT="According to information obtained by Mr. Teit from Indians at Spences Bridge,"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

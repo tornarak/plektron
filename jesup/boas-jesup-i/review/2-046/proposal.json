@@ -1,0 +1,385 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "66"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "to see you.” Then Isyūˊyōt went down the mountain and settled on the",
+      "native": "Isyūˊyōt",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304",
+      "second": {
+        "32": {
+          "read": "Isyūˊyōt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "north side of Bella Coola River, at the foot of Mount Sqtsʟ, where he built",
+      "native": "Sqtsʟ",
+      "resolved": "ʟ = U+029F"
+    },
+    "4": {
+      "text": "a house. He was the first to finish his canoe, and started to go to Nūˊʟ!ᴇl.",
+      "native": "Nūˊʟ!ᴇl",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ʟ = U+029F | ᴇ = U+1D07",
+      "second": {
+        "94": {
+          "read": "to Nūˊʟ!ᴇl.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Nūˊʟ!ᴇl": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "5": {
+      "text": "He came to Snuqʟîˊtq, a small river on North Bentinck Arm, where he",
+      "native": "Snuqʟîˊtq",
+      "resolved": "ʟ = U+029F | î = i+U+0302 | ˊ = U+02CA",
+      "meaning": {
+        "Snuqʟîˊtq": "a small river on North Bentinck Arm"
+      },
+      "second": {
+        "24": {
+          "read": "Snuqʟîˊtq, a",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "erected a post. He went on, and came to Qʼaˊnuk, which is opposite to",
+      "native": "Qʼaˊnuk",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "63": {
+          "read": "to Qʼaˊnuk,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Snuqʟîˊtq. He went on, and came to Snōskᵘ!ʟ, Sxwaxuēˊlk˙, Stsqoaˊsma,",
+      "native": "Snuqʟîˊtq Snōskᵘ!ʟ Sxwaxuēˊlk˙ Stsqoaˊsma",
+      "resolved": "ʟ = U+029F | î = i+U+0302 | ˊ = U+02CA | ō = o+U+0304 | ᵘ = U+1D58 | ē = e+U+0304 | ˙ = U+02D9",
+      "second": {
+        "7": {
+          "read": "Snuqʟîˊtq.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "57": {
+          "read": "Snōskᵘ!ʟ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "23": {
+          "read": "He went on,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "44": {
+          "read": "came to",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "Sxwaxuēˊlk˙, Stsqoaˊsma,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Aˊnuʟxum, K˙āˊpʼai, and Tsʼēˊxōts. In all these places he erected posts.",
+      "native": "Aˊnuʟxum K˙āˊpʼai Tsʼēˊxōts",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9 | ā = a+U+0304 | ʼ = U+02BC | ē = e+U+0304 | ō = o+U+0304",
+      "second": {
+        "13": {
+          "read": "Aˊnuʟxum, K˙āˊpʼai,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "40": {
+          "read": "Tsʼēˊxōts.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "K˙āˊpʼai": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "9": {
+      "text": "Then he saw his brother, who was sitting on a log, wrapped in his blanket."
+    },
+    "10": {
+      "text": "First he thought that he was an eagle, but soon he recognized him. He"
+    },
+    "11": {
+      "text": "thought, “Didn’t he assume human shape? Did he retain the shape of an"
+    },
+    "12": {
+      "text": "eagle, which he had in heaven?” Xēˊmtsiwa was looking at the river all",
+      "native": "Xēˊmtsiwa",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "52": {
+          "read": "Xēˊmtsiwa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "the time. When Isyūˊyōt reached him, he said, “Didn’t you assume the",
+      "native": "Isyūˊyōt",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304",
+      "second": {
+        "28": {
+          "read": "Isyūˊyōt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "shape of a man??” His brother replied, “No, I could not do so, because",
+      "second": {
+        "58": {
+          "read": "“No,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "this place is too dangerous. I brought down the olachen, but it cannot go"
+    },
+    "16": {
+      "text": "up this river.” Isyūˊyōt retorted, “I have taken possession of a great many",
+      "native": "Isyūˊyōt",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304"
+    },
+    "17": {
+      "text": "places. I erected posts wherever I went.” Then Xēˊmtsiwa said, “That is",
+      "native": "Xēˊmtsiwa",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "72": {
+          "read": "Xēˊmtsiwa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "not right. You ought to take possession of one place only, of the one where"
+    },
+    "19": {
+      "text": "you built your first house. Now look at my country.” Then Isyūˊyōt",
+      "native": "Isyūˊyōt",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304",
+      "second": {
+        "93": {
+          "read": "Isyūˊyōt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "saw that the river was disappearing under the mountain Suwaˊk˙x˙, that it",
+      "native": "Suwaˊk˙x˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+    },
+    "21": {
+      "text": "was impossible to ascend it in canoes, and that no fish was in the river."
+    },
+    "22": {
+      "text": "Then Isyūˊyōt said, “Let us call some people, in order to make this country",
+      "native": "Isyūˊyōt",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304"
+    },
+    "23": {
+      "text": "inhabitable.” Then both arose, and considered what to do."
+    },
+    "24": {
+      "text": "At this time Noak˙īˊla, with his brother Tsʼaˊkʼus and his sister",
+      "native": "Noak˙īˊla Tsʼaˊkʼus",
+      "resolved": "˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "second": {
+        "28": {
+          "read": "Noak˙īˊla,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "Tsʼaˊkʼus",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Noak˙īˊla": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "25": {
+      "text": "Sʟʼax˙ʟʼaxtaˊaʟ, came down from heaven. They came out of the hole in",
+      "native": "Sʟʼax˙ʟʼaxtaˊaʟ",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "12": {
+          "read": "Sʟʼax˙ʟʼaxtaˊaʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "heaven, and intended to descend the river to Nūˊʟ!ᴇl; but Noak˙īˊla found",
+      "native": "Nūˊʟ!ᴇl Noak˙īˊla",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ʟ = U+029F | ᴇ = U+1D07 | ˙ = U+02D9 | ī = i+U+0304",
+      "second": {
+        "67": {
+          "read": "Nūˊʟ!ᴇl;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "that the river was exceedingly dangerous, and they did not know how to"
+    },
+    "28": {
+      "text": "proceed. Then he called Masmasalāˊnix. He wanted him to make a canoe.",
+      "native": "Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "29": {
+      "text": "Masmasalāˊnix came down to his assistance, and made a canoe, which",
+      "native": "Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "30": {
+      "text": "he called “Qoaqoāˊusalōʟ.” When they reached the place named Aˊsk˙lta,",
+      "native": "Qoaqoāˊusalōʟ Aˊsk˙lta",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ʟ = U+029F | ˙ = U+02D9",
+      "doubt": {
+        "Qoaqoāˊusalōʟ": "the low dot after q may be a speck or stray mark, not ˙"
+      },
+      "second": {
+        "25": {
+          "read": "“Qoaqoāˊusalōʟ.”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "26": {
+          "read": "“Qoaqoāˊusalōʟ.”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "Aˊsk˙lta,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "Noak˙īˊla’s brother and sister landed. They became the ancestors of the",
+      "native": "Noak˙īˊla’s",
+      "resolved": "˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "8": {
+          "read": "Noak˙īˊla’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "tribe of that place. Noak˙īˊla himself proceeded down the river, and came",
+      "native": "Noak˙īˊla",
+      "resolved": "˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA"
+    },
+    "33": {
+      "text": "to the place where it disappeared under the mountain Suwaˊk˙x˙. Then he",
+      "native": "Suwaˊk˙x˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+    },
+    "34": {
+      "text": "asked Masmasalāˊnix to break the mountain, in order to open a way for the",
+      "native": "Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "35": {
+      "text": "river. The brothers Masmasalāˊnix tried to split the mountain by means of",
+      "native": "Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "36": {
+      "text": "wedges, but they were unable to do so. Then Noak˙īˊla called the hauhau.",
+      "native": "Noak˙īˊla hauhau",
+      "resolved": "˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "95": {
+          "read": "hauhau.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "hauhau": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "37": {
+      "text": "It came, and pecked the mountain with its beak, intending to break it, but"
+    },
+    "38": {
+      "text": "it did not succeed. Then he called the xtsaltsalōˊsᴇm, which is also called",
+      "native": "xtsaltsalōˊsᴇm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "meaning": {
+        "xtsaltsalōˊsᴇm": "a snake which lives on the mountains"
+      },
+      "second": {
+        "62": {
+          "read": "xtsaltsalōˊsᴇm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "sīˊsiuʟ,¹ a snake which lives on the mountains. It crawled about on the",
+      "native": "sīˊsiuʟ",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "meaning": {
+        "sīˊsiuʟ": "a snake which lives on the mountains"
+      },
+      "second": {
+        "6": {
+          "read": "sīˊsiuʟ,¹ a",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "mountain Suwaˊk˙x˙; and where it crawled the mountain split in two, making",
+      "native": "Suwaˊk˙x˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+    },
+    "41": {
+      "text": "¹ The sīˊsiuʟ is described as similar to a fish. It has only one head; while among the Kwakiutl it is",
+      "native": "sīˊsiuʟ",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "9": {
+          "read": "¹ The sīˊsiuʟ is",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "represented as having one head at each end, and one in the middle. The Bella Coola say that when first seen it"
+    },
+    "43": {
+      "text": "is very small, but becomes larger and larger when being looked at (see also pp. 28, 44).",
+      "as_printed": {
+        "very": "the e is worn and looks like c; the scan reads very"
+      },
+      "second": {
+        "5": {
+          "read": "is very",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

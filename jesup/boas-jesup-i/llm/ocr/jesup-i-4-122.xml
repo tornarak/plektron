@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-122.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-122.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-122" HPOS="1174" VPOS="1464" WIDTH="3571" HEIGHT="5339"><TextLine ID="mz_4-122_l1" HPOS="1187" VPOS="1464" WIDTH="273" HEIGHT="126" BASELINE="1187 1547 1460 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1547 1187 1568 1343 1590 1347 1590 1460 1564 1460 1547 1460 1495 1252 1464 1248 1464 1243 1464 1187 1490 1187 1547"/>
+                        </Shape>
+                        <String CONTENT="280"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l2" HPOS="1564" VPOS="1486" WIDTH="2661" HEIGHT="104" BASELINE="1564 1555 4225 1555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4208 1521 4177 1486 1564 1486 1564 1555 1564 1590 4225 1590 4225 1555 4216 1538 4208 1521"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l3" HPOS="1174" VPOS="1707" WIDTH="3554" HEIGHT="125" BASELINE="1178 1798 4728 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 1798 1178 1832 4723 1824 4728 1789 4719 1728 3098 1707 3094 1707 2929 1728 1343 1711 1339 1711 1174 1733 1178 1798"/>
+                        </Shape>
+                        <String CONTENT="to the wishes of the archers, generally from forty to a hundred yards. In another"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l4" HPOS="1178" VPOS="1832" WIDTH="3545" HEIGHT="130" BASELINE="1183 1923 4723 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1923 1183 1962 4719 1936 4723 1906 4715 1850 2968 1832 2964 1832 2960 1832 2955 1832 2955 1837 2934 1854 2093 1837 2088 1837 1178 1863 1183 1923"/>
+                        </Shape>
+                        <String CONTENT="game one man shot his arrow as far as he could, the others trying to shoot as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l5" HPOS="1178" VPOS="1954" WIDTH="3541" HEIGHT="117" BASELINE="1183 2036 4719 2023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2036 1183 2071 4715 2062 4719 2023 4710 1954 1434 1954 1430 1954 1178 1975 1183 2036"/>
+                        </Shape>
+                        <String CONTENT="near to it as possible. The one who shot nearest then tried to fire as far beyond"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l6" HPOS="1178" VPOS="2071" WIDTH="3545" HEIGHT="117" BASELINE="1183 2153 4723 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2153 1183 2188 4719 2175 4723 2140 4715 2075 1230 2071 1226 2071 1222 2071 1178 2088 1183 2153"/>
+                        </Shape>
+                        <String CONTENT="the first arrow as possible, and the game was repeated. The man that could"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l7" HPOS="1178" VPOS="2188" WIDTH="3550" HEIGHT="117" BASELINE="1183 2270 4728 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2270 1183 2305 4723 2296 4728 2262 4719 2205 1235 2188 1230 2188 1226 2188 1178 2205 1183 2270"/>
+                        </Shape>
+                        <String CONTENT="shoot the farthest and truest generally won. A large open space with rather soft"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l8" HPOS="1178" VPOS="2322" WIDTH="1665" HEIGHT="104" BASELINE="1183 2392 2843 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2392 1183 2426 2838 2418 2843 2383 2830 2322 1178 2327 1183 2392"/>
+                        </Shape>
+                        <String CONTENT="ground was best suited for this game."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l9" HPOS="1395" VPOS="2418" WIDTH="3333" HEIGHT="121" BASELINE="1395 2504 4728 2504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2504 1395 2539 4728 2539 4728 2504 4728 2444 4390 2444 4364 2418 4359 2418 4355 2418 4351 2418 4346 2418 4281 2439 4247 2418 4242 2418 4238 2418 4234 2418 4229 2418 4173 2439 3887 2418 3883 2418 3748 2439 3692 2418 3688 2418 3683 2418 3679 2418 3614 2439 3562 2418 3558 2418 3553 2418 3423 2444 3185 2444 3146 2418 3142 2418 3137 2418 3133 2418 3129 2418 3077 2439 3042 2418 3038 2418 3033 2418 2830 2418 2825 2418 2821 2418 2817 2418 2791 2444 2526 2444 2496 2418 2491 2418 2487 2418 2483 2418 2478 2418 2418 2444 2201 2444 2175 2418 2171 2418 2166 2418 2162 2418 2158 2418 2110 2444 1841 2444 1807 2418 1802 2418 1798 2418 1794 2418 1789 2418 1716 2439 1664 2418 1659 2418 1655 2418 1651 2418 1594 2439 1512 2418 1508 2418 1503 2418 1395 2431 1395 2504"/>
+                        </Shape>
+                        <String CONTENT="The Indians used to gather at a bluff close to Nicola River, and about ten"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l10" HPOS="1178" VPOS="2535" WIDTH="3554" HEIGHT="125" BASELINE="1183 2630 4732 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2630 1183 2660 4728 2647 4732 2617 4723 2556 3549 2535 3545 2535 3540 2535 3536 2535 3510 2556 2496 2539 2491 2539 2331 2561 1347 2543 1343 2543 1178 2565 1183 2630"/>
+                        </Shape>
+                        <String CONTENT="or twelve miles from Spences Bridge. Here they tried to shoot their arrows over"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l11" HPOS="1183" VPOS="2660" WIDTH="3545" HEIGHT="117" BASELINE="1187 2743 4728 2734" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2743 1187 2777 4723 2769 4728 2734 4719 2678 1226 2660 1222 2660 1217 2660 1213 2660 1183 2673 1187 2743"/>
+                        </Shape>
+                        <String CONTENT="the top of the bluff, and passers-by did the same. Only the strongest shooters"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l12" HPOS="1183" VPOS="2786" WIDTH="1438" HEIGHT="108" BASELINE="1187 2851 2621 2860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2851 1183 2886 2613 2894 2621 2860 2613 2786 1187 2786 1187 2851"/>
+                        </Shape>
+                        <String CONTENT="could shoot easily over the bluff."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l13" HPOS="1391" VPOS="2890" WIDTH="3341" HEIGHT="130" BASELINE="1395 2981 4732 2968" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2981 1395 3020 4728 3007 4732 2968 4723 2912 3714 2890 3709 2890 3705 2890 3610 2912 2752 2894 2747 2894 1391 2916 1395 2981"/>
+                        </Shape>
+                        <String CONTENT="Shooting-games are no longer in vogue, although a few of the young men"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l14" HPOS="1178" VPOS="3033" WIDTH="1821" HEIGHT="100" BASELINE="1183 3102 2999 3094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3102 1183 3133 2994 3124 2999 3094 2986 3033 1178 3037 1183 3102"/>
+                        </Shape>
+                        <String CONTENT="compete at rifle-shooting once in a while."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l15" HPOS="1386" VPOS="3133" WIDTH="3346" HEIGHT="117" BASELINE="1391 3219 4732 3211" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3219 1391 3250 4728 3241 4732 3211 4723 3150 1412 3133 1408 3133 1404 3133 1399 3133 1399 3137 1386 3146 1391 3219"/>
+                        </Shape>
+                        <String CONTENT="Foot-races were frequently run, and bets made on the result. The best run-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l16" HPOS="1183" VPOS="3254" WIDTH="3549" HEIGHT="121" BASELINE="1187 3340 4732 3323" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3340 1187 3375 4728 3358 4732 3323 4723 3267 2071 3254 2067 3254 2062 3254 2058 3254 2023 3276 1430 3258 1425 3258 1183 3280 1187 3340"/>
+                        </Shape>
+                        <String CONTENT="ners travelled long distances to meet each other. Sometimes celebrated Okana-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l17" HPOS="1187" VPOS="3371" WIDTH="3545" HEIGHT="130" BASELINE="1191 3457 4732 3440" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 3457 1191 3501 4728 3475 4732 3440 4723 3384 2075 3371 2071 3371 1187 3397 1191 3457"/>
+                        </Shape>
+                        <String CONTENT="gon, Shuswap, and Thompson runners competed with one another. The largest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l18" HPOS="1183" VPOS="3483" WIDTH="3553" HEIGHT="122" BASELINE="1187 3570 4736 3561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3570 1187 3605 4732 3596 4736 3561 4728 3505 2977 3483 2973 3483 2968 3483 2921 3509 1183 3509 1187 3570"/>
+                        </Shape>
+                        <String CONTENT="bets were made on races between champions. It is said that when the Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l19" HPOS="1187" VPOS="3622" WIDTH="3549" HEIGHT="104" BASELINE="1191 3691 4736 3678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 3691 1191 3726 4732 3713 4736 3678 4723 3622 1187 3631 1191 3691"/>
+                        </Shape>
+                        <String CONTENT="were numerous, and almost all the men in constant training, there were some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l20" HPOS="1183" VPOS="3726" WIDTH="3553" HEIGHT="117" BASELINE="1187 3808 4736 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3808 1187 3843 4732 3834 4736 3800 4728 3743 1386 3726 1382 3726 1183 3748 1187 3808"/>
+                        </Shape>
+                        <String CONTENT="excellent long and short distance runners among them. Two men of the Spences"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l21" HPOS="1191" VPOS="3834" WIDTH="3541" HEIGHT="130" BASELINE="1196 3930 4732 3917" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3930 1196 3964 4728 3951 4732 3917 4723 3856 3961 3834 3956 3834 3536 3860 1191 3860 1196 3930"/>
+                        </Shape>
+                        <String CONTENT="Bridge band were said to be the fastest runners in the surrounding tribes. One"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l22" HPOS="1187" VPOS="3973" WIDTH="3064" HEIGHT="104" BASELINE="1191 4034 4251 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4034 1187 4068 4242 4077 4251 4042 4247 3982 1191 3973 1191 4034"/>
+                        </Shape>
+                        <String CONTENT="of them raced against horses and against canoes paddled downstream."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l23" HPOS="1391" VPOS="4099" WIDTH="3345" HEIGHT="121" BASELINE="1391 4160 4736 4160" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4160 1391 4194 1854 4220 1859 4220 4736 4194 4736 4160 4736 4099 1391 4099 1391 4160"/>
+                        </Shape>
+                        <String CONTENT="Games at jumping (high running jump and long running jump) were also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l24" HPOS="1187" VPOS="4216" WIDTH="3545" HEIGHT="113" BASELINE="1191 4285 4732 4277" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4285 1191 4329 4728 4307 4732 4277 4719 4216 1187 4220 1191 4285"/>
+                        </Shape>
+                        <String CONTENT="practised by young men, and bets made on the competitors. One young man"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l25" HPOS="1183" VPOS="4316" WIDTH="3549" HEIGHT="121" BASELINE="1187 4402 4732 4394" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4402 1187 4437 4728 4428 4732 4394 4723 4333 1217 4316 1213 4316 1209 4316 1204 4316 1183 4329 1187 4402"/>
+                        </Shape>
+                        <String CONTENT="from Spences Bridge used to take a short run and jump right over a horse’s back."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l26" HPOS="1395" VPOS="4450" WIDTH="3341" HEIGHT="100" BASELINE="1399 4519 4736 4511" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1399 4519 1399 4550 4732 4541 4736 4511 4723 4450 1395 4454 1399 4519"/>
+                        </Shape>
+                        <String CONTENT="After horses became common in the tribe, horse-races were frequent, bets"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l27" HPOS="1187" VPOS="4558" WIDTH="3549" HEIGHT="126" BASELINE="1191 4628 4736 4636" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4628 1187 4658 1321 4684 1326 4684 4732 4667 4736 4636 4732 4571 1191 4558 1191 4628"/>
+                        </Shape>
+                        <String CONTENT="being made upon the horses. The Spences Bridge and Nicola bands sometimes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l28" HPOS="1187" VPOS="4684" WIDTH="2930" HEIGHT="100" BASELINE="1191 4745 4117 4753" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4745 1187 4775 4108 4784 4117 4753 4112 4693 1191 4684 1191 4745"/>
+                        </Shape>
+                        <String CONTENT="had riding tournaments to see who could ride wild horses the best."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l29" HPOS="1399" VPOS="4801" WIDTH="3342" HEIGHT="104" BASELINE="1404 4870 4741 4862" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4870 1404 4905 4736 4896 4741 4862 4732 4801 1399 4801 1404 4870"/>
+                        </Shape>
+                        <String CONTENT="Wrestling-matches were also sometimes indulged in. Neither taking hold"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l30" HPOS="1183" VPOS="4905" WIDTH="3558" HEIGHT="121" BASELINE="1187 4992 4741 4983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4992 1187 5026 4736 5018 4741 4983 4732 4909 1477 4905 1473 4905 1183 4927 1187 4992"/>
+                        </Shape>
+                        <String CONTENT="around the neck, nor tripping with the legs or feet, was allowed in their style of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l31" HPOS="1187" VPOS="5026" WIDTH="3554" HEIGHT="117" BASELINE="1191 5109 4741 5100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5109 1191 5143 4736 5135 4741 5100 4732 5035 1421 5026 1417 5026 1187 5048 1191 5109"/>
+                        </Shape>
+                        <String CONTENT="wrestling. Sometimes a good runner or wrestler would make a bet that he would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l32" HPOS="1187" VPOS="5139" WIDTH="3549" HEIGHT="121" BASELINE="1191 5230 4736 5221" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5230 1191 5260 4732 5260 4736 5221 4728 5161 2977 5139 2973 5139 2968 5139 2964 5139 2929 5161 1573 5143 1568 5143 1187 5165 1191 5230"/>
+                        </Shape>
+                        <String CONTENT="run or throw all comers. Each man that competed with him had to put up"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l33" HPOS="1187" VPOS="5273" WIDTH="3549" HEIGHT="100" BASELINE="1191 5334 4736 5343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5334 1187 5364 4728 5373 4736 5343 4732 5282 1191 5273 1191 5334"/>
+                        </Shape>
+                        <String CONTENT="something equal in value to the original stake. A man would thus sometimes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l34" HPOS="1191" VPOS="5403" WIDTH="3550" HEIGHT="96" BASELINE="1191 5460 4741 5460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5460 1191 5499 4741 5499 4741 5460 4741 5403 1191 5403 1191 5460"/>
+                        </Shape>
+                        <String CONTENT="run five or six men one after another, or throw from five to eight men one after"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l35" HPOS="1196" VPOS="5494" WIDTH="1954" HEIGHT="122" BASELINE="1196 5581 3150 5581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5581 1196 5616 3150 5616 3150 5581 3146 5507 2556 5516 2509 5494 2504 5494 2500 5494 2496 5494 2491 5494 2457 5520 2197 5520 2145 5494 2140 5494 2136 5494 2032 5516 1963 5494 1958 5494 1954 5494 1837 5516 1759 5494 1755 5494 1750 5494 1464 5516 1412 5494 1408 5494 1404 5494 1196 5516 1196 5581"/>
+                        </Shape>
+                        <String CONTENT="another, until at last he was thrown himself."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l36" HPOS="1391" VPOS="5633" WIDTH="3354" HEIGHT="100" BASELINE="1391 5698 4745 5698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5698 1391 5733 4745 5733 4745 5698 4741 5633 1391 5633 1391 5698"/>
+                        </Shape>
+                        <String CONTENT="Games at tug-of-war were also played by both boys and men. An equal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l37" HPOS="1196" VPOS="5759" WIDTH="3337" HEIGHT="91" BASELINE="1196 5815 4533 5815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5815 1196 5850 4528 5850 4533 5815 4528 5759 1196 5759 1196 5815"/>
+                        </Shape>
+                        <String CONTENT="number of men pulled on each end of a rope. Bets were made on this too."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l38" HPOS="1395" VPOS="5867" WIDTH="3346" HEIGHT="100" BASELINE="1399 5928 4741 5936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1399 5928 1395 5958 4732 5967 4741 5936 4736 5876 1399 5867 1399 5928"/>
+                        </Shape>
+                        <String CONTENT="Another pastime was the lifting of heavy stones to test the strength of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l39" HPOS="1187" VPOS="5971" WIDTH="3541" HEIGHT="126" BASELINE="1191 6053 4728 6045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 6053 1191 6097 4723 6088 4728 6045 4719 5988 1248 5971 1243 5971 1239 5971 1187 5988 1191 6053"/>
+                        </Shape>
+                        <String CONTENT="players, or the carrying of large stones to see who could carry them farthest. A"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l40" HPOS="1191" VPOS="6110" WIDTH="3550" HEIGHT="91" BASELINE="1191 6166 4741 6166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 6166 1191 6201 4741 6201 4741 6166 4741 6110 1191 6110 1191 6166"/>
+                        </Shape>
+                        <String CONTENT="stone used for this test was near the village of Slaz. Most of the men who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l41" HPOS="1187" VPOS="6209" WIDTH="3554" HEIGHT="126" BASELINE="1191 6292 4741 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 6292 1191 6335 4736 6313 4741 6283 4732 6227 1451 6209 1447 6209 1187 6231 1191 6292"/>
+                        </Shape>
+                        <String CONTENT="passed that way tried their carrying powers, because this stone was known"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l42" HPOS="1196" VPOS="6344" WIDTH="1343" HEIGHT="99" BASELINE="1196 6404 2539 6404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6404 1196 6443 2539 6443 2539 6404 2539 6344 1196 6344 1196 6404"/>
+                        </Shape>
+                        <String CONTENT="all through the neighborhood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l43" HPOS="1386" VPOS="6456" WIDTH="3355" HEIGHT="100" BASELINE="1391 6517 4741 6526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 6517 1386 6547 4732 6556 4741 6526 4736 6465 1391 6456 1391 6517"/>
+                        </Shape>
+                        <String CONTENT="Gambling is now carried on principally by means of cards, the common"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l44" HPOS="1191" VPOS="6560" WIDTH="3545" HEIGHT="134" BASELINE="1196 6647 4736 6638" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6647 1196 6694 4732 6681 4736 6638 4728 6569 1508 6560 1503 6560 1191 6582 1196 6647"/>
+                        </Shape>
+                        <String CONTENT="games being monte and poker; but gambling of all kinds has greatly decreased"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-122_l45" HPOS="1196" VPOS="6699" WIDTH="1122" HEIGHT="104" BASELINE="1196 6759 2318 6759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6759 1196 6803 2318 6803 2318 6759 2318 6699 1196 6699 1196 6759"/>
+                        </Shape>
+                        <String CONTENT="during the last ten years."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,299 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-097.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-097.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-097" HPOS="767" VPOS="1763" WIDTH="3562" HEIGHT="5087"><TextLine ID="mz_4-097_l1" HPOS="1165" VPOS="1763" WIDTH="2748" HEIGHT="130" BASELINE="1170 1863 3913 1850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 1793 1170 1863 1170 1893 3909 1880 3913 1850 3904 1776 1200 1763 1196 1763 1165 1793"/>
+                        </Shape>
+                        <String CONTENT="VI. — TRAVEL AND TRANSPORTATION; TRADE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l2" HPOS="970" VPOS="2001" WIDTH="3350" HEIGHT="126" BASELINE="975 2097 4320 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 2097 975 2127 4320 2114 4320 2084 4312 2023 3202 2001 3198 2001 3090 2027 970 2027 975 2097"/>
+                        </Shape>
+                        <String CONTENT="TRAVEL AND TRANSPORTATION. — The canoes used by the Thompson Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l3" HPOS="771" VPOS="2132" WIDTH="3545" HEIGHT="117" BASELINE="775 2214 4316 2201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 2214 775 2249 4312 2236 4316 2201 4307 2136 1235 2132 1230 2132 771 2153 775 2214"/>
+                        </Shape>
+                        <String CONTENT="were mostly dug-outs made principally from cedar by the lower division, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l4" HPOS="771" VPOS="2240" WIDTH="3545" HEIGHT="121" BASELINE="775 2327 4316 2314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 2327 775 2361 4312 2348 4316 2314 4307 2257 1954 2240 1950 2240 1945 2240 1941 2240 1915 2262 875 2244 871 2244 771 2266 775 2327"/>
+                        </Shape>
+                        <String CONTENT="sold by them to the other divisions of the tribe. They were seldom over twenty-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l5" HPOS="767" VPOS="2361" WIDTH="3549" HEIGHT="117" BASELINE="771 2439 4316 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="771 2439 771 2478 4312 2470 4316 2431 4307 2379 793 2361 788 2361 784 2361 780 2361 780 2366 767 2374 771 2439"/>
+                        </Shape>
+                        <String CONTENT="five feet in length. Forty or fifty years ago, canoes were manufactured in large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l6" HPOS="767" VPOS="2474" WIDTH="3545" HEIGHT="121" BASELINE="771 2565 4312 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="771 2565 771 2595 4307 2587 4312 2552 4303 2491 2110 2474 2106 2474 1941 2496 970 2478 966 2478 767 2500 771 2565"/>
+                        </Shape>
+                        <String CONTENT="numbers, and were cheap and plentiful. The Spences Bridge band generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l7" HPOS="771" VPOS="2582" WIDTH="3541" HEIGHT="130" BASELINE="775 2682 4312 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 2682 775 2712 4307 2704 4312 2665 4303 2608 4199 2582 4195 2582 4190 2582 4186 2582 4147 2608 3627 2608 3562 2582 3558 2582 3553 2582 3549 2582 3506 2604 3454 2582 3449 2582 3445 2582 3441 2582 3436 2582 3406 2608 3315 2587 3311 2587 3306 2587 3302 2587 3250 2608 3098 2587 3094 2587 3090 2587 3038 2608 2981 2587 2977 2587 2973 2587 2795 2608 2765 2587 2760 2587 2756 2587 2548 2587 2543 2587 2539 2587 2535 2587 2504 2617 2270 2617 2240 2591 2236 2591 2231 2591 2227 2591 2223 2591 2162 2613 2058 2591 2054 2591 2049 2591 1971 2613 1776 2591 1772 2591 1590 2617 771 2608 775 2682"/>
+                        </Shape>
+                        <String CONTENT="bought their canoes from the Lytton band, and they in their turn from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l8" HPOS="771" VPOS="2717" WIDTH="3545" HEIGHT="112" BASELINE="775 2795 4316 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 2795 775 2829 4312 2821 4316 2786 4303 2717 771 2725 775 2795"/>
+                        </Shape>
+                        <String CONTENT="Lower Thompsons, although the Lytton and Upper Fraser bands manufactured"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l9" HPOS="771" VPOS="2825" WIDTH="3541" HEIGHT="126" BASELINE="775 2912 4312 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 2912 775 2951 4307 2938 4312 2899 4303 2842 1958 2825 1954 2825 1950 2825 1898 2847 1074 2829 1070 2829 771 2851 775 2912"/>
+                        </Shape>
+                        <String CONTENT="many themselves, chiefly of yellow pine and cottonwood; but canoes made from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l10" HPOS="767" VPOS="2942" WIDTH="3549" HEIGHT="117" BASELINE="771 3029 4316 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="771 3029 771 3059 4312 3050 4316 3020 4307 2959 819 2942 814 2942 810 2942 767 2959 771 3029"/>
+                        </Shape>
+                        <String CONTENT="these were heavier and more liable to split than those made from cedar. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l11" HPOS="771" VPOS="3059" WIDTH="3549" HEIGHT="134" BASELINE="775 3150 4320 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 3150 775 3193 4316 3167 4320 3133 4312 3072 1672 3059 1668 3059 1404 3081 832 3063 827 3063 823 3063 771 3081 775 3150"/>
+                        </Shape>
+                        <String CONTENT="pine dug-outs of the Lytton band were generally of fine workmanship, and almost"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l12" HPOS="771" VPOS="3167" WIDTH="3545" HEIGHT="126" BASELINE="775 3258 4316 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 3258 775 3293 4312 3280 4316 3245 4307 3189 3133 3167 3129 3167 3124 3167 3072 3189 1954 3172 1950 3172 1945 3172 1941 3172 1915 3198 771 3198 775 3258"/>
+                        </Shape>
+                        <String CONTENT="if not equally as well made as those of the Lower Thompsons. The Spences"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l13" HPOS="771" VPOS="3280" WIDTH="3549" HEIGHT="134" BASELINE="775 3379 4320 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 3379 775 3414 4316 3401 4320 3366 4312 3306 3766 3280 3761 3280 3757 3280 3753 3280 3727 3302 3657 3280 3653 3280 3649 3280 3644 3280 3640 3280 3610 3306 3220 3306 3172 3280 3168 3280 3163 3280 3159 3280 3155 3280 3120 3306 2951 3284 2947 3284 2942 3284 2938 3284 2899 3310 2673 3310 2634 3284 2630 3284 2626 3284 2621 3284 2392 3306 2327 3284 2322 3284 2318 3284 2201 3306 2062 3284 2058 3284 1932 3310 1837 3289 1833 3289 1828 3289 1724 3310 1655 3289 1651 3289 1646 3289 1642 3289 1590 3310 1564 3289 1560 3289 1555 3289 1551 3289 1547 3289 1464 3310 1421 3289 1417 3289 1412 3289 771 3306 775 3379"/>
+                        </Shape>
+                        <String CONTENT="Bridge and Nicola bands, and to a lesser degree the other upper divisions of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l14" HPOS="771" VPOS="3397" WIDTH="3545" HEIGHT="130" BASELINE="775 3492 4316 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 3492 775 3527 4312 3514 4316 3479 4312 3423 4255 3397 4251 3397 4247 3397 4242 3397 4199 3418 4147 3397 4143 3397 4138 3397 4134 3397 4086 3418 3891 3397 3887 3397 3883 3397 3878 3397 3848 3423 3618 3423 3436 3397 3432 3397 3428 3397 3423 3397 3393 3418 3107 3401 3103 3401 3098 3401 3033 3423 3007 3401 3003 3401 2999 3401 2994 3401 2990 3401 2942 3423 2643 3401 2639 3401 2366 3423 2331 3401 2327 3401 2322 3401 2101 3401 2097 3401 1919 3427 1334 3405 1330 3405 1326 3405 1321 3405 1291 3431 1001 3431 862 3405 858 3405 853 3405 771 3431 775 3492"/>
+                        </Shape>
+                        <String CONTENT="tribe, were indifferent canoe-builders, and they had very little wood in their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l15" HPOS="771" VPOS="3540" WIDTH="3545" HEIGHT="104" BASELINE="775 3609 4316 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 3609 775 3644 4312 3635 4316 3600 4303 3540 771 3544 775 3609"/>
+                        </Shape>
+                        <String CONTENT="country, at least in proximity to the rivers, suitable for that work. Bark canoes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l16" HPOS="775" VPOS="3661" WIDTH="3545" HEIGHT="100" BASELINE="775 3722 4320 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 3722 775 3761 4320 3761 4320 3722 4320 3661 775 3661 775 3722"/>
+                        </Shape>
+                        <String CONTENT="were not much used by the Lytton band, probably because the material could not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l17" HPOS="771" VPOS="3748" WIDTH="3541" HEIGHT="130" BASELINE="775 3843 4312 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 3843 775 3878 4307 3869 4312 3830 4303 3774 4117 3748 4112 3748 4108 3748 4052 3774 3423 3774 3389 3748 3384 3748 3380 3748 3376 3748 3120 3774 2895 3752 2890 3752 2773 3778 2283 3778 2236 3752 2231 3752 2227 3752 2032 3774 1958 3752 1954 3752 1950 3752 1945 3752 1941 3752 1911 3778 1729 3756 1503 3756 1499 3756 1495 3756 1490 3756 1460 3778 1386 3756 1382 3756 1378 3756 771 3765 775 3843"/>
+                        </Shape>
+                        <String CONTENT="be obtained in abundance in their country, and because cedar canoes were cheap"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l18" HPOS="775" VPOS="3869" WIDTH="3541" HEIGHT="121" BASELINE="780 3960 4316 3951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 3960 780 3990 4312 3982 4316 3951 4307 3891 2630 3869 2626 3869 2621 3869 2526 3891 914 3873 910 3873 775 3895 780 3960"/>
+                        </Shape>
+                        <String CONTENT="and easily obtained. Bark canoes were formerly used by the Spences Bridge"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l19" HPOS="775" VPOS="3977" WIDTH="3541" HEIGHT="144" BASELINE="780 4068 4316 4077" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 4068 775 4103 797 4121 801 4121 806 4121 810 4121 4312 4103 4316 4077 4316 4003 4286 3982 4281 3982 4277 3982 3735 3982 3731 3982 3727 3982 3679 4003 3549 3982 3545 3982 3419 4008 3051 4008 3003 3982 2999 3982 2994 3982 2990 3982 2986 3982 2955 4003 2925 3982 2921 3982 2916 3982 2912 3982 2786 4003 2743 3982 2739 3982 2734 3982 2730 3982 2686 4003 2643 3982 2639 3982 2634 3982 2630 3982 2548 4003 2448 3977 2444 3977 2439 3977 2435 3977 2431 3977 2400 3999 2275 3977 2270 3977 2266 3977 2218 3999 2171 3977 2166 3977 2162 3977 2158 3977 2106 3999 2045 3977 2041 3977 2036 3977 1911 3999 1824 3977 1820 3977 1815 3977 1811 3977 1763 4003 1573 4003 1542 3977 1538 3977 1534 3977 1529 3977 1408 3999 780 3995 780 4068"/>
+                        </Shape>
+                        <String CONTENT="band, and possibly by the Nicola band and the Athapascan tribe of Nicola Val-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l20" HPOS="775" VPOS="4108" WIDTH="1855" HEIGHT="112" BASELINE="775 4190 2630 4190" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 4190 775 4220 2630 4220 2630 4190 2630 4134 2474 4134 2452 4112 2452 4108 2448 4108 2444 4108 2439 4108 2331 4129 2166 4108 2162 4108 2032 4129 1950 4108 1945 4108 1941 4108 1937 4108 1867 4134 1486 4134 1451 4108 1447 4108 1443 4108 1438 4108 1434 4108 1373 4129 1282 4108 1278 4108 1274 4108 1269 4108 1204 4129 1113 4108 1109 4108 1105 4108 1100 4108 1044 4129 775 4125 775 4190"/>
+                        </Shape>
+                        <String CONTENT="ley, — by the former on the lakes, where"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l21" HPOS="771" VPOS="4233" WIDTH="1846" HEIGHT="109" BASELINE="775 4311 2617 4298" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 4311 775 4342 2613 4329 2617 4298 2604 4233 771 4242 775 4311"/>
+                        </Shape>
+                        <String CONTENT="much fishing was done. Lakes and deep"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l22" HPOS="775" VPOS="4363" WIDTH="1851" HEIGHT="96" BASELINE="775 4420 2626 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 4420 775 4459 2626 4459 2626 4420 2626 4363 775 4363 775 4420"/>
+                        </Shape>
+                        <String CONTENT="mountain streams were generally crossed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l23" HPOS="771" VPOS="4446" WIDTH="1842" HEIGHT="143" BASELINE="775 4541 2613 4532" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 4541 775 4567 1642 4584 1646 4584 1772 4563 1794 4580 1794 4584 1798 4584 1802 4584 1807 4589 1997 4589 1997 4584 2002 4584 2006 4584 2041 4563 2249 4584 2253 4584 2366 4563 2578 4584 2582 4584 2587 4584 2591 4584 2591 4580 2613 4558 2613 4532 2604 4467 1820 4446 1815 4446 1811 4446 1807 4446 1781 4467 1742 4446 1737 4446 1733 4446 1729 4446 1724 4446 1724 4450 1703 4467 1421 4450 1417 4450 1412 4450 1373 4472 1330 4450 1326 4450 1321 4450 1317 4450 1269 4476 771 4476 775 4541"/>
+                        </Shape>
+                        <String CONTENT="on canoes of this kind (Fig. 236). They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l24" HPOS="771" VPOS="4584" WIDTH="1842" HEIGHT="100" BASELINE="775 4654 2613 4645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 4654 775 4684 2608 4675 2613 4645 2600 4584 771 4584 775 4654"/>
+                        </Shape>
+                        <String CONTENT="have been out of use for the last thirty"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l25" HPOS="775" VPOS="4701" WIDTH="3545" HEIGHT="122" BASELINE="780 4771 4320 4762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4294 4701 775 4706 780 4771 780 4823 4320 4797 4320 4762 4312 4732 4294 4701"/>
+                        </Shape>
+                        <String CONTENT="years or more. The Lower Thompsons used various types of dug-outs made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l26" HPOS="771" VPOS="4797" WIDTH="1577" HEIGHT="125" BASELINE="775 4883 2348 4892" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 4883 771 4914 2340 4922 2348 4892 2344 4827 2054 4801 2049 4801 1928 4823 1867 4801 1863 4801 1859 4801 1854 4801 1807 4827 1629 4827 1607 4805 1607 4801 1603 4801 1599 4801 1594 4801 1339 4818 1317 4801 1317 4797 1313 4797 1308 4797 1304 4797 775 4814 775 4883"/>
+                        </Shape>
+                        <String CONTENT="cedar, which are shown in Fig. 237."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l27" HPOS="979" VPOS="6036" WIDTH="3350" HEIGHT="100" BASELINE="983 6105 4329 6097" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="983 6105 983 6136 4329 6127 4329 6097 4320 6040 979 6036 983 6105"/>
+                        </Shape>
+                        <String CONTENT="The prows, stern-pieces, and gunwales of these canoes were in many cases"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l28" HPOS="771" VPOS="6136" WIDTH="3554" HEIGHT="125" BASELINE="775 6227 4325 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 6227 775 6261 4320 6244 4325 6209 4316 6149 1664 6136 1659 6136 1655 6136 1594 6157 1040 6140 1035 6140 771 6162 775 6227"/>
+                        </Shape>
+                        <String CONTENT="carved, and painted red, white, and black. More recently blue and yellow have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l29" HPOS="767" VPOS="6261" WIDTH="3553" HEIGHT="117" BASELINE="771 6344 4320 6326" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="771 6344 771 6378 4316 6365 4320 6326 4312 6270 827 6261 823 6261 819 6261 767 6279 771 6344"/>
+                        </Shape>
+                        <String CONTENT="also been used. Canoes were frequently ornamented with rows of elk or caribou"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l30" HPOS="775" VPOS="6361" WIDTH="3545" HEIGHT="134" BASELINE="780 6461 4320 6443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 6461 780 6495 4316 6478 4320 6443 4312 6383 3471 6361 3467 6361 3462 6361 3458 6361 3419 6383 940 6374 936 6374 775 6396 780 6461"/>
+                        </Shape>
+                        <String CONTENT="teeth and shells along the outside of the gunwales and on the sides of the bow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l31" HPOS="775" VPOS="6487" WIDTH="3550" HEIGHT="130" BASELINE="780 6573 4325 6565" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 6573 780 6599 4281 6617 4286 6617 4290 6617 4294 6617 4325 6595 4325 6565 4316 6508 2600 6487 2595 6487 2591 6487 2522 6508 914 6491 910 6491 775 6513 780 6573"/>
+                        </Shape>
+                        <String CONTENT="and stern. The Lower Thompsons ascribe no meaning to carvings on canoes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l32" HPOS="775" VPOS="6595" WIDTH="3545" HEIGHT="147" BASELINE="780 6690 4320 6677" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 6690 780 6725 3129 6742 3133 6742 3263 6720 4156 6738 4160 6738 4320 6712 4320 6677 4316 6621 4264 6595 4260 6595 4255 6595 4251 6595 4208 6617 4164 6595 4160 6595 4156 6595 4151 6595 4091 6617 3631 6595 3627 6595 3623 6595 3618 6595 3584 6617 3523 6595 3519 6595 3514 6595 3393 6617 3337 6595 3332 6595 3328 6595 3324 6595 3272 6617 3137 6595 3133 6595 3129 6595 3059 6621 2262 6599 2257 6599 2075 6621 1997 6599 1993 6599 1989 6599 1789 6625 1746 6604 1742 6604 1737 6604 1503 6625 1347 6604 1343 6604 1339 6604 1269 6625 1105 6604 1100 6604 1096 6604 1035 6625 875 6604 871 6604 866 6604 775 6630 780 6690"/>
+                        </Shape>
+                        <String CONTENT="other than that of decoration. They probably copied the designs from their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-097_l33" HPOS="2435" VPOS="6733" WIDTH="234" HEIGHT="117" BASELINE="2435 6807 2669 6807" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2435 6807 2435 6850 2669 6850 2669 6807 2669 6733 2435 6733 2435 6807"/>
+                        </Shape>
+                        <String CONTENT="[255]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

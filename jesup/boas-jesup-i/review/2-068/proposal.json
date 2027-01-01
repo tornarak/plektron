@@ -1,0 +1,250 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "88"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "up, she saw something looking down the entrance. Then she aroused her"
+    },
+    "3": {
+      "text": "husband. He thought that an enemy was about to attack them. He did"
+    },
+    "4": {
+      "text": "not arise, but took his bow and arrow, which lay near by, and shot. He"
+    },
+    "5": {
+      "text": "hit the throat of the supposed enemy, and heard him rolling down the roof"
+    },
+    "6": {
+      "text": "of the house. As soon as it grew daylight he went out, but he did not"
+    },
+    "7": {
+      "text": "find any thing."
+    },
+    "8": {
+      "text": "On the next day one of the people of the village went up the river."
+    },
+    "9": {
+      "text": "He heard loud wailing some distance up the river. The cries were so loud"
+    },
+    "10": {
+      "text": "that they frightened him, and he returned. He reported to his friends what"
+    },
+    "11": {
+      "text": "he had heard, and a great many men went up the river, but they were all"
+    },
+    "12": {
+      "text": "frightened by the noise. Finally a young man by the name of Koānatoʟaiˊx˙",
+      "native": "Koānatoʟaiˊx˙",
+      "resolved": "ā = a+U+0304 | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "91": {
+          "read": "Koānatoʟaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "offered to go and see what was causing the noise. He went up the river in"
+    },
+    "14": {
+      "text": "his canoe, accompanied by one friend, and they saw a large Snēnēˊîq sitting",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "84": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "on a flat rock. As soon as the young man saw her, he began to imitate"
+    },
+    "16": {
+      "text": "her wails. Then the Snēnēˊîq said, “Come here! I am glad that you join",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "34": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "in my wails, for I lost my son. I will return your kindness. My son, whom"
+    },
+    "18": {
+      "text": "I lost, had a house on this mountain. You may go and take every thing"
+    },
+    "19": {
+      "text": "that you see there.” Then the Snēnēˊîq arose, took a copper on which she",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "47": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "was sitting, and presented it to the young man; and she told him that in"
+    },
+    "21": {
+      "text": "her son’s house he would find a variety of masks, which he should use in"
+    },
+    "22": {
+      "text": "the kūˊsiut. She said, “I am going to leave this country now, and shall go",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "11": {
+          "read": "kūˊsiut.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "to Naˊus.” The young man returned, and showed the copper to his father.",
+      "native": "Naˊus",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "9": {
+          "read": "to Naˊus.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "He invited the people to accompany him to the Snēnēˊîq’s house. They",
+      "native": "",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "75": {
+          "read": "Snēnēˊîq’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "started, and arrived at the place where the Snēnēˊîq had been sitting.",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "68": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "There they searched for the trail up the mountain. After looking for some"
+    },
+    "27": {
+      "text": "time, they found the body of the young Snēnēˊîq, the arrow still sticking in",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "57": {
+          "read": "Snēnēˊîq,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "his throat. He had died while trying to return to his house. Thus they"
+    },
+    "29": {
+      "text": "discovered the trail. They covered the body with bushes, and climbed up"
+    },
+    "30": {
+      "text": "the mountain. When Koānatoʟaiˊx˙ entered the house, he found great",
+      "native": "Koānatoʟaiˊx˙",
+      "resolved": "ā = a+U+0304 | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "38": {
+          "read": "Koānatoʟaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "quantities of meat, tallow, great numbers of skins, and many masks. He"
+    },
+    "32": {
+      "text": "carried these home, and distributed the meat and the skins. In winter, when"
+    },
+    "33": {
+      "text": "dancing the kūˊsiut, he used the masks which he had found.",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "27": {
+          "read": "kūˊsiut, he",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "THE SNĒNĒˊÎQ.¹",
+      "native": "SNĒNĒˊÎQ",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | Î = I+U+0302 | E = U+0045 | I = U+0049",
+      "second": {
+        "64": {
+          "read": "Snēnēˊîq.¹",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "Once upon a time there was a girl who asked her mother for some"
+    },
+    "36": {
+      "text": "mountain-goat tallow. Her mother did not give her any, and she began to"
+    },
+    "37": {
+      "text": "cry. Finally the girl said, “If you do not give me any tallow, I shall cry"
+    },
+    "38": {
+      "text": "all night.” Then the mother took up a pair of tongs and struck the girl,"
+    },
+    "39": {
+      "text": "saying, “If you do not stop crying, I shall turn you out of the house, and"
+    },
+    "40": {
+      "text": "¹ I published another version of this legend in Verhandlungen der Berliner Gesellschaft für Anthropologie,",
+      "resolved": "ü = u+U+0308",
+      "second": {
+        "1": {
+          "read": "¹ I",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "für",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "Ethnologie und Urgeschichte, 1894, pp. 288 ff.",
+      "as_printed": {
+        "ff.": "a full stop"
+      },
+      "second": {
+        "96": {
+          "read": "288 ff.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

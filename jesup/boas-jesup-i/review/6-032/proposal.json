@@ -1,0 +1,166 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "428",
+      "second": {
+        "50": {
+          "read": "428",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "as_printed": {
+        "ARCHÆOLOGY": "printed with the Æ ligature, as the scan shows"
+      }
+    },
+    "2": {
+      "text": "this object (and probably the former one also) may have been an attachment to",
+      "note": "small dot/speck in the right margin after 'to'",
+      "class": "artifact"
+    },
+    "3": {
+      "text": "a dog-halter, or, which they thought far more likely, a sinker for a fish-line."
+    },
+    "4": {
+      "text": "Games, Amusements, Narcotics. — Sets of dice made of beaver-teeth, similar"
+    },
+    "5": {
+      "text": "to those found at Lytton,¹ but varying in the details of the number of incised"
+    },
+    "6": {
+      "text": "marks and circular pits on them, were frequently found in the graves. The game"
+    },
+    "7": {
+      "text": "played with these has continued in use among many tribes of this territory until"
+    },
+    "8": {
+      "text": "the present day, and is consequently well known.²"
+    },
+    "9": {
+      "text": "The astragalus bone of the deer³ is often found in the sites of the Thompson"
+    },
+    "10": {
+      "text": "River region, and may have been used, as it is farther east, as a dice."
+    },
+    "11": {
+      "text": "Tubes made of bird-bone, varying in length from an inch and a half to two"
+    },
+    "12": {
+      "text": "inches and a half, and of proportionate diameters, were found in the pouches in"
+    },
+    "13": {
+      "text": "graves. Five were found in one bag, and one in another, so that their number does"
+    },
+    "14": {
+      "text": "not seem significant. They were all colored by red ochre. Some of them bear"
+    },
+    "15": {
+      "text": "a few notches or are slightly scratched; but no design is noticed except on one,"
+    },
+    "16": {
+      "text": "which has upon one side a row of diagonal scratches, and on the other a double"
+    },
+    "17": {
+      "text": "row of zigzag lines with five angles. Some of the specimens show that the end"
+    },
+    "18": {
+      "text": "of the bone was partly cut through and then broken off; others are cut smoothly."
+    },
+    "19": {
+      "text": "The ends of all the tubes are fairly square. These may have been used as"
+    },
+    "20": {
+      "text": "gambling-bones.⁴"
+    },
+    "21": {
+      "text": "There were found in the pouches in the grave at Spences Bridge, and in"
+    },
+    "22": {
+      "text": "Nicola Valley, cylinders or oval bars of bone and wood about an inch and a half"
+    },
+    "23": {
+      "text": "long. Four of these, made of bone, were found together in the"
+    },
+    "24": {
+      "text": "grave at Spences Bridge. All are marked with incised lines. Three"
+    },
+    "25": {
+      "text": "of them are shown in Fig. 373. The reverse sides of a and b bear"
+    },
+    "26": {
+      "text": "only transverse incisions. One made of wood, found in the second"
+    },
+    "27": {
+      "text": "grave at the eastern end of Nicola Lake, is hollow. The bark is still"
+    },
+    "28": {
+      "text": "on, and it has several notches on each side."
+    },
+    "29": {
+      "text": "Some whole shells of Pecten caurinus were found at the large"
+    },
+    "30": {
+      "text": "burial-place at Kamloops. Each is perforated by an oval hole"
+    },
+    "31": {
+      "text": "about half an inch long, cut through the flat valve about half an"
+    },
+    "32": {
+      "text": "inch from the central apex of the shell, below the ligamental pit."
+    },
+    "33": {
+      "text": "These are evidently parts of rattles similar to those used in the"
+    },
+    "34": {
+      "text": "dances of the present Coast Indians."
+    },
+    "35": {
+      "text": "The stone pipes (Fig. 374) found in graves at the large burial-"
+    },
+    "36": {
+      "text": "place at Kamloops resemble in general those of Lytton. They are"
+    },
+    "37": {
+      "text": "made from steatite, are of tubular form, with a bowl the shape of a"
+    },
+    "38": {
+      "text": "wine-glass. In the first specimen (Fig. 374, a) the tube for half an inch from"
+    },
+    "39": {
+      "text": "the mouth is larger than the shaft, and forms a mouthpiece which shows traces of"
+    },
+    "40": {
+      "text": "windings. The present Indians sometimes wind the mouthpieces of their"
+    },
+    "41": {
+      "text": "pipes with string, that they may the easier hold them with their teeth. The"
+    },
+    "42": {
+      "text": "shaft has been broken near its junction with the bowl, and here also are stains"
+    },
+    "43": {
+      "text": "¹ See Part III, Fig. 100."
+    },
+    "44": {
+      "text": "³ See Part III, Fig. 101."
+    },
+    "45": {
+      "text": "² See ibid., p. 153; Part IV, p. 272."
+    },
+    "46": {
+      "text": "⁴ See Part IV, p. 275.",
+      "second": {
+        "11": {
+          "read": "⁴ See",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

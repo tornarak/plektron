@@ -1,0 +1,286 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "71"
+    },
+    "2": {
+      "text": "and the river increased very much in size. He saw the Beavers swimming"
+    },
+    "3": {
+      "text": "by in the river, and he caught them. Then they went down the river."
+    },
+    "4": {
+      "text": "When they reached its mouth, Nanaˊtskuiʟ took out a small house, which",
+      "native": "Nanaˊtskuiʟ",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "49": {
+          "read": "Nanaˊtskuiʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "he put down. It increased in size at once, and became as large as a real"
+    },
+    "6": {
+      "text": "house. He placed a post in front of the house, and put an eagle on top"
+    },
+    "7": {
+      "text": "of it. They settled at this place."
+    },
+    "8": {
+      "text": "The Raven, however, wished to travel all over the world. He spread"
+    },
+    "9": {
+      "text": "his wings and departed. After some time he saw a copper. He alighted"
+    },
+    "10": {
+      "text": "on top of it, and sat there with spread wings. His wings measured one"
+    },
+    "11": {
+      "text": "fathom. The chief of this country was named Taiˊtaim (“copper”). He",
+      "native": "Taiˊtaim",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Taiˊtaim": "copper"
+      },
+      "second": {
+        "71": {
+          "read": "Taiˊtaim",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "heard the noise of the Raven alighting. He arose and went out. He said"
+    },
+    "13": {
+      "text": "to the Raven, “Why do you sit here? Come into my house. If you so"
+    },
+    "14": {
+      "text": "desire, you may have this whole country for your own.” The Raven entered"
+    },
+    "15": {
+      "text": "the house. The interior of the house shone like fire. He was made to sit"
+    },
+    "16": {
+      "text": "down in the rear of the house, and was treated well. They offered him all"
+    },
+    "17": {
+      "text": "kinds of food, but he did not eat. Early in the morning, however, he ate"
+    },
+    "18": {
+      "text": "copper plates. Taiˊtaim gave the Raven the sisauˊk˙ dance, and gave him the",
+      "native": "Taiˊtaim sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "25": {
+          "read": "Taiˊtaim",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "62": {
+          "read": "the sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "names ʟāˊqoag˙ila and Taiˊtaim.",
+      "native": "ʟāˊqoag˙ila Taiˊtaim",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "37": {
+          "read": "ʟāˊqoag˙ila",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "Taiˊtaim.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "8": {
+          "read": "names",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "ʟāˊqoag˙ila": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "20": {
+      "text": "Then the Raven returned. When he reached the house of his brother,"
+    },
+    "21": {
+      "text": "he gave him two copper plates, asking him to use them as ornaments, and"
+    },
+    "22": {
+      "text": "told him to use the Raven mask when dancing the sisauˊk˙. Following is",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "75": {
+          "read": "sisauˊk˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "his song: —"
+    },
+    "24": {
+      "text": "A - hai - yo - lai - ya hē - ya - lai - ya hai - yo - lai - ya yā - la.",
+      "native": "A hai yo lai ya hē ya lai ya hai yo lai ya yā la",
+      "resolved": "ē = e+U+0304 | ā = a+U+0304",
+      "second": {
+        "5": {
+          "read": "A - hai",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "11": {
+          "read": "A - hai - yo - lai",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "15": {
+          "read": "- hai - yo - lai -",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "38": {
+          "read": "hē - ya",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "43": {
+          "read": "- ya -",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "59": {
+          "read": "- lai - ya hai - yo",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "65": {
+          "read": "- ya hai - yo -",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "ya hai - yo - lai -",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "yā -",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "97": {
+          "read": "- la.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Tsʼᴇdēna yūdanaxui ahaisōtaiya tsōnauēaxtēg˙ina.",
+      "native": "Tsʼᴇdēna yūdanaxui ahaisōtaiya tsōnauēaxtēg˙ina",
+      "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | ē = e+U+0304 | ū = u+U+0304 | ō = o+U+0304 | ˙ = U+02D9",
+      "second": {
+        "31": {
+          "read": "Tsʼᴇdēna yūdanaxui ahaisōtaiya",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "tsōnauēaxtēg˙ina.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "Aʟʼaikᵘts nx˙ʼauts qowîsutʼaix˙ sitʼaiāˊutsutstki snôōˊstxmîstsk˙i.",
+      "native": "Aʟʼaikᵘts nx˙ʼauts qowîsutʼaix˙ sitʼaiāˊutsutstki snôōˊstxmîstsk˙i",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ᵘ = U+1D58 | ˙ = U+02D9 | î = i+U+0302 | ā = a+U+0304 | ˊ = U+02CA | ô = o+U+0302 | ō = o+U+0304",
+      "second": {
+        "23": {
+          "read": "Aʟʼaikᵘts nx˙ʼauts qowîsutʼaix˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "sitʼaiāˊutsutstki snôōˊstxmîstsk˙i.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "Asxmalōsutʼaˊx ta ʟaˊliasutʼax.",
+      "native": "Asxmalōsutʼaˊx ʟaˊliasutʼax",
+      "resolved": "ō = o+U+0304 | ʼ = U+02BC | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "23": {
+          "read": "Asxmalōsutʼaˊx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "79": {
+          "read": "ta ʟaˊliasutʼax.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "Then the Raven went up the river again. He saw a place which looked"
+    },
+    "29": {
+      "text": "green and blue all over, and he desired very much to obtain possession of"
+    },
+    "30": {
+      "text": "this beautiful color. When he came near, he saw that the ground was"
+    },
+    "31": {
+      "text": "covered with abelone shells. He alighted. The chief of this country was"
+    },
+    "32": {
+      "text": "called Pᴇlxanēˊmx˙ (“abelone man”). He saw the Raven sitting on the",
+      "native": "Pᴇlxanēˊmx˙",
+      "resolved": "ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "Pᴇlxanēˊmx˙": "abelone man"
+      },
+      "second": {
+        "18": {
+          "read": "Pᴇlxanēˊmx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "shells, and invited him to come into his house; and he offered him the shells,"
+    },
+    "34": {
+      "text": "saying that he might use them in his dance. Then he gave the Raven his"
+    },
+    "35": {
+      "text": "hat. It was covered all over with abelone shells. He told him to wear his"
+    },
+    "36": {
+      "text": "hat while dancing the sisauˊk˙, and gave him his name, Nōnukomōˊtslaix˙.",
+      "native": "sisauˊk˙ Nōnukomōˊtslaix˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ō = o+U+0304",
+      "second": {
+        "37": {
+          "read": "sisauˊk˙,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Nōnukomōˊtslaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "Then he sent him back. When he reached his brother’s house, he gave him"
+    },
+    "38": {
+      "text": "a great many abelone shells."
+    }
+  }
+}

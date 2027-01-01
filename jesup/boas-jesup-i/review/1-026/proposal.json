@@ -1,0 +1,357 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "The following method of transcribing Indian words is used in the pub-"
+    },
+    "1": {
+      "text": "lications of the Jesup Expedition:"
+    },
+    "2": {
+      "text": "a, e, i, o, u, have their continental sounds (short).",
+      "second": {
+        "5": {
+          "read": "a, e, i, o, u",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "ā, ē, ī, ō, ū,",
+      "resolved": "ā = a+U+0304 | ē = e+U+0304 | ī = i+U+0304 | ō = o+U+0304 | ū = u+U+0304",
+      "second": {
+        "29": {
+          "read": "ā, ē, ī, ō,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "ē, ī, ō, ū,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "long vowels."
+    },
+    "5": {
+      "text": "ᴀ, ᴇ, ɪ, ᴏ, ᴜ, obscure vowels.",
+      "resolved": "ᴀ = U+1D00 | ᴇ = U+1D07 | ɪ = U+026A | ᴏ = U+1D0F | ᴜ = U+1D1C",
+      "second": {
+        "13": {
+          "read": "ᴀ, ᴇ, ɪ, ᴏ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "38": {
+          "read": "ɪ, ᴏ, ᴜ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "75": {
+          "read": "obscure vowels.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "vowels not articulated, but indicated by position of the mouth.",
+      "note": "headword ᵃ, ᵉ, ⁱ, ᵒ, ᵘ, lies left of the box",
+      "class": "layout"
+    },
+    "7": {
+      "text": "ä, in German Bär.",
+      "resolved": "ä = a+U+0308",
+      "second": {
+        "15": {
+          "read": "ä,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "in German Bär.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "aw in law.",
+      "note": "headword â, lies left of the box",
+      "class": "layout"
+    },
+    "9": {
+      "text": "ô, in German voll.",
+      "note": "headword ô, lies left of the box",
+      "class": "layout",
+      "second": {
+        "12": {
+          "read": "ô,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "resolved": "ô = o+U+0302"
+    },
+    "10": {
+      "text": "ê, e in bell.",
+      "resolved": "ê = e+U+0302",
+      "second": {
+        "15": {
+          "read": "ê,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "î, i in hill.",
+      "resolved": "î = i+U+0302",
+      "second": {
+        "15": {
+          "read": "î,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "separates vowels which do not form diphthongs.",
+      "note": "headword - lies left of the box",
+      "class": "layout"
+    },
+    "13": {
+      "text": "ai, i in island.",
+      "second": {
+        "9": {
+          "read": "ai,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "au, ow in how.",
+      "second": {
+        "21": {
+          "read": "au,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "l, as in English.",
+      "second": {
+        "15": {
+          "read": "l,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "ll, very long, slightly palatized by allowing a greater portion of",
+      "second": {
+        "6": {
+          "read": "ll,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "the back of the tongue to touch the palate."
+    },
+    "18": {
+      "text": "ꞁ, posterior palatal l; the tip of the tongue touches the alveoli",
+      "resolved": "ꞁ = U+A781",
+      "second": {
+        "2": {
+          "read": "ꞁ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "of the lower jaw, the back of the tongue is pressed against"
+    },
+    "20": {
+      "text": "the hard palate, sonant."
+    },
+    "21": {
+      "text": "ʟ, the same, short and exploded (surd).",
+      "resolved": "ʟ = U+029F",
+      "second": {
+        "3": {
+          "read": "ʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "q, velar k."
+    },
+    "23": {
+      "text": "English k.",
+      "note": "headword k, lies left of the box",
+      "class": "layout",
+      "as_printed": {
+        "k.": "a full stop"
+      },
+      "second": {
+        "90": {
+          "read": "English k.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "k˙, palatized k, almost ky.",
+      "resolved": "k˙ = k+U+02D9",
+      "second": {
+        "6": {
+          "read": "k˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "kx, posterior palatal k, between k and k˙.",
+      "resolved": "k˙ = k+U+02D9",
+      "second": {
+        "96": {
+          "read": "k and k˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "ᵷ, velar g.",
+      "resolved": "ᵷ = U+1D77",
+      "second": {
+        "36": {
+          "read": "ᵷ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "g˙, palatized g, almost gy.",
+      "resolved": "g˙ = g+U+02D9",
+      "second": {
+        "6": {
+          "read": "g˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "x, ch in German Bach."
+    },
+    "29": {
+      "text": "x̣, x pronounced at posterior border of hard palate.",
+      "second": {
+        "2": {
+          "read": "x,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "resolved": "x̣ = x+U+0323"
+    },
+    "30": {
+      "text": "x˙, palatal x as in German ich.",
+      "resolved": "x˙ = x+U+02D9",
+      "second": {
+        "5": {
+          "read": "x˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "s, c, are evidently the same sound, and might be written s˙ or c˙,",
+      "resolved": "s˙ = s+U+02D9 | c˙ = c+U+02D9",
+      "second": {
+        "88": {
+          "read": "be written s˙ or c",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "97": {
+          "read": "written s˙ or c˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "both being palatized; c (English sh) is pronounced with"
+    },
+    "33": {
+      "text": "open teeth, the tongue almost touching the palate immedi-"
+    },
+    "34": {
+      "text": "ately behind the alveoli; s is modified in the same manner."
+    },
+    "35": {
+      "text": "th as in thick.",
+      "note": "headword ç, lies left of the box",
+      "class": "layout"
+    },
+    "36": {
+      "text": "as in English, but surd and sonant are difficult to distinguish."
+    },
+    "37": {
+      "text": "d, t, b, p, g, k,",
+      "note": "box spans three stacked notation rows and their brace",
+      "class": "layout",
+      "second": {
+        "24": {
+          "read": "d, t, b, p, g, k,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "d, t, b, p, g, k,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "",
+      "note": "box holds only a leader dot; the h, of the row is outside the box",
+      "class": "layout"
+    },
+    "39": {
+      "text": "as in English."
+    },
+    "40": {
+      "text": "y, as in year.",
+      "second": {
+        "18": {
+          "read": "y,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "w, m, n, as in English.",
+      "note": "box spans three stacked notation rows and their brace",
+      "class": "layout",
+      "second": {
+        "11": {
+          "read": "w, m, n,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "24": {
+          "read": "w, m, n,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "designates increased stress of articulation.",
+      "note": "headword ! lies left of the box",
+      "class": "layout"
+    },
+    "43": {
+      "text": "ᵋ, is a very deep laryngeal intonation.",
+      "resolved": "ᵋ = U+1D4B",
+      "second": {
+        "3": {
+          "read": "ᵋ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

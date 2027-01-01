@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-113.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-113.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-113" HPOS="732" VPOS="1239" WIDTH="3571" HEIGHT="2955"><TextLine ID="mz_4-113_l1" HPOS="1174" VPOS="1239" WIDTH="2665" HEIGHT="108" BASELINE="1178 1317 3839 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 1317 1178 1347 3835 1339 3839 1308 3826 1239 1174 1243 1178 1317"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l2" HPOS="4086" VPOS="1243" WIDTH="174" HEIGHT="117" BASELINE="4086 1308 4260 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4086 1308 4086 1334 4147 1360 4151 1360 4156 1360 4260 1334 4260 1308 4260 1243 4086 1243 4086 1308"/>
+                        </Shape>
+                        <String CONTENT="271"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l3" HPOS="732" VPOS="1469" WIDTH="3545" HEIGHT="125" BASELINE="736 1560 4277 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 1477 862 1477 819 1482 775 1486 736 1486 732 1486 736 1560 736 1594 4273 1581 4277 1547 4268 1469 1915 1469 1911 1469 1906 1469 1815 1490 923 1473 905 1477"/>
+                        </Shape>
+                        <String CONTENT="dangerous to proceed farther. Knowing the warlike and treacherous nature of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l4" HPOS="741" VPOS="1612" WIDTH="3532" HEIGHT="99" BASELINE="741 1672 4273 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="741 1672 741 1711 4273 1711 4273 1672 4273 1612 741 1612 741 1672"/>
+                        </Shape>
+                        <String CONTENT="the people above, and seeing the extremely rough nature of the mountains, they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l5" HPOS="736" VPOS="1707" WIDTH="3541" HEIGHT="121" BASELINE="741 1789 4277 1780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="741 1789 741 1828 4273 1819 4277 1780 4268 1724 944 1707 940 1707 736 1728 741 1789"/>
+                        </Shape>
+                        <String CONTENT="concluded to return, which they did without striking a blow. It seems likely that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l6" HPOS="741" VPOS="1841" WIDTH="3540" HEIGHT="104" BASELINE="745 1902 4281 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="745 1902 741 1936 4273 1945 4281 1910 4277 1850 745 1841 745 1902"/>
+                        </Shape>
+                        <String CONTENT="most of these wars were carried on during the last and the early part of the present"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l7" HPOS="741" VPOS="1967" WIDTH="3540" HEIGHT="95" BASELINE="741 2027 4281 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="741 2027 741 2062 4281 2062 4281 2027 4281 1967 741 1967 741 2027"/>
+                        </Shape>
+                        <String CONTENT="century. The Lower Thompsons were on very friendly terms with the upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l8" HPOS="741" VPOS="2075" WIDTH="3545" HEIGHT="104" BASELINE="745 2149 4286 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="745 2149 745 2179 4281 2171 4286 2140 4277 2080 741 2075 745 2149"/>
+                        </Shape>
+                        <String CONTENT="bands and the Okanagon, and, when their hunting-parties met members of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l9" HPOS="745" VPOS="2188" WIDTH="3541" HEIGHT="113" BASELINE="745 2262 4286 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="745 2262 745 2301 4286 2301 4286 2262 4286 2201 745 2188 745 2262"/>
+                        </Shape>
+                        <String CONTENT="latter tribe in the mountains, they invariably interchanged presents. The reverse,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l10" HPOS="741" VPOS="2305" WIDTH="3536" HEIGHT="113" BASELINE="745 2370 4277 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="745 2370 741 2405 4268 2418 4277 2383 4273 2322 745 2305 745 2370"/>
+                        </Shape>
+                        <String CONTENT="however, was the case when they fell in with hunting-parties of Klickitat, for they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l11" HPOS="741" VPOS="2439" WIDTH="3540" HEIGHT="96" BASELINE="741 2496 4281 2496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="741 2496 741 2535 4281 2535 4281 2496 4281 2439 741 2439 741 2496"/>
+                        </Shape>
+                        <String CONTENT="always fought one another. In 1858 some of the Lower Thompsons carried on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l12" HPOS="741" VPOS="2561" WIDTH="3549" HEIGHT="95" BASELINE="741 2617 4290 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="741 2617 741 2656 4290 2656 4290 2617 4290 2561 741 2561 741 2617"/>
+                        </Shape>
+                        <String CONTENT="a desultory war for several months with the white miners. One engagement was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l13" HPOS="749" VPOS="2669" WIDTH="3532" HEIGHT="104" BASELINE="749 2734 4281 2734" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="749 2734 749 2773 4281 2773 4281 2734 4281 2673 749 2669 749 2734"/>
+                        </Shape>
+                        <String CONTENT="fought near Boston Bar, in which the Indians had eight or nine men killed. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l14" HPOS="745" VPOS="2790" WIDTH="3545" HEIGHT="104" BASELINE="749 2855 4290 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="749 2855 749 2894 4286 2886 4290 2847 4277 2790 745 2795 749 2855"/>
+                        </Shape>
+                        <String CONTENT="seems that the quarrel arose partly out of the rough manner in which some Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l15" HPOS="749" VPOS="2890" WIDTH="3541" HEIGHT="117" BASELINE="754 2964 4290 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 2964 749 2998 4281 3007 4290 2972 4286 2912 754 2890 754 2964"/>
+                        </Shape>
+                        <String CONTENT="had been treated by the whites, and the killing of an Indian by a white man with-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l16" HPOS="749" VPOS="3011" WIDTH="3537" HEIGHT="126" BASELINE="754 3081 4286 3089" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 3081 749 3111 1048 3137 1053 3137 4281 3120 4286 3089 4277 3011 754 3020 754 3081"/>
+                        </Shape>
+                        <String CONTENT="out any apparent cause. The natives retaliated by murdering a number of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l17" HPOS="749" VPOS="3137" WIDTH="3545" HEIGHT="121" BASELINE="754 3202 4294 3211" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 3202 749 3228 1044 3254 1048 3254 2522 3237 2682 3258 2686 3258 4290 3237 4294 3211 4294 3146 754 3137 754 3202"/>
+                        </Shape>
+                        <String CONTENT="whites. This affair was known as the “Fraser River War.” The lower bands"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l18" HPOS="749" VPOS="3258" WIDTH="3545" HEIGHT="108" BASELINE="754 3328 4294 3319" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 3328 754 3366 4290 3358 4294 3319 4281 3258 749 3263 754 3328"/>
+                        </Shape>
+                        <String CONTENT="took no part in the trouble, and their noted chief, Kaupêllst, offered himself to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l19" HPOS="754" VPOS="3371" WIDTH="2405" HEIGHT="112" BASELINE="758 3431 3159 3449" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 3431 754 3466 3150 3483 3159 3449 3155 3388 758 3371 758 3431"/>
+                        </Shape>
+                        <String CONTENT="whites as a hostage for the good conduct of his people."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l20" HPOS="957" VPOS="3496" WIDTH="3346" HEIGHT="104" BASELINE="957 3561 4303 3561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4299 3496 957 3496 957 3561 957 3600 4303 3600 4303 3561 4303 3518 4299 3496"/>
+                        </Shape>
+                        <String CONTENT="Some men of the upper bands were also at first hostile to the whites, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l21" HPOS="745" VPOS="3609" WIDTH="3554" HEIGHT="108" BASELINE="749 3670 4299 3683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="749 3670 745 3704 4290 3717 4299 3683 4294 3622 749 3609 749 3670"/>
+                        </Shape>
+                        <String CONTENT="made frequent inroads upon them; but the leading chiefs and the majority of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l22" HPOS="749" VPOS="3739" WIDTH="3554" HEIGHT="100" BASELINE="749 3800 4303 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="749 3800 749 3839 4303 3834 4303 3800 4303 3739 749 3739 749 3800"/>
+                        </Shape>
+                        <String CONTENT="people were friendly, appreciating the advantages of law and order, and the facili-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l23" HPOS="749" VPOS="3830" WIDTH="3554" HEIGHT="143" BASELINE="754 3912 4303 3921" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 3912 749 3943 3007 3973 3012 3973 4299 3951 4303 3921 4303 3860 4208 3834 4203 3834 4199 3834 4056 3856 4008 3834 4004 3834 3588 3834 3584 3834 3579 3834 3527 3860 3081 3860 3033 3834 3029 3834 3025 3834 3020 3834 3016 3834 2986 3860 2756 3860 2708 3834 2704 3834 2700 3834 2695 3834 2634 3856 2530 3830 2526 3830 2522 3830 2374 3852 2171 3830 2166 3830 2054 3852 2010 3830 2006 3830 2002 3830 1997 3830 1945 3852 1919 3830 1915 3830 1911 3830 1906 3830 1902 3830 1846 3852 1724 3830 1720 3830 1716 3830 1668 3852 1577 3830 1573 3830 1568 3830 1564 3830 1521 3852 1395 3830 1391 3830 754 3847 754 3912"/>
+                        </Shape>
+                        <String CONTENT="ties for obtaining food and clothing. With the steady progress of civilization the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l24" HPOS="754" VPOS="3977" WIDTH="3545" HEIGHT="104" BASELINE="754 4034 4299 4034" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 4034 754 4081 4299 4081 4299 4034 4299 3977 754 3977 754 4034"/>
+                        </Shape>
+                        <String CONTENT="tribe have become equally as law-abiding as the whites themselves, and even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-113_l25" HPOS="754" VPOS="4064" WIDTH="754" HEIGHT="130" BASELINE="758 4147 1508 4155" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 4147 754 4186 1499 4194 1508 4155 1503 4094 1230 4068 1226 4068 1222 4068 1135 4090 1057 4064 1053 4064 1048 4064 1044 4064 992 4086 758 4086 758 4147"/>
+                        </Shape>
+                        <String CONTENT="more hospitable."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

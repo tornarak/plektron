@@ -1,0 +1,352 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "32"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "having charge of the birth of all animal beings. While she is rocking the"
+    },
+    "3": {
+      "text": "cradle, she sings, —"
+    },
+    "4": {
+      "text": "“xoēsxoēsmaix˙nimōta nēkōˊk˙s ʟa nōēx˙ʟ!ᴇˊmalsaix˙ au au au au.",
+      "native": "xoēsxoēsmaix˙nimōta nēkōˊk˙s ʟa nōēx˙ʟ!ᴇˊmalsaix˙ au au au au",
+      "resolved": "ē = e+U+0304 | ō = o+U+0304 | ˙ = U+02D9 | ˊ = U+02CA | ʟ = U+029F | ᴇ = U+1D07",
+      "second": {
+        "23": {
+          "read": "“xoēsxoēsmaix˙nimōta nēkōˊk˙s",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "66": {
+          "read": "nōēx˙ʟ!ᴇˊmalsaix˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "49": {
+          "read": "ʟa",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "au au au au.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "97": {
+          "read": "au.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Aayotsētskʼōx˙ʼats sîx˙ʼixōʟayāˊmk˙tētsʼats snᴇmnᴇmk˙ʼāˊltowasōats ayawa",
+      "native": "Aayotsētskʼōx˙ʼats sîx˙ʼixōʟayāˊmk˙tētsʼats snᴇmnᴇmk˙ʼāˊltowasōats ayawa",
+      "resolved": "ē = e+U+0304 | ʼ = U+02BC | ō = o+U+0304 | ˙ = U+02D9 | î = i+U+0302 | ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "46": {
+          "read": "Aayotsētskʼōx˙ʼats sîx˙ʼixōʟayāˊmk˙tētsʼats snᴇmnᴇmk˙ʼāˊltowasōats",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "ayawa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "sōyōnxsōats au au au au.”",
+      "native": "sōyōnxsōats au au au au",
+      "resolved": "ō = o+U+0304",
+      "second": {
+        "22": {
+          "read": "sōyōnxsōats au",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "au au au",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "au.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Another deity living in the House of Myths is the mother of flowers,"
+    },
+    "8": {
+      "text": "called Nonōˊosqa (Plate X, Figs. 7 and 9), the daughter of Snukpaˊnʟîts. It",
+      "native": "Nonōˊosqa Snukpaˊnʟîts",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F | î = i+U+0302",
+      "meaning": {
+        "Snukpaˊnʟîts": "going to the right"
+      },
+      "second": {
+        "15": {
+          "read": "Nonōˊosqa",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "Snukpaˊnʟîts.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "seems that this last name means “going to the right.” This evidently refers",
+      "second": {
+        "46": {
+          "read": "“going to",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "to the fact that the Sun is believed to move on his path towards the west,"
+    },
+    "11": {
+      "text": "face forward, and consequently during the spring months ascends the sky"
+    },
+    "12": {
+      "text": "moving towards the right; so that Snukpaˊnʟîts, moving to the right, means",
+      "native": "Snukpaˊnʟîts",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F | î = i+U+0302",
+      "second": {
+        "54": {
+          "read": "at Snukpaˊnʟîts,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "at the same time the springtime, when the sun is moving up the sky."
+    },
+    "14": {
+      "text": "This is the time when flowers begin to sprout. Every spring Nonōˊosqa",
+      "native": "Nonōˊosqa",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "93": {
+          "read": "Nonōˊosqa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "gives birth to all the plants in the order in which they begin to appear."
+    },
+    "16": {
+      "text": "A shaman is called to her aid by two old women who assist her (Plate X,"
+    },
+    "17": {
+      "text": "Figs. 8 and 11)."
+    },
+    "18": {
+      "text": "Every year, at the time of the winter solstice, the deities determine who"
+    },
+    "19": {
+      "text": "shall die during the ensuing year. Two beings called Kakêstsaiˊōʟ ōla",
+      "native": "Kakêstsaiˊōʟ ōla",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA | ō = o+U+0304 | ʟ = U+029F",
+      "second": {
+        "85": {
+          "read": "Kakêstsaiˊōʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "97": {
+          "read": "ōla",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "xmāˊnoas are placed on the ends of a long plank, which is supported at its",
+      "native": "xmāˊnoas",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "5": {
+          "read": "xmāˊnoas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "centre, and swings like a seesaw. Then all the men and all the animals"
+    },
+    "22": {
+      "text": "are called to stand near the ends of the plank. When one of the swinging"
+    },
+    "23": {
+      "text": "beings falls down from the plank, the person standing near it will die sooner"
+    },
+    "24": {
+      "text": "than the one standing at the opposite end. The deities have a messenger"
+    },
+    "25": {
+      "text": "called Nutsᴇkoaˊlsika (that means “long ear”), who carries all the news",
+      "native": "Nutsᴇkoaˊlsika",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "meaning": {
+        "Nutsᴇkoaˊlsika": "long ear"
+      },
+      "second": {
+        "19": {
+          "read": "Nutsᴇkoaˊlsika",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "from our earth up to the House of Myths. Aʟkʼuntāˊm has two children, —",
+      "native": "Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "64": {
+          "read": "Aʟkʼuntāˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "the deer, who is called Snoōˊlᴇxᴇlts Aʟkʼuntāˊm, that is, “the foolish son",
+      "native": "Snoōˊlᴇxᴇlts Aʟkʼuntāˊm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304",
+      "second": {
+        "48": {
+          "read": "Snoōˊlᴇxᴇlts Aʟkʼuntāˊm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "of Aʟkʼuntāˊm” (Plate VII, Fig. 8), and ʟēᴇxonix˙îs Aʟkʼuntāˊm. I have",
+      "native": "Aʟkʼuntāˊm ʟēᴇxonix˙îs Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ē = e+U+0304 | ᴇ = U+1D07 | ˙ = U+02D9 | î = i+U+0302",
+      "second": {
+        "12": {
+          "read": "Aʟkʼuntāˊm”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "ʟēᴇxonix˙îs Aʟkʼuntāˊm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "not been able to learn any thing in regard to the functions of these two"
+    },
+    "30": {
+      "text": "beings."
+    },
+    "31": {
+      "text": "While Sᴇnx and Aʟkʼuntāˊm are principally concerned with the fates",
+      "native": "Sᴇnx Aʟkʼuntāˊm",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "30": {
+          "read": "Aʟkʼuntāˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "of mankind, they do not personally interfere with the doings of man. Their"
+    },
+    "33": {
+      "text": "thoughts are carried out by four brothers, who are called collectively Mas-"
+    },
+    "34": {
+      "text": "masalāˊnix or Ōntsk˙ēˊmtᴇnᴇm (Plate VIII, Figs. 1-4). These brothers are",
+      "native": "masalāˊnix Ōntsk˙ēˊmtᴇnᴇm",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | Ō = O+U+0304 | ˙ = U+02D9 | ē = e+U+0304 | ᴇ = U+1D07",
+      "second": {
+        "7": {
+          "read": "masalāˊnix",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "29": {
+          "read": "Ōntsk˙ēˊmtᴇnᴇm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "Maʟapāˊlitsêk˙ (“the one who finishes his work by chopping once”), Yulaˊ-",
+      "native": "Maʟapāˊlitsêk˙",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ê = e+U+0302 | ˙ = U+02D9",
+      "meaning": {
+        "Maʟapāˊlitsêk˙": "the one who finishes his work by chopping once"
+      },
+      "second": {
+        "10": {
+          "read": "Maʟapāˊlitsêk˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "Yulaˊ-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "timot (“the one who finishes his work by rubbing once”), Maʟʼapēˊexoêk˙",
+      "native": "timot Maʟʼapēˊexoêk˙",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA | ê = e+U+0302 | ˙ = U+02D9",
+      "meaning": {
+        "timot": "the one who finishes his work by rubbing once",
+        "Maʟʼapēˊexoêk˙": "the one who finishes his work by cutting once"
+      },
+      "second": {
+        "90": {
+          "read": "Maʟʼapēˊexoêk˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "4": {
+          "read": "timot",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "(“the one who finishes his work by cutting once”), and Iʟʼiʟuˊlak˙. They",
+      "native": "Iʟʼiʟuˊlak˙",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "85": {
+          "read": "Iʟʼiʟuˊlak˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "have a sister called ʟʼaˊqumêîks. These four brothers live in an elevated",
+      "native": "ʟʼaˊqumêîks",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ˊ = U+02CA | ê = e+U+0302 | î = i+U+0302",
+      "second": {
+        "37": {
+          "read": "ʟʼaˊqumêîks.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "ʟʼaˊqumêîks": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "39": {
+      "text": "room in the rear of the House of Myths. They are engaged in carving"
+    },
+    "40": {
+      "text": "and painting. It is said that they gave man his arts. They taught him to"
+    },
+    "41": {
+      "text": "build canoes, to make boxes, to build houses, and to carve in wood and to"
+    }
+  }
+}

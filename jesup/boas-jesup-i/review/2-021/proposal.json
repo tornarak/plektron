@@ -1,0 +1,484 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "41"
+    },
+    "2": {
+      "text": "Smayāˊna, that is considered a human being. It is said that his children",
+      "native": "Smayāˊna",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "6": {
+          "read": "Smayāˊna,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "make the canoe go up Bella Coola River with the rising tide, Aˊnxumk˙ila.",
+      "native": "Aˊnxumk˙ila",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "91": {
+          "read": "Aˊnxumk˙ila.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "The canoe travels the distance from the mouth of the river to the mountain"
+    },
+    "5": {
+      "text": "Smayāˊna in a single tide. The canoe “Nōˊak˙nᴇm” stays for four months.",
+      "native": "Smayāˊna Nōˊak˙nᴇm",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9 | ᴇ = U+1D07",
+      "as_printed": {
+        "Nōˊak˙nᴇm": "ˊ is a straight slanted stroke, not the curled comma ʼ"
+      },
+      "second": {
+        "60": {
+          "read": "“Nōˊak˙nᴇm”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "6": {
+          "read": "Smayāˊna in",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Then the canoe “Kunkunuˊqtstuʟs” returns from the country of the Salmon,",
+      "native": "Kunkunuˊqtstuʟs",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "32": {
+          "read": "“Kunkunuˊqtstuʟs”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "while “Nōˊak˙nᴇm” leaves again. It is said that all the gods of the House of",
+      "native": "Nōˊak˙nᴇm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+      "as_printed": {
+        "Nōˊak˙nᴇm": "ˊ is a straight slanted stroke, not the curled comma ʼ"
+      },
+      "second": {
+        "15": {
+          "read": "“Nōˊak˙nᴇm”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Myths come to the villages of the Bella Coola in the canoe “Nōˊak˙nᴇm.”",
+      "native": "Nōˊak˙nᴇm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+      "as_printed": {
+        "Nōˊak˙nᴇm": "ˊ is a straight slanted stroke, not the curled comma ʼ"
+      },
+      "second": {
+        "91": {
+          "read": "“Nōˊak˙nᴇm.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "The arrival and the departure of these canoes are strictly regulated"
+    },
+    "10": {
+      "text": "according to the calendar of the Bella Coola, which for this reason should"
+    },
+    "11": {
+      "text": "be explained in connection with their beliefs. The Bella Coola divide the"
+    },
+    "12": {
+      "text": "year into two parts, which are separated by the winter and summer solstices."
+    },
+    "13": {
+      "text": "The solstices are periods of indefinite length, between which five months"
+    },
+    "14": {
+      "text": "are counted. Each solstice is reckoned, therefore, as approximately six"
+    },
+    "15": {
+      "text": "weeks. The names of the months are as follows: —"
+    },
+    "16": {
+      "text": "Sēᴇˊmt (winter solstice)",
+      "native": "Sēᴇˊmt",
+      "resolved": "ē = e+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "meaning": {
+        "Sēᴇˊmt": "winter solstice"
+      },
+      "as_printed": {
+        "Sēᴇˊmt": "ˊ printed after ᴇ, between ᴇ and m"
+      },
+      "second": {
+        "12": {
+          "read": "Sēᴇˊmt",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "(winter solstice)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "Sēᴇˊmt (summer solstice)",
+      "native": "Sēᴇˊmt",
+      "resolved": "ē = e+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "meaning": {
+        "Sēᴇˊmt": "summer solstice"
+      },
+      "as_printed": {
+        "Sēᴇˊmt": "ˊ printed after ᴇ, between ᴇ and m"
+      },
+      "second": {
+        "12": {
+          "read": "Sēᴇˊmt",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "(summer solstice)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "Sxōlᴇˊmx˙ᴇnᴇm",
+      "native": "Sxōlᴇˊmx˙ᴇnᴇm",
+      "resolved": "ō = o+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "50": {
+          "read": "Sxōlᴇˊmx˙ᴇnᴇm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "Sîˊʟxum",
+      "native": "Sîˊʟxum",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "50": {
+          "read": "Sîˊʟxum",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "Aʟaōˊnstimōt",
+      "native": "Aʟaōˊnstimōt",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "Aʟaōˊnstimōt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Sexexēˊmut",
+      "native": "Sexexēˊmut",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "Sexexēˊmut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Siaqʼuˊm",
+      "native": "Siaqʼuˊm",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "Siaqʼuˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "Sinuʟlāˊlsᴇmtᴇnᴇm",
+      "native": "Sinuʟlāˊlsᴇmtᴇnᴇm",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "50": {
+          "read": "Sinuʟlāˊlsᴇmtᴇnᴇm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Siqiōˊlx˙",
+      "native": "Siqiōˊlx˙",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "50": {
+          "read": "Siqiōˊlx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Tsi sitak˙āˊns tsᴇau Anaūlikutsʼaiˊx˙",
+      "native": "Tsi sitak˙āˊns tsᴇau Anaūlikutsʼaiˊx˙",
+      "resolved": "˙ = U+02D9 | ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ū = u+U+0304 | ʼ = U+02BC",
+      "second": {
+        "78": {
+          "read": "Anaūlikutsʼaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "27": {
+          "read": "Tsi sitak˙āˊns tsᴇau",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "Sinōˊmoak˙",
+      "native": "Sinōˊmoak˙",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "50": {
+          "read": "Sinōˊmoak˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "ʟᴇmuʟēˊm",
+      "native": "ʟᴇmuʟēˊm",
+      "resolved": "ʟ = U+029F | ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "ʟᴇmuʟēˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "The canoe “Nōˊak˙nᴇm” arrives, and “Kunkunuˊqtstuʟs” leaves, in the",
+      "native": "Nōˊak˙nᴇm Kunkunuˊqtstuʟs",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07 | ʟ = U+029F",
+      "as_printed": {
+        "Nōˊak˙nᴇm": "ˊ is a straight slanted stroke, not the curled comma ʼ"
+      },
+      "second": {
+        "23": {
+          "read": "“Nōˊak˙nᴇm”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "65": {
+          "read": "“Kunkunuˊqtstuʟs”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "month Sinuʟlāˊlsᴇmtᴇnᴇm. The canoe “Nōˊak˙nᴇm” leaves, and “Kun-",
+      "native": "Sinuʟlāˊlsᴇmtᴇnᴇm Nōˊak˙nᴇm",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ˙ = U+02D9",
+      "as_printed": {
+        "Nōˊak˙nᴇm": "ˊ is a straight slanted stroke, not the curled comma ʼ"
+      },
+      "second": {
+        "23": {
+          "read": "Sinuʟlāˊlsᴇmtᴇnᴇm.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "63": {
+          "read": "“Nōˊak˙nᴇm”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "kunuˊqtstuʟs” returns, in the month Sxōlᴇˊmx˙ᴇnᴇm.",
+      "native": "kunuˊqtstuʟs Sxōlᴇˊmx˙ᴇnᴇm",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F | ō = o+U+0304 | ᴇ = U+1D07 | ˙ = U+02D9",
+      "second": {
+        "25": {
+          "read": "kunuˊqtstuʟs” returns, in",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "month Sxōlᴇˊmx˙ᴇnᴇm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "At the moment when the canoe “Nōˊak˙nᴇm” arrives, a deity called",
+      "native": "Nōˊak˙nᴇm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+      "as_printed": {
+        "Nōˊak˙nᴇm": "ˊ is a straight slanted stroke, not the curled comma ʼ"
+      },
+      "second": {
+        "53": {
+          "read": "“Nōˊak˙nᴇm”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "Anaūlikutsʼaiˊx˙ (Plate XII, Figs. 1 and 2), who is believed to live in a cave,",
+      "native": "Anaūlikutsʼaiˊx˙",
+      "resolved": "ū = u+U+0304 | ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "10": {
+          "read": "Anaūlikutsʼaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "opens the door of her abode. There is one deity of this name to each vil-"
+    },
+    "34": {
+      "text": "lage. Her cave is called Nuskêsiūˊtsta. It is said that one Anaūlikutsʼaiˊx˙",
+      "native": "Nuskêsiūˊtsta Anaūlikutsʼaiˊx˙",
+      "resolved": "ê = e+U+0302 | ū = u+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ˙ = U+02D9",
+      "second": {
+        "42": {
+          "read": "Nuskêsiūˊtsta.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "89": {
+          "read": "Anaūlikutsʼaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "lives on the mountain Sqtsʟ. Her house is described as a large hollow",
+      "native": "Sqtsʟ",
+      "resolved": "ʟ = U+029F",
+      "second": {
+        "36": {
+          "read": "Sqtsʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "bowlder suspended from the top of the mountain by means of a rope. Each",
+      "as_printed": {
+        "bowlder": "w printed; old spelling"
+      },
+      "second": {
+        "5": {
+          "read": "bowlder",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "Anaūlikutsʼaiˊx˙ has an older sister who is called Nutsēˊxᴇnᴇm. When the",
+      "native": "Anaūlikutsʼaiˊx˙ Nutsēˊxᴇnᴇm",
+      "resolved": "ū = u+U+0304 | ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9 | ē = e+U+0304 | ᴇ = U+1D07",
+      "second": {
+        "79": {
+          "read": "Nutsēˊxᴇnᴇm.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "11": {
+          "read": "Anaūlikutsʼaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "canoe “Nōˊak˙nᴇm” appears, and she opens her door, she steps outside and",
+      "native": "Nōˊak˙nᴇm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+      "as_printed": {
+        "Nōˊak˙nᴇm": "ˊ is a straight slanted stroke, not the curled comma ʼ"
+      },
+      "second": {
+        "16": {
+          "read": "“Nōˊak˙nᴇm”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "stands in front of her house, dancing, with trembling hands. When a person"
+    },
+    "40": {
+      "text": "sees her, he faints. His soul is taken into her house, and is initiated into"
+    },
+    "41": {
+      "text": "the secrets of the kūˊsiut.",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "85": {
+          "read": "kūˊsiut.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "A particular Nuskêsiūˊtsta is believed to be at the foot of the creek",
+      "native": "Nuskêsiūˊtsta",
+      "resolved": "ê = e+U+0302 | ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "28": {
+          "read": "Nuskêsiūˊtsta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "Anōˊnk˙, on the northern side of North Bentinck Arm, near the mouth of",
+      "native": "Anōˊnk˙",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "6": {
+          "read": "Anōˊnk˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "Bella Coola River. A woman called Nustsxoaxlōˊstxuîʟ lives there. She is",
+      "native": "Nustsxoaxlōˊstxuîʟ",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | î = i+U+0302 | ʟ = U+029F",
+      "second": {
+        "60": {
+          "read": "Nustsxoaxlōˊstxuîʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "45": {
+      "text": "described as emaciated, of black skin, and as wearing a black blanket. A"
+    },
+    "46": {
+      "text": "certain chief who lived long ago was the first to see her. He was initiated"
+    },
+    "47": {
+      "text": "by her, and after his return he performed a dance, and told what he had"
+    },
+    "48": {
+      "text": "seen. Then he died."
+    },
+    "49": {
+      "text": "6—MEM. AM. MUS. NAT. HIST., VOL. II. AUG., 1898."
+    }
+  }
+}

@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-053.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-053.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-053" HPOS="680" VPOS="1287" WIDTH="3571" HEIGHT="5230"><TextLine ID="mz_4-053_l2" HPOS="1122" VPOS="1291" WIDTH="2687" HEIGHT="104" BASELINE="1122 1360 3809 1360" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1360 1122 1395 3805 1395 3809 1360 3805 1291 1122 1291 1122 1360"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l1" HPOS="4017" VPOS="1287" WIDTH="212" HEIGHT="117" BASELINE="4026 1356 4229 1343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4026 1356 4026 1382 4078 1404 4082 1404 4086 1404 4229 1369 4229 1343 4216 1287 4017 1295 4026 1356"/>
+                        </Shape>
+                        <String CONTENT="211"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l3" HPOS="680" VPOS="1521" WIDTH="3558" HEIGHT="117" BASELINE="684 1607 4238 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 1607 684 1638 4234 1633 4238 1599 4229 1529 862 1521 858 1521 680 1542 684 1607"/>
+                        </Shape>
+                        <String CONTENT="century from the Okanagon, while others maintain that it has been borrowed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l4" HPOS="680" VPOS="1651" WIDTH="1781" HEIGHT="103" BASELINE="684 1715 2461 1724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 1715 680 1746 2452 1754 2461 1724 2457 1659 684 1651 684 1715"/>
+                        </Shape>
+                        <String CONTENT="from the Athapascan tribes to the north."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l5" HPOS="884" VPOS="1750" WIDTH="3354" HEIGHT="126" BASELINE="888 1841 4238 1832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="888 1841 888 1876 4234 1867 4238 1832 4229 1776 3471 1750 3467 1750 3181 1772 3124 1750 3120 1750 3116 1750 2990 1772 2925 1750 2921 1750 2916 1750 2912 1750 2860 1776 884 1776 888 1841"/>
+                        </Shape>
+                        <String CONTENT="In the modern style of moccasin the bottom piece is cut still larger, so that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l6" HPOS="689" VPOS="1897" WIDTH="3545" HEIGHT="96" BASELINE="689 1958 4234 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 1958 689 1993 4234 1993 4234 1958 4234 1897 689 1897 689 1958"/>
+                        </Shape>
+                        <String CONTENT="when turned over the foot it almost reaches up to the instep. The upper of this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l7" HPOS="680" VPOS="1988" WIDTH="3554" HEIGHT="122" BASELINE="684 2080 4234 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2080 684 2110 4229 2106 4234 2071 4225 2010 2457 1988 2452 1988 2448 1988 2400 2010 1005 1993 1001 1993 680 2014 684 2080"/>
+                        </Shape>
+                        <String CONTENT="moccasin is therefore very small. The bottom piece is gathered in in the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l8" HPOS="684" VPOS="2114" WIDTH="3550" HEIGHT="117" BASELINE="689 2197 4234 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2197 689 2231 4229 2227 4234 2188 4225 2123 1018 2114 1014 2114 684 2136 689 2197"/>
+                        </Shape>
+                        <String CONTENT="way as just described; but, owing to the great distance between the upper and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l9" HPOS="689" VPOS="2253" WIDTH="3545" HEIGHT="95" BASELINE="689 2314 4234 2314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2314 689 2348 4234 2348 4234 2314 4234 2253 689 2253 689 2314"/>
+                        </Shape>
+                        <String CONTENT="the toe, a wedge-shaped piece is cut out of the bottom piece in front, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l10" HPOS="684" VPOS="2357" WIDTH="3550" HEIGHT="108" BASELINE="684 2426 4234 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2426 684 2465 4234 2465 4234 2426 4234 2370 684 2357 684 2426"/>
+                        </Shape>
+                        <String CONTENT="latter sewed up, so that a seam runs from the upper to the toe, over the middle"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l11" HPOS="684" VPOS="2487" WIDTH="3554" HEIGHT="95" BASELINE="684 2548 4238 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2548 684 2582 4238 2582 4238 2548 4238 2487 684 2487 684 2548"/>
+                        </Shape>
+                        <String CONTENT="of the foot. The leg-piece and the tongue are the same as in the moccasin just"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l12" HPOS="693" VPOS="2604" WIDTH="3536" HEIGHT="104" BASELINE="693 2665 4229 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 2665 693 2708 4225 2708 4229 2665 4225 2604 693 2604 693 2665"/>
+                        </Shape>
+                        <String CONTENT="described. This style of moccasin is frequently used in winter. It is made very"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l13" HPOS="680" VPOS="5204" WIDTH="3567" HEIGHT="126" BASELINE="684 5299 4247 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3757 5213 3714 5213 3670 5213 3627 5213 3584 5213 3540 5213 3497 5213 3454 5213 3410 5213 3367 5213 3324 5213 3280 5213 3237 5213 3194 5213 3150 5213 3107 5213 3064 5213 3029 5208 3007 5221 2153 5208 2153 5208 2110 5208 2067 5208 2023 5208 1980 5208 1937 5208 1893 5208 1859 5204 1807 5230 697 5230 680 5243 684 5299 684 5330 4242 5317 4247 5286 4238 5221 3766 5213 3757 5213"/>
+                        </Shape>
+                        <String CONTENT="large, so that socks of sagebrush or pieces of skin may be worn inside. Nowadays"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l14" HPOS="684" VPOS="5343" WIDTH="3558" HEIGHT="104" BASELINE="689 5408 4242 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5408 689 5447 4238 5438 4242 5399 4229 5343 684 5347 689 5408"/>
+                        </Shape>
+                        <String CONTENT="the Indians use a coarse linen for the leg-pieces, because it dries more easily than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l15" HPOS="684" VPOS="5438" WIDTH="3554" HEIGHT="130" BASELINE="689 5533 4238 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4216 5464 3883 5464 3822 5438 3818 5438 3813 5438 3809 5438 3805 5438 3779 5460 3740 5438 3735 5438 3731 5438 3727 5438 3722 5438 3692 5464 3480 5464 3419 5438 3415 5438 3410 5438 3406 5438 3328 5460 2994 5442 2990 5442 2986 5442 2981 5442 2951 5468 2713 5468 2656 5442 2652 5442 2647 5442 2474 5464 2379 5442 2374 5442 2370 5442 2210 5464 2101 5442 2097 5442 1950 5464 1889 5442 1885 5442 1880 5442 1876 5442 1776 5468 871 5447 866 5447 684 5473 689 5533 689 5568 4234 5568 4238 5520 4234 5499 4216 5464"/>
+                        </Shape>
+                        <String CONTENT="smoked doeskin (Fig. 171). Sometimes the toe is cut and sewed in a way"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l16" HPOS="689" VPOS="5590" WIDTH="3549" HEIGHT="91" BASELINE="689 5646 4238 5646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5646 689 5681 4238 5681 4238 5646 4238 5590 689 5590 689 5646"/>
+                        </Shape>
+                        <String CONTENT="similar to that shown in Fig. 172, but this style has nearly gone out of use."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l17" HPOS="689" VPOS="5681" WIDTH="3558" HEIGHT="130" BASELINE="693 5772 4247 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 5772 693 5811 4242 5798 4247 5759 4238 5698 1902 5681 1898 5681 1893 5681 1889 5681 1863 5702 732 5685 728 5685 723 5685 719 5685 689 5698 693 5772"/>
+                        </Shape>
+                        <String CONTENT="Almost all moccasins have trailers at the heel, from about one inch to two inches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l18" HPOS="689" VPOS="5798" WIDTH="1191" HEIGHT="147" BASELINE="689 5889 1880 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5889 689 5919 1308 5945 1313 5945 1317 5945 1391 5923 1412 5945 1417 5945 1421 5945 1425 5945 1430 5945 1495 5923 1529 5945 1534 5945 1538 5945 1542 5945 1880 5923 1880 5889 1880 5819 1841 5798 1837 5798 1833 5798 1828 5798 1824 5798 1768 5824 1434 5798 1430 5798 1425 5798 1421 5798 1421 5802 1395 5828 1261 5828 1092 5798 1087 5798 1083 5798 1079 5798 1040 5824 1001 5798 996 5798 992 5798 988 5798 983 5798 892 5824 853 5798 849 5798 845 5798 840 5798 836 5798 832 5798 832 5802 806 5828 689 5828 689 5889"/>
+                        </Shape>
+                        <String CONTENT="and a half long (Fig. 173)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l19" HPOS="901" VPOS="5910" WIDTH="3350" HEIGHT="130" BASELINE="905 6010 4251 5993" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 6010 905 6040 4251 6023 4251 5993 4242 5932 3601 5910 3597 5910 3402 5936 901 5936 905 6010"/>
+                        </Shape>
+                        <String CONTENT="For walking on slippery ground, two strips of skin are sewed to the under"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l20" HPOS="680" VPOS="6053" WIDTH="2735" HEIGHT="104" BASELINE="684 6114 3415 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 6114 680 6144 3406 6157 3415 6123 3410 6062 684 6053 684 6114"/>
+                        </Shape>
+                        <String CONTENT="side of the sole of the moccasin, running crosswise (Fig. 171)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l21" HPOS="892" VPOS="6149" WIDTH="3355" HEIGHT="138" BASELINE="897 6240 4247 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="897 6240 897 6274 3124 6287 3129 6287 4242 6261 4247 6227 4238 6170 3129 6149 3124 6149 3120 6149 3046 6170 2019 6153 2015 6153 2010 6153 2006 6153 1971 6175 936 6157 931 6157 927 6157 923 6157 892 6170 897 6240"/>
+                        </Shape>
+                        <String CONTENT="Another modern moccasin is made just like a slipper, with a sole, and an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l22" HPOS="684" VPOS="6266" WIDTH="3563" HEIGHT="130" BASELINE="689 6361 4247 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6361 689 6396 4247 6383 4247 6348 4238 6287 3059 6266 3055 6266 3051 6266 3046 6266 3012 6287 1958 6270 1954 6270 1846 6292 1057 6274 1053 6274 684 6296 689 6361"/>
+                        </Shape>
+                        <String CONTENT="upper which is sewed up at the heel. To this is attached an ankle-piece, which is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-053_l23" HPOS="684" VPOS="6391" WIDTH="646" HEIGHT="126" BASELINE="689 6478 1330 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6478 689 6517 1326 6513 1330 6469 1321 6409 702 6391 697 6391 693 6391 689 6391 689 6396 684 6396 689 6478"/>
+                        </Shape>
+                        <String CONTENT="laced in front."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,339 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "65"
+    },
+    "2": {
+      "text": "told his companion that he was going to cross the river to see the Snēnēˊîq",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "94": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "from near by. He did so, and when he reached her, he touched her feet, and"
+    },
+    "4": {
+      "text": "joined in her wails. After a short time she stopped. Then the young man"
+    },
+    "5": {
+      "text": "said, “I came here because I am your friend.” And she replied, “I lost my"
+    },
+    "6": {
+      "text": "child, therefore I sit here wailing.” Then she arose, took a copper on which"
+    },
+    "7": {
+      "text": "she had been sitting, and said, “My dear, you pitied me, therefore I will give"
+    },
+    "8": {
+      "text": "you supernatural powers. I will be your supernatural helper. Look at my"
+    },
+    "9": {
+      "text": "house. It is very large, and beautifully painted. When you build a house,"
+    },
+    "10": {
+      "text": "decorate it in the same manner, and every thing I have here shall be yours."
+    },
+    "11": {
+      "text": "You shall distribute it among your people. I am now going to Naˊus.”",
+      "native": "Naˊus",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "94": {
+          "read": "to Naˊus.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "The young man returned home, carrying the copper in his mat. He told"
+    },
+    "13": {
+      "text": "his friends what had happened. Upon his request, they accompanied him to"
+    },
+    "14": {
+      "text": "the house of the Snēnēˊîq, and helped him to carry down the presents which",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "29": {
+          "read": "Snēnēˊîq,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "he had received. Then the young man gave a festival, and distributed the"
+    },
+    "16": {
+      "text": "presents among his tribe."
+    },
+    "17": {
+      "text": "TRADITION OF STŪˊÎX˙.",
+      "native": "STŪˊÎX˙",
+      "resolved": "Ū = U+0055+U+0304 | ˊ = U+02CA | Î = U+0049+U+0302 | ˙ = U+02D9",
+      "second": {
+        "80": {
+          "read": "of Stūˊîx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "The Sun sent down Aʟliˊx˙imōt sîs ti Sōnx tʼaix˙, Sēxēˊm, Xēˊmtsioa,",
+      "native": "Aʟliˊx˙imōt sîs ti Sōnx tʼaix˙ Sēxēˊm Xēˊmtsioa",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ō = o+U+0304 | î = i+U+0302 | ʼ = U+02BC | ē = e+U+0304",
+      "as_printed": {
+        "Sōnx": "no raised dot after x",
+        "Aʟliˊx˙imōt": "stress ˊ after i, as printed",
+        "Xēˊmtsioa": "the scan prints it so; looked at beside the near word by the coordinator"
+      },
+      "second": {
+        "57": {
+          "read": "Sōnx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "34": {
+          "read": "Aʟliˊx˙imōt",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "37": {
+          "read": "Aʟliˊx˙imōt sîs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "69": {
+          "read": "Sōnx tʼaix˙, Sēxēˊm,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Xēˊmtsioa,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "22": {
+          "read": "down",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "Anuxēˊm, Kêsmīˊo, Nutseqōˊax, and a woman, Kêmiowaˊna, from Nusmaˊta.",
+      "native": "Anuxēˊm Kêsmīˊo Nutseqōˊax Kêmiowaˊna Nusmaˊta",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ê = e+U+0302 | ī = i+U+0304 | ō = o+U+0304",
+      "as_printed": {
+        "Nusmaˊta": "plain a after m, as printed"
+      },
+      "second": {
+        "92": {
+          "read": "Nusmaˊta.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "6": {
+          "read": "Anuxēˊm,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "28": {
+          "read": "Kêsmīˊo, Nutseqōˊax,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "69": {
+          "read": "woman, Kêmiowaˊna, from",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "They came down at a place near sunrise called Aʟtitxāˊaxʟᴇlxs ti Sōnx tʼaix˙.",
+      "native": "Aʟtitxāˊaxʟᴇlxs ti Sōnx tʼaix˙",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʼ = U+02BC | ˙ = U+02D9",
+      "second": {
+        "92": {
+          "read": "Sōnx tʼaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "69": {
+          "read": "Aʟtitxāˊaxʟᴇlxs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "In their house all the languages were written down, and were distributed"
+    },
+    "22": {
+      "text": "among the various tribes. Nutseqōˊax did not assume human shape, but",
+      "native": "Nutseqōˊax",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "45": {
+          "read": "Nutseqōˊax",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "remained what he had been in heaven, a wolf. They began to travel down"
+    },
+    "24": {
+      "text": "Bella Coola River. Anuxēˊm staid at Kōʟnalōs, near the source of Bella",
+      "native": "Anuxēˊm Kōʟnalōs",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ʟ = U+029F",
+      "second": {
+        "32": {
+          "read": "Anuxēˊm",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "58": {
+          "read": "Kōʟnalōs,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Coola River. Kêsmīˊo staid in the country now inhabited by the T!aaˊnsnē",
+      "native": "Kêsmīˊo T!aaˊnsnē",
+      "resolved": "ê = e+U+0302 | ī = i+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "meaning": {
+        "T!aaˊnsnē": "Carriers"
+      },
+      "second": {
+        "93": {
+          "read": "T!aaˊnsnē",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "23": {
+          "read": "Kêsmīˊo",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "(“Carriers”). The others went down towards the sea over the mountains."
+    },
+    "27": {
+      "text": "Sēxēˊm carried their house in a small box. Its name was Nutsʼaxmaˊls.",
+      "native": "Sēxēˊm Nutsʼaxmaˊls",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "second": {
+        "4": {
+          "read": "Sēxēˊm",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "Nutsʼaxmaˊls.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "Finally they arrived on Mount Nūˊya. That means “bare mountain.” They",
+      "native": "Nūˊya",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Nūˊya": "bare mountain"
+      },
+      "second": {
+        "48": {
+          "read": "Nūˊya.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "descended to the river, and put down the house, and it enlarged until it"
+    },
+    "30": {
+      "text": "reached the natural size of a house. A horse-fly was painted around the door,"
+    },
+    "31": {
+      "text": "and on each side a sun was represented."
+    },
+    "32": {
+      "text": "TRADITION OF SŌTSL.",
+      "native": "SŌTSL",
+      "resolved": "Ō = O+U+0304",
+      "as_printed": {
+        "SŌTSL": "heading small capitals keyed as plain capitals, as printed"
+      },
+      "second": {
+        "81": {
+          "read": "Sōtsl.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "Sōᴛsʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "The Sun sent Isyūˊyōt and Xēˊmtsiwa down to the mountain Suwaˊk˙x˙,",
+      "native": "Isyūˊyōt Xēˊmtsiwa Suwaˊk˙x˙",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304 | ˙ = U+02D9",
+      "second": {
+        "45": {
+          "read": "Xēˊmtsiwa",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Suwaˊk˙x˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "near Nūˊʟ!ᴇl. Their sister, who came down with them, was named Qaˊqma.",
+      "native": "Nūˊʟ!ᴇl Qaˊqma",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ʟ = U+029F | ᴇ = U+1D07",
+      "second": {
+        "13": {
+          "read": "Nūˊʟ!ᴇl.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "Qaˊqma.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Nūˊʟ!ᴇl": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "35": {
+      "text": "Xēˊmtsiwa and Isyūˊyōt wore eagle blankets. When they left the mountain",
+      "native": "Xēˊmtsiwa Isyūˊyōt",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ū = u+U+0304 | ō = o+U+0304",
+      "second": {
+        "6": {
+          "read": "Xēˊmtsiwa",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "25": {
+          "read": "Isyūˊyōt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "Suwaˊk˙x˙, Isyūˊyōt said to his brother, “Let us make canoes. If you should",
+      "native": "Suwaˊk˙x˙ Isyūˊyōt",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ū = u+U+0304 | ō = o+U+0304"
+    },
+    "37": {
+      "text": "finish yours first, come to visit me. If I should finish mine first, I will come"
+    },
+    "38": {
+      "text": "9—MEM. AM. MUS. NAT. HIST., VOL. II. OCT., 1898."
+    }
+  }
+}

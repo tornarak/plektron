@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-078.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-078.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-078" HPOS="1144" VPOS="1430" WIDTH="3588" HEIGHT="5277"><TextLine ID="mz_4-078_l1" HPOS="1170" VPOS="1430" WIDTH="242" HEIGHT="134" BASELINE="1174 1508 1412 1516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1508 1170 1525 1308 1564 1313 1564 1317 1564 1321 1564 1408 1529 1412 1516 1412 1456 1339 1430 1334 1430 1330 1430 1174 1443 1174 1508"/>
+                        </Shape>
+                        <String CONTENT="236"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l2" HPOS="1586" VPOS="1443" WIDTH="2648" HEIGHT="112" BASELINE="1590 1512 4234 1525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4190 1456 4186 1451 1590 1443 1590 1512 1586 1542 4225 1555 4234 1525 4229 1460 4190 1456"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l3" HPOS="1161" VPOS="1689" WIDTH="3536" HEIGHT="109" BASELINE="1165 1759 4697 1772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4676 1707 4632 1702 4628 1698 1165 1689 1165 1759 1161 1785 4689 1798 4697 1772 4693 1707 4676 1707"/>
+                        </Shape>
+                        <String CONTENT="however, if not drunk, was thrown away. Small frames of split cedar-wood (Fig."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l4" HPOS="1170" VPOS="1819" WIDTH="3532" HEIGHT="100" BASELINE="1170 1884 4702 1884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1884 1170 1919 4702 1919 4702 1884 4702 1819 1170 1819 1170 1884"/>
+                        </Shape>
+                        <String CONTENT="215) were frequently used by the Lytton band for drying service-berry cakes on."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l5" HPOS="1365" VPOS="1923" WIDTH="3337" HEIGHT="109" BASELINE="1369 1984 4702 2001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 1984 1365 2014 4693 2032 4702 2001 4697 1941 1369 1923 1369 1984"/>
+                        </Shape>
+                        <String CONTENT="Berries and meat were mashed with pestles (Fig. 120) on large flat stones,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l6" HPOS="1157" VPOS="2019" WIDTH="2981" HEIGHT="139" BASELINE="1161 2106 4138 2123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2106 1157 2136 1200 2158 1204 2158 1209 2158 4134 2149 4138 2123 4138 2058 4091 2032 4086 2032 4082 2032 3753 2054 3553 2032 3549 2032 3545 2032 3540 2032 3514 2054 3397 2027 3393 2027 3389 2027 3328 2049 2903 2027 2899 2027 2730 2049 2656 2023 2652 2023 2647 2023 2643 2023 2574 2045 2452 2023 2448 2023 2275 2045 2171 2023 2166 2023 2162 2023 2110 2045 2036 2023 2032 2023 2028 2023 1759 2040 1685 2019 1681 2019 1677 2019 1672 2019 1625 2045 1430 2045 1404 2019 1399 2019 1395 2019 1391 2019 1386 2019 1382 2019 1352 2040 1274 2019 1269 2019 1265 2019 1161 2036 1161 2106"/>
+                        </Shape>
+                        <String CONTENT="which are frequently found in village-sites (Part III, Figs. 32, 33)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l7" HPOS="1360" VPOS="2158" WIDTH="3346" HEIGHT="104" BASELINE="1365 2218 4706 2227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2218 1360 2253 4697 2262 4706 2227 4702 2166 1365 2158 1365 2218"/>
+                        </Shape>
+                        <String CONTENT="DISHES. — Food was boiled in baskets into which red-hot stones were thrown."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l8" HPOS="1157" VPOS="2266" WIDTH="3540" HEIGHT="121" BASELINE="1161 2335 4697 2348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2335 1157 2370 1183 2387 1187 2387 1191 2387 1196 2387 4693 2379 4697 2348 4689 2266 1161 2270 1161 2335"/>
+                        </Shape>
+                        <String CONTENT="It was roasted on spits in front of the fire, under ashes, or in underground"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l9" HPOS="1157" VPOS="2374" WIDTH="3545" HEIGHT="139" BASELINE="1161 2461 4702 2452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2461 1161 2491 4251 2509 4255 2509 4260 2509 4264 2509 4294 2487 4320 2509 4325 2509 4329 2509 4333 2513 4632 2513 4632 2509 4637 2509 4702 2483 4702 2452 4693 2396 2942 2374 2938 2374 2934 2374 2869 2396 1542 2379 1538 2379 1157 2400 1161 2461"/>
+                        </Shape>
+                        <String CONTENT="ovens. Dried venison and dried berries were sometimes pounded together"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l10" HPOS="1152" VPOS="2491" WIDTH="3550" HEIGHT="122" BASELINE="1157 2582 4702 2574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2582 1157 2613 4697 2604 4702 2574 4693 2513 2981 2491 2977 2491 2973 2491 2899 2513 1300 2496 1295 2496 1152 2517 1157 2582"/>
+                        </Shape>
+                        <String CONTENT="and mixed with hot deer-grease. This mixture was cooled in cakes and put into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l11" HPOS="1157" VPOS="2608" WIDTH="3545" HEIGHT="122" BASELINE="1161 2699 4702 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2699 1161 2730 4697 2730 4702 2691 4693 2634 4585 2608 4580 2608 4576 2608 4524 2634 4225 2634 4173 2608 4169 2608 4164 2608 4052 2630 4004 2608 4000 2608 3995 2608 3991 2608 3987 2608 3956 2634 3627 2634 3467 2608 3462 2608 3458 2608 3406 2630 3090 2608 3085 2608 3081 2608 3038 2630 2981 2608 2977 2608 2973 2608 2968 2608 2964 2608 2921 2634 2778 2613 2773 2613 2487 2634 2288 2613 2283 2613 2279 2613 2236 2634 2162 2613 2158 2613 2153 2613 2149 2613 2106 2634 1928 2613 1924 2613 1421 2634 1304 2613 1300 2613 1157 2639 1161 2699"/>
+                        </Shape>
+                        <String CONTENT="sacks, or wrapped up in bark or skin. A favorite dish was made of roots of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l12" HPOS="1161" VPOS="2738" WIDTH="3541" HEIGHT="104" BASELINE="1165 2803 4702 2812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 2803 1161 2834 4693 2842 4702 2812 4697 2747 1165 2738 1165 2803"/>
+                        </Shape>
+                        <String CONTENT="floury nature (generally bitter-root) and service-berries boiled together until soft"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l13" HPOS="1157" VPOS="2868" WIDTH="3545" HEIGHT="91" BASELINE="1157 2929 4702 2929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2929 1157 2959 4702 2959 4702 2929 4702 2868 1157 2868 1157 2929"/>
+                        </Shape>
+                        <String CONTENT="and thick. A little deer-grease was then added, and the whole eaten with a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l14" HPOS="1161" VPOS="2981" WIDTH="3541" HEIGHT="100" BASELINE="1161 3046 4702 3046" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3046 1161 3081 4702 3081 4702 3046 4702 2981 1161 2981 1161 3046"/>
+                        </Shape>
+                        <String CONTENT="spoon. Sometimes Alectoria was added and the deer-fat boiled with it. Salmon-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l15" HPOS="1157" VPOS="3089" WIDTH="3536" HEIGHT="104" BASELINE="1161 3154 4693 3163" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3154 1157 3185 4684 3193 4693 3163 4689 3098 1161 3089 1161 3154"/>
+                        </Shape>
+                        <String CONTENT="roe and bearberries were boiled in the water in which salmon or trout had been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l16" HPOS="1152" VPOS="3193" WIDTH="3545" HEIGHT="117" BASELINE="1157 3276 4697 3267" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3276 1157 3306 4689 3310 4697 3267 4689 3202 1321 3193 1317 3193 1152 3215 1157 3276"/>
+                        </Shape>
+                        <String CONTENT="cooked. Deer’s blood was a delicacy. It was mixed with roots, berries, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l17" HPOS="1157" VPOS="3306" WIDTH="3575" HEIGHT="121" BASELINE="1157 3392 4732 3392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3392 1157 3427 4732 3427 4732 3392 4732 3332 4212 3332 4164 3306 4160 3306 4156 3306 3991 3328 3943 3306 3939 3306 3935 3306 3930 3306 3926 3306 3891 3332 3484 3332 3419 3306 3415 3306 3410 3306 3406 3306 3402 3306 3367 3332 3103 3332 3020 3306 3016 3306 3012 3306 3007 3306 3003 3306 2973 3328 2895 3306 2890 3306 2886 3306 2882 3306 2799 3328 2673 3306 2669 3306 2543 3328 2366 3306 2361 3306 2357 3306 2314 3328 2231 3306 2227 3306 2223 3306 2062 3328 1876 3306 1872 3306 1867 3306 1824 3328 1685 3306 1681 3306 1512 3328 1399 3306 1395 3306 1274 3328 1213 3306 1209 3306 1204 3306 1200 3306 1157 3328 1157 3392"/>
+                        </Shape>
+                        <String CONTENT="deer-fat, and boiled until thick. The Indians at the present day often prepare"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l18" HPOS="1161" VPOS="3444" WIDTH="3536" HEIGHT="100" BASELINE="1161 3509 4697 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3509 1161 3540 4689 3544 4697 3509 4693 3444 1161 3444 1161 3509"/>
+                        </Shape>
+                        <String CONTENT="flour by boiling it with dried service-berries and fat until it resembles porridge,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l19" HPOS="1152" VPOS="3557" WIDTH="3537" HEIGHT="104" BASELINE="1157 3622 4689 3631" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3622 1152 3648 4680 3661 4689 3631 4684 3566 1157 3557 1157 3622"/>
+                        </Shape>
+                        <String CONTENT="sugar being sometimes added. They also burn flour in a pan until it is brown,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l20" HPOS="1157" VPOS="3674" WIDTH="3540" HEIGHT="104" BASELINE="1157 3739 4697 3739" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3739 1157 3778 4697 3778 4697 3739 4693 3674 1157 3678 1157 3739"/>
+                        </Shape>
+                        <String CONTENT="and then mix it with fat and sugar. The tails of large fish, such as salmon and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l21" HPOS="1161" VPOS="3800" WIDTH="3532" HEIGHT="95" BASELINE="1161 3860 4693 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3860 1161 3895 4693 3895 4693 3860 4693 3800 1161 3800 1161 3860"/>
+                        </Shape>
+                        <String CONTENT="trout, were roasted before the fire until the bones and skin were quite crisp."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l22" HPOS="1161" VPOS="3886" WIDTH="3536" HEIGHT="126" BASELINE="1165 3977 4697 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 3977 1165 4012 4693 4003 4697 3969 4689 3912 4472 3912 4442 3886 4437 3886 4433 3886 4429 3886 4424 3886 4420 3886 4381 3912 3982 3912 3935 3886 3930 3886 3926 3886 3029 3908 2964 3886 2960 3886 2955 3886 2951 3886 2947 3886 2916 3912 2678 3912 2600 3891 2595 3891 2383 3891 2379 3891 2374 3891 2370 3891 2335 3912 1161 3895 1165 3977"/>
+                        </Shape>
+                        <String CONTENT="Salmon were sometimes soaked in water for a week, until half decayed, and were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l23" HPOS="1157" VPOS="4021" WIDTH="3540" HEIGHT="100" BASELINE="1161 4086 4697 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4086 1157 4112 4689 4121 4697 4094 4693 4029 1161 4021 1161 4086"/>
+                        </Shape>
+                        <String CONTENT="then cooked with berries and roots. Fried salmon or trout were soaked for a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l24" HPOS="1152" VPOS="4121" WIDTH="3545" HEIGHT="125" BASELINE="1157 4212 4697 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4212 1157 4246 4693 4238 4697 4203 4689 4147 4390 4121 4385 4121 4381 4121 4377 4121 4346 4147 4117 4147 4065 4121 4060 4121 4056 4121 4052 4121 4047 4121 4017 4147 3813 4147 3735 4121 3731 4121 3727 4121 3722 4121 3653 4147 3046 4147 2925 4121 2921 4121 2916 4121 2838 4147 2721 4125 2717 4125 2713 4125 2639 4147 2478 4125 2474 4125 2075 4147 1898 4125 1893 4125 1889 4125 1885 4125 1850 4147 1581 4125 1577 4125 1408 4147 1239 4125 1235 4125 1230 4125 1152 4147 1157 4212"/>
+                        </Shape>
+                        <String CONTENT="while, and were then pounded up fine with a stone or wooden masher, and eaten"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l25" HPOS="1152" VPOS="4242" WIDTH="572" HEIGHT="117" BASELINE="1157 4324 1724 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4324 1157 4359 1720 4355 1724 4320 1716 4264 1239 4242 1235 4242 1230 4242 1152 4264 1157 4324"/>
+                        </Shape>
+                        <String CONTENT="with grease."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l26" HPOS="1356" VPOS="4350" WIDTH="3337" HEIGHT="122" BASELINE="1360 4433 4693 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 4433 1356 4463 4684 4472 4693 4441 4693 4381 4628 4355 4624 4355 4619 4355 4615 4355 4559 4376 4429 4355 4424 4355 4420 4355 4359 4376 4290 4355 4286 4355 4281 4355 4277 4355 4216 4376 4160 4355 4156 4355 3714 4355 3709 4355 3705 4355 3701 4355 3670 4376 3584 4355 3579 4355 3575 4355 3571 4355 3566 4355 3536 4381 3033 4381 2990 4350 2986 4350 2981 4350 2977 4350 2973 4350 2882 4372 2838 4350 2834 4350 2830 4350 2669 4372 2565 4350 2561 4350 2556 4350 2491 4372 2400 4350 2396 4350 2392 4350 2240 4372 2210 4350 2205 4350 2201 4350 2197 4350 2192 4350 2132 4372 1360 4368 1360 4433"/>
+                        </Shape>
+                        <String CONTENT="Dry roots are cooked in the following manner: A circular hole is dug in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l27" HPOS="1152" VPOS="4498" WIDTH="3545" HEIGHT="95" BASELINE="1152 4558 4697 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4558 1152 4593 4697 4593 4697 4558 4697 4498 1152 4498 1152 4558"/>
+                        </Shape>
+                        <String CONTENT="the ground to the depth of two feet and a half, and large enough in diameter to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l28" HPOS="1157" VPOS="4615" WIDTH="3536" HEIGHT="95" BASELINE="1157 4675 4693 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4675 1157 4710 4689 4710 4693 4675 4689 4615 1157 4615 1157 4675"/>
+                        </Shape>
+                        <String CONTENT="contain the roots to be cooked. Into this hole are put four or five flat stones,—"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l29" HPOS="1152" VPOS="4701" WIDTH="3550" HEIGHT="122" BASELINE="1157 4784 4702 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4784 1152 4814 4693 4823 4702 4792 4702 4732 3787 4706 3783 4706 3575 4727 3467 4706 3462 4706 3272 4727 3142 4706 3137 4706 3133 4706 3059 4727 2899 4701 2895 4701 2791 4727 2457 4727 2426 4701 2422 4701 2418 4701 2413 4701 2305 4723 2197 4701 2192 4701 1993 4727 1577 4727 1542 4701 1538 4701 1534 4701 1529 4701 1525 4701 1473 4723 1391 4701 1386 4701 1382 4701 1157 4719 1157 4784"/>
+                        </Shape>
+                        <String CONTENT="one in the centre and the others around the sides. Above these is piled a large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l30" HPOS="1152" VPOS="4831" WIDTH="3541" HEIGHT="122" BASELINE="1157 4901 4693 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4901 1152 4927 1256 4953 1261 4953 4689 4935 4693 4909 4689 4831 1157 4831 1157 4901"/>
+                        </Shape>
+                        <String CONTENT="heap of dry fir-wood, on which is placed a quantity of small stones. The wood"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l31" HPOS="1152" VPOS="4961" WIDTH="3541" HEIGHT="100" BASELINE="1152 5026 4693 5026" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 5026 1152 5061 4693 5061 4693 5026 4693 4961 1152 4961 1152 5026"/>
+                        </Shape>
+                        <String CONTENT="is then kindled, and allowed to burn until nothing but the embers remain, when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l32" HPOS="1152" VPOS="5070" WIDTH="3541" HEIGHT="99" BASELINE="1157 5135 4693 5143" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5135 1152 5161 4684 5169 4693 5143 4689 5078 1157 5070 1157 5135"/>
+                        </Shape>
+                        <String CONTENT="the small stones drop down to the bottom of the hole. The unburnt wood is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l33" HPOS="1157" VPOS="5195" WIDTH="3536" HEIGHT="96" BASELINE="1157 5256 4693 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5256 1157 5291 4689 5291 4693 5256 4689 5195 1157 5195 1157 5256"/>
+                        </Shape>
+                        <String CONTENT="next taken out, leaving nothing but the ashes and stones. Enough damp earth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l34" HPOS="1148" VPOS="5299" WIDTH="3545" HEIGHT="109" BASELINE="1152 5373 4693 5364" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 5373 1152 5408 4689 5403 4693 5364 4680 5299 1148 5308 1152 5373"/>
+                        </Shape>
+                        <String CONTENT="is then shovelled in to cover thinly the top of the stones, and this is overspread"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l35" HPOS="1152" VPOS="5399" WIDTH="3541" HEIGHT="121" BASELINE="1157 5490 4693 5481" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5490 1157 5520 4689 5512 4693 5481 4684 5425 4390 5399 4385 5399 4199 5421 4156 5399 4151 5399 4147 5399 4143 5399 4138 5399 4108 5425 3861 5425 3813 5399 3809 5399 3805 5399 3800 5399 3796 5399 3761 5421 3592 5399 3588 5399 3415 5421 3358 5399 3354 5399 3350 5399 3345 5399 3250 5421 3111 5399 3107 5399 3103 5399 3042 5421 2986 5399 2981 5399 2977 5399 2973 5399 2916 5425 2886 5403 2882 5403 2877 5403 2873 5403 2227 5425 2162 5403 2158 5403 2153 5403 2149 5403 2088 5425 1794 5403 1789 5403 1785 5403 1716 5425 1690 5403 1685 5403 1681 5403 1482 5403 1477 5403 1473 5403 1469 5403 1434 5425 1321 5403 1317 5403 1152 5429 1157 5490"/>
+                        </Shape>
+                        <String CONTENT="to the depth of half a foot or more with the branches of bushes, such as the ser-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l36" HPOS="1152" VPOS="5533" WIDTH="3537" HEIGHT="104" BASELINE="1157 5598 4689 5607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5598 1152 5629 4680 5637 4689 5607 4684 5542 1157 5533 1157 5598"/>
+                        </Shape>
+                        <String CONTENT="vice-berry, maple, alder, etc. Next follows a layer of broken fir-wood branches,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l37" HPOS="1148" VPOS="5642" WIDTH="3545" HEIGHT="112" BASELINE="1152 5711 4693 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 5711 1148 5746 4684 5754 4693 5720 4684 5642 1152 5646 1152 5711"/>
+                        </Shape>
+                        <String CONTENT="over which is spread a layer of dry yellow-pine needles, and still another layer of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l38" HPOS="1152" VPOS="5780" WIDTH="3541" HEIGHT="91" BASELINE="1152 5841 4693 5841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 5841 1152 5871 4693 5871 4693 5841 4693 5780 1152 5780 1152 5841"/>
+                        </Shape>
+                        <String CONTENT="fir-branches. By this time the hole is nearly filled up. The roots are then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l39" HPOS="1144" VPOS="5876" WIDTH="3545" HEIGHT="125" BASELINE="1148 5962 4689 5954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5962 1148 5997 4680 6001 4689 5954 4680 5893 1213 5876 1209 5876 1204 5876 1144 5893 1148 5962"/>
+                        </Shape>
+                        <String CONTENT="placed on the top, and covered carefully with a thick layer of broken fir-branches,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l40" HPOS="1152" VPOS="5993" WIDTH="3541" HEIGHT="117" BASELINE="1152 6079 4693 6079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 6079 1152 6110 4693 6110 4693 6079 4693 6014 4637 5993 4632 5993 4628 5993 4624 5993 4567 6014 4511 5993 4507 5993 4502 5993 4498 5993 4437 6014 4403 5993 4398 5993 4394 5993 4390 5993 4385 5993 4299 6014 4177 5993 4173 5993 4039 6014 3367 5993 3363 5993 3181 6014 3051 5993 3046 5993 2899 6014 2825 5993 2821 5993 2817 5993 2647 6014 2587 5993 2582 5993 2578 5993 2413 6014 2257 5993 2253 5993 2010 6014 1941 5993 1937 5993 1932 5993 1824 6014 1698 5993 1694 5993 1690 5993 1685 5993 1659 6014 1603 5993 1599 5993 1594 5993 1486 6014 1269 5993 1265 5993 1152 6014 1152 6079"/>
+                        </Shape>
+                        <String CONTENT="a layer of dry pine-needles, and again a layer of fir-branches. The whole is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l41" HPOS="1148" VPOS="6123" WIDTH="3536" HEIGHT="117" BASELINE="1152 6188 4684 6196" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 6188 1148 6222 1174 6240 1178 6240 1183 6240 1187 6240 4680 6227 4684 6196 4680 6131 1152 6123 1152 6188"/>
+                        </Shape>
+                        <String CONTENT="covered with earth, and a large fire of fir-wood is kindled on top. In this way"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l42" HPOS="1148" VPOS="6240" WIDTH="3541" HEIGHT="104" BASELINE="1152 6305 4689 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 6305 1148 6335 4680 6344 4689 6313 4684 6253 1152 6240 1152 6305"/>
+                        </Shape>
+                        <String CONTENT="immense quantities of roots are cooked at one time. They remain in the oven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l43" HPOS="1161" VPOS="6370" WIDTH="3523" HEIGHT="95" BASELINE="1161 6430 4684 6430" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6430 1161 6465 4684 6465 4684 6430 4684 6370 1161 6370 1161 6430"/>
+                        </Shape>
+                        <String CONTENT="— according to the kind being cooked — for from twelve to twenty-four hours."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l44" HPOS="1161" VPOS="6474" WIDTH="3532" HEIGHT="112" BASELINE="1161 6547 4693 6547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6547 1161 6586 4693 6586 4693 6547 4693 6482 1161 6474 1161 6547"/>
+                        </Shape>
+                        <String CONTENT="The root of the wild sunflower is difficult to cook, and it is therefore allowed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-078_l45" HPOS="1152" VPOS="6608" WIDTH="3537" HEIGHT="99" BASELINE="1152 6668 4689 6668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 6668 1152 6707 4684 6707 4689 6668 4684 6608 1152 6608 1152 6668"/>
+                        </Shape>
+                        <String CONTENT="to lie in the oven for two days. A large root from a plant resembling a large"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

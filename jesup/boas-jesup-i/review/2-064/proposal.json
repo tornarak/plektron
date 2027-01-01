@@ -1,0 +1,198 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "84"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "All the children returned home and told their parents what had hap-"
+    },
+    "3": {
+      "text": "pened. The mother of the girl who had not been able to escape began to"
+    },
+    "4": {
+      "text": "cry, mourning for her daughter. She cried for four days and four nights."
+    },
+    "5": {
+      "text": "Then her nose began to swell, because she had been rubbing it all the"
+    },
+    "6": {
+      "text": "time. She had thrown the mucus of her nose on the ground. Now when"
+    },
+    "7": {
+      "text": "she looked down, she saw that something was moving at the place where"
+    },
+    "8": {
+      "text": "it had fallen. She watched it from the corners of her eyes, and soon she"
+    },
+    "9": {
+      "text": "discovered that her mucus was assuming the shape of a little child. The"
+    },
+    "10": {
+      "text": "next time she looked, the child had grown to the size of a new-born baby."
+    },
+    "11": {
+      "text": "Then the woman took it up, and the child began to cry. She carried it"
+    },
+    "12": {
+      "text": "into the house, and washed the baby for four days. Then the child, who"
+    },
+    "13": {
+      "text": "was very pretty and had red hair, began to speak, and said, “My father,"
+    },
+    "14": {
+      "text": "the Sun, sent me to ask you to stop crying. I shall go out into the woods,"
+    },
+    "15": {
+      "text": "but pray don’t cry, for I am sent to recover your daughter. I know where"
+    },
+    "16": {
+      "text": "she is. Make a small salmon-spear for me, which I shall need.” Thus"
+    },
+    "17": {
+      "text": "spoke the boy."
+    },
+    "18": {
+      "text": "Then the woman asked an old man to make a salmon-spear, which she"
+    },
+    "19": {
+      "text": "gave to her son. His mother gave him ear-rings made of abelone shells,",
+      "as_printed": {
+        "abelone": "printed with e"
+      },
+      "second": {
+        "83": {
+          "read": "of abelone",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "and the boy played about with his spear, and always wore his ear orna-"
+    },
+    "21": {
+      "text": "ments. One day when his mother was crying again, the boy said, “Mother,"
+    },
+    "22": {
+      "text": "I ask you once more, don’t cry, for my father the Sun sent me down to"
+    },
+    "23": {
+      "text": "bring back your daughter. He will show me where she is. I shall start"
+    },
+    "24": {
+      "text": "to-day to recover my sister from the Snēnēˊîq, who stole her. Don’t worry",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "57": {
+          "read": "Snēnēˊîq,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "about me.” Then the boy went up the river Qoāˊʟna. After he had gone",
+      "native": "Qoāˊʟna",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "67": {
+          "read": "Qoāˊʟna.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Qoāˊʟna": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "26": {
+      "text": "some distance, he came to a tree which overhung the river. He climbed"
+    },
+    "27": {
+      "text": "it, and looked down in order to see if there were any fish in the water."
+    },
+    "28": {
+      "text": "Soon he heard a noise some distance up the stream, and gradually it sounded"
+    },
+    "29": {
+      "text": "nearer. Then he saw the Snēnēˊîq coming down the river. When she",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "43": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "reached the tree, she stopped and looked down into the clear water. She"
+    },
+    "31": {
+      "text": "saw the image of the boy, who was sitting on the tree, and thought it was"
+    },
+    "32": {
+      "text": "her own reflection. She said, “How pretty I am!” and she brushed her hair"
+    },
+    "33": {
+      "text": "back out of her face. When she did so, the boy imitated her movements"
+    },
+    "34": {
+      "text": "in order to make her believe that she was looking at her own reflection."
+    },
+    "35": {
+      "text": "When she laughed, he laughed also, in order to deceive her. But at last"
+    },
+    "36": {
+      "text": "the Snēnēˊîq looked upward, and saw the boy sitting in the tree. Then she",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "11": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "addressed him with kindly words, and asked him to come down. She said,"
+    },
+    "38": {
+      "text": "“What did your mother do in order to make you so pretty?” The boy",
+      "second": {
+        "97": {
+          "read": "boy",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "replied, “You cannot endure the treatment I had to undergo in order to"
+    },
+    "40": {
+      "text": "become as pretty as I am.” The Snēnēˊîq begged, “Oh, come down and",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "53": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "tell me. I am willing to stand even the greatest pain in order to become"
+    },
+    "42": {
+      "text": "as pretty as you are. What are you doing up there?” Then the boy"
+    },
+    "43": {
+      "text": "said, “I was watching for salmon, which I desire to harpoon with my"
+    }
+  }
+}

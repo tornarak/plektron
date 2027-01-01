@@ -1,0 +1,345 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "31"
+    },
+    "2": {
+      "text": "corner of the house. He prevents those who are not initiated in the secrets"
+    },
+    "3": {
+      "text": "of the kūˊsiut from approaching the house. The Snēnēˊîq is a fabulous",
+      "native": "kūˊsiut Snēnēˊîq",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ē = e+U+0304 | î = i+U+0302",
+      "second": {
+        "74": {
+          "read": "Snēnēˊîq is",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "monster, the peculiarities of which are described in a number of traditions"
+    },
+    "5": {
+      "text": "(see pp. 83 ff.). Sʼanōʟx˙muʟaˊlt (Plate VII, Figs. 12 and 13) is a boy who",
+      "native": "Sʼanōʟx˙muʟaˊlt",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ʟ = U+029F | ˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "34": {
+          "read": "Sʼanōʟx˙muʟaˊlt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "performs kūˊsiut dances all the time. When the deities resolve to send a new",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "16": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "dance down to our world, it is conveyed by Sʼanōʟx˙muʟaˊlt. It is the office",
+      "native": "Sʼanōʟx˙muʟaˊlt",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ʟ = U+029F | ˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "67": {
+          "read": "Sʼanōʟx˙muʟaˊlt.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "of another deity to sing, accompanying the kūˊsiut dances of the gods (Plate",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "61": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "VII, Fig. 3). Anuqatʼōˊtsᴇm is a deity in regard to whose functions I have",
+      "native": "Anuqatʼōˊtsᴇm",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "27": {
+          "read": "Anuqatʼōˊtsᴇm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "not been able to obtain detailed information. It is said that he intervenes on"
+    },
+    "11": {
+      "text": "behalf of man when Sᴇnx and Aʟkʼuntāˊm threaten to punish him. There are",
+      "native": "Sᴇnx Aʟkʼuntāˊm",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "29": {
+          "read": "Sᴇnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "two goddesses in the house who also intervene in favor of man when the"
+    },
+    "13": {
+      "text": "principal deities threaten him with death and sickness. Their names are"
+    },
+    "14": {
+      "text": "Snîtsmaˊna (Plate VII, Fig. 9) and Aiaʟilāˊaxa (Plate VII, Figs. 10 and 11).",
+      "native": "Snîtsmaˊna Aiaʟilāˊaxa",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304",
+      "second": {
+        "7": {
+          "read": "Snîtsmaˊna",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "53": {
+          "read": "Aiaʟilāˊaxa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "They wake man after sleep. Without their help, nobody could wake from"
+    },
+    "16": {
+      "text": "sleep. Aiaʟilāˊaxa is at the same time the guardian of the moon. Every",
+      "native": "Aiaʟilāˊaxa",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "17": {
+      "text": "month she restores the moon to her full size, and she cleans her face after an"
+    },
+    "18": {
+      "text": "eclipse. The moon is called Aˊnʟʼâʟg˙ila (Plate X, Fig. 10). The eclipse is",
+      "native": "Aˊnʟʼâʟg˙ila",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | â = a+U+0302 | ˙ = U+02D9",
+      "doubt": {
+        "Aˊnʟʼâʟg˙ila": "final i may be î (Aˊnʟʼâʟg˙îla)"
+      },
+      "second": {
+        "45": {
+          "read": "Aˊnʟʼâʟg˙ila",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "produced by several deities called Aiqʼoaˊyosnᴇm, which means “painting the",
+      "native": "Aiqʼoaˊyosnᴇm",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA | ᴇ = U+1D07",
+      "meaning": {
+        "Aiqʼoaˊyosnᴇm": "painting the face black"
+      },
+      "second": {
+        "56": {
+          "read": "Aiqʼoaˊyosnᴇm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "face black” (Plate X, Figs. 4-6). It is believed that at this time the moon"
+    },
+    "21": {
+      "text": "performs one of the most sacred ceremonies of the kūˊsiut, which are thought",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "71": {
+          "read": "the kūˊsiut,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "to be very dangerous to the performer. The black paint with which her face"
+    },
+    "23": {
+      "text": "is covered is supposed to be a protection against these dangers. Aiaʟilāˊaxa",
+      "native": "Aiaʟilāˊaxa",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "92": {
+          "read": "Aiaʟilāˊaxa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "cleans off the paint after the dance has been completed. According to"
+    },
+    "25": {
+      "text": "Jacobsen,¹ the Indians say that during an eclipse the moon (En-kla-loiˊ-killa)",
+      "native": "En-kla-loiˊ-killa",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "87": {
+          "read": "(En-kla-loiˊ-killa)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "paints her face black. The same deities are believed to paint and to"
+    },
+    "27": {
+      "text": "clean the faces of human kūˊsiut dancers. Snîtsmaˊna and Aiaʟilāˊaxa also",
+      "native": "kūˊsiut Snîtsmaˊna Aiaʟilāˊaxa",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | î = i+U+0302 | ʟ = U+029F | ā = a+U+0304",
+      "second": {
+        "64": {
+          "read": "Snîtsmaˊna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "resuscitate those who are killed by the dangerous performances of the"
+    },
+    "29": {
+      "text": "kūˊsiut.",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA"
+    },
+    "30": {
+      "text": "While the functions of the beings enumerated here are mostly concerned"
+    },
+    "31": {
+      "text": "with the kūˊsiut, others are more immediately concerned with the affairs of",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA"
+    },
+    "32": {
+      "text": "the world. Important among these is K˙x˙êx˙êk˙nêˊm (Plate VII, Fig. 5).",
+      "native": "K˙x˙êx˙êk˙nêˊm",
+      "resolved": "˙ = U+02D9 | ê = e+U+0302 | ˊ = U+02CA",
+      "second": {
+        "60": {
+          "read": "K˙x˙êx˙êk˙nêˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "Sᴇnx is the creator of man, but his work is supplemented by that of the",
+      "native": "Sᴇnx",
+      "resolved": "ᴇ = U+1D07",
+      "second": {
+        "3": {
+          "read": "Sᴇnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "god K˙x˙êx˙êk˙nêˊm. When Sᴇnx creates a new-born child, K˙x˙êx˙êk˙nêˊm",
+      "native": "K˙x˙êx˙êk˙nêˊm Sᴇnx K˙x˙êx˙êk˙nêˊm",
+      "resolved": "˙ = U+02D9 | ê = e+U+0302 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "38": {
+          "read": "Sᴇnx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "17": {
+          "read": "god K˙x˙êx˙êk˙nêˊm. When",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "creates",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "new-born child, K˙x˙êx˙êk˙nêˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "gives the child its individual features. Before children are born, the goddess"
+    },
+    "36": {
+      "text": "named Nuēx˙qᴇmalsaiˊx˙ or Sēmsēmᴇˊltstas Sᴇnxalâˊoʟᴇla places them in a",
+      "native": "Nuēx˙qᴇmalsaiˊx˙ Sēmsēmᴇˊltstas Sᴇnxalâˊoʟᴇla",
+      "resolved": "ē = e+U+0304 | ˙ = U+02D9 | ᴇ = U+1D07 | ˊ = U+02CA | ʟ = U+029F | â = a+U+0302",
+      "as_printed": {
+        "Sᴇnxalâˊoʟᴇla": "prints ᴇ after ʟ: Sᴇnxalâˊoʟᴇla"
+      },
+      "second": {
+        "67": {
+          "read": "Sᴇnxalâˊoʟᴇla",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "19": {
+          "read": "Nuēx˙qᴇmalsaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "46": {
+          "read": "Sēmsēmᴇˊltstas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "4": {
+          "read": "named",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "places them in",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "cradle and rocks them. After she ceases rocking them, the children are"
+    },
+    "38": {
+      "text": "sent down to our world. She also rocks the young of all animals; and"
+    },
+    "39": {
+      "text": "when she stops, Sᴇnx sends them down to our world to be born. At the",
+      "native": "Sᴇnx",
+      "resolved": "ᴇ = U+1D07"
+    },
+    "40": {
+      "text": "same time he ordains that their skins and their flesh shall serve for clothing"
+    },
+    "41": {
+      "text": "and food for man. Nuēx˙qᴇmalsaiˊx˙ might therefore be called the deity",
+      "native": "Nuēx˙qᴇmalsaiˊx˙",
+      "resolved": "ē = e+U+0304 | ˙ = U+02D9 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "37": {
+          "read": "Nuēx˙qᴇmalsaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "¹ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1894, p. 112.",
+      "resolved": "ü = u+U+0308",
+      "second": {
+        "42": {
+          "read": "für",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

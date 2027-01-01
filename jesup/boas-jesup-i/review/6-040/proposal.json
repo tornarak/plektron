@@ -1,0 +1,228 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "436"
+    },
+    "1": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "resolved": "Æ = U+00C6",
+      "as_printed": {
+        "ARCHÆOLOGY": "the ligature Æ is printed"
+      },
+      "second": {
+        "25": {
+          "read": "ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "a rubbed bone point; 4 pieces of beaver-teeth; a fresh-water unio shell; various objects of"
+    },
+    "3": {
+      "text": "bone and antler. (See Figs. 333 d, 337 a, 358 c.)"
+    },
+    "4": {
+      "text": "16/2606-16/2609. Grave 13 (a child). — Dentalium shells, pieces of shell, refuse.",
+      "second": {
+        "10": {
+          "read": "16/2606-16/2609.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "16/4993-16/4999. Cache about 6 inches deep and 200 feet from the river. — Bone implements, a bone",
+      "second": {
+        "8": {
+          "read": "16/4993-16/4999.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "awl, and 3 sap-scrapers made of bone. (See Figs. 339 a, b, 357 a, 360 a.)"
+    },
+    "7": {
+      "text": "GOVERNMENT SITE, NEAR KAMLOOPS."
+    },
+    "8": {
+      "text": "All of the human bones found here were partly burned, and some were stained by copper"
+    },
+    "9": {
+      "text": "salts. The surface of this site resembled that of the large burial-ground. Flat bone beads"
+    },
+    "10": {
+      "text": "were numerous with some of the masses of burned bones."
+    },
+    "11": {
+      "text": "16/2625-16/2643, 16/2689, 16/5000-16/5011, 16/6949. Surface finds. (See Figs. 346, 352 b-d.)",
+      "second": {
+        "23": {
+          "read": "16/2625-16/2643, 16/2689, 16/5000-16/5011,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "51": {
+          "read": "16/6949.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "97": {
+          "read": "b-d.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "16/2644-16/2658. Cache near following cremated remains, but not distinctly associated with them (depth,",
+      "second": {
+        "8": {
+          "read": "16/2644-16/2658.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "6 inches). — A stone mortar inverted over a chip and three chipped points of glassy basalt, a"
+    },
+    "14": {
+      "text": "bone drinking-tube, a bone needle with two eyes, three bone awls, a beaver-tooth dice, a"
+    },
+    "15": {
+      "text": "beaver-tooth and other bone implements. (See Figs. 342, 357 b, 358 e, f.)"
+    },
+    "16": {
+      "text": "16/2659-16/2666. Charred human bones No. 1 (original depth, judging from topography, about 1 ft.,",
+      "second": {
+        "8": {
+          "read": "16/2659-16/2666.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "partly uncovered by wind), remains of a child; 51 chipped triangular cache forms of"
+    },
+    "18": {
+      "text": "glassy basalt; a rubbed stone; fragments of chipped implements; a fluorite object of almond"
+    },
+    "19": {
+      "text": "shape; an incised antler-tip; cylindrical beads made of dentalium shells; burned oblong flat"
+    },
+    "20": {
+      "text": "bone beads. (See Figs. 331 b, 372 a.)"
+    },
+    "21": {
+      "text": "16/2667-16/2688. Charred human bones No. 2 (found about 30 ft. south of No. 1, and barely covered",
+      "second": {
+        "8": {
+          "read": "16/2667-16/2688.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "with sand); 16 chipped cache forms of glassy basalt; antler implements; carved bones and"
+    },
+    "23": {
+      "text": "bone implements; a carved piece of antler; a celt of green stone; 2 wedges of antler; frag-"
+    },
+    "24": {
+      "text": "ments of beaver-teeth; copper clay; bone awls; a stone object. (See Figs. 336 a, 340 b,"
+    },
+    "25": {
+      "text": "345, 348.)"
+    },
+    "26": {
+      "text": "16/2690-16/2695. Charred human bones No. 3 (found 80 ft. south of No. 1; depth, about 6 inches); 10",
+      "second": {
+        "8": {
+          "read": "16/2690-16/2695.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "chipped cache forms of glassy basalt; a whetstone; dentalium shells; 3 flakes of glassy basalt;"
+    },
+    "28": {
+      "text": "5 pendants made of the cores of claws. (See Figs. 331 c, 368.)"
+    },
+    "29": {
+      "text": "16/2696-16/2733. Charred human bones No. 4 (found 20 ft. south of No. 1; depth, about 3 inches); a",
+      "second": {
+        "8": {
+          "read": "16/2696-16/2733.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "perforated stone object; a whetstone; chipped forms of glassy basalt and other stone, including"
+    },
+    "31": {
+      "text": "points, a scraper, and a drill; 3 pieces of mica; 9 pieces of fresh-water unio shells; burned"
+    },
+    "32": {
+      "text": "dentalium shells; cylindrical shell beads; oblong flat bone beads; fragments of bone imple-"
+    },
+    "33": {
+      "text": "ments; pieces of carved bone; a burned pendant made of an elk-tooth; burned pendants"
+    },
+    "34": {
+      "text": "made of the cores of claws; a tibia of a small mammal; pieces of antler implements, some"
+    },
+    "35": {
+      "text": "burned; yellow material; a bone pendant; pieces of a burned antler handle for a root-digger;"
+    },
+    "36": {
+      "text": "barbed harpoon-points made of bone, and partly burned. (See Figs. 337 b, 352 a, e, 354 a, c,"
+    },
+    "37": {
+      "text": "370, 372 b, 381.)"
+    },
+    "38": {
+      "text": "GOVERNMENT HILL, NEAR KAMLOOPS."
+    },
+    "39": {
+      "text": "16/2734-16/2772, 16/5012-16/5014. Surface finds. (See Figs. 332 b, 338 a, 343, 347.)",
+      "second": {
+        "20": {
+          "read": "16/2734-16/2772, 16/5012-16/5014.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "16/2784-16/2803. Grave 1 (Plate XXVI), indicated on the surface by some scattering dentalium shells,",
+      "second": {
+        "8": {
+          "read": "16/2784-16/2803.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "and an oval (three feet long by two feet wide) of brown spots, at intervals of a few inches."
+    },
+    "42": {
+      "text": "These proved to be the ends of decayed fragments of a canoe made of Alaska cedar (Chamæcy-",
+      "resolved": "æ = U+00E6"
+    },
+    "43": {
+      "text": "paris Nootkaensis) daubed with red ochre. These pieces were standing on end around the"
+    },
+    "44": {
+      "text": "body. Outside of this oval were the ends of four poles made of red cedar (Thuya gigantea"
+    },
+    "45": {
+      "text": "Nutt.). They were set at regular intervals around the grave. The pieces of canoe extended"
+    },
+    "46": {
+      "text": "down two feet and a half; but as the wind shifts the surface sand, and since they were rotted"
+    }
+  }
+}

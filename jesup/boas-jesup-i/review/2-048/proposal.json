@@ -1,0 +1,203 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "68"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "took his four daughters, and placed them opposite the young man, on the left-"
+    },
+    "3": {
+      "text": "hand side of the fire. Then the chief said, “I knew that you were going to"
+    },
+    "4": {
+      "text": "visit me, and that you left your home because your father scolded you. Here"
+    },
+    "5": {
+      "text": "are my daughters. Point out the one whom you wish to marry.” He selected"
+    },
+    "6": {
+      "text": "the second one. Her room was in the rear of the house. The front of the"
+    },
+    "7": {
+      "text": "room was painted with the design of a whale. Then the chief sent his"
+    },
+    "8": {
+      "text": "daughters back into their rooms. He said, “If you had selected my oldest"
+    },
+    "9": {
+      "text": "daughter, I should have given you all my traditions; but since you selected"
+    },
+    "10": {
+      "text": "the second one, I am going to give you part only. Now return to your"
+    },
+    "11": {
+      "text": "father, and tell him to come to fetch my daughter.”"
+    },
+    "12": {
+      "text": "The young man returned, and after a day’s journey reached his father’s"
+    },
+    "13": {
+      "text": "house. After he had staid there one day, his father and his tribe went to"
+    },
+    "14": {
+      "text": "fetch the girl. They carried much property, which they intended to give to"
+    },
+    "15": {
+      "text": "Chief Haˊmtsʼīt. When they arrived at the village, they staid outside the",
+      "native": "Haˊmtsʼīt",
+      "resolved": "ˊ = U+02CA | ʼ = U+02BC | ī = i+U+0304",
+      "second": {
+        "15": {
+          "read": "Haˊmtsʼīt.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "house, and the chief told his family tradition, as is the custom among the"
+    },
+    "17": {
+      "text": "Bella Coola. Then they were married."
+    },
+    "18": {
+      "text": "While they were sitting in the house feasting, they heard whistles in one"
+    },
+    "19": {
+      "text": "of the rooms. After a while the sound stopped. Then Haˊmtsʼīt said,",
+      "native": "Haˊmtsʼīt",
+      "resolved": "ˊ = U+02CA | ʼ = U+02BC | ī = i+U+0304",
+      "second": {
+        "84": {
+          "read": "Haˊmtsʼīt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "“Now you observe that I am a true chief. These whistles belong to me."
+    },
+    "21": {
+      "text": "I give you this box containing my dance ornaments, the whale painting, and"
+    },
+    "22": {
+      "text": "the whistles. Don’t be afraid to sound the whistles. Use them during the"
+    },
+    "23": {
+      "text": "sisauˊk˙. I am the only one who uses whistles in the sisauˊk˙. You are",
+      "native": "sisauˊk˙ sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+    },
+    "24": {
+      "text": "using whistles in the kūˊsiut, but not in the sisauˊk˙.” Then he gave him",
+      "native": "kūˊsiut sisauˊk˙",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "36": {
+          "read": "kūˊsiut,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "one side of the river, so that the middle line formed the boundary between"
+    },
+    "26": {
+      "text": "his own country and that of the young man. Then he filled with grease a"
+    },
+    "27": {
+      "text": "large ladle, which was carved in the shape of a raven, and gave it to the"
+    },
+    "28": {
+      "text": "chief. He said, “Heretofore I used this spoon in my feasts, but now it"
+    },
+    "29": {
+      "text": "belongs to you.”"
+    },
+    "30": {
+      "text": "They staid there for four days, but the girl did not come out of her"
+    },
+    "31": {
+      "text": "room. On the fifth day Haˊmtsʼīt sent them back. Then they prepared their",
+      "native": "Haˊmtsʼīt",
+      "resolved": "ˊ = U+02CA | ʼ = U+02BC | ī = i+U+0304",
+      "second": {
+        "37": {
+          "read": "Haˊmtsʼīt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "canoes, and Haˊmtsʼīt brought the girl out of her room. She carried four",
+      "native": "Haˊmtsʼīt",
+      "resolved": "ˊ = U+02CA | ʼ = U+02BC | ī = i+U+0304",
+      "second": {
+        "23": {
+          "read": "Haˊmtsʼīt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "small stones. Haˊmtsʼīt said, “I want my daughter to have two of these",
+      "native": "Haˊmtsʼīt",
+      "resolved": "ˊ = U+02CA | ʼ = U+02BC | ī = i+U+0304",
+      "second": {
+        "26": {
+          "read": "Haˊmtsʼīt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "stones on each foot. They shall be her slaves, and they shall assist her"
+    },
+    "35": {
+      "text": "when she distributes property.”¹ Then they returned to their own village,"
+    },
+    "36": {
+      "text": "and the young man built a large house."
+    },
+    "37": {
+      "text": "TRADITION OF ANOTHER VILLAGE."
+    },
+    "38": {
+      "text": "The Sun sent down an eagle named Anutapak˙ᴇmalaiˊx˙ to Mount",
+      "native": "Anutapak˙ᴇmalaiˊx˙",
+      "resolved": "˙ = U+02D9 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "70": {
+          "read": "Anutapak˙ᴇmalaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "Tsʼᴇlk˙t (“eagle”). With him came Isyūˊyōt, one other man, and one",
+      "native": "Tsʼᴇlk˙t Isyūˊyōt",
+      "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | ˙ = U+02D9 | ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304",
+      "meaning": {
+        "Tsʼᴇlk˙t": "eagle"
+      },
+      "second": {
+        "6": {
+          "read": "Tsʼᴇlk□t",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "woman whose name I have not been able to learn. The eagle took the"
+    },
+    "41": {
+      "text": "¹ It seems that these stones were intended to symbolize female slaves, each stone representing a slave."
+    }
+  }
+}

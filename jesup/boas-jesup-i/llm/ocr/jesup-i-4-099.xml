@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-099.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-099.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-099" HPOS="511" VPOS="1217" WIDTH="3567" HEIGHT="5261"><TextLine ID="mz_4-099_l1" HPOS="953" VPOS="1230" WIDTH="2670" HEIGHT="113" BASELINE="957 1313 3623 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="953 1252 957 1313 957 1343 3618 1330 3623 1300 3610 1230 966 1239 953 1252"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l2" HPOS="3857" VPOS="1217" WIDTH="182" HEIGHT="139" BASELINE="3865 1308 4039 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3865 1308 3865 1326 3939 1356 3943 1356 3948 1356 3952 1356 4039 1321 4039 1300 4026 1217 3857 1230 3865 1308"/>
+                        </Shape>
+                        <String CONTENT="257"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l3" HPOS="515" VPOS="1482" WIDTH="3532" HEIGHT="99" BASELINE="515 1542 4047 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4043 1482 515 1482 515 1542 515 1581 4047 1581 4047 1542 4047 1495 4043 1482"/>
+                        </Shape>
+                        <String CONTENT="frames of the Lower Thompsons’ snowshoes are, on the whole, rounded (Fig."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l4" HPOS="520" VPOS="1586" WIDTH="3527" HEIGHT="112" BASELINE="524 1668 4047 1646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 1668 524 1698 4043 1681 4047 1646 4039 1586 663 1586 658 1586 520 1607 524 1668"/>
+                        </Shape>
+                        <String CONTENT="242), this form being best adapted for travel on steep mountains. Their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l5" HPOS="520" VPOS="1689" WIDTH="3536" HEIGHT="117" BASELINE="524 1776 4056 1767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 1776 524 1806 4052 1798 4056 1767 4047 1711 2353 1689 2348 1689 2344 1689 2262 1711 702 1694 697 1694 520 1715 524 1776"/>
+                        </Shape>
+                        <String CONTENT="meshes are rather wide, which is considered favorable for travel in moist"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l6" HPOS="515" VPOS="1806" WIDTH="3537" HEIGHT="139" BASELINE="520 1893 4052 1884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="520 1893 520 1923 1802 1945 1807 1945 2015 1923 2179 1945 2184 1945 2288 1923 4047 1923 4052 1884 4043 1828 2509 1806 2504 1806 2257 1828 866 1811 862 1811 515 1832 520 1893"/>
+                        </Shape>
+                        <String CONTENT="snow. Those in use among the upper portion of the tribe are much longer,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l7" HPOS="511" VPOS="1923" WIDTH="3545" HEIGHT="117" BASELINE="515 2010 4056 1997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="515 2010 515 2040 4056 2032 4056 1997 4047 1941 1720 1923 1716 1923 1711 1923 1707 1923 1681 1945 572 1928 567 1928 563 1928 511 1945 515 2010"/>
+                        </Shape>
+                        <String CONTENT="although generally not so long as those used by the Athapascan tribes of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l8" HPOS="520" VPOS="2054" WIDTH="3523" HEIGHT="104" BASELINE="524 2127 4043 2114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2127 524 2158 4039 2153 4043 2114 4030 2054 520 2067 524 2127"/>
+                        </Shape>
+                        <String CONTENT="northern interior. They are also much better and more closely netted."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l9" HPOS="524" VPOS="2149" WIDTH="3532" HEIGHT="143" BASELINE="528 2244 4056 2231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 2244 528 2270 1698 2292 1703 2292 1941 2270 2817 2288 2821 2288 4052 2262 4056 2231 4047 2175 3779 2149 3774 2149 3770 2149 3727 2171 3610 2149 3605 2149 3601 2149 3558 2171 3345 2149 3341 2149 2973 2171 2895 2149 2890 2149 2886 2149 2882 2149 2877 2149 2847 2175 2695 2153 2691 2153 2535 2179 2301 2179 2270 2153 2266 2153 2262 2153 2257 2153 2253 2153 2162 2179 1932 2179 1893 2153 1889 2153 1885 2153 1880 2153 1681 2179 1646 2158 1642 2158 1638 2158 1633 2158 1499 2179 1235 2158 1230 2158 1031 2179 524 2171 528 2244"/>
+                        </Shape>
+                        <String CONTENT="The front of the snowshoes is turned up. When bending them, the frames"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l10" HPOS="520" VPOS="2270" WIDTH="3532" HEIGHT="143" BASELINE="524 2353 4052 2340" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2353 524 2396 2626 2413 2630 2413 4052 2383 4052 2340 4039 2270 520 2296 524 2353"/>
+                        </Shape>
+                        <String CONTENT="of the two shoes are tied together, and the points spread apart by means of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l11" HPOS="524" VPOS="4948" WIDTH="3549" HEIGHT="130" BASELINE="528 5044 4073 5026" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4047 4970 3679 4970 3644 4953 3601 4953 3597 4953 3575 4970 3094 4970 3051 4953 3038 4953 3016 4953 2981 4970 2912 4948 2908 4948 2903 4948 2760 4970 2695 4948 2691 4948 2686 4948 2682 4948 2621 4970 1716 4953 1711 4953 1534 4974 1412 4953 1408 4953 1404 4953 1352 4979 1278 4957 1274 4957 1269 4957 871 4979 663 4957 658 4957 567 4974 567 4979 524 5005 528 5044 528 5078 4069 5061 4073 5026 4065 4987 4047 4970"/>
+                        </Shape>
+                        <String CONTENT="a short stick. In this position they are steamed until they assume the proper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l12" HPOS="524" VPOS="5065" WIDTH="3545" HEIGHT="126" BASELINE="528 5161 4069 5148" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 5161 528 5191 4065 5178 4069 5148 4056 5078 3207 5087 3142 5065 3137 5065 3133 5065 3129 5065 3085 5087 2851 5070 2847 5070 2526 5091 2465 5070 2461 5070 2457 5070 2348 5091 2184 5070 2179 5070 2041 5091 1867 5070 1863 5070 1859 5070 1768 5091 1711 5070 1707 5070 1703 5070 1525 5096 1139 5074 1135 5074 1131 5074 1126 5074 1096 5096 905 5074 901 5074 788 5096 580 5074 576 5074 572 5074 524 5096 528 5161"/>
+                        </Shape>
+                        <String CONTENT="shape. The frame is made of one piece of mountain-maple or yew wood, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l13" HPOS="528" VPOS="5187" WIDTH="3528" HEIGHT="121" BASELINE="533 5269 4056 5260" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 5269 533 5308 4052 5308 4056 5260 4047 5204 580 5187 576 5187 572 5187 528 5204 533 5269"/>
+                        </Shape>
+                        <String CONTENT="the network is of raw deer-hide cut into fine strings and slightly twisted. A"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l14" HPOS="528" VPOS="5308" WIDTH="3545" HEIGHT="117" BASELINE="533 5390 4073 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 5390 533 5425 4069 5412 4073 5377 4065 5321 567 5308 563 5308 559 5308 554 5308 528 5321 533 5390"/>
+                        </Shape>
+                        <String CONTENT="temporary snowshoe is sometimes made use of. It consists of two pieces of fir-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l15" HPOS="528" VPOS="5425" WIDTH="3545" HEIGHT="117" BASELINE="533 5507 4073 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 5507 533 5542 4069 5529 4073 5494 4060 5425 528 5434 533 5507"/>
+                        </Shape>
+                        <String CONTENT="branch about three feet long, and tied together at both ends. Four or five small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l16" HPOS="528" VPOS="5538" WIDTH="3524" HEIGHT="121" BASELINE="533 5624 4052 5616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 5624 533 5655 4043 5659 4052 5616 4043 5546 619 5538 615 5538 611 5538 528 5559 533 5624"/>
+                        </Shape>
+                        <String CONTENT="sticks are tied across to stretch the shoe and to support the foot (Fig. 243). A"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l17" HPOS="528" VPOS="5655" WIDTH="3541" HEIGHT="121" BASELINE="533 5737 4069 5728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 5737 533 5776 4065 5767 4069 5728 4060 5672 554 5655 550 5655 546 5655 541 5655 541 5659 528 5668 533 5737"/>
+                        </Shape>
+                        <String CONTENT="few men of the Nicola band at the present day occasionally use the long wooden"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l18" HPOS="528" VPOS="5767" WIDTH="3537" HEIGHT="126" BASELINE="533 5858 4065 5845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 5858 533 5893 4060 5880 4065 5845 4056 5785 1785 5767 1781 5767 1776 5767 1681 5789 797 5772 793 5772 528 5793 533 5858"/>
+                        </Shape>
+                        <String CONTENT="snowshoe, after the Norwegian style, which they have adopted from the whites."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l19" HPOS="533" VPOS="5880" WIDTH="3540" HEIGHT="130" BASELINE="537 5975 4073 5962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 5975 537 6010 4069 5997 4073 5962 4065 5902 2895 5880 2890 5880 2886 5880 2882 5880 2856 5902 1737 5884 1733 5884 1729 5884 1681 5910 533 5910 537 5975"/>
+                        </Shape>
+                        <String CONTENT="Hunters sometimes used toboggans made of fir-branches for sliding down snow-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l20" HPOS="533" VPOS="5993" WIDTH="767" HEIGHT="130" BASELINE="537 6079 1300 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 6027 537 6079 533 6114 1291 6123 1300 6088 1295 6027 918 5993 914 5993 910 5993 819 6019 541 6019 537 6027"/>
+                        </Shape>
+                        <String CONTENT="covered hillsides."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l21" HPOS="728" VPOS="6123" WIDTH="3350" HEIGHT="117" BASELINE="732 6205 4078 6192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 6205 732 6240 4073 6227 4078 6192 4065 6123 728 6136 732 6205"/>
+                        </Shape>
+                        <String CONTENT="Horses were introduced among the Upper Thompsons towards the end of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l22" HPOS="533" VPOS="6235" WIDTH="3532" HEIGHT="130" BASELINE="537 6318 4065 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 6257 537 6318 537 6348 4030 6365 4034 6365 4039 6365 4043 6365 4065 6344 4065 6309 4056 6253 576 6235 572 6235 567 6235 563 6235 533 6253 533 6257"/>
+                        </Shape>
+                        <String CONTENT="the eighteenth century. In the beginning they were extensively used for food."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-099_l23" HPOS="550" VPOS="6357" WIDTH="3523" HEIGHT="121" BASELINE="550 6435 4073 6435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 6387 550 6435 550 6478 4073 6478 4073 6435 4073 6374 567 6357 550 6387"/>
+                        </Shape>
+                        <String CONTENT="They became common about fifty or sixty years ago. It seems that the first"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

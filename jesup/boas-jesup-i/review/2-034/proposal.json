@@ -1,0 +1,239 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "54"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "which they caught salmon. The Bears obtained there all the food they"
+    },
+    "3": {
+      "text": "needed. One day Sᴇmsiutāˊk˙as went down the river to see the sea. He",
+      "native": "Sᴇmsiutāˊk˙as",
+      "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "Sᴇmsiutāˊk˙as": "curled comma ʼ after ā (heavy head, curled tail), raised dot ˙ after k"
+      },
+      "second": {
+        "33": {
+          "read": "Sᴇmsiutāˊk˙as",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "was sitting near the mouth of the river, and then the Sun sent the olachen"
+    },
+    "5": {
+      "text": "to the river. The Hermaphrodite was the first to see them, and began at"
+    },
+    "6": {
+      "text": "once catching fish. If he had not done so, there would have been a great"
+    },
+    "7": {
+      "text": "many olachen in this river. But women are forbidden to catch them, there-"
+    },
+    "8": {
+      "text": "fore the Sun grew angry, and took away the greater number of the fish."
+    },
+    "9": {
+      "text": "Instead of them, he sent cohoes salmon. When Sᴇmsiutāˊk˙as reached the",
+      "native": "Sᴇmsiutāˊk˙as",
+      "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "Sᴇmsiutāˊk˙as": "curled comma ʼ after ā (heavy head, curled tail), raised dot ˙ after k"
+      },
+      "second": {
+        "73": {
+          "read": "Sᴇmsiutāˊk˙as",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "sea, he took the name Nōnotxoq!ᴇˊmaix˙. He went across to Aʟqlaˊxʟ and",
+      "native": "Nōnotxoq!ᴇˊmaix˙ Aʟqlaˊxʟ",
+      "resolved": "ō = o+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F",
+      "as_printed": {
+        "Nōnotxoq!ᴇˊmaix˙": "curled comma ʼ after ᴇ (heavy head, curled tail)",
+        "Aʟqlaˊxʟ": "curled comma ʼ after a (heavy head, curled tail); same glyph on 2-028, 2-035"
+      },
+      "second": {
+        "43": {
+          "read": "Nōnotxoq!ᴇˊmaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "to Aʟqlaˊxʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "married Nuqaiˊtsta, the daughter of Isyūˊyōt. On the following day she had",
+      "native": "Nuqaiˊtsta Isyūˊyōt",
+      "resolved": "ˊ = U+02CA | ū = u+U+0304 | ō = o+U+0304",
+      "as_printed": {
+        "Nuqaiˊtsta": "curled comma ʼ after i (heavy head, curled tail); same glyph on 2-028",
+        "Isyūˊyōt": "curled comma ʼ after ū (heavy head, curled tail); same glyph on 2-028"
+      },
+      "second": {
+        "17": {
+          "read": "Nuqaiˊtsta,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "54": {
+          "read": "of Isyūˊyōt.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "18": {
+          "read": "Nuqaiˊtsta,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "a child, which after four days had grown to be a youth. His name was"
+    },
+    "13": {
+      "text": "Xēˊmak˙sta. Then they all went back to Nusxēˊq!. When they reached",
+      "native": "Xēˊmak˙sta",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "Xēˊmak˙sta": "curled comma ʼ after ē, raised dot ˙ after k"
+      },
+      "second": {
+        "8": {
+          "read": "Xēˊmak˙sta.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "65": {
+          "read": "Nusxēˊq!.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "66": {
+          "read": "Nusxēˊq!.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "there, the boy wished to go up the river. He carried his bow and bird-"
+    },
+    "15": {
+      "text": "arrows along. When he had gone some distance, he met some people who"
+    },
+    "16": {
+      "text": "wore ornaments made of red cedar-bark and bear-skins. The youth saw them,"
+    },
+    "17": {
+      "text": "and they approached him. They invited him to follow them to their house."
+    },
+    "18": {
+      "text": "They were Bears, although they looked like men. When they had entered"
+    },
+    "19": {
+      "text": "the house, the Bears invited the youth to sit down. They started a fire by",
+      "as_printed": {
+        "Bears": "e printed, not c (draft Bcars)"
+      },
+      "second": {
+        "24": {
+          "read": "Bears",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "striking together two green stones. Then they said, “We will roast some"
+    },
+    "21": {
+      "text": "salmon.” They took some skunk-cabbage and roasted it; and when it was"
+    },
+    "22": {
+      "text": "done, they placed it in a dish and gave it to the boy. When the boy began"
+    },
+    "23": {
+      "text": "to eat, he found that what appeared to be skunk-cabbage was really salmon."
+    },
+    "24": {
+      "text": "Their dish was made of the knee-pan of a Bear. The youth thought that"
+    },
+    "25": {
+      "text": "the food they gave him would not be sufficient to still his hunger. The"
+    },
+    "26": {
+      "text": "Bears knew his thoughts at once, and said, “You will not be able to eat all"
+    },
+    "27": {
+      "text": "that we have given you.” The young man began to eat, but he was unable"
+    },
+    "28": {
+      "text": "to empty the dish. When he had eaten, he took a drink of water; and the"
+    },
+    "29": {
+      "text": "Bears finished the dish, and placed four berries (st!ᴇls) in it. Again the",
+      "native": "st!ᴇls",
+      "resolved": "ᴇ = U+1D07",
+      "meaning": {
+        "st!ᴇls": "berries"
+      },
+      "note": "small ink speck between t and !",
+      "class": "artifact",
+      "second": {
+        "72": {
+          "read": "(st!ᴇls) in",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "youth thought, “That is not enough for me;” and the Bears knew his"
+    },
+    "31": {
+      "text": "thoughts at once. When the youth took up a berry and began to eat, he"
+    },
+    "32": {
+      "text": "saw that another one had taken its place, and he was not able to empty the"
+    },
+    "33": {
+      "text": "dish. After he had eaten, he wished to return home. But the Bears said,"
+    },
+    "34": {
+      "text": "“Stay here. You may return to-morrow.” The Bears showed him to a bed"
+    },
+    "35": {
+      "text": "on one side of the house, while he himself lay down on the opposite side."
+    },
+    "36": {
+      "text": "Early the next morning the Bears said, “Now let us start. We will take"
+    },
+    "37": {
+      "text": "you home.” But the one night that he had staid at the Bears’ house was"
+    },
+    "38": {
+      "text": "actually a year. The youth was carrying his bow, and the Bears wished to"
+    },
+    "39": {
+      "text": "have it: the youth gave it to them. Then one of the Bears stretched his"
+    },
+    "40": {
+      "text": "hand backward in his bed, and took out a beautiful staff made of crystal."
+    },
+    "41": {
+      "text": "He said, “If you want to heal a sick person, touch him with this end of"
+    },
+    "42": {
+      "text": "the staff; but if you want to kill your enemies, point the other end at"
+    },
+    "43": {
+      "text": "them, and they will die. This shall be your supernatural power.” Once"
+    }
+  }
+}

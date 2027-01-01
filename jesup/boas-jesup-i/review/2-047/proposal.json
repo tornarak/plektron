@@ -1,0 +1,228 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "67"
+    },
+    "2": {
+      "text": "a passage for the waters of the river. Then Noak˙īˊla descended the river",
+      "native": "Noak˙īˊla",
+      "resolved": "˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Noak˙īˊla": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "3": {
+      "text": "and met Xēˊmtsiwa. Now Xēˊmtsiwa was happy, because a way had been",
+      "native": "Xēˊmtsiwa Xēˊmtsiwa",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Xēˊmtsiwa": "printed whole on the line, no hyphen; the book's other occurrence breaks Xēˊm-tsiwa at line end"
+      },
+      "second": {
+        "19": {
+          "read": "Xēˊmtsiwa.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "20": {
+          "read": "Xēˊmtsiwa.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "38": {
+          "read": "Now Xēˊmtsiwa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "opened for the river. He threw off his eagle dress, and became a man."
+    },
+    "5": {
+      "text": "Isyūˊyōt returned to Nuxaˊlk˙. His descendants use the eagle mask and the",
+      "native": "Isyūˊyōt Nuxaˊlk˙",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9",
+      "as_printed": {
+        "Nuxaˊlk˙": "straight slanted stress stroke over a, not the curled ʼ printed on 2-035/2-041"
+      },
+      "second": {
+        "34": {
+          "read": "to Nuxaˊlk˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "eagle blanket."
+    },
+    "7": {
+      "text": "TRADITION OF SĀTSQ.",
+      "native": "SĀTSQ",
+      "resolved": "Ā = U+0041+U+0304",
+      "second": {
+        "84": {
+          "read": "SĀTSQ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "In Sātsq lived the chief, Smawuˊn, who had descended from heaven to the",
+      "native": "Sātsq Smawuˊn",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "doubt": {
+        "Smawuˊn": "ˊ may be the curled ʼ"
+      },
+      "second": {
+        "41": {
+          "read": "Smawuˊn,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "8": {
+          "read": "Sātsq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "mountain Yūlyulᴇˊmʟ. The name of his youngest son was Aʟʼōsqᴇmnaiˊx˙.",
+      "native": "Yūlyulᴇˊmʟ Aʟʼōsqᴇmnaiˊx˙",
+      "resolved": "ū = u+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ō = o+U+0304 | ˙ = U+02D9",
+      "second": {
+        "89": {
+          "read": "Aʟʼōsqᴇmnaiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "21": {
+          "read": "Yūlyulᴇˊmʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "This young man had a son, whose name was Sōˊnxuak˙as. He wished his",
+      "native": "Sōˊnxuak˙as",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "doubt": {
+        "Sōˊnxuak˙as": "ˊ may be the curled ʼ"
+      },
+      "second": {
+        "69": {
+          "read": "Sōˊnxuak˙as.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "son to marry, but the latter refused to do so. Often his father invited girls"
+    },
+    "12": {
+      "text": "to the house, but he refused them, and sent them back to their parents."
+    },
+    "13": {
+      "text": "Finally his father grew angry, and said to him, “Leave my house, if you do"
+    },
+    "14": {
+      "text": "not want to marry, and go wherever you please.” Then the boy became sad."
+    },
+    "15": {
+      "text": "He went into his room and lay down. He staid in bed for four days, because"
+    },
+    "16": {
+      "text": "the words of his father had hurt him. Then he arose and ascended the"
+    },
+    "17": {
+      "text": "mountain behind the house. After travelling a long time, he came to a river."
+    },
+    "18": {
+      "text": "He followed the course of the river downward. After some time he heard"
+    },
+    "19": {
+      "text": "a noise like that produced by the striking-together of two sticks. He crept"
+    },
+    "20": {
+      "text": "up cautiously to discover its cause. When he came near enough, he saw"
+    },
+    "21": {
+      "text": "a log lying on the ground, which was turning all the time, but he saw no"
+    },
+    "22": {
+      "text": "living being near by. He also saw an axe chopping it, as though a man"
+    },
+    "23": {
+      "text": "were building a canoe, but he did not see any one. He saw the canoe being"
+    },
+    "24": {
+      "text": "finished with marvellous rapidity, and then moving towards the water. It was"
+    },
+    "25": {
+      "text": "sliding over a number of sticks that were lying on the ground, but he did"
+    },
+    "26": {
+      "text": "not see any one placing the sticks under the canoe. The young man followed"
+    },
+    "27": {
+      "text": "the canoe cautiously. Now it reached the water. He looked down the river,"
+    },
+    "28": {
+      "text": "and some distance away he saw houses from which smoke was rising. The"
+    },
+    "29": {
+      "text": "canoe went down towards the smoke, and landed. Then he saw four men"
+    },
+    "30": {
+      "text": "come out of the houses, launch a canoe, and go up the river. They went"
+    },
+    "31": {
+      "text": "past him up the river. When they had reached a place a little above him"
+    },
+    "32": {
+      "text": "on the opposite side, they started to cross; and he thought, “It looks as"
+    },
+    "33": {
+      "text": "though they were coming to see me.” Soon the canoe landed, and one of"
+    },
+    "34": {
+      "text": "the men said to him, “Come aboard. We have known for a long time that"
+    },
+    "35": {
+      "text": "you were coming to pay us a visit.” He accepted the invitation, and they"
+    },
+    "36": {
+      "text": "returned to the village. The name of the chief of the village was Haˊmtsʼīt,",
+      "native": "Haˊmtsʼīt",
+      "resolved": "ˊ = U+02CA | ʼ = U+02BC | ī = i+U+0304",
+      "as_printed": {
+        "Haˊmtsʼīt": "small curved stroke (breve) over the i, not the straight macron of 2-048"
+      },
+      "second": {
+        "92": {
+          "read": "Haˊmtsʼīt,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "one of the ancestors of the Gitlop. Masmasalāˊnix had been making a canoe",
+      "native": "Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "38": {
+      "text": "for him, but had remained invisible to the young man. They went down"
+    },
+    "39": {
+      "text": "the river Sxstswax. They landed near the village; and when they entered"
+    },
+    "40": {
+      "text": "the house, the young man was told to sit down on the right-hand side of the"
+    },
+    "41": {
+      "text": "fire. They gave him to eat; and after he had finished eating, the chief arose,"
+    }
+  }
+}

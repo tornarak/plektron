@@ -1,0 +1,190 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "38"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "their kūˊsiut. It is just below the burial-place of each village. The dancing-",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "as_typed": "their {ku='siut}. It is just below the burial-place of each village. The dancing-"
+    },
+    "3": {
+      "text": "house is very large and long. It has four fires. The women stay on the"
+    },
+    "4": {
+      "text": "floor of the house, while the men sit on an elevated platform. The houses"
+    },
+    "5": {
+      "text": "have doors, but the ghosts who first reach the lower world enter the house"
+    },
+    "6": {
+      "text": "through the smoke-hole. A rope ladder placed in the smoke-hole facilitates"
+    },
+    "7": {
+      "text": "their entrance. Two men stand at the foot of the ladder. They are called"
+    },
+    "8": {
+      "text": "Anōeʟʼaxsaʟaiˊx˙. For a person who has once entered the dancing-house",
+      "native": "Anōeʟʼaxsaʟaiˊx˙",
+      "resolved": "ō = o+U+0304 | ʟ = U+029F | ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "12": {
+          "read": "Anōeʟʼaxsaʟaiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "there is no return to our earth. The souls are at liberty to return to the"
+    },
+    "10": {
+      "text": "lower heaven, which they reach by ascending the rope ladder. Those who"
+    },
+    "11": {
+      "text": "return to the lower heaven are sent back to our earth by the deities, to be"
+    },
+    "12": {
+      "text": "born as children in the same family to which they belonged. Those who"
+    },
+    "13": {
+      "text": "enjoy life in the country of the ghosts, and who do not return to heaven,"
+    },
+    "14": {
+      "text": "die a second death, and then sink to the second lower world, from which"
+    },
+    "15": {
+      "text": "there is no return."
+    },
+    "16": {
+      "text": "I received another description from an old man. He stated that he"
+    },
+    "17": {
+      "text": "reached the country in his canoe. He saw two trails, — one the trail of the"
+    },
+    "18": {
+      "text": "living, one that of the dead. He followed the trail of the dead, and reached"
+    },
+    "19": {
+      "text": "a village in which there was a dancing-house. The language of the ghosts"
+    },
+    "20": {
+      "text": "differed from that of the living (see p. 42)."
+    },
+    "21": {
+      "text": "The Bella Coola believe that in the far west is situated the land of the"
+    },
+    "22": {
+      "text": "salmon, which is called Mīaˊltoa. The salmon leave this country early in",
+      "native": "Mīaˊltoa",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "39": {
+          "read": "Mīaˊltoa.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Mīaˊltoa": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "23": {
+      "text": "the spring every year, and ascend the rivers. They are believed to return"
+    },
+    "24": {
+      "text": "to their own country in the fall. The following tradition is of importance,"
+    },
+    "25": {
+      "text": "explaining the manner in which the salmon were first brought from their"
+    },
+    "26": {
+      "text": "country to the rivers of our world: —"
+    },
+    "27": {
+      "text": "Once upon a time a man named Winwīˊna lived at Qʼōˊmqūtis. One day",
+      "native": "Winwīˊna Qʼōˊmqūtis",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304 | ū = u+U+0304",
+      "second": {
+        "50": {
+          "read": "Winwīˊna",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "79": {
+          "read": "Qʼōˊmqūtis.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Qʼōˊmqūtis": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "28": {
+      "text": "he was sitting in front of his house, looking at the river. He thought, “I"
+    },
+    "29": {
+      "text": "wish fish would ascend this river.” At that time not a single salmon visited"
+    },
+    "30": {
+      "text": "Bella Coola River. Winwīˊna entered his house and lay down, thinking",
+      "native": "Winwīˊna",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "33": {
+          "read": "Winwīˊna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "about the salmon. One night while he was asleep he dreamt that with the"
+    },
+    "32": {
+      "text": "help of all the animals he had made war upon the salmon, that he had"
+    },
+    "33": {
+      "text": "vanquished them, and that since that time the salmon had ascended Bella"
+    },
+    "34": {
+      "text": "Coola River. When he awoke he invited all the animals to his house,"
+    },
+    "35": {
+      "text": "and told them about his dream. They all came, and when they had entered"
+    },
+    "36": {
+      "text": "he shut the door. Then he spoke: “My brothers, I have invited you to"
+    },
+    "37": {
+      "text": "my house that you may hear what I wish to do. You shall help me to"
+    },
+    "38": {
+      "text": "obtain what I desire.” The Mink asked him in what they were to assist"
+    },
+    "39": {
+      "text": "him; and he replied, “I want to go to Mīaˊltoa. There is not a single fish",
+      "native": "Mīaˊltoa",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "57": {
+          "read": "to Mīaˊltoa.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "in our river, and I dreamt that with your help I vanquished the fish. Let"
+    },
+    "41": {
+      "text": "us make war upon them. I shall certainly take some slaves, and we will"
+    },
+    "42": {
+      "text": "place them in this river.” Mink retorted, “I am glad that you are speaking."
+    }
+  }
+}

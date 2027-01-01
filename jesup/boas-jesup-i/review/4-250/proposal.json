@@ -1,0 +1,154 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "EXPLANATION OF PLATE XX."
+  },
+  "1": {
+   "text": "FIGS. 1-5. — PAINTINGS ON A BOWLDER CALLED “THE BASKET OF COYOTE’S WIFE” (see Plate XIX)."
+  },
+  "2": {
+   "text": "2. — a, Earth, water, and trees; b, Tree."
+  },
+  "3": {
+   "text": "3. — a, Catfish.",
+   "second": {
+    "31": {
+     "read": "3.—a,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "4. — a, Juniper-bush; b, Fir-branch."
+  },
+  "5": {
+   "text": "5. — a, Trench and poles."
+  },
+  "6": {
+   "text": "FIGS. 6-12. — ROCK-PAINTINGS FROM TSÎX˙PAAˊUK CAÑON, 19 miles from Spences Bridge.",
+   "native": "TSÎX˙PAAˊUK",
+   "resolved": "Î = I+U+0302 | ˙ = U+02D9 | ˊ = U+02CA | Ñ = N+U+0303 | A = U+0041 | I = U+0049",
+   "second": {
+    "48": {
+     "read": "Tsîx˙paaˊuk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "60": {
+     "read": "Cañon,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "6. — Three men, two of them with feather head-dress."
+  },
+  "8": {
+   "text": "7. — a, Black bear; b, Fir-branch; c, Snake; d, Lakes and river; e, Trench and"
+  },
+  "9": {
+   "text": "dirt thrown out."
+  },
+  "10": {
+   "text": "8. — Face with tears."
+  },
+  "11": {
+   "text": "9. — Beaver."
+  },
+  "12": {
+   "text": "10. — a, Trench and poles; b, Unfinished basketry or pile of fir-branches; c, Man; d,"
+  },
+  "13": {
+   "text": "Arrow-heads or cedar-branches."
+  },
+  "14": {
+   "text": "11. — Dog or horse struck by an arrow."
+  },
+  "15": {
+   "text": "FIG. 13. — PAINTINGS ON A BOWLDER CALLED “THE COYOTE’S WIFE.” a, Grisly bear; b, Track of"
+  },
+  "16": {
+   "text": "grisly bear; c, Pool of grisly bear; d, Fir-branches; e, Vulva of Coyote’s"
+  },
+  "17": {
+   "text": "wife; f, Trench with poles; g, Coyote; h, Fish; i, Arrow; j, Cap with fringe;"
+  },
+  "18": {
+   "text": "k, Otter; l, Grave-poles; m, Insect; n, Crossing of trails, sacrifices of food,"
+  },
+  "19": {
+   "text": "and pole; o, Insect kilaxwaˊus.",
+   "native": "kilaxwaˊus",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "82": {
+     "read": "kilaxwaˊus.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "FIG. 14. — PAINTINGS ON A BOWLDER NEAR SPENCES BRIDGE. Trail, with horse, deer, trees, and"
+  },
+  "21": {
+   "text": "cross-trails."
+  },
+  "22": {
+   "text": "FIGS. 15-17. — ROCK-PAINTINGS FROM STINE CREEK."
+  },
+  "23": {
+   "text": "15. — Mountain-goats."
+  },
+  "24": {
+   "text": "16. — a, Vision; b, Trails; c, Lakes connected by a river."
+  },
+  "25": {
+   "text": "17. — a, Cascade; b, Lakes connected by a river; tracks of bear and bear cubs."
+  },
+  "26": {
+   "text": "FIGS. 18, 19. — PAINTINGS ON A BOWLDER NEAR SPENCES BRIDGE. a, Rainbow; b, animal hit by"
+  },
+  "27": {
+   "text": "two arrows."
+  },
+  "28": {
+   "text": "FIG. 20. — PAINTINGS ON A BOWLDER IN NICOLA VALLEY. a, Eagle; b, c, Beavers; d, Bear;"
+  },
+  "29": {
+   "text": "e, Fir-branch."
+  },
+  "30": {
+   "text": "FIG. 21. — ROCK-PAINTINGS FROM STINE CREEK. b, Mountains and glaciers in valleys; c, Water"
+  },
+  "31": {
+   "text": "mystery; d, Bear."
+  },
+  "32": {
+   "text": "FIG. 22. — ROCK-PAINTING FROM STINE CREEK. Vision."
+  },
+  "33": {
+   "text": "FIG. 23. — PAINTING ON A BOWLDER HALF A MILE NORTH OF LYTTON. Star, and two men with"
+  },
+  "34": {
+   "text": "feathers."
+  },
+  "35": {
+   "text": "FIG. 24. — PAINTINGS ON A BOWLDER TWO MILES EAST OF SPENCES BRIDGE. a, Rainbow; b, Men;"
+  },
+  "36": {
+   "text": "c, Fir-branches; d, Cedar-bark towel; e, Crossing of trails, with sacrifices;",
+   "second": {
+    "23": {
+     "read": "d,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "f, Birch-bark cup, with drinking-tube attached to a string."
+  }
+ }
+}

@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-144.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-144.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-144" HPOS="1165" VPOS="1490" WIDTH="3554" HEIGHT="1630"><TextLine ID="mz_4-144_l1" HPOS="1178" VPOS="1490" WIDTH="3073" HEIGHT="126" BASELINE="1178 1555 4251 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4212 1508 4169 1508 4125 1508 4082 1508 4039 1508 3995 1508 3952 1508 3909 1503 3865 1503 3822 1503 3779 1503 3735 1503 3692 1503 3649 1503 3605 1503 3575 1499 1178 1490 1178 1555 1178 1599 1594 1586 1620 1607 1625 1607 1629 1607 1633 1612 1863 1612 1863 1607 1867 1607 1872 1607 1902 1586 2097 1607 2101 1607 2106 1607 2110 1607 2145 1586 2197 1612 2201 1612 2205 1616 2643 1616 2643 1612 2647 1612 2652 1612 2678 1590 3068 1612 3072 1612 3077 1612 3120 1590 3142 1612 3146 1612 3150 1612 3155 1612 3289 1594 3588 1616 3592 1616 3696 1594 4247 1594 4251 1568 4247 1508 4212 1508"/>
+                        </Shape>
+                        <String CONTENT="302 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l2" HPOS="1165" VPOS="1707" WIDTH="3554" HEIGHT="138" BASELINE="1170 1802 4719 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4676 1741 4632 1737 4589 1733 4550 1724 3536 1707 3532 1707 3423 1728 2418 1711 2413 1711 2409 1711 2340 1733 1382 1715 1378 1715 1165 1737 1170 1802 1170 1845 4715 1837 4719 1789 4710 1741 4676 1741"/>
+                        </Shape>
+                        <String CONTENT="practised to some extent. This is done before making speeches or discussing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l3" HPOS="1165" VPOS="1850" WIDTH="3541" HEIGHT="104" BASELINE="1170 1919 4706 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1919 1170 1954 4702 1949 4706 1910 4697 1854 1165 1850 1170 1919"/>
+                        </Shape>
+                        <String CONTENT="business transactions. The pipe was passed around, and is yet, among a group"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l4" HPOS="1170" VPOS="1945" WIDTH="3545" HEIGHT="126" BASELINE="1174 2036 4715 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2036 1174 2071 4710 2062 4715 2027 4706 1967 2942 1945 2938 1945 2934 1945 2851 1967 1243 1949 1239 1949 1235 1949 1170 1971 1174 2036"/>
+                        </Shape>
+                        <String CONTENT="of friends while a person is speaking. Especially is this so at gatherings; and it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l5" HPOS="1170" VPOS="2084" WIDTH="3545" HEIGHT="100" BASELINE="1174 2149 4715 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2149 1174 2184 4710 2175 4715 2140 4706 2084 1170 2084 1174 2149"/>
+                        </Shape>
+                        <String CONTENT="is also customary, when a man or a woman meets a friend with whom he or she"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l6" HPOS="1170" VPOS="2179" WIDTH="3549" HEIGHT="122" BASELINE="1174 2270 4719 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2270 1174 2301 4715 2288 4719 2257 4710 2201 3553 2179 3549 2179 3545 2179 3480 2201 1252 2188 1248 2188 1243 2188 1170 2210 1174 2270"/>
+                        </Shape>
+                        <String CONTENT="wishes to converse, for them to sit down together, and for one of the parties to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l7" HPOS="1170" VPOS="2288" WIDTH="3545" HEIGHT="134" BASELINE="1174 2387 4715 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2387 1174 2422 4710 2409 4715 2374 4706 2314 4052 2288 4047 2288 3887 2309 3835 2288 3831 2288 3826 2288 3653 2309 3532 2288 3527 2288 3523 2288 3519 2288 3475 2314 3363 2292 3358 2292 3354 2292 3298 2314 2678 2292 2673 2292 2669 2292 2595 2314 2548 2292 2543 2292 2539 2292 2535 2292 2478 2314 2366 2292 2361 2292 2357 2292 2292 2318 2240 2296 2236 2296 2231 2296 2227 2296 2136 2318 1859 2296 1854 2296 1850 2296 1846 2296 1815 2322 1638 2322 1568 2296 1564 2296 1560 2296 1555 2296 1469 2318 1209 2296 1204 2296 1200 2296 1196 2296 1170 2314 1174 2387"/>
+                        </Shape>
+                        <String CONTENT="fill the pipe and smoke it with the friend, alternately taking a few whiffs. In these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l8" HPOS="1170" VPOS="2431" WIDTH="3540" HEIGHT="104" BASELINE="1174 2500 4710 2491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2500 1174 2535 4706 2526 4710 2491 4697 2431 1170 2435 1174 2500"/>
+                        </Shape>
+                        <String CONTENT="cases the pipe is passed round the company in the direction of the sun’s course."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l9" HPOS="1174" VPOS="2522" WIDTH="3541" HEIGHT="130" BASELINE="1178 2617 4715 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 2617 1178 2652 4710 2639 4715 2604 4706 2543 3566 2522 3562 2522 3558 2522 3553 2522 3514 2543 1226 2530 1222 2530 1217 2530 1174 2548 1178 2617"/>
+                        </Shape>
+                        <String CONTENT="All this is looked upon as a sign of good will. If the pipe is passed in a direction"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l10" HPOS="1174" VPOS="2652" WIDTH="3541" HEIGHT="117" BASELINE="1178 2738 4715 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 2738 1178 2769 4710 2760 4715 2721 4706 2652 2084 2652 2080 2652 1941 2673 1365 2656 1360 2656 1174 2678 1178 2738"/>
+                        </Shape>
+                        <String CONTENT="opposite to that of the sun’s course, it is a sign of displeasure, anger, or evil"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l11" HPOS="1178" VPOS="2782" WIDTH="3541" HEIGHT="99" BASELINE="1183 2847 4719 2838" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2847 1183 2881 4715 2873 4719 2838 4706 2782 1178 2786 1183 2847"/>
+                        </Shape>
+                        <String CONTENT="wishes, as is also the case if a man tear his shirt or some other part of his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l12" HPOS="1174" VPOS="2903" WIDTH="3545" HEIGHT="104" BASELINE="1174 2964 4719 2964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2964 1174 3007 4719 3007 4719 2964 4719 2903 1174 2903 1174 2964"/>
+                        </Shape>
+                        <String CONTENT="clothes. If this be done while talking or quarrelling with a person, it means that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-144_l13" HPOS="1178" VPOS="2994" WIDTH="1491" HEIGHT="126" BASELINE="1183 3081 2669 3072" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3081 1183 3120 2665 3115 2669 3072 2660 3016 1919 2994 1915 2994 1911 2994 1906 2994 1872 3016 1222 2998 1217 2998 1213 2998 1209 2998 1178 3011 1183 3081"/>
+                        </Shape>
+                        <String CONTENT="the latter is considered an enemy."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

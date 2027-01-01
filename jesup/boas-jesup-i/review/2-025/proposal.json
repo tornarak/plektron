@@ -1,0 +1,212 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "45"
+    },
+    "2": {
+      "text": "they pay high prices. The piece is thrown into water, in which it is"
+    },
+    "3": {
+      "text": "kept for four days. Then the water is used for washing the body. If a"
+    },
+    "4": {
+      "text": "healthy person uses this water, he will live to an old age. Sick persons"
+    },
+    "5": {
+      "text": "chew the white cedar-bark in which it is wrapped up, in order to regain"
+    },
+    "6": {
+      "text": "health. They must not swallow the cedar-bark, but only the saliva that"
+    },
+    "7": {
+      "text": "gathers in their mouths. A person who has chewed the cedar-bark becomes"
+    },
+    "8": {
+      "text": "invulnerable. The eye of the sīˊsiuʟ is described as about a foot in diameter,",
+      "native": "sīˊsiuʟ",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "invulnerable. The eye of the {si='siul_} is described as about a foot in diameter,",
+      "second": {
+        "42": {
+          "read": "sīˊsiuʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "and as transparent as rock crystal."
+    },
+    "10": {
+      "text": "Toāˊlaʟʼit is the spirit who protects the mountain-goat hunter. He",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "as_typed": "{Toa='lal_a_1it} is the spirit who protects the mountain-goat hunter. He",
+      "second": {
+        "8": {
+          "read": "Toāˊlaʟʼit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "himself is invisible; but great hunters sometimes see his hat, his moccasins,"
+    },
+    "12": {
+      "text": "or his mountain staff moving about. The following tradition describes some"
+    },
+    "13": {
+      "text": "of his characteristics: —"
+    },
+    "14": {
+      "text": "The Raven and the Lynx lived in one house, each occupying one side."
+    },
+    "15": {
+      "text": "Early in the morning the Raven went out to catch salmon with the harpoon."
+    },
+    "16": {
+      "text": "He was very successful, and carried the fish home. Toāˊlaʟʼit watched the",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "as_typed": "He was very successful, and carried the fish home. {Toa='lal_a_1it} watched the",
+      "second": {
+        "76": {
+          "read": "Toāˊlaʟʼit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "Raven, who, when he arrived at the house, roasted his salmon. The children"
+    },
+    "18": {
+      "text": "of the Lynx were sitting near by, and looking at the Raven while he was"
+    },
+    "19": {
+      "text": "roasting the fish. They wished to participate in the meal, but he did not"
+    },
+    "20": {
+      "text": "give them anything. Then the children were very sad. Now the Lynx"
+    },
+    "21": {
+      "text": "made up his mind to make arrows and to go hunting mountain-goat. He"
+    },
+    "22": {
+      "text": "went out and cut some wood for his arrows; then he told his wife to make"
+    },
+    "23": {
+      "text": "a quiver, which he called Tsʼōˊlapᴇla. She did so, and wove a quiver of",
+      "native": "Tsʼōˊlapᴇla",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "a quiver, which he called {?Tsa_1o='lape_la}. She did so, and wove a quiver of",
+      "second": {
+        "45": {
+          "read": "Tsʼōˊlapᴇla.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "cedar-bark. The Lynx was quite impatient for the sun to rise, so eager was"
+    },
+    "25": {
+      "text": "he to start hunting. Early in the morning he arose and ascended the"
+    },
+    "26": {
+      "text": "mountain. When he reached the limit of the trees, he sat down on a flat"
+    },
+    "27": {
+      "text": "rock and looked for goats. Then he saw the staff of a man who was com-"
+    },
+    "28": {
+      "text": "ing down the mountain. He did not see the person himself. He thought,"
+    },
+    "29": {
+      "text": "“Who is that? Who may be hunting here?” The stick approached him;"
+    },
+    "30": {
+      "text": "and when it came near, he saw Toāˊlaʟʼit, who wore a large hat. His hat",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "as_typed": "and when it came near, he saw {Toa='lal_a_1it}, who wore a large hat. His hat"
+    },
+    "31": {
+      "text": "was named Q!pōʟ (that means a “barren mountain-top”). Toāˊlaʟʼit",
+      "native": "Q!pōʟ Toāˊlaʟʼit",
+      "resolved": "ō = o+U+0304 | ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "meaning": {
+        "Q!pōʟ": "a “barren mountain-top”"
+      },
+      "as_typed": "was named {?Q!po=l_} (that means a “barren mountain-top”). {Toa='lal_a_1it}",
+      "second": {
+        "19": {
+          "read": "Q!pōʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "reached the Lynx, and sat down opposite him. Neither spoke a word."
+    },
+    "33": {
+      "text": "After a while Toāˊlaʟʼit arose, took the arrows of the Lynx, and said, “How",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "as_typed": "After a while {Toa='lal_a_1it} arose, took the arrows of the Lynx, and said, “How",
+      "second": {
+        "25": {
+          "read": "Toāˊlaʟʼit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "beautiful these arrows are!” He took up one after another until he had looked"
+    },
+    "35": {
+      "text": "at all the four arrows of the Lynx. Then he asked, “Who made these"
+    },
+    "36": {
+      "text": "arrows?” The Lynx did not reply. Toāˊlaʟʼit asked again, “Who made",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "as_typed": "arrows?” The Lynx did not reply. {Toa='lal_a_1it} asked again, “Who made",
+      "second": {
+        "58": {
+          "read": "Toāˊlaʟʼit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "these arrows?” Then Lynx replied, “Toāˊlaʟʼit made my arrows.” Then",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "as_typed": "these arrows?” Then Lynx replied, “{Toa='lal_a_1it} made my arrows.” Then"
+    },
+    "38": {
+      "text": "Toāˊlaʟʼit was very much pleased, and said, “Is he the one who made your",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "as_typed": "{Toa='lal_a_1it} was very much pleased, and said, “Is he the one who made your"
+    },
+    "39": {
+      "text": "arrows?” — “Certainly,” replied Lynx. Then Toāˊlaʟʼit took his arrows and",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "as_typed": "arrows?” — “Certainly,” replied Lynx. Then {Toa='lal_a_1it} took his arrows and"
+    },
+    "40": {
+      "text": "threw one after another down the mountain, and said to the Lynx, “Now go"
+    },
+    "41": {
+      "text": "down the mountain and look at your arrows. If you spoke the truth, every"
+    }
+  }
+}

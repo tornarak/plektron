@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-109.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-109.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-109" HPOS="606" VPOS="1235" WIDTH="3550" HEIGHT="5252"><TextLine ID="mz_4-109_l1" HPOS="1048" VPOS="1235" WIDTH="2657" HEIGHT="108" BASELINE="1048 1308 3705 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1048 1274 1048 1308 1048 1343 3701 1334 3705 1300 3692 1235 1074 1235 1048 1274"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l2" HPOS="3948" VPOS="1239" WIDTH="195" HEIGHT="117" BASELINE="3948 1300 4143 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4121 1243 4099 1239 3948 1239 3948 1300 3948 1330 4069 1356 4073 1356 4078 1356 4143 1330 4143 1300 4143 1282 4121 1243"/>
+                        </Shape>
+                        <String CONTENT="267"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l3" HPOS="606" VPOS="1460" WIDTH="3541" HEIGHT="126" BASELINE="611 1555 4147 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="736 1473 693 1473 606 1490 611 1555 611 1586 4143 1573 4147 1542 4138 1482 2973 1460 2968 1460 2964 1460 2960 1460 2934 1482 775 1469 736 1473"/>
+                        </Shape>
+                        <String CONTENT="not far from the main rivers, and had two or more long entrances, which con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l4" HPOS="606" VPOS="1577" WIDTH="3532" HEIGHT="125" BASELINE="611 1668 4138 1659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 1668 611 1702 4134 1698 4138 1659 4130 1599 2413 1577 2409 1577 2405 1577 2340 1599 667 1581 663 1581 658 1581 606 1599 611 1668"/>
+                        </Shape>
+                        <String CONTENT="sisted of trenches roofed with sticks and brush, and thickly covered over with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l5" HPOS="606" VPOS="1694" WIDTH="3532" HEIGHT="125" BASELINE="611 1785 4138 1776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 1785 611 1819 4134 1815 4138 1776 4130 1715 2496 1694 2491 1694 2357 1715 788 1698 784 1698 606 1720 611 1785"/>
+                        </Shape>
+                        <String CONTENT="earth. These passages were low, and were blocked at the mouth by large stones."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l6" HPOS="611" VPOS="1828" WIDTH="3536" HEIGHT="104" BASELINE="615 1902 4147 1893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 1902 615 1932 4143 1928 4147 1893 4138 1832 611 1828 615 1902"/>
+                        </Shape>
+                        <String CONTENT="Food and water were kept on hand inside. These fortresses were said to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l7" HPOS="615" VPOS="1945" WIDTH="3532" HEIGHT="109" BASELINE="615 2019 4147 2019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 2019 615 2054 4147 2054 4147 2019 4147 1954 615 1945 615 2019"/>
+                        </Shape>
+                        <String CONTENT="impregnable, as they could not be broken into successfully, and they could not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l8" HPOS="611" VPOS="2062" WIDTH="3540" HEIGHT="100" BASELINE="611 2127 4151 2127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 2127 611 2162 4151 2162 4151 2127 4151 2071 611 2062 611 2127"/>
+                        </Shape>
+                        <String CONTENT="be set on fire from the outside. Siege was never resorted to. No war-parties"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l9" HPOS="606" VPOS="2162" WIDTH="3537" HEIGHT="121" BASELINE="611 2249 4143 2240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 2249 611 2283 4138 2279 4143 2240 4134 2184 2457 2162 2452 2162 2305 2184 927 2166 923 2166 606 2188 611 2249"/>
+                        </Shape>
+                        <String CONTENT="were strong enough to maintain a siege in an enemy’s country; besides, they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l10" HPOS="606" VPOS="2279" WIDTH="3537" HEIGHT="121" BASELINE="611 2366 4143 2357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 2366 611 2400 4138 2400 4143 2357 4134 2296 793 2279 788 2279 606 2301 611 2366"/>
+                        </Shape>
+                        <String CONTENT="carried no food with them. The fortresses of the Lillooet were quite different in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l11" HPOS="606" VPOS="2409" WIDTH="3541" HEIGHT="100" BASELINE="611 2470 4147 2478" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 2470 606 2500 4138 2509 4147 2478 4143 2418 611 2409 611 2470"/>
+                        </Shape>
+                        <String CONTENT="construction, and were sometimes taken by storm or set on fire with arrows to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l12" HPOS="606" VPOS="2500" WIDTH="1699" HEIGHT="134" BASELINE="611 2600 2305 2587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 2600 611 2634 2301 2621 2305 2587 2301 2522 2262 2500 2257 2500 2253 2500 2249 2500 2244 2500 2240 2500 2214 2522 2114 2500 2110 2500 2106 2500 2101 2500 2101 2504 2080 2526 1720 2526 1352 2504 1347 2504 1226 2526 1178 2504 1174 2504 1170 2504 1165 2504 1161 2504 1161 2509 1157 2509 1139 2530 689 2509 684 2509 680 2509 606 2535 611 2600"/>
+                        </Shape>
+                        <String CONTENT="which lighted cedar-bark was attached."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l13" HPOS="810" VPOS="2643" WIDTH="3337" HEIGHT="108" BASELINE="810 2712 4147 2712" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2712 810 2751 4143 2751 4147 2712 4143 2647 810 2643 810 2712"/>
+                        </Shape>
+                        <String CONTENT="Before the arrival of the fur-traders, the Thompson Indians often engaged in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l14" HPOS="611" VPOS="2769" WIDTH="3536" HEIGHT="91" BASELINE="611 2829 4147 2829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 2829 611 2855 4138 2860 4147 2829 4143 2769 611 2769 611 2829"/>
+                        </Shape>
+                        <String CONTENT="war-expeditions. Up to 1858, and even later, regular tribal wars, in which one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l15" HPOS="611" VPOS="2864" WIDTH="3536" HEIGHT="113" BASELINE="615 2946 4147 2938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 2946 615 2977 4143 2968 4147 2938 4138 2881 684 2864 680 2864 676 2864 611 2886 615 2946"/>
+                        </Shape>
+                        <String CONTENT="whole tribe was arrayed against another, were very rare. Most of their war-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l16" HPOS="606" VPOS="2977" WIDTH="3541" HEIGHT="121" BASELINE="611 3063 4147 3050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 3063 611 3098 4143 3089 4147 3050 4134 2977 606 2994 611 3063"/>
+                        </Shape>
+                        <String CONTENT="fare was for the sake of plunder, adventure, or revenge. War-parties numbered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l17" HPOS="611" VPOS="3115" WIDTH="3536" HEIGHT="96" BASELINE="611 3176 4147 3176" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 3176 611 3211 4143 3211 4147 3176 4143 3115 611 3115 611 3176"/>
+                        </Shape>
+                        <String CONTENT="from five or six individuals to companies of several hundred. A man who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l18" HPOS="611" VPOS="3206" WIDTH="3536" HEIGHT="122" BASELINE="611 3293 4147 3293" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 3293 611 3328 4143 3328 4147 3293 4147 3228 4108 3206 4104 3206 4099 3206 4095 3206 4091 3206 4017 3228 3887 3206 3883 3206 3744 3228 3120 3206 3116 3206 3111 3206 3064 3232 2678 3232 2569 3206 2565 3206 2435 3228 2357 3206 2353 3206 2348 3206 2223 3228 2058 3206 2054 3206 2049 3206 1989 3232 1499 3232 1443 3206 1438 3206 1434 3206 1430 3206 1369 3228 1304 3206 1300 3206 1295 3206 1291 3206 1248 3228 1105 3206 1100 3206 966 3228 918 3206 914 3206 910 3206 797 3228 732 3206 728 3206 723 3206 611 3228 611 3293"/>
+                        </Shape>
+                        <String CONTENT="refused to join in these war-expeditions lost the respect of his fellows. Though"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l19" HPOS="606" VPOS="3336" WIDTH="3541" HEIGHT="108" BASELINE="611 3414 4147 3401" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 3414 611 3444 4143 3431 4147 3401 4134 3336 606 3345 611 3414"/>
+                        </Shape>
+                        <String CONTENT="many of the chiefs favored peace rather than war, yet there was seldom much"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l20" HPOS="611" VPOS="3440" WIDTH="3536" HEIGHT="121" BASELINE="615 3527 4147 3518" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 3527 615 3561 4143 3553 4147 3518 4138 3457 654 3440 650 3440 645 3440 641 3440 611 3453 615 3527"/>
+                        </Shape>
+                        <String CONTENT="difficulty in obtaining men for these expeditions, many joining for the sake of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l21" HPOS="611" VPOS="3553" WIDTH="2999" HEIGHT="125" BASELINE="615 3644 3610 3635" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 3644 615 3678 3605 3670 3610 3635 3601 3574 2153 3553 2149 3553 2006 3574 780 3557 775 3557 611 3579 615 3644"/>
+                        </Shape>
+                        <String CONTENT="spoils, others merely from love of adventure or to obtain distinction."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l22" HPOS="810" VPOS="3665" WIDTH="3341" HEIGHT="130" BASELINE="814 3761 4151 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="814 3761 814 3795 4147 3782 4151 3748 4143 3687 3337 3665 3332 3665 3029 3687 1924 3670 1919 3670 1794 3696 810 3696 814 3761"/>
+                        </Shape>
+                        <String CONTENT="Many are the stories told of the exploits of these war-parties, some of which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l23" HPOS="606" VPOS="3800" WIDTH="3545" HEIGHT="112" BASELINE="611 3878 4151 3865" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 3878 611 3912 4147 3899 4151 3865 4138 3800 606 3808 611 3878"/>
+                        </Shape>
+                        <String CONTENT="make conspicuous their endurance, courage, and prowess; but these tales oftener"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l24" HPOS="606" VPOS="3917" WIDTH="3541" HEIGHT="108" BASELINE="611 3990 4147 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 3990 611 4025 4143 4016 4147 3982 4134 3917 606 3921 611 3990"/>
+                        </Shape>
+                        <String CONTENT="recount the most revolting cruelty and the basest treachery. The object of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l25" HPOS="611" VPOS="4034" WIDTH="3536" HEIGHT="121" BASELINE="615 4112 4147 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 4112 615 4155 4143 4129 4147 4099 4134 4034 611 4042 615 4112"/>
+                        </Shape>
+                        <String CONTENT="parties was to surprise their enemy by a stealthy attack or sudden onslaught."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l26" HPOS="611" VPOS="4151" WIDTH="3540" HEIGHT="104" BASELINE="615 4225 4151 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 4225 615 4255 4147 4246 4151 4216 4138 4151 611 4155 615 4225"/>
+                        </Shape>
+                        <String CONTENT="Ambuscades were also frequent. It was considered a very brave deed to take a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l27" HPOS="615" VPOS="4277" WIDTH="2852" HEIGHT="99" BASELINE="615 4337 3467 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 4337 615 4376 3467 4376 3467 4337 3467 4277 615 4277 615 4337"/>
+                        </Shape>
+                        <String CONTENT="stockade or fortified house by storm, but this was not often done."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l28" HPOS="814" VPOS="4363" WIDTH="3337" HEIGHT="122" BASELINE="819 4454 4151 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 4454 819 4485 4147 4476 4151 4446 4143 4385 2500 4363 2496 4363 2491 4363 2487 4363 2487 4368 2465 4389 814 4389 819 4454"/>
+                        </Shape>
+                        <String CONTENT="The war-party was under the command of a war-chief. Young men of little"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l29" HPOS="606" VPOS="4498" WIDTH="3541" HEIGHT="108" BASELINE="611 4576 4147 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 4576 611 4606 4143 4597 4147 4563 4134 4498 606 4506 611 4576"/>
+                        </Shape>
+                        <String CONTENT="experience were always kept in the middle of the party. The best men always"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l30" HPOS="611" VPOS="4615" WIDTH="3532" HEIGHT="108" BASELINE="615 4693 4143 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 4693 615 4723 4138 4714 4143 4680 4130 4615 611 4619 615 4693"/>
+                        </Shape>
+                        <String CONTENT="led. A number of scouts were sent ahead, and watched the camp at night."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l31" HPOS="615" VPOS="4736" WIDTH="3528" HEIGHT="104" BASELINE="615 4805 4143 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 4805 615 4836 4138 4840 4143 4805 4143 4740 615 4736 615 4805"/>
+                        </Shape>
+                        <String CONTENT="Large parties employed four scouts. The warriors communicated by signals,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l32" HPOS="611" VPOS="4827" WIDTH="3532" HEIGHT="126" BASELINE="615 4922 4143 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 4922 615 4953 4138 4944 4143 4909 4130 4849 3592 4849 3540 4827 3536 4827 3532 4827 3410 4849 3259 4827 3254 4827 3055 4849 2990 4827 2986 4827 2981 4827 2977 4827 2973 4827 2934 4853 2860 4831 2856 4831 2851 4831 2847 4831 2773 4853 2517 4831 2513 4831 2509 4831 2504 4831 2474 4857 2253 4857 2214 4831 2210 4831 2205 4831 1937 4831 1932 4831 1928 4831 1876 4853 1009 4836 1005 4836 836 4857 767 4836 762 4836 758 4836 611 4857 615 4922"/>
+                        </Shape>
+                        <String CONTENT="such as imitations of cries of birds or other animals, and by sign language."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l33" HPOS="611" VPOS="4966" WIDTH="3532" HEIGHT="104" BASELINE="615 5039 4143 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5039 615 5070 4138 5065 4143 5031 4130 4966 611 4966 615 5039"/>
+                        </Shape>
+                        <String CONTENT="Notices were left for distant members of the party by means of sticks placed in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l34" HPOS="611" VPOS="5065" WIDTH="3536" HEIGHT="135" BASELINE="615 5156 4147 5143" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5156 615 5200 4143 5174 4147 5143 4138 5078 1781 5065 1776 5065 1672 5091 611 5091 615 5156"/>
+                        </Shape>
+                        <String CONTENT="peculiar positions, etc. The war-party took little food along. They ate spar-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l35" HPOS="611" VPOS="5182" WIDTH="3540" HEIGHT="122" BASELINE="615 5269 4151 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5269 615 5304 4147 5291 4151 5256 4138 5182 611 5195 615 5269"/>
+                        </Shape>
+                        <String CONTENT="ingly. The food was distributed by the chief, who passed it around the circle of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l36" HPOS="611" VPOS="5308" WIDTH="3536" HEIGHT="108" BASELINE="615 5386 4147 5373" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5386 615 5416 4143 5408 4147 5373 4134 5308 611 5317 615 5386"/>
+                        </Shape>
+                        <String CONTENT="warriors in a direction opposite to that of the sun’s course. They also lighted as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l37" HPOS="611" VPOS="5429" WIDTH="3532" HEIGHT="104" BASELINE="615 5494 4143 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5494 611 5525 4134 5533 4143 5503 4138 5438 615 5429 615 5494"/>
+                        </Shape>
+                        <String CONTENT="few and as small fires as possible, preferring for this purpose yellow-pine bark,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l38" HPOS="615" VPOS="5551" WIDTH="3536" HEIGHT="104" BASELINE="615 5611 4151 5611" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5611 615 5655 4147 5655 4151 5611 4147 5551 615 5551 615 5611"/>
+                        </Shape>
+                        <String CONTENT="called the “enemy’s firewood,” because its fire goes out quickly, and it is difficult"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l39" HPOS="615" VPOS="5646" WIDTH="1746" HEIGHT="121" BASELINE="615 5733 2361 5733" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5733 615 5767 2361 5767 2361 5733 2361 5668 2283 5646 2279 5646 2275 5646 2270 5646 2223 5668 1534 5646 1529 5646 1525 5646 1438 5668 1404 5646 1399 5646 1395 5646 1391 5646 1209 5668 1135 5646 1131 5646 1126 5646 1022 5668 836 5646 832 5646 615 5668 615 5733"/>
+                        </Shape>
+                        <String CONTENT="to tell how long the fire has been made."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l40" HPOS="823" VPOS="5763" WIDTH="3328" HEIGHT="121" BASELINE="823 5850 4151 5850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 5850 823 5884 4151 5884 4151 5850 4151 5789 3982 5763 3978 5763 3974 5763 3913 5789 3527 5789 3462 5763 3458 5763 3454 5763 3449 5763 3376 5785 3185 5763 3181 5763 3176 5763 3111 5789 2669 5789 2621 5763 2617 5763 2418 5763 2413 5763 2409 5763 2405 5763 2379 5785 2305 5763 2301 5763 2296 5763 2019 5785 823 5772 823 5850"/>
+                        </Shape>
+                        <String CONTENT="The men of a war-party wore little clothing, so as to have the greatest free-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l41" HPOS="615" VPOS="5902" WIDTH="3541" HEIGHT="99" BASELINE="615 5962 4156 5962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5962 615 6001 4156 6001 4156 5962 4156 5902 615 5902 615 5962"/>
+                        </Shape>
+                        <String CONTENT="dom for action. Many went naked above the waist, while others covered most"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l42" HPOS="611" VPOS="6010" WIDTH="3540" HEIGHT="104" BASELINE="615 6084 4151 6075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 6084 615 6114 4147 6105 4151 6075 4138 6010 611 6014 615 6084"/>
+                        </Shape>
+                        <String CONTENT="of their body with armor. Before engaging in a hand-to-hand contest, the bow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l43" HPOS="611" VPOS="6127" WIDTH="3540" HEIGHT="104" BASELINE="615 6196 4151 6188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 6196 615 6231 4147 6222 4151 6188 4138 6127 611 6131 615 6196"/>
+                        </Shape>
+                        <String CONTENT="and quiver were often thrown aside. During the march, and particularly before"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l44" HPOS="611" VPOS="6240" WIDTH="3540" HEIGHT="108" BASELINE="615 6313 4151 6305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 6313 615 6348 4151 6339 4151 6305 4138 6240 611 6244 615 6313"/>
+                        </Shape>
+                        <String CONTENT="an attack, the warriors put on their war-paint, and dressed their hair in the style"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-109_l45" HPOS="611" VPOS="6344" WIDTH="3536" HEIGHT="143" BASELINE="615 6430 4147 6422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 6430 615 6482 3701 6487 3705 6487 4147 6461 4147 6422 4138 6361 2366 6344 2361 6344 2357 6344 2296 6370 611 6370 615 6430"/>
+                        </Shape>
+                        <String CONTENT="peculiar to the warrior (see p. 226). They painted the face, and often all the"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

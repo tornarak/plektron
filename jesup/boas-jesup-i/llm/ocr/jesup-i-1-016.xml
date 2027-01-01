@@ -1,0 +1,331 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-1-016.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-1-016.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+                <TextBlock ID="text_1-016" HPOS="1187" VPOS="736" WIDTH="3574" HEIGHT="5291"><TextLine ID="mz_1-016_l1" HPOS="2500" VPOS="736" WIDTH="897" HEIGHT="94" BASELINE="2500 799 3397 799" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3374 736 2508 736 2500 740 2500 799 2500 830 3397 830 3397 799 3397 759 3374 736"/>
+                        </Shape>
+                        <String CONTENT="INTRODUCTION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l2" HPOS="1191" VPOS="951" WIDTH="3539" HEIGHT="114" BASELINE="1191 1034 4730 1034" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4679 967 4640 967 4601 963 4561 963 4522 963 4483 959 4444 959 4405 959 4366 955 4346 971 4315 955 4287 955 4279 951 4181 971 4083 951 4079 951 4076 951 4009 971 3856 951 3852 951 3711 971 3531 951 3527 951 3296 971 3119 951 3115 951 3111 951 3049 971 3021 951 3017 951 3013 951 3009 951 3006 951 2931 971 2798 951 2794 951 2665 971 2590 951 2586 951 2582 951 2351 971 2163 951 2159 951 2155 951 2092 971 1191 967 1191 1034 1191 1065 4726 1065 4730 1034 4726 975 4687 967 4679 967"/>
+                        </Shape>
+                        <String CONTENT="Its outlines are not less grand, although less simple. They do not disclose"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l3" HPOS="1187" VPOS="1084" WIDTH="3539" HEIGHT="118" BASELINE="1191 1175 4726 1163" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 1175 1191 1202 4722 1190 4726 1163 4718 1108 4589 1084 4585 1084 4581 1084 4499 1104 3488 1088 3484 1088 3480 1088 3476 1088 3445 1108 2210 1092 2206 1092 2202 1092 2198 1092 2167 1112 1230 1092 1226 1092 1222 1092 1218 1092 1187 1108 1191 1175"/>
+                        </Shape>
+                        <String CONTENT="themselves at once, but appear gradually, as the laborious construction"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l4" HPOS="1191" VPOS="1257" WIDTH="459" HEIGHT="90" BASELINE="1191 1312 1650 1312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 1312 1191 1347 1650 1339 1650 1312 1650 1257 1191 1257 1191 1312"/>
+                        </Shape>
+                        <String CONTENT="proceeds."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l5" HPOS="1387" VPOS="1359" WIDTH="3343" HEIGHT="121" BASELINE="1391 1453 4730 1441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 1453 1391 1480 4726 1468 4730 1441 4722 1378 4609 1359 4605 1359 4601 1359 4597 1359 4565 1382 4307 1382 4260 1359 4256 1359 4252 1359 4044 1378 3989 1359 3985 1359 3981 1359 3978 1359 3930 1378 3225 1363 3221 1363 3092 1382 2978 1363 2974 1363 2833 1382 2680 1363 2676 1363 2672 1363 2633 1382 2574 1363 2571 1363 2567 1363 2398 1386 2077 1366 2073 1366 1920 1386 1834 1366 1830 1366 1826 1366 1822 1366 1783 1386 1442 1366 1438 1366 1434 1366 1387 1386 1391 1453"/>
+                        </Shape>
+                        <String CONTENT="Anthropology has reached that point of development where the careful"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l6" HPOS="1187" VPOS="1511" WIDTH="3543" HEIGHT="110" BASELINE="1191 1594 4730 1582" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 1594 1191 1621 4726 1609 4730 1582 4722 1523 1214 1511 1211 1511 1207 1511 1203 1511 1187 1519 1191 1594"/>
+                        </Shape>
+                        <String CONTENT="investigation of facts shakes our firm belief in the far-reaching theories that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l7" HPOS="1191" VPOS="1645" WIDTH="3535" HEIGHT="133" BASELINE="1195 1735 4726 1723" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 1735 1195 1758 1959 1758 2073 1778 2077 1778 2081 1778 2085 1778 2120 1758 2943 1774 2947 1774 2951 1774 2955 1774 2986 1754 3182 1754 3515 1774 3519 1774 4028 1750 4679 1770 4683 1770 4687 1770 4691 1770 4726 1746 4726 1723 4718 1668 4177 1668 4134 1645 4130 1645 4126 1645 4123 1645 4056 1668 3621 1668 3554 1645 3550 1645 3546 1645 3542 1645 3456 1668 3366 1648 3362 1648 3358 1648 3292 1668 3131 1648 3127 1648 3033 1668 2900 1648 2896 1648 2484 1668 2230 1652 2226 1652 2222 1652 2218 1652 2186 1676 1940 1676 1904 1652 1900 1652 1896 1652 1892 1652 1191 1660 1195 1735"/>
+                        </Shape>
+                        <String CONTENT="have been built up. The complexity of each phenomenon dawns on our"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l8" HPOS="1191" VPOS="1782" WIDTH="3539" HEIGHT="117" BASELINE="1195 1876 4730 1864" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 1876 1195 1899 4726 1887 4730 1864 4722 1805 4581 1782 4577 1782 3484 1805 2375 1786 2371 1786 2206 1809 1297 1789 1293 1789 1289 1789 1191 1813 1195 1876"/>
+                        </Shape>
+                        <String CONTENT="minds, and makes us desirous of proceeding more cautiously. Heretofore"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l9" HPOS="1195" VPOS="1927" WIDTH="3531" HEIGHT="109" BASELINE="1199 2009 4726 2001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1199 2009 1199 2036 4722 2032 4726 2001 4718 1946 3080 1927 3076 1927 2951 1946 1379 1930 1375 1930 1195 1950 1199 2009"/>
+                        </Shape>
+                        <String CONTENT="we have seen the features common to all human thought. Now we begin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l10" HPOS="1191" VPOS="2068" WIDTH="3543" HEIGHT="125" BASELINE="1195 2150 4734 2142" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 2150 1195 2173 2249 2193 2253 2193 2257 2193 2312 2173 2618 2173 2888 2193 2892 2193 3068 2169 3891 2169 3946 2189 3950 2189 3954 2189 3958 2189 4036 2169 4130 2189 4134 2189 4730 2169 4734 2142 4726 2087 2962 2068 2959 2068 2829 2087 1226 2071 1222 2071 1218 2071 1214 2071 1191 2083 1195 2150"/>
+                        </Shape>
+                        <String CONTENT="to see their differences. We recognize that these are no less important"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l11" HPOS="1191" VPOS="2209" WIDTH="3543" HEIGHT="113" BASELINE="1195 2295 4734 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 2295 1195 2322 4730 2310 4734 2283 4726 2224 2375 2209 2371 2209 2367 2209 2300 2228 1230 2212 1226 2212 1222 2212 1218 2212 1191 2224 1195 2295"/>
+                        </Shape>
+                        <String CONTENT="than their similarities, and the value of detailed studies becomes apparent."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l12" HPOS="1195" VPOS="2350" WIDTH="3539" HEIGHT="125" BASELINE="1195 2432 4734 2432" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 2432 1195 2451 1238 2475 1242 2475 1246 2475 1395 2455 1446 2475 1450 2475 1454 2475 1614 2455 1673 2475 1677 2475 1681 2475 1826 2455 1889 2475 1892 2475 1896 2475 2045 2455 2155 2475 2159 2475 4730 2455 4734 2432 4726 2361 4491 2373 4416 2350 4413 2350 4409 2350 4283 2373 4252 2350 4248 2350 4244 2350 4119 2350 4115 2350 4111 2350 4107 2350 4068 2377 3895 2377 3735 2350 3731 2350 3727 2350 3723 2350 3684 2373 3590 2353 3586 2353 3358 2373 3323 2350 3319 2350 3315 2350 3147 2350 3143 2350 2696 2373 2665 2353 2661 2353 2657 2353 2653 2353 2206 2369 2151 2350 2147 2350 2143 2350 2139 2350 2135 2350 2096 2373 2006 2353 2002 2353 1814 2373 1669 2350 1665 2350 1661 2350 1595 2373 1489 2350 1485 2350 1481 2350 1395 2373 1234 2350 1230 2350 1226 2350 1222 2350 1195 2365 1195 2432"/>
+                        </Shape>
+                        <String CONTENT="Our aim has not changed, but our method must change. We are still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l13" HPOS="1191" VPOS="2487" WIDTH="3547" HEIGHT="113" BASELINE="1195 2573 4738 2565" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 2573 1195 2600 4734 2592 4738 2565 4730 2510 3476 2487 3472 2487 3374 2506 3296 2487 3292 2487 3288 2487 3186 2506 2876 2491 2872 2491 2868 2491 2825 2514 2465 2514 2312 2491 2308 2491 2112 2510 2038 2491 2034 2491 2030 2491 2026 2491 1987 2510 1869 2491 1865 2491 1861 2491 1810 2510 1693 2491 1689 2491 1575 2510 1430 2491 1426 2491 1191 2514 1195 2573"/>
+                        </Shape>
+                        <String CONTENT="searching for the laws that govern the growth of human culture, of human"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l14" HPOS="1191" VPOS="2632" WIDTH="3551" HEIGHT="109" BASELINE="1195 2714 4742 2706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 2714 1195 2741 4738 2737 4742 2706 4734 2647 1230 2632 1226 2632 1222 2632 1218 2632 1191 2643 1195 2714"/>
+                        </Shape>
+                        <String CONTENT="thought; but we recognize the fact that before we seek for what is common"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l15" HPOS="1191" VPOS="2769" WIDTH="3547" HEIGHT="121" BASELINE="1195 2855 4738 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 2855 1195 2882 4730 2890 4738 2847 4734 2792 4652 2769 4648 2769 4644 2769 4640 2769 4585 2788 4518 2769 4514 2769 4511 2769 4416 2792 4040 2792 3974 2769 3970 2769 3966 2769 3840 2788 3691 2769 3688 2769 3445 2788 3319 2769 3315 2769 3311 2769 3256 2788 3049 2769 3045 2769 3041 2769 2955 2792 2880 2773 2876 2773 2872 2773 2868 2773 2798 2792 1602 2773 1599 2773 1493 2792 1383 2773 1379 2773 1191 2796 1195 2855"/>
+                        </Shape>
+                        <String CONTENT="to all culture, we must analyze each culture by careful and exact methods,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l16" HPOS="1195" VPOS="2933" WIDTH="3551" HEIGHT="90" BASELINE="1195 2992 4746 2992" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 2992 1195 3023 4742 3023 4746 2992 4742 2933 1195 2933 1195 2992"/>
+                        </Shape>
+                        <String CONTENT="as the geologist analyzes the succession and order of deposits, as the biolo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l17" HPOS="1195" VPOS="3047" WIDTH="3539" HEIGHT="133" BASELINE="1199 3141 4734 3125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1199 3141 1199 3180 2081 3160 2853 3180 2857 3180 2861 3180 2864 3180 2892 3160 2955 3176 2959 3176 2962 3176 3233 3156 3472 3176 3476 3176 3480 3176 3519 3156 3597 3176 3601 3176 3605 3176 3789 3156 3817 3176 3821 3176 3825 3176 3829 3176 3989 3152 4072 3172 4076 3172 4079 3176 4538 3176 4538 3172 4542 3172 4546 3172 4573 3152 4687 3172 4691 3172 4695 3172 4699 3172 4734 3149 4734 3125 4722 3055 4146 3066 4083 3047 4079 3047 4076 3047 3981 3066 3848 3047 3844 3047 3840 3047 3789 3074 3503 3074 3339 3051 3335 3051 3331 3051 3327 3051 3296 3070 3068 3055 3064 3055 2790 3074 2496 3055 2492 3055 2378 3074 2135 3055 2132 3055 1920 3078 1261 3058 1258 3058 1254 3058 1195 3078 1199 3141"/>
+                        </Shape>
+                        <String CONTENT="gist examines the forms of living matter. We see that the growth of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l18" HPOS="1191" VPOS="3188" WIDTH="3547" HEIGHT="133" BASELINE="1195 3278 4738 3266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 3278 1195 3301 2363 3317 2367 3317 2371 3317 2375 3317 2402 3297 2911 3297 3037 3317 3041 3317 3045 3317 3084 3297 3111 3317 3115 3317 3119 3317 3123 3321 3390 3321 3390 3317 3644 3293 3731 3313 3735 3313 3738 3313 3927 3293 4001 3313 4005 3313 4009 3313 4734 3293 4738 3266 4730 3211 4193 3188 4189 3188 4185 3188 4181 3188 4146 3211 3919 3211 3856 3188 3852 3188 3848 3188 3688 3207 3621 3188 3617 3188 3613 3188 3609 3188 3546 3211 3425 3192 3421 3192 3280 3215 3017 3215 2986 3192 2982 3192 2978 3192 2974 3192 2970 3192 2904 3211 2790 3192 2786 3192 1191 3207 1195 3278"/>
+                        </Shape>
+                        <String CONTENT="human culture manifests itself in the growth of each special culture."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l19" HPOS="1195" VPOS="3348" WIDTH="3543" HEIGHT="98" BASELINE="1199 3415 4738 3407" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1199 3415 1199 3446 4734 3446 4738 3407 4730 3352 1195 3348 1199 3415"/>
+                        </Shape>
+                        <String CONTENT="Thus we have come to understand that before we can build up the theory"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l20" HPOS="1195" VPOS="3497" WIDTH="3551" HEIGHT="86" BASELINE="1195 3552 4746 3552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 3552 1195 3583 4742 3583 4746 3552 4742 3497 1195 3497 1195 3552"/>
+                        </Shape>
+                        <String CONTENT="of the growth of all human culture, we must know the growth of cultures"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l21" HPOS="1195" VPOS="3615" WIDTH="3551" HEIGHT="117" BASELINE="1195 3697 4746 3697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 3697 1195 3720 4738 3732 4746 3697 4742 3638 4644 3615 4640 3615 4550 3634 4475 3615 4471 3615 4467 3615 4464 3615 4409 3634 4295 3615 4291 3615 4009 3634 3821 3615 3817 3615 3813 3615 3758 3634 3460 3615 3456 3615 3021 3634 2915 3615 2911 3615 2908 3615 2864 3638 2363 3638 2304 3615 2300 3615 2296 3615 2292 3615 2253 3634 2198 3615 2194 3615 2190 3615 1889 3634 1857 3615 1853 3615 1849 3615 1630 3615 1626 3615 1622 3615 1618 3615 1587 3638 1395 3638 1246 3615 1242 3615 1238 3615 1195 3634 1195 3697"/>
+                        </Shape>
+                        <String CONTENT="that we find here and there among the most primitive tribes of the Arctic,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l22" HPOS="1195" VPOS="3775" WIDTH="3559" HEIGHT="90" BASELINE="1195 3834 4754 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 3834 1195 3865 4750 3865 4754 3834 4750 3775 1195 3775 1195 3834"/>
+                        </Shape>
+                        <String CONTENT="of the deserts of Australia, and of the impenetrable forests of South Amer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l23" HPOS="1191" VPOS="3893" WIDTH="3563" HEIGHT="113" BASELINE="1195 3983 4754 3975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 3983 1195 4006 4750 3998 4754 3975 4746 3916 3405 3893 3401 3893 3264 3912 3190 3893 3186 3893 3182 3893 3178 3893 3123 3916 1191 3916 1195 3983"/>
+                        </Shape>
+                        <String CONTENT="ica; and the progress of the civilization of antiquity and of our own times."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l24" HPOS="1199" VPOS="4049" WIDTH="3555" HEIGHT="98" BASELINE="1203 4120 4754 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1203 4120 1203 4147 4750 4139 4754 4112 4746 4057 1199 4049 1203 4120"/>
+                        </Shape>
+                        <String CONTENT="We must, so far as we can, reconstruct the actual history of mankind, be-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l25" HPOS="1191" VPOS="4179" WIDTH="2943" HEIGHT="129" BASELINE="1195 4265 4134 4253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 4265 1195 4288 1959 4308 1963 4308 2175 4284 2731 4304 2735 4304 2739 4304 2774 4284 2798 4304 2802 4304 2806 4304 2810 4308 2982 4308 2982 4304 2986 4304 2990 4304 3013 4284 3727 4300 3731 4300 3735 4300 3738 4300 3758 4284 3782 4300 3785 4300 3789 4300 3793 4304 4099 4304 4099 4300 4103 4300 4107 4300 4134 4277 4134 4253 4126 4198 3174 4179 3170 4179 3166 4179 3162 4179 3139 4198 1218 4186 1214 4186 1211 4186 1207 4186 1191 4194 1195 4265"/>
+                        </Shape>
+                        <String CONTENT="fore we can hope to discover the laws underlying that history."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l26" HPOS="1395" VPOS="4320" WIDTH="3355" HEIGHT="109" BASELINE="1395 4402 4750 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4402 1395 4429 4750 4429 4750 4402 4750 4339 4679 4320 4675 4320 4671 4320 4554 4339 4499 4320 4495 4320 4491 4320 4397 4339 4342 4320 4338 4320 4334 4320 4240 4339 4197 4320 4193 4320 4189 4320 4060 4339 3848 4320 3844 4320 3840 4320 3758 4339 3640 4320 3637 4320 3633 4320 3566 4339 3523 4320 3519 4320 3515 4320 3417 4339 3237 4320 3233 4320 3076 4343 2743 4343 2716 4320 2712 4320 2708 4320 2704 4320 2700 4320 2637 4339 2516 4320 2512 4320 1395 4331 1395 4402"/>
+                        </Shape>
+                        <String CONTENT="These thoughts underlie the conception of the Jesup North Pacific"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l27" HPOS="1191" VPOS="4453" WIDTH="3555" HEIGHT="117" BASELINE="1195 4543 4746 4531" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 4543 1195 4570 4742 4559 4746 4531 4742 4476 4679 4453 4675 4453 4671 4453 4667 4453 4589 4472 3978 4453 3974 4453 3723 4472 3562 4453 3558 4453 3554 4453 3550 4453 3515 4476 3425 4457 3421 4457 3417 4457 3354 4476 3323 4457 3319 4457 3315 4457 3311 4457 3307 4457 3221 4476 3037 4457 3033 4457 2774 4476 2621 4457 2618 4457 2480 4476 2426 4457 2422 4457 2418 4457 2414 4457 2367 4480 2277 4461 2273 4461 2269 4461 2222 4480 2092 4461 2088 4461 2085 4461 2018 4480 1892 4461 1889 4461 1885 4461 1826 4480 1591 4461 1587 4461 1191 4472 1195 4543"/>
+                        </Shape>
+                        <String CONTENT="Expedition. Its aim is the investigation of the history of man in a well-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l28" HPOS="1191" VPOS="4602" WIDTH="3559" HEIGHT="109" BASELINE="1191 4680 4750 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4680 1191 4711 4746 4711 4750 4680 4746 4625 4652 4602 4648 4602 4507 4621 4119 4602 4115 4602 4001 4621 3923 4602 3919 4602 3915 4602 3378 4621 3213 4602 3209 4602 3205 4602 3202 4602 3166 4625 2904 4625 2829 4602 2825 4602 2821 4602 2567 4621 2429 4602 2426 4602 2241 4621 2049 4602 2045 4602 1912 4621 1845 4602 1842 4602 1838 4602 1834 4602 1830 4602 1798 4625 1563 4625 1501 4602 1497 4602 1493 4602 1489 4602 1418 4621 1238 4602 1234 4602 1230 4602 1191 4621 1191 4680"/>
+                        </Shape>
+                        <String CONTENT="defined area, in which problems of great importance await solution. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l29" HPOS="1187" VPOS="4739" WIDTH="3559" HEIGHT="117" BASELINE="1191 4821 4746 4813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4821 1191 4856 4742 4856 4746 4813 4738 4758 2982 4739 2978 4739 2974 4739 2911 4758 1438 4743 1434 4743 1187 4762 1191 4821"/>
+                        </Shape>
+                        <String CONTENT="expedition has for its object the investigation of the tribes, present and past,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l30" HPOS="1191" VPOS="4880" WIDTH="3559" HEIGHT="109" BASELINE="1191 4962 4750 4962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4962 1191 4989 4746 4989 4750 4962 4750 4903 4667 4880 4663 4880 4659 4880 4656 4880 4609 4899 4346 4880 4342 4880 4338 4880 4334 4880 4303 4903 4076 4903 4021 4880 4017 4880 4013 4880 3895 4899 3836 4880 3833 4880 3829 4880 3825 4880 3821 4880 3785 4903 3542 4903 3476 4880 3472 4880 3468 4880 3464 4880 3401 4899 3339 4880 3335 4880 3331 4880 3229 4899 3178 4880 3174 4880 3170 4880 3166 4880 3162 4880 3131 4903 2939 4903 2833 4880 2829 4880 2825 4880 2759 4899 2637 4880 2633 4880 2629 4880 2574 4899 2476 4880 2473 4880 2469 4880 2418 4899 2363 4880 2359 4880 2355 4880 2351 4880 2280 4899 2155 4880 2151 4880 2057 4899 1908 4880 1904 4880 1900 4880 1842 4903 1438 4903 1285 4880 1281 4880 1191 4899 1191 4962"/>
+                        </Shape>
+                        <String CONTENT="of the coasts of the North Pacific Ocean, beginning at the Amoor River in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l31" HPOS="1191" VPOS="5017" WIDTH="3559" HEIGHT="117" BASELINE="1195 5107 4750 5095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 5107 1195 5134 4746 5126 4750 5095 4738 5032 4342 5036 4291 5017 4287 5017 4283 5017 4279 5017 4275 5017 4240 5040 3836 5040 3778 5017 3774 5017 3770 5017 3625 5036 3570 5017 3566 5017 3562 5017 3558 5017 3484 5040 3139 5021 3135 5021 2927 5040 2896 5021 2892 5021 2888 5021 2426 5021 2422 5021 2418 5021 2363 5044 2014 5025 2010 5025 1712 5044 1638 5025 1634 5025 1630 5025 1418 5044 1238 5025 1234 5025 1230 5025 1226 5025 1191 5040 1195 5107"/>
+                        </Shape>
+                        <String CONTENT="Asia, and extending northeastward to Bering Sea, thence southeastward"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l32" HPOS="1187" VPOS="5162" WIDTH="2450" HEIGHT="113" BASELINE="1191 5248 3637 5240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5248 1191 5275 3633 5267 3637 5240 3629 5185 2892 5162 2888 5162 2884 5162 2880 5162 2880 5166 2861 5185 2700 5185 2586 5162 2582 5162 2578 5162 2574 5162 2574 5166 2555 5185 2410 5185 2378 5166 2375 5166 2371 5166 2367 5166 2363 5166 2316 5185 1712 5166 1708 5166 1587 5185 1516 5166 1512 5166 1508 5166 1395 5185 1258 5166 1254 5166 1250 5166 1187 5185 1191 5248"/>
+                        </Shape>
+                        <String CONTENT="along the American coast as far as Columbia River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l33" HPOS="1391" VPOS="5299" WIDTH="3370" HEIGHT="113" BASELINE="1395 5385 4761 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 5385 1395 5412 4761 5405 4761 5377 4754 5318 4597 5299 4593 5299 4475 5318 4428 5299 4424 5299 4420 5299 4213 5318 4158 5299 4154 5299 4150 5299 4146 5299 4142 5299 4119 5318 4060 5299 4056 5299 4052 5299 3946 5318 3860 5299 3856 5299 3852 5299 3848 5299 3789 5318 3731 5299 3727 5299 3723 5299 3593 5318 3527 5299 3523 5299 3519 5299 3323 5318 3194 5299 3190 5299 3017 5322 2864 5303 2861 5303 2857 5303 2794 5322 2445 5303 2441 5303 2249 5322 2045 5303 2041 5303 2038 5303 2034 5303 2002 5322 1842 5303 1838 5303 1591 5322 1418 5303 1414 5303 1410 5303 1407 5303 1391 5314 1395 5385"/>
+                        </Shape>
+                        <String CONTENT="The peculiar interest that attaches to this region is founded on the fact"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l34" HPOS="1187" VPOS="5440" WIDTH="3567" HEIGHT="129" BASELINE="1191 5530 4754 5522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5530 1191 5549 2911 5569 2915 5569 3013 5549 4671 5565 4675 5565 4679 5565 4754 5542 4754 5522 4746 5463 4448 5463 4416 5440 4413 5440 4409 5440 4405 5440 4279 5459 2806 5444 2802 5444 2798 5444 2794 5444 2766 5463 2669 5444 2665 5444 2661 5444 2598 5463 2571 5444 2567 5444 2563 5444 2559 5444 2390 5463 2277 5444 2273 5444 2269 5444 2230 5463 2198 5444 2194 5444 2190 5444 1873 5444 1869 5444 1865 5444 1798 5463 1700 5444 1697 5444 1693 5444 1614 5463 1246 5444 1242 5444 1238 5444 1187 5463 1191 5530"/>
+                        </Shape>
+                        <String CONTENT="that here the Old World and the New come into close contact. The geo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l35" HPOS="1191" VPOS="5581" WIDTH="3543" HEIGHT="133" BASELINE="1195 5675 4734 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 5675 1195 5706 2461 5694 2606 5714 2610 5714 2951 5690 3213 5710 3217 5710 3405 5687 3997 5706 4001 5706 4107 5683 4181 5702 4185 5702 4189 5706 4561 5706 4561 5702 4565 5702 4569 5702 4597 5683 4691 5702 4695 5702 4699 5702 4703 5702 4734 5679 4734 5655 4722 5581 3394 5600 3323 5581 3319 5581 3315 5581 3311 5581 3237 5604 2739 5585 2735 5585 2465 5608 1904 5589 1900 5589 1669 5612 1395 5593 1391 5593 1191 5616 1195 5675"/>
+                        </Shape>
+                        <String CONTENT="graphical conditions favor migration along the coast-line, and exchange of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l36" HPOS="1187" VPOS="5722" WIDTH="3559" HEIGHT="113" BASELINE="1191 5808 4746 5800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5808 1191 5835 4742 5828 4746 5800 4738 5737 4483 5722 4479 5722 4279 5741 4228 5722 4224 5722 4221 5722 3946 5741 3868 5722 3864 5722 3860 5722 3856 5722 3801 5741 3691 5722 3688 5722 3417 5741 3311 5722 3307 5722 3123 5741 3060 5722 3057 5722 3053 5722 2911 5745 2269 5726 2265 5726 2143 5745 2077 5726 2073 5726 2069 5726 1885 5745 1646 5726 1642 5726 1520 5745 1316 5726 1312 5726 1187 5749 1191 5808"/>
+                        </Shape>
+                        <String CONTENT="culture. Have such migrations, has such exchange of culture, taken place?"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-016_l37" HPOS="1195" VPOS="5878" WIDTH="3551" HEIGHT="149" BASELINE="1199 5945 4746 5937" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1199 5945 1199 6027 1842 5972 1924 5988 1928 5988 1932 5988 1936 5988 1971 5965 2096 5972 2151 6012 2155 6012 2159 6012 2163 6012 2410 5969 2543 5992 2547 5992 3202 5984 3311 6008 3315 6008 3319 6008 3429 5961 3515 5984 3519 5984 3523 5984 4742 5972 4746 5937 4738 5882 1195 5878 1199 5945"/>
+                        </Shape>
+                        <String CONTENT="This question is of great interest theoretically. The American continent is"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

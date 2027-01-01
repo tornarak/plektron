@@ -1,0 +1,181 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "footnotes": {
+    "note": "Footnote 1 marker appears on line 31 after “is!”; no footnote text is printed on this page."
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "92"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "Now the people sent two messengers to the Raven’s house, in order to"
+    },
+    "3": {
+      "text": "see if he might have uttered the cries; but they saw him lying down near"
+    },
+    "4": {
+      "text": "the fireplace, and noticed that he was covered with ashes. Then the"
+    },
+    "5": {
+      "text": "messengers returned, and reported what they had seen. The people dis-"
+    },
+    "6": {
+      "text": "cussed the meaning of the cries, and finally resolved to send to the Raven,"
+    },
+    "7": {
+      "text": "who was renowned on account of his experience, and to ask his opinion."
+    },
+    "8": {
+      "text": "Two messengers went to see him. When they asked him, he said, “Those"
+    },
+    "9": {
+      "text": "cries mean that your enemies will come to kill you. Escape while there is"
+    },
+    "10": {
+      "text": "yet time. Don’t stop to take your food along, but run away.” The people"
+    },
+    "11": {
+      "text": "followed his advice. He said, “I cannot join you, because I am sick. It",
+      "second": {
+        "44": {
+          "read": "“I",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "does not matter whether the enemies kill me or whether I die of disease.”"
+    },
+    "13": {
+      "text": "As soon as the people had left, he arose, took all the meat, and hid it near"
+    },
+    "14": {
+      "text": "his own house. On the following morning the people returned, and saw that"
+    },
+    "15": {
+      "text": "the village was undisturbed, only the meat had disappeared. They looked"
+    },
+    "16": {
+      "text": "askance at the Raven, suspecting that he had stolen their meat."
+    },
+    "17": {
+      "text": "On the following day the Raven thought, “I will go to visit the Deer.”"
+    },
+    "18": {
+      "text": "He went there, opened the door of the Deer’s house, and said, “At what"
+    },
+    "19": {
+      "text": "season are you fattest?” The Deer replied, “At the time when the people"
+    },
+    "20": {
+      "text": "have dried all their fish.” Then the Raven left him, and returned at the"
+    },
+    "21": {
+      "text": "time when all the fish had been dried. He said, “ʟēqumaiˊ, come! I want",
+      "native": "ʟēqumaiˊ",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "74": {
+          "read": "“ʟēqumaiˊ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "ʟēqumaiˊ": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "22": {
+      "text": "to speak to you. Let us go up the mountain, and let us tell about our"
+    },
+    "23": {
+      "text": "ancestors.” They went up the mountain; and the Raven said, “Here is"
+    },
+    "24": {
+      "text": "the place where I am accustomed to sit and to bask in the sun. Let us sit"
+    },
+    "25": {
+      "text": "down here.” It was a meadow near a steep precipice. The Raven induced"
+    },
+    "26": {
+      "text": "the Deer to sit down near the precipice, while he himself sat down a little"
+    },
+    "27": {
+      "text": "farther back. Now he supported his head on his hand, and began to cry,"
+    },
+    "28": {
+      "text": "“How long your forelegs are, how long your forelegs are!” Then the"
+    },
+    "29": {
+      "text": "Deer looked at him. The Raven said, “Now you must cry next.” Then"
+    },
+    "30": {
+      "text": "the Deer began to cry, and sang, “How gray your nose is!” And the"
+    },
+    "31": {
+      "text": "Raven retorted, singing, “How long your nose is!¹"
+    },
+    "32": {
+      "text": "Thus they continued for some time. When they had finished crying,"
+    },
+    "33": {
+      "text": "the Raven asked, “How long have you been in this world?” The Deer"
+    },
+    "34": {
+      "text": "replied, “It is a long time that I have been here. Tell me first how long"
+    },
+    "35": {
+      "text": "you have been here.” Then the Raven said, “I became a man when the"
+    },
+    "36": {
+      "text": "mountains began to rise.” The Deer retorted, “That is not so long. I am",
+      "second": {
+        "67": {
+          "read": "“That",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "older than you are. I became a man before the Sun gave the world its"
+    },
+    "38": {
+      "text": "present form.” Then they began to cry again; and this time the Deer sang,"
+    },
+    "39": {
+      "text": "“How ugly his foot is! His foot is all covered with scars.” Then the Raven"
+    },
+    "40": {
+      "text": "grew angry, pushed the Deer, and threw him down the precipice. Then"
+    },
+    "41": {
+      "text": "he assumed the shape of the Raven, and flew down the mountain, crying,"
+    },
+    "42": {
+      "text": "“Qoāx!” He ate part of the Deer’s meat, and concealed the rest under",
+      "native": "Qoāx",
+      "resolved": "ā = a+U+0304",
+      "as_printed": {
+        "Qoāx": "a has a clear horizontal macron bar over it, not an acute accent"
+      },
+      "second": {
+        "4": {
+          "read": "“Qoāx!”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "5": {
+          "read": "“Qoāx!”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "stones."
+    }
+  }
+}

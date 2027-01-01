@@ -1,0 +1,268 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "APPENDIX."
+    },
+    "1": {
+      "text": "NOTE 1 (see p. 177).",
+      "second": {
+        "15": {
+          "read": "Note 1",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "From 1895 to 1899 the vital statistics of the band were as follows: —"
+    },
+    "3": {
+      "text": "BIRTHS."
+    },
+    "4": {
+      "text": "DEATHS."
+    },
+    "5": {
+      "text": "Males. Females."
+    },
+    "6": {
+      "text": "Males. Females."
+    },
+    "7": {
+      "text": "1895 2",
+      "second": {
+        "50": {
+          "read": "1895 2",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "1895",
+      "second": {
+        "50": {
+          "read": "1895 4",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "1896 2",
+      "second": {
+        "33": {
+          "read": "1896",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "1896",
+      "second": {
+        "50": {
+          "read": "1896 3",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "1897 4",
+      "second": {
+        "50": {
+          "read": "1897 4",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "1897 6",
+      "second": {
+        "33": {
+          "read": "1897",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "1898 3",
+      "second": {
+        "33": {
+          "read": "1898",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "1 1 2 1",
+      "second": {
+        "36": {
+          "read": "1 1 2 1",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "1 1 2 1",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "1898"
+    },
+    "16": {
+      "text": "3"
+    },
+    "17": {
+      "text": "3 0 5 1 3 12",
+      "second": {
+        "21": {
+          "read": "3 0 5 1 3 12",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "75": {
+          "read": "3 0 5 1 3 12",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "1899 2",
+      "second": {
+        "33": {
+          "read": "1899",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "1899 5",
+      "second": {
+        "50": {
+          "read": "1899 5",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "21"
+    },
+    "21": {
+      "text": "13 7"
+    },
+    "22": {
+      "text": "Total increase 20"
+    },
+    "23": {
+      "text": "Total decrease 33"
+    },
+    "24": {
+      "text": "DEATHS CLASSIFIED ACCORDING TO AGE.",
+      "second": {
+        "94": {
+          "read": "ording to Age.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Infants"
+    },
+    "26": {
+      "text": "Children"
+    },
+    "27": {
+      "text": "5 6 8",
+      "second": {
+        "50": {
+          "read": "5 6 8",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "Adults under fifty"
+    },
+    "29": {
+      "text": "Adults over sixty¹",
+      "doubt": {
+        "sixty¹": "two readings differ here"
+      },
+      "second": {
+        "83": {
+          "read": "14",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "14 33",
+      "second": {
+        "50": {
+          "read": "14 33",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "NOTE 2 (see p. 184)."
+    },
+    "32": {
+      "text": "Stone drills were made of glassy basalt, which was flaked like the arrow-heads. They were"
+    },
+    "33": {
+      "text": "hafted in handles made of antler or wood."
+    },
+    "34": {
+      "text": "Stone knives and stone chisels were hafted in wooden handles by being placed in a slit which"
+    },
+    "35": {
+      "text": "was filled with gum. Then a lashing was applied around the wood. They were also hafted in"
+    },
+    "36": {
+      "text": "antler. The piece of antler was boiled, so as to make it soft. Then the stone blade was driven into"
+    },
+    "37": {
+      "text": "its end. When cooling and drying, the antler became very hard, and held the blade firmly, so that"
+    },
+    "38": {
+      "text": "no lashing and no gum were required to hold it in place. Both of these methods are applied at the"
+    },
+    "39": {
+      "text": "present time in hafting iron tools. It would seem that handles of antler, such as described here,"
+    },
+    "40": {
+      "text": "were not attached to wooden handles. This method of hafting seems to have been in use among"
+    },
+    "41": {
+      "text": "the tribes of the Fraser Delta."
+    },
+    "42": {
+      "text": "NOTE 3 (see p. 276)."
+    },
+    "43": {
+      "text": "The stake was generally valued at twelve counters, which were represented by twelve sticks."
+    },
+    "44": {
+      "text": "Each party had six of these counters. When one party guessed wrong, they forfeited a counter,"
+    },
+    "45": {
+      "text": "which was thrown over to the party opposite. When one of the parties guessed right, the gambling-"
+    },
+    "46": {
+      "text": "bones were thrown over to them, and it was their turn to sing and to hide the bones. When one"
+    },
+    "47": {
+      "text": "party won all the counters, the game was at an end. When a large number of gamblers took part in"
+    },
+    "48": {
+      "text": "the game, two pairs of gambling-bones were used."
+    },
+    "49": {
+      "text": "¹ No deaths were recorded of adults between fifty and sixty."
+    },
+    "50": {
+      "text": "[391]"
+    }
+  }
+}

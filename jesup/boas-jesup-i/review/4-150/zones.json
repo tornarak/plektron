@@ -1,0 +1,11 @@
+{"ref": "4-150",
+ "reviewed": {"file": "mz/zones/jesup-i-4-150.xml",
+              "bands_sha256": "5c3531876f5f19dc68f8e984c1c1ebb768b0682c1e1232f8ae6a7b2e79b150d3"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at hpos 1174 and begins 'were laid skins', mid-sentence continuation of a paragraph opened on the previous page: MainZone-Continued, not MainZone-P"},
+   {"op": "split", "line": 9, "label": "MainZone-P", "why": "line 9 'The Thompson Indians' is indented at hpos 1386 (~210 px past the flush 1174): a new paragraph start"},
+   {"op": "split", "line": 22, "label": "MainZone-P", "why": "line 22 'When the child could walk' is indented at hpos 1404 (~230 px): a new paragraph start"}
+ ],
+ "notes": [],
+ "questions": []}

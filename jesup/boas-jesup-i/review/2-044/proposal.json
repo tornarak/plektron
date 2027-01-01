@@ -1,0 +1,332 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "64"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "took the names Aʟîx˙lixumaˊk˙ and Anuk˙īˊtsʼᴇm. His last name means",
+      "native": "Aʟîx˙lixumaˊk˙ Anuk˙īˊtsʼᴇm",
+      "resolved": "ʟ = U+029F | î = i+U+0302 | ˙ = U+02D9 | ˊ = U+02CA | ī = i+U+0304 | ʼ = U+02BC | ᴇ = U+1D07",
+      "meaning": {
+        "Anuk˙īˊtsʼᴇm": "whirlpool"
+      },
+      "second": {
+        "60": {
+          "read": "Anuk˙īˊtsʼᴇm.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "33": {
+          "read": "Aʟîx˙lixumaˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "“whirlpool,” signifying that his house swallows wealth as a whirlpool swallows"
+    },
+    "4": {
+      "text": "whatever comes near it."
+    },
+    "5": {
+      "text": "TRADITION OF NUSQ!EˊLST.",
+      "native": "NUSQ!EˊLST",
+      "resolved": "L = U+004C | ˊ = U+02CA",
+      "as_printed": {
+        "NUSQ!EˊLST": "heading in small capitals; scan shows no macron on U or E"
+      },
+      "second": {
+        "75": {
+          "read": "Nusq!eˊlst.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "77": {
+          "read": "Nusq!eˊlst.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Totōˊsk˙ma was sent down to the mountain Nusq!ᴇˊlst, where he built a",
+      "native": "Totōˊsk˙ma Nusq!ᴇˊlst",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+      "as_printed": {
+        "Nusq!ᴇˊlst": "scan shows no macron on u; the E is small capital ᴇ"
+      },
+      "second": {
+        "66": {
+          "read": "Nusq!ᴇˊlst,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "Nusq!ᴇˊlst,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "7": {
+          "read": "Totōˊsk˙ma",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "lodge of caribou-skins. He took the name Xēmxēmalâˊôʟla. At that time",
+      "native": "Xēmxēmalâˊôʟla",
+      "resolved": "ē = e+U+0304 | â = a+U+0302 | ˊ = U+02CA | ô = o+U+0302 | ʟ = U+029F",
+      "as_printed": {
+        "Xēmxēmalâˊôʟla": "scan shows a circumflex on o"
+      },
+      "second": {
+        "69": {
+          "read": "Xēmxēmalâˊôʟla.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "Xēmxēmalâˊôʟla.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "the Raven was travelling all over the world in order to see if salmon were"
+    },
+    "9": {
+      "text": "living in all the rivers. He met Totōˊsk˙ma, and said to him, “There shall",
+      "native": "Totōˊsk˙ma",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "52": {
+          "read": "Totōˊsk˙ma,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "always be salmon in the river Saˊsʟmet.”",
+      "native": "Saˊsʟmet",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "87": {
+          "read": "Saˊsʟmet.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "TRADITION OF NULLĒˊIX.",
+      "native": "NULLĒˊIX",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | E = U+0045 | I = U+0049",
+      "as_printed": {
+        "NULLĒˊIX": "heading in small capitals; scan shows plain I, no circumflex"
+      },
+      "second": {
+        "77": {
+          "read": "Nullēˊix.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "79": {
+          "read": "Nullēˊix.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "The Sun sent Sxumxumlaiˊx˙, Sōˊnxmai, Sînoxīˊaʟ and their sister Qanā-",
+      "native": "Sxumxumlaiˊx˙ Sōˊnxmai Sînoxīˊaʟ Qanā-",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ō = o+U+0304 | î = i+U+0302 | ī = i+U+0304 | ʟ = U+029F | ā = a+U+0304",
+      "as_printed": {
+        "Sînoxīˊaʟ": "scan shows a macron on the i after x (other pages print plain i)"
+      },
+      "second": {
+        "61": {
+          "read": "Sînoxīˊaʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "Qanā-",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "35": {
+          "read": "Sxumxumlaiˊx˙, Sōˊnxmai,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "atslaˊqs down from heaven. They were the first Nuʟʟēˊix. They reached",
+      "native": "atslaˊqs Nuʟʟēˊix",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F | ē = e+U+0304",
+      "as_printed": {
+        "Nuʟʟēˊix": "scan shows plain i with dot, no circumflex"
+      },
+      "second": {
+        "74": {
+          "read": "Nuʟʟēˊix.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "75": {
+          "read": "Nuʟʟēˊix.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "6": {
+          "read": "atslaˊqs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "the earth on Mount Setsk˙aiîx. They brought a salmon-weir with them.",
+      "native": "Setsk˙aiîx",
+      "resolved": "˙ = U+02D9 | î = i+U+0302",
+      "second": {
+        "36": {
+          "read": "Setsk˙aiîx.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "They lived in an underground lodge, the entrance to which was in the mid-"
+    },
+    "16": {
+      "text": "dle of the roof, the floor being reached by a ladder. The woman had a child"
+    },
+    "17": {
+      "text": "who was continually crying. One day, while she was holding the child in"
+    },
+    "18": {
+      "text": "her arms, she looked up and saw looking down the entrance-hole a person"
+    },
+    "19": {
+      "text": "whose throat and face were perfectly white. She nudged her husband, and"
+    },
+    "20": {
+      "text": "called his attention to the person. He looked up, and knew at once that it"
+    },
+    "21": {
+      "text": "was the Snēnēˊîq. He took his bow and arrows, but he did not rise. Then",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "17": {
+          "read": "Snēnēˊîq.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "he spanned the bow, shot, and hit the Snēnēˊîq right in the throat. The latter",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "53": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "rolled down the roof of the house. Early in the morning the man arose,"
+    },
+    "24": {
+      "text": "climbed the ladder, and saw the Snēnēˊîq lying dead in the grass, his face",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "49": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "turned upward."
+    },
+    "26": {
+      "text": "The old Snēnēˊîq lived in the mountains. When her son did not return,",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "17": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "she set out to search for him. She did not find any trace of his body, and"
+    },
+    "28": {
+      "text": "she gave him up for lost. Just below Stūˊîx˙ she sat down on a flat rock,",
+      "native": "Stūˊîx˙",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | î = i+U+0302 | ˙ = U+02D9",
+      "second": {
+        "55": {
+          "read": "Stūˊîx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "crying bitterly. She cried, “Ō-uuuu!” Her cries were so loud that they",
+      "resolved": "Ō = O+U+0304",
+      "second": {
+        "46": {
+          "read": "“Ō-uuuu!”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "were heard far away. Four strong men set out to see who was crying. They"
+    },
+    "31": {
+      "text": "saw her from a distance, and did not dare to ascend the river any farther."
+    },
+    "32": {
+      "text": "They were afraid of her. When they returned and told that they had seen the"
+    },
+    "33": {
+      "text": "Snēnēˊîq sitting on the bank of the river, all the people were afraid. They did",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "5": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "not know what to do. There was one man living in the village who did not"
+    },
+    "35": {
+      "text": "participate in their discussion. While all the others were expressing their"
+    },
+    "36": {
+      "text": "fears, he did not say a word. Early the next morning he put a mat in his"
+    },
+    "37": {
+      "text": "canoe, launched it, and went up the river with his steersman. He was not"
+    },
+    "38": {
+      "text": "afraid. When he reached the place where the Snēnēˊîq was sitting, he",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "70": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "stopped on the bank of the river just opposite her. Then the young man"
+    }
+  }
+}

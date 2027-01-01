@@ -1,0 +1,161 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "290"
+    },
+    "1": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "2": {
+      "text": "expected to furnish food for the people assembled. If a war-council decided for"
+    },
+    "3": {
+      "text": "war, a war-chief was elected, who sent an active young man through the country"
+    },
+    "4": {
+      "text": "to invite the warriors to join the party. They generally accompanied the herald"
+    },
+    "5": {
+      "text": "upon his return to the meeting-place or to the home of the war-chief who had sent"
+    },
+    "6": {
+      "text": "him. It was considered a mark of distinction for a young man to be chosen for"
+    },
+    "7": {
+      "text": "this purpose. He dressed in his war dress and paint, and generally went first to"
+    },
+    "8": {
+      "text": "the house of the recognized chief of the district. Women had no voice in these"
+    },
+    "9": {
+      "text": "councils, nor in any other matters of importance."
+    },
+    "10": {
+      "text": "Captives made in war became slaves. When a captive woman bore children"
+    },
+    "11": {
+      "text": "to her master, she was considered one of the tribe, and neither she nor her chil-"
+    },
+    "12": {
+      "text": "dren were ever afterward called slaves, at least openly. Some captive children"
+    },
+    "13": {
+      "text": "were treated well, and were even adopted into the family of their master, but"
+    },
+    "14": {
+      "text": "other slaves were often treated cruelly."
+    },
+    "15": {
+      "text": "It appears from these remarks that the whole organization of the tribe was"
+    },
+    "16": {
+      "text": "exceedingly loose. Neither the band nor the village community formed a perma-"
+    },
+    "17": {
+      "text": "nent social unit; but it was the duty of members of the tribe to avenge the death"
+    },
+    "18": {
+      "text": "of those of its members whose blood relations were unable to do so. There were"
+    },
+    "19": {
+      "text": "no totems, except at Spuzzum, where two families who were descendants of mem-"
+    },
+    "20": {
+      "text": "bers of the Coast tribes claimed the totems of their ancestors. They used certain"
+    },
+    "21": {
+      "text": "masks and carvings on grave-boxes, and owned traditions and songs relating to"
+    },
+    "22": {
+      "text": "the acquisition of the totem by the ancestor of the clan. The names of these two"
+    },
+    "23": {
+      "text": "clans were Tsatsaˊkwe, which originated at Yale, and Wauˊas, which originated at",
+      "native": "Tsatsaˊkwe Wauˊas",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "20": {
+          "read": "Tsatsaˊkwe,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "Wauˊas,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Hope. The right to the privileges of the clan descended in both male and female"
+    },
+    "25": {
+      "text": "line, but the person marrying a member of these clans did not acquire their"
+    },
+    "26": {
+      "text": "privileges."
+    },
+    "27": {
+      "text": "Blood relationship was considered a tie which extended over generations,",
+      "second": {
+        "52": {
+          "read": "a tie which",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "both in the male and female line. The relatives of a person killed by a mem-"
+    },
+    "29": {
+      "text": "ber of some other tribe had to avenge his death by a war-expedition against"
+    },
+    "30": {
+      "text": "the offending tribe. If they failed to do so, they were called “women.” Time"
+    },
+    "31": {
+      "text": "was of no account in this vendetta; and old scores were sometimes paid off after"
+    },
+    "32": {
+      "text": "the lapse of ten or twenty years, or even after the death of the originators of"
+    },
+    "33": {
+      "text": "the feud."
+    },
+    "34": {
+      "text": "This idea of the unity of the family is most strongly brought out in the"
+    },
+    "35": {
+      "text": "hereditary names of the Indians. Each family had certain names, and no one but"
+    },
+    "36": {
+      "text": "members of the family were permitted to use them. Thus the same names in"
+    },
+    "37": {
+      "text": "different dialectic forms are found among the Shuswap, Okanagon, and Upper"
+    },
+    "38": {
+      "text": "and Lower Thompsons. These names can always be traced to a common ancestor"
+    },
+    "39": {
+      "text": "of the persons bearing them. They do not seem, however, to have been the"
+    },
+    "40": {
+      "text": "property of families for a long time, new names being often invented. It is not"
+    },
+    "41": {
+      "text": "known whether there are any other customs based on the idea of the unity of all"
+    },
+    "42": {
+      "text": "the descendants of a remote ancestor."
+    },
+    "43": {
+      "text": "Children receive a name some time after they are able to walk easily. A few"
+    },
+    "44": {
+      "text": "children, however, are named while yet in the cradle. A child could be named"
+    }
+  }
+}

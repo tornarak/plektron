@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-006.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-006.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-006" HPOS="1010" VPOS="411" WIDTH="3565" HEIGHT="5257"><TextLine ID="mz_6-006_l1" HPOS="1014" VPOS="416" WIDTH="265" HEIGHT="108" BASELINE="1019 472 1279 480" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 472 1014 498 1157 524 1162 524 1166 524 1275 493 1279 480 1275 424 1019 416 1019 472"/>
+                        </Shape>
+                        <String CONTENT="402"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l2" HPOS="1361" VPOS="411" WIDTH="2819" HEIGHT="104" BASELINE="1366 480 4180 485" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4137 416 4093 416 4050 416 4007 416 3963 416 3920 416 3877 416 3833 416 3790 416 3746 416 3703 416 3660 416 3616 416 3573 416 3560 411 1366 411 1366 480 1361 511 4171 515 4180 485 4171 441 4137 416"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l3" HPOS="1014" VPOS="641" WIDTH="3548" HEIGHT="121" BASELINE="1014 728 4562 728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4527 671 4484 667 4440 658 4397 654 4380 650 4323 663 4241 641 4236 641 4232 641 4093 663 4002 641 3998 641 3994 641 3217 663 3105 641 3100 641 3096 641 3048 667 2402 667 2307 641 2302 641 2298 641 2185 663 1986 641 1981 641 1977 641 1973 641 1938 663 1812 641 1808 641 1639 663 1413 641 1409 641 1405 641 1318 663 1248 641 1244 641 1240 641 1014 663 1014 728 1014 762 4562 762 4562 728 4562 676 4527 671"/>
+                        </Shape>
+                        <String CONTENT="mouth of Tranquille River, bears numerous pictographs painted in red. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l4" HPOS="1010" VPOS="754" WIDTH="1713" HEIGHT="121" BASELINE="1014 844 2723 836" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1014 844 1014 875 2719 866 2723 836 2710 754 1682 775 1643 754 1639 754 1634 754 1630 754 1626 754 1561 775 1496 754 1491 754 1487 754 1483 754 1396 775 1322 754 1318 754 1314 754 1309 754 1305 754 1279 775 1071 754 1066 754 1062 754 1010 775 1014 844"/>
+                        </Shape>
+                        <String CONTENT="cliff is locally known as “Battle Bluff.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l5" HPOS="1218" VPOS="875" WIDTH="3344" HEIGHT="121" BASELINE="1218 957 4562 957" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 957 1218 996 4562 996 4562 957 4562 896 4488 875 4484 875 4479 875 4371 896 4132 875 4128 875 4124 875 4063 901 3378 901 3295 875 3291 875 3287 875 3282 875 3278 875 3252 896 3170 875 3165 875 3161 875 3157 875 3087 896 3031 875 3027 875 3022 875 3018 875 3014 875 2979 901 2771 901 2710 875 2706 875 2701 875 2532 896 2415 875 2411 875 2406 875 2341 896 2289 875 2285 875 2281 875 2276 875 2272 875 2246 901 2025 901 1990 875 1986 875 1981 875 1760 875 1756 875 1752 875 1747 875 1717 896 1617 875 1613 875 1435 896 1261 875 1257 875 1253 875 1248 875 1218 892 1218 957"/>
+                        </Shape>
+                        <String CONTENT="A large burial-place and village-site on the Indian reserve, on a low sandy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l6" HPOS="1014" VPOS="1013" WIDTH="3539" HEIGHT="100" BASELINE="1014 1074 4553 1074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1014 1074 1014 1109 4544 1113 4553 1074 4549 1013 1014 1013 1014 1074"/>
+                        </Shape>
+                        <String CONTENT="stretch immediately north of Kamloops bridge, has been known for some time,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l7" HPOS="1014" VPOS="1122" WIDTH="3548" HEIGHT="108" BASELINE="1019 1196 4562 1187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 1196 1019 1230 4557 1222 4562 1187 4553 1126 1014 1122 1019 1196"/>
+                        </Shape>
+                        <String CONTENT="but no full account of it has been published. The whole point bounded by North"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l8" HPOS="1027" VPOS="1230" WIDTH="3539" HEIGHT="117" BASELINE="1027 1308 4566 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 1308 1027 1347 4562 1347 4566 1308 4562 1248 1027 1230 1027 1308"/>
+                        </Shape>
+                        <String CONTENT="Thompson and South Thompson Rivers, Pauls Creek, and the mountains to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l9" HPOS="1023" VPOS="1365" WIDTH="3534" HEIGHT="99" BASELINE="1023 1425 4557 1425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 1425 1023 1464 4557 1464 4557 1425 4557 1365 1023 1365 1023 1425"/>
+                        </Shape>
+                        <String CONTENT="northeast of these, has for a long time been used by Indians as a camping-ground."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l10" HPOS="1023" VPOS="1469" WIDTH="3539" HEIGHT="112" BASELINE="1027 1542 4562 1534" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 1542 1027 1581 4557 1573 4562 1534 4553 1477 1023 1469 1027 1542"/>
+                        </Shape>
+                        <String CONTENT="The modern Indian village is situated at the northwestern limit of this area, near"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l11" HPOS="1027" VPOS="1581" WIDTH="3539" HEIGHT="113" BASELINE="1027 1659 4566 1659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 1659 1027 1694 4562 1694 4566 1659 4562 1599 1027 1581 1027 1659"/>
+                        </Shape>
+                        <String CONTENT="North Thompson River. A slough extends east and west between the present"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l12" HPOS="1023" VPOS="1707" WIDTH="3543" HEIGHT="99" BASELINE="1027 1767 4566 1776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 1767 1023 1798 4557 1806 4566 1776 4562 1715 1027 1707 1027 1767"/>
+                        </Shape>
+                        <String CONTENT="village and the old burial-place. Specimens collected on this site are in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l13" HPOS="1027" VPOS="1806" WIDTH="3535" HEIGHT="122" BASELINE="1027 1889 4562 1889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 1889 1027 1928 4562 1928 4562 1889 4562 1832 4163 1832 4132 1806 4128 1806 4124 1806 3894 1806 3890 1806 3885 1806 3881 1806 3851 1828 3781 1806 3777 1806 3772 1806 3768 1806 3764 1806 3729 1828 3603 1806 3599 1806 3595 1806 3525 1828 3413 1806 3408 1806 3404 1806 3347 1832 3126 1832 3096 1806 3092 1806 3087 1806 3083 1806 3079 1806 3022 1828 2879 1806 2875 1806 2870 1806 2797 1828 2766 1806 2762 1806 2758 1806 2753 1806 2749 1806 2675 1828 2367 1806 2363 1806 2359 1806 2285 1828 2255 1806 2250 1806 2246 1806 2242 1806 2237 1806 2181 1828 2138 1806 2133 1806 2129 1806 2125 1806 2055 1828 2003 1806 1999 1806 1994 1806 1990 1806 1925 1828 1873 1806 1869 1806 1864 1806 1860 1806 1769 1828 1660 1806 1656 1806 1652 1806 1591 1828 1556 1806 1552 1806 1548 1806 1543 1806 1539 1806 1457 1828 1027 1815 1027 1889"/>
+                        </Shape>
+                        <String CONTENT="Museum of the Geological Survey of Canada, in the Provincial Museum at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l14" HPOS="1023" VPOS="1923" WIDTH="1730" HEIGHT="117" BASELINE="1027 2001 2753 2010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 2001 1023 2032 2745 2040 2753 2010 2753 1949 2541 1923 2536 1923 1027 1923 1027 2001"/>
+                        </Shape>
+                        <String CONTENT="Victoria, B. C., and in private cabinets."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l15" HPOS="1222" VPOS="2036" WIDTH="3344" HEIGHT="126" BASELINE="1222 2123 4566 2123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2123 1222 2162 4566 2162 4566 2123 4566 2062 4462 2036 4458 2036 4453 2036 4410 2058 4349 2036 4345 2036 4341 2036 4336 2036 4293 2058 4245 2036 4241 2036 4236 2036 4102 2062 3703 2062 3677 2036 3673 2036 3668 2036 3664 2036 3660 2036 3612 2062 3369 2062 3343 2036 3339 2036 3334 2036 3330 2036 3326 2036 3278 2058 3209 2036 3204 2036 3200 2036 3196 2036 3191 2036 3152 2062 2766 2062 2732 2036 2727 2036 2723 2036 2719 2036 2714 2036 2667 2058 2589 2036 2584 2036 2580 2036 2576 2036 2532 2058 2471 2036 2467 2036 2463 2036 2458 2036 2454 2036 2419 2058 2272 2036 2268 2036 2146 2058 2094 2036 2090 2036 2085 2036 2081 2036 2025 2058 1973 2036 1968 2036 1964 2036 1743 2058 1604 2036 1600 2036 1222 2045 1222 2123"/>
+                        </Shape>
+                        <String CONTENT="The valley of Nicola River in its lower part is deep and narrow, while in its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l16" HPOS="1023" VPOS="2184" WIDTH="3543" HEIGHT="95" BASELINE="1023 2240 4566 2240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 2240 1023 2279 4566 2279 4566 2240 4566 2184 1023 2184 1023 2240"/>
+                        </Shape>
+                        <String CONTENT="upper part it passes through an open rolling country, similar in character to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l17" HPOS="1014" VPOS="2279" WIDTH="3548" HEIGHT="121" BASELINE="1019 2361 4562 2353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2361 1019 2400 4557 2383 4562 2353 4553 2296 1071 2279 1066 2279 1062 2279 1014 2296 1019 2361"/>
+                        </Shape>
+                        <String CONTENT="plateau north and south of Kamloops. A number of small streams run into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l18" HPOS="1023" VPOS="2387" WIDTH="3543" HEIGHT="122" BASELINE="1023 2474 4566 2474" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 2474 1023 2509 4566 2509 4566 2474 4566 2413 4458 2387 4453 2387 4336 2413 4072 2413 4041 2387 4037 2387 4033 2387 4028 2387 4024 2387 3981 2409 3881 2387 3877 2387 3707 2409 3590 2387 3586 2387 3582 2387 3534 2413 3300 2413 3261 2387 3256 2387 3252 2387 3248 2387 3243 2387 3178 2409 2983 2387 2979 2387 2975 2387 2918 2409 2779 2387 2775 2387 2662 2409 2454 2387 2450 2387 2445 2387 2398 2409 2354 2387 2350 2387 2346 2387 2341 2387 2294 2409 2085 2387 2081 2387 2077 2387 2020 2409 1942 2387 1938 2387 1934 2387 1929 2387 1882 2409 1856 2387 1851 2387 1847 2387 1843 2387 1023 2400 1023 2474"/>
+                        </Shape>
+                        <String CONTENT="Nicola Lake, which is situated about thirty-five miles south of Kamloops. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l19" HPOS="1014" VPOS="2513" WIDTH="3556" HEIGHT="113" BASELINE="1019 2582 4570 2595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2582 1014 2613 4562 2626 4570 2595 4566 2535 1019 2513 1019 2582"/>
+                        </Shape>
+                        <String CONTENT="lake is about two thousand feet above sea-level. From here the river runs west"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l20" HPOS="1014" VPOS="2617" WIDTH="3552" HEIGHT="126" BASELINE="1019 2695 4566 2708" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2695 1014 2730 4557 2743 4566 2708 4562 2647 1019 2617 1019 2695"/>
+                        </Shape>
+                        <String CONTENT="about twenty-two miles, then northwest about the same distance. There it reaches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l21" HPOS="1023" VPOS="2734" WIDTH="3547" HEIGHT="121" BASELINE="1027 2816 4570 2825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 2816 1023 2847 4562 2855 4570 2825 4570 2764 4505 2738 4501 2738 4497 2738 4492 2738 4401 2760 4306 2738 4302 2738 4297 2738 4293 2738 4232 2760 4163 2738 4158 2738 4154 2738 4150 2738 4089 2760 4063 2738 4059 2738 4054 2738 4050 2738 4046 2738 3950 2760 3846 2738 3842 2738 3720 2764 3538 2764 3508 2738 3504 2738 3499 2738 3495 2738 3382 2760 3291 2738 3287 2738 3282 2738 3278 2738 3235 2760 3105 2738 2883 2738 2879 2738 2875 2738 2870 2738 2840 2760 2623 2734 2619 2734 2615 2734 2558 2756 2523 2734 2519 2734 2515 2734 2510 2734 2506 2734 2432 2756 2350 2734 2346 2734 2341 2734 2059 2756 1027 2743 1027 2816"/>
+                        </Shape>
+                        <String CONTENT="Thompson River at an altitude of about eight hundred feet. The whole river is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l22" HPOS="1019" VPOS="2873" WIDTH="3543" HEIGHT="99" BASELINE="1023 2933 4562 2942" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 2933 1019 2964 4553 2972 4562 2942 4562 2881 1023 2873 1023 2933"/>
+                        </Shape>
+                        <String CONTENT="therefore rapid and shallow. Formerly bear and elk were abundant on the plateau."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l23" HPOS="1027" VPOS="2972" WIDTH="3535" HEIGHT="117" BASELINE="1032 3046 4562 3055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 3046 1027 3081 4553 3089 4562 3055 4557 2994 1032 2972 1032 3046"/>
+                        </Shape>
+                        <String CONTENT="Trout are plentiful in Nicola Lake and its tributaries. The Indians of this valley"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l24" HPOS="1019" VPOS="3098" WIDTH="3547" HEIGHT="117" BASELINE="1019 3172 4566 3172" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 3172 1019 3215 4566 3215 4566 3172 4566 3115 1019 3098 1019 3172"/>
+                        </Shape>
+                        <String CONTENT="have commercial intercourse with Kamloops to the north, Lytton and Boston Bar"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l25" HPOS="1014" VPOS="3219" WIDTH="3279" HEIGHT="104" BASELINE="1019 3280 4293 3289" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 3280 1014 3315 4284 3323 4293 3289 4293 3228 1019 3219 1019 3280"/>
+                        </Shape>
+                        <String CONTENT="to the west, Similkameen to the south, and with the Okanagon to the east."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l26" HPOS="1227" VPOS="3323" WIDTH="3348" HEIGHT="121" BASELINE="1231 3392 4575 3410" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3392 1227 3427 4566 3444 4575 3410 4570 3349 1231 3323 1231 3392"/>
+                        </Shape>
+                        <String CONTENT="There are numerous rock-slides (Plate XXV) along the base of some of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l27" HPOS="1014" VPOS="3453" WIDTH="3556" HEIGHT="104" BASELINE="1019 3514 4570 3522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 3514 1014 3548 4562 3557 4570 3522 4570 3462 1019 3453 1019 3514"/>
+                        </Shape>
+                        <String CONTENT="cliffs. The examination of graves reported by Indians to be in these slides was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l28" HPOS="1014" VPOS="3548" WIDTH="2000" HEIGHT="126" BASELINE="1019 3635 3014 3644" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 3635 1014 3665 3005 3674 3014 3644 3014 3583 2883 3553 2879 3553 2289 3574 2229 3553 2224 3553 2220 3553 2094 3574 2051 3553 2046 3553 2042 3553 1869 3570 1847 3553 1847 3548 1843 3548 1838 3548 1834 3548 1830 3548 1752 3570 1348 3548 1344 3548 1127 3570 1092 3548 1088 3548 1084 3548 1079 3548 1075 3548 1019 3570 1019 3635"/>
+                        </Shape>
+                        <String CONTENT="the main object of explorations in this valley."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l29" HPOS="1227" VPOS="3683" WIDTH="3343" HEIGHT="112" BASELINE="1227 3756 4570 3756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1227 3756 1227 3795 4570 3795 4570 3756 4570 3696 1227 3683 1227 3756"/>
+                        </Shape>
+                        <String CONTENT="In June, 1897, a series of explorations was made in the vicinity of Spences"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l30" HPOS="1023" VPOS="3778" WIDTH="3539" HEIGHT="134" BASELINE="1027 3860 4562 3878" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 3860 1023 3895 4553 3912 4562 3878 4562 3813 4531 3791 4527 3791 4523 3791 4518 3791 4150 3817 3833 3817 3785 3791 3781 3791 3777 3791 3577 3808 3547 3787 3543 3787 3538 3787 3534 3787 3530 3787 3469 3808 3317 3787 3313 3787 3308 3787 3230 3808 3074 3787 3070 3787 2671 3804 2641 3782 2636 3782 2632 3782 2628 3782 2623 3782 2580 3804 2536 3782 2532 3782 2528 3782 2523 3782 2450 3804 2298 3782 2294 3782 2168 3804 1825 3804 1778 3778 1773 3778 1769 3778 1765 3778 1673 3800 1626 3778 1621 3778 1617 3778 1027 3791 1027 3860"/>
+                        </Shape>
+                        <String CONTENT="Bridge and Kamloops. In May, 1898, and in May, 1899, these sites were revisited."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l31" HPOS="1023" VPOS="3912" WIDTH="3547" HEIGHT="113" BASELINE="1027 3982 4570 3995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 3982 1023 4012 4562 4025 4570 3995 4566 3930 1027 3912 1027 3982"/>
+                        </Shape>
+                        <String CONTENT="In October, 1899, an exploring trip was made in Nicola Valley from its mouth to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l32" HPOS="1019" VPOS="4025" WIDTH="3547" HEIGHT="130" BASELINE="1023 4099 4566 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 4099 1019 4125 2441 4155 2445 4155 4562 4138 4566 4112 4562 4047 1023 4025 1023 4099"/>
+                        </Shape>
+                        <String CONTENT="head of Nicola Lake. The following descriptions are based upon these explora-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l33" HPOS="1019" VPOS="4125" WIDTH="3551" HEIGHT="143" BASELINE="1023 4207 4570 4229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 4207 1019 4238 1114 4264 1118 4264 1123 4264 1561 4246 1821 4268 1825 4268 4566 4259 4570 4229 4566 4168 3898 4142 3894 4142 3890 4142 3885 4142 3859 4164 3803 4138 3798 4138 3794 4138 3681 4160 3603 4138 3599 4138 3595 4138 3486 4160 3395 4138 3391 4138 3386 4138 3001 4155 2957 4134 2953 4134 2948 4134 2944 4134 2896 4160 2615 4160 2567 4134 2563 4134 2558 4134 2554 4134 2476 4155 2302 4129 2298 4129 2194 4151 2072 4129 2068 4129 2064 4129 2059 4129 2020 4151 1509 4151 1478 4125 1474 4125 1470 4125 1465 4125 1023 4142 1023 4207"/>
+                        </Shape>
+                        <String CONTENT="tions. The accompanying illustrations are from drawings by Mr. Rudolf Weber."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l34" HPOS="1023" VPOS="4255" WIDTH="3547" HEIGHT="121" BASELINE="1027 4324 4570 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 4324 1023 4359 4562 4376 4570 4342 4566 4277 1027 4255 1027 4324"/>
+                        </Shape>
+                        <String CONTENT="The botanical specimens have been identified by Mr. Willard N. Clute of Bing-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l35" HPOS="1019" VPOS="4372" WIDTH="3543" HEIGHT="117" BASELINE="1023 4446 4562 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 4446 1019 4476 4553 4489 4562 4459 4557 4394 1023 4372 1023 4446"/>
+                        </Shape>
+                        <String CONTENT="hamton, N. Y. The writer also wishes to acknowledge his indebtedness to Rev."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l36" HPOS="1019" VPOS="4480" WIDTH="3551" HEIGHT="126" BASELINE="1023 4567 4570 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 4567 1019 4597 4562 4606 4570 4576 4570 4506 4540 4485 4536 4485 4531 4485 4527 4485 4523 4485 4475 4511 4258 4511 4228 4485 4223 4485 4219 4485 4215 4485 4007 4506 3716 4485 3712 4485 3707 4485 3647 4506 3621 4485 3616 4485 3612 4485 3608 4485 3603 4485 3560 4506 3456 4485 3452 4485 3447 4485 3404 4506 3356 4485 3352 4485 3347 4485 3343 4485 3282 4506 3053 4485 3048 4485 3044 4485 2992 4506 2918 4485 2914 4485 2909 4485 2493 4502 2450 4480 2445 4480 2441 4480 2437 4480 2346 4502 2298 4480 2294 4480 2289 4480 2072 4502 1825 4480 1821 4480 1817 4480 1760 4502 1673 4480 1669 4480 1665 4480 1660 4480 1600 4502 1574 4480 1569 4480 1565 4480 1561 4480 1439 4502 1413 4480 1409 4480 1405 4480 1400 4480 1396 4480 1335 4502 1023 4493 1023 4567"/>
+                        </Shape>
+                        <String CONTENT="Father J. M. Le Jeune of Kamloops, to Mr. James Teit of Spences Bridge, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l37" HPOS="1019" VPOS="4606" WIDTH="3551" HEIGHT="126" BASELINE="1023 4680 4570 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 4680 1019 4714 4562 4732 4570 4697 4566 4632 3733 4632 3686 4606 3681 4606 3677 4606 1023 4610 1023 4680"/>
+                        </Shape>
+                        <String CONTENT="to the chiefs of the Indian bands visited, all of whom rendered valuable assistance"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l38" HPOS="1014" VPOS="4710" WIDTH="1288" HEIGHT="143" BASELINE="1019 4792 2302 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 4792 1014 4823 1444 4853 1448 4853 2298 4836 2302 4805 2302 4745 2237 4719 2233 4719 2229 4719 1916 4736 1882 4714 1877 4714 1873 4714 1869 4714 1864 4714 1817 4736 1678 4714 1673 4714 1669 4714 1665 4714 1665 4719 1643 4740 1452 4740 1409 4710 1405 4710 1400 4710 1396 4710 1019 4727 1019 4792"/>
+                        </Shape>
+                        <String CONTENT="in carrying on his field-work."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l39" HPOS="1214" VPOS="4849" WIDTH="3356" HEIGHT="112" BASELINE="1218 4914 4570 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4914 1214 4944 4562 4961 4570 4931 4566 4866 1218 4849 1218 4914"/>
+                        </Shape>
+                        <String CONTENT="At Spences Bridge a single grave was the most interesting site explored. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l40" HPOS="1019" VPOS="4966" WIDTH="3547" HEIGHT="108" BASELINE="1023 5026 4566 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 5026 1019 5057 4557 5074 4566 5044 4562 4983 1023 4966 1023 5026"/>
+                        </Shape>
+                        <String CONTENT="was located on the edge of the first terrace overlooking Thompson River from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l41" HPOS="1014" VPOS="5083" WIDTH="3548" HEIGHT="108" BASELINE="1019 5143 4562 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 5143 1014 5174 4553 5191 4562 5161 4557 5100 1019 5083 1019 5143"/>
+                        </Shape>
+                        <String CONTENT="the north, on the Murray Ranch, about a quarter of a mile above the ferry."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l42" HPOS="1027" VPOS="5182" WIDTH="3539" HEIGHT="122" BASELINE="1032 5265 4566 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 5265 1027 5291 4557 5304 4566 5278 4557 5200 1305 5204 1032 5182 1032 5265"/>
+                        </Shape>
+                        <String CONTENT="There are numerous old graves near by, on an island near the north bank of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l43" HPOS="1023" VPOS="5299" WIDTH="3543" HEIGHT="130" BASELINE="1027 5373 4566 5390" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 5373 1023 5412 4557 5429 4566 5390 4562 5330 1027 5299 1027 5373"/>
+                        </Shape>
+                        <String CONTENT="Thompson River, which the Indians did not wish us to explore, while they assisted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l44" HPOS="1010" VPOS="5425" WIDTH="3556" HEIGHT="117" BASELINE="1014 5494 4566 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1014 5494 1010 5525 4557 5542 4566 5512 4562 5451 1014 5425 1014 5494"/>
+                        </Shape>
+                        <String CONTENT="in exploring the first grave, which had been unknown to them. This grave con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-006_l45" HPOS="1010" VPOS="5538" WIDTH="3556" HEIGHT="130" BASELINE="1014 5611 4566 5629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4544 5564 3720 5564 3686 5538 3681 5538 3677 5538 3673 5538 1014 5542 1014 5611 1010 5650 4557 5668 4566 5629 4562 5603 4544 5564"/>
+                        </Shape>
+                        <String CONTENT="tained no evidence of contact with whites. On the other hand, there is no positive"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-081.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-081.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-081" HPOS="784" VPOS="1529" WIDTH="3567" HEIGHT="5269"><TextLine ID="mz_4-081_l2" HPOS="1239" VPOS="1529" WIDTH="2661" HEIGHT="104" BASELINE="1243 1607 3900 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1243 1607 1243 1633 3900 1625 3900 1599 3887 1529 1239 1534 1243 1607"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l1" HPOS="4138" VPOS="1529" WIDTH="182" HEIGHT="130" BASELINE="4143 1603 4320 1594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4312 1564 4307 1529 4290 1529 4138 1534 4143 1603 4143 1633 4216 1659 4221 1659 4225 1659 4229 1659 4320 1625 4320 1594 4316 1581 4312 1564"/>
+                        </Shape>
+                        <String CONTENT="239"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l3" HPOS="983" VPOS="1746" WIDTH="1946" HEIGHT="125" BASELINE="988 1841 2929 1832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2717 1754 2673 1750 2630 1750 2613 1746 2478 1767 2431 1746 2426 1746 2422 1746 2418 1746 2413 1746 2383 1772 2075 1772 2002 1746 1997 1746 1993 1746 1989 1746 1984 1746 1945 1772 1846 1750 1841 1750 1837 1750 1759 1772 1269 1750 1265 1750 1157 1772 1048 1750 1027 1759 996 1759 983 1772 988 1841 988 1871 2925 1863 2929 1832 2921 1772 2734 1754 2717 1754"/>
+                        </Shape>
+                        <String CONTENT="Seventh Moon. — People go on short hunts."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l4" HPOS="988" VPOS="1863" WIDTH="1646" HEIGHT="125" BASELINE="992 1954 2634 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="992 1954 992 1988 2630 1980 2634 1945 2626 1889 2158 1863 2153 1863 2045 1884 1989 1863 1984 1863 1980 1863 1859 1884 1811 1863 1807 1863 1802 1863 1798 1863 1733 1889 1031 1867 1027 1867 1022 1867 1018 1867 988 1884 992 1954"/>
+                        </Shape>
+                        <String CONTENT="Eighth Moon. — People pick berries."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l5" HPOS="988" VPOS="1984" WIDTH="2201" HEIGHT="122" BASELINE="992 2075 3189 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="992 2075 992 2106 3185 2097 3189 2067 3181 2010 2951 1984 2947 1984 2942 1984 2873 2006 2669 1984 2665 1984 2660 1984 2656 1984 2656 1988 2634 2006 2543 1988 2539 1988 2054 2010 1980 1988 1976 1988 1971 1988 1551 2010 1334 1988 1330 1988 1326 1988 1321 1988 1300 2006 1282 1993 1282 1988 1278 1988 1274 1988 1031 1988 1027 1988 1022 1988 1018 1988 988 2006 992 2075"/>
+                        </Shape>
+                        <String CONTENT="Ninth Moon. — People commence to fish salmon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l6" HPOS="996" VPOS="2097" WIDTH="1977" HEIGHT="126" BASELINE="1001 2188 2973 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1001 2188 1001 2223 2968 2214 2973 2179 2964 2123 2713 2097 2708 2097 2704 2097 2700 2097 2669 2123 2400 2123 2353 2097 2348 2097 2344 2097 2188 2119 2054 2097 2049 2097 2045 2097 2041 2097 2041 2101 2019 2119 1720 2101 1716 2101 1711 2101 1707 2101 1707 2106 1685 2127 1451 2127 1326 2101 1321 2101 1317 2101 1313 2101 1287 2123 1213 2101 1209 2101 1204 2101 1200 2101 1196 2101 1170 2123 1027 2101 1022 2101 1018 2101 1014 2101 1014 2106 996 2119 1001 2188"/>
+                        </Shape>
+                        <String CONTENT="Tenth Moon. — People fish and cure salmon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l7" HPOS="988" VPOS="2210" WIDTH="3345" HEIGHT="134" BASELINE="992 2305 4333 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="992 2305 992 2344 4329 2331 4333 2292 4325 2231 3215 2210 3211 2210 3207 2210 3150 2231 2379 2214 2374 2214 2080 2236 1035 2218 1031 2218 1027 2218 988 2236 992 2305"/>
+                        </Shape>
+                        <String CONTENT="Eleventh Moon, or Kokauxᴇmuˊs (“to boil food a little”), so named because"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l8" HPOS="784" VPOS="2331" WIDTH="1079" HEIGHT="126" BASELINE="788 2426 1863 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 2366 788 2426 788 2457 1863 2448 1863 2418 1859 2353 1820 2331 1815 2331 1811 2331 1807 2331 1681 2353 1659 2335 1659 2331 1655 2331 1651 2331 1473 2331 1469 2331 1464 2331 1460 2331 1460 2335 1438 2357 1087 2357 1014 2335 1009 2335 1005 2335 784 2361 784 2366"/>
+                        </Shape>
+                        <String CONTENT="people prepared fish-oil."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l9" HPOS="992" VPOS="2452" WIDTH="2379" HEIGHT="139" BASELINE="992 2539 3371 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="992 2539 992 2569 1698 2591 1703 2591 3371 2569 3371 2539 3371 2478 3228 2452 3224 2452 2184 2474 2145 2452 2140 2452 2136 2452 1872 2452 1867 2452 1863 2452 1859 2452 1859 2457 1837 2474 1768 2452 1763 2452 1759 2452 1755 2452 1659 2474 1551 2452 1547 2452 1542 2452 1538 2452 1538 2457 1516 2478 1235 2478 1200 2452 1196 2452 1191 2452 1187 2452 1183 2452 1135 2474 1083 2452 1079 2452 1074 2452 1070 2452 992 2474 992 2539"/>
+                        </Shape>
+                        <String CONTENT="Autumn. — People hunt large game, and go trapping."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l10" HPOS="992" VPOS="2587" WIDTH="3341" HEIGHT="99" BASELINE="996 2652 4333 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="996 2652 996 2686 4329 2678 4333 2643 4325 2587 992 2587 996 2652"/>
+                        </Shape>
+                        <String CONTENT="The moons are grouped in five seasons: winter, beginning with the first"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l11" HPOS="788" VPOS="2682" WIDTH="3550" HEIGHT="121" BASELINE="793 2773 4338 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 2773 793 2803 4333 2795 4338 2764 4329 2704 2665 2682 2660 2682 788 2708 793 2773"/>
+                        </Shape>
+                        <String CONTENT="snow that stays on the ground, and lasting until its disappearance from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l12" HPOS="793" VPOS="2795" WIDTH="3536" HEIGHT="130" BASELINE="797 2890 4329 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 2890 797 2925 4325 2912 4329 2877 4320 2816 3150 2795 3146 2795 3142 2795 3081 2816 2032 2799 2028 2799 2023 2799 1958 2821 901 2803 897 2803 793 2825 797 2890"/>
+                        </Shape>
+                        <String CONTENT="valleys, generally the second, third, and fourth months; spring, beginning with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l13" HPOS="793" VPOS="2942" WIDTH="3540" HEIGHT="95" BASELINE="793 2998 4333 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 2998 793 3037 4333 3037 4333 2998 4316 2942 793 2942 793 2998"/>
+                        </Shape>
+                        <String CONTENT="the disappearance of the snow, and embracing the period of frequent Chinook"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l14" HPOS="793" VPOS="3033" WIDTH="3536" HEIGHT="121" BASELINE="797 3120 4329 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 3120 797 3154 4325 3146 4329 3107 4320 3050 1971 3033 1967 3033 1963 3033 1906 3055 871 3037 866 3037 862 3037 793 3059 797 3120"/>
+                        </Shape>
+                        <String CONTENT="winds, the fifth and sixth months; summer, the seventh, eighth, and ninth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l15" HPOS="788" VPOS="3150" WIDTH="3545" HEIGHT="121" BASELINE="793 3241 4333 3224" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 3241 793 3271 4329 3263 4333 3224 4312 3163 2587 3150 2582 3150 2578 3150 2513 3172 1009 3159 1005 3159 788 3180 793 3241"/>
+                        </Shape>
+                        <String CONTENT="months; early autumn (Indian summer), embracing the tenth and eleventh"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l16" HPOS="793" VPOS="3258" WIDTH="3540" HEIGHT="130" BASELINE="797 3353 4333 3345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 3353 797 3388 4329 3379 4333 3345 4312 3276 3969 3280 3922 3258 3917 3258 3913 3258 3909 3258 3904 3258 3878 3280 3826 3258 3822 3258 3818 3258 3813 3258 3774 3280 3740 3258 3735 3258 3731 3258 3727 3258 3722 3258 3670 3280 3636 3258 3631 3258 3627 3258 3623 3258 3618 3258 3571 3280 3389 3258 3384 3258 3380 3258 3376 3258 3341 3284 2990 3284 2851 3258 2847 3258 2843 3258 2786 3284 2526 3284 2465 3263 2461 3263 2457 3263 2452 3263 2448 3263 2418 3289 2188 3289 2140 3263 2136 3263 2132 3263 2023 3284 1846 3263 1841 3263 1837 3263 1759 3284 1733 3263 1729 3263 1724 3263 1352 3263 1347 3263 1126 3284 1035 3263 1031 3263 1027 3263 793 3289 797 3353"/>
+                        </Shape>
+                        <String CONTENT="months; and late fall, which takes up the rest of the year. This indefinite period"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l17" HPOS="797" VPOS="3401" WIDTH="3541" HEIGHT="104" BASELINE="797 3462 4338 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 3462 797 3505 4338 3505 4338 3462 4338 3401 797 3401 797 3462"/>
+                        </Shape>
+                        <String CONTENT="of unnamed months enabled the Indians to bring the lunar and solar years into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l18" HPOS="793" VPOS="3518" WIDTH="446" HEIGHT="117" BASELINE="797 3587 1239 3579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 3587 797 3613 1183 3635 1187 3635 1191 3635 1239 3609 1239 3579 1226 3518 793 3518 797 3587"/>
+                        </Shape>
+                        <String CONTENT="harmony."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l19" HPOS="996" VPOS="3605" WIDTH="3342" HEIGHT="130" BASELINE="1001 3700 4338 3691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1001 3700 1001 3735 4333 3726 4338 3691 4329 3631 4225 3605 4221 3605 4216 3605 4173 3626 4117 3605 4112 3605 4108 3605 4104 3605 4060 3626 3787 3605 3783 3605 3779 3605 3774 3605 3740 3631 3536 3631 3480 3605 3475 3605 3471 3605 3467 3605 3397 3626 3289 3605 3285 3605 3280 3605 3198 3626 3133 3605 3129 3605 3124 3605 2981 3626 2795 3605 2791 3605 2647 3631 2439 3609 2435 3609 2431 3609 2374 3631 2348 3609 2344 3609 2340 3609 2335 3609 2331 3609 2270 3631 2101 3609 2097 3609 2093 3609 2032 3631 1997 3609 1993 3609 1989 3609 1984 3609 1980 3609 1902 3631 1833 3609 1828 3609 1824 3609 996 3626 1001 3700"/>
+                        </Shape>
+                        <String CONTENT="The Indians could tell the solstices to within a day by the position of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l20" HPOS="797" VPOS="3756" WIDTH="3536" HEIGHT="96" BASELINE="797 3813 4333 3813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 3813 797 3852 4329 3852 4333 3813 4320 3756 797 3756 797 3813"/>
+                        </Shape>
+                        <String CONTENT="sun in relation to certain trees or other marks on mountains. There were trees"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l21" HPOS="788" VPOS="3865" WIDTH="3545" HEIGHT="99" BASELINE="793 3930 4333 3921" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 3930 793 3964 4329 3956 4333 3921 4312 3865 788 3869 793 3930"/>
+                        </Shape>
+                        <String CONTENT="in certain places, with stones to sit on near them, to which they frequently re-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l22" HPOS="788" VPOS="3969" WIDTH="3116" HEIGHT="121" BASELINE="793 4055 3904 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 4055 793 4090 3900 4077 3904 4042 3896 3982 910 3969 905 3969 788 3990 793 4055"/>
+                        </Shape>
+                        <String CONTENT="paired to observe the sun when they believed it to be near the solstice."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l23" HPOS="1001" VPOS="4099" WIDTH="3341" HEIGHT="100" BASELINE="1001 4160 4342 4160" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1001 4160 1001 4199 4342 4199 4342 4160 4338 4099 1001 4099 1001 4160"/>
+                        </Shape>
+                        <String CONTENT="HUNTING. — Hunting, trapping, and snaring of game was one of the most"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l24" HPOS="797" VPOS="4216" WIDTH="3536" HEIGHT="100" BASELINE="801 4281 4333 4272" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 4281 801 4311 4325 4316 4333 4272 4316 4216 797 4216 801 4281"/>
+                        </Shape>
+                        <String CONTENT="important occupations of the Thompson Indians. The Lower Thompsons,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l25" HPOS="793" VPOS="4311" WIDTH="3545" HEIGHT="122" BASELINE="797 4402 4338 4389" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 4402 797 4433 4333 4424 4338 4389 4329 4329 1984 4311 1980 4311 1746 4333 853 4316 849 4316 845 4316 793 4333 797 4402"/>
+                        </Shape>
+                        <String CONTENT="although they had an abundance of fish, spent much time in hunting. They even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l26" HPOS="801" VPOS="4441" WIDTH="3537" HEIGHT="104" BASELINE="806 4515 4338 4502" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 4515 806 4545 4333 4532 4338 4502 4329 4446 801 4441 806 4515"/>
+                        </Shape>
+                        <String CONTENT="hunted on the mountains on the western slope of the Coast Range. Hunt-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l27" HPOS="801" VPOS="4541" WIDTH="3541" HEIGHT="126" BASELINE="806 4632 4342 4619" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 4632 806 4667 4338 4654 4342 4619 4325 4558 3159 4541 3155 4541 2977 4567 801 4567 806 4632"/>
+                        </Shape>
+                        <String CONTENT="ing-parties who visited the most southern part of their hunting-grounds were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l28" HPOS="797" VPOS="4680" WIDTH="3545" HEIGHT="104" BASELINE="801 4745 4342 4736" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 4745 801 4784 4338 4775 4342 4736 4325 4680 797 4684 801 4745"/>
+                        </Shape>
+                        <String CONTENT="sometimes absent for seven months, returning only when the snow began to melt"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l29" HPOS="801" VPOS="4801" WIDTH="789" HEIGHT="100" BASELINE="801 4866 1590 4866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 4866 801 4901 1590 4901 1590 4866 1590 4805 801 4801 801 4866"/>
+                        </Shape>
+                        <String CONTENT="in the mountains."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l30" HPOS="1005" VPOS="4909" WIDTH="3333" HEIGHT="104" BASELINE="1005 4979 4338 4979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1005 4979 1005 5013 4338 5013 4338 4979 4338 4918 1005 4909 1005 4979"/>
+                        </Shape>
+                        <String CONTENT="Bows and arrows were the principal weapons used in the pursuit of game."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l31" HPOS="806" VPOS="5013" WIDTH="3536" HEIGHT="113" BASELINE="810 5096 4342 5087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 5096 810 5126 4338 5122 4342 5087 4320 5013 806 5022 810 5096"/>
+                        </Shape>
+                        <String CONTENT="The best bows of the tribe were sinew-backed. Most of them were made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l32" HPOS="797" VPOS="5122" WIDTH="3541" HEIGHT="138" BASELINE="801 5217 4338 5204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 5217 801 5260 4333 5243 4338 5204 4329 5143 3159 5122 3155 5122 3150 5122 3103 5143 2045 5126 2041 5126 2036 5126 1958 5152 797 5152 801 5217"/>
+                        </Shape>
+                        <String CONTENT="juniper-wood. The Lower Thompsons used hemlock, yew-wood, and dogwood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l33" HPOS="814" VPOS="5252" WIDTH="3524" HEIGHT="108" BASELINE="814 5325 4338 5325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="814 5325 814 5360 4338 5360 4338 5325 4338 5265 814 5252 814 5325"/>
+                        </Shape>
+                        <String CONTENT="When a bow is being made, a layer of deer-sinew is glued to its concave side."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l34" HPOS="814" VPOS="5369" WIDTH="3528" HEIGHT="108" BASELINE="814 5442 4342 5442" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="814 5442 814 5477 4342 5477 4342 5442 4329 5377 814 5369 814 5442"/>
+                        </Shape>
+                        <String CONTENT="When the glue has set, two men bend the bow over so that what was originally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l35" HPOS="797" VPOS="5473" WIDTH="3545" HEIGHT="121" BASELINE="801 5564 4342 5551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 5564 801 5594 4338 5585 4342 5551 4320 5486 2006 5473 2002 5473 1997 5473 1993 5473 1963 5494 849 5477 845 5477 840 5477 797 5494 801 5564"/>
+                        </Shape>
+                        <String CONTENT="the concave side becomes the back of the bow. The bow shown in Fig. 216 is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l36" HPOS="801" VPOS="5590" WIDTH="3541" HEIGHT="121" BASELINE="806 5681 4342 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 5681 806 5711 4338 5707 4342 5668 4325 5603 1980 5590 1976 5590 1850 5611 970 5594 966 5594 801 5616 806 5681"/>
+                        </Shape>
+                        <String CONTENT="made in this manner. When the bowstring is released, this bow is perfectly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l37" HPOS="806" VPOS="5707" WIDTH="3532" HEIGHT="125" BASELINE="806 5793 4338 5793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 5793 806 5824 4333 5832 4338 5793 4338 5733 3831 5707 3826 5707 3640 5728 3571 5707 3566 5707 3562 5707 3371 5728 3233 5707 3228 5707 3224 5707 3220 5707 3194 5728 3094 5707 3090 5707 3085 5707 3025 5728 2955 5707 2951 5707 2947 5707 2786 5728 2682 5707 2678 5707 2491 5728 2426 5707 2422 5707 2418 5707 2413 5707 2370 5728 2279 5707 2275 5707 2270 5707 2266 5707 2262 5707 2227 5733 1846 5733 1703 5707 1698 5707 1694 5707 1690 5707 1659 5733 1235 5733 1070 5707 1066 5707 914 5728 845 5707 840 5707 836 5707 832 5707 827 5707 806 5720 806 5793"/>
+                        </Shape>
+                        <String CONTENT="flat. When mounted, it assumes the form shown in the illustration. The centre,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l38" HPOS="801" VPOS="5841" WIDTH="3541" HEIGHT="100" BASELINE="806 5902 4342 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 5902 801 5932 4333 5941 4342 5910 4325 5845 806 5841 806 5902"/>
+                        </Shape>
+                        <String CONTENT="which for convenience in grasping is made a little narrower than the rest, is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l39" HPOS="801" VPOS="5936" WIDTH="3450" HEIGHT="126" BASELINE="806 6027 4251 6019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 6027 806 6062 4247 6053 4251 6019 4242 5958 2591 5936 2587 5936 2582 5936 2504 5958 1157 5941 1152 5941 801 5962 806 6027"/>
+                        </Shape>
+                        <String CONTENT="wrapped with bird-cherry bark. The string is made of the back-sinew of deer."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l40" HPOS="1001" VPOS="6049" WIDTH="3345" HEIGHT="130" BASELINE="1005 6149 4346 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1005 6149 1005 6179 4342 6166 4346 6136 4338 6075 3740 6049 3735 6049 3731 6049 3727 6049 3696 6075 3341 6075 3246 6049 3241 6049 3237 6049 3233 6049 3228 6049 3228 6053 3202 6079 2890 6079 2843 6053 2838 6053 2834 6053 2830 6053 2782 6079 2513 6079 2444 6053 2439 6053 2435 6053 2431 6053 2426 6053 2392 6075 2322 6053 2318 6053 2314 6053 2309 6053 2236 6075 2149 6053 2145 6053 2140 6053 1993 6079 1456 6058 1451 6058 1447 6058 1443 6058 1408 6084 1187 6084 1027 6058 1022 6058 1018 6058 1014 6058 1014 6062 1001 6071 1005 6149"/>
+                        </Shape>
+                        <String CONTENT="Fig. 217 shows a bow similar in form to the preceding one. The elasticity"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l41" HPOS="801" VPOS="6175" WIDTH="3545" HEIGHT="121" BASELINE="806 6257 4346 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 6257 806 6296 4342 6283 4346 6244 4338 6188 884 6175 879 6175 875 6175 801 6196 806 6257"/>
+                        </Shape>
+                        <String CONTENT="of this bow is increased by a wrapping of bird-cherry bark, which, however, is not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l42" HPOS="801" VPOS="6283" WIDTH="3545" HEIGHT="126" BASELINE="806 6378 4346 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 6378 806 6409 4342 6404 4346 6365 4333 6296 3909 6305 3861 6283 3857 6283 3852 6283 3666 6305 3597 6283 3592 6283 3588 6283 3384 6305 3324 6283 3319 6283 3315 6283 3311 6283 3220 6305 3168 6283 3163 6283 3159 6283 3155 6283 3150 6283 3111 6309 2851 6309 2799 6287 2795 6287 2791 6287 2682 6309 2613 6287 2608 6287 2604 6287 2439 6309 2270 6287 2266 6287 2084 6309 2006 6287 2002 6287 1997 6287 1993 6287 1902 6313 1547 6292 1542 6292 1538 6292 1534 6292 1503 6318 1330 6318 1018 6292 1014 6292 801 6318 806 6378"/>
+                        </Shape>
+                        <String CONTENT="as effective as sinew backing. The string is central. Loon-down is wrapped"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l43" HPOS="810" VPOS="6430" WIDTH="2241" HEIGHT="96" BASELINE="810 6491 3051 6491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 6491 810 6526 3051 6526 3051 6491 3051 6430 810 6430 810 6491"/>
+                        </Shape>
+                        <String CONTENT="on the ends of the string to keep it from twanging."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l44" HPOS="1009" VPOS="6530" WIDTH="3342" HEIGHT="108" BASELINE="1014 6604 4351 6595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1014 6604 1014 6638 4346 6630 4351 6595 4342 6556 4164 6556 4134 6530 4082 6556 3601 6530 3527 6556 3471 6530 3406 6556 3350 6530 3298 6556 3016 6530 2981 6556 2786 6556 2682 6530 2561 6560 2470 6534 2413 6560 2158 6534 2080 6560 1919 6534 1009 6552 1014 6604"/>
+                        </Shape>
+                        <String CONTENT="The bow shown in Fig. 218 is made of birch. It is backed with sinew and cov-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-081_l45" HPOS="801" VPOS="6634" WIDTH="3550" HEIGHT="164" BASELINE="806 6725 4351 6716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 6725 806 6798 970 6794 975 6794 979 6794 1040 6755 1794 6755 2015 6794 2019 6794 2253 6755 3432 6755 3523 6790 3527 6790 3532 6794 3809 6794 3809 6790 3813 6790 3865 6764 4069 6790 4073 6790 4078 6790 4173 6759 4346 6759 4351 6716 4342 6656 2743 6634 2739 6634 2543 6656 975 6638 970 6638 801 6660 806 6725"/>
+                        </Shape>
+                        <String CONTENT="ered with snakeskin. The great thickness of the bow in the middle produces the"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

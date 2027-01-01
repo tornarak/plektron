@@ -1,0 +1,3 @@
+{"page": [5400, 7800], "fixes": [
+  {"op": "drop", "line": [1196, 2023, 1282, 2106], "note": "number 4 is on the margin smudge, no printed line; the same verdict omits it.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

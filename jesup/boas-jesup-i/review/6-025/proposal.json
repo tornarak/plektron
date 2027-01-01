@@ -1,0 +1,167 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "resolved": "Æ = U+00C6",
+      "note": "small dot to the left of SMITH, outside the line box",
+      "class": "artifact",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature printed"
+      }
+    },
+    "1": {
+      "text": "421"
+    },
+    "2": {
+      "text": "described, except the one west of the mouth of the North Thompson, which was"
+    },
+    "3": {
+      "text": "inhabited after the Hudson Bay Company settled there. The bone handle of"
+    },
+    "4": {
+      "text": "this specimen is covered with incised lines, probably intended for ornamental"
+    },
+    "5": {
+      "text": "purposes, and it is stained by copper salts."
+    },
+    "6": {
+      "text": "Fine and coarse flat needles made of bone were used throughout the entire"
+    },
+    "7": {
+      "text": "region for sewing together cat-tail stalks to form mats, and for other purposes."
+    },
+    "8": {
+      "text": "The specimen shown in Fig. 358 a is least"
+    },
+    "9": {
+      "text": "flat of all, being nearly half round in cross-"
+    },
+    "10": {
+      "text": "section; and the eye, which in most cases"
+    },
+    "11": {
+      "text": "is about a third of the way from the end,"
+    },
+    "12": {
+      "text": "is in this case at the tip. It is also con-"
+    },
+    "13": {
+      "text": "nected with the end by what is apparently"
+    },
+    "14": {
+      "text": "an accidental crack, but which makes the"
+    },
+    "15": {
+      "text": "object resemble a self-threading needle."
+    },
+    "16": {
+      "text": "Another specimen (Fig. 358, b) has the eye",
+      "second": {
+        "63": {
+          "read": "358, b)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "in the usual place, but it departs from"
+    },
+    "18": {
+      "text": "the typical form by being made of a thinner"
+    },
+    "19": {
+      "text": "piece of bone, so that it was not rubbed"
+    },
+    "20": {
+      "text": "down enough to efface the marrow-canal."
+    },
+    "21": {
+      "text": "The eye is of a circular form, gouged"
+    },
+    "22": {
+      "text": "from both sides. Fig. 358 c shows the"
+    },
+    "23": {
+      "text": "type of bone needle of this region. It has",
+      "second": {
+        "95": {
+          "read": "has",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "the eye, which is lenticular in form and"
+    },
+    "25": {
+      "text": "also cut from both sides, removed more"
+    },
+    "26": {
+      "text": "than one-third its length from the end. It",
+      "second": {
+        "96": {
+          "read": "It",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "is slightly curved, and made of part of a"
+    },
+    "28": {
+      "text": "bone so thick that the cellular structure"
+    },
+    "29": {
+      "text": "of the inner side is nearly rubbed away."
+    },
+    "30": {
+      "text": "Fig. 358 d shows a similar specimen, which"
+    },
+    "31": {
+      "text": "has two shallow indentions evidently made"
+    },
+    "32": {
+      "text": "purposely,—one near its middle, and the"
+    },
+    "33": {
+      "text": "other opposite its eye. The specimen"
+    },
+    "34": {
+      "text": "illustrated in Fig. 358 e differs from the"
+    },
+    "35": {
+      "text": "typical form in having two eyes. One is"
+    },
+    "36": {
+      "text": "located slightly nearer the centre than"
+    },
+    "37": {
+      "text": "usual; the other is removed about one-"
+    },
+    "38": {
+      "text": "fourth the distance from the end. Fig."
+    },
+    "39": {
+      "text": "358 f illustrates a piece of bone evidently intended for a needle, but not yet"
+    },
+    "40": {
+      "text": "rubbed down or provided with an eye. The cellular structure of the inner side"
+    },
+    "41": {
+      "text": "of the bone is very marked."
+    },
+    "42": {
+      "text": "The specimen shown in Fig. 358 g is of the shape of a knitting-needle."
+    },
+    "43": {
+      "text": "It is made of bone, and shows traces of winding which cover bands sepa-"
+    },
+    "44": {
+      "text": "rated by five intervals of irregular size. It is slightly colored by red ochre."
+    }
+  }
+}

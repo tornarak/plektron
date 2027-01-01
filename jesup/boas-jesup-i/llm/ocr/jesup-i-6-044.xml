@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-044.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-044.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-044" HPOS="967" VPOS="1040" WIDTH="3603" HEIGHT="5265"><TextLine ID="mz_6-044_l2" HPOS="1032" VPOS="1057" WIDTH="238" HEIGHT="104" BASELINE="1032 1113 1270 1113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 1092 1032 1113 1032 1139 1053 1161 1058 1161 1062 1161 1066 1161 1270 1131 1270 1113 1270 1057 1053 1057 1032 1092"/>
+                        </Shape>
+                        <String CONTENT="440"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l1" HPOS="1392" VPOS="1040" WIDTH="2810" HEIGHT="108" BASELINE="1396 1113 4202 1105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4167 1048 4137 1040 1392 1044 1396 1113 1396 1148 4197 1139 4202 1105 4189 1048 4167 1048"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l3" HPOS="1179" VPOS="1282" WIDTH="3391" HEIGHT="117" BASELINE="1183 1347 4570 1339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4531 1282 1179 1287 1183 1347 1183 1378 2870 1399 2875 1399 4566 1373 4570 1339 4557 1287 4531 1282"/>
+                        </Shape>
+                        <String CONTENT="material. The skull was to the east, face west, and the legs were closely flexed. The hands"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l4" HPOS="1179" VPOS="1378" WIDTH="655" HEIGHT="104" BASELINE="1183 1434 1834 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1434 1179 1469 1825 1482 1834 1447 1830 1391 1183 1378 1183 1434"/>
+                        </Shape>
+                        <String CONTENT="covered the face."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l5" HPOS="1023" VPOS="1503" WIDTH="3543" HEIGHT="117" BASELINE="1023 1590 4566 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 1590 1023 1620 4562 1599 4566 1568 4557 1512 1730 1503 1726 1503 1721 1503 1717 1503 1691 1525 1071 1508 1066 1508 1062 1508 1049 1512 1023 1590"/>
+                        </Shape>
+                        <String CONTENT="99/2609, 16/7036, 16/7037. Grave 8. — The skeleton rested on the surface of the soil, below about eighteen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l6" HPOS="1183" VPOS="1616" WIDTH="3379" HEIGHT="91" BASELINE="1183 1672 4562 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1672 1183 1707 4562 1707 4562 1672 4562 1616 1183 1616 1183 1672"/>
+                        </Shape>
+                        <String CONTENT="inches of rock-slide material. The neck-bones were west, and there was no skull. The legs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l7" HPOS="1179" VPOS="1715" WIDTH="3383" HEIGHT="91" BASELINE="1179 1767 4562 1767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4536 1715 1179 1715 1179 1767 1179 1806 4557 1806 4562 1767 4557 1754 4536 1715"/>
+                        </Shape>
+                        <String CONTENT="were flexed. The left arm as far as the elbow extended along the side, the fore-arm then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l8" HPOS="1170" VPOS="1806" WIDTH="3392" HEIGHT="96" BASELINE="1175 1867 4562 1858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 1867 1175 1902 4557 1893 4562 1858 4549 1806 1170 1811 1175 1867"/>
+                        </Shape>
+                        <String CONTENT="crossed to the pelvis. An ornamented implement made of antler lay diagonally across the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l9" HPOS="1170" VPOS="1902" WIDTH="3387" HEIGHT="99" BASELINE="1175 1962 4557 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 1962 1175 2001 4553 1993 4557 1954 4544 1902 1170 1906 1175 1962"/>
+                        </Shape>
+                        <String CONTENT="breast, with the point towards the left wrist, and the butt towards the right elbow. Two elk-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l10" HPOS="1170" VPOS="1997" WIDTH="2412" HEIGHT="100" BASELINE="1175 2054 3582 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 2054 1170 2084 3573 2097 3582 2067 3577 2010 1175 1997 1175 2054"/>
+                        </Shape>
+                        <String CONTENT="tooth pendants were found near the neck. (See Figs. 360 b, 378.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l11" HPOS="1014" VPOS="2123" WIDTH="3548" HEIGHT="113" BASELINE="1019 2210 4562 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2210 1019 2236 4557 2223 4562 2188 4553 2132 1726 2123 1721 2123 1717 2123 1647 2145 1066 2127 1062 2127 1058 2127 1014 2145 1019 2210"/>
+                        </Shape>
+                        <String CONTENT="99/2610, 16/7038, 16/7039, 16/7052, 16/7053. Grave 9. — The skeleton rested on the surface of the soil, and was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l12" HPOS="1175" VPOS="2231" WIDTH="3382" HEIGHT="96" BASELINE="1179 2292 4557 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4536 2231 1175 2236 1179 2292 1179 2327 4557 2318 4557 2283 4549 2249 4536 2231"/>
+                        </Shape>
+                        <String CONTENT="covered to a depth of about one foot by rock-slide material. Above the skeleton were found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l13" HPOS="1170" VPOS="2327" WIDTH="3379" HEIGHT="104" BASELINE="1175 2387 4549 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 2387 1170 2418 4540 2431 4549 2396 4544 2335 1175 2327 1175 2387"/>
+                        </Shape>
+                        <String CONTENT="pieces of birch-bark, the bones of a dog colored with red ochre, a chipped point of glassy basalt,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l14" HPOS="1175" VPOS="2422" WIDTH="3378" HEIGHT="100" BASELINE="1179 2483 4553 2491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2483 1175 2513 4544 2522 4553 2491 4549 2431 1179 2422 1179 2483"/>
+                        </Shape>
+                        <String CONTENT="and pieces of charcoal. The body rested on its back, with the hands to the shoulders, and legs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l15" HPOS="1170" VPOS="2522" WIDTH="3374" HEIGHT="99" BASELINE="1175 2578 4544 2587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 2578 1170 2613 4536 2621 4544 2587 4540 2530 1175 2522 1175 2578"/>
+                        </Shape>
+                        <String CONTENT="flexed in such a manner that the knees projected upward, the head turned towards the east."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l16" HPOS="1175" VPOS="2617" WIDTH="3374" HEIGHT="100" BASELINE="1179 2678 4549 2686" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2678 1175 2708 4540 2717 4549 2686 4544 2626 1179 2617 1179 2678"/>
+                        </Shape>
+                        <String CONTENT="At the side, extending from the femur to the skull, were fragments of a much-decayed wooden"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l17" HPOS="1170" VPOS="2717" WIDTH="3379" HEIGHT="95" BASELINE="1175 2773 4549 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 2773 1170 2803 4540 2812 4549 2782 4544 2725 1175 2717 1175 2773"/>
+                        </Shape>
+                        <String CONTENT="bow. It was of very hard, close-grained wood, and was elliptical, tending towards lozenge-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l18" HPOS="1170" VPOS="2812" WIDTH="3379" HEIGHT="104" BASELINE="1175 2868 4549 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 2868 1170 2903 4540 2916 4549 2881 4544 2825 1175 2812 1175 2868"/>
+                        </Shape>
+                        <String CONTENT="shape, in cross-section. The surface was very smooth, and one side was ornamented with little"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l19" HPOS="1170" VPOS="2916" WIDTH="3379" HEIGHT="95" BASELINE="1175 2977 4549 2968" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 2977 1175 3011 4544 3003 4549 2968 4536 2916 1170 2920 1175 2977"/>
+                        </Shape>
+                        <String CONTENT="cuneiform incisions arranged like the marks on birch-bark. A celt of green nephrite, with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l20" HPOS="1175" VPOS="3007" WIDTH="3374" HEIGHT="108" BASELINE="1175 3072 4549 3072" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 3072 1175 3115 4549 3115 4549 3072 4549 3020 1175 3007 1175 3072"/>
+                        </Shape>
+                        <String CONTENT="long grooved side down, and the square blade toward the feet, lay with the bow, and parallel"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l21" HPOS="1175" VPOS="3115" WIDTH="3374" HEIGHT="96" BASELINE="1175 3172 4549 3172" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 3172 1175 3211 4549 3211 4549 3172 4549 3115 1175 3115 1175 3172"/>
+                        </Shape>
+                        <String CONTENT="to it. A shorter celt with one broken corner lay with this, having its square blade towards the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l22" HPOS="1170" VPOS="3202" WIDTH="2763" HEIGHT="113" BASELINE="1175 3258 3933 3280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 3258 1170 3293 1188 3310 1188 3315 1192 3315 1196 3315 1201 3315 3929 3310 3933 3280 3929 3219 1175 3202 1175 3258"/>
+                        </Shape>
+                        <String CONTENT="feet. Its grooved side was down and bevelled side up. (See Fig. 349, a, c.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l23" HPOS="2359" VPOS="3496" WIDTH="828" HEIGHT="109" BASELINE="2359 3570 3187 3570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2359 3570 2359 3605 3187 3605 3187 3570 3187 3496 2359 3496 2359 3570"/>
+                        </Shape>
+                        <String CONTENT="APPENDIX II."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l24" HPOS="1019" VPOS="3678" WIDTH="3499" HEIGHT="122" BASELINE="1023 3752 4518 3765" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4492 3704 4449 3704 4406 3700 4362 3700 4319 3700 4276 3696 4232 3696 4189 3691 4145 3691 4102 3691 4085 3687 1357 3678 1327 3683 1283 3683 1240 3683 1196 3683 1153 3687 1110 3687 1066 3687 1023 3687 1023 3752 1019 3787 4510 3800 4518 3765 4514 3704 4492 3704"/>
+                        </Shape>
+                        <String CONTENT="ADDITIONAL INFORMATION REGARDING SPECIMENS FIGURED IN PART III."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l25" HPOS="1192" VPOS="3873" WIDTH="3352" HEIGHT="109" BASELINE="1196 3934 4544 3947" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3934 1192 3969 4536 3982 4544 3947 4544 3886 1196 3873 1196 3934"/>
+                        </Shape>
+                        <String CONTENT="The following additional information regarding specimens figured in Part III of this volume"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l26" HPOS="993" VPOS="3973" WIDTH="3547" HEIGHT="104" BASELINE="997 4029 4540 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="997 4029 993 4064 4531 4077 4540 4042 4536 3986 997 3973 997 4029"/>
+                        </Shape>
+                        <String CONTENT="was secured at Spences Bridge and in Nicola Valley during 1899, from Baptiste, an old Indian shaman"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l27" HPOS="993" VPOS="4064" WIDTH="3547" HEIGHT="113" BASELINE="997 4125 4540 4142" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="997 4125 993 4160 4531 4177 4540 4142 4536 4081 997 4064 997 4125"/>
+                        </Shape>
+                        <String CONTENT="living in the valley; Michel, an intelligent old Indian of Lytton; Salictᴇ, chief at Nicola Lake; and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l28" HPOS="993" VPOS="4168" WIDTH="3543" HEIGHT="109" BASELINE="997 4225 4536 4246" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="997 4225 993 4255 4527 4277 4536 4246 4536 4190 997 4168 997 4225"/>
+                        </Shape>
+                        <String CONTENT="the brothers of the last named, James Michel Tcilaxitca and Charlie Tcilaxitca. When Baptiste and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l29" HPOS="993" VPOS="4259" WIDTH="3022" HEIGHT="113" BASELINE="997 4324 4015 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="997 4324 993 4355 4007 4372 4015 4342 4015 4281 997 4259 997 4324"/>
+                        </Shape>
+                        <String CONTENT="Michel were children, objects of white manufacture were rarely if ever seen by them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l30" HPOS="1192" VPOS="4398" WIDTH="3344" HEIGHT="100" BASELINE="1196 4459 4536 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4459 1192 4485 4527 4498 4536 4472 4531 4411 1196 4398 1196 4459"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1. This Baptiste considered to represent an unfinished pipe. The theory seems plausi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l31" HPOS="984" VPOS="4493" WIDTH="3547" HEIGHT="109" BASELINE="988 4550 4531 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="988 4550 984 4584 4523 4602 4531 4567 4531 4511 988 4493 988 4550"/>
+                        </Shape>
+                        <String CONTENT="ble, although the pipe would have been very small. Michel of Lytton thought it represented a small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l32" HPOS="984" VPOS="4589" WIDTH="3547" HEIGHT="112" BASELINE="988 4645 4531 4667" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="988 4645 984 4680 4523 4701 4531 4667 4527 4602 988 4589 988 4645"/>
+                        </Shape>
+                        <String CONTENT="hammer, to be hafted in a little handle and used by a slave or servant to crush food for a rich and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l33" HPOS="984" VPOS="4688" WIDTH="3547" HEIGHT="104" BASELINE="988 4745 4531 4758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="988 4745 984 4779 4523 4792 4531 4758 4531 4701 988 4688 988 4745"/>
+                        </Shape>
+                        <String CONTENT="toothless old person, the food being put between two pieces of skin or fabric, which accounts for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l34" HPOS="980" VPOS="4784" WIDTH="1678" HEIGHT="104" BASELINE="984 4844 2658 4857" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="984 4844 980 4875 2649 4888 2658 4857 2658 4797 984 4784 984 4844"/>
+                        </Shape>
+                        <String CONTENT="the absence of a bruised surface on the object."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l35" HPOS="1179" VPOS="4918" WIDTH="3357" HEIGHT="104" BASELINE="1183 4979 4536 4992" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4979 1179 5009 4527 5022 4536 4992 4531 4931 1183 4918 1183 4979"/>
+                        </Shape>
+                        <String CONTENT="Fig. 20. Baptiste thought that this represented a beaver-spear, and that a string was tied"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l36" HPOS="975" VPOS="5013" WIDTH="3556" HEIGHT="109" BASELINE="980 5070 4531 5087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="980 5070 975 5104 4523 5122 4531 5087 4527 5031 980 5013 980 5070"/>
+                        </Shape>
+                        <String CONTENT="through the perforation in the base, so that the point might not pull out of the handle and allow the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l37" HPOS="980" VPOS="5109" WIDTH="2680" HEIGHT="108" BASELINE="984 5169 3660 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="984 5169 980 5200 3651 5217 3660 5187 3655 5126 984 5109 984 5169"/>
+                        </Shape>
+                        <String CONTENT="animal to escape with it. This opinion was also held by Michel of Lytton."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l38" HPOS="1179" VPOS="5243" WIDTH="3352" HEIGHT="104" BASELINE="1183 5304 4531 5317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5304 1179 5334 4523 5347 4531 5317 4527 5256 1183 5243 1183 5304"/>
+                        </Shape>
+                        <String CONTENT="Fig. 38. According to Baptiste, this represents an anvil upon which to crush food in mouthful"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l39" HPOS="975" VPOS="5325" WIDTH="3552" HEIGHT="126" BASELINE="980 5399 4527 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="980 5399 975 5434 4518 5451 4527 5416 4527 5356 980 5325 980 5399"/>
+                        </Shape>
+                        <String CONTENT="quantities for rich, toothless old persons when travelling, larger anvils being used when in camp (see"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l40" HPOS="980" VPOS="5434" WIDTH="628" HEIGHT="108" BASELINE="984 5494 1608 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="984 5494 980 5525 1600 5542 1608 5512 1604 5451 984 5434 984 5494"/>
+                        </Shape>
+                        <String CONTENT="Part III, p. 139)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l41" HPOS="1175" VPOS="5568" WIDTH="3352" HEIGHT="104" BASELINE="1179 5637 4527 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5637 1175 5668 4518 5672 4527 5642 4523 5581 1179 5568 1179 5637"/>
+                        </Shape>
+                        <String CONTENT="Fig. 39. This is thought by Baptiste to represent a stone that, when covered with skin, was used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l42" HPOS="967" VPOS="5668" WIDTH="3556" HEIGHT="104" BASELINE="971 5728 4523 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="971 5728 967 5759 4514 5772 4523 5741 4523 5681 971 5668 971 5728"/>
+                        </Shape>
+                        <String CONTENT="as a ball in the game described on p. 279 of Part IV. Mr. Teit approved this opinion, but Michel"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l43" HPOS="971" VPOS="5759" WIDTH="3539" HEIGHT="117" BASELINE="975 5819 4510 5841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 5819 971 5854 4501 5876 4510 5841 4510 5780 975 5759 975 5819"/>
+                        </Shape>
+                        <String CONTENT="of Lytton believed it to have been covered with skin and used as a club-head (see Part IV, p. 264)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l44" HPOS="975" VPOS="5858" WIDTH="3543" HEIGHT="109" BASELINE="980 5923 4518 5936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="980 5923 975 5954 4510 5967 4518 5936 4514 5876 980 5858 980 5923"/>
+                        </Shape>
+                        <String CONTENT="It is hardly probable that specimens like the one shown in Fig. 247, which are not nearly so"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l45" HPOS="971" VPOS="5958" WIDTH="2962" HEIGHT="108" BASELINE="975 6019 3933 6036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 6019 971 6049 3924 6066 3933 6036 3929 5975 975 5958 975 6019"/>
+                        </Shape>
+                        <String CONTENT="spherical even as the one illustrated in Fig. 39, should have been used in the game."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l46" HPOS="1170" VPOS="6088" WIDTH="3353" HEIGHT="108" BASELINE="1175 6153 4523 6166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 6153 1170 6183 4514 6196 4523 6166 4523 6105 1175 6088 1175 6153"/>
+                        </Shape>
+                        <String CONTENT="Fig. 49 illustrates a specimen which Baptiste and Mr. Teit agree was undoubtedly used for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-044_l47" HPOS="975" VPOS="6162" WIDTH="3552" HEIGHT="143" BASELINE="980 6248 4527 6266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="980 6248 975 6287 4518 6305 4527 6266 4523 6209 4241 6205 4210 6179 4206 6179 4202 6179 4197 6179 4193 6179 4098 6205 3911 6183 3907 6183 3903 6183 3838 6205 3759 6183 3755 6183 3751 6183 3404 6201 3304 6175 3300 6175 3295 6175 3291 6175 3183 6201 2658 6201 2610 6175 2606 6175 2602 6175 2484 6201 1877 6201 1843 6170 1838 6170 1834 6170 1830 6170 1825 6170 1756 6192 1665 6170 1660 6170 1656 6170 1652 6170 1647 6170 1617 6196 1157 6196 980 6162 980 6248"/>
+                        </Shape>
+                        <String CONTENT="such purposes as chipping arrow-points, carving wood, and cutting out steatite pipes. They were"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

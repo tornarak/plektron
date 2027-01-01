@@ -1,0 +1,249 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "59"
+    },
+    "2": {
+      "text": "look in another direction. Now they had finished eating. Then Toāˊlaʟʼit",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "second": {
+        "93": {
+          "read": "Toāˊlaʟʼit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "showed the young man the place where he was to lie down. He told him"
+    },
+    "4": {
+      "text": "to go to sleep quickly, because he himself was very tired too. He said to"
+    },
+    "5": {
+      "text": "him, “Do not trouble to arrange your bed. You are too tired.” Then he"
+    },
+    "6": {
+      "text": "led his two dogs to his own bed, and tied them to a post. His dogs were"
+    },
+    "7": {
+      "text": "wolves. He tied one to each side. Now Toāˊlaʟʼit lay down, and soon he",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "second": {
+        "61": {
+          "read": "Toāˊlaʟʼit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "shouted, “Ee!” As soon as he had done so, the young man answered in"
+    },
+    "9": {
+      "text": "the same manner. After a while, Toāˊlaʟʼit uttered the same cry, and the",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC"
+    },
+    "10": {
+      "text": "young man replied. When it was almost daybreak, the young man heard"
+    },
+    "11": {
+      "text": "Toāˊlaʟʼit snoring. He shouted, “Ee!” three times, but Toāˊlaʟʼit did not",
+      "native": "Toāˊlaʟʼit Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC"
+    },
+    "12": {
+      "text": "reply. Then the woman whispered to him, “Arise! Take his staff and point"
+    },
+    "13": {
+      "text": "it at him.” The young man did as he was bidden. As soon as he pointed the"
+    },
+    "14": {
+      "text": "staff towards Toāˊlaʟʼit, the latter died. The woman ordered the young man",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "second": {
+        "26": {
+          "read": "Toāˊlaʟʼit,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "to free the dogs. As soon as he had untied them, they bit off the head of"
+    },
+    "16": {
+      "text": "their former master. The young man had vanquished him."
+    },
+    "17": {
+      "text": "Next to Toāˊlaʟʼit’s house there was a deep precipice. The woman said",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "second": {
+        "20": {
+          "read": "Toāˊlaʟʼit’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "to the young man, “Throw Toāˊlaʟʼit’s body down this precipice.” While",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "second": {
+        "44": {
+          "read": "Toāˊlaʟʼit’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "he was doing so, he looked down and saw his lost brothers lying in the abyss."
+    },
+    "20": {
+      "text": "If the youngest one had not touched the woman, he would have died too."
+    },
+    "21": {
+      "text": "Then the woman said, “Now your name is Toāˊlaʟʼit, and these dogs shall",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "second": {
+        "62": {
+          "read": "Toāˊlaʟʼit,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "be your dogs, and this staff shall be your staff, and this quiver shall be your"
+    },
+    "23": {
+      "text": "quiver.” And when it grew day the woman said to him, “Ascend the moun-"
+    },
+    "24": {
+      "text": "tain and sit down there. When you see a goat, shoot it with one of your"
+    },
+    "25": {
+      "text": "four arrows. If your aim should not be true, your arrows will turn and hit"
+    },
+    "26": {
+      "text": "it, anyway. When you go hunting on the mountains and do not see any goats,"
+    },
+    "27": {
+      "text": "take your staff and point, and for each time you point you will have a goat."
+    },
+    "28": {
+      "text": "And take my dead husband’s hat and his blanket and his belt. You must"
+    },
+    "29": {
+      "text": "not carry the goats on your back. Carry them at your belt, one on each side."
+    },
+    "30": {
+      "text": "You will be able to carry them be they never so heavy.” On the following"
+    },
+    "31": {
+      "text": "day the man started. He killed a large goat and hung it on his belt. Soon"
+    },
+    "32": {
+      "text": "he returned home. Then the woman said, “Now you are just like Toāˊlaʟʼit.",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC"
+    },
+    "33": {
+      "text": "You must sleep with me for four nights, and four nights leave me alone.”"
+    },
+    "34": {
+      "text": "And she said, “If you see any one who wants to have goats, and feels"
+    },
+    "35": {
+      "text": "very unhappy, you shall help him. You shall meet him, and he will find"
+    },
+    "36": {
+      "text": "many goats.”"
+    },
+    "37": {
+      "text": "TRADITION OF ALQLAˊXL.",
+      "native": "ALQLAˊXL",
+      "resolved": "A = U+0041 | ˊ = U+02CA",
+      "as_printed": {
+        "ALQLAˊXL": "small capitals heading: A L Q L A ˊ X L"
+      },
+      "second": {
+        "77": {
+          "read": "AʟQʟᴀˊxʟ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "79": {
+          "read": "AʟQʟᴀˊxʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "Isyūˊyōt, Xēmxēˊmtᴇnᴇm, Snuxnaʟaˊls, and their sister Nuqaiˊtsta, were",
+      "native": "Isyūˊyōt Xēmxēˊmtᴇnᴇm Snuxnaʟaˊls Nuqaiˊtsta",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304 | ᴇ = U+1D07 | ʟ = U+029F",
+      "as_printed": {
+        "Snuxnaʟaˊls": "scan prints Snuxnaʟaˊls (single ʟ, no l before a)"
+      },
+      "second": {
+        "42": {
+          "read": "Snuxnaʟaˊls,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "23": {
+          "read": "Xēmxēˊmtᴇnᴇm,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Nuqaiˊtsta, were",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "sent down to the mountain Sqtsʟ. Xēmxēˊmtᴇnᴇm had a son who was",
+      "native": "Sqtsʟ Xēmxēˊmtᴇnᴇm",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "62": {
+          "read": "Xēmxēˊmtᴇnᴇm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "called Aʟtsīˊax. Their house was called Nuqoaxōˊts wa tk˙laˊnats. That",
+      "native": "Aʟtsīˊax Nuqoaxōˊts wa tk˙laˊnats",
+      "resolved": "ʟ = U+029F | ī = i+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9",
+      "meaning": {
+        "Nuqoaxōˊts wa tk˙laˊnats": "the raven box"
+      },
+      "second": {
+        "16": {
+          "read": "Aʟtsīˊax.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "Nuqoaxōˊts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "tk˙laˊnats.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "means “the raven box.” The posts inside the house represent men. The"
+    }
+  }
+}

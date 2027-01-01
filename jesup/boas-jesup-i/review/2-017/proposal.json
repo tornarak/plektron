@@ -1,0 +1,320 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "37"
+    },
+    "2": {
+      "text": "have to put the firewood. This opening is called K˙awaˊumsta, that is,",
+      "native": "K˙awaˊumsta",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA",
+      "meaning": {
+        "K˙awaˊumsta": "mouth kept open by means of a wedge"
+      },
+      "as_printed": {
+        "K˙awaˊumsta": "slanted stress stroke ˊ, not curled ʼ"
+      },
+      "second": {
+        "78": {
+          "read": "K˙awaˊumsta,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "“mouth kept open by means of a wedge.” Masmasalāˊnix spoke: “The",
+      "native": "Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "4": {
+      "text": "sky shall not burst again. This wedge shall keep its mouth open.” The"
+    },
+    "5": {
+      "text": "following kūˊsiut song refers to these deities: —",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA"
+    },
+    "6": {
+      "text": "Aiˊmats tā mnatsaiˊ tūsxts ti sōˊnx˙tsg˙i tʼaix˙.",
+      "native": "Aiˊmats tā mnatsaiˊ tūsxts ti sōˊnx˙tsg˙i tʼaix˙",
+      "resolved": "ˊ = U+02CA | ā = a+U+0304 | ū = u+U+0304 | ō = o+U+0304 | ˙ = U+02D9 | ʼ = U+02BC",
+      "doubt": {
+        "tūsxts": "tŭsxts (breve, not macron)"
+      },
+      "as_printed": {
+        "tʼaix˙.": "full stop printed after the dot"
+      },
+      "second": {
+        "92": {
+          "read": "tʼaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "tūsxts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "sōˊnx˙tsg˙i tʼaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "19": {
+          "read": "Aiˊmats tā mnatsaiˊ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Aiêʟx tā mnatsaiˊ ōʟ ti Sʼaʟwalōˊsᴇms ti Sōnx˙ tʼaix˙.",
+      "native": "Aiêʟx tā mnatsaiˊ ōʟ ti Sʼaʟwalōˊsᴇms ti Sōnx˙ tʼaix˙",
+      "resolved": "ê = e+U+0302 | ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ʼ = U+02BC | ᴇ = U+1D07 | ˙ = U+02D9",
+      "as_printed": {
+        "tʼaix˙.": "full stop printed after the dot"
+      },
+      "second": {
+        "93": {
+          "read": "tʼaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "35": {
+          "read": "ōʟ ti",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "ti Sōnx˙ tʼaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "5": {
+          "read": "Aiêʟx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "56": {
+          "read": "Sʼaʟwalōˊsᴇms",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Sk˙a yaˊlx˙tux ti sîˊlxnō tā mnatsaiˊ.",
+      "native": "Sk˙a yaˊlx˙tux ti sîˊlxnō tā mnatsaiˊ",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA | î = i+U+0302 | ō = o+U+0304 | ā = a+U+0304",
+      "second": {
+        "56": {
+          "read": "sîˊlxnō",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "18": {
+          "read": "Sk˙a yaˊlx˙tux",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Sk˙a anōg˙a wa ᴇxᴇmēˊx ti K˙awaˊumstask˙ ti Sōnx˙ tʼaix˙ tā mnatsaiˊ.",
+      "native": "Sk˙a anōg˙a wa ᴇxᴇmēˊx ti K˙awaˊumstask˙ ti Sōnx˙ tʼaix˙ tā mnatsaiˊ",
+      "resolved": "˙ = U+02D9 | ō = o+U+0304 | ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ā = a+U+0304",
+      "second": {
+        "11": {
+          "read": "anōg˙a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "K˙awaˊumstask˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "72": {
+          "read": "ti Sōnx˙ tʼaix˙ tā",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "3": {
+          "read": "Sk˙a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "24": {
+          "read": "wa ᴇxᴇmēˊx ti",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "(“My child perished like the sky when it broke."
+    },
+    "11": {
+      "text": "Go to Sʼaʟwalōˊsᴇm of the sky, my child!",
+      "native": "Sʼaʟwalōˊsᴇm",
+      "resolved": "ʼ = U+02BC | ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "30": {
+          "read": "Sʼaʟwalōˊsᴇm of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "Gladden my heart, my child!"
+    },
+    "13": {
+      "text": "Sit down in the mouth of the sky, my child!”)"
+    },
+    "14": {
+      "text": "Our world is called Aʼnēkôˊôʟ or Qᴇnk˙îˊlst, that is, “the land below.”",
+      "native": "Aʼnēkôˊôʟ Qᴇnk˙îˊlst",
+      "resolved": "ʼ = U+02BC | ē = e+U+0304 | ô = o+U+0302 | ˊ = U+02CA | ʟ = U+029F | ᴇ = U+1D07 | ˙ = U+02D9 | î = i+U+0302",
+      "meaning": {
+        "Aʼnēkôˊôʟ": "the land below",
+        "Qᴇnk˙îˊlst": "the land below"
+      },
+      "as_printed": {
+        "Qᴇnk˙îˊlst": "stress printed after î, not after ᴇ as on 2-031"
+      },
+      "second": {
+        "53": {
+          "read": "Qᴇnk˙ìˊlst,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "34": {
+          "read": "Aʼnēkôˊôʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "54": {
+          "read": "Qᴇnk˙ìˊlst,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "It is an island swimming in the boundless ocean. In the far east a giant is"
+    },
+    "16": {
+      "text": "sitting with legs apart, who is called Aʟēp!ālaxtnaix˙. He holds a long",
+      "native": "Aʟēp!ālaxtnaix˙",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ā = a+U+0304 | ˙ = U+02D9",
+      "second": {
+        "66": {
+          "read": "Aʟēp!ālaxtnaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "stone bar in his outstretched hands. The earth is fastened to this stone bar"
+    },
+    "18": {
+      "text": "by means of two stone ropes. Sometimes he gets tired, and moves his"
+    },
+    "19": {
+      "text": "hands to take better hold of the stone bar. Then we have an earthquake;"
+    },
+    "20": {
+      "text": "and the Bella Coola say, “Snēnikᵘpstak˙îmtōʟs,” that is, “he takes hold",
+      "native": "Snēnikᵘpstak˙îmtōʟs",
+      "resolved": "ē = e+U+0304 | ᵘ = U+1D58 | ˙ = U+02D9 | î = i+U+0302 | ō = o+U+0304 | ʟ = U+029F",
+      "meaning": {
+        "Snēnikᵘpstak˙îmtōʟs": "he takes hold of our world"
+      },
+      "second": {
+        "51": {
+          "read": "“Snēnikᵘpstak˙îmtōʟs,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "of our world.” When he moves our earth westward, we have epidemics."
+    },
+    "22": {
+      "text": "When he moves it eastward, all sickness disappears."
+    },
+    "23": {
+      "text": "In the ocean lives a being called Sêʟsâts, who twice every day swal-",
+      "native": "Sêʟsâts",
+      "resolved": "ê = e+U+0302 | ʟ = U+029F | â = a+U+0302",
+      "second": {
+        "56": {
+          "read": "Sêʟsâts,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "lows the water of the sea and gives it forth again. This is the cause of the"
+    },
+    "25": {
+      "text": "tides. A mask representing this being appears in the kūˊsiut ceremonial.",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA"
+    },
+    "26": {
+      "text": "He is represented as a human being, the face of which is painted with"
+    },
+    "27": {
+      "text": "white stripes, which symbolize the various levels of the sea."
+    },
+    "28": {
+      "text": "The world below us is the country of the ghosts (kōʟkᵘʟōlᴇˊmx˙). It",
+      "native": "kōʟkᵘʟōlᴇˊmx˙",
+      "resolved": "ō = o+U+0304 | ʟ = U+029F | ᵘ = U+1D58 | ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "kōʟkᵘʟōlᴇˊmx˙": "the country of the ghosts"
+      },
+      "second": {
+        "83": {
+          "read": "(kōʟkᵘʟōlᴇˊmx˙).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "is called Asiutāˊnᴇm. Descriptions of the ghosts’ country are principally",
+      "native": "Asiutāˊnᴇm",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "21": {
+          "read": "Asiutāˊnᴇm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "obtained from shamans who believe they have visited that country during a"
+    },
+    "31": {
+      "text": "trance. According to the statement of an old woman who believed that as"
+    },
+    "32": {
+      "text": "a little girl she had visited the country of the ghosts during a trance, the"
+    },
+    "33": {
+      "text": "entrance to the country of the ghosts is through a hole situated in each"
+    },
+    "34": {
+      "text": "house, between the doorway and the fireplace. The country of the ghosts"
+    },
+    "35": {
+      "text": "stretches along the sandy banks of a large river. There is a hill behind"
+    },
+    "36": {
+      "text": "their village, the base of which is covered with sharp stones. When it is"
+    },
+    "37": {
+      "text": "summer here, it is winter there. When it is night here, it is day there."
+    },
+    "38": {
+      "text": "The ghosts do not walk on their feet, but on their heads. Their language"
+    },
+    "39": {
+      "text": "is different from the one spoken on earth. The souls, on reaching the lower"
+    },
+    "40": {
+      "text": "world, receive new names. The village of the ghosts is said to be sur-"
+    },
+    "41": {
+      "text": "rounded by a fence. They have a dancing-house, in which they perform"
+    }
+  }
+}

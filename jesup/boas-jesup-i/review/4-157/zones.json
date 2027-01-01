@@ -1,0 +1,10 @@
+{"ref": "4-157",
+ "reviewed": {"file": "mz/zones/jesup-i-4-157.xml", "bands_sha256": "429f842b87884bcaf63a746063ec2f0764cf22caf92dbfc8f7e1bca345b461e5",
+              "lines_sha256": "a9d20a89216b52a811be270b66990a36b34d4515a60e2e88e4020bdde786f73a"},
+ "bands": 4,
+ "edits": [
+   {"op": "split", "line": 21, "label": "MainZone-P", "why": "line 21 starts at hpos 1066 against the body margin at 862 (~204 px indent): a new paragraph opens, so band 4 splits here."},
+   {"op": "split", "line": 31, "label": "MainZone-P", "why": "line 31 starts at hpos 1057 against the body margin at 862 (~195 px indent): a new paragraph opens, so band 4 splits here."}
+ ],
+ "notes": [],
+ "questions": []}

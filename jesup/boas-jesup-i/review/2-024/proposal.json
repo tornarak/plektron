@@ -1,0 +1,218 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "44"
+  },
+  "1": {
+   "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+  },
+  "2": {
+   "text": "He walked on, and after a while he noticed a man sitting at a distance."
+  },
+  "3": {
+   "text": "Then he hid the switch under his arm. When he came near, he saw that"
+  },
+  "4": {
+   "text": "the man wore a large green nose-ring. He hit it with his switch, and threw"
+  },
+  "5": {
+   "text": "it to the right-hand side. Then the man said, “You have attained me as",
+   "second": {
+    "68": {
+     "read": "“You",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "your supernatural helper. Your name shall be Sʼaˊtᴇma [from ‘aˊtema,’",
+   "native": "Sʼaˊtᴇma aˊtema",
+   "resolved": "ʼ = U+02BC | ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "aˊtema": "dead"
+   },
+   "breakdown": {
+    "Sʼaˊtᴇma": "from ‘aˊtema’"
+   },
+   "second": {
+    "93": {
+     "read": "‘aˊtema,’",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "71": {
+     "read": "S’aˊtᴇma",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "‘dead’]. Many people have seen me, but nobody has done what you did.",
+   "second": {
+    "6": {
+     "read": "‘dead’].",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "If you had not struck my nose-ornament, you would have died on seeing me."
+  },
+  "9": {
+   "text": "You shall have the power to heal the sick by the touch of your hands."
+  },
+  "10": {
+   "text": "Whenever a person dies and is put into a box, after the box has been placed"
+  },
+  "11": {
+   "text": "in the burial-ground, go there. You will find me sitting on the coffin. If then"
+  },
+  "12": {
+   "text": "you knock the nose-ring from out of my nose, I shall leave, and the dead"
+  },
+  "13": {
+   "text": "will revive. He will break the box, and will arise.”"
+  },
+  "14": {
+   "text": "Then the young man felt very glad. He returned to the village, and"
+  },
+  "15": {
+   "text": "by following the instructions of the spirit he resuscitated the dead. He was"
+  },
+  "16": {
+   "text": "given many blankets, and the men whom he had resuscitated gave him their"
+  },
+  "17": {
+   "text": "daughters in marriage."
+  },
+  "18": {
+   "text": "Other shamans are initiated by ʟʼētsāˊaplēʟāna. The same man who",
+   "native": "ʟʼētsāˊaplēʟāna",
+   "resolved": "ʟ = U+029F | ʼ = U+02BC | ē = e+U+0304 | ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "61": {
+     "read": "ʟ’ētsāˊaplēʟāna.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "gave me the record of his supposed visit to the country of the ghosts"
+  },
+  "20": {
+   "text": "(see p. 38) told me that at another time he saw ʟʼētsāˊaplēʟāna flying in the",
+   "native": "ʟʼētsāˊaplēʟāna",
+   "resolved": "ʟ = U+029F | ʼ = U+02BC | ē = e+U+0304 | ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "72": {
+     "read": "ʟ’ētsāˊaplēʟāna",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "air outside of his house. She wore a ring of red cedar-bark around her"
+  },
+  "22": {
+   "text": "neck. She was turning round all the time. Songs were coming from all"
+  },
+  "23": {
+   "text": "parts of her body. Although she did not open her mouth, it sounded as"
+  },
+  "24": {
+   "text": "though a great many people were singing. She gave him a song, or, as the"
+  },
+  "25": {
+   "text": "narrator expressed it, “she threw a song into his body.” At that time he"
+  },
+  "26": {
+   "text": "was sick, suffering from a wound in his leg inflicted by an axe. He said"
+  },
+  "27": {
+   "text": "four days after meeting the spirit he was able to walk, and since that time"
+  },
+  "28": {
+   "text": "she has assisted him in curing diseases."
+  },
+  "29": {
+   "text": "The sīˊsiuʟ is another helper of the shaman, and the means of curing",
+   "native": "sīˊsiuʟ",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+   "second": {
+    "11": {
+     "read": "sīˊsiuʟ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "disease (see p. 28). It appears that it obtains its supernatural power from"
+  },
+  "31": {
+   "text": "the fact that it lives in the water in which the supreme deity washes her"
+  },
+  "32": {
+   "text": "face. When a person sees a sīˊsiuʟ, he should throw sand on it, by which",
+   "native": "sīˊsiuʟ",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+   "second": {
+    "43": {
+     "read": "sīˊsiuʟ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "means he will be able to catch it. Its skin is so hard that it cannot be"
+  },
+  "34": {
+   "text": "pierced with a spear or knife. The person who catches it should not try"
+  },
+  "35": {
+   "text": "to cut it with his knife, but should stretch his hand backward, and thus he"
+  },
+  "36": {
+   "text": "will find the leaf of a holly, which is the only thing that can cut its skin."
+  },
+  "37": {
+   "text": "He should not touch the sīˊsiuʟ with his hands, but hold it with hemlock",
+   "native": "sīˊsiuʟ",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+   "second": {
+    "38": {
+     "read": "sīˊsiuʟ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "twigs. He should wrap it in white cedar-bark and tie it up in his blanket."
+  },
+  "39": {
+   "text": "If it is not thus tied up, it will disappear. It must not be taken into the"
+  },
+  "40": {
+   "text": "house, but should be placed in a small box and hidden under stones, or"
+  },
+  "41": {
+   "text": "buried in a hole under the root of a tree. It is a most potent means of"
+  },
+  "42": {
+   "text": "curing disease. Sick people will buy small pieces of the sīˊsiuʟ, for which",
+   "native": "sīˊsiuʟ",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+   "doubt": {
+    "sīˊsiuʟ": "the vowel and stress before siuʟ are broken; only a dot and a small arc are inked, so it may be sîˊsiuʟ or the vowel lost"
+   },
+   "second": {
+    "81": {
+     "read": "s□□siuʟ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

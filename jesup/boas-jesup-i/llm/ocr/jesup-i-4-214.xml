@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-214.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-214.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-214" HPOS="1334" VPOS="1096" WIDTH="3563" HEIGHT="5252"><TextLine ID="mz_4-214_l1" HPOS="1352" VPOS="1096" WIDTH="242" HEIGHT="134" BASELINE="1356 1191 1594 1183" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1482 1096 1469 1096 1352 1122 1356 1191 1356 1209 1451 1230 1456 1230 1594 1196 1594 1183 1590 1118 1512 1096 1482 1096"/>
+                        </Shape>
+                        <String CONTENT="372"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l2" HPOS="1776" VPOS="1109" WIDTH="2653" HEIGHT="108" BASELINE="1781 1183 4429 1191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4420 1187 4381 1113 1781 1109 1781 1183 1776 1209 4420 1217 4429 1191 4420 1178 4420 1187"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l3" HPOS="1343" VPOS="1352" WIDTH="3545" HEIGHT="125" BASELINE="1347 1417 4888 1425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4853 1360 4810 1360 4806 1356 1347 1352 1347 1417 1343 1447 3194 1477 3198 1477 4884 1456 4888 1425 4888 1365 4853 1360"/>
+                        </Shape>
+                        <String CONTENT="sexes. It is said that both these charms, if not properly prepared, sometimes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l4" HPOS="1347" VPOS="1469" WIDTH="3545" HEIGHT="108" BASELINE="1347 1542 4892 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 1542 1347 1577 4892 1577 4892 1542 4892 1482 1347 1469 1347 1542"/>
+                        </Shape>
+                        <String CONTENT="have the effect of making either the charmer or charmed crazy. The flowers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l5" HPOS="1352" VPOS="1590" WIDTH="3540" HEIGHT="104" BASELINE="1352 1655 4892 1655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 1655 1352 1694 4892 1694 4892 1655 4888 1590 1352 1590 1352 1655"/>
+                        </Shape>
+                        <String CONTENT="of Dodecatheon Jeffreyi Moore are used as a charm to obtain love or wealth, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l6" HPOS="1343" VPOS="1707" WIDTH="3541" HEIGHT="99" BASELINE="1347 1767 4884 1776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 1767 1343 1798 4875 1806 4884 1776 4879 1715 1347 1707 1347 1767"/>
+                        </Shape>
+                        <String CONTENT="to make other people give presents to the charmer. The heart of the fool-hen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l7" HPOS="1343" VPOS="1819" WIDTH="2787" HEIGHT="104" BASELINE="1347 1884 4130 1897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 1884 1343 1910 4121 1923 4130 1897 4125 1832 1347 1819 1347 1884"/>
+                        </Shape>
+                        <String CONTENT="was used as a charm by some men to gain the love of a woman."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l8" HPOS="1542" VPOS="1936" WIDTH="3355" HEIGHT="104" BASELINE="1547 2001 4897 2010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1547 2001 1542 2032 4888 2040 4897 2010 4892 1945 1547 1936 1547 2001"/>
+                        </Shape>
+                        <String CONTENT="After castrating a horse, the testicles are often placed on a tree or on a high"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l9" HPOS="1343" VPOS="2049" WIDTH="3545" HEIGHT="113" BASELINE="1343 2119 4888 2119" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 2119 1343 2162 4888 2162 4888 2119 4884 2049 1343 2049 1343 2119"/>
+                        </Shape>
+                        <String CONTENT="bowlder, to be out of the reach of dogs, for if touched by the latter, the horse would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l10" HPOS="1347" VPOS="2179" WIDTH="3541" HEIGHT="96" BASELINE="1347 2236 4888 2236" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 2236 1347 2275 4888 2275 4888 2236 4888 2179 1347 2179 1347 2236"/>
+                        </Shape>
+                        <String CONTENT="not be good. Sometimes the testicles are buried, so as to make the horse come"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l11" HPOS="1339" VPOS="2283" WIDTH="3120" HEIGHT="104" BASELINE="1343 2348 4459 2357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 2348 1339 2379 4450 2387 4459 2357 4455 2292 1343 2283 1343 2348"/>
+                        </Shape>
+                        <String CONTENT="back to the same place (his own country) if he should be lost or stolen."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l12" HPOS="1560" VPOS="2392" WIDTH="3332" HEIGHT="112" BASELINE="1560 2470 4892 2470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1560 2470 1560 2504 4892 2504 4892 2470 4892 2409 1560 2392 1560 2470"/>
+                        </Shape>
+                        <String CONTENT="To bring back the luck of tables and utensils contaminated by unclean"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l13" HPOS="1334" VPOS="2517" WIDTH="3307" HEIGHT="104" BASELINE="1339 2582 4641 2591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2582 1334 2617 4632 2621 4641 2591 4637 2526 1339 2517 1339 2582"/>
+                        </Shape>
+                        <String CONTENT="persons, Astragalus Purshii Dougl. and Rosa gymnocarpa Nutt. were used."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l14" HPOS="1542" VPOS="2643" WIDTH="3350" HEIGHT="95" BASELINE="1542 2704 4892 2704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1542 2704 1542 2738 4892 2738 4892 2704 4892 2643 1542 2643 1542 2704"/>
+                        </Shape>
+                        <String CONTENT="CURRENT BELIEFS. — The following are beliefs regarding dreams: — When a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l15" HPOS="1343" VPOS="2751" WIDTH="3549" HEIGHT="109" BASELINE="1343 2821 4892 2821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 2821 1343 2860 4892 2851 4892 2821 4888 2751 1343 2756 1343 2821"/>
+                        </Shape>
+                        <String CONTENT="person dreams, his soul leaves the body, and walks around the earth. The soul"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l16" HPOS="1339" VPOS="2864" WIDTH="3549" HEIGHT="117" BASELINE="1343 2925 4888 2938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 2925 1339 2955 1555 2981 1560 2981 4884 2977 4888 2938 4884 2877 1343 2864 1343 2925"/>
+                        </Shape>
+                        <String CONTENT="of a person who has the nightmare is nearing the beginning of the trail leading"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l17" HPOS="1339" VPOS="2981" WIDTH="3545" HEIGHT="117" BASELINE="1343 3042 4884 3050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3042 1339 3072 4875 3098 4884 3050 4879 2990 1343 2981 1343 3042"/>
+                        </Shape>
+                        <String CONTENT="to the world of the souls. — When dreaming of a dead person touching, or lying"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l18" HPOS="1347" VPOS="3111" WIDTH="3541" HEIGHT="91" BASELINE="1347 3167 4888 3167" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3167 1347 3202 4888 3202 4888 3167 4888 3111 1347 3111 1347 3167"/>
+                        </Shape>
+                        <String CONTENT="on, or wearing one’s clothes, one must not wear that article again. It ought to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l19" HPOS="1339" VPOS="3206" WIDTH="3549" HEIGHT="109" BASELINE="1343 3271 4888 3280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3271 1339 3306 4879 3315 4888 3280 4879 3206 1343 3206 1343 3271"/>
+                        </Shape>
+                        <String CONTENT="be hung up in a tree the next morning. If this is not done, evil or sickness will"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l20" HPOS="1339" VPOS="3323" WIDTH="3549" HEIGHT="108" BASELINE="1343 3392 4888 3401" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3392 1339 3423 4879 3431 4888 3401 4879 3323 1343 3328 1343 3392"/>
+                        </Shape>
+                        <String CONTENT="ensue. — If a person is sick, and another person dreams of seeing him naked, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l21" HPOS="1343" VPOS="3457" WIDTH="3545" HEIGHT="100" BASELINE="1343 3514 4888 3514" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3514 1343 3557 4888 3548 4888 3514 4888 3457 1343 3457 1343 3514"/>
+                        </Shape>
+                        <String CONTENT="passing from east to west, or vice versa, the sick person will die. If he is seen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l22" HPOS="1347" VPOS="3553" WIDTH="3545" HEIGHT="112" BASELINE="1347 3626 4892 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3626 1347 3665 4892 3665 4892 3626 4888 3553 1347 3566 1347 3626"/>
+                        </Shape>
+                        <String CONTENT="dressed, and walking in any other direction, he will recover. — To dream of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l23" HPOS="1343" VPOS="3687" WIDTH="3549" HEIGHT="100" BASELINE="1343 3748 4892 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3709 1343 3748 1343 3787 4892 3787 4892 3748 4892 3687 1352 3687 1343 3709"/>
+                        </Shape>
+                        <String CONTENT="seeing a person falling, and then disappearing in a westerly direction, signifies"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l24" HPOS="1339" VPOS="3782" WIDTH="3553" HEIGHT="135" BASELINE="1343 3865 4892 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3865 1343 3895 2119 3895 2236 3917 2240 3917 2244 3917 2249 3917 2279 3895 4888 3895 4892 3856 4884 3800 1378 3782 1373 3782 1369 3782 1365 3782 1339 3795 1343 3865"/>
+                        </Shape>
+                        <String CONTENT="that he will die very soon. — To dream of seeing a man going downstream in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l25" HPOS="1347" VPOS="3921" WIDTH="3550" HEIGHT="95" BASELINE="1347 3982 4897 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3982 1347 4016 4897 4016 4897 3982 4897 3921 1347 3921 1347 3982"/>
+                        </Shape>
+                        <String CONTENT="canoe means that he is in danger of death. If he comes ashore within sight, he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l26" HPOS="1343" VPOS="4025" WIDTH="3545" HEIGHT="122" BASELINE="1347 4086 4888 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 4086 1343 4116 1551 4142 1555 4142 2465 4125 3285 4147 3289 4147 4884 4125 4888 4094 4888 4034 1347 4025 1347 4086"/>
+                        </Shape>
+                        <String CONTENT="will get well; but if he disappears, paddling in midstream, he will die. — If a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l27" HPOS="1339" VPOS="4142" WIDTH="3553" HEIGHT="104" BASELINE="1343 4207 4892 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4207 1339 4246 4888 4246 4892 4216 4888 4151 1343 4142 1343 4207"/>
+                        </Shape>
+                        <String CONTENT="person dreams that he sees dead people who offer him food, of which he eats"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l28" HPOS="1343" VPOS="4246" WIDTH="3549" HEIGHT="117" BASELINE="1347 4329 4892 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 4329 1347 4363 4888 4355 4892 4320 4884 4259 1382 4246 1378 4246 1373 4246 1369 4246 1343 4259 1347 4329"/>
+                        </Shape>
+                        <String CONTENT="twice, he will die within four days. — To see a person with his hair loose, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l29" HPOS="1347" VPOS="4359" WIDTH="3541" HEIGHT="121" BASELINE="1352 4446 4888 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 4446 1352 4480 4884 4476 4888 4437 4879 4381 3120 4359 3116 4359 2968 4381 1469 4363 1464 4363 1347 4385 1352 4446"/>
+                        </Shape>
+                        <String CONTENT="walking toward the west or south, in which direction he finally disappears, means"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l30" HPOS="1347" VPOS="4502" WIDTH="3545" HEIGHT="95" BASELINE="1347 4558 4892 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 4558 1347 4597 4892 4597 4892 4558 4892 4502 1347 4502 1347 4558"/>
+                        </Shape>
+                        <String CONTENT="that such person will die soon. If the soul of a sick person turns back before"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l31" HPOS="1347" VPOS="4606" WIDTH="3545" HEIGHT="117" BASELINE="1347 4680 4892 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 4680 1347 4723 4892 4710 4892 4680 4888 4606 1347 4615 1347 4680"/>
+                        </Shape>
+                        <String CONTENT="going out of sight, and begins to retrace its steps, it means that such person will"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l32" HPOS="1343" VPOS="4714" WIDTH="3545" HEIGHT="113" BASELINE="1347 4797 4888 4784" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 4797 1347 4827 4884 4823 4888 4784 4879 4714 1837 4714 1833 4714 1343 4736 1347 4797"/>
+                        </Shape>
+                        <String CONTENT="recover. — To dream of a sick person ascending a height means that he will"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l33" HPOS="1347" VPOS="4853" WIDTH="3545" HEIGHT="91" BASELINE="1347 4909 4892 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 4909 1347 4944 4892 4944 4892 4909 4892 4853 1347 4853 1347 4909"/>
+                        </Shape>
+                        <String CONTENT="recover. — To dream of a sick person swimming or fording a stream means that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l34" HPOS="1347" VPOS="4944" WIDTH="3545" HEIGHT="117" BASELINE="1347 5026 4892 5026" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 5026 1347 5061 4892 5061 4892 5026 4892 4970 4667 4944 4663 4944 4424 4966 4368 4944 4364 4944 4359 4944 4255 4966 4151 4944 4147 4944 4143 4944 4060 4970 3748 4970 3701 4944 3696 4944 3692 4944 3527 4966 3384 4944 3380 4944 3376 4944 3324 4966 3293 4944 3289 4944 3285 4944 3280 4944 3276 4944 3198 4966 3025 4944 3020 4944 2769 4966 2634 4944 2630 4944 2487 4966 1347 4953 1347 5026"/>
+                        </Shape>
+                        <String CONTENT="he will die. — To see a sick person’s soul descending toward and entering a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l35" HPOS="1343" VPOS="5061" WIDTH="3549" HEIGHT="117" BASELINE="1347 5143 4892 5135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 5143 1347 5178 4888 5169 4892 5135 4884 5078 1417 5061 1412 5061 1408 5061 1343 5083 1347 5143"/>
+                        </Shape>
+                        <String CONTENT="stream, in which it disappears, means that he will die; but if he turns back from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l36" HPOS="1347" VPOS="5174" WIDTH="3541" HEIGHT="121" BASELINE="1347 5256 4888 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 5256 1347 5295 4888 5295 4888 5256 4888 5200 4736 5174 4732 5174 4628 5195 3259 5174 3254 5174 3146 5195 3085 5174 3081 5174 3077 5174 2691 5195 2539 5174 2535 5174 2023 5195 1837 5174 1833 5174 1828 5174 1737 5195 1603 5174 1599 5174 1594 5174 1499 5195 1399 5174 1395 5174 1391 5174 1347 5195 1347 5256"/>
+                        </Shape>
+                        <String CONTENT="the edge of the stream, and then ascends a hill, it means that he will get well. —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l37" HPOS="1352" VPOS="5295" WIDTH="3540" HEIGHT="113" BASELINE="1356 5364 4892 5373" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 5364 1352 5399 4884 5408 4892 5373 4888 5312 1356 5295 1356 5364"/>
+                        </Shape>
+                        <String CONTENT="To dream of seeing a dead person or a ghost lying down on a man’s bed or pillow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l38" HPOS="1343" VPOS="5421" WIDTH="2401" HEIGHT="99" BASELINE="1347 5486 3744 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 5486 1343 5512 3735 5520 3744 5494 3740 5429 1347 5421 1347 5486"/>
+                        </Shape>
+                        <String CONTENT="means that the possessor of the bed will die very soon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l39" HPOS="1547" VPOS="5533" WIDTH="3350" HEIGHT="109" BASELINE="1551 5598 4897 5607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1551 5598 1547 5633 4888 5642 4897 5607 4897 5546 1551 5533 1551 5598"/>
+                        </Shape>
+                        <String CONTENT="Events portended by dreams may be avoided by painting the face on the next"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l40" HPOS="1339" VPOS="5650" WIDTH="1816" HEIGHT="109" BASELINE="1343 5715 3155 5728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5715 1339 5746 3146 5759 3155 5728 3150 5663 1343 5650 1343 5715"/>
+                        </Shape>
+                        <String CONTENT="morning, or by a sweat-bath and prayers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l41" HPOS="1551" VPOS="5750" WIDTH="3341" HEIGHT="126" BASELINE="1555 5841 4892 5832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1555 5841 1555 5876 4888 5867 4892 5832 4884 5776 4732 5750 4728 5750 4723 5750 4658 5776 4407 5776 4372 5750 4368 5750 4364 5750 4359 5750 4225 5772 4047 5750 4043 5750 4039 5750 3987 5772 3874 5750 3870 5750 3865 5750 3805 5772 3740 5750 3735 5750 3731 5750 3306 5772 3254 5750 3250 5750 3246 5750 3241 5750 3237 5750 3207 5780 3042 5780 3016 5754 3012 5754 3007 5754 3003 5754 2899 5776 2856 5754 2851 5754 2847 5754 2678 5776 1551 5767 1555 5841"/>
+                        </Shape>
+                        <String CONTENT="The following are omens of death: — A person who has been left an orphan"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l42" HPOS="1347" VPOS="5897" WIDTH="3550" HEIGHT="100" BASELINE="1347 5958 4897 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 5958 1347 5997 4897 5997 4897 5958 4897 5897 1347 5897 1347 5958"/>
+                        </Shape>
+                        <String CONTENT="when quite young can tell when a death is going to occur, by reason of an extreme"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l43" HPOS="1343" VPOS="6001" WIDTH="3545" HEIGHT="104" BASELINE="1347 6066 4888 6075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 6066 1343 6097 4879 6105 4888 6075 4884 6014 1347 6001 1347 6066"/>
+                        </Shape>
+                        <String CONTENT="itching in the head. — The apparition of a man is seen near the house of a person"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l44" HPOS="1347" VPOS="6123" WIDTH="3541" HEIGHT="104" BASELINE="1347 6188 4888 6188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 6188 1347 6227 4888 6227 4888 6188 4884 6123 1347 6127 1347 6188"/>
+                        </Shape>
+                        <String CONTENT="shortly before that person’s death. — A man well versed in mystery can tell, by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-214_l45" HPOS="1347" VPOS="6244" WIDTH="3532" HEIGHT="104" BASELINE="1347 6305 4879 6305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 6305 1347 6344 4875 6348 4879 6305 4879 6244 1347 6244 1347 6305"/>
+                        </Shape>
+                        <String CONTENT="smoking another man’s pipe, whether the owner of the pipe is in danger of dying."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

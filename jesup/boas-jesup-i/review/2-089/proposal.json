@@ -1,0 +1,163 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "109"
+    },
+    "2": {
+      "text": "not see any thing. Then he resolved to stay in the mountains, and to die"
+    },
+    "3": {
+      "text": "rather than to return without seeing a supernatural being. He staid in the"
+    },
+    "4": {
+      "text": "mountains for nearly a whole year. Finally he came to a small spring, the"
+    },
+    "5": {
+      "text": "water of which was very clear. He noticed tracks, which showed that some"
+    },
+    "6": {
+      "text": "animal visited the spring regularly. He hid near by, and covered his head"
+    },
+    "7": {
+      "text": "with his bear-skin blanket. Soon he heard footsteps. He looked cautiously"
+    },
+    "8": {
+      "text": "out from under his blanket, and saw a man coming up to the spring. He saw"
+    },
+    "9": {
+      "text": "the man jump into the water and bathe, and then disappear again. The youth"
+    },
+    "10": {
+      "text": "resolved to stay at this place, and to observe the man who visited the spring."
+    },
+    "11": {
+      "text": "This man appeared every evening. On the fourth day, when he arrived,"
+    },
+    "12": {
+      "text": "he called the youth, saying, “Arise, and come here.” Then the youth arose."
+    },
+    "13": {
+      "text": "The stranger asked him, “Why did you come here?” He replied, “I left"
+    },
+    "14": {
+      "text": "my home because I am so ugly. I had four wives, but they would not stay"
+    },
+    "15": {
+      "text": "with me. Then I took one who is just like myself, and she loves me; but"
+    },
+    "16": {
+      "text": "the other four have been teasing me all the time, until I went to the"
+    },
+    "17": {
+      "text": "mountains, and now I want you to help me.” The man, who was no other"
+    },
+    "18": {
+      "text": "than the Killer Whale, asked him what he had been eating, but the youth"
+    },
+    "19": {
+      "text": "refused to reply. Then the other ordered him to drink from the water of"
+    },
+    "20": {
+      "text": "the well, and to take as much as he could. The youth began to drink, and"
+    },
+    "21": {
+      "text": "continued drinking until he was unable to swallow any more. The stranger"
+    },
+    "22": {
+      "text": "ordered him to sit down. He patted his chest and moved his hands down-"
+    },
+    "23": {
+      "text": "ward along his body, patting him all the time. As soon as he began to pat"
+    },
+    "24": {
+      "text": "his abdomen, the youth began to vomit rotten fish, salmon-spawn, and the"
+    },
+    "25": {
+      "text": "scum of boiled fish-bones. Then the Whale said, “That is the reason why"
+    },
+    "26": {
+      "text": "your wives do not love you.” Now he rubbed the youth with the palm of"
+    },
+    "27": {
+      "text": "his hand. He ordered him to look in his face. Then he pulled his hair"
+    },
+    "28": {
+      "text": "and made it long, and he sprinkled it with the water of the well, which"
+    },
+    "29": {
+      "text": "gave it a light brown color. Finally he took four twigs of hemlock, dipped"
+    },
+    "30": {
+      "text": "them into the water, and moved them up and down the youth’s back four"
+    },
+    "31": {
+      "text": "times. Then his skin became white and smooth. Then he moved them up"
+    },
+    "32": {
+      "text": "and down the front of his body four times, and this also became white and"
+    },
+    "33": {
+      "text": "smooth. Then he said, “Fron now on your name shall be xwᴇˊlaxusᴇm.”",
+      "native": "xwᴇˊlaxusᴇm",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "misprint": {
+        "Fron": "From"
+      },
+      "note": "tiny speck below the right foot of the second ᴇ; not keyed (the draft read a dot below)",
+      "class": "artifact",
+      "second": {
+        "90": {
+          "read": "xwᴇˊlaxusᴇm.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "He made the youth put on his bear-skin, which he covered with eagle-down,"
+    },
+    "35": {
+      "text": "and he placed red cedar-bark round his neck."
+    },
+    "36": {
+      "text": "THE GLACIER."
+    },
+    "37": {
+      "text": "A mountain-goat hunter arose very early in the morning. He put on"
+    },
+    "38": {
+      "text": "his leggings and began to climb the mountains near Nuk˙īˊts. Very high up",
+      "native": "Nuk˙īˊts",
+      "resolved": "˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "76": {
+          "read": "Nuk˙īˊts.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "the mountain there is a river called Tsimîˊlt. Here he sat down, leaning",
+      "native": "Tsimîˊlt",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA",
+      "second": {
+        "57": {
+          "read": "Tsimîˊlt.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "on his arm. He looked at the large glacier from which the river was"
+    },
+    "41": {
+      "text": "coming. Suddenly he saw a large fire coming forth from a cave in the"
+    }
+  }
+}

@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-007.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-007.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-007" HPOS="1192" VPOS="1239" WIDTH="3568" HEIGHT="5295"><TextLine ID="mz_2-007_l2" HPOS="1664" VPOS="1252" WIDTH="2662" HEIGHT="104" BASELINE="1664 1317 4326 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1664 1269 1664 1317 1664 1356 4326 1352 4326 1317 4326 1252 1686 1252 1664 1269"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l1" HPOS="4612" VPOS="1239" WIDTH="117" HEIGHT="113" BASELINE="4625 1321 4729 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4625 1321 4625 1352 4729 1352 4729 1308 4716 1239 4612 1248 4625 1321"/>
+                        </Shape>
+                        <String CONTENT="27"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l3" HPOS="1192" VPOS="1473" WIDTH="3559" HEIGHT="108" BASELINE="1196 1551 4751 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4738 1473 1192 1482 1192 1486 1196 1551 1196 1581 4747 1573 4751 1542 4747 1534 4738 1473"/>
+                        </Shape>
+                        <String CONTENT="lished some remarks on the religious life of the Bella Coola in 1886,¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l4" HPOS="1205" VPOS="1603" WIDTH="3546" HEIGHT="104" BASELINE="1205 1668 4751 1668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1668 1205 1707 4751 1707 4751 1668 4747 1603 1205 1607 1205 1668"/>
+                        </Shape>
+                        <String CONTENT="which, however, contain so many misconceptions that they cannot be used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l5" HPOS="1200" VPOS="1733" WIDTH="3551" HEIGHT="91" BASELINE="1200 1789 4751 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1789 1200 1824 4751 1824 4751 1789 4751 1733 1200 1733 1200 1789"/>
+                        </Shape>
+                        <String CONTENT="to advantage. At the same time I published a brief description of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l6" HPOS="1196" VPOS="1841" WIDTH="3555" HEIGHT="100" BASELINE="1200 1902 4751 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1902 1196 1932 4742 1941 4751 1910 4747 1850 1200 1841 1200 1902"/>
+                        </Shape>
+                        <String CONTENT="tribe, based on information received from a small group of members of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l7" HPOS="1196" VPOS="1949" WIDTH="3555" HEIGHT="113" BASELINE="1200 2032 4751 2023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2032 1200 2062 4747 2058 4751 2023 4742 1967 1231 1949 1226 1949 1222 1949 1218 1949 1196 1962 1200 2032"/>
+                        </Shape>
+                        <String CONTENT="tribe who were travelling in Germany. In this description also there are a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l8" HPOS="1200" VPOS="2093" WIDTH="3551" HEIGHT="95" BASELINE="1200 2149 4751 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2149 1200 2188 4751 2188 4751 2149 4751 2093 1200 2093 1200 2149"/>
+                        </Shape>
+                        <String CONTENT="number of misconceptions. The Indians were shown a collection of masks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l9" HPOS="1200" VPOS="2188" WIDTH="3551" HEIGHT="121" BASELINE="1200 2270 4751 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2270 1200 2301 4747 2309 4751 2270 4751 2214 3780 2188 3776 2188 3771 2188 3767 2188 3732 2214 3091 2214 3039 2188 3034 2188 3030 2188 2917 2210 2731 2188 2726 2188 2570 2210 2453 2188 2449 2188 2315 2210 2263 2188 2258 2188 2254 2188 2250 2188 2176 2210 2028 2188 2024 2188 2020 2188 2015 2188 1981 2214 1599 2214 1469 2188 1465 2188 1339 2210 1235 2188 1231 2188 1226 2188 1222 2188 1200 2201 1200 2270"/>
+                        </Shape>
+                        <String CONTENT="from Vancouver Island with which they were not familiar. They gave,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l10" HPOS="1205" VPOS="2314" WIDTH="3555" HEIGHT="112" BASELINE="1205 2392 4760 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2392 1205 2426 4760 2426 4760 2392 4755 2314 1205 2314 1205 2392"/>
+                        </Shape>
+                        <String CONTENT="however, explanations of these masks, judging by the similarity to masks of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l11" HPOS="1200" VPOS="2457" WIDTH="3555" HEIGHT="112" BASELINE="1200 2513 4755 2513" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2513 1200 2539 1972 2565 1976 2565 1981 2565 2050 2543 2328 2565 2332 2569 2640 2569 2640 2565 2644 2565 2648 2565 2679 2543 3000 2565 3004 2565 4755 2539 4755 2513 4755 2457 1200 2457 1200 2513"/>
+                        </Shape>
+                        <String CONTENT="their own tribe; consequently the explanations given there are not cor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l12" HPOS="1196" VPOS="2543" WIDTH="3559" HEIGHT="122" BASELINE="1200 2639 4755 2630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2639 1200 2665 4751 2656 4755 2630 4751 2569 4651 2543 4647 2543 4643 2543 4638 2543 4595 2565 4309 2543 4304 2543 4300 2543 4296 2543 4261 2569 3914 2569 3862 2543 3858 2543 3854 2543 3723 2565 3663 2543 3658 2543 3654 2543 3650 2543 3589 2565 3502 2543 3498 2543 3494 2543 3489 2543 3416 2565 3143 2543 3138 2543 2943 2569 2908 2548 2904 2548 2900 2548 2895 2548 2891 2548 2796 2569 1942 2548 1937 2548 1833 2569 1742 2548 1738 2548 1734 2548 1634 2569 1547 2548 1543 2548 1539 2548 1534 2548 1478 2569 1404 2548 1400 2548 1395 2548 1196 2574 1200 2639"/>
+                        </Shape>
+                        <String CONTENT="rect.² In 1890 I fell in with a number of Bella Coola who were fishing for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l13" HPOS="1200" VPOS="2691" WIDTH="3560" HEIGHT="99" BASELINE="1200 2751 4760 2751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2751 1200 2790 4760 2790 4760 2751 4760 2691 1200 2691 1200 2751"/>
+                        </Shape>
+                        <String CONTENT="salmon in Fraser River. The information obtained from them was published"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l14" HPOS="1196" VPOS="2790" WIDTH="3555" HEIGHT="122" BASELINE="1200 2877 4751 2868" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2877 1200 2907 4742 2912 4751 2868 4742 2812 2973 2790 2969 2790 2813 2816 1196 2816 1200 2877"/>
+                        </Shape>
+                        <String CONTENT="in the reports of the British Association for the Advancement of Science,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l15" HPOS="1205" VPOS="2920" WIDTH="3546" HEIGHT="126" BASELINE="1205 2994 4751 2994" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2994 1205 3020 1304 3046 1309 3046 1469 3024 1708 3046 1712 3046 2141 3024 2171 3046 2176 3046 2180 3046 2184 3046 4460 3024 4617 3046 4621 3046 4751 3020 4751 2994 4747 2920 1205 2929 1205 2994"/>
+                        </Shape>
+                        <String CONTENT="1891.³ A. Jacobsen published a description of their ceremonies in 1891.⁴"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l16" HPOS="1196" VPOS="3024" WIDTH="3555" HEIGHT="130" BASELINE="1200 3120 4751 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3120 1200 3154 4747 3146 4751 3107 4747 3042 4716 3024 4712 3024 4708 3024 4703 3024 4699 3024 4695 3024 4664 3050 4443 3050 4395 3024 4391 3024 4387 3024 4382 3024 4326 3050 3767 3050 3719 3024 3715 3024 3710 3024 3554 3050 3260 3029 3255 3029 3047 3050 2991 3029 2986 3029 2982 3029 2978 3029 2930 3050 2874 3029 2869 3029 2865 3029 2861 3029 2817 3050 2752 3029 2748 3029 2744 3029 2739 3029 2687 3055 1196 3055 1200 3120"/>
+                        </Shape>
+                        <String CONTENT="Fillip Jacobsen described some of their traditions and customs in 1894 and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l17" HPOS="1200" VPOS="3150" WIDTH="2940" HEIGHT="143" BASELINE="1205 3241 4140 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3241 1205 3271 1695 3293 1699 3293 3394 3267 3429 3289 3433 3289 3437 3289 3442 3293 3810 3293 3810 3289 3815 3289 3862 3267 4075 3289 4079 3289 4083 3289 4140 3263 4140 3232 4131 3150 2765 3150 2761 3150 2757 3150 2661 3172 1270 3154 1265 3154 1261 3154 1200 3172 1205 3241"/>
+                        </Shape>
+                        <String CONTENT="1895.⁵ I published a collection of traditions in 1894 and 1895.⁶"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l18" HPOS="2887" VPOS="3427" WIDTH="204" HEIGHT="117" BASELINE="2891 3527 3091 3518" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2891 3527 2891 3544 3091 3540 3091 3518 3082 3444 2913 3427 2908 3427 2904 3427 2900 3427 2887 3436 2891 3527"/>
+                        </Shape>
+                        <String CONTENT="III."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l19" HPOS="1391" VPOS="3631" WIDTH="3369" HEIGHT="125" BASELINE="1395 3726 4760 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 3652 4643 3652 4599 3652 4556 3648 4513 3648 4469 3648 4426 3648 4382 3644 4378 3644 4361 3652 4343 3644 4339 3644 4296 3644 4287 3644 4274 3657 4062 3657 4014 3635 3992 3635 3975 3635 3914 3652 3767 3631 3763 3631 3537 3652 3485 3631 3481 3631 3476 3631 3472 3631 3407 3652 3338 3631 3333 3631 3329 3631 3056 3657 2926 3635 2921 3635 2917 3635 2869 3657 2397 3635 2393 3635 2267 3657 1898 3635 1894 3635 1760 3657 1634 3635 1630 3635 1625 3635 1621 3635 1595 3657 1478 3639 1478 3639 1434 3644 1421 3644 1391 3657 1395 3726 1395 3756 4755 3748 4760 3717 4751 3657 4695 3652 4686 3652"/>
+                        </Shape>
+                        <String CONTENT="All the collections which have been made heretofore do not bring out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l20" HPOS="1192" VPOS="3752" WIDTH="3555" HEIGHT="126" BASELINE="1196 3847 4747 3839" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3847 1196 3878 4742 3869 4747 3839 4738 3774 2969 3752 2965 3752 2817 3774 1265 3756 1261 3756 1257 3756 1192 3778 1196 3847"/>
+                        </Shape>
+                        <String CONTENT="clearly the principal characteristic of the mythology of the Bella Coola. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l21" HPOS="1192" VPOS="3878" WIDTH="3568" HEIGHT="130" BASELINE="1196 3969 4760 3956" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3969 1196 3990 3563 4008 3567 4008 3572 4008 3650 3986 4725 4003 4729 4003 4734 4003 4738 4003 4760 3982 4760 3956 4751 3895 2384 3878 2380 3878 2375 3878 2280 3899 1278 3882 1274 3882 1270 3882 1192 3904 1196 3969"/>
+                        </Shape>
+                        <String CONTENT="tribes of the North Pacific coast consider the Sun as the most important"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l22" HPOS="1196" VPOS="4003" WIDTH="3559" HEIGHT="113" BASELINE="1200 4086 4755 4077" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4086 1200 4116 4751 4108 4755 4077 4747 4021 1235 4003 1231 4003 1226 4003 1222 4003 1196 4016 1200 4086"/>
+                        </Shape>
+                        <String CONTENT="deity, but at the same time they believe in a great many beings of super-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l23" HPOS="1200" VPOS="4147" WIDTH="3555" HEIGHT="91" BASELINE="1200 4207 4755 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4207 1200 4238 4755 4238 4755 4207 4755 4147 1200 4147 1200 4207"/>
+                        </Shape>
+                        <String CONTENT="natural power. For this reason their whole mythology is very unsystematic."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l24" HPOS="1205" VPOS="4255" WIDTH="3546" HEIGHT="104" BASELINE="1205 4324 4751 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4324 1205 4359 4751 4359 4751 4324 4751 4264 1205 4255 1205 4324"/>
+                        </Shape>
+                        <String CONTENT="The Bella Coola, on the other hand, have developed a peculiar mythology, in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l25" HPOS="1200" VPOS="4359" WIDTH="3555" HEIGHT="121" BASELINE="1205 4446 4755 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4446 1205 4480 4751 4472 4755 4437 4747 4381 2991 4359 2986 4359 2982 4359 2978 4359 2952 4381 1291 4363 1287 4363 1283 4363 1200 4385 1205 4446"/>
+                        </Shape>
+                        <String CONTENT="which a number of supernatural beings have been co-ordinated. A system has"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l26" HPOS="1200" VPOS="4485" WIDTH="3547" HEIGHT="117" BASELINE="1205 4571 4747 4554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4571 1205 4602 4742 4584 4747 4554 4734 4485 1200 4493 1205 4571"/>
+                        </Shape>
+                        <String CONTENT="been evolved which justifies our terming the supernatural beings “deities.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l27" HPOS="1209" VPOS="4615" WIDTH="2523" HEIGHT="104" BASELINE="1209 4684 3732 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4684 1209 4719 3732 4719 3732 4684 3732 4628 1209 4615 1209 4684"/>
+                        </Shape>
+                        <String CONTENT="The general features of this system are as follows: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l28" HPOS="1391" VPOS="4762" WIDTH="3369" HEIGHT="121" BASELINE="1395 4857 4760 4844" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4857 1395 4883 4755 4870 4760 4844 4751 4788 4365 4788 4330 4762 4326 4762 4322 4762 4317 4762 4313 4762 4309 4762 4274 4788 3962 4788 3841 4762 3836 4762 3632 4788 3498 4766 3494 4766 3489 4766 3424 4792 3017 4792 2952 4766 2947 4766 2943 4766 2939 4766 2852 4788 2700 4766 2696 4766 2692 4766 2687 4766 2653 4788 2280 4771 2276 4771 2271 4771 2267 4771 2241 4792 2167 4771 2163 4771 2158 4771 1898 4792 1660 4771 1656 4771 1651 4771 1599 4792 1417 4771 1413 4771 1408 4771 1404 4771 1404 4775 1391 4784 1395 4857"/>
+                        </Shape>
+                        <String CONTENT="The Bella Coola believe that there are five worlds, one above an-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l29" HPOS="1196" VPOS="4888" WIDTH="3564" HEIGHT="121" BASELINE="1200 4979 4760 4970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4979 1200 5009 4755 5000 4760 4970 4755 4909 4712 4888 4708 4888 4703 4888 4699 4888 4695 4888 4660 4914 4166 4914 4105 4888 4101 4888 4096 4888 3893 4909 3780 4888 3776 4888 3628 4909 3572 4888 3567 4888 3563 4888 3307 4909 3247 4888 3242 4888 3238 4888 3234 4888 3182 4909 3069 4888 3065 4888 2887 4914 1881 4892 1877 4892 1751 4914 1569 4892 1565 4892 1456 4914 1296 4892 1291 4892 1287 4892 1196 4918 1200 4979"/>
+                        </Shape>
+                        <String CONTENT="other. The middle one is our own world, the earth. Above it are spanned"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l30" HPOS="1200" VPOS="5013" WIDTH="3555" HEIGHT="113" BASELINE="1205 5096 4755 5087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5096 1205 5126 4751 5117 4755 5087 4747 5031 1439 5013 1434 5013 1200 5035 1205 5096"/>
+                        </Shape>
+                        <String CONTENT="two heavens, while below it there are two underworlds. In the upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l31" HPOS="1200" VPOS="5152" WIDTH="3551" HEIGHT="95" BASELINE="1205 5217 4751 5208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5217 1205 5247 4747 5243 4751 5208 4742 5152 1200 5152 1205 5217"/>
+                        </Shape>
+                        <String CONTENT="heaven resides the supreme deity, a woman who interferes comparatively"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l32" HPOS="1200" VPOS="5269" WIDTH="3560" HEIGHT="100" BASELINE="1200 5334 4760 5334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5334 1200 5369 4760 5369 4760 5334 4760 5273 1200 5269 1200 5334"/>
+                        </Shape>
+                        <String CONTENT="little with the fates of mankind. In the centre of the lower heaven, that is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l33" HPOS="1196" VPOS="5369" WIDTH="3564" HEIGHT="147" BASELINE="1200 5464 4760 5451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5464 1200 5516 1339 5490 1816 5512 1820 5512 1825 5512 1829 5512 1859 5490 3216 5507 3221 5507 3355 5486 4755 5486 4760 5451 4751 5390 3598 5369 3593 5369 3377 5390 2388 5373 2384 5373 2380 5373 2375 5373 2336 5399 1196 5399 1200 5464"/>
+                        </Shape>
+                        <String CONTENT="in the zenith, stands the house of the gods, in which reside the Sun and all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l34" HPOS="1196" VPOS="5503" WIDTH="3559" HEIGHT="108" BASELINE="1196 5577 4755 5577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5577 1196 5611 4755 5611 4755 5577 4755 5516 1196 5503 1196 5577"/>
+                        </Shape>
+                        <String CONTENT="the other deities. Our own earth is an island swimming in the ocean. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l35" HPOS="1196" VPOS="5607" WIDTH="3555" HEIGHT="121" BASELINE="1200 5702 4751 5689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5702 1200 5728 4747 5715 4751 5689 4742 5633 3927 5633 3815 5607 3810 5607 3806 5607 3802 5607 3771 5629 2861 5611 2856 5611 2731 5633 2614 5611 2609 5611 2605 5611 2531 5633 2414 5611 2410 5611 2406 5611 2401 5611 2371 5637 2341 5616 2336 5616 2332 5616 1933 5616 1929 5616 1924 5616 1868 5637 1825 5616 1820 5616 1330 5616 1326 5616 1196 5642 1200 5702"/>
+                        </Shape>
+                        <String CONTENT="underworld is inhabited by the ghosts, who are at liberty to return to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l36" HPOS="1192" VPOS="5754" WIDTH="3559" HEIGHT="109" BASELINE="1196 5819 4751 5811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5819 1196 5845 4716 5863 4721 5863 4725 5863 4729 5863 4751 5841 4751 5811 4742 5754 1192 5754 1196 5819"/>
+                        </Shape>
+                        <String CONTENT="heaven, whence they may be sent down again to our earth. The ghosts"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l37" HPOS="1400" VPOS="5962" WIDTH="2948" HEIGHT="100" BASELINE="1404 6019 4348 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6019 1400 6053 4339 6062 4348 6027 4343 5971 1404 5962 1404 6019"/>
+                        </Shape>
+                        <String CONTENT="¹ Original-Mittheilungen aus dem königlichen Museum für Völkerkunde, Berlin, 1886, pp. 183-186."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l38" HPOS="1408" VPOS="6032" WIDTH="625" HEIGHT="95" BASELINE="1413 6088 2033 6092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 6088 1408 6114 2024 6127 2033 6092 2028 6036 1413 6032 1413 6088"/>
+                        </Shape>
+                        <String CONTENT="² Ibid., pp. 177-182."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l39" HPOS="1395" VPOS="6097" WIDTH="3360" HEIGHT="91" BASELINE="1400 6153 4755 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 6153 1395 6183 4747 6188 4755 6157 4751 6101 1400 6097 1400 6153"/>
+                        </Shape>
+                        <String CONTENT="³ Seventh Report of the Committee on the Northwestern Tribes of Canada, pp. 2-18; Report of the 61st Meeting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l40" HPOS="1205" VPOS="6166" WIDTH="2748" HEIGHT="100" BASELINE="1209 6222 3953 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6222 1205 6257 3945 6266 3953 6227 3949 6166 1209 6166 1209 6222"/>
+                        </Shape>
+                        <String CONTENT="of the British Association for the Advancement of Science, held at Cardiff, 1891, pp. 405-449."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l41" HPOS="1408" VPOS="6227" WIDTH="3265" HEIGHT="99" BASELINE="1413 6279 4673 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 6279 1408 6309 4664 6326 4673 6296 4669 6240 1413 6227 1413 6279"/>
+                        </Shape>
+                        <String CONTENT="⁴ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1891, pp. 383-395."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l42" HPOS="1400" VPOS="6287" WIDTH="3316" HEIGHT="109" BASELINE="1404 6344 4716 6357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6344 1400 6374 4708 6396 4716 6357 4712 6300 1404 6287 1404 6344"/>
+                        </Shape>
+                        <String CONTENT="⁵ Ymer, Tidskrift utgifven af Svenska Sällskapet för Antropologi och Geografi, 1894, pp. 187-202; 1895, pp. 1-23."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l43" HPOS="1391" VPOS="6357" WIDTH="3351" HEIGHT="108" BASELINE="1395 6413 4742 6426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6413 1391 6452 4734 6465 4742 6426 4738 6370 1395 6357 1395 6413"/>
+                        </Shape>
+                        <String CONTENT="⁶ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1894, pp. 281-306;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l44" HPOS="1205" VPOS="6439" WIDTH="563" HEIGHT="95" BASELINE="1205 6491 1768 6491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6491 1205 6530 1764 6534 1768 6491 1768 6439 1205 6439 1205 6491"/>
+                        </Shape>
+                        <String CONTENT="1895, pp. 189-195."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

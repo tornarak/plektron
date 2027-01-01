@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-064.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-064.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-064" HPOS="1135" VPOS="1313" WIDTH="3558" HEIGHT="5213"><TextLine ID="mz_4-064_l1" HPOS="1148" VPOS="1313" WIDTH="256" HEIGHT="112" BASELINE="1152 1373 1404 1386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 1373 1148 1399 1230 1425 1235 1425 1239 1425 1399 1399 1404 1386 1404 1326 1152 1313 1152 1373"/>
+                        </Shape>
+                        <String CONTENT="222"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l2" HPOS="1586" VPOS="1313" WIDTH="2652" HEIGHT="108" BASELINE="1590 1386 4238 1378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1590 1386 1590 1421 4234 1417 4238 1378 4225 1313 1586 1317 1590 1386"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l3" HPOS="1135" VPOS="1538" WIDTH="3554" HEIGHT="121" BASELINE="1139 1620 4689 1629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4645 1564 4602 1547 4589 1542 4351 1564 4320 1542 4316 1542 4312 1542 3761 1542 3757 1542 3753 1542 3701 1568 3046 1568 2912 1538 2908 1538 2903 1538 2899 1538 2869 1560 2726 1538 2721 1538 2595 1560 2569 1538 2565 1538 2561 1538 2556 1538 2552 1538 2465 1560 2335 1538 2331 1538 2192 1560 2075 1538 2071 1538 1893 1560 1139 1560 1139 1620 1135 1651 4680 1659 4689 1629 4689 1581 4645 1564"/>
+                        </Shape>
+                        <String CONTENT="strung on some of the strips of skin. The arrangement of these beads will be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l4" HPOS="1139" VPOS="1655" WIDTH="3550" HEIGHT="125" BASELINE="1144 1746 4689 1737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1746 1144 1780 4684 1772 4689 1737 4680 1681 4186 1681 4138 1655 4134 1655 4130 1655 4008 1676 3896 1655 3891 1655 3887 1655 3883 1655 3852 1681 3380 1681 3332 1655 3328 1655 3324 1655 3319 1655 3315 1655 3285 1681 3003 1681 2921 1655 2916 1655 2912 1655 2908 1655 2903 1655 2869 1681 2756 1659 2752 1659 2305 1681 2197 1659 2192 1659 2188 1659 2136 1681 1850 1659 1846 1659 1841 1659 1772 1681 1655 1659 1651 1659 1646 1659 1642 1659 1612 1681 1421 1659 1417 1659 1412 1659 1408 1659 1378 1685 1139 1685 1144 1746"/>
+                        </Shape>
+                        <String CONTENT="more fully described in Chapter XIV. Copper tubes were used for the same pur-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l5" HPOS="1139" VPOS="1776" WIDTH="3545" HEIGHT="134" BASELINE="1144 1867 4684 1858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1867 1144 1910 4680 1897 4684 1858 4676 1802 4537 1776 4533 1776 4403 1798 3965 1776 3961 1776 3956 1776 3883 1798 3822 1776 3818 1776 3813 1776 3809 1776 3766 1798 3709 1776 3705 1776 3701 1776 3696 1776 3692 1776 3657 1798 3592 1776 3588 1776 3584 1776 3423 1798 3393 1776 3389 1776 3384 1776 3142 1776 3137 1776 2860 1802 2817 1780 2812 1780 2808 1780 2704 1802 2357 1780 2353 1780 2127 1802 2075 1780 2071 1780 2067 1780 2062 1780 2015 1806 1755 1806 1477 1780 1473 1780 1469 1780 1464 1780 1434 1806 1139 1806 1144 1867"/>
+                        </Shape>
+                        <String CONTENT="pose. These were about six inches long and half an inch in diameter. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l6" HPOS="1144" VPOS="1902" WIDTH="3536" HEIGHT="112" BASELINE="1148 1975 4680 1984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1975 1144 2006 4671 2014 4680 1984 4671 1902 1148 1910 1148 1975"/>
+                        </Shape>
+                        <String CONTENT="were often worn attached to the belt, generally four on each side. Strings of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l7" HPOS="1139" VPOS="2006" WIDTH="3550" HEIGHT="143" BASELINE="1144 2110 4689 2088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2110 1144 2149 4684 2123 4689 2088 4680 2032 4407 2032 4377 2006 4372 2006 4368 2006 4364 2006 4359 2006 4355 2006 4325 2032 3805 2032 3757 2010 3753 2010 3748 2010 3627 2032 3475 2010 3471 2010 3467 2010 3462 2010 3432 2032 3380 2010 3376 2010 3371 2010 3367 2010 3254 2040 2721 2040 2582 2014 2578 2014 2574 2014 2517 2040 2383 2019 2379 2019 2374 2019 2318 2040 2262 2019 2257 2019 2253 2019 2097 2040 1742 2023 1737 2023 1733 2023 1729 2023 1698 2045 1633 2023 1629 2023 1200 2023 1196 2023 1191 2023 1139 2045 1144 2110"/>
+                        </Shape>
+                        <String CONTENT="glass beads, dentalia, disk-shaped horn, bone, or shell beads, were sewed on to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l8" HPOS="1144" VPOS="2162" WIDTH="3545" HEIGHT="91" BASELINE="1144 2218 4689 2218" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2218 1144 2253 4689 2253 4689 2218 4689 2162 1144 2162 1144 2218"/>
+                        </Shape>
+                        <String CONTENT="clothing. Formerly elk-teeth were used for the same purpose. Feathers were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l9" HPOS="1144" VPOS="2279" WIDTH="3549" HEIGHT="95" BASELINE="1144 2340 4693 2340" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2340 1144 2374 4693 2374 4693 2340 4693 2279 1144 2279 1144 2340"/>
+                        </Shape>
+                        <String CONTENT="also frequently used for purposes of decoration. These were often wrapped in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l10" HPOS="1144" VPOS="2383" WIDTH="3549" HEIGHT="113" BASELINE="1144 2457 4693 2457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2457 1144 2496 4693 2496 4693 2457 4693 2392 1144 2383 1144 2457"/>
+                        </Shape>
+                        <String CONTENT="brush-like bunch of short horsehair dyed yellow, and in eagle-down, and tied with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l11" HPOS="1139" VPOS="2487" WIDTH="3554" HEIGHT="121" BASELINE="1144 2578 4693 2569" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2578 1144 2608 4689 2600 4693 2569 4684 2509 2916 2487 2912 2487 2908 2487 2903 2487 2903 2491 2882 2509 1261 2491 1256 2491 1139 2513 1144 2578"/>
+                        </Shape>
+                        <String CONTENT="red wool. Ribbons were often attached to the tips of the feathers. Porcupine"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l12" HPOS="1148" VPOS="2634" WIDTH="3545" HEIGHT="96" BASELINE="1148 2691 4693 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2691 1148 2730 4693 2730 4693 2691 4693 2634 1148 2634 1148 2691"/>
+                        </Shape>
+                        <String CONTENT="and other quills were sewed on to bands of skin, and these stitched on to cloth-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l13" HPOS="1144" VPOS="2747" WIDTH="3549" HEIGHT="100" BASELINE="1148 2812 4693 2803" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2812 1148 2847 4689 2838 4693 2803 4684 2747 1144 2747 1148 2812"/>
+                        </Shape>
+                        <String CONTENT="ing for purposes of decoration. Sometimes the quills were stitched directly on to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l14" HPOS="1152" VPOS="2868" WIDTH="3537" HEIGHT="96" BASELINE="1152 2929 4689 2929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 2929 1152 2964 4684 2964 4689 2929 4684 2868 1152 2868 1152 2929"/>
+                        </Shape>
+                        <String CONTENT="the clothing. Later on, beads and silk were substituted for these. With the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l15" HPOS="1144" VPOS="2964" WIDTH="3545" HEIGHT="121" BASELINE="1148 3050 4689 3042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3050 1148 3085 4684 3076 4689 3042 4676 2964 1144 2981 1148 3050"/>
+                        </Shape>
+                        <String CONTENT="introduction of silk the old designs seem to have disappeared, and imitations of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l16" HPOS="1144" VPOS="3081" WIDTH="1950" HEIGHT="121" BASELINE="1148 3167 3094 3159" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3167 1148 3202 3090 3198 3094 3159 3085 3102 2114 3081 2110 3081 2106 3081 2101 3081 2067 3102 1183 3085 1178 3085 1174 3085 1170 3085 1144 3098 1148 3167"/>
+                        </Shape>
+                        <String CONTENT="designs of the whites have taken their place."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l17" HPOS="1347" VPOS="3219" WIDTH="3342" HEIGHT="109" BASELINE="1352 3284 4689 3276" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 3284 1352 3328 4684 3319 4689 3276 4676 3219 1347 3224 1352 3284"/>
+                        </Shape>
+                        <String CONTENT="PERSONAL ADORNMENT. — Both men and women wore ear-ornaments, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l18" HPOS="1148" VPOS="3315" WIDTH="2544" HEIGHT="121" BASELINE="1152 3401 3692 3392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3401 1152 3436 3688 3431 3692 3392 3683 3336 2565 3315 2561 3315 2409 3336 1352 3319 1347 3319 1148 3340 1152 3401"/>
+                        </Shape>
+                        <String CONTENT="consisted of strings of bark or skin passed through holes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l19" HPOS="1148" VPOS="3453" WIDTH="2540" HEIGHT="100" BASELINE="1152 3518 3688 3527" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3518 1148 3544 3679 3553 3688 3527 3683 3462 1152 3453 1152 3518"/>
+                        </Shape>
+                        <String CONTENT="in the ear, from which hung dentalium shells. Later on,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l20" HPOS="1148" VPOS="3557" WIDTH="2548" HEIGHT="117" BASELINE="1152 3639 3696 3631" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3639 1152 3674 3692 3665 3696 3631 3688 3574 1256 3557 1252 3557 1148 3579 1152 3639"/>
+                        </Shape>
+                        <String CONTENT="colored beads, and brass, copper, and silver buttons, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l21" HPOS="1148" VPOS="3670" WIDTH="2553" HEIGHT="121" BASELINE="1152 3761 3701 3752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3761 1152 3791 3696 3782 3701 3752 3692 3696 3488 3670 3484 3670 3480 3670 3475 3670 3475 3674 3454 3696 2565 3696 2517 3670 2513 3670 2509 3670 2504 3670 2400 3696 1330 3674 1326 3674 1148 3700 1152 3761"/>
+                        </Shape>
+                        <String CONTENT="used with the shells. Fig. 195 shows an ear-ornament from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l22" HPOS="1157" VPOS="3787" WIDTH="2548" HEIGHT="121" BASELINE="1161 3878 3705 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3878 1161 3908 3701 3899 3705 3869 3696 3813 3475 3787 3471 3787 3467 3787 3462 3787 3441 3808 3410 3787 3406 3787 3402 3787 3397 3787 3393 3787 3389 3787 3389 3791 3367 3813 3103 3813 3042 3787 3038 3787 3033 3787 2908 3808 2804 3787 2799 3787 2669 3808 2600 3787 2595 3787 2591 3787 2587 3787 2582 3787 2548 3808 2504 3787 2500 3787 2496 3787 2491 3787 2418 3813 2279 3791 2275 3791 2270 3791 2210 3813 1937 3791 1932 3791 1807 3813 1521 3791 1516 3791 1512 3791 1451 3813 1382 3791 1378 3791 1373 3791 1369 3791 1365 3791 1330 3813 1174 3791 1170 3791 1165 3791 1161 3791 1161 3795 1157 3795 1161 3878"/>
+                        </Shape>
+                        <String CONTENT="Nicola Valley. It consists of dentalia, glass, and bone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l23" HPOS="1157" VPOS="3930" WIDTH="2544" HEIGHT="99" BASELINE="1157 3995 3701 3995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3995 1157 4029 3701 4029 3701 3995 3701 3934 1157 3930 1157 3995"/>
+                        </Shape>
+                        <String CONTENT="beads. At the lower end are small tassels of red wool."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l24" HPOS="1659" VPOS="4042" WIDTH="2068" HEIGHT="105" BASELINE="1659 4108 3727 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 4108 1659 4147 3727 4147 3727 4108 3722 4042 1659 4042 1659 4108"/>
+                        </Shape>
+                        <String CONTENT="Formerly scalps of the red-headed woodpecker"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l25" HPOS="1659" VPOS="4173" WIDTH="2046" HEIGHT="91" BASELINE="1659 4229 3705 4229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 4229 1659 4264 3705 4264 3705 4229 3705 4173 1659 4173 1659 4229"/>
+                        </Shape>
+                        <String CONTENT="were used as tassels. Fig. 196 shows a longer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l26" HPOS="1655" VPOS="4285" WIDTH="2046" HEIGHT="96" BASELINE="1659 4350 3701 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 4350 1659 4381 3696 4372 3701 4342 3688 4285 1655 4290 1659 4350"/>
+                        </Shape>
+                        <String CONTENT="form of a woman’s ear-ornament. More re-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l27" HPOS="1651" VPOS="4381" WIDTH="2050" HEIGHT="121" BASELINE="1655 4467 3701 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 4467 1655 4502 3696 4493 3701 4459 3688 4381 2630 4402 1828 4385 1824 4385 1651 4407 1655 4467"/>
+                        </Shape>
+                        <String CONTENT="cently the Indians have cut ear-ornaments of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l28" HPOS="1651" VPOS="4519" WIDTH="2054" HEIGHT="100" BASELINE="1655 4589 3705 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 4589 1655 4619 3701 4610 3705 4580 3692 4519 1651 4524 1655 4589"/>
+                        </Shape>
+                        <String CONTENT="varying shapes and sizes from sheet-copper or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l29" HPOS="1659" VPOS="4641" WIDTH="2046" HEIGHT="95" BASELINE="1659 4701 3705 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 4701 1659 4736 3705 4736 3705 4701 3705 4641 1659 4641 1659 4701"/>
+                        </Shape>
+                        <String CONTENT="from copper kettles bought from the Hudson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l30" HPOS="1655" VPOS="4736" WIDTH="2054" HEIGHT="139" BASELINE="1659 4823 3709 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 4823 1659 4853 2279 4875 2283 4875 2288 4875 2335 4853 3068 4870 3072 4870 3077 4870 3081 4870 3081 4866 3103 4849 3458 4849 3540 4870 3545 4870 3549 4870 3705 4844 3709 4814 3701 4758 3280 4736 3276 4736 1655 4758 1659 4823"/>
+                        </Shape>
+                        <String CONTENT="Bay Company. Often as many as four pen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l31" HPOS="1651" VPOS="4857" WIDTH="2054" HEIGHT="113" BASELINE="1655 4940 3705 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 4940 1655 4970 3701 4961 3705 4931 3696 4875 1690 4857 1685 4857 1681 4857 1677 4857 1651 4870 1655 4940"/>
+                        </Shape>
+                        <String CONTENT="dants were worn in each ear. The holes for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l32" HPOS="1651" VPOS="4970" WIDTH="2050" HEIGHT="121" BASELINE="1655 5061 3701 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 5061 1655 5091 3696 5083 3701 5052 3692 4996 3012 4970 3007 4970 3003 4970 2999 4970 2964 4992 2916 4970 2912 4970 2908 4970 2903 4970 2812 4992 2760 4970 2756 4970 2752 4970 2608 4996 2318 4974 2314 4974 2309 4974 2305 4974 2305 4979 2283 5000 1898 5000 1698 4974 1694 4974 1690 4974 1685 4974 1651 4992 1655 5061"/>
+                        </Shape>
+                        <String CONTENT="these were made along the helix of each ear."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l33" HPOS="1659" VPOS="5087" WIDTH="2050" HEIGHT="117" BASELINE="1664 5174 3709 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1664 5174 1664 5204 3705 5195 3709 5165 3701 5113 3449 5087 3445 5087 3441 5087 3436 5087 3436 5091 3415 5113 3146 5113 3038 5087 3033 5087 3029 5087 2955 5113 1659 5113 1664 5174"/>
+                        </Shape>
+                        <String CONTENT="The Lower Thompsons sometimes used ear-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l34" HPOS="1655" VPOS="5208" WIDTH="2054" HEIGHT="117" BASELINE="1659 5291 3709 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 5291 1659 5325 3705 5317 3709 5282 3701 5230 2691 5208 2686 5208 2682 5208 2678 5208 2647 5230 2058 5213 2054 5213 1655 5234 1659 5291"/>
+                        </Shape>
+                        <String CONTENT="ornaments of abelone shell. Nose-ornaments"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l35" HPOS="1655" VPOS="5325" WIDTH="2050" HEIGHT="130" BASELINE="1659 5408 3705 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 5408 1659 5438 3670 5455 3675 5455 3679 5455 3683 5455 3683 5451 3705 5429 3705 5399 3696 5347 2747 5325 2743 5325 2739 5325 2652 5347 2067 5330 2062 5330 1655 5351 1659 5408"/>
+                        </Shape>
+                        <String CONTENT="were used by women only. These generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l36" HPOS="1655" VPOS="5447" WIDTH="2054" HEIGHT="112" BASELINE="1659 5529 3709 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 5529 1659 5559 3705 5551 3709 5520 3701 5464 1863 5447 1859 5447 1655 5468 1659 5529"/>
+                        </Shape>
+                        <String CONTENT="consisted of one or more dentalium shells"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l37" HPOS="1659" VPOS="5555" WIDTH="2055" HEIGHT="152" BASELINE="1664 5655 3714 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1664 5655 1664 5685 2106 5707 2110 5707 2114 5707 2119 5707 2119 5702 2140 5685 2383 5702 2387 5702 2934 5681 2990 5702 2994 5702 2999 5702 3003 5702 3007 5702 3042 5676 3068 5698 3072 5698 3077 5698 3081 5698 3085 5698 3168 5676 3233 5698 3237 5698 3241 5698 3709 5672 3714 5642 3709 5581 3688 5559 3688 5555 3683 5555 3679 5555 3675 5555 3670 5555 3666 5555 3631 5577 3302 5555 3298 5555 3150 5577 3025 5555 3020 5555 3016 5555 2942 5581 2665 5559 2660 5559 2483 5581 2413 5559 2409 5559 2405 5559 2400 5559 2331 5585 1698 5564 1694 5564 1690 5564 1685 5564 1659 5581 1664 5655"/>
+                        </Shape>
+                        <String CONTENT="(Fig. 197) or a piece of bone (Fig. 198) passed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l38" HPOS="1659" VPOS="5707" WIDTH="2055" HEIGHT="91" BASELINE="1659 5767 3714 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 5767 1659 5798 3714 5798 3714 5767 3714 5707 1659 5707 1659 5767"/>
+                        </Shape>
+                        <String CONTENT="through the septum of the nose a sufficient"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l39" HPOS="1161" VPOS="5793" WIDTH="2553" HEIGHT="126" BASELINE="1165 5889 3714 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1334 5806 1291 5811 1248 5815 1204 5819 1161 5824 1165 5889 1165 5919 3709 5906 3714 5876 3709 5819 3653 5793 3649 5793 3644 5793 3640 5793 3558 5815 2834 5798 2830 5798 2825 5798 2821 5798 2821 5802 2799 5819 2665 5798 2660 5798 2543 5819 1971 5802 1967 5802 1963 5802 1958 5802 1924 5824 1334 5802 1334 5806"/>
+                        </Shape>
+                        <String CONTENT="distance to allow the ends to project beyond the nostrils"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l40" HPOS="1165" VPOS="5915" WIDTH="2544" HEIGHT="117" BASELINE="1170 6006 3709 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6006 1170 6032 3705 6023 3709 5997 3701 5941 3458 5915 3454 5915 3341 5936 3298 5915 3293 5915 3289 5915 3285 5915 3280 5915 3280 5919 3259 5941 3042 5941 2973 5915 2968 5915 2964 5915 2960 5915 2955 5915 2916 5941 2647 5941 2487 5915 2483 5915 2357 5941 1659 5919 1655 5919 1503 5941 1382 5919 1378 5919 1165 5945 1170 6006"/>
+                        </Shape>
+                        <String CONTENT="on either side. Copper and slate were also used. Some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l41" HPOS="1165" VPOS="6053" WIDTH="2549" HEIGHT="104" BASELINE="1170 6123 3714 6114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6123 1170 6157 3709 6149 3714 6114 3701 6053 1165 6058 1170 6123"/>
+                        </Shape>
+                        <String CONTENT="were crescent-shaped, but the great majority of them were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l42" HPOS="1161" VPOS="6157" WIDTH="2553" HEIGHT="117" BASELINE="1165 6244 3714 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 6244 1165 6274 3709 6257 3714 6227 3705 6170 1798 6157 1794 6157 1789 6157 1742 6179 1230 6162 1226 6162 1222 6162 1161 6179 1165 6244"/>
+                        </Shape>
+                        <String CONTENT="straight. Scalps of red-headed woodpeckers were inserted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l43" HPOS="1161" VPOS="6266" WIDTH="2553" HEIGHT="121" BASELINE="1165 6361 3714 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 6361 1165 6387 3714 6374 3714 6348 3705 6292 3484 6266 3480 6266 3475 6266 3384 6287 3350 6266 3345 6266 3341 6266 3337 6266 3332 6266 3328 6266 3328 6270 3306 6292 3129 6292 3081 6266 3077 6266 3072 6266 3068 6266 3003 6287 2934 6266 2929 6266 2925 6266 2773 6292 2743 6270 2739 6270 2734 6270 2730 6270 2305 6292 2171 6270 2166 6270 2162 6270 2158 6270 2158 6274 2136 6292 1971 6274 1967 6274 1815 6296 1759 6274 1755 6274 1750 6274 1746 6274 1672 6296 1625 6274 1620 6274 1616 6274 1612 6274 1607 6274 1607 6279 1586 6300 1265 6300 1187 6274 1183 6274 1178 6274 1174 6274 1170 6274 1170 6279 1165 6279 1161 6279 1165 6361"/>
+                        </Shape>
+                        <String CONTENT="in one or both ends. The conical hole in the end of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-064_l44" HPOS="1161" VPOS="6387" WIDTH="2548" HEIGHT="139" BASELINE="1165 6482 3709 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3696 6404 2873 6387 2869 6387 2864 6387 2773 6409 2114 6391 2110 6391 1997 6413 1187 6396 1183 6396 1178 6396 1174 6396 1174 6400 1161 6409 1165 6482 1165 6513 3653 6526 3657 6526 3662 6526 3709 6500 3709 6469 3701 6413 3696 6404"/>
+                        </Shape>
+                        <String CONTENT="one shown in Fig. 198 was used for this purpose. Nose-"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

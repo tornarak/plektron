@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-1-028.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-1-028.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+                <TextBlock ID="text_1-028" HPOS="787" VPOS="924" WIDTH="3586" HEIGHT="5409"><TextLine ID="mz_1-028_l2" HPOS="807" VPOS="932" WIDTH="133" HEIGHT="105" BASELINE="811 987 940 994" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="811 951 811 987 807 1010 870 1037 873 1037 877 1037 881 1037 936 1018 940 994 940 936 830 932 811 951"/>
+                        </Shape>
+                        <String CONTENT="14"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l1" HPOS="1524" VPOS="924" WIDTH="2069" HEIGHT="102" BASELINE="1528 994 3593 983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1528 994 1528 1026 3590 1014 3593 983 3582 924 1524 932 1528 994"/>
+                        </Shape>
+                        <String CONTENT="BOAS, FACIAL PAINTINGS OF THE INDIANS"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l3" HPOS="787" VPOS="1143" WIDTH="3567" HEIGHT="114" BASELINE="791 1229 4354 1222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4315 1155 4291 1155 4260 1163 3758 1143 3754 1143 3605 1163 3492 1143 3488 1143 3327 1163 3166 1143 3162 1143 3158 1143 3104 1163 2806 1143 2802 1143 2798 1143 2739 1163 2633 1143 2629 1143 2625 1143 2563 1167 2418 1147 2414 1147 2410 1147 2331 1167 1238 1147 1234 1147 1097 1167 928 1147 924 1147 787 1171 791 1229 791 1257 4350 1257 4354 1222 4338 1155 4315 1155"/>
+                        </Shape>
+                        <String CONTENT="and to adapt to animal forms, than the human face. For this reason I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l4" HPOS="791" VPOS="1269" WIDTH="3567" HEIGHT="105" BASELINE="791 1347 4358 1347" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="791 1347 791 1374 4358 1374 4358 1347 4358 1288 4271 1269 4268 1269 4264 1269 4260 1269 4185 1288 4076 1269 4072 1269 3017 1288 2817 1269 2814 1269 2704 1288 2676 1269 2672 1269 2669 1269 2339 1269 2335 1269 2151 1288 2073 1269 2069 1269 2065 1269 2061 1269 1987 1288 1877 1269 1873 1269 1599 1288 1489 1269 1485 1269 1309 1288 991 1269 987 1269 791 1288 791 1347"/>
+                        </Shape>
+                        <String CONTENT="resolved to make a collection of facial paintings such as are used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l5" HPOS="791" VPOS="1382" WIDTH="2489" HEIGHT="114" BASELINE="795 1472 3280 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="795 1472 795 1496 3276 1488 3280 1464 3272 1406 2445 1382 2441 1382 2296 1402 2214 1382 2210 1382 2206 1382 1998 1406 1959 1386 1955 1386 1951 1386 1947 1386 1896 1406 1544 1386 1540 1386 1536 1386 1532 1386 1508 1410 1316 1410 1265 1386 1261 1386 1258 1386 1038 1406 928 1386 924 1386 921 1386 917 1386 917 1390 897 1406 819 1386 815 1386 811 1386 807 1386 803 1386 803 1390 799 1390 791 1394 795 1472"/>
+                        </Shape>
+                        <String CONTENT="Indians when adorning themselves for festive dances."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l6" HPOS="995" VPOS="1496" WIDTH="3363" HEIGHT="117" BASELINE="999 1586 4358 1574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="999 1586 999 1613 4354 1601 4358 1574 4350 1519 4146 1496 4142 1496 4138 1496 4134 1496 4103 1519 3680 1519 3617 1496 3613 1496 3609 1496 3605 1496 3554 1515 3472 1496 3468 1496 3464 1496 3323 1515 3252 1496 3249 1496 3245 1496 3241 1496 3237 1496 3209 1523 2625 1523 2582 1500 2578 1500 2574 1500 2449 1519 2343 1500 2339 1500 2092 1523 1697 1504 1693 1504 1689 1504 1622 1523 1540 1504 1536 1504 1532 1504 1528 1504 1473 1523 1434 1504 1430 1504 1426 1504 995 1515 999 1586"/>
+                        </Shape>
+                        <String CONTENT="The subjects that are used for this purpose are largely the crests of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l7" HPOS="791" VPOS="1621" WIDTH="3567" HEIGHT="110" BASELINE="795 1707 4358 1699" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="795 1707 795 1731 4354 1723 4358 1699 4350 1645 4256 1621 4252 1621 4248 1621 4189 1641 3335 1621 3331 1621 3327 1621 3323 1621 3296 1641 3233 1621 3229 1621 3225 1621 3053 1641 2990 1621 2986 1621 2982 1621 2978 1621 2939 1641 2802 1621 2798 1621 2794 1621 2727 1641 2657 1621 2653 1621 2649 1621 2645 1621 2567 1645 2375 1625 2371 1625 1779 1645 1638 1625 1634 1625 1520 1645 1191 1625 1187 1625 1183 1625 1136 1645 948 1625 944 1625 791 1648 795 1707"/>
+                        </Shape>
+                        <String CONTENT="various families. These are laid on in black, red, blue, and green; the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l8" HPOS="791" VPOS="1746" WIDTH="3567" HEIGHT="114" BASELINE="795 1829 4358 1821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="795 1829 795 1856 4350 1860 4358 1821 4350 1762 909 1746 905 1746 791 1766 795 1829"/>
+                        </Shape>
+                        <String CONTENT="colors being mixed with grease, and put on with the fingers, with brushes,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l9" HPOS="795" VPOS="1887" WIDTH="2661" HEIGHT="87" BASELINE="795 1942 3456 1942" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="795 1942 795 1974 3456 1974 3456 1942 3456 1887 795 1887 795 1942"/>
+                        </Shape>
+                        <String CONTENT="or by means of wooden stamps cut out for this purpose."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l10" HPOS="999" VPOS="1997" WIDTH="3363" HEIGHT="94" BASELINE="1003 2064 4362 2056" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1003 2064 1003 2091 4358 2083 4362 2056 4350 1997 999 1997 1003 2064"/>
+                        </Shape>
+                        <String CONTENT="The collection which is discussed in the present paper was obtained"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l11" HPOS="795" VPOS="2091" WIDTH="3551" HEIGHT="125" BASELINE="799 2181 4346 2169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="799 2181 799 2216 4342 2205 4346 2169 4334 2099 3727 2115 3590 2091 3586 2091 3582 2091 3578 2091 3539 2118 3233 2118 3178 2091 3174 2091 3170 2091 3013 2122 2571 2122 2429 2095 2426 2095 2288 2118 2222 2095 2218 2095 2214 2095 2081 2115 1983 2095 1979 2095 1975 2095 1912 2122 1602 2099 1599 2099 1595 2099 1591 2099 1555 2126 1430 2126 1066 2099 1062 2099 1058 2099 1054 2099 1019 2122 830 2099 826 2099 823 2099 819 2099 795 2115 799 2181"/>
+                        </Shape>
+                        <String CONTENT="from Ēˊdᴇnsâ, a Haida chief from Masset, one of the most famous artists of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l12" HPOS="795" VPOS="2220" WIDTH="3563" HEIGHT="110" BASELINE="799 2303 4358 2295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="799 2303 799 2330 4354 2326 4358 2295 4354 2240 4319 2220 4315 2220 4311 2220 4307 2220 4138 2240 4036 2220 4032 2220 4028 2220 3958 2240 3852 2220 3848 2220 3844 2220 3840 2220 3809 2244 3515 2244 3378 2220 3374 2220 3049 2240 2978 2220 2974 2220 2970 2220 2782 2240 2578 2220 2574 2220 2378 2244 1328 2224 1324 2224 1203 2244 1019 2224 1015 2224 1011 2224 948 2244 830 2224 826 2224 823 2224 819 2224 795 2240 799 2303"/>
+                        </Shape>
+                        <String CONTENT="the tribe. I have arranged the material in such an order as to begin with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l13" HPOS="795" VPOS="2338" WIDTH="3571" HEIGHT="113" BASELINE="799 2420 4366 2412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="799 2420 799 2451 4362 2444 4366 2412 4358 2357 2582 2338 2578 2338 2375 2357 834 2342 830 2342 826 2342 823 2342 795 2353 799 2420"/>
+                        </Shape>
+                        <String CONTENT="the most realistic, and proceed to higher and higher degrees of convention-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l14" HPOS="795" VPOS="2455" WIDTH="3563" HEIGHT="118" BASELINE="799 2541 4358 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="799 2541 799 2573 4354 2573 4358 2530 4354 2479 4291 2455 4287 2455 4283 2455 4279 2455 4217 2475 3664 2455 3660 2455 3303 2475 3241 2455 3237 2455 3233 2455 3080 2479 2543 2459 2539 2459 2418 2479 2343 2459 2339 2459 2335 2459 1959 2483 854 2463 850 2463 846 2463 795 2483 799 2541"/>
+                        </Shape>
+                        <String CONTENT="alism, until in the last group of paintings we find a number of purely"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l15" HPOS="799" VPOS="2581" WIDTH="2160" HEIGHT="117" BASELINE="803 2659 2959 2651" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="803 2659 803 2698 2955 2686 2959 2651 2951 2600 2120 2581 2116 2581 799 2604 803 2659"/>
+                        </Shape>
+                        <String CONTENT="geometrical designs representing animal forms."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l16" HPOS="995" VPOS="2694" WIDTH="3374" HEIGHT="133" BASELINE="999 2784 4369 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="999 2784 999 2804 1802 2827 1806 2827 2206 2804 2426 2823 2429 2823 2966 2804 2998 2823 3002 2823 3006 2823 3009 2823 3186 2804 3217 2823 3221 2823 3225 2823 3229 2823 3774 2800 3840 2820 3844 2820 3848 2820 3993 2800 4025 2820 4028 2820 4032 2820 4036 2823 4279 2823 4279 2820 4283 2820 4369 2792 4369 2773 4366 2718 4307 2694 4303 2694 4299 2694 4295 2694 4209 2714 4048 2694 4044 2694 4040 2694 3993 2714 3194 2698 3190 2698 3186 2698 3182 2698 3158 2718 3045 2698 3041 2698 3037 2698 2970 2718 2837 2698 2833 2698 2829 2698 2825 2698 2794 2722 2606 2722 2492 2698 2488 2698 2484 2698 2445 2718 2245 2698 2241 2698 2026 2722 1892 2702 1889 2702 1650 2722 1602 2702 1599 2702 1250 2702 1246 2702 1242 2702 1199 2722 1034 2702 1030 2702 1026 2702 1022 2702 995 2718 999 2784"/>
+                        </Shape>
+                        <String CONTENT="One interesting point was brought out in the beginning of my investi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l17" HPOS="799" VPOS="2816" WIDTH="3567" HEIGHT="129" BASELINE="803 2906 4366 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="803 2906 803 2945 4362 2917 4366 2894 4358 2839 4264 2816 4260 2816 4256 2816 4201 2835 4154 2816 4150 2816 4146 2816 3699 2835 3633 2816 3629 2816 3625 2816 3433 2835 3370 2816 3366 2816 3362 2816 3170 2839 3076 2820 3072 2820 3068 2820 3002 2839 2598 2820 2594 2820 2277 2839 2057 2820 2053 2820 2049 2820 1979 2843 1207 2823 1203 2823 1085 2843 932 2823 928 2823 799 2847 803 2906"/>
+                        </Shape>
+                        <String CONTENT="gation. The decorations differ according to the rank and wealth of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l18" HPOS="803" VPOS="2933" WIDTH="3563" HEIGHT="122" BASELINE="807 3023 4366 3008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 3023 807 3055 4362 3039 4366 3008 4362 2957 4303 2933 4299 2933 4295 2933 4197 2957 3797 2957 3723 2933 3719 2933 3715 2933 3711 2933 3668 2953 3570 2933 3566 2933 3562 2933 3468 2957 3413 2937 3409 2937 3405 2937 3154 2957 3088 2937 3084 2937 3080 2937 2578 2961 2480 2941 2476 2941 2147 2961 1975 2941 1971 2941 1869 2961 1795 2941 1791 2941 1787 2941 1665 2964 1634 2945 1630 2945 1626 2945 1622 2945 1430 2964 1246 2945 1242 2945 1238 2945 1234 2945 1203 2968 803 2968 807 3023"/>
+                        </Shape>
+                        <String CONTENT="wearer. The full and rather realistic representations of animals are consid-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l19" HPOS="799" VPOS="3062" WIDTH="3567" HEIGHT="114" BASELINE="803 3145 4366 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="803 3145 803 3176 4362 3164 4366 3133 4358 3078 1990 3062 1987 3062 1869 3082 968 3066 964 3066 799 3086 803 3145"/>
+                        </Shape>
+                        <String CONTENT="ered of greater value, and as indicating higher rank, than conventional repre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l20" HPOS="799" VPOS="3180" WIDTH="2391" HEIGHT="110" BASELINE="803 3262 3190 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="803 3262 803 3290 3186 3282 3190 3254 3182 3199 2026 3180 2022 3180 2018 3180 1975 3199 971 3184 968 3184 799 3203 803 3262"/>
+                        </Shape>
+                        <String CONTENT="sentations which consist of symbols of the animals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l21" HPOS="1003" VPOS="3317" WIDTH="3363" HEIGHT="94" BASELINE="1007 3384 4366 3376" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1007 3384 1007 3411 4362 3403 4366 3376 4358 3317 1003 3317 1007 3384"/>
+                        </Shape>
+                        <String CONTENT="Before I begin to discuss the meanings of the facial paintings, it may be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l22" HPOS="803" VPOS="3419" WIDTH="3559" HEIGHT="113" BASELINE="807 3505 4362 3489" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 3505 807 3532 4358 3517 4362 3489 4354 3434 2582 3419 2578 3419 2574 3419 2520 3438 1744 3423 1740 3423 1610 3442 944 3427 940 3427 803 3446 807 3505"/>
+                        </Shape>
+                        <String CONTENT="well to make a brief statement explaining the social organization of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l23" HPOS="811" VPOS="3536" WIDTH="3551" HEIGHT="122" BASELINE="811 3622 4362 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="811 3622 811 3646 4354 3658 4362 3622 4358 3564 4228 3536 3993 3536 3989 3536 3985 3536 3981 3536 3946 3560 3648 3536 3644 3536 3640 3536 3574 3560 3307 3536 3303 3536 3300 3536 3205 3560 3119 3536 3115 3536 3111 3536 3107 3536 3041 3564 2817 3564 2766 3536 2763 3536 2759 3536 2755 3536 2692 3564 2308 3564 2257 3536 2253 3536 2249 3536 2245 3536 2241 3536 2202 3560 2155 3536 2151 3536 2147 3536 1943 3556 1877 3536 1873 3536 1869 3536 1865 3536 1861 3536 1830 3560 1744 3536 1740 3536 1736 3536 1732 3536 1728 3536 1693 3560 1583 3536 1579 3536 1457 3560 1336 3536 1332 3536 1207 3564 1089 3564 1046 3536 1042 3536 1038 3536 1034 3536 811 3548 811 3622"/>
+                        </Shape>
+                        <String CONTENT="Haida. The tribe is divided into two clans,—the Raven clan, or Qʼoāˊla;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l24" HPOS="803" VPOS="3654" WIDTH="3559" HEIGHT="117" BASELINE="807 3740 4362 3728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 3740 807 3771 4358 3760 4362 3728 4354 3677 3797 3654 3793 3654 3680 3673 3625 3654 3621 3654 3617 3654 3613 3654 3562 3673 3456 3654 3452 3654 3448 3654 3445 3654 3413 3677 2637 3677 2449 3658 2445 3658 2257 3677 2186 3658 2183 3658 2179 3658 2175 3658 2132 3677 1990 3658 1987 3658 1853 3681 948 3662 944 3662 803 3685 807 3740"/>
+                        </Shape>
+                        <String CONTENT="and the Eagle clan, or G˙itʼinaˊ,—which are exogamous. Each of these clans"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l25" HPOS="799" VPOS="3775" WIDTH="3567" HEIGHT="118" BASELINE="803 3865 4366 3854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="803 3865 803 3893 4362 3881 4366 3854 4358 3799 3574 3775 3570 3775 3480 3795 3413 3775 3409 3775 3405 3775 3139 3799 2810 3779 2806 3779 2802 3779 2727 3799 2672 3779 2669 3779 2665 3779 2661 3779 2621 3799 2563 3779 2559 3779 2555 3779 2328 3799 2269 3779 2265 3779 2261 3779 2257 3779 2183 3803 799 3803 803 3865"/>
+                        </Shape>
+                        <String CONTENT="is subdivided into a great number of families, many of which derive their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l26" HPOS="803" VPOS="3901" WIDTH="3566" HEIGHT="109" BASELINE="807 3983 4369 3975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 3983 807 4010 4366 4002 4369 3975 4362 3920 2586 3901 2582 3901 2578 3901 2523 3920 1156 3904 1152 3904 803 3924 807 3983"/>
+                        </Shape>
+                        <String CONTENT="names from the localities at which they are believed to have originated."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l27" HPOS="803" VPOS="4030" WIDTH="3563" HEIGHT="102" BASELINE="807 4104 4366 4092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 4104 807 4132 4362 4128 4366 4092 4354 4030 803 4034 807 4104"/>
+                        </Shape>
+                        <String CONTENT="Each family has a number of crests. A few of these are common to all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l28" HPOS="799" VPOS="4136" WIDTH="3567" HEIGHT="117" BASELINE="803 4226 4366 4214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="803 4226 803 4253 4362 4245 4366 4214 4354 4147 3801 4155 3735 4136 3731 4136 3727 4136 3609 4155 3452 4136 3448 4136 3445 4136 3441 4136 3409 4159 3100 4159 3033 4139 3029 4139 3025 4139 3021 4139 2947 4159 2853 4139 2849 4139 2845 4139 2794 4159 2735 4139 2731 4139 2727 4139 2723 4139 2669 4159 2437 4139 2433 4139 2324 4159 2269 4139 2265 4139 2261 4139 2257 4139 2214 4159 2069 4139 2065 4139 2061 4139 1979 4163 1469 4143 1465 4143 1352 4163 1022 4143 1019 4143 1015 4143 960 4163 850 4143 846 4143 842 4143 799 4163 803 4226"/>
+                        </Shape>
+                        <String CONTENT="the families of the clan. All the G˙itʼinaˊ, for instance, have the eagle, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l29" HPOS="803" VPOS="4253" WIDTH="3566" HEIGHT="118" BASELINE="807 4347 4369 4335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 4347 807 4371 4366 4363 4369 4335 4362 4280 4252 4253 4248 4253 4134 4277 3829 4253 3825 4253 3821 4253 3817 4253 3782 4280 3664 4280 3484 4253 3480 4253 3288 4277 3186 4253 3182 4253 3178 4253 3174 4253 3060 4280 2931 4257 2927 4257 2923 4257 2849 4280 2802 4257 2798 4257 2794 4257 2527 4280 2433 4257 2429 4257 2426 4257 2422 4257 2347 4280 2253 4257 2249 4257 2245 4257 2241 4257 2237 4257 2194 4280 1579 4261 1575 4261 1571 4261 1477 4284 1379 4261 1375 4261 1371 4261 1367 4261 1309 4284 1214 4261 1211 4261 1207 4261 1203 4261 1199 4261 1160 4284 1101 4265 1097 4265 1093 4265 991 4284 873 4261 870 4261 866 4261 803 4284 807 4347"/>
+                        </Shape>
+                        <String CONTENT="almost all the Qʼoāˊla have the bear and the killer whale. But besides"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l30" HPOS="799" VPOS="4382" WIDTH="3567" HEIGHT="110" BASELINE="803 4461 4366 4453" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="803 4461 803 4492 4362 4484 4366 4453 4358 4390 846 4382 842 4382 838 4382 799 4398 803 4461"/>
+                        </Shape>
+                        <String CONTENT="these, each family has a number of special crests, all of which are derived"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l31" HPOS="803" VPOS="4508" WIDTH="3559" HEIGHT="105" BASELINE="807 4586 4362 4574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 4586 807 4613 4358 4602 4362 4574 4354 4519 830 4508 826 4508 823 4508 819 4508 803 4519 807 4586"/>
+                        </Shape>
+                        <String CONTENT="from certain traditions setting forth the adventures of an ancestor of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l32" HPOS="803" VPOS="4621" WIDTH="3563" HEIGHT="106" BASELINE="807 4700 4366 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 4700 807 4727 4362 4719 4366 4688 4358 4633 838 4621 834 4621 830 4621 826 4621 803 4633 807 4700"/>
+                        </Shape>
+                        <String CONTENT="family. Most of these traditions tell of his encounter with an animal or a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l33" HPOS="803" VPOS="4735" WIDTH="3555" HEIGHT="129" BASELINE="807 4821 4358 4809" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 4821 807 4844 1657 4864 1661 4864 1665 4864 1669 4864 1700 4844 2770 4860 2774 4860 2778 4860 2857 4841 2986 4860 2990 4860 2994 4860 3064 4841 3166 4860 3170 4860 3303 4837 3409 4856 3413 4856 3417 4856 3460 4837 3601 4856 3605 4856 3609 4856 3668 4837 3766 4856 3770 4856 4354 4837 4358 4809 4350 4758 4256 4735 4252 4735 3809 4754 3746 4735 3742 4735 3738 4735 3735 4735 3648 4754 3421 4735 3417 4735 3303 4754 3276 4735 3272 4735 3268 4735 3264 4735 3084 4758 2939 4739 2935 4739 2931 4739 2857 4758 2453 4739 2449 4739 2445 4739 2441 4739 2410 4762 2175 4762 1994 4739 1990 4739 1987 4739 1983 4739 1951 4762 1806 4743 1802 4743 1798 4743 1728 4762 1199 4743 1195 4743 1073 4762 921 4743 917 4743 803 4766 807 4821"/>
+                        </Shape>
+                        <String CONTENT="spirit, which, from that time on, became the crest of his family. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l34" HPOS="811" VPOS="4852" WIDTH="3558" HEIGHT="118" BASELINE="815 4942 4369 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 4942 815 4970 4366 4958 4369 4931 4362 4876 3586 4852 3582 4852 3578 4852 3499 4872 3397 4852 3394 4852 3284 4872 3217 4852 3213 4852 3209 4852 3205 4852 3202 4852 3170 4880 2911 4880 2868 4856 2864 4856 2861 4856 2857 4856 2802 4876 2629 4856 2625 4856 2410 4876 2167 4856 2163 4856 1916 4880 1861 4860 1857 4860 1853 4860 1704 4880 811 4876 815 4942"/>
+                        </Shape>
+                        <String CONTENT="Haida have maternal institutions counting descent in the female line; that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l35" HPOS="803" VPOS="4989" WIDTH="3566" HEIGHT="118" BASELINE="807 5060 4369 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 5060 807 5087 1987 5107 1990 5107 2100 5083 2618 5103 2621 5103 2833 5083 3053 5103 3057 5103 3323 5079 3640 5099 3644 5099 3648 5099 3719 5079 3801 5099 3805 5099 3809 5099 3899 5079 3966 5099 3970 5099 3974 5099 4366 5079 4369 5048 4358 4989 803 4993 807 5060"/>
+                        </Shape>
+                        <String CONTENT="is to say, the child belongs to its mother’s clan, and inherits its maternal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l36" HPOS="803" VPOS="5091" WIDTH="3563" HEIGHT="122" BASELINE="807 5185 4366 5170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 5185 807 5213 4362 5201 4366 5170 4358 5111 3593 5091 3590 5091 3464 5115 3425 5095 3421 5095 3417 5095 3041 5115 2986 5095 2982 5095 2978 5095 2669 5115 2606 5095 2602 5095 2598 5095 2594 5095 2590 5095 2559 5119 2179 5099 2175 5099 2171 5099 2167 5099 2135 5119 1932 5103 1928 5103 1622 5123 1548 5103 1544 5103 1540 5103 1383 5123 1316 5103 1312 5103 1309 5103 1140 5123 979 5103 975 5103 803 5123 807 5185"/>
+                        </Shape>
+                        <String CONTENT="uncle’s rank and property. Not all the members of the family use all its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l37" HPOS="803" VPOS="5224" WIDTH="3570" HEIGHT="126" BASELINE="807 5307 4373 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 5307 807 5330 1983 5350 1987 5350 1990 5350 1994 5350 2026 5330 4338 5342 4342 5342 4346 5342 4350 5342 4373 5322 4373 5295 4366 5240 2049 5224 2045 5224 1928 5244 1011 5228 1007 5228 803 5248 807 5307"/>
+                        </Shape>
+                        <String CONTENT="crests. In the beginning the youth seems to possess the most general crest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l38" HPOS="807" VPOS="5330" WIDTH="3562" HEIGHT="122" BASELINE="811 5424 4369 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="811 5424 811 5452 4366 5436 4369 5408 4362 5354 4138 5330 4134 5330 4130 5330 4126 5330 4095 5354 3817 5354 3770 5330 3766 5330 3762 5330 3668 5350 3613 5330 3609 5330 3605 5330 3601 5330 3597 5330 3566 5350 3237 5334 3233 5334 3111 5354 3068 5334 3064 5334 3060 5334 3057 5334 2994 5354 2939 5334 2935 5334 2931 5334 2727 5354 2661 5334 2657 5334 2653 5334 2649 5334 2551 5358 1924 5338 1920 5338 1916 5338 1849 5358 1755 5338 1751 5338 1747 5338 1689 5361 893 5342 889 5342 885 5342 807 5365 811 5424"/>
+                        </Shape>
+                        <String CONTENT="of the clan only,—the G˙itʼinaˊ the eagle, and the Qʼoāˊla the bear and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l39" HPOS="803" VPOS="5452" WIDTH="3563" HEIGHT="129" BASELINE="807 5546 4366 5534" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="807 5546 807 5569 3174 5581 3178 5581 3288 5561 4362 5561 4366 5534 4358 5471 4005 5452 4001 5452 3997 5452 3919 5471 3836 5452 3833 5452 3829 5452 3825 5452 3742 5471 3688 5452 3684 5452 3680 5452 3676 5452 3613 5475 3217 5475 3174 5452 3170 5452 3166 5452 3162 5452 3158 5452 3127 5475 3080 5455 3076 5455 3072 5455 3068 5455 3021 5475 2841 5455 2837 5455 2700 5479 2441 5479 2410 5455 2406 5455 2402 5455 2398 5455 2085 5475 2030 5455 2026 5455 2022 5455 2018 5455 2014 5455 1979 5479 1736 5459 1732 5459 1634 5479 1555 5459 1552 5459 1548 5459 1544 5459 1493 5479 1324 5459 1320 5459 803 5471 807 5546"/>
+                        </Shape>
+                        <String CONTENT="killer whale. As he reaches higher social rank by repeated distributions"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l40" HPOS="807" VPOS="5585" WIDTH="3562" HEIGHT="109" BASELINE="811 5667 4369 5651" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="811 5667 811 5694 4366 5679 4369 5651 4362 5585 1736 5585 1732 5585 1728 5585 1689 5604 881 5589 877 5589 873 5589 807 5608 811 5667"/>
+                        </Shape>
+                        <String CONTENT="of property among the members of the opposite clan, he becomes entitled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l41" HPOS="807" VPOS="5706" WIDTH="3559" HEIGHT="118" BASELINE="811 5784 4366 5773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="811 5784 811 5808 3158 5824 3162 5824 3166 5824 3217 5804 4236 5820 4240 5820 4366 5796 4366 5773 4358 5718 842 5706 838 5706 834 5706 830 5706 807 5718 811 5784"/>
+                        </Shape>
+                        <String CONTENT="to the privilege of using other crests; but the use of the total number be-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l42" HPOS="807" VPOS="5831" WIDTH="2645" HEIGHT="102" BASELINE="811 5906 3452 5894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="811 5906 811 5933 3448 5922 3452 5894 3441 5831 807 5835 811 5906"/>
+                        </Shape>
+                        <String CONTENT="longing to the family seems to be restricted to its chief."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l43" HPOS="1011" VPOS="5933" WIDTH="3351" HEIGHT="141" BASELINE="1015 6027 4362 6012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1015 6027 1015 6055 1606 6055 1693 6074 1697 6074 1700 6074 2018 6051 2676 6070 2680 6070 2864 6047 3080 6047 3111 6066 3115 6066 3119 6066 3123 6066 3245 6047 3331 6066 3335 6066 3339 6066 3652 6043 3754 6063 3758 6063 4362 6043 4362 6012 4354 5957 4166 5933 4162 5933 4158 5933 4154 5933 4126 5957 1011 5957 1015 6027"/>
+                        </Shape>
+                        <String CONTENT="I shall now proceed to a description of the designs represented on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l44" HPOS="811" VPOS="6051" WIDTH="615" HEIGHT="137" BASELINE="815 6145 1426 6137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="811 6086 815 6145 815 6168 1089 6188 1093 6188 1097 6188 1101 6188 1124 6168 1383 6184 1387 6184 1391 6184 1395 6184 1426 6164 1426 6137 1418 6066 1242 6051 1238 6051 1234 6051 1230 6051 1199 6070 1160 6051 1156 6051 1152 6051 1148 6051 1144 6051 1105 6078 964 6078 834 6055 830 6055 826 6055 823 6055 823 6059 819 6059 815 6059 811 6086"/>
+                        </Shape>
+                        <String CONTENT="Plates I-VI.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-028_l45" HPOS="1928" VPOS="6239" WIDTH="1250" HEIGHT="94" BASELINE="1932 6298 3178 6290" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1932 6298 1932 6333 3174 6325 3178 6290 3166 6239 1928 6243 1932 6298"/>
+                        </Shape>
+                        <String CONTENT="¹ From drawings by Mr. Rudolph Weber."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

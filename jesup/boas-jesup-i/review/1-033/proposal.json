@@ -1,0 +1,244 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "OF NORTHERN BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "19"
+    },
+    "2": {
+      "text": "The next series of paintings symbolize the animals by means of their"
+    },
+    "3": {
+      "text": "tails. In Fig. 2, Plate III, we see the tail of the fabulous monster Wasx.",
+      "native": "Wasx",
+      "second": {
+        "96": {
+          "read": "Wasx.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "This monster is believed to be half wolf and half whale. It is capable of"
+    },
+    "5": {
+      "text": "hunting on land as well as in the waters. Its favorite game is whales; and"
+    },
+    "6": {
+      "text": "when returning from hunting it carries one whale under each arm, one"
+    },
+    "7": {
+      "text": "in its mouth, one behind each ear, one under its dorsal fin, and one held"
+    },
+    "8": {
+      "text": "in its long tail. For this reason the curved tail in which it holds the"
+    },
+    "9": {
+      "text": "whale is one of its symbols. Fig. 3 is a rather realistic representation of"
+    },
+    "10": {
+      "text": "the wolf’s tail. The chief of the Yakᵘlāˊnas, instead of the painting, wears",
+      "native": "Yakᵘlāˊnas",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA",
+      "doubt": {
+        "Yakᵘlāˊnas": "mark after ā read as ˊ (straight stroke); may be ʼ (curled comma)"
+      },
+      "second": {
+        "51": {
+          "read": "Yakᵘlāˊnas,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "52": {
+          "read": "Yakᵘlāˊnas,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "two wolves’ tails tied to the top-knot of his hair, fastened by means of red"
+    },
+    "12": {
+      "text": "cedar-bark. With this he wears a twisted ring of red cedar-bark."
+    },
+    "13": {
+      "text": "The following series of birds’ tails is largely characterized by the form"
+    },
+    "14": {
+      "text": "of individual feathers. The hawk’s tail (Fig. 4) is shown spreading, with"
+    },
+    "15": {
+      "text": "pointed feathers, while the tails of the woodpecker (Fig. 5), and of the raven"
+    },
+    "16": {
+      "text": "(Figs. 6, 7) are shown with rounded tips and parallel feathers. Since the"
+    },
+    "17": {
+      "text": "symbol of the raven’s tail (Fig. 5) is not clear, it is supplemented by the"
+    },
+    "18": {
+      "text": "additional symbol of the raven’s throat, represented by red paint on the"
+    },
+    "19": {
+      "text": "throat of the dancer. Fig. 7 represents the raven’s tail split in two, the body"
+    },
+    "20": {
+      "text": "being indicated by the red paint extending from nose to chin, and one-half of"
+    },
+    "21": {
+      "text": "the tail being shown extending upward from each side of the mouth. This"
+    },
+    "22": {
+      "text": "painting is used by the chief of the Yakᵘlāˊnas, and is supplemented by a",
+      "native": "Yakᵘlāˊnas",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA",
+      "doubt": {
+        "Yakᵘlāˊnas": "mark after ā read as ˊ (straight stroke); may be ʼ (curled comma)"
+      },
+      "second": {
+        "57": {
+          "read": "Yakᵘlāˊnas,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "58": {
+          "read": "Yakᵘlāˊnas,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "carved raven-head, which is attached to the top-knot. Three ermine skins"
+    },
+    "24": {
+      "text": "are placed in its beak. Fig. 8 shows the wings of the raven on forehead"
+    },
+    "25": {
+      "text": "and left cheek; a single feather, perhaps a tail-feather, on the right cheek."
+    },
+    "26": {
+      "text": "This design is used by the G˙itsēˊes, a Tsimshian tribe. The tips of the",
+      "native": "G˙itsēˊes",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA",
+      "language": {
+        "G˙itsēˊes": "tsi"
+      },
+      "doubt": {
+        "G˙itsēˊes": "mark after ē read as ˊ (straight stroke); may be ʼ (curled comma)"
+      },
+      "second": {
+        "43": {
+          "read": "G˙itsēˊes, a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "44": {
+          "read": "G˙itsēˊes, a",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "feathers are cut out of copper and glued to the skin, while the bases are"
+    },
+    "28": {
+      "text": "painted green. In Fig. 9 we find a rather realistic representation of a raven’s"
+    },
+    "29": {
+      "text": "wing, supplemented by the red throat of the raven."
+    },
+    "30": {
+      "text": "Fig. 10 is a painting that is not used by the present Indians, but is"
+    },
+    "31": {
+      "text": "found on the mask representing Nenk˙ilsʟasʟîngaiˊ; that means “the future",
+      "native": "Nenk˙ilsʟasʟîngaiˊ",
+      "resolved": "˙ = U+02D9 | ʟ = U+029F | î = i+U+0302 | ˊ = U+02CA",
+      "meaning": {
+        "Nenk˙ilsʟasʟîngaiˊ": "the future Nenk˙ilsʟaʼs"
+      },
+      "doubt": {
+        "Nenk˙ilsʟasʟîngaiˊ": "final mark read as ʼ (curled comma); may be ˊ (straight stress stroke)"
+      },
+      "second": {
+        "55": {
+          "read": "Nenk˙ilsʟasʟîngaiˊ;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "Nenk˙ilsʟaˊs.” Nenk˙ilsʟaˊs is the mythical name of the uncle of the Raven.",
+      "native": "Nenk˙ilsʟaˊs Nenk˙ilsʟaˊs",
+      "resolved": "˙ = U+02D9 | ʟ = U+029F | ˊ = U+02CA",
+      "meaning": {
+        "Nenk˙ilsʟaˊs": "the mythical name of the uncle of the Raven"
+      },
+      "second": {
+        "18": {
+          "read": "Nenk˙ilsʟaˊs.” Nenk˙ilsʟaˊs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "The name was later on inherited by the Raven himself, who for this reason"
+    },
+    "34": {
+      "text": "is called “the future Nenk˙ilsʟaˊs.” According to tradition he killed the",
+      "native": "Nenk˙ilsʟaˊs",
+      "resolved": "˙ = U+02D9 | ʟ = U+029F | ˊ = U+02CA",
+      "second": {
+        "40": {
+          "read": "Nenk˙ilsʟaˊs.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "bird tsʼāˊgul, put on its skin, and flew up to heaven, where he liberated the",
+      "native": "tsʼāˊgul",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "12": {
+          "read": "tsʼāˊgul,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "sun.¹ The painting represents the feathers of the bird Tsʼāˊgul.",
+      "native": "Tsʼāˊgul",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "92": {
+          "read": "Tsʼāˊgul.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "In Figs. 11 and 12 we find the red tuft of the puffin. This is also used"
+    },
+    "38": {
+      "text": "in various positions. It is sometimes worn on cheek and forehead, as shown"
+    },
+    "39": {
+      "text": "in the present figures. Sometimes it is placed on the chin. Fig. 13 is the"
+    },
+    "40": {
+      "text": "arm of the devil-fish, set with sucking-cups. In Figs. 14, 15, and 16, we"
+    },
+    "41": {
+      "text": "have the backs and dorsal fins of the right whale, the killer whale, and the"
+    },
+    "42": {
+      "text": "dog-fish. The right whale is characterized by its red color; the killer whale,"
+    },
+    "43": {
+      "text": "¹ Recorded by George M. Dawson, in Report of the Geological Survey of Canada for 1878-79, pp. 149, B, ff."
+    }
+  }
+}

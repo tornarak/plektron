@@ -1,0 +1,436 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE II."
+    },
+    "1": {
+      "text": "Fig. 1. — Beaver; red and black. Over nose: hat; over eyebrows: ears; on cheeks:",
+      "resolved": "— = U+2014"
+    },
+    "2": {
+      "text": "paws; on chin and lips: tail. Used by the Staˊstas of K˙ʼiūˊsta. (G˙itʼina.ˊ)",
+      "native": "Staˊstas K˙ʼiūˊsta G˙itʼina.ˊ",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ū = u+U+0304",
+      "as_printed": {
+        "K˙ʼiūˊsta": "printed without ʼ before the final a, as the scan shows",
+        "G˙itʼina.ˊ": "stress ˊ printed after the period, (G˙itʼina.ˊ), as the scan shows"
+      },
+      "second": {
+        "76": {
+          "read": "of K˙ʼiūˊsta.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "(G˙itʼina.ˊ)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "K˙ʼiūˊsta. (G˙itʼina.ˊ)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Fig. 2. — Raven; red and black. Over nose: hat; over eyebrows: beak split in two;",
+      "resolved": "— = U+2014"
+    },
+    "4": {
+      "text": "on upper eyelids: tongue; on left cheek: tail; on right cheek: wing; on"
+    },
+    "5": {
+      "text": "chin and lips: belly. Used by the G˙itʼinaˊ.",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "88": {
+          "read": "the G˙itʼinaˊ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Fig. 3. — Killer whale; black and green. On right cheek: head; on forehead: dorsal",
+      "resolved": "— = U+2014"
+    },
+    "7": {
+      "text": "fin; on left cheek: tail. Used by women of the Staˊstas of K˙ʼiūˊsta.",
+      "native": "Staˊstas K˙ʼiūˊsta",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ū = u+U+0304",
+      "second": {
+        "92": {
+          "read": "of K˙ʼiūˊsta.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "(Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Fig. 4. — Dog-fish; red. On forehead: head with nostrils; under eyes: gills; on right",
+      "resolved": "— = U+2014"
+    },
+    "10": {
+      "text": "cheek: fin; under nose: tail split in two. Used by the Qʼonaqʼēˊowai of",
+      "native": "Qʼonaqʼēˊowai",
+      "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Qʼonaqʼēˊowai": "printed without the macron on the first o (Qʼonaqʼēˊowai), as the scan shows"
+      },
+      "note": "small speck printed below the n in Qʼonaqʼēˊowai",
+      "class": "artifact",
+      "second": {
+        "86": {
+          "read": "Qʼoṇaqʼēˊowai",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "Tʼanoˊ or Tlo. (G˙itʼinaˊ.)",
+      "native": "Tʼanoˊ Tlo G˙itʼinaˊ",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "77": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "26": {
+          "read": "Tʼanoˊ or Tlo.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "Fig. 5. — Sculpin; black, blue, lips red. The lips represent the mouth; on upper lip: the",
+      "resolved": "— = U+2014"
+    },
+    "13": {
+      "text": "spines; nostrils represented by circles on each side of mouth; on nose: dorsal"
+    },
+    "14": {
+      "text": "fins; on forehead: tail. Used by the G˙itʼîˊns of Sᵷaˊnguai or Ninstance.",
+      "native": "G˙itʼîˊns Sᵷaˊnguai",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA | ᵷ = U+1D77",
+      "second": {
+        "74": {
+          "read": "of Sᵷaˊnguai or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "57": {
+          "read": "G˙itʼîˊns",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Fig. 6. — Star-fish; red. The arms placed side by side. Used by the Sʼalᴇˊndas of Iāˊkʼō.",
+      "native": "Sʼalᴇˊndas Iāˊkʼō",
+      "resolved": "— = U+2014 | ʼ = U+02BC | ᴇ = U+1D07 | ˊ = U+02CA | ā = a+U+0304 | ō = o+U+0304",
+      "second": {
+        "82": {
+          "read": "the Sʼalᴇˊndas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "of Iāˊkʼō.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "Fig. 7. — Mouth of the sea-monster Tsʼān xōˊutsē (sea-bear); red and black. Used by",
+      "native": "Tsʼān xōˊutsē",
+      "resolved": "— = U+2014 | ʼ = U+02BC | ā = a+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "meaning": {
+        "Tsʼān xōˊutsē": "sea-bear"
+      },
+      "second": {
+        "50": {
+          "read": "Tsʼān xōˊutsē",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "the Yakᵘlāˊnas of Iāˊkʼō and the Nanaāˊri of the Stakinqoan of the Tlingit.",
+      "native": "Yakᵘlāˊnas Iāˊkʼō Nanaāˊri",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "12": {
+          "read": "the Yakᵘlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "49": {
+          "read": "Nanaāˊri",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "(Qʼoāˊla).",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(Qʼoāˊla).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Fig. 8. — Proboscis of mosquito; black. Tsimshian. (Laxskīˊyek.)",
+      "native": "Laxskīˊyek",
+      "resolved": "— = U+2014 | ī = i+U+0304 | ˊ = U+02CA",
+      "language": {
+        "Laxskīˊyek": "tsi"
+      },
+      "doubt": {
+        "Laxskīˊyek": "barred vowel may be ɪ with macron rather than i with macron"
+      },
+      "second": {
+        "89": {
+          "read": "(Laxskīˊyek.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Fig. 9. — Beak of hawk; black and red. Used by the Sʟêngalāˊnas of Iaˊan. (Qʼoāˊla.)",
+      "native": "Sʟêngalāˊnas Iaˊan Qʼoāˊla",
+      "resolved": "— = U+2014 | ʟ = U+029F | ê = e+U+0302 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "second": {
+        "8": {
+          "read": "Fig. 9.—Beak",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "the Sʟêngalāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "83": {
+          "read": "of Iaˊan.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "Fig. 10. — Mouth of frog; red. Used by the Qʼonaqʼēˊowai of Qʼuˊna or Skidans.",
+      "native": "Qʼonaqʼēˊowai Qʼuˊna",
+      "resolved": "— = U+2014 | ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Qʼonaqʼēˊowai": "printed without the macron on the first o (Qʼonaqʼēˊowai), as the scan shows"
+      },
+      "second": {
+        "80": {
+          "read": "of Qʼuˊna or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "63": {
+          "read": "Qʼonaqʼēˊowai",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Fig. 11. — On nose and cheek: paw and tail of sea-lion; black. Tail under right eye. On",
+      "resolved": "— = U+2014"
+    },
+    "26": {
+      "text": "chin: throat of killer whale; red. Used by the Skoāˊʟʼadas of ʟᵷāˊit or Gold",
+      "native": "Skoāˊʟʼadas ʟᵷāˊit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ᵷ = U+1D77",
+      "second": {
+        "85": {
+          "read": "of ʟᵷāˊit or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "69": {
+          "read": "the Skoāˊʟʼadas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "Harbor. (Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "72": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "19": {
+          "read": "Harbor.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "Fig. 12. — On forehead: paw of sea-lion; black. On chin: throat of killer whale; red.",
+      "resolved": "— = U+2014"
+    },
+    "29": {
+      "text": "Used by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor. (Qʼoāˊla.)",
+      "native": "Skoāˊʟʼadas ʟᵷāˊit Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ᵷ = U+1D77",
+      "second": {
+        "50": {
+          "read": "ʟᵷāˊit",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "Fig. 13. — On cheeks and forehead: tracks of bear; red and black. On chin: tail of",
+      "resolved": "— = U+2014"
+    },
+    "31": {
+      "text": "bear; red. Used by the Yakᵘlāˊnas of Iāˊkʼō and Nanaāˊri of the Stakinqoan",
+      "native": "Yakᵘlāˊnas Iāˊkʼō Nanaāˊri",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "38": {
+          "read": "the Yakᵘlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "of the Tlingit. (Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "80": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "Fig. 14. — Paws of the sea-monster Tsʼān xōˊutsē black. Used by the Yakᵘlāˊnas of",
+      "native": "Tsʼān xōˊutsē Yakᵘlāˊnas",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304 | ᵘ = U+1D58",
+      "second": {
+        "51": {
+          "read": "Tsʼān xōˊutsē ;",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "the Yakᵘlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "Iāˊkʼō and by the Nanaāˊri of the Stakinqoan of the Tlingit. (Qʼoāˊla.)",
+      "native": "Iāˊkʼō Nanaāˊri Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304"
+    },
+    "35": {
+      "text": "Fig. 15. — Paws of wolf; red and black. Used by the Qʼadasqēˊowai of Tʼanoˊ or Tlo.",
+      "native": "Qʼadasqēˊowai Tʼanoˊ Tlo",
+      "resolved": "— = U+2014 | ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "70": {
+          "read": "Qʼadasqēˊowai",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "86": {
+          "read": "Tʼanoˊ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "97": {
+          "read": "Tlo.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "(Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "Fig. 16. — Talons of eagle; black. Used by the Qʼonaqʼēˊowai of Tʼanoˊ or Tlo. (G˙itʼinaˊ.)",
+      "native": "Qʼonaqʼēˊowai Tʼanoˊ Tlo G˙itʼinaˊ",
+      "resolved": "— = U+2014 | ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "Qʼonaqʼēˊowai": "printed without the macron on the first o (Qʼonaqʼēˊowai), as the scan shows"
+      },
+      "second": {
+        "58": {
+          "read": "Qʼonaqʼēˊowai",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "83": {
+          "read": "Tlo.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

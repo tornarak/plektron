@@ -1,0 +1,157 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "22"
+    },
+    "1": {
+      "text": "BOAS, FACIAL PAINTINGS OF THE INDIANS"
+    },
+    "2": {
+      "text": "represents the throat of the monster Tsʼān xōˊutsē, which is characterized by a",
+      "native": "Tsʼān xōˊutsē",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "55": {
+          "read": "Tsʼān xōˊutsē,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "series of white spots. In Fig. 10 we find a broad red band surrounding the"
+    },
+    "4": {
+      "text": "whole face. This is intended to represent the eagle’s nest. In Fig. 11 we find"
+    },
+    "5": {
+      "text": "one side of the face painted black, the other side painted red. This is also the"
+    },
+    "6": {
+      "text": "symbol of an animal. It represents the halibut, the left side of the face indi-"
+    },
+    "7": {
+      "text": "cating the upper dark side of the animal, while the right side of the face"
+    },
+    "8": {
+      "text": "represents the light lower side of the animal. This painting is generally used"
+    },
+    "9": {
+      "text": "in connection with a peculiar hair-dress, the whole hair being tied up in a"
+    },
+    "10": {
+      "text": "knot on top of the head, and ten ermine skins being placed inside the knot,"
+    },
+    "11": {
+      "text": "which is fastened by means of red cedar-bark. Fig. 12, which represents mos-"
+    },
+    "12": {
+      "text": "quito bites, requires no explanation; but in Fig. 13 we see a principle applied"
+    },
+    "13": {
+      "text": "which becomes evident in many carvings of totem-poles.¹ Since in many"
+    },
+    "14": {
+      "text": "cases the rear side of the object cannot be decorated, the subject of the"
+    },
+    "15": {
+      "text": "decoration is split along its rear, and spread over the front of the object."
+    },
+    "16": {
+      "text": "In this manner the trunk of a tree, with holes made by a woodpecker, is"
+    },
+    "17": {
+      "text": "utilized in this figure. We notice two vertical black bars in the middle of"
+    },
+    "18": {
+      "text": "the face, representing the outlines of the tree. The holes made by the wood-"
+    },
+    "19": {
+      "text": "pecker on both sides of these lines must be explained in the following way:"
+    },
+    "20": {
+      "text": "The tree has been split on the rear side, and both halves of the rear portion"
+    },
+    "21": {
+      "text": "have been extended in such a way as to cover both sides of the face; so"
+    },
+    "22": {
+      "text": "that the fields to the left and to the right represent the rear of the tree."
+    },
+    "23": {
+      "text": "Figs. 14 and 15 symbolize copper plates, which are considered the most"
+    },
+    "24": {
+      "text": "valuable property by the Indians. The copper plates have an almost rec-"
+    },
+    "25": {
+      "text": "tangular form, being about twice as high as wide. They are strengthened"
+    },
+    "26": {
+      "text": "by means of a ridge running from the middle of one long side to the middle"
+    },
+    "27": {
+      "text": "of the opposite side. One of the squares is divided by another ridge, the"
+    },
+    "28": {
+      "text": "two ridges forming a T. The red bar on the faces in Figs. 14 and 15 repre-"
+    },
+    "29": {
+      "text": "sents the second ridge, which is considered the most valuable portion of"
+    },
+    "30": {
+      "text": "the copper plate. The Indians have a custom of breaking the coppers and"
+    },
+    "31": {
+      "text": "distributing them among the members of the tribe. When thus broken up"
+    },
+    "32": {
+      "text": "the second ridge is kept until the last, and has a much higher value than"
+    },
+    "33": {
+      "text": "all the other portions of the copper. The ridge is sometimes extended over"
+    },
+    "34": {
+      "text": "the hair, which in this case is tied up in two knots, one on each side of"
+    },
+    "35": {
+      "text": "the bar. The knots are tied with red cedar-bark, to which a large square"
+    },
+    "36": {
+      "text": "piece of abelone shell is attached. In Fig. 16 we find two pairs of parallel",
+      "as_printed": {
+        "abelone": "printed a-b-e-l-o-n-e"
+      },
+      "second": {
+        "16": {
+          "read": "of abelone",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "black lines, which remind us of Fig. 5, Plate V. Their meaning is, how-"
+    },
+    "38": {
+      "text": "ever, entirely distinct from the meaning of the previous figure. They represent"
+    },
+    "39": {
+      "text": "a rock-slide, more particularly the trees uprooted by the falling masses of"
+    },
+    "40": {
+      "text": "stone. Fig. 1, Plate VI, is identical with Fig. 6, Plate V, but it has a dif-"
+    },
+    "41": {
+      "text": "ferent meaning. It represents the red clouds of the evening sky, the clouds"
+    },
+    "42": {
+      "text": "being symbolized by the red paint covering the top of the head. In Fig. 2"
+    },
+    "43": {
+      "text": "¹ See Bulletin of the American Museum of Natural History, 1897, p. 156."
+    }
+  }
+}

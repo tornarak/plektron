@@ -1,0 +1,130 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "251"
+    },
+    "2": {
+      "text": "to which they moor their canoes, and then dip for salmon with the bag-net. No"
+    },
+    "3": {
+      "text": "platform is then needed. Hauls made this way are not as heavy as those from"
+    },
+    "4": {
+      "text": "platforms. On Thompson River, which has clear water, this kind of fishing is"
+    },
+    "5": {
+      "text": "generally done at night; but on Fraser River, where the water is very muddy,"
+    },
+    "6": {
+      "text": "fishing is carried on in the daytime. The lower course of Fraser River is particu-"
+    },
+    "7": {
+      "text": "larly well adapted to this method of fishing. The waters are exceedingly rapid,"
+    },
+    "8": {
+      "text": "compelling the fish to keep close to the banks. At the same time the salmon are"
+    },
+    "9": {
+      "text": "in good condition, having left the sea shortly before reaching the Fraser Cañon.",
+      "native": "Cañon",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "96": {
+          "read": "Cañon.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Numerous low points of rock jut out into the river, forming admirable stations",
+      "note": "isolated ink speck at the far right of the line, after 'stations'; not a printed period",
+      "class": "artifact"
+    },
+    "11": {
+      "text": "for the fishermen. Under these circumstances the Lower Thompsons catch plenty"
+    },
+    "12": {
+      "text": "of salmon, even in years when there is a comparative scarcity of fish; therefore"
+    },
+    "13": {
+      "text": "they confine themselves to curing the choicest fish only. The king salmon is"
+    },
+    "14": {
+      "text": "considered best. From it much oil is obtained."
+    },
+    "15": {
+      "text": "The handles of bag-nets in use in the Fraser Cañon are frequently very long,",
+      "native": "Cañon",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "62": {
+          "read": "Cañon",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "to facilitate their use from points some height above the water. As suitable"
+    },
+    "17": {
+      "text": "rocks are plentiful, fishing-platforms like those erected by the Upper Thompsons"
+    },
+    "18": {
+      "text": "are used in but few places."
+    },
+    "19": {
+      "text": "Another favorite method of fishing is by spearing from the shore while the"
+    },
+    "20": {
+      "text": "salmon are running. The spear (Fig. 231), which has a handle fifteen feet or"
+    },
+    "21": {
+      "text": "more in length, consists of two long prongs, each of which has a barb pointing"
+    },
+    "22": {
+      "text": "inward fastened at the end. The spear-head is attached loosely with a line to the"
+    },
+    "23": {
+      "text": "handle. When a fish is struck, the barbed points become detached from the"
+    },
+    "24": {
+      "text": "spear-head. The fish, with the detached barbed points in its body, is then"
+    },
+    "25": {
+      "text": "hauled ashore by means of the line. It is said that in some of these spears the"
+    },
+    "26": {
+      "text": "whole foreshaft is detachable. A spear consisting of a head with one long",
+      "note": "isolated ink speck at the far right of the line, after 'long'; not a printed comma",
+      "class": "artifact"
+    },
+    "27": {
+      "text": "barbed point is also used. Some of these are detachable, others not. The"
+    },
+    "28": {
+      "text": "spear is thrust right through the body of the fish, and is used with a very long"
+    },
+    "29": {
+      "text": "handle, for spearing fish off rocks or a considerable distance from shore. In the"
+    },
+    "30": {
+      "text": "stiller reaches of water, fish are speared from canoes at night by torchlight."
+    },
+    "31": {
+      "text": "The principal kind so caught is a large species of trout weighing from thirty-five"
+    },
+    "32": {
+      "text": "to fifty pounds. Every spring, about April, the Spences Bridge band, the only"
+    },
+    "33": {
+      "text": "Thompson Indians who spear large fish in this way, used to gather near the"
+    }
+  }
+}

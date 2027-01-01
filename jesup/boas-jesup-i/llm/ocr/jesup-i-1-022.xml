@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-1-022.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-1-022.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+                <TextBlock ID="text_1-022" HPOS="846" VPOS="673" WIDTH="3582" HEIGHT="5284"><TextLine ID="mz_1-022_l1" HPOS="1579" VPOS="673" WIDTH="2097" HEIGHT="114" BASELINE="1583 759 3676 752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3660 685 3519 673 3499 673 3460 673 3421 673 3382 673 3343 673 3303 673 3264 673 3225 673 3205 673 1599 693 1579 720 1583 759 1583 787 3672 779 3676 752 3668 712 3660 685"/>
+                        </Shape>
+                        <String CONTENT="OPERATIONS OF THE EXPEDITION IN 1897."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l2" HPOS="846" VPOS="900" WIDTH="3567" HEIGHT="122" BASELINE="850 990 4413 979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4373 920 4334 920 4295 916 4256 916 4244 916 4236 920 3664 900 3660 900 3656 900 3574 920 3515 900 3511 900 3507 900 3390 920 3331 900 3327 900 3323 900 3202 924 3076 904 3072 904 2476 924 2433 904 2429 904 2073 904 2069 904 2065 904 2061 904 2026 928 1983 908 1979 908 1975 908 1532 928 1501 908 1497 908 1493 908 1218 908 1214 908 1109 928 881 908 877 908 873 908 870 908 846 924 850 990 850 1022 4409 1010 4413 979 4405 924 4385 920 4373 920"/>
+                        </Shape>
+                        <String CONTENT="tribes of southern British Columbia, was carried on for the British Associa-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l3" HPOS="850" VPOS="1022" WIDTH="3563" HEIGHT="121" BASELINE="854 1112 4413 1100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="854 1112 854 1143 4409 1131 4413 1100 4405 1045 4228 1022 4224 1022 4221 1022 4170 1041 3452 1022 3448 1022 3221 1045 3104 1026 3100 1026 3096 1026 3037 1045 2994 1026 2990 1026 2986 1026 2829 1045 2676 1026 2672 1026 2669 1026 2665 1026 2633 1049 2382 1049 2128 1026 2124 1026 2120 1026 2030 1049 901 1030 897 1030 893 1030 850 1049 854 1112"/>
+                        </Shape>
+                        <String CONTENT="tion for the Advancement of Science, while all the remaining work was done"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l4" HPOS="854" VPOS="1143" WIDTH="1846" HEIGHT="133" BASELINE="858 1229 2700 1225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1229 858 1257 1446 1276 1450 1276 1454 1276 1508 1257 1650 1276 1653 1276 1877 1257 1959 1276 1963 1276 1967 1276 2151 1257 2335 1276 2339 1276 2696 1253 2700 1225 2692 1171 2433 1143 2429 1143 2426 1143 2422 1143 2394 1171 2265 1171 2183 1143 2179 1143 2175 1143 2171 1143 2112 1167 1998 1143 1994 1143 1990 1143 1928 1167 1838 1143 1834 1143 1830 1143 1826 1143 1771 1167 1732 1143 1728 1143 1724 1143 1720 1143 1716 1143 1642 1167 1516 1143 1512 1143 1508 1143 1504 1143 1504 1147 1481 1171 1316 1171 1234 1143 1230 1143 1226 1143 1222 1143 1128 1167 1081 1143 1077 1143 1073 1143 952 1167 893 1143 889 1143 885 1143 881 1143 877 1143 854 1159 858 1229"/>
+                        </Shape>
+                        <String CONTENT="for the Jesup North Pacific Expedition."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l5" HPOS="1050" VPOS="1269" WIDTH="3347" HEIGHT="113" BASELINE="1054 1351 4397 1343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1054 1351 1054 1382 4393 1374 4397 1343 4385 1269 1050 1280 1054 1351"/>
+                        </Shape>
+                        <String CONTENT="The party which carried on operations during the year 1897 consisted of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l6" HPOS="858" VPOS="1382" WIDTH="3551" HEIGHT="133" BASELINE="862 1472 4409 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 1472 862 1515 4405 1492 4409 1460 4401 1406 4232 1382 4228 1382 4224 1382 4189 1402 4158 1382 4154 1382 4150 1382 4146 1382 3981 1402 3864 1382 3860 1382 3856 1382 3852 1382 3821 1406 3597 1406 3339 1382 3335 1382 3217 1406 3107 1386 3104 1386 2919 1410 2606 1410 2555 1386 2551 1386 2547 1386 2418 1406 2257 1386 2253 1386 2249 1386 2186 1406 2010 1390 2006 1390 2002 1390 1998 1390 1971 1410 1842 1390 1838 1390 1669 1410 1454 1390 1450 1390 1348 1410 1164 1390 1160 1390 858 1402 862 1472"/>
+                        </Shape>
+                        <String CONTENT="Mr. Franz Boas, of the American Museum of Natural History; Mr. Living-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l7" HPOS="850" VPOS="1500" WIDTH="3555" HEIGHT="129" BASELINE="854 1594 4405 1582" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="854 1594 854 1629 4401 1629 4405 1582 4397 1523 3370 1500 3366 1500 3209 1523 2661 1504 2657 1504 2523 1523 2473 1504 2469 1504 2465 1504 2300 1523 2120 1504 2116 1504 2112 1504 2108 1504 2077 1523 1101 1507 1097 1507 850 1531 854 1594"/>
+                        </Shape>
+                        <String CONTENT="ston Farrand, of Columbia University, New York; and Mr. Harlan I. Smith,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l8" HPOS="854" VPOS="1625" WIDTH="3551" HEIGHT="114" BASELINE="858 1711 4405 1703" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1711 858 1739 4401 1735 4405 1703 4397 1648 4299 1625 4295 1625 4162 1645 4036 1625 4032 1625 4028 1625 3981 1648 3327 1648 3139 1625 3135 1625 3131 1625 3127 1625 3096 1648 2908 1648 2672 1625 2669 1625 2543 1648 2371 1629 2367 1629 1520 1648 1446 1629 1442 1629 1438 1629 1434 1629 1352 1648 1218 1629 1214 1629 1211 1629 1132 1648 936 1629 932 1629 928 1629 854 1652 858 1711"/>
+                        </Shape>
+                        <String CONTENT="of the American Museum of Natural History. This party was assisted by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l9" HPOS="858" VPOS="1742" WIDTH="3551" HEIGHT="118" BASELINE="862 1829 4409 1821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 1829 862 1860 4405 1852 4409 1821 4401 1766 4268 1742 4264 1742 4260 1742 4185 1762 4036 1742 4032 1742 3860 1766 3660 1766 3629 1742 3625 1742 3621 1742 3617 1742 3507 1762 3237 1742 3233 1742 3229 1742 3151 1762 3057 1742 3053 1742 2802 1762 2739 1742 2735 1742 2731 1742 2727 1742 2676 1762 2637 1742 2633 1742 2629 1742 2625 1742 2555 1766 2406 1746 2402 1746 2186 1770 1920 1770 1877 1746 1873 1746 1869 1746 1865 1746 1802 1766 1763 1746 1759 1746 1755 1746 1751 1746 1673 1766 1559 1746 1555 1746 858 1758 862 1829"/>
+                        </Shape>
+                        <String CONTENT="Mr. James Teit, of Spences Bridge, B. C.; Mr. George Hunt, of Fort Ru-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l10" HPOS="858" VPOS="1860" WIDTH="3555" HEIGHT="137" BASELINE="862 1962 4413 1942" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 1962 862 1997 4409 1974 4413 1942 4401 1876 3644 1883 3531 1860 3527 1860 3413 1883 3362 1860 3358 1860 3354 1860 3350 1860 3284 1883 3202 1860 3198 1860 3194 1860 3190 1860 3186 1860 3151 1887 2817 1887 2774 1864 2770 1864 2766 1864 2763 1864 2669 1883 2618 1864 2614 1864 2610 1864 2378 1887 2292 1864 2288 1864 2284 1864 2280 1864 2230 1891 2132 1868 2128 1868 2124 1868 2120 1868 2038 1891 1983 1868 1979 1868 1802 1868 1798 1868 1795 1868 1791 1868 1751 1891 1606 1868 1602 1868 1344 1895 1309 1872 1305 1872 1301 1872 1297 1872 1293 1872 1214 1891 1109 1872 1105 1872 1101 1872 1097 1872 1073 1891 1046 1872 1042 1872 1038 1872 1034 1872 858 1899 862 1962"/>
+                        </Shape>
+                        <String CONTENT="pert, B. C., and Mr. Fillip Jacobsen, of Clayoquot, B. C. The party travelled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l11" HPOS="858" VPOS="1985" WIDTH="3551" HEIGHT="114" BASELINE="862 2071 4409 2064" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 2071 862 2099 4405 2095 4409 2064 4401 2009 2970 1985 2966 1985 2962 1985 2892 2005 2770 1985 2766 1985 2763 1985 2708 2005 2637 1985 2633 1985 2629 1985 2625 1985 2571 2009 1258 1989 1254 1989 858 2013 862 2071"/>
+                        </Shape>
+                        <String CONTENT="westward by way of the Northern Pacific Railroad, through the courtesy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l12" HPOS="854" VPOS="2115" WIDTH="3555" HEIGHT="117" BASELINE="858 2193 4409 2185" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2193 858 2220 4401 2232 4409 2185 4401 2130 928 2115 924 2115 921 2115 854 2134 858 2193"/>
+                        </Shape>
+                        <String CONTENT="of whose officials the journey was rendered most pleasant. After having"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l13" HPOS="854" VPOS="2228" WIDTH="3559" HEIGHT="114" BASELINE="858 2310 4413 2303" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2310 858 2342 4409 2334 4413 2303 4405 2248 2766 2228 2763 2228 2441 2248 1019 2232 1015 2232 854 2252 858 2310"/>
+                        </Shape>
+                        <String CONTENT="made the necessary preparations in Victoria, B. C., they proceeded to Spences"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l14" HPOS="858" VPOS="2342" WIDTH="3555" HEIGHT="117" BASELINE="862 2428 4413 2416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 2428 862 2459 4409 2447 4413 2416 4405 2365 4177 2342 4173 2342 4170 2342 4099 2361 4036 2342 4032 2342 4028 2342 3300 2361 3237 2342 3233 2342 3229 2342 3225 2342 3154 2365 2872 2346 2868 2346 2151 2365 2085 2346 2081 2346 2077 2346 2073 2346 2010 2369 1955 2350 1951 2350 1947 2350 1798 2369 1618 2350 1614 2350 1610 2350 1544 2369 858 2357 862 2428"/>
+                        </Shape>
+                        <String CONTENT="Bridge, where they arrived on the 2d of June, and were met by Mr. James"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l15" HPOS="858" VPOS="2455" WIDTH="3558" HEIGHT="126" BASELINE="862 2553 4416 2538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 2553 862 2581 4413 2573 4416 2538 4413 2483 4354 2455 4350 2455 4346 2455 4126 2479 4013 2455 4009 2455 4005 2455 3954 2479 3919 2455 3915 2455 3911 2455 3770 2455 3766 2455 3499 2483 3343 2459 3339 2459 3233 2483 3178 2459 3174 2459 3170 2459 3166 2459 3092 2487 2719 2487 2676 2459 2672 2459 2669 2459 2665 2459 2661 2459 2606 2487 2512 2463 2508 2463 2504 2463 2500 2463 2445 2487 2375 2463 2371 2463 2367 2463 2214 2487 2057 2463 2053 2463 2049 2463 1994 2483 1943 2463 1940 2463 1936 2463 1779 2483 1720 2467 1716 2467 1712 2467 1708 2467 1704 2467 1665 2494 1383 2494 1309 2467 1305 2467 1199 2467 1195 2467 1191 2467 1187 2467 1156 2491 1034 2467 1030 2467 858 2479 862 2553"/>
+                        </Shape>
+                        <String CONTENT="Teit. The great familiarity with the language of this area which Mr. Teit"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l16" HPOS="854" VPOS="2604" WIDTH="3566" HEIGHT="94" BASELINE="858 2667 4420 2659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2667 858 2698 4416 2690 4420 2659 4413 2604 854 2604 858 2667"/>
+                        </Shape>
+                        <String CONTENT="has acquired during a long period of residence there, and the deep interest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l17" HPOS="862" VPOS="2706" WIDTH="3554" HEIGHT="114" BASELINE="866 2788 4416 2776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 2788 866 2820 4413 2808 4416 2776 4409 2722 2096 2706 2092 2706 2088 2706 2038 2726 948 2710 944 2710 940 2710 862 2729 866 2788"/>
+                        </Shape>
+                        <String CONTENT="which he is taking in the Indians, make him a most valuable assistant in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l18" HPOS="854" VPOS="2820" WIDTH="3555" HEIGHT="121" BASELINE="858 2914 4409 2898" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 2914 858 2941 4405 2929 4409 2898 4401 2843 3934 2820 3930 2820 3927 2820 3872 2839 3774 2820 3770 2820 3499 2843 2966 2823 2962 2823 2817 2843 2716 2823 2712 2823 2708 2823 2704 2823 2676 2843 2520 2827 2516 2827 2512 2827 2457 2847 2077 2827 2073 2827 2069 2827 1994 2847 1916 2827 1912 2827 1908 2827 1904 2827 1845 2847 1787 2827 1783 2827 1779 2827 1548 2851 1320 2831 1316 2831 854 2843 858 2914"/>
+                        </Shape>
+                        <String CONTENT="investigations. Early in the year 1897 he collected notes on the Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l19" HPOS="862" VPOS="2941" WIDTH="3551" HEIGHT="117" BASELINE="866 3035 4413 3023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 3035 866 3058 4409 3051 4413 3023 4405 2964 3707 2941 3703 2941 3609 2961 3546 2941 3542 2941 3539 2941 3225 2964 3182 2945 3178 2945 3174 2945 2994 2964 2876 2945 2872 2945 2766 2968 2578 2968 2547 2945 2543 2945 2539 2945 2535 2945 2531 2945 2449 2964 2367 2945 2363 2945 2359 2945 2014 2968 1810 2949 1806 2949 1802 2949 1744 2968 1618 2949 1614 2949 1610 2949 1548 2968 1356 2949 1352 2949 862 2961 866 3035"/>
+                        </Shape>
+                        <String CONTENT="River Indians, for the use of the Jesup Expedition; and with his help a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l20" HPOS="862" VPOS="3062" WIDTH="3543" HEIGHT="118" BASELINE="866 3149 4405 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 3149 866 3180 4401 3168 4405 3137 4393 3066 3492 3082 3417 3062 3413 3062 3409 3062 3405 3062 3323 3082 3225 3062 3221 3062 3217 3062 3213 3062 3186 3086 3123 3066 3119 3066 3115 3066 2962 3086 2794 3066 2790 3066 2786 3066 2708 3086 2645 3066 2641 3066 2637 3066 2429 3086 1955 3070 1951 3070 1947 3070 1943 3070 1920 3090 1892 3070 1889 3070 1885 3070 1881 3070 1877 3070 1806 3090 1356 3070 1352 3070 1222 3090 1066 3070 1062 3070 862 3094 866 3149"/>
+                        </Shape>
+                        <String CONTENT="number of additional data were obtained, mainly bearing upon the art of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l21" HPOS="858" VPOS="3176" WIDTH="3555" HEIGHT="129" BASELINE="862 3274 4413 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 3274 862 3305 4409 3286 4413 3254 4405 3199 3938 3199 3895 3176 3891 3176 3887 3176 3797 3196 3719 3176 3715 3176 3711 3176 2970 3203 2418 3184 2414 3184 2410 3184 2359 3203 2304 3184 2300 3184 2296 3184 2292 3184 2218 3211 1810 3211 1736 3188 1732 3188 1728 3188 1724 3188 1673 3207 1606 3188 1602 3188 1599 3188 1595 3188 1555 3207 1069 3192 1066 3192 1062 3192 1019 3211 905 3192 901 3192 897 3192 893 3192 858 3207 862 3274"/>
+                        </Shape>
+                        <String CONTENT="the Indians, their language and physical characteristics. While these inves-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l22" HPOS="862" VPOS="3301" WIDTH="3554" HEIGHT="122" BASELINE="866 3395 4416 3380" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 3395 866 3423 4413 3407 4416 3380 4409 3325 4205 3301 4201 3301 4197 3301 4154 3321 3880 3301 3876 3301 3711 3321 3644 3301 3640 3301 3637 3301 3519 3325 2665 3305 2661 3305 2657 3305 2653 3305 2625 3329 2535 3309 2531 3309 1747 3333 1697 3313 1693 3313 1689 3313 1258 3333 901 3313 897 3313 893 3313 889 3313 862 3329 866 3395"/>
+                        </Shape>
+                        <String CONTENT="tigations were being carried on, Mr. Smith made preparations for archæo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l23" HPOS="862" VPOS="3438" WIDTH="3558" HEIGHT="102" BASELINE="866 3513 4420 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 3513 866 3540 4416 3528 4420 3501 4409 3438 862 3442 866 3513"/>
+                        </Shape>
+                        <String CONTENT="logical investigations in the valley of Thompson River. It was soon found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l24" HPOS="862" VPOS="3552" WIDTH="3554" HEIGHT="110" BASELINE="866 3634 4416 3619" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 3634 866 3662 4413 3654 4416 3619 4405 3552 1465 3572 897 3556 893 3556 889 3556 885 3556 862 3568 866 3634"/>
+                        </Shape>
+                        <String CONTENT="that Spences Bridge was not the most favorable place for excavations; and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l25" HPOS="862" VPOS="3673" WIDTH="3558" HEIGHT="114" BASELINE="866 3756 4420 3744" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 3756 866 3779 4413 3787 4420 3744 4413 3685 897 3673 893 3673 889 3673 885 3673 862 3685 866 3756"/>
+                        </Shape>
+                        <String CONTENT="for this reason Mr. Smith moved his base of operations first to Kamloops,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l26" HPOS="862" VPOS="3791" WIDTH="3558" HEIGHT="113" BASELINE="866 3873 4420 3857" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 3873 866 3904 4416 3889 4420 3857 4413 3803 1795 3791 1791 3791 862 3814 866 3873"/>
+                        </Shape>
+                        <String CONTENT="and later on to Lytton, which is situated at the confluence of Fraser River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l27" HPOS="862" VPOS="3904" WIDTH="3558" HEIGHT="114" BASELINE="866 3991 4420 3983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 3991 866 4018 4416 4014 4420 3983 4413 3928 4315 3904 4311 3904 4181 3924 3727 3904 3723 3904 3719 3904 3715 3904 3680 3928 3425 3928 3390 3904 3386 3904 3382 3904 3158 3904 3154 3904 3151 3904 3072 3924 2935 3904 2931 3904 2790 3924 2719 3904 2716 3904 2712 3904 2708 3904 2633 3928 2371 3908 2367 3908 2269 3928 2214 3908 2210 3908 2206 3908 2202 3908 2135 3928 2045 3908 2041 3908 2038 3908 2034 3908 2002 3932 1767 3932 1606 3908 1602 3908 1599 3908 1595 3908 1563 3932 1226 3932 1015 3908 1011 3908 862 3932 866 3991"/>
+                        </Shape>
+                        <String CONTENT="and Thompson River. At the latter place Mr. Smith was ably assisted by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l28" HPOS="866" VPOS="4018" WIDTH="3554" HEIGHT="125" BASELINE="870 4120 4420 4104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 4120 870 4143 4416 4132 4420 4104 4413 4045 4271 4022 4268 4022 4264 4022 4260 4022 4228 4045 3899 4045 3785 4018 3782 4018 3668 4042 3621 4018 3617 4018 3613 4018 3609 4018 3523 4049 3288 4049 3245 4022 3241 4022 3237 4022 3233 4022 3229 4022 3225 4022 3186 4045 3111 4022 3107 4022 3104 4022 3100 4022 3049 4049 2892 4049 2825 4022 2821 4022 2817 4022 2814 4022 2743 4045 2661 4022 2657 4022 2653 4022 2649 4022 2645 4022 2606 4049 2030 4026 2026 4026 1822 4049 1759 4026 1755 4026 1751 4026 1481 4030 1477 4030 1473 4030 1438 4053 1340 4030 1336 4030 1116 4030 1113 4030 1109 4030 1030 4053 893 4030 889 4030 885 4030 881 4030 866 4042 870 4120"/>
+                        </Shape>
+                        <String CONTENT="Mr. Charles Hill-Tout of Vancouver, B. C., well known for his researches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l29" HPOS="866" VPOS="4143" WIDTH="3554" HEIGHT="122" BASELINE="870 4237 4420 4226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 4237 870 4265 4416 4253 4420 4226 4416 4167 4354 4143 4350 4143 4346 4143 3582 4163 3523 4143 3519 4143 3515 4143 3409 4163 3256 4143 3252 4143 3249 4143 3186 4167 3064 4147 3060 4147 2637 4167 2508 4147 2504 4147 2500 4147 2422 4167 2237 4147 2233 4147 2230 4147 2186 4167 2065 4147 2061 4147 1767 4171 1359 4151 1356 4151 1136 4171 1073 4151 1069 4151 1066 4151 866 4175 870 4237"/>
+                        </Shape>
+                        <String CONTENT="on the archæology of British Columbia. The Expedition is under great obli-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l30" HPOS="866" VPOS="4261" WIDTH="3547" HEIGHT="137" BASELINE="870 4363 4413 4343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 4363 870 4398 4409 4374 4413 4343 4405 4288 4311 4265 4307 4265 4193 4284 4162 4265 4158 4265 4154 4265 4150 4265 4146 4265 4095 4284 4060 4261 4056 4261 4052 4261 4048 4261 3899 4284 3801 4261 3797 4261 3793 4261 3789 4261 3688 4292 3495 4292 3456 4265 3452 4265 3448 4265 3445 4265 3292 4284 3237 4265 3233 4265 3229 4265 3225 4265 3221 4265 3182 4288 2817 4269 2814 4269 2810 4269 2806 4269 2770 4296 2641 4296 2563 4269 2559 4269 2555 4269 2551 4269 2465 4292 2359 4269 2355 4269 2351 4269 2277 4296 2202 4273 2198 4273 2194 4273 2190 4273 2088 4296 1650 4273 1646 4273 1642 4273 1638 4273 1602 4296 1540 4277 1536 4277 1532 4277 1207 4300 999 4277 995 4277 866 4304 870 4363"/>
+                        </Shape>
+                        <String CONTENT="gations to Mr. Hill-Tout for the deep interest that he manifested in its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l31" HPOS="866" VPOS="4386" WIDTH="3550" HEIGHT="118" BASELINE="870 4480 4416 4465" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 4480 870 4504 4413 4496 4416 4465 4409 4398 3617 4386 3613 4386 3421 4410 3256 4390 3252 4390 3151 4410 3119 4390 3115 4390 3111 4390 2790 4390 2786 4390 2453 4414 2253 4394 2249 4394 2077 4414 1787 4394 1783 4394 1779 4394 1775 4394 1744 4418 1301 4398 1297 4398 1124 4418 1050 4398 1046 4398 1042 4398 866 4421 870 4480"/>
+                        </Shape>
+                        <String CONTENT="work, and for the kindly assistance rendered by him. At Kamloops and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l32" HPOS="866" VPOS="4504" WIDTH="3550" HEIGHT="125" BASELINE="870 4606 4416 4586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 4606 870 4629 4413 4617 4416 4586 4413 4527 4330 4504 4326 4504 4322 4504 4319 4504 4315 4504 4287 4523 4248 4504 4244 4504 4240 4504 4236 4504 4232 4504 4201 4527 4021 4527 3711 4504 3707 4504 3703 4504 3699 4504 3668 4527 3542 4508 3539 4508 3535 4508 3492 4531 3170 4531 3096 4508 3092 4508 3088 4508 2911 4531 2559 4512 2555 4512 2280 4535 2222 4515 2218 4515 2214 4515 2034 4535 1987 4515 1983 4515 1979 4515 1775 4535 1681 4515 1677 4515 1446 4519 1442 4519 1438 4519 1410 4539 1340 4519 1336 4519 1332 4519 866 4531 870 4606"/>
+                        </Shape>
+                        <String CONTENT="Lytton Mr. Smith conducted extensive excavations on the hillsides and in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l33" HPOS="866" VPOS="4633" WIDTH="3543" HEIGHT="110" BASELINE="870 4715 4409 4703" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 4715 870 4743 4405 4731 4409 4703 4397 4633 2030 4653 905 4637 901 4637 897 4637 893 4637 866 4649 870 4715"/>
+                        </Shape>
+                        <String CONTENT="the valley, discovering numerous remains of previous habitations, some of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l34" HPOS="866" VPOS="4747" WIDTH="3554" HEIGHT="113" BASELINE="870 4837 4420 4825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 4837 870 4860 4416 4848 4420 4825 4416 4770 4358 4747 4354 4747 4350 4747 4346 4747 4295 4766 4248 4747 4244 4747 4240 4747 4236 4747 4173 4766 4103 4747 4099 4747 4095 4747 3989 4766 3962 4747 3958 4747 3954 4747 3950 4747 3848 4766 3064 4750 3060 4750 3057 4750 3002 4770 2492 4750 2488 4750 2273 4770 2198 4750 2194 4750 2190 4750 1924 4774 1873 4754 1869 4754 1865 4754 1861 4754 1806 4774 1504 4754 1501 4754 1164 4774 964 4754 960 4754 956 4754 866 4778 870 4837"/>
+                        </Shape>
+                        <String CONTENT="which are without doubt of considerable antiquity. Almost all his finds"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l35" HPOS="866" VPOS="4864" WIDTH="3554" HEIGHT="125" BASELINE="870 4962 4420 4942" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 4962 870 4989 4416 4970 4420 4942 4413 4888 4315 4864 4311 4864 4307 4864 4256 4884 3840 4864 3836 4864 3833 4864 3782 4884 3719 4864 3715 4864 3711 4864 3707 4864 3703 4864 3672 4888 3468 4868 3464 4868 3460 4868 3417 4891 2990 4891 2288 4872 2284 4872 2128 4895 1579 4876 1575 4876 1571 4876 1477 4899 995 4880 991 4880 866 4903 870 4962"/>
+                        </Shape>
+                        <String CONTENT="antedate the advent of the whites, and give us an excellent insight into the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l36" HPOS="866" VPOS="4985" WIDTH="3562" HEIGHT="122" BASELINE="870 5079 4428 5064" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 5079 870 5107 4424 5091 4428 5064 4420 5009 4032 4985 4028 4985 3825 5005 3766 4985 3762 4985 3758 4985 3754 4985 3699 5005 3637 4985 3633 4985 3629 4985 3468 5009 3405 4989 3401 4989 3397 4989 3158 5009 3127 4989 3123 4989 3119 4989 2719 4989 2716 4989 2712 4989 2641 5013 2598 4993 2594 4993 2590 4993 2257 5013 2104 4993 2100 4993 2096 4993 2026 5013 1998 4993 1994 4993 1990 4993 1987 4993 1861 5013 1783 4993 1779 4993 1775 4993 1771 4993 1673 5017 987 4997 983 4997 866 5021 870 5079"/>
+                        </Shape>
+                        <String CONTENT="culture of the people at that period. Beautiful carvings in bone illustrate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l37" HPOS="862" VPOS="5123" WIDTH="3562" HEIGHT="109" BASELINE="866 5201 4424 5185" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 5201 866 5228 4416 5232 4424 5185 4413 5123 862 5134 866 5201"/>
+                        </Shape>
+                        <String CONTENT="the high development of plastic art that had been attained by the Indians;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l38" HPOS="866" VPOS="5240" WIDTH="3562" HEIGHT="110" BASELINE="870 5322 4428 5307" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 5322 870 5350 4424 5334 4428 5307 4420 5244 917 5240 913 5240 909 5240 866 5256 870 5322"/>
+                        </Shape>
+                        <String CONTENT="shells from the seacoast indicate the existence of early intertribal trade; and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l39" HPOS="870" VPOS="5350" WIDTH="3558" HEIGHT="137" BASELINE="873 5440 4428 5424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="873 5440 873 5467 1520 5487 1524 5487 1873 5463 2610 5483 2614 5483 2618 5483 2621 5483 2657 5459 2868 5479 2872 5479 2876 5479 2939 5459 3386 5479 3390 5479 3664 5455 3805 5475 3809 5475 4424 5455 4428 5424 4420 5369 3539 5350 3535 5350 3531 5350 3472 5369 2661 5354 2657 5354 2653 5354 2649 5354 2625 5373 1802 5358 1798 5358 1795 5358 1736 5377 1363 5361 1359 5361 870 5381 873 5440"/>
+                        </Shape>
+                        <String CONTENT="numerous implements made of stone, bone, and shell, give a good insight"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l40" HPOS="870" VPOS="5483" WIDTH="2089" HEIGHT="106" BASELINE="873 5561 2959 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="873 5561 873 5589 2955 5573 2959 5546 2951 5491 889 5483 885 5483 881 5483 877 5483 877 5487 873 5487 870 5487 873 5561"/>
+                        </Shape>
+                        <String CONTENT="into the general state of culture of the tribe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l41" HPOS="1081" VPOS="5585" WIDTH="3343" HEIGHT="133" BASELINE="1085 5675 4424 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1085 5675 1085 5702 3272 5718 3276 5718 3523 5698 4385 5714 4389 5714 4393 5714 4397 5714 4424 5694 4424 5663 4420 5608 4338 5585 4334 5585 4330 5585 4213 5604 3962 5585 3958 5585 3954 5585 3907 5604 3813 5585 3809 5585 3417 5604 3347 5585 3343 5585 3339 5585 3335 5585 3268 5608 3213 5589 3209 5589 3205 5589 3107 5608 2943 5589 2939 5589 2935 5589 2931 5589 2900 5608 2806 5589 2802 5589 2688 5608 2543 5589 2539 5589 2183 5616 1885 5616 1853 5593 1849 5593 1845 5593 1634 5593 1630 5593 1626 5593 1622 5593 1599 5612 1516 5593 1512 5593 1508 5593 1379 5612 1324 5593 1320 5593 1316 5593 1081 5600 1085 5675"/>
+                        </Shape>
+                        <String CONTENT="While Mr. Smith was conducting his investigations at Kamloops, Mr."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l42" HPOS="870" VPOS="5706" WIDTH="3550" HEIGHT="137" BASELINE="873 5800 4420 5788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="873 5800 873 5824 1932 5843 1936 5843 4420 5816 4420 5788 4413 5730 4095 5706 4091 5706 3934 5726 3891 5706 3887 5706 3883 5706 3880 5706 3876 5706 3844 5730 3582 5730 3527 5706 3523 5706 3519 5706 3233 5730 3147 5710 3143 5710 3139 5710 2712 5730 2633 5710 2629 5710 2625 5710 2621 5710 2582 5730 2429 5710 2426 5710 2422 5710 2367 5734 870 5734 873 5800"/>
+                        </Shape>
+                        <String CONTENT="Boas and Mr. Farrand, accompanied by Mr. Teit, started on a lengthy trip"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-022_l43" HPOS="870" VPOS="5831" WIDTH="3546" HEIGHT="126" BASELINE="873 5918 4416 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="873 5918 873 5949 4381 5957 4385 5957 4389 5957 4393 5957 4416 5937 4416 5902 4409 5851 3531 5831 3527 5831 3523 5831 3472 5851 1050 5843 1046 5843 870 5863 873 5918"/>
+                        </Shape>
+                        <String CONTENT="northward, which was intended to serve two purposes. It was necessary to"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,80 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "350 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "Before white man’s tobacco became plentiful, the first of it obtained each year"
+    },
+    "2": {
+      "text": "was often treated with like ceremony. It is said that some men, either before"
+    },
+    "3": {
+      "text": "giving the pipe to others to smoke, or after they had finished, smoked to the sun,"
+    },
+    "4": {
+      "text": "or perhaps to the sun and also to the four quarters. The Lower Thompsons"
+    },
+    "5": {
+      "text": "smoked much less than the upper divisions of the tribe. Smoking was considered"
+    },
+    "6": {
+      "text": "the privilege of people possessed of mysterious powers, such as shamans and"
+    },
+    "7": {
+      "text": "others."
+    },
+    "8": {
+      "text": "While these prayers and customs suggest that a general animism is the"
+    },
+    "9": {
+      "text": "fundamental principle of their religion, — which fact will appear still more"
+    },
+    "10": {
+      "text": "strongly when we consider the individual guardian spirits, — the ceremonials that"
+    },
+    "11": {
+      "text": "were formerly in use suggest that a vague worship of nature formed also a promi-"
+    },
+    "12": {
+      "text": "nent part of their beliefs."
+    },
+    "13": {
+      "text": "FESTIVALS. — The people of each neighborhood met at intervals for the pur-"
+    },
+    "14": {
+      "text": "pose of feasting, dancing, and praying. Each gathering lasted a whole day."
+    },
+    "15": {
+      "text": "The people of some parts of the country observed these rites more strictly, and"
+    },
+    "16": {
+      "text": "danced oftener, than others."
+    },
+    "17": {
+      "text": "In the winter the people danced in the large winter houses, but during the"
+    },
+    "18": {
+      "text": "fine season all danced outside at certain places. The spring dancing-ground of"
+    },
+    "19": {
+      "text": "the Indians in the neighborhood of Spences Bridge was at Nskaptsêˊlx (“spring",
+      "native": "Nskaptsêˊlx",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA",
+      "as_typed": "the Indians in the neighborhood of Spences Bridge was at {Nskaptse+'lx} (“spring",
+      "second": {
+        "81": {
+          "read": "Nskaptsêˊlx (“",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "house”), so called because the Indians gathered there in the spring of the year for"
+    }
+  }
+}

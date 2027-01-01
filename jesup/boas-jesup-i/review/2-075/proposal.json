@@ -1,0 +1,211 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "95"
+    },
+    "2": {
+      "text": "to the people. Soon he re-entered; and since he was still moving his head"
+    },
+    "3": {
+      "text": "from side to side, his hair again became entangled in the salmon. He tried"
+    },
+    "4": {
+      "text": "to disengage himself, but found it very difficult. Then he grew impatient,"
+    },
+    "5": {
+      "text": "and said to the salmon, “I don’t want to catch you a second time,” and"
+    },
+    "6": {
+      "text": "threw them out of the house. Then his wife arose and said, “I refused to"
+    },
+    "7": {
+      "text": "make your hair long, but you insisted. I knew that you would maltreat the"
+    },
+    "8": {
+      "text": "salmon.” With this she jumped into the water, and all the salmon followed"
+    },
+    "9": {
+      "text": "her. They swam back to the country of the salmon, and the Raven lost his"
+    },
+    "10": {
+      "text": "long hair. Then he was very sad."
+    },
+    "11": {
+      "text": "THE MINK."
+    },
+    "12": {
+      "text": "Once upon a time there lived a woman named Nūspusᴇlxsak˙aiˊx˙ at",
+      "native": "Nūspusᴇlxsak˙aiˊx˙",
+      "resolved": "ū = u+U+0304 | ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "81": {
+          "read": "Nūspusᴇlxsak˙aiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "Tsʼēˊqoē, some distance up Bella Coola River. She refused the offer of",
+      "native": "Tsʼēˊqoē",
+      "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "6": {
+          "read": "Tsʼēˊqoē,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "marriage from the young men of the tribe, because she desired to marry"
+    },
+    "15": {
+      "text": "Smaiˊyakila, the Sun. She left her village and went to seek the Sun.",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Smaiˊyakila": "the Sun"
+      },
+      "second": {
+        "9": {
+          "read": "Smaiˊyakila,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Finally she reached his house, and married Smaiˊyakila. After she had been",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA"
+    },
+    "17": {
+      "text": "there one day, she had a child, who was named Tʼōtqoaˊya. He grew very",
+      "native": "Tʼōtqoaˊya",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Tʼōtqoaˊya": "straight stress stroke ˊ after a, not curled ʼ"
+      },
+      "second": {
+        "72": {
+          "read": "Tʼōtqoaˊya.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "Tʼōtqoaˊya.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "quickly, and on the second day of his life he was able to walk and to talk."
+    },
+    "19": {
+      "text": "After a short time he said to his mother, “I should like to see your mother"
+    },
+    "20": {
+      "text": "and your father;” and he began to cry, making his mother feel homesick."
+    },
+    "21": {
+      "text": "When Smaiˊyakila saw that his wife felt downcast, and that his son was",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA"
+    },
+    "22": {
+      "text": "longing to see his grandparents, he said, “You may return to the earth to"
+    },
+    "23": {
+      "text": "see your parents. Descend along my eyelashes.” His eyelashes were the"
+    },
+    "24": {
+      "text": "rays of the Sun, which he extended down to Tsʼēˊqoē. They descended",
+      "native": "Tsʼēˊqoē",
+      "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "71": {
+          "read": "Tsʼēˊqoē.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "along his eyelashes, and came to Tsʼēˊqoē, where they lived with the",
+      "native": "Tsʼēˊqoē",
+      "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "55": {
+          "read": "Tsʼēˊqoē,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "woman’s parents."
+    },
+    "27": {
+      "text": "Tʼōtqoaˊya was playing with the children of the village, who were",
+      "native": "Tʼōtqoaˊya",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "8": {
+          "read": "Tʼōtqoaˊya",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "teasing him, saying that he had no father. He began to cry, and went to"
+    },
+    "29": {
+      "text": "his mother, whom he asked for bow and arrows. His mother gave him"
+    },
+    "30": {
+      "text": "what he requested. He went outside and began to shoot his arrows towards"
+    },
+    "31": {
+      "text": "the sky. The first arrow struck the sky and stuck in it; the second arrow"
+    },
+    "32": {
+      "text": "hit the notch of the first one; and thus he continued until a chain was"
+    },
+    "33": {
+      "text": "formed, extending from the sky down to the place where he was standing."
+    },
+    "34": {
+      "text": "Then he ascended the chain. He found the house of Smaiˊyakila, which he",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA"
+    },
+    "35": {
+      "text": "entered. He told his father that the boys had been teasing him, and he"
+    },
+    "36": {
+      "text": "asked him to let him carry the sun. But his father said, “You cannot do it."
+    },
+    "37": {
+      "text": "I carry many torches. Early in the morning and late in the evening I burn"
+    },
+    "38": {
+      "text": "small torches, but at noon I burn the large ones.” Tʼōtqoaˊya insisted on his",
+      "native": "Tʼōtqoaˊya",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "73": {
+          "read": "Tʼōtqoaˊya",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "request. Then his father gave him the torches, warning him at the same"
+    },
+    "40": {
+      "text": "time to observe carefully the instructions that he was giving him in regard"
+    }
+  }
+}

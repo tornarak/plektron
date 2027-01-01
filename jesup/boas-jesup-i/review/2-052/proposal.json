@@ -1,0 +1,256 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "72"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "Then he said to his sister, Pᴇlxanēˊxas, “Accompany me to Asēˊîx” (on",
+      "native": "Pᴇlxanēˊxas Asēˊîx",
+      "resolved": "ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "49": {
+          "read": "Pᴇlxanēˊxas,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "89": {
+          "read": "to Asēˊîx”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "South Bentinck Arm). They started, and soon came to Tsʼīˊo, a lake a little",
+      "native": "Tsʼīˊo",
+      "resolved": "ʼ = U+02BC | ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "74": {
+          "read": "Tsʼīˊo,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "above Asēˊîx. He took along the eagle which was on the pole in front of",
+      "native": "Asēˊîx",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "13": {
+          "read": "Asēˊîx.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "his brother’s house. Here they found the chief, Atʼᴇˊntsit, who invited them",
+      "native": "Atʼᴇˊntsit",
+      "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "70": {
+          "read": "Atʼᴇˊntsit,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "to accompany him to his own river, calling the Raven his brother. But"
+    },
+    "7": {
+      "text": "Atʼᴇˊntsit coveted the Raven’s abelone shells. Therefore the latter left him.",
+      "native": "Atʼᴇˊntsit",
+      "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | ˊ = U+02CA",
+      "as_printed": {
+        "abelone": "scan prints abelone (old spelling of abalone)"
+      },
+      "second": {
+        "45": {
+          "read": "abelone",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "6": {
+          "read": "Atʼᴇˊntsit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "He saw that the branches of the trees interlocked above the water of the"
+    },
+    "9": {
+      "text": "river. He spread them apart. Then he went down the river. Near its"
+    },
+    "10": {
+      "text": "mouth he saw smoke rising from a place. He was afraid to go there,"
+    },
+    "11": {
+      "text": "thinking that the people might attack him; therefore he staid some distance",
+      "as_printed": {
+        "staid": "scan prints staid (archaic spelling of stayed)"
+      },
+      "second": {
+        "78": {
+          "read": "staid",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "from the village. He put up the pole surmounted by the eagle, and he took"
+    },
+    "13": {
+      "text": "the name Nūˊkunaʟaix˙. Then he gave his sister the name Naayalx˙aʟaix˙",
+      "native": "Nūˊkunaʟaix˙ Naayalx˙aʟaix˙",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9",
+      "doubt": {
+        "Nūˊkunaʟaix˙": "ū: bar read as macron; may be ŭ (breve) Nŭˊkunaʟaix˙"
+      },
+      "meaning": {
+        "Naayalx˙aʟaix˙": "making good trail"
+      },
+      "second": {
+        "21": {
+          "read": "Nūˊkunaʟaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "22": {
+          "read": "Nūˊkunaʟaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "Naayalx˙aʟaix˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "(“making good trail”). He adorned both his houses with the abelone",
+      "as_printed": {
+        "abelone": "scan prints abelone (old spelling of abalone)"
+      },
+      "second": {
+        "94": {
+          "read": "abelone",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "shells. A chief named Aʟkʼuntāˊm lived at Nokoāˊkoaʼsta, on this river,",
+      "native": "Aʟkʼuntāˊm Nokoāˊkoaʼsta",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "69": {
+          "read": "Nokoāˊkoaʼsta,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "opposite the place where the Raven had built his house."
+    },
+    "17": {
+      "text": "One day the Crane alighted on top of the Raven’s house, and was crying."
+    },
+    "18": {
+      "text": "The Raven thought, “What is crying on my house?” Then the Crane"
+    },
+    "19": {
+      "text": "replied, “I am going to give you supernatural powers.” The Crane, invited"
+    },
+    "20": {
+      "text": "by the Raven, entered, and said, “Don’t speak to me, just look at me.” In"
+    },
+    "21": {
+      "text": "the evening the Crane went down to the river. He took the Raven’s canoe"
+    },
+    "22": {
+      "text": "and caught plenty of fish, so that the canoe was quite full. Then he returned"
+    },
+    "23": {
+      "text": "to the house. The Eagle on top of the pole saw the canoe filled with salmon,"
+    },
+    "24": {
+      "text": "and shouted for joy, “Tititititititi!” Then the people who lived on the"
+    },
+    "25": {
+      "text": "opposite side of the river heard the Eagle, and asked each other, “Why"
+    },
+    "26": {
+      "text": "does that Eagle cry early in the morning?” They crossed the river in their"
+    },
+    "27": {
+      "text": "canoes; and when they found all the fish, they knew that the Raven was a"
+    },
+    "28": {
+      "text": "successful fisherman. Every night the Crane went to catch fish. One evening"
+    },
+    "29": {
+      "text": "he went down to the beach, and saw an object of very large size moving"
+    },
+    "30": {
+      "text": "up towards the river. He thought, “I will harpoon it.” He struck it, and"
+    },
+    "31": {
+      "text": "when he hauled in his line, he saw that he had caught K˙îˊlx˙ta (Plate XI,",
+      "native": "K˙îˊlx˙ta",
+      "resolved": "˙ = U+02D9 | î = i+U+0302 | ˊ = U+02CA",
+      "doubt": {
+        "K˙îˊlx˙ta": "mark after î read as ʼ (comma); may be ˊ (stress) K˙îˊlx˙ta"
+      },
+      "meaning": {
+        "K˙îˊlx˙ta": "the sea-monster whose skin is covered with pitch"
+      },
+      "second": {
+        "79": {
+          "read": "K˙îˊlx˙ta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "K˙îˊlx˙ta": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "32": {
+      "text": "Fig. 8), the sea-monster whose skin is covered with pitch. All kinds of ani-"
+    },
+    "33": {
+      "text": "mals were glued to its skin. Then the Crane returned to the house, and gave"
+    },
+    "34": {
+      "text": "the sea-monster to the Raven. It was to be his supernatural helper. Every"
+    },
+    "35": {
+      "text": "time the Crane arrived, the Eagle cried, and all the people knew that he"
+    },
+    "36": {
+      "text": "had caught an abundance of fish."
+    },
+    "37": {
+      "text": "Another day the Crane went down to the sea again to catch fish, then"
+    },
+    "38": {
+      "text": "he heard a noise as though some one were using a hammer, and he did"
+    },
+    "39": {
+      "text": "not know what it was. The noise sounded nearer and nearer. Finally he"
+    },
+    "40": {
+      "text": "saw a large canoe with many people, who were singing and beating time."
+    },
+    "41": {
+      "text": "The Crane thought, “I wish they would come near!” The canoe reached"
+    },
+    "42": {
+      "text": "the point where he was sitting; then he cast his harpoon, and made fast the"
+    },
+    "43": {
+      "text": "line. The people did not know what held them, and they made many efforts"
+    }
+  }
+}

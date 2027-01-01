@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-1-060.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-1-060.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+                <TextBlock ID="text_1-060" HPOS="1073" VPOS="1288" WIDTH="3285" HEIGHT="4242"><TextLine ID="mz_1-060_l1" HPOS="1834" VPOS="1288" WIDTH="1759" HEIGHT="137" BASELINE="1834 1390 3593 1382" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1834 1359 1834 1390 1834 1410 3570 1425 3574 1425 3578 1425 3582 1425 3582 1421 3586 1421 3593 1410 3593 1382 3586 1308 3045 1288 3041 1288 1853 1308 1834 1359"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATION OF PLATE VI."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l2" HPOS="1073" VPOS="2028" WIDTH="2787" HEIGHT="126" BASELINE="1077 2115 3860 2103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1073 2064 1077 2115 1077 2142 2927 2154 2931 2154 3049 2134 3856 2134 3860 2103 3852 2048 2939 2028 2935 2028 2931 2028 2927 2028 2927 2032 2908 2048 2092 2032 2088 2032 1994 2052 1097 2036 1073 2064"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1. — Evening sky; red. Used by the Sʼalᴇˊndas of Iāˊkʼō. (G˙itʼina.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l3" HPOS="1077" VPOS="2256" WIDTH="3273" HEIGHT="86" BASELINE="1077 2314 4350 2314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1077 2314 1077 2342 4350 2342 4350 2314 4350 2256 1077 2256 1077 2314"/>
+                        </Shape>
+                        <String CONTENT="Fig. 2. — Cirrus clouds on the horizon of the ocean; red. Used by the Taslāˊnas of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l4" HPOS="1489" VPOS="2346" WIDTH="764" HEIGHT="113" BASELINE="1493 2404 2253 2412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1493 2404 1489 2432 1571 2455 1575 2455 1579 2455 1865 2440 1896 2459 1900 2459 1904 2459 1908 2459 2249 2440 2253 2412 2249 2353 1493 2346 1493 2404"/>
+                        </Shape>
+                        <String CONTENT="Dāˊdᴇns. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l5" HPOS="1081" VPOS="2549" WIDTH="3269" HEIGHT="114" BASELINE="1085 2616 4350 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1085 2616 1085 2643 1340 2663 1344 2663 1348 2663 1352 2663 1379 2639 2210 2639 2508 2659 2512 2659 2633 2639 3092 2659 3096 2659 3292 2635 3664 2655 3668 2655 3672 2655 3715 2635 4311 2655 4315 2655 4319 2655 4322 2655 4350 2632 4350 2604 4338 2549 1081 2557 1085 2616"/>
+                        </Shape>
+                        <String CONTENT="Fig. 3. — Cirrus clouds on the morning or evening sky; red. Used by the ʟqēnōʟlāˊnas"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l6" HPOS="1485" VPOS="2632" WIDTH="1207" HEIGHT="117" BASELINE="1489 2714 2692 2706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1489 2714 1489 2741 2684 2749 2692 2706 2684 2651 2085 2632 2081 2632 1963 2651 1563 2635 1559 2635 1555 2635 1485 2655 1489 2714"/>
+                        </Shape>
+                        <String CONTENT="of Qʼuˊna or Skidans. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l7" HPOS="1085" VPOS="2835" WIDTH="3265" HEIGHT="122" BASELINE="1089 2914 4350 2906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1089 2914 1089 2937 2700 2957 2704 2957 2708 2957 2712 2957 2735 2937 4315 2953 4319 2953 4322 2953 4326 2953 4350 2933 4350 2906 4342 2855 2821 2835 2817 2835 2708 2859 1085 2859 1089 2914"/>
+                        </Shape>
+                        <String CONTENT="Fig. 4. — Cumulus clouds; red and black. Used by the ʟqēnōʟlāˊnas of Qʼuˊna or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l8" HPOS="1493" VPOS="2933" WIDTH="752" HEIGHT="129" BASELINE="1497 3008 2245 3015" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1497 3008 1493 3031 1642 3058 1646 3058 1861 3039 1885 3058 1885 3062 1889 3062 1892 3062 1896 3062 2092 3043 2206 3062 2210 3062 2214 3062 2218 3062 2241 3039 2245 3015 2245 2953 2218 2933 2214 2933 2210 2933 2206 2933 2038 2953 1959 2933 1955 2933 1951 2933 1947 2933 1873 2953 1497 2949 1497 3008"/>
+                        </Shape>
+                        <String CONTENT="Skidans. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l9" HPOS="1097" VPOS="3133" WIDTH="3249" HEIGHT="125" BASELINE="1097 3211 4346 3219" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1097 3211 1097 3239 2676 3239 2880 3258 2884 3258 4342 3239 4346 3219 4346 3160 4299 3137 4295 3137 4291 3137 4111 3156 4068 3137 4064 3137 3535 3137 3531 3137 3527 3137 3523 3137 3495 3156 3009 3137 3006 3137 2888 3156 2849 3137 2845 3137 2841 3137 2837 3137 2790 3156 2712 3133 2708 3133 2704 3133 2700 3133 2665 3152 2641 3133 2637 3133 2633 3133 2629 3133 2508 3152 2484 3133 2480 3133 2476 3133 2473 3133 2363 3152 2241 3133 2237 3133 2233 3133 2155 3152 2104 3133 2100 3133 2096 3133 2092 3133 2088 3133 2061 3152 1924 3133 1920 3133 1916 3133 1877 3152 1728 3133 1724 3133 1720 3133 1716 3133 1681 3156 1524 3156 1497 3133 1493 3133 1489 3133 1485 3133 1481 3133 1477 3133 1450 3152 1097 3149 1097 3211"/>
+                        </Shape>
+                        <String CONTENT="Figs. 5 and 6. — Cumulus clouds; red and black. Used by the Yaˊdasg˙itʼinaiˊ of (?)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l10" HPOS="1489" VPOS="3235" WIDTH="411" HEIGHT="121" BASELINE="1493 3321 1900 3313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1493 3321 1493 3340 1877 3356 1881 3356 1885 3356 1889 3356 1889 3352 1892 3352 1900 3340 1900 3313 1892 3250 1528 3235 1524 3235 1520 3235 1516 3235 1489 3250 1493 3321"/>
+                        </Shape>
+                        <String CONTENT="(G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l11" HPOS="1630" VPOS="3360" WIDTH="2720" HEIGHT="90" BASELINE="1630 3411 4350 3411" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1630 3411 1630 3450 4350 3450 4350 3411 4350 3360 1630 3360 1630 3411"/>
+                        </Shape>
+                        <String CONTENT="The two paintings supplement each other, and are worn by two persons who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l12" HPOS="1485" VPOS="3458" WIDTH="1187" HEIGHT="98" BASELINE="1489 3525 2672 3513" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1489 3525 1489 3548 2649 3556 2653 3556 2657 3556 2661 3556 2661 3552 2665 3552 2672 3540 2672 3513 2661 3458 1485 3466 1489 3525"/>
+                        </Shape>
+                        <String CONTENT="appear before the tribe together."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l13" HPOS="1093" VPOS="3634" WIDTH="2861" HEIGHT="110" BASELINE="1097 3720 3954 3713" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1097 3720 1097 3744 3950 3736 3954 3713 3946 3654 2539 3634 2535 3634 2531 3634 2453 3654 1116 3638 1113 3638 1109 3638 1105 3638 1105 3642 1093 3650 1097 3720"/>
+                        </Shape>
+                        <String CONTENT="Fig. 7. — Stratus cloud; black. Used by the xoaˊdōs of Naēkuˊn. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l14" HPOS="1097" VPOS="3857" WIDTH="3257" HEIGHT="91" BASELINE="1097 3916 4354 3916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1097 3916 1097 3948 4354 3948 4354 3916 4354 3861 1097 3857 1097 3916"/>
+                        </Shape>
+                        <String CONTENT="Fig. 8. — After-image of the sun; red. Used by the Kîtsʼadêˊs of the Stakinqoan of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l15" HPOS="1501" VPOS="3951" WIDTH="294" HEIGHT="114" BASELINE="1504 4010 1795 4018" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 4010 1501 4038 1661 4065 1665 4065 1791 4045 1795 4018 1791 3959 1504 3951 1504 4010"/>
+                        </Shape>
+                        <String CONTENT="Tlingit."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l16" HPOS="1089" VPOS="4136" WIDTH="3265" HEIGHT="117" BASELINE="1093 4226 4354 4214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1093 4226 1093 4253 4350 4241 4354 4214 4346 4155 3688 4136 3684 4136 3527 4155 3429 4136 3425 4136 3319 4155 3288 4136 3284 4136 3280 4136 3276 4136 3272 4136 3268 4136 3241 4159 3186 4139 3182 4139 3178 4139 3174 4139 3104 4159 3060 4139 3057 4139 3053 4139 2915 4159 2888 4139 2884 4139 2880 4139 2876 4139 2872 4139 2868 4139 2837 4163 2571 4163 2465 4139 2461 4139 2457 4139 2386 4159 2179 4139 2175 4139 2171 4139 2077 4163 1987 4143 1983 4143 1246 4163 1120 4143 1116 4143 1113 4143 1109 4143 1089 4155 1093 4226"/>
+                        </Shape>
+                        <String CONTENT="Fig. 9. — Painting of the Mēˊʟᴇm dancer; red and black. The painting around the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l17" HPOS="1493" VPOS="4261" WIDTH="893" HEIGHT="90" BASELINE="1497 4320 2386 4312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1497 4320 1497 4351 2386 4339 2386 4312 2375 4261 1493 4265 1497 4320"/>
+                        </Shape>
+                        <String CONTENT="mouth represents blood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l18" HPOS="1089" VPOS="4461" WIDTH="3269" HEIGHT="109" BASELINE="1093 4543 4358 4535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1093 4543 1093 4570 4354 4566 4358 4535 4350 4476 1120 4461 1116 4461 1113 4461 1109 4461 1089 4472 1093 4543"/>
+                        </Shape>
+                        <String CONTENT="Fig. 10. — The monster Tsʼᴇmʼâˊs; red. Used by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l19" HPOS="1493" VPOS="4578" WIDTH="1583" HEIGHT="106" BASELINE="1497 4633 3076 4645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1497 4633 1493 4668 1516 4684 1520 4684 1524 4684 1528 4684 3072 4672 3076 4645 3072 4590 1497 4578 1497 4633"/>
+                        </Shape>
+                        <String CONTENT="and the Qoᵷāˊngas of ʟqāˊgîlt or Skidegate."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l20" HPOS="1097" VPOS="4778" WIDTH="3261" HEIGHT="141" BASELINE="1101 4864 4358 4852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 4864 1101 4919 1226 4915 1230 4915 1234 4915 1273 4888 1806 4915 1810 4915 1814 4915 1818 4915 1849 4891 2179 4903 2183 4903 2386 4884 2629 4884 2688 4911 2692 4911 2696 4911 2700 4911 2704 4911 2751 4884 3186 4911 3190 4911 3194 4911 3296 4880 3860 4903 3864 4903 3868 4903 3872 4903 3891 4888 3915 4907 3919 4907 3923 4907 3927 4911 4326 4911 4326 4907 4330 4907 4334 4907 4358 4884 4358 4852 4350 4797 3311 4778 3307 4778 3303 4778 3260 4797 2202 4782 2198 4782 2034 4805 1097 4805 1101 4864"/>
+                        </Shape>
+                        <String CONTENT="Fig. 11. — Fish-net; red and black. Used by the G˙itsēˊes, a Tsimshian tribe. (Qanhaˊda.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l21" HPOS="1101" VPOS="5017" WIDTH="3253" HEIGHT="90" BASELINE="1105 5079 4354 5072" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 5079 1105 5107 4350 5099 4354 5072 4346 5021 1101 5017 1105 5079"/>
+                        </Shape>
+                        <String CONTENT="Fig. 12. — Beaver; red and black. The lines drawn from the eyes downward represent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l22" HPOS="1501" VPOS="5107" WIDTH="2853" HEIGHT="102" BASELINE="1504 5181 4354 5173" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 5181 1504 5209 4350 5205 4354 5173 4346 5123 1532 5107 1528 5107 1524 5107 1520 5107 1501 5119 1504 5181"/>
+                        </Shape>
+                        <String CONTENT="tears. The ornament on the chin represents the beaver’s tail. Used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l23" HPOS="1410" VPOS="5197" WIDTH="851" HEIGHT="121" BASELINE="1414 5283 2261 5275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1414 5283 1414 5303 2230 5318 2233 5318 2237 5318 2241 5318 2241 5314 2261 5295 2261 5275 2253 5220 1928 5197 1924 5197 1920 5197 1916 5197 1916 5201 1900 5213 1881 5197 1877 5197 1873 5197 1869 5197 1865 5197 1814 5220 1532 5201 1528 5201 1410 5224 1414 5283"/>
+                        </Shape>
+                        <String CONTENT="Staˊstas of K˙ʼiūˊsta."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-060_l24" HPOS="1101" VPOS="5416" WIDTH="2359" HEIGHT="114" BASELINE="1105 5499 3460 5491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 5499 1105 5530 3456 5522 3460 5491 3452 5436 2280 5416 2277 5416 2273 5416 2233 5436 1124 5420 1120 5420 1116 5420 1113 5420 1113 5424 1101 5432 1105 5499"/>
+                        </Shape>
+                        <String CONTENT="Fig. 13. — Sea-otter tattooing. Used by the Kunlāˊnas of Iaˊgᴇn."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

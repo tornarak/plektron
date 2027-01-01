@@ -1,0 +1,300 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+  },
+  "1": {
+   "text": "69"
+  },
+  "2": {
+   "text": "name Sikulkultsōˊt, and built a house. Before he came down from heaven,",
+   "native": "Sikulkultsōˊt",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+   "second": {
+    "17": {
+     "read": "Sikulkultsōˊt,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "he wrote down the languages of all the different tribes, the cries of the"
+  },
+  "4": {
+   "text": "animals, and the songs of the birds, and distributed them. He had a child"
+  },
+  "5": {
+   "text": "whose hair was as white as an eagle’s head."
+  },
+  "6": {
+   "text": "TRADITION OF NUSQAˊPTS.",
+   "native": "NUSQAˊPTS",
+   "resolved": "ˊ = U+02CA | A = U+0041",
+   "second": {
+    "78": {
+     "read": "Nusqaˊpts.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "The Sun sent down Tēqōˊmnōʟ, Aˊustē, Sxōˊya, and their sister K˙imîʟ-",
+   "native": "Tēqōˊmnōʟ Aˊustē Sxōˊya K˙imîʟ-",
+   "resolved": "ē = e+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9 | î = i+U+0302",
+   "as_printed": {
+    "Tēqōˊmnōʟ": "the e carries a macron (ē)",
+    "Aˊustē": "the scan prints it so; looked at beside the near word by the coordinator"
+   },
+   "second": {
+    "33": {
+     "read": "Tēqōˊmnōʟ,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "K˙imîʟ-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "45": {
+     "read": "Tēqōˊmnōʟ, Aˊustē, Sxōˊya,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "21": {
+     "read": "down",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "qaˊn. Tēqōˊmnōʟ did not want to go to Bella Coola. He preferred to go to",
+   "native": "qaˊn Tēqōˊmnōʟ",
+   "resolved": "ˊ = U+02CA | ē = e+U+0304 | ō = o+U+0304 | ʟ = U+029F",
+   "second": {
+    "10": {
+     "read": "qaˊn. Tēqōˊmnōʟ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "Nusqaˊpts, which is situated on Skeena River. Therefore the Sun took him",
+   "native": "Nusqaˊpts",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "7": {
+     "read": "Nusqaˊpts,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "down to that place. The Nusmaˊmt (the Tsimshian) saw the place Nusqaˊpts,",
+   "native": "Nusmaˊmt Nusqaˊpts",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Nusmaˊmt": "the Tsimshian"
+   },
+   "second": {
+    "38": {
+     "read": "Nusmaˊmt",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "Nusqaˊpts,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Nusmaˊmt": "the scan prints it so; looked at beside the near word by the coordinator"
+   }
+  },
+  "11": {
+   "text": "which is situated on a small lake, and desired to have it for their own use."
+  },
+  "12": {
+   "text": "Then Tēqōˊmnōʟ became angry, and fought with the Tsimshian. They killed",
+   "native": "Tēqōˊmnōʟ",
+   "resolved": "ē = e+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+   "second": {
+    "13": {
+     "read": "Tēqōˊmnōʟ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "Tēqōˊmnōʟ’s brothers. Only Tēqōˊmnōʟ himself and his sister K˙imîʟqaˊn",
+   "native": "Tēqōˊmnōʟ’s Tēqōˊmnōʟ K˙imîʟqaˊn",
+   "resolved": "ē = e+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9 | î = i+U+0302",
+   "second": {
+    "8": {
+     "read": "Tēqōˊmnōʟ’s",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "41": {
+     "read": "Only Tēqōˊmnōʟ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "92": {
+     "read": "K˙imîʟqaˊn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "23": {
+     "read": "brothers.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "57": {
+     "read": "himself",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "72": {
+     "read": "his",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "were saved. They were very sad, and went up the River Nusqaˊpts to return",
+   "native": "Nusqaˊpts",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "80": {
+     "read": "Nusqaˊpts",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "to the Sun. While Tēqōˊmnōʟ was walking up the river, he met a Bear,",
+   "native": "Tēqōˊmnōʟ",
+   "resolved": "ē = e+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+   "second": {
+    "33": {
+     "read": "Tēqōˊmnōʟ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "who said to his sister K˙imîʟqaˊn, “I want to marry you.” — “No,” she said,",
+   "native": "K˙imîʟqaˊn",
+   "resolved": "˙ = U+02D9 | î = i+U+0302 | ʟ = U+029F | ˊ = U+02CA",
+   "second": {
+    "38": {
+     "read": "K˙imîʟqaˊn, “",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "“I do not want to marry. If I should lie down with you, I should always"
+  },
+  "18": {
+   "text": "be thinking of my brothers.” They came to the source of the river. They"
+  },
+  "19": {
+   "text": "saw a person approaching from a distance, and soon they recognized the Sun."
+  },
+  "20": {
+   "text": "He asked, “Why did you come here? Are you unhappy?” — “Yes,” replied"
+  },
+  "21": {
+   "text": "K˙imîʟqaˊn. “My brothers have been killed, and therefore I came up the",
+   "native": "K˙imîʟqaˊn",
+   "resolved": "˙ = U+02D9 | î = i+U+0302 | ʟ = U+029F | ˊ = U+02CA",
+   "second": {
+    "8": {
+     "read": "K˙imîʟqaˊn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "river to see you.” Then the Sun said, “We will go up to heaven.” He"
+  },
+  "23": {
+   "text": "took her up and married her. The next morning the woman had a son, who"
+  },
+  "24": {
+   "text": "was called Sqōʟ (“wasp”). It grew night, and it grew day again; and the",
+   "native": "Sqōʟ",
+   "resolved": "ō = o+U+0304 | ʟ = U+029F",
+   "meaning": {
+    "Sqōʟ": "“wasp”"
+   },
+   "second": {
+    "18": {
+     "read": "Sqōʟ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "boy had grown very much, so that he was quite tall. Then the Sun said to his"
+  },
+  "26": {
+   "text": "wife, “I want you to return with your son. If the people want to attack"
+  },
+  "27": {
+   "text": "you again, tell the boy to use this bow, and let him shoot upward, making a"
+  },
+  "28": {
+   "text": "chain of arrows which will reach downward from the sky.”"
+  },
+  "29": {
+   "text": "Then K˙imîʟqaˊn and her son returned to the earth. One morning the",
+   "native": "K˙imîʟqaˊn",
+   "resolved": "˙ = U+02D9 | î = i+U+0302 | ʟ = U+029F | ˊ = U+02CA",
+   "second": {
+    "15": {
+     "read": "K˙imîʟqaˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "boy went out to play with the other children of the village in which they"
+  },
+  "31": {
+   "text": "were living. Some of the children pushed him, and the boy said, “Don’t"
+  },
+  "32": {
+   "text": "do that, else my father will be angry. He told me so.” Then the children"
+  },
+  "33": {
+   "text": "laughed, and said, “Who is your father?” Sqōʟ replied, “The Sun is my",
+   "native": "Sqōʟ",
+   "resolved": "ō = o+U+0304 | ʟ = U+029F",
+   "second": {
+    "62": {
+     "read": "” Sqōʟ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "father.” One of his playfellows retorted, “How is it that your father is so"
+  },
+  "35": {
+   "text": "beautiful and you are so ugly?” and they all maltreated him. He cried, and"
+  },
+  "36": {
+   "text": "went back to his mother’s house. He said, “I am going to shoot my arrows"
+  },
+  "37": {
+   "text": "toward the sky, that my father may know how the people have maltreated"
+  },
+  "38": {
+   "text": "me.” Early the next morning he took his bow and shot an arrow towards"
+  },
+  "39": {
+   "text": "the sky. It stuck there. Then he shot another one, which hit the notch of"
+  },
+  "40": {
+   "text": "the first arrow. Thus he continued until he had made a chain of arrows."
+  }
+ }
+}

@@ -1,0 +1,341 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "36"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "ceremonial, and sometimes in the kūˊsiut. The following song belongs to",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA"
+    },
+    "3": {
+      "text": "his mask and dance: —"
+    },
+    "4": {
+      "text": "Nanēmōˊtstxuît ti qʼoyakiˊmtstʼaix˙. Nōˊnoqʼawēxum tsʼᴇn tʼayōʟᴇlatʼaix˙ ayati",
+      "native": "Nanēmōˊtstxuît ti qʼoyakiˊmtstʼaix˙ Nōˊnoqʼawēxum tsʼᴇn tʼayōʟᴇlatʼaix˙ ayati",
+      "resolved": "ē = e+U+0304 | ō = o+U+0304 | ˊ = U+02CA | î = i+U+0302 | ʼ = U+02BC | ˙ = U+02D9 | ᴇ = U+1D07 | ʟ = U+029F",
+      "second": {
+        "9": {
+          "read": "Nanēmōˊtstxuît",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "83": {
+          "read": "tʼayōʟᴇlatʼaix˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "qʼoyakiˊmtstʼaix˙. Nōˊnoqʼawēxum tsʼᴇn",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "ayati",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "snanōˊs ti sōnx˙ tʼaix˙, wâ, nān, ai!",
+      "native": "snanōˊs ti sōnx˙ tʼaix˙ wâ nān ai",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | â = a+U+0302 | ā = a+U+0304",
+      "second": {
+        "47": {
+          "read": "ti sōnx˙ tʼaix˙,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "nān,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "snanōˊs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "wâ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "ai!",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "(“Cry now, as though you had left me! I shall tie up my hair, warriors, like"
+    },
+    "7": {
+      "text": "the Bear of Heaven.”)"
+    },
+    "8": {
+      "text": "At sunset stands an enormous post which is called Nutēexoaˊaxtatas ti",
+      "native": "Nutēexoaˊaxtatas ti",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "84": {
+          "read": "Nutēexoaˊaxtatas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Sōnx˙ tʼaix˙. It supports the sky, and prevents the Sun from falling down",
+      "native": "Sōnx˙ tʼaix˙",
+      "resolved": "ō = o+U+0304 | ˙ = U+02D9 | ʼ = U+02BC",
+      "second": {
+        "9": {
+          "read": "Sōnx˙ tʼaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "into the lower world. The trail of the Sun is described as a bridge which"
+    },
+    "11": {
+      "text": "was built by Masmasalāˊnix. The bridge is as broad as the distance between",
+      "native": "Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "27": {
+          "read": "Masmasalāˊnix.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "the winter solstice and the summer solstice. The Sun walks, his face turned"
+    },
+    "13": {
+      "text": "towards the west. In summer he walks on the right-hand side of the"
+    },
+    "14": {
+      "text": "bridge, in winter on the left-hand side of the bridge, which explains the"
+    },
+    "15": {
+      "text": "varying heights of the sun in the course of the year. The extreme right"
+    },
+    "16": {
+      "text": "and extreme left of the bridge are called Sēˊᴇmt (“the place where he",
+      "native": "Sēˊᴇmt",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "meaning": {
+        "Sēˊᴇmt": "the place where he sits down"
+      },
+      "second": {
+        "65": {
+          "read": "Sēˊᴇmt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "sits down,” that is, the solstices). At each of these points a being is placed"
+    },
+    "18": {
+      "text": "who is called Aʟk˙x˙êˊʟnᴇm (Plate X, Fig. 3). It is their duty to see",
+      "native": "Aʟk˙x˙êˊʟnᴇm",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ê = e+U+0302 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "29": {
+          "read": "Aʟk˙x˙êˊʟnᴇm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "that the Sun does not tarry too long at the solstice. If in summer or"
+    },
+    "20": {
+      "text": "winter he should be inclined to stay too long or to return too soon, they"
+    },
+    "21": {
+      "text": "regulate his course. When the Sun tarries too long at the winter solstice,"
+    },
+    "22": {
+      "text": "the people say, “ēx tsēs paˊnia” (“salmon will be dried late this year”).",
+      "native": "ēx tsēs paˊnia",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "ēx tsēs paˊnia": "salmon will be dried late this year"
+      },
+      "as_printed": {
+        "year”).": "a full stop"
+      },
+      "second": {
+        "95": {
+          "read": "year”).",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "27": {
+          "read": "“ēx tsēs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "39": {
+          "read": "paˊnia”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "If he leaves it without tarrying, they say, “ēk˙!x˙ tsēs paˊnia” (“soon we shall",
+      "native": "ēk˙!x˙ tsēs paˊnia",
+      "resolved": "ē = e+U+0304 | ˙ = U+02D9 | ˊ = U+02CA",
+      "meaning": {
+        "ēk˙!x˙ tsēs paˊnia": "soon we shall dry salmon"
+      },
+      "second": {
+        "62": {
+          "read": "“ēk˙!x˙ tsēs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "75": {
+          "read": "paˊnia”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "dry salmon”). Three guardians named Naqumiqaˊotsaix (Plate X, Fig. 1)",
+      "native": "Naqumiqaˊotsaix",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "63": {
+          "read": "Naqumiqaˊotsaix",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "accompany the Sun on his course, dancing around him all the time. The"
+    },
+    "26": {
+      "text": "halo is called Itwuˊxtsia ti Mānʟ tʼaix˙ (“the cape of our father”). A sun-",
+      "native": "Itwuˊxtsia ti Mānʟ tʼaix˙",
+      "resolved": "ˊ = U+02CA | ā = a+U+0304 | ʟ = U+029F | ʼ = U+02BC | ˙ = U+02D9",
+      "meaning": {
+        "Itwuˊxtsia ti Mānʟ tʼaix˙": "the cape of our father"
+      },
+      "second": {
+        "27": {
+          "read": "Itwuˊxtsia ti",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "46": {
+          "read": "Mānʟ tʼaix˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "dog that appears westward from the Sun is called Aʟqōʟ ti Mānʟ tʼaix˙ (“the",
+      "native": "Aʟqōʟ ti Mānʟ tʼaix˙",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ā = a+U+0304 | ʼ = U+02BC | ˙ = U+02D9",
+      "meaning": {
+        "Aʟqōʟ ti Mānʟ tʼaix˙": "the painted face of our father"
+      },
+      "second": {
+        "88": {
+          "read": "tʼaix˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "68": {
+          "read": "Aʟqōʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "Mānʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "painted face of our father”). The Bella Coola believe that when it drops"
+    },
+    "29": {
+      "text": "down to our earth, it causes epidemics. During an eclipse the Sun is be-"
+    },
+    "30": {
+      "text": "lieved to lose his torch. The rays of the Sun are his eyelashes."
+    },
+    "31": {
+      "text": "There are twenty-four guardians appointed to take care of the sky."
+    },
+    "32": {
+      "text": "They are called Nexolak˙aiˊx˙. According to tradition, the sky must be con-",
+      "native": "Nexolak˙aiˊx˙",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "30": {
+          "read": "Nexolak˙aiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "tinually fed with firewood. Once upon a time they put too much firewood"
+    },
+    "34": {
+      "text": "into the sky and made it burst. All the pieces except one, called Sʼaʟ-",
+      "native": "Sʼaʟ-",
+      "resolved": "ʼ = U+02BC | ʟ = U+029F",
+      "second": {
+        "96": {
+          "read": "Sʼaʟ-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "walōˊsᴇm, fell down to our earth. The fragments hit the faces of the",
+      "native": "walōˊsᴇm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "7": {
+          "read": "walōˊsᴇm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "twenty-four guardians, and distorted them. They tried to mend the sky, but"
+    },
+    "37": {
+      "text": "did not know how to do it. They went down the river, and came to"
+    },
+    "38": {
+      "text": "Masmasalāˊnix, whose assistance they asked. Masmasalāˊnix gathered up",
+      "native": "Masmasalāˊnix Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "39": {
+      "text": "the broken pieces, and glued them together. Up to that time the Sun had"
+    },
+    "40": {
+      "text": "staid in the east, but now he began to go on his daily course. At that"
+    },
+    "41": {
+      "text": "time Masmasalāˊnix built the bridge over which the Sun travels every day.",
+      "native": "Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "42": {
+      "text": "He placed a wedge in the opening of the sky, into which the Nexolak˙aiˊx˙",
+      "native": "Nexolak˙aiˊx˙",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "91": {
+          "read": "Nexolak˙aiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

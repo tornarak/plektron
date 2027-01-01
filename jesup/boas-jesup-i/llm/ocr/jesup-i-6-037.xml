@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-037.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-037.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-037" HPOS="797" VPOS="1000" WIDTH="3570" HEIGHT="2587"><TextLine ID="mz_6-037_l1" HPOS="1179" VPOS="1013" WIDTH="2858" HEIGHT="105" BASELINE="1179 1083 4037 1083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1035 1179 1083 1179 1118 4037 1118 4037 1083 4037 1013 1201 1013 1179 1035"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l2" HPOS="4128" VPOS="1000" WIDTH="234" HEIGHT="139" BASELINE="4132 1087 4362 1096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4210 1000 4206 1000 4132 1018 4132 1087 4128 1105 4241 1139 4245 1139 4250 1139 4358 1113 4362 1096 4362 1031 4215 1000 4210 1000"/>
+                        </Shape>
+                        <String CONTENT="433"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l3" HPOS="815" VPOS="1239" WIDTH="3552" HEIGHT="139" BASELINE="819 1330 4367 1321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="988 1248 945 1252 902 1261 858 1269 815 1278 819 1330 819 1378 4362 1356 4367 1321 4358 1256 1027 1239 988 1248"/>
+                        </Shape>
+                        <String CONTENT="points the culture of the present inhabitants of this area, as described by James"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l4" HPOS="819" VPOS="1352" WIDTH="3543" HEIGHT="125" BASELINE="823 1447 4362 1438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 1447 823 1477 4358 1469 4362 1438 4354 1378 4219 1352 4215 1352 4210 1352 4163 1373 3955 1352 3950 1352 3946 1352 3903 1373 3764 1352 3759 1352 3755 1352 3703 1373 3430 1352 3426 1352 3421 1352 3360 1373 3239 1352 3235 1352 3230 1352 3183 1373 3139 1352 3135 1352 3131 1352 3126 1352 3061 1373 2823 1352 2818 1352 2554 1382 2289 1382 2259 1356 2255 1356 2250 1356 2246 1356 2120 1378 2046 1356 2042 1356 2038 1356 2033 1356 1968 1378 1773 1356 1769 1356 1556 1382 1301 1382 1261 1356 1257 1356 1253 1356 1248 1356 819 1369 823 1447"/>
+                        </Shape>
+                        <String CONTENT="Teit in his monograph on the Thompson Indians. It has been pointed out that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l5" HPOS="810" VPOS="1486" WIDTH="3552" HEIGHT="104" BASELINE="810 1560 4362 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 1560 810 1590 4362 1590 4362 1560 4358 1486 810 1495 810 1560"/>
+                        </Shape>
+                        <String CONTENT="this culture shows close affinities to that of the interior of Oregon and of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l6" HPOS="806" VPOS="1586" WIDTH="3561" HEIGHT="121" BASELINE="810 1681 4367 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 1681 810 1707 4362 1702 4367 1672 4358 1612 4250 1586 4245 1586 4241 1586 4197 1607 4167 1586 4163 1586 4158 1586 4154 1586 4150 1586 4089 1607 3486 1586 3482 1586 3339 1607 3230 1586 3226 1586 2797 1607 2584 1586 2580 1586 2450 1612 2333 1590 2328 1590 2324 1590 2272 1612 2220 1590 2216 1590 2211 1590 1253 1612 1183 1590 1179 1590 1175 1590 1170 1590 1088 1612 1058 1590 1053 1590 1049 1590 841 1590 836 1590 832 1590 828 1590 806 1607 810 1681"/>
+                        </Shape>
+                        <String CONTENT="California, and that on the whole its affiliations are rather with the tribes of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l7" HPOS="810" VPOS="1715" WIDTH="3552" HEIGHT="117" BASELINE="815 1798 4362 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 1798 815 1832 4358 1819 4362 1785 4354 1741 4167 1741 4132 1715 3716 1741 3668 1715 3512 1741 3452 1715 3400 1741 3352 1715 3174 1746 3126 1720 3014 1746 2658 1746 2623 1720 2510 1746 2458 1720 2367 1746 2328 1720 2233 1746 2185 1720 1812 1750 1617 1724 1548 1750 1496 1724 1327 1750 1209 1724 810 1737 815 1798"/>
+                        </Shape>
+                        <String CONTENT="Plains than with those of the North Pacific coast. Nevertheless there is evidence"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l8" HPOS="806" VPOS="1824" WIDTH="3552" HEIGHT="117" BASELINE="810 1910 4358 1902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 1910 810 1941 4354 1932 4358 1902 4336 1837 858 1824 854 1824 850 1824 806 1841 810 1910"/>
+                        </Shape>
+                        <String CONTENT="that the Coast people have influenced the culture of the interior of British"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l9" HPOS="806" VPOS="1932" WIDTH="3552" HEIGHT="130" BASELINE="810 2027 4358 2019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2027 810 2062 4354 2054 4358 2019 4336 1954 3794 1932 3790 1932 3785 1932 3781 1932 3751 1958 3556 1958 3508 1932 3504 1932 3499 1932 3495 1932 3413 1954 3352 1932 3347 1932 3343 1932 3339 1932 3334 1932 3300 1954 3252 1932 3248 1932 3243 1932 3100 1954 3044 1932 3040 1932 3035 1932 3031 1932 3027 1932 2996 1954 2944 1932 2940 1932 2935 1932 2680 1954 2632 1932 2628 1932 2623 1932 2619 1932 2515 1958 2341 1936 2337 1936 2333 1936 2255 1958 2211 1936 2207 1936 2203 1936 1977 1958 1921 1936 1916 1936 1912 1936 1765 1958 1734 1936 1730 1936 1726 1936 1374 1936 1370 1936 1266 1958 1110 1936 1105 1936 1101 1936 1032 1958 845 1936 841 1936 836 1936 832 1936 806 1954 810 2027"/>
+                        </Shape>
+                        <String CONTENT="Columbia. Material such as shells and bone of the whale, from which utensils"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l10" HPOS="806" VPOS="2062" WIDTH="3556" HEIGHT="117" BASELINE="810 2149 4362 2136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2149 810 2179 4358 2166 4362 2136 4354 2075 945 2062 941 2062 806 2084 810 2149"/>
+                        </Shape>
+                        <String CONTENT="and implements were made, was imported from the coast, and some of the carv-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l11" HPOS="806" VPOS="2171" WIDTH="3552" HEIGHT="130" BASELINE="810 2266 4358 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2266 810 2301 4354 2288 4358 2253 4336 2188 3209 2171 3204 2171 3200 2171 3139 2197 806 2197 810 2266"/>
+                        </Shape>
+                        <String CONTENT="ings of this region may perhaps be considered as made by artists familiar with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l12" HPOS="806" VPOS="2305" WIDTH="1275" HEIGHT="104" BASELINE="810 2366 2081 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2366 806 2400 2072 2409 2081 2374 2077 2314 810 2305 810 2366"/>
+                        </Shape>
+                        <String CONTENT="the art of the Coast Indians."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l13" HPOS="1010" VPOS="2422" WIDTH="3352" HEIGHT="104" BASELINE="1014 2496 4362 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1014 2496 1014 2526 4358 2517 4362 2487 4354 2426 1010 2422 1014 2496"/>
+                        </Shape>
+                        <String CONTENT="The physical type of the people of the interior is quite uniform, and a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l14" HPOS="797" VPOS="2517" WIDTH="3561" HEIGHT="135" BASELINE="802 2617 4358 2600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="802 2617 802 2652 4354 2634 4358 2600 4349 2539 3469 2517 3465 2517 3460 2517 3456 2517 3430 2539 2797 2522 2792 2522 2545 2543 1760 2526 1756 2526 1752 2526 1673 2552 797 2552 802 2617"/>
+                        </Shape>
+                        <String CONTENT="preliminary examination of the skeletons of the prehistoric people does not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l15" HPOS="806" VPOS="2643" WIDTH="3548" HEIGHT="126" BASELINE="810 2734 4354 2725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2734 810 2760 4345 2769 4354 2725 4345 2665 2580 2643 2576 2643 2471 2665 1136 2647 1131 2647 806 2669 810 2734"/>
+                        </Shape>
+                        <String CONTENT="suggest that any change of type has taken place. Measurements of the living"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l16" HPOS="810" VPOS="2782" WIDTH="3548" HEIGHT="95" BASELINE="810 2842 4358 2842" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2842 810 2877 4358 2877 4358 2842 4336 2782 810 2782 810 2842"/>
+                        </Shape>
+                        <String CONTENT="show a certain amount of mixture with the Coast type to have extended some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l17" HPOS="802" VPOS="2890" WIDTH="3560" HEIGHT="104" BASELINE="806 2964 4362 2955" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 2964 806 2994 4358 2990 4362 2955 4349 2890 802 2894 806 2964"/>
+                        </Shape>
+                        <String CONTENT="distance up Fraser River, but beyond this point there is a fundamental difference"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l18" HPOS="806" VPOS="2994" WIDTH="3552" HEIGHT="121" BASELINE="806 3081 4358 3081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 3081 806 3107 4354 3115 4358 3081 4336 3016 4232 2994 3759 2994 3755 2994 3751 2994 3746 2994 3716 3016 3638 2994 3634 2994 3629 2994 3625 2994 3551 3016 3408 2994 3174 2994 3170 2994 3165 2994 3161 2994 3131 3016 3057 2994 3053 2994 3048 2994 2840 3016 2632 2994 2628 2994 2623 2994 2550 3016 2506 2994 2502 2994 2497 2994 2337 3016 1934 2994 1929 2994 1925 2994 1856 3016 1830 2994 1825 2994 1821 2994 1817 2994 1812 2994 1734 3020 1357 3020 1327 2994 1322 2994 1318 2994 1314 2994 1309 2994 1244 3016 806 3011 806 3081"/>
+                        </Shape>
+                        <String CONTENT="between the types of the coast and those of the interior, the former being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l19" HPOS="806" VPOS="3102" WIDTH="3552" HEIGHT="135" BASELINE="810 3198 4358 3185" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 3198 810 3228 4349 3237 4358 3185 4332 3120 3170 3102 3165 3102 3161 3102 3157 3102 3118 3124 863 3111 858 3111 854 3111 806 3128 810 3198"/>
+                        </Shape>
+                        <String CONTENT="characterized by broad faces and large heads, while the latter have narrow faces"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l20" HPOS="806" VPOS="3224" WIDTH="3548" HEIGHT="121" BASELINE="810 3315 4354 3302" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 3315 810 3345 4349 3336 4354 3302 4345 3241 2107 3224 2103 3224 1981 3245 945 3228 941 3228 806 3250 810 3315"/>
+                        </Shape>
+                        <String CONTENT="and small heads. Therefore it may be said that both culture and physical type"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l21" HPOS="802" VPOS="3353" WIDTH="3547" HEIGHT="130" BASELINE="806 3431 4349 3418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 3431 806 3462 1812 3483 1817 3483 2077 3462 4345 3462 4349 3418 4336 3353 802 3362 806 3431"/>
+                        </Shape>
+                        <String CONTENT="suggest that the peoples of the coast and those of the interior developed on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-037_l22" HPOS="810" VPOS="3479" WIDTH="3032" HEIGHT="108" BASELINE="810 3540 3842 3540" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 3540 810 3587 3842 3587 3842 3540 3842 3479 810 3479 810 3540"/>
+                        </Shape>
+                        <String CONTENT="distinct lines, and that points of resemblance are due to later contact."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

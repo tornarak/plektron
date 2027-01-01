@@ -1,0 +1,229 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "39"
+    },
+    "2": {
+      "text": "in regard to this matter. I asked my father the Sun (see Chap. V) to give"
+    },
+    "3": {
+      "text": "us salmon, and I think he gave you the dream which you told us.”"
+    },
+    "4": {
+      "text": "All the birds agreed, and they resolved to start as soon as possible."
+    },
+    "5": {
+      "text": "Then Winwīˊna asked Masmasalāˊnix to build a canoe. The latter complied",
+      "native": "Winwīˊna Masmasalāˊnix",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ā = a+U+0304",
+      "doubt": {
+        "Winwīˊna": "ɪ may be i (Winwīʼna)"
+      },
+      "as_printed": {
+        "Winwīˊna": "scan shows ɪ with macron and curled comma ʼ",
+        "Masmasalāˊnix": "scan shows macron on a and curled comma ʼ; final i dotted"
+      },
+      "second": {
+        "13": {
+          "read": "Winwīˊna",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "37": {
+          "read": "Masmasalāˊnix",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "with his request, and made a self-moving canoe, to which he gave the names"
+    },
+    "7": {
+      "text": "“Winaiōtstuʟs” and “Kunkunuˊqtstuʟs.” In the third moon after the winter",
+      "native": "Winaiōtstuʟs Kunkunuˊqtstuʟs",
+      "resolved": "ō = o+U+0304 | ʟ = U+029F | ˊ = U+02CA",
+      "as_printed": {
+        "Kunkunuˊqtstuʟs": "scan shows a small curled comma ʼ, not a thin straight acute ˊ"
+      },
+      "second": {
+        "38": {
+          "read": "“Kunkunuˊqtstuʟs.”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "10": {
+          "read": "“Winaiōtstuʟs”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "39": {
+          "read": "“Kunkunuˊqtstuʟs.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "solstice the canoe was completed, and Winwīˊna started, accompanied by the",
+      "native": "Winwīˊna",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Winwīˊna": "scan shows a small curled comma ʼ, not a thin straight acute ˊ"
+      },
+      "second": {
+        "57": {
+          "read": "Winwīˊna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "clouds, the birds, and by all the animals. The Hermaphrodite was sitting"
+    },
+    "10": {
+      "text": "in the stern of the canoe. They went down the fiord; and when they passed"
+    },
+    "11": {
+      "text": "the village of Bella Bella, they saw the Cormorant sitting on the beach, who"
+    },
+    "12": {
+      "text": "asked to be taken along as a passenger. They travelled westward for a long"
+    },
+    "13": {
+      "text": "time, and finally they reached the country of the Salmon. They saw that"
+    },
+    "14": {
+      "text": "there were no trees. The country was a vast prairie. A large sun was"
+    },
+    "15": {
+      "text": "shining in the sky. Soon they descried the village of the Salmon. They"
+    },
+    "16": {
+      "text": "sent out the Raven as a spy. When he returned, he told them that in the"
+    },
+    "17": {
+      "text": "evening the Salmon were in the habit of playing on the beach. Mink sug-"
+    },
+    "18": {
+      "text": "gested that this would be the best time for carrying some of them away."
+    },
+    "19": {
+      "text": "Then the Crane (according to another version, the Hawk) said, “I shall carry"
+    },
+    "20": {
+      "text": "away the Sockeye Salmon.” The Wren said, “I shall carry away the Hump-"
+    },
+    "21": {
+      "text": "back Salmon.” The Kingfisher (according to another version, the Crane)"
+    },
+    "22": {
+      "text": "said, “I shall carry away the Dog Salmon.” The Raven said, “I shall carry"
+    },
+    "23": {
+      "text": "away the Silver Salmon.” The Fish-Hawk said, “I shall carry away the"
+    },
+    "24": {
+      "text": "Olachen and the Salmon Trout.” The Cloud said, “I shall carry away the"
+    },
+    "25": {
+      "text": "Spring Salmon.” Finally the Cormorant said, “I am only a passenger, and"
+    },
+    "26": {
+      "text": "I will take whatever I can get.” The Mink remarked, “I will not say what"
+    },
+    "27": {
+      "text": "I am going to carry away: I only want to tell you that you must each take"
+    },
+    "28": {
+      "text": "one male and one female. Now start. You are invisible to the Salmon."
+    },
+    "29": {
+      "text": "When you approach them, they will not be able to see you, just as we"
+    },
+    "30": {
+      "text": "cannot see the ghosts, even when they are walking by our side.” They left"
+    },
+    "31": {
+      "text": "Winwīˊna to guard the canoe. Then all the birds and the Mink took each",
+      "native": "Winwīˊna",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "doubt": {
+        "Winwīˊna": "ɪ may be i (Winwīʼna)"
+      },
+      "as_printed": {
+        "Winwīˊna": "scan shows ɪ with macron and curled comma ʼ"
+      },
+      "second": {
+        "6": {
+          "read": "Winwīˊna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "one male and one female child of the various kinds of fish. When they"
+    },
+    "33": {
+      "text": "carried them off, the children fainted, as though their souls had been taken"
+    },
+    "34": {
+      "text": "away. Their bodies remained at the place where they had been playing."
+    },
+    "35": {
+      "text": "The Salmon did not see their captors, and did not know why the children"
+    },
+    "36": {
+      "text": "were fainting. The birds returned to the canoe, carrying the fish. Then"
+    },
+    "37": {
+      "text": "Winwīˊna said, “Let us go on and see what is beyond the country of the",
+      "native": "Winwīˊna",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Winwīˊna": "scan shows macron on i and curled comma ʼ, not straight acute ˊ"
+      },
+      "second": {
+        "6": {
+          "read": "Winwīˊna",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "24": {
+          "read": "“Let us",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "Salmon.” Soon they arrived at a place called Qoalēˊnia (this name is not",
+      "native": "Qoalēˊnia",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Qoalēˊnia": "scan shows macron on e and curled comma ʼ; final i dotted"
+      },
+      "second": {
+        "68": {
+          "read": "Qoalēˊnia",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "quite certain), in which vast numbers of berries were growing. Here the"
+    },
+    "40": {
+      "text": "Hermaphrodite went ashore, and picked all kinds of berries, which she"
+    },
+    "41": {
+      "text": "carried into the canoe. Then they returned home. For seven months they"
+    },
+    "42": {
+      "text": "had staid in the country of the Salmon. They reached the coast shortly"
+    },
+    "43": {
+      "text": "after the winter solstice (?). When they passed Bella Bella, the Cormorant"
+    }
+  }
+}

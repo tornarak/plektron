@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-079.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-079.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-079" HPOS="624" VPOS="1508" WIDTH="3566" HEIGHT="5247"><TextLine ID="mz_4-079_l2" HPOS="1070" VPOS="1508" WIDTH="2670" HEIGHT="99" BASELINE="1070 1573 3740 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3714 1508 3670 1508 3627 1508 3584 1508 1070 1508 1070 1573 1070 1607 3740 1607 3740 1573 3740 1508 3714 1508"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l1" HPOS="3982" VPOS="1508" WIDTH="178" HEIGHT="121" BASELINE="3987 1577 4160 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4112 1508 3982 1512 3987 1577 3987 1599 4060 1629 4065 1629 4069 1629 4073 1629 4160 1590 4160 1568 4156 1560 4112 1508"/>
+                        </Shape>
+                        <String CONTENT="237"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l3" HPOS="624" VPOS="1720" WIDTH="3553" HEIGHT="130" BASELINE="628 1815 4177 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4156 1741 4073 1720 4069 1720 4065 1720 4060 1720 4013 1741 3969 1720 3965 1720 3961 1720 3575 1741 3540 1720 3536 1720 3532 1720 3527 1720 3523 1720 3480 1741 3341 1720 3337 1720 3332 1720 3328 1720 3298 1741 3241 1720 3237 1720 3233 1720 3228 1720 3172 1741 3146 1720 3142 1720 3137 1720 2951 1720 2947 1720 2942 1720 2860 1741 2752 1720 2747 1720 2639 1741 2582 1720 2578 1720 2574 1720 2569 1720 2509 1741 2452 1720 2448 1720 2444 1720 2439 1720 2435 1720 2387 1750 2080 1750 2045 1724 2041 1724 2036 1724 2032 1724 2028 1724 1976 1746 1859 1724 1854 1724 1850 1724 1781 1746 1737 1724 1733 1724 1729 1724 624 1741 628 1815 628 1850 4173 1841 4177 1806 4173 1772 4156 1741"/>
+                        </Shape>
+                        <String CONTENT="lily was strung and dried after it was cooked. One kind of dish is made of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l4" HPOS="628" VPOS="1850" WIDTH="3549" HEIGHT="117" BASELINE="632 1936 4177 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="632 1936 632 1967 4173 1958 4177 1928 4169 1858 810 1850 806 1850 628 1871 632 1936"/>
+                        </Shape>
+                        <String CONTENT="roots of Lilium Columbianum Hanson, Peucedanum macrocarpum Nutt., and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l5" HPOS="632" VPOS="1980" WIDTH="2232" HEIGHT="104" BASELINE="637 2045 2864 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 2045 632 2075 2856 2084 2864 2054 2860 1988 637 1980 637 2045"/>
+                        </Shape>
+                        <String CONTENT="salmon-roe which had been buried, boiled together."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l6" HPOS="832" VPOS="2106" WIDTH="3345" HEIGHT="104" BASELINE="832 2166 4177 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 2166 832 2201 4173 2210 4177 2166 4177 2106 832 2106 832 2166"/>
+                        </Shape>
+                        <String CONTENT="Cactus and Alectoria, as well as many roots, were steamed in the following"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l7" HPOS="637" VPOS="2201" WIDTH="3540" HEIGHT="121" BASELINE="641 2288 4177 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2288 641 2322 4173 2314 4177 2279 4169 2201 910 2201 905 2201 637 2223 641 2288"/>
+                        </Shape>
+                        <String CONTENT="way: Before any branches were put into the hole, a stick from an inch and a half"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l8" HPOS="637" VPOS="2340" WIDTH="3545" HEIGHT="99" BASELINE="637 2396 4182 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 2396 637 2439 4182 2439 4182 2396 4182 2340 637 2340 637 2396"/>
+                        </Shape>
+                        <String CONTENT="to two inches in diameter was planted perpendicularly in the ground, reaching con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l9" HPOS="637" VPOS="2431" WIDTH="3545" HEIGHT="117" BASELINE="637 2513 4182 2513" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 2513 637 2548 4182 2548 4182 2513 4182 2452 4091 2431 4086 2431 4082 2431 4078 2431 4008 2452 3792 2431 3787 2431 3783 2431 3722 2457 3163 2457 3029 2431 3025 2431 2600 2452 2444 2431 2439 2431 2305 2452 2240 2431 2236 2431 2231 2431 2227 2431 2184 2452 2132 2431 2127 2431 2123 2431 2119 2431 2054 2452 1997 2431 1993 2431 1989 2431 1984 2431 1941 2452 1885 2431 1880 2431 1876 2431 1872 2431 1798 2452 1742 2431 1737 2431 1733 2431 1729 2431 1638 2452 1573 2431 1568 2431 1564 2431 1560 2431 1512 2452 1408 2431 1404 2431 1239 2452 1135 2431 1131 2431 1126 2431 1048 2452 914 2431 910 2431 905 2431 819 2452 697 2431 693 2431 689 2431 637 2452 637 2513"/>
+                        </Shape>
+                        <String CONTENT="siderably above the level of the hole. When everything was covered up, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l10" HPOS="637" VPOS="2552" WIDTH="3540" HEIGHT="126" BASELINE="641 2634 4177 2626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2634 641 2669 4169 2678 4177 2626 4169 2569 680 2552 676 2552 671 2552 667 2552 637 2565 641 2634"/>
+                        </Shape>
+                        <String CONTENT="stick was pulled out, leaving an aperture into which water was poured, causing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l11" HPOS="641" VPOS="2691" WIDTH="3541" HEIGHT="95" BASELINE="641 2751 4182 2751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2751 641 2786 4182 2786 4182 2751 4182 2691 641 2691 641 2751"/>
+                        </Shape>
+                        <String CONTENT="steam to rise from the hot stones underneath. When sufficiently steamed, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l12" HPOS="641" VPOS="2795" WIDTH="3536" HEIGHT="104" BASELINE="645 2860 4177 2868" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 2860 641 2890 4169 2899 4177 2868 4173 2803 645 2795 645 2860"/>
+                        </Shape>
+                        <String CONTENT="usual fire was kindled on top. Wild onions were flavored by putting them into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l13" HPOS="641" VPOS="2912" WIDTH="3536" HEIGHT="104" BASELINE="645 2972 4177 2981" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 2972 641 3007 4169 3016 4177 2981 4173 2920 645 2912 645 2972"/>
+                        </Shape>
+                        <String CONTENT="the oven close to leaves and flowers of the humming-bird plant; sunflower-roots,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l14" HPOS="650" VPOS="3037" WIDTH="3532" HEIGHT="96" BASELINE="650 3098 4182 3098" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3098 650 3133 4182 3133 4182 3098 4182 3037 650 3037 650 3098"/>
+                        </Shape>
+                        <String CONTENT="with flowers of Pentstemon Menziesii Hook. Other roots are flavored with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l15" HPOS="645" VPOS="3133" WIDTH="3537" HEIGHT="112" BASELINE="650 3206 4182 3215" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3206 645 3237 4173 3245 4182 3215 4173 3133 650 3141 650 3206"/>
+                        </Shape>
+                        <String CONTENT="flowers and stems of Fragaria Californica Cham. and Schlecht. The seeds of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l16" HPOS="645" VPOS="3271" WIDTH="3537" HEIGHT="100" BASELINE="645 3328 4182 3328" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 3328 645 3371 4177 3371 4182 3328 4177 3271 645 3271 645 3328"/>
+                        </Shape>
+                        <String CONTENT="Balsamorrhiza sagittata Nutt. were mixed with deer-grease, and boiled by means"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l17" HPOS="645" VPOS="3379" WIDTH="2817" HEIGHT="113" BASELINE="650 3440 3462 3449" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3440 645 3466 845 3492 849 3492 3458 3479 3462 3449 3458 3388 650 3379 650 3440"/>
+                        </Shape>
+                        <String CONTENT="of hot stones. The gum of the tamarack was used for chewing."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l18" HPOS="853" VPOS="3496" WIDTH="3337" HEIGHT="109" BASELINE="853 3566 4190 3566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 3566 853 3605 4186 3605 4190 3566 4186 3505 853 3496 853 3566"/>
+                        </Shape>
+                        <String CONTENT="Berries and roots are still gathered, preserved, and cooked as formerly, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l19" HPOS="650" VPOS="3618" WIDTH="2873" HEIGHT="99" BASELINE="650 3678 3523 3678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3678 650 3717 3523 3717 3523 3678 3523 3618 650 3618 650 3678"/>
+                        </Shape>
+                        <String CONTENT="not in large quantities, and are only supplementary to other food."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l20" HPOS="853" VPOS="3730" WIDTH="3333" HEIGHT="104" BASELINE="853 3795 4186 3795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 3795 853 3834 4186 3834 4186 3795 4182 3730 853 3730 853 3795"/>
+                        </Shape>
+                        <String CONTENT="Salted salmon put up in barrels has in a great measure taken the place of dried"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l21" HPOS="650" VPOS="3830" WIDTH="3532" HEIGHT="121" BASELINE="650 3917 4182 3917" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3917 650 3951 4182 3951 4182 3917 4182 3856 3978 3830 3974 3830 3969 3830 3909 3852 3796 3830 3792 3830 3662 3852 3584 3830 3579 3830 3575 3830 3571 3830 3510 3852 3172 3830 3168 3830 2955 3852 2851 3830 2847 3830 2843 3830 2799 3852 2678 3830 2673 3830 2561 3852 2318 3830 2314 3830 2309 3830 2305 3830 2275 3856 1950 3856 1794 3830 1789 3830 1599 3852 1382 3830 1378 3830 1235 3852 1100 3830 1096 3830 1092 3830 1087 3830 1057 3856 858 3856 754 3830 749 3830 650 3852 650 3917"/>
+                        </Shape>
+                        <String CONTENT="salmon. Many Indians of the upper division dry them only when there is a large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l22" HPOS="650" VPOS="3969" WIDTH="3536" HEIGHT="95" BASELINE="650 4029 4186 4029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 4029 650 4064 4182 4064 4186 4029 4182 3969 650 3969 650 4029"/>
+                        </Shape>
+                        <String CONTENT="run. Nowadays the principal diet of the Indians is venison and other fresh meat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l23" HPOS="645" VPOS="4077" WIDTH="3532" HEIGHT="109" BASELINE="650 4142 4177 4155" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 4142 645 4173 4169 4186 4177 4155 4173 4090 650 4077 650 4142"/>
+                        </Shape>
+                        <String CONTENT="of the chase, fresh fish and beef, flour, rice, sugar, tea, coffee, oatmeal, beans, etc.,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l24" HPOS="650" VPOS="4194" WIDTH="3527" HEIGHT="104" BASELINE="654 4259 4177 4268" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 4259 650 4285 4169 4298 4177 4268 4173 4203 654 4194 654 4259"/>
+                        </Shape>
+                        <String CONTENT="obtained from stores. Vegetables which they raise themselves, such as potatoes,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l25" HPOS="654" VPOS="4307" WIDTH="3528" HEIGHT="113" BASELINE="658 4381 4182 4372" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 4381 658 4420 4177 4411 4182 4372 4169 4307 654 4320 658 4381"/>
+                        </Shape>
+                        <String CONTENT="squashes, peas, beans, corn or maize, carrots, turnips, and onions, are consumed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l26" HPOS="658" VPOS="4428" WIDTH="3524" HEIGHT="104" BASELINE="658 4498 4182 4498" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 4498 658 4532 4182 4532 4182 4498 4182 4437 658 4428 658 4498"/>
+                        </Shape>
+                        <String CONTENT="in large quantities. These are boiled, fried, and roasted in ovens or in ashes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l27" HPOS="658" VPOS="4541" WIDTH="3524" HEIGHT="104" BASELINE="663 4606 4182 4615" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 4606 658 4636 4173 4645 4182 4615 4177 4541 663 4541 663 4606"/>
+                        </Shape>
+                        <String CONTENT="Squashes do not ripen in the lower part of the country, but apples are cultivated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l28" HPOS="658" VPOS="4671" WIDTH="3524" HEIGHT="95" BASELINE="658 4732 4182 4732" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 4732 658 4766 4182 4766 4182 4732 4182 4671 658 4671 658 4732"/>
+                        </Shape>
+                        <String CONTENT="there. Muskmelons, watermelons, and tomatoes are cultivated and eaten by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l29" HPOS="658" VPOS="4762" WIDTH="3528" HEIGHT="121" BASELINE="658 4849 4186 4849" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 4849 658 4883 4186 4883 4186 4849 4186 4784 4112 4762 4108 4762 4104 4762 4099 4762 4095 4762 4065 4784 4030 4762 4026 4762 4021 4762 4017 4762 4013 4762 3956 4784 3133 4762 3129 4762 2925 4784 2821 4762 2817 4762 2643 4784 2565 4762 2561 4762 2556 4762 2422 4784 2279 4762 2275 4762 2114 4784 1880 4762 1876 4762 1872 4762 1867 4762 1837 4788 1499 4788 1352 4762 1347 4762 1152 4784 940 4762 936 4762 931 4762 927 4762 892 4788 658 4788 658 4849"/>
+                        </Shape>
+                        <String CONTENT="some Indians of the upper division of the tribe. Some of those who live on their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l30" HPOS="654" VPOS="4905" WIDTH="3532" HEIGHT="95" BASELINE="654 4966 4186 4966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 4966 654 5000 4186 5000 4186 4966 4186 4905 654 4905 654 4966"/>
+                        </Shape>
+                        <String CONTENT="reserves and do much farming keep cows, raise hogs and chickens, and are toler-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l31" HPOS="650" VPOS="5009" WIDTH="3536" HEIGHT="104" BASELINE="654 5074 4186 5083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 5074 650 5104 4177 5113 4186 5083 4182 5018 654 5009 654 5074"/>
+                        </Shape>
+                        <String CONTENT="ably well supplied with milk, eggs, butter, and pork. Even many who live in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l32" HPOS="663" VPOS="5135" WIDTH="3527" HEIGHT="95" BASELINE="663 5200 4190 5200" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 5200 663 5230 4190 5230 4190 5200 4190 5135 663 5135 663 5200"/>
+                        </Shape>
+                        <String CONTENT="villages keep hens. Many of the women make jam of wild berries, and of fruits"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l33" HPOS="663" VPOS="5252" WIDTH="3523" HEIGHT="95" BASELINE="663 5317 4186 5317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 5317 663 5347 4186 5347 4186 5317 4186 5252 663 5252 663 5317"/>
+                        </Shape>
+                        <String CONTENT="which they procure from the whites. Horseflesh is seldom eaten, owing to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l34" HPOS="658" VPOS="5356" WIDTH="3389" HEIGHT="108" BASELINE="663 5421 4047 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 5421 658 5451 4039 5464 4047 5434 4043 5369 663 5356 663 5421"/>
+                        </Shape>
+                        <String CONTENT="influence of the priests, and because it is not eaten by the neighboring whites."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l35" HPOS="858" VPOS="5468" WIDTH="3332" HEIGHT="109" BASELINE="862 5538 4190 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 5538 858 5568 4182 5577 4190 5546 4186 5477 862 5468 862 5538"/>
+                        </Shape>
+                        <String CONTENT="SEASONS. — I will mention at this place the divisions of the seasons and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l36" HPOS="658" VPOS="5581" WIDTH="3528" HEIGHT="117" BASELINE="658 5668 4186 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 5668 658 5698 4186 5698 4186 5668 4186 5603 4095 5581 4091 5581 4086 5581 4082 5581 4021 5603 3978 5581 3974 5581 3969 5581 3965 5581 3878 5603 3666 5581 3662 5581 2474 5603 2431 5581 2426 5581 1989 5581 1984 5581 1980 5581 1976 5581 1945 5607 1417 5607 1148 5581 1144 5581 1005 5603 892 5581 888 5581 658 5603 658 5668"/>
+                        </Shape>
+                        <String CONTENT="months. Many moons are designated according to the occupations of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l37" HPOS="658" VPOS="5689" WIDTH="3532" HEIGHT="139" BASELINE="663 5789 4190 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 5789 663 5828 4186 5811 4190 5776 4182 5715 3835 5715 3805 5689 3800 5689 3796 5689 3792 5689 3787 5689 3731 5711 3688 5689 3683 5689 3679 5689 3675 5689 3670 5689 3636 5715 3224 5715 3172 5689 3168 5689 3163 5689 3159 5689 3072 5711 3016 5689 3012 5689 3007 5689 3003 5689 2908 5715 1889 5694 1885 5694 1438 5720 1395 5698 1391 5698 1386 5698 1382 5698 1321 5720 1109 5698 1105 5698 975 5720 879 5698 875 5698 871 5698 658 5724 663 5789"/>
+                        </Shape>
+                        <String CONTENT="people and the food that is being gathered. As a rule, they count their moons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l38" HPOS="658" VPOS="5824" WIDTH="3524" HEIGHT="121" BASELINE="663 5893 4182 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 5893 658 5919 754 5945 758 5945 762 5945 4177 5928 4182 5902 4177 5837 663 5824 663 5893"/>
+                        </Shape>
+                        <String CONTENT="beginning at the rutting season of the deer, in November. Some Indians begin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l39" HPOS="658" VPOS="5945" WIDTH="3524" HEIGHT="104" BASELINE="663 6010 4182 6019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 6010 658 6036 4173 6049 4182 6019 4177 5954 663 5945 663 6010"/>
+                        </Shape>
+                        <String CONTENT="their count with the end of the rutting season, at the end of November; others,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l40" HPOS="658" VPOS="6049" WIDTH="3524" HEIGHT="130" BASELINE="663 6136 4182 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 6136 663 6179 4177 6166 4182 6127 4173 6066 836 6049 832 6049 658 6071 663 6136"/>
+                        </Shape>
+                        <String CONTENT="particularly shamans, with the rutting season of the big-horn sheep. Many"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l41" HPOS="658" VPOS="6157" WIDTH="3524" HEIGHT="139" BASELINE="663 6253 4182 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 6253 663 6296 4177 6279 4182 6244 4173 6179 2422 6157 2418 6157 2413 6157 2366 6179 875 6162 871 6162 658 6183 663 6253"/>
+                        </Shape>
+                        <String CONTENT="people of the Lytton band begin when the ground-hogs go into their winter dens."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l42" HPOS="663" VPOS="6279" WIDTH="3523" HEIGHT="112" BASELINE="667 6357 4186 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 6357 663 6383 4177 6391 4186 6365 4186 6300 4091 6279 4086 6279 4082 6279 667 6287 667 6357"/>
+                        </Shape>
+                        <String CONTENT="Many of the Lower Thompsons begin with the rutting season of the mountain-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l43" HPOS="663" VPOS="6396" WIDTH="3523" HEIGHT="130" BASELINE="663 6482 4186 6482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 6482 663 6526 4186 6508 4186 6482 4186 6417 4134 6396 4130 6396 4125 6396 4021 6417 3813 6396 3809 6396 3805 6396 3744 6417 3597 6396 3592 6396 3588 6396 3519 6417 3458 6396 3454 6396 3449 6396 2899 6417 2838 6396 2834 6396 2830 6396 2825 6396 2778 6417 2695 6396 2691 6396 2686 6396 2561 6417 2409 6396 2405 6396 2197 6417 1876 6396 1872 6396 1867 6396 1785 6422 1230 6422 1044 6396 1040 6396 1035 6396 1031 6396 996 6422 663 6422 663 6482"/>
+                        </Shape>
+                        <String CONTENT="goats. Some moons are called by number only, but those following the tenth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l44" HPOS="663" VPOS="6513" WIDTH="3519" HEIGHT="117" BASELINE="667 6599 4182 6591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 6599 667 6630 4182 6625 4182 6591 4173 6534 2530 6513 2526 6513 2327 6534 1239 6517 1235 6517 663 6539 667 6599"/>
+                        </Shape>
+                        <String CONTENT="moon are not numbered. Following are the names of the moons used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-079_l45" HPOS="667" VPOS="6625" WIDTH="2431" HEIGHT="130" BASELINE="671 6703 3098 6716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 6703 667 6742 3090 6755 3098 6716 3094 6651 2353 6651 2292 6625 2288 6625 2283 6625 671 6634 671 6703"/>
+                        </Shape>
+                        <String CONTENT="Spences Bridge band, and their principal characteristics."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

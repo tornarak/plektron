@@ -1,0 +1,275 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE VI."
+    },
+    "1": {
+      "text": "Fig. 1. — Evening sky; red. Used by the Sʼalᴇˊndas of Iāˊkʼō. (G˙itʼina.)",
+      "native": "Sʼalᴇˊndas Iāˊkʼō G˙itʼina",
+      "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | ˊ = U+02CA | ā = a+U+0304 | ō = o+U+0304 | ˙ = U+02D9",
+      "as_printed": {
+        "G˙itʼina": "no stress mark after the a, as printed"
+      },
+      "second": {
+        "92": {
+          "read": "(G˙itʼina.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "86": {
+          "read": "of Iāˊkʼō. (G˙itʼina.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "61": {
+          "read": "the Sʼalᴇˊndas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "Fig. 2. — Cirrus clouds on the horizon of the ocean; red. Used by the Taslāˊnas of",
+      "native": "Taslāˊnas",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "91": {
+          "read": "the Taslāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Dāˊdᴇns. (Qʼoāˊla.)",
+      "native": "Dāˊdᴇns Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ʼ = U+02BC",
+      "second": {
+        "73": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "21": {
+          "read": "Dāˊdᴇns.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "Fig. 3. — Cirrus clouds on the morning or evening sky; red. Used by the ʟqēnōʟlāˊnas",
+      "native": "ʟqēnōʟlāˊnas",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ō = o+U+0304 | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "92": {
+          "read": "ʟqēnōʟlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "of Qʼuˊna or Skidans. (Qʼoāˊla.)",
+      "native": "Qʼuˊna Skidans Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA | ā = a+U+0304",
+      "second": {
+        "19": {
+          "read": "Qʼuˊna",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Fig. 4. — Cumulus clouds; red and black. Used by the ʟqēnōʟlāˊnas of Qʼuˊna or",
+      "native": "ʟqēnōʟlāˊnas Qʼuˊna",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ō = o+U+0304 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "as_printed": {
+        "Qʼuˊna": "a with a dot below it, as printed"
+      },
+      "second": {
+        "92": {
+          "read": "of Qʼuˊnạ or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "75": {
+          "read": "ʟqēnōʟlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Skidans. (Qʼoāˊla.)",
+      "native": "Skidans Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "73": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Figs. 5 and 6. — Cumulus clouds; red and black. Used by the Yaˊdasg˙itʼinaiˊ of (?).",
+      "native": "Yaˊdasg˙itʼinaiˊ",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC",
+      "second": {
+        "81": {
+          "read": "the Yaˊdasg˙itʼinaiˊ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "The two paintings supplement each other, and are worn by two persons who"
+    },
+    "11": {
+      "text": "appear before the tribe together."
+    },
+    "12": {
+      "text": "Fig. 7. — Stratus cloud; black. Used by the xoaˊdōs of Naēkuˊn. (Qʼoāˊla.)",
+      "native": "xoaˊdōs Naēkuˊn Qʼoāˊla",
+      "resolved": "ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304 | ʼ = U+02BC | ā = a+U+0304",
+      "second": {
+        "86": {
+          "read": "Naēkuˊn. (Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "63": {
+          "read": "the xoaˊdōs of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "Fig. 8. — After-image of the sun; red. Used by the Kîtsʼadêˊs of the Stakinqoan of the",
+      "native": "Kîtsʼadêˊs",
+      "resolved": "î = i+U+0302 | ʼ = U+02BC | ê = e+U+0302 | ˊ = U+02CA",
+      "second": {
+        "64": {
+          "read": "the Kîtsʼadêˊs of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Tlingit."
+    },
+    "15": {
+      "text": "Fig. 9. — Painting of the Mēˊʟᴇm dancer; red and black. The painting around the",
+      "native": "Mēˊʟᴇm",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ʟ = U+029F | ᴇ = U+1D07",
+      "second": {
+        "36": {
+          "read": "the Mēˊʟᴇm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "mouth represents blood."
+    },
+    "17": {
+      "text": "Fig. 10. — The monster Tsʼᴇmʼâˊs; red. Used by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor,",
+      "native": "Tsʼᴇmʼâˊs Skoāˊʟʼadas ʟᵷāˊit",
+      "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | ˊ = U+02CA | â = a+U+0302 | ā = a+U+0304 | ʟ = U+029F | ᵷ = U+1D77",
+      "second": {
+        "32": {
+          "read": "Tsʼᴇmʼâˊs;",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "ʟᵷāˊit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "and the Qoᵷāˊngas of ʟqāˊgîlt or Skidegate.",
+      "native": "Qoᵷāˊngas ʟqāˊgîlt",
+      "resolved": "ᵷ = U+1D77 | ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | î = i+U+0302",
+      "as_printed": {
+        "Qoᵷāˊngas": "third letter is a turned g (ᵷ), a with macron and stress, no dot below the g"
+      },
+      "second": {
+        "29": {
+          "read": "the Qoᵷāˊngas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "58": {
+          "read": "ʟqāˊgîlt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "Fig. 11. — Fish-net; red and black. Used by the G˙itsēˊes, a Tsimshian tribe. (Qanhaˊda.)",
+      "native": "G˙itsēˊes Qanhaˊda",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA",
+      "language": {
+        "G˙itsēˊes": "tsi"
+      },
+      "second": {
+        "59": {
+          "read": "the G˙itsēˊes, a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "(Qanhaˊda.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "Fig. 12. — Beaver; red and black. The lines drawn from the eyes downward represent"
+    },
+    "21": {
+      "text": "tears. The ornament on the chin represents the beaver’s tail. Used by the"
+    },
+    "22": {
+      "text": "Staˊstas of K˙ʼiūˊsta.",
+      "native": "Staˊstas K˙ʼiūˊsta",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ū = u+U+0304",
+      "as_printed": {
+        "K˙ʼiūˊsta": "no apostrophe between t and a, as printed"
+      },
+      "second": {
+        "75": {
+          "read": "of K˙ʼiūˊsta.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "77": {
+          "read": "as of K˙ʼiūˊsta.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "Fig. 13. — Sea-otter tattooing. Used by the Kunlāˊnas of Iaˊgᴇn.",
+      "native": "Kunlāˊnas Iaˊgᴇn",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "94": {
+          "read": "Iaˊgᴇn.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "75": {
+          "read": "the Kunlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

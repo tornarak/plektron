@@ -1,0 +1,35 @@
+{
+  "ref": "4-166",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-166.xml",
+    "bands_sha256": "79d192edc7a246add704d588f5693e95cf6e4d97f7aa789ac969ae5e337ed7fd",
+    "lines_sha256": "3e44215e82e07850645512ae2eec8c8014150905fb26e66611911d72cbb1304a"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 1,
+      "label": "RunningTitleZone",
+      "why": "band 1 holds the folio 324 and running head 'TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA.'; this is the running title, not MainZone-Other (RunningTitleZone includes the printed folio, and the convention leaves one line or two as the machine has them)."
+    },
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins at the top of the page flush with the measure (hpos 1144, like lines 3-7) and continues the sentence from the preceding page ('they lived together as man and wife.'), so this is MainZone-Continued, not a paragraph start."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "line 8 ('cut or loosed one string...') is flush at hpos 1148 and completes the sentence begun on line 7 ('The man who'), so it does not open a paragraph and band 3 belongs with band 2."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "line 16 ('on top of her blanket...') is flush at hpos 1152 and continues the sentence from line 15 ('He lay this way'), so band 4 is part of the same paragraph and not a new one."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

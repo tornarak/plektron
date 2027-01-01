@@ -1,0 +1,219 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "resolved": "Æ = U+00C6",
+      "note": "thin vertical stroke printed between the running title and the folio, outside both line boxes; not keyed",
+      "class": "artifact",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature printed; scan reads ARCHÆOLOGY"
+      },
+      "second": {
+        "25": {
+          "read": "ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "405"
+    },
+    "2": {
+      "text": "About two miles below this point, on the northern side of the river, is a"
+    },
+    "3": {
+      "text": "wind-swept sand-knoll where evidences of a village-site were found. Near the"
+    },
+    "4": {
+      "text": "mouth of Tranquille River, on the north side of Kamloops Lake, above the red"
+    },
+    "5": {
+      "text": "paintings on Battle Bluff, were evidences of still another village-site."
+    },
+    "6": {
+      "text": "In Nicola Valley, at ʟîkʟaˊqᴇtᴇn, about nine miles above the mouth and on",
+      "native": "ʟîkʟaˊqᴇtᴇn",
+      "resolved": "ʟ = U+029F | î = i+U+0302 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "37": {
+          "read": "ʟîkʟaˊqᴇtᴇn,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "the east side of the river, were a number of graves (Plate XXV, Fig. 1). The"
+    },
+    "8": {
+      "text": "bodies had been placed upon the surface at the foot of a rock-slide or talus slope,"
+    },
+    "9": {
+      "text": "and were covered by disturbing the slope sufficiently to cause rocks to slide down"
+    },
+    "10": {
+      "text": "over them.¹ These graves are usually marked by a few rocks piled up on them;"
+    },
+    "11": {
+      "text": "but the pile is so low, that it is difficult to distinguish it from other parts of the"
+    },
+    "12": {
+      "text": "talus slope. In some cases a branch was inserted among the rocks over the grave,"
+    },
+    "13": {
+      "text": "and extended down to the body. One skeleton, resting upon the rock-slide, was"
+    },
+    "14": {
+      "text": "in a little tent of poles covered with mats made of the stalks of the common cat-"
+    },
+    "15": {
+      "text": "tail (Typha latifolia L.). The rock-slide had been worked down around the tent"
+    },
+    "16": {
+      "text": "to a height of about two feet over the skeleton. There were no objects found with"
+    },
+    "17": {
+      "text": "the body or in the tent. Another grave was without a tent, but contained a celt"
+    },
+    "18": {
+      "text": "and chipped basalt points. The Indians knew of these graves, and considered"
+    },
+    "19": {
+      "text": "them as belonging to the Thompson Indians, although they did not care much"
+    },
+    "20": {
+      "text": "for them. Numerous pits, the remains of underground houses and food-caches,"
+    },
+    "21": {
+      "text": "were located on the flat between this slide and the river."
+    },
+    "22": {
+      "text": "At a point four miles farther up the valley, or thirteen miles from its mouth, is a"
+    },
+    "23": {
+      "text": "rocky bluff which the Indians call Kaˊiatamus a canᴇx, or “the shooting rock,” on",
+      "native": "Kaˊiatamus canᴇx",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "49": {
+          "read": "Kaˊiatamus a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "74": {
+          "read": "“the",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "63": {
+          "read": "canᴇx,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "account of the following custom: The young men, when passing along the trail"
+    },
+    "25": {
+      "text": "between the river and the rock, used to try their skill at lodging an arrow on its"
+    },
+    "26": {
+      "text": "top. At the southern base of this cliff is a talus slope in which are a number of"
+    },
+    "27": {
+      "text": "burials marked by posts and twigs. One of the posts is carved at the top to repre-",
+      "as_printed": {
+        "posts": "p has a descender; scan reads posts"
+      },
+      "second": {
+        "25": {
+          "read": "posts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "57": {
+          "read": "of the □osts is",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "sent a human face. These graves are also knov the Indians to be those of the",
+      "doubt": {
+        "knov": "known; w under blot, to hidden"
+      },
+      "second": {
+        "56": {
+          "read": "also kno□□□□t",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "Thompsons, but they care very little for them, because no near relatives of the"
+    },
+    "30": {
+      "text": "people buried there are living. There are house-pits about a mile below this place,"
+    },
+    "31": {
+      "text": "also about a quarter of a mile above it, and at various camping-places throughout"
+    },
+    "32": {
+      "text": "the valley. They are so numerous that notes of all the sites were not taken. At"
+    },
+    "33": {
+      "text": "some of them are cache-pits, and also circular saucer-shaped depressions which mark"
+    },
+    "34": {
+      "text": "sites of summer lodges. The former are deep, and surrounded by embankments."
+    },
+    "35": {
+      "text": "The graves of two children and one man, the latter known to have been buried"
+    },
+    "36": {
+      "text": "in the fifties, were explored on the terrace overlooking Nicola River from the south,"
+    },
+    "37": {
+      "text": "at the mouth of Nicola Lake and due south of the bridge. These graves were"
+    },
+    "38": {
+      "text": "about eighteen inches deep, and above each of them was a pile of five or six"
+    },
+    "39": {
+      "text": "bowlders. Red pictographs were reported by the Indians to be on a rocky"
+    },
+    "40": {
+      "text": "promontory which we saw near the middle of the lake, on its northern shore."
+    },
+    "41": {
+      "text": "At Nxaxtetᴇx˙, near Qêˊꞁamix, on the Indian reserve at the eastern limit of",
+      "native": "Nxaxtetᴇx˙ Qêˊꞁamix",
+      "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ê = e+U+0302 | ˊ = U+02CA | ꞁ = U+A781",
+      "note": "raised comma-shaped mark (’ shape) in the indent before At; may be a stray or a quotation mark",
+      "class": "print",
+      "second": {
+        "3": {
+          "read": "ˊ At",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "34": {
+          "read": "Qêˊꞁamix,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "13": {
+          "read": "Nxaxtetᴇx˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "Nicola Lake, south of Nicola River and of the church on the reserve, is an outcrop"
+    },
+    "43": {
+      "text": "of rock in the Meander Hills. This is about three miles north of Quilchena"
+    },
+    "44": {
+      "text": "¹ See Part IV, p. 330."
+    }
+  }
+}

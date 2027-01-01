@@ -1,0 +1,394 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "29"
+    },
+    "2": {
+      "text": "white crane (?), Qôˊxôx, is sitting on top of the post. The master of the",
+      "native": "Qôˊxôx",
+      "resolved": "ô = o+U+0302 | ˊ = U+02CA",
+      "meaning": {
+        "Qôˊxôx": "white crane (?)"
+      },
+      "second": {
+        "28": {
+          "read": "Qôˊxôx, is",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "house is Sᴇnx, the Sun. He is also called Tāˊata (“our father”), or Smaiˊya-",
+      "native": "Sᴇnx Tāˊata",
+      "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Sᴇnx": "the Sun",
+        "Tāˊata": "our father"
+      },
+      "second": {
+        "15": {
+          "read": "Sᴇnx,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "59": {
+          "read": "Tāˊata",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "or Smaiˊya-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "kila (“the sacred one”), or Smayalōˊoʟla. It seems that he is the only",
+      "native": "kila Smayalōˊoʟla",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "meaning": {
+        "kila": "the sacred one"
+      },
+      "second": {
+        "49": {
+          "read": "Smayalōˊoʟla.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "3": {
+          "read": "kila",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "deity to whom the Bella Coola pray. They do not pray to Qamāˊits, the",
+      "native": "Qamāˊits",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Qamāˊits": "the deity of the supreme heaven"
+      },
+      "as_printed": {
+        "Qamāˊits": "curled comma, heavy at head (ʼ); matches 2-008"
+      },
+      "second": {
+        "87": {
+          "read": "Qamāˊits,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Qamāˊits,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "deity of the supreme heaven. I have not found any prayers directed to the"
+    },
+    "7": {
+      "text": "other deities of the lower heaven. I recorded a number of such prayers"
+    },
+    "8": {
+      "text": "directed to the Sun. They are as follows: —"
+    },
+    "9": {
+      "text": "Aʟk˙!x˙iʟōˊʟsux Tāatauˊ! (“Look on us where we are going, Father!”)",
+      "native": "Aʟk˙!x˙iʟōˊʟsux Tāatauˊ",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ō = o+U+0304 | ˊ = U+02CA | ā = a+U+0304",
+      "second": {
+        "11": {
+          "read": "Aʟk˙!x˙iʟōˊʟsux",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "29": {
+          "read": "Tāatauˊ!",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Tāatauˊ! aʟk˙altx˙omdōˊʟx! (“Take care of us, Father!”)",
+      "native": "Tāatauˊ aʟk˙altx˙omdōˊʟx",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9 | ō = o+U+0304",
+      "second": {
+        "32": {
+          "read": "aʟk˙altx˙omdōˊʟx!",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "Tāatauˊ! ʟk˙altxumtōˊʟx ala mᴇntaʟtʼaˊts! Tāatauˊ aʟēpʼalōsaʟtōʟx! (“Father!",
+      "native": "Tāatauˊ ʟk˙altxumtōˊʟx ala mᴇntaʟtʼaˊts Tāatauˊ aʟēpʼalōsaʟtōʟx",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9 | ō = o+U+0304 | ᴇ = U+1D07 | ʼ = U+02BC | ē = e+U+0304",
+      "second": {
+        "21": {
+          "read": "ʟk˙altxumtōˊʟx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "aʟēpʼalōsaʟtōʟx!",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "42": {
+          "read": "ala mᴇntaʟtʼaˊts!",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "(“Father!",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "take care of our road! Take care of us!”)"
+    },
+    "13": {
+      "text": "After a long-continued rain, they pray: —"
+    },
+    "14": {
+      "text": "Tspōsᴇˊmx Tāatauˊ! kōʟʼiêˊlxustimōˊtx, Tāatauˊ! (“Wipe your face, Father! that it",
+      "native": "Tspōsᴇˊmx Tāatauˊ kōʟʼiêˊlxustimōˊtx Tāatauˊ",
+      "resolved": "ō = o+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA | ā = a+U+0304 | ʟ = U+029F | ʼ = U+02BC | ê = e+U+0302",
+      "second": {
+        "6": {
+          "read": "Tspōsᴇˊmx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "35": {
+          "read": "kōʟʼiêˊlxustimōˊtx,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "(“Wipe your face,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "Father! that it",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "may be fair weather.”)"
+    },
+    "16": {
+      "text": "The mountain-goat hunter prays: —"
+    },
+    "17": {
+      "text": "Ōsqa yūstūtānx, Tāatauˊ, ta mᴇnmᴇˊntsnō, Smāyalōʟlauˊ! (“Let your children look",
+      "native": "Ōsqa yūstūtānx Tāatauˊ ta mᴇnmᴇˊntsnō Smāyalōʟlauˊ",
+      "resolved": "Ō = O+U+0304 | ū = u+U+0304 | ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F",
+      "second": {
+        "9": {
+          "read": "Ōsqa yūstūtānx,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "50": {
+          "read": "ta mᴇnmᴇˊntsnō, Smāyalōʟlauˊ!",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "81": {
+          "read": "(“Let your children",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "97": {
+          "read": "look",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "at me, Smayalōʟla, Father!”)",
+      "native": "Smayalōʟla",
+      "resolved": "ō = o+U+0304 | ʟ = U+029F",
+      "second": {
+        "45": {
+          "read": "Smayalōʟla,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "A person pursued by misfortune prays: —",
+      "second": {
+        "90": {
+          "read": "prays:—",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "Nuqlamēk˙îˊmtsx Tāatauˊ! anuqomak˙maˊtō ti q!ayanᴇmtnᴇmtʼaiˊx˙. (“Make me",
+      "native": "Nuqlamēk˙îˊmtsx Tāatauˊ anuqomak˙maˊtō ti q!ayanᴇmtnᴇmtʼaiˊx˙",
+      "resolved": "ē = e+U+0304 | ˙ = U+02D9 | î = i+U+0302 | ˊ = U+02CA | ā = a+U+0304 | ō = o+U+0304 | ᴇ = U+1D07 | ʼ = U+02BC",
+      "doubt": {
+        "anuqomak˙maˊtō": "mark after a may be ʼ"
+      },
+      "second": {
+        "44": {
+          "read": "anuqomak˙maˊtō",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "10": {
+          "read": "Nuqlamēk˙îˊmtsx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "72": {
+          "read": "q!ayanᴇmtnᴇmtʼaiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "56": {
+          "read": "ti",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "(“Make me",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "happy, Father! You have given me too much misfortune.”)"
+    },
+    "22": {
+      "text": "A sick person prays: —"
+    },
+    "23": {
+      "text": "Nuqlamēk˙îˊmtsx Tāatauˊ! sk˙a sasq!oalostōˊmx Tāatauˊ! (“Let my life be long,",
+      "native": "Nuqlamēk˙îˊmtsx Tāatauˊ sk˙a sasq!oalostōˊmx Tāatauˊ",
+      "resolved": "ē = e+U+0304 | ˙ = U+02D9 | î = i+U+0302 | ˊ = U+02CA | ā = a+U+0304 | ō = o+U+0304",
+      "second": {
+        "10": {
+          "read": "Nuqlamēk˙îˊmtsx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "48": {
+          "read": "sasq!oalostōˊmx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "35": {
+          "read": "sk˙a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "(“Let my life",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "be long,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Father!”)"
+    },
+    "25": {
+      "text": "The successful hunter, or the woman who has found a plentiful supply"
+    },
+    "26": {
+      "text": "of berries, prays: —"
+    },
+    "27": {
+      "text": "Nōnōqalamēˊk˙tuts ti mānʟtʼaix˙ sk˙a nōqlamēk˙îmts sk˙a pōʟtus anoaiˊk˙mētsʼats",
+      "native": "Nōnōqalamēˊk˙tuts ti mānʟtʼaix˙ sk˙a nōqlamēk˙îmts sk˙a pōʟtus anoaiˊk˙mētsʼats",
+      "resolved": "ō = o+U+0304 | ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ā = a+U+0304 | ʟ = U+029F | ʼ = U+02BC | î = i+U+0302",
+      "second": {
+        "89": {
+          "read": "anoaiˊk˙mētsʼats",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "11": {
+          "read": "Nōnōqalamēˊk˙tuts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "45": {
+          "read": "mānʟtʼaix˙ sk˙a nōqlamēk˙îmts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "sk˙a pōʟtus",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "sk˙êtsk˙îs ti sq!aitstʼaix˙. (“Father! You make me happy. You give me what I desire.",
+      "native": "sk˙êtsk˙îs ti sq!aitstʼaix˙",
+      "resolved": "˙ = U+02D9 | ê = e+U+0302 | î = i+U+0302 | ʼ = U+02BC",
+      "second": {
+        "6": {
+          "read": "sk˙êtsk˙îs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "25": {
+          "read": "ti sq!aitstʼaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "Thus I find what I wished for.”)"
+    },
+    "30": {
+      "text": "The Bella Coola also make offerings to the Sun. Hunters throw four"
+    },
+    "31": {
+      "text": "small slices of seal-meat, of mountain-goat tallow, etc., into the fire as an"
+    },
+    "32": {
+      "text": "offering to the Sun, in order to obtain success in hunting. Sick people burn"
+    },
+    "33": {
+      "text": "parts of their clothing, which they decorate with red cedar-bark, as an"
+    },
+    "34": {
+      "text": "offering to regain health."
+    },
+    "35": {
+      "text": "The second deity, who is called Aʟkʼuntāˊm, seems to be of equal im-",
+      "native": "Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "55": {
+          "read": "Aʟkʼuntāˊm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "portance. Sᴇnx and Aʟkʼuntāˊm stay in the rear of the House of Myths.",
+      "native": "Sᴇnx Aʟkʼuntāˊm",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "17": {
+          "read": "Sᴇnx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "35": {
+          "read": "Aʟkʼuntāˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "Near the fire stays Snūʟkʼulx˙āˊls. He is an old man who formerly ruled over",
+      "native": "Snūʟkʼulx˙āˊls",
+      "resolved": "ū = u+U+0304 | ʟ = U+029F | ʼ = U+02BC | ˙ = U+02D9 | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "36": {
+          "read": "Snūʟkʼulx˙āˊls.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Snūʟkʼulx˙āˊls": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    }
+  }
+}

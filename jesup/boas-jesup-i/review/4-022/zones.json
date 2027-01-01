@@ -1,0 +1,331 @@
+{
+ "ref": "4-022",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-022.xml",
+  "bands_sha256": "f10a7d89f7d04d8b07360c46073e5350bbd8f3a0b0442963ada603fe792c1cbf",
+  "lines_sha256": "c7b25aba7ea9d3b9ed3182f5c5f1c6bc0584a643b873d2e68ae126846fb7ff22"
+ },
+ "bands": 7,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 3,
+   "why": "line 2 hpos 1183 is flush with line 1 (1187) and finishes its sentence ('we find the following numbers...'); no indent opens a paragraph, so band 3 is MainZone-Continued and joins the band above, not MainZone-P"
+  },
+  {
+   "op": "relabel",
+   "band": 5,
+   "label": "MainZone-Continued",
+   "why": "line 28 hpos 1178 is flush with lines 29-30 (1170) and the body margin (line 61 1161), not indented as a paragraph start (line 60 1360, +195 px): by the measured-indent convention no paragraph opens here, so MainZone-Continued, not MainZone-P"
+  },
+  {
+   "op": "add-line",
+   "x0": 4378,
+   "y0": 4833,
+   "x1": 4450,
+   "y1": 4884,
+   "why": "the small printed total '47' standing directly above the 5 of the 'Less 5' row (two figures, visible as two stems in the 53 crop) is the unlined box 4378,4833-4450,4884 and has no line number; it is the second table's total (42 + 5 = 47)"
+  },
+  {
+   "op": "omit",
+   "x0": 1331,
+   "y0": 3661,
+   "x1": 4097,
+   "y1": 3705,
+   "why": "a printed horizontal rule (2766 px wide, 44 px tall) under the table-2 header; no type"
+  },
+  {
+   "op": "drop-line",
+   "line": 11,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 12,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 13,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 14,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 15,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 16,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 18,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 19,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 20,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 21,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 22,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 23,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 24,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 35,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 36,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 37,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 38,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 39,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 40,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 41,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 42,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 43,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 44,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 45,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 46,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 47,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 48,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 49,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 50,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 53,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 2212,
+   "x1": 4177,
+   "y1": 2297,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 2299,
+   "x1": 4177,
+   "y1": 2377,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 2379,
+   "x1": 4177,
+   "y1": 2466,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 2530,
+   "x1": 4155,
+   "y1": 2628,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 3814,
+   "x1": 3832,
+   "y1": 3899,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 3894,
+   "x1": 3832,
+   "y1": 3979,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 3977,
+   "x1": 3832,
+   "y1": 4068,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 4134,
+   "x1": 3832,
+   "y1": 4217,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 4214,
+   "x1": 3832,
+   "y1": 4297,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 4294,
+   "x1": 3832,
+   "y1": 4383,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 4454,
+   "x1": 3832,
+   "y1": 4537,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 4537,
+   "x1": 3832,
+   "y1": 4619,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1188,
+   "y0": 4619,
+   "x1": 3832,
+   "y1": 4703,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 4355,
+   "y0": 3912,
+   "x1": 4477,
+   "y1": 3997,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 4355,
+   "y0": 4234,
+   "x1": 4477,
+   "y1": 4303,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 4399,
+   "y0": 4566,
+   "x1": 4477,
+   "y1": 4637,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 4399,
+   "y0": 4917,
+   "x1": 4477,
+   "y1": 4994,
+   "why": "The machine cut the table by columns, three rows to a line: one line a printed row. (The coordinator, off the scan.)"
+  }
+ ],
+ "notes": [
+  {
+   "line": 36,
+   "text": "The remaining unlined boxes (1204,1878-4713,2660 over table 1; 1200,3817-4450,4062; 1200,4144-4158,4383; 1199,4464-4458,4707 over table 2) carry the tables' printed rules, dotted leaders and braces, but may also hold the lead fractions (1/8, 1/4, 1/2) set left of the ditto rows 36, 39, 42, 45, whose boxes start at the ditto mark (x 1551-1629); the zoom cannot centre on ink in no line, so I could not measure the fraction extents to box those lines."
+  }
+ ],
+ "questions": []
+}

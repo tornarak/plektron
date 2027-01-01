@@ -1,0 +1,13 @@
+{"ref": "4-158",
+ "reviewed": {"file": "mz/zones/jesup-i-4-158.xml",
+              "bands_sha256": "87a6e34d0e9389e8eb406e7b4b851bc99425c8e1f5b9bcce25f895d1d53a7762",
+              "lines_sha256": "a01bb90f1401255bbbebeff00c8889148bfcc6b097afbced7533366a68372bf0"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at the margin (hpos 1178, same as lines 3 and 6-9): the top of the page continues a paragraph opened on the previous page, so it is MainZone-Continued, not a paragraph start."},
+   {"op": "split", "line": 5, "label": "MainZone-P", "why": "line 5 'After eating, ...' starts at hpos 1356, ~173 px in from the body margin (1183): it opens a new paragraph."},
+   {"op": "omit", "x0": 1196, "y0": 2023, "x1": 1282, "y1": 2106, "why": "line 4 is a short irregular ink mark in the left margin (not a printed character, rule or punctuation): a smudge, no type."},
+   {"op": "drop-line", "line": 4, "why": "number 4 is on the margin smudge, no printed line; the same verdict omits it."}
+ ],
+ "notes": [],
+ "questions": []}

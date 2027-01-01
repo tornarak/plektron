@@ -1,0 +1,439 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE IV."
+    },
+    "1": {
+      "text": "Fig. 1. — Dorsal fin of Wasx; red. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate.",
+      "native": "Wasx G˙itʼîˊns ʟqāˊgîlt",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304",
+      "second": {
+        "62": {
+          "read": "by the G˙itʼîˊns",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "77": {
+          "read": "of ʟqāˊgîlt or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Fig. 2. — Dorsal fin of Wasx; red and black. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skide-",
+      "native": "Wasx G˙itʼîˊns ʟqāˊgîlt",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304",
+      "second": {
+        "69": {
+          "read": "by the G˙itʼîˊns of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "of ʟqāˊgîlt or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "gate. (G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "66": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "14": {
+          "read": "gate.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Fig. 3. — Back and dorsal fin of the sea-monster Tsʼān xōˊutsē; black. Used by the",
+      "native": "Tsʼān xōˊutsē",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304",
+      "second": {
+        "68": {
+          "read": "Tsʼān xōˊutsē;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Yakᵘlāˊnas of Iāˊkʼō and the Nanaāˊri of the Stakinqoan of the Tlingit.",
+      "native": "Yakᵘlāˊnas Iāˊkʼō Nanaāˊri",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "7": {
+          "read": "Yakᵘlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "(Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Fig. 4. — Short bear’s tail of the sea-monster Tsʼān xōˊutsē; black and red. Used by the",
+      "native": "Tsʼān xōˊutsē",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304",
+      "second": {
+        "61": {
+          "read": "Tsʼān xōˊutsē;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Yakᵘlāˊnas of Iāˊkʼō and the Nanaāˊri of the Stakinqoan of the Tlingit.",
+      "native": "Yakᵘlāˊnas Iāˊkʼō Nanaāˊri",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "7": {
+          "read": "Yakᵘlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "(Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "Fig. 5. — The lips represent the mouth of the sculpin; red. Over mouth and on nose:"
+    },
+    "12": {
+      "text": "spines; blue. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate, and of Sᵷaˊnguai",
+      "native": "G˙itʼîˊns ʟqāˊgîlt Sᵷaˊnguai",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304 | ᵷ = U+1D77",
+      "second": {
+        "39": {
+          "read": "the G˙itʼîˊns of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "55": {
+          "read": "of ʟqāˊgîlt or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "of Sᵷaˊnguai",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "or Ninstance. (G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "76": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "30": {
+          "read": "or Ninstance.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Fig. 6. — The lips represent the mouth of the sculpin; red. Over the mouth: spines;"
+    },
+    "15": {
+      "text": "blue. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate, and of Sᵷaˊnguai or",
+      "native": "G˙itʼîˊns ʟqāˊgîlt Sᵷaˊnguai",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304 | ᵷ = U+1D77",
+      "second": {
+        "30": {
+          "read": "G˙itʼîˊns",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "48": {
+          "read": "ʟqāˊgîlt",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "89": {
+          "read": "of Sᵷaˊnguai or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Ninstance. (G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "73": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "Fig. 7. — The lips represent the mouth of the sculpin; red. On nose and forehead: verte-"
+    },
+    "18": {
+      "text": "bræ of the sculpin; blue. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate, and",
+      "native": "G˙itʼîˊns ʟqāˊgîlt",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304 | æ = U+00E6",
+      "second": {
+        "55": {
+          "read": "the G˙itʼîˊns of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "of ʟqāˊgîlt or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "of Sᵷaˊnguai or Ninstance. (G˙itʼinaˊ.)",
+      "native": "Sᵷaˊnguai G˙itʼinaˊ",
+      "resolved": "ᵷ = U+1D77 | ˊ = U+02CA | G˙ = G+U+02D9 | ʼ = U+02BC",
+      "second": {
+        "84": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "19": {
+          "read": "of Sᵷaˊnguai or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "Fig. 8. — The lips represent the mouth of the sculpin; red. Over the mouth: flippers;"
+    },
+    "21": {
+      "text": "blue. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate, and of Sᵷaˊnguai or",
+      "native": "G˙itʼîˊns ʟqāˊgîlt Sᵷaˊnguai",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304 | ᵷ = U+1D77",
+      "second": {
+        "30": {
+          "read": "G˙itʼîˊns",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "48": {
+          "read": "ʟqāˊgîlt",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "89": {
+          "read": "of Sᵷaˊnguai or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Ninstance. (G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "73": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "Fig. 9. — Hat of raven; blue. Used by the G˙itʼinaˊ.",
+      "native": "G˙itʼinaˊ",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "90": {
+          "read": "the G˙itʼinaˊ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Fig. 10. — Horns of mountain-goat; black. Used by the ʟqēnōʟlāˊnas of Qʼuˊna or",
+      "native": "ʟqēnōʟlāˊnas Qʼuˊna",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ō = o+U+0304 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "second": {
+        "75": {
+          "read": "ʟqēnōʟlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "of Qʼuˊna or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Skidans. (Qʼoāˊla.)",
+      "native": "Skidans Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "73": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "21": {
+          "read": "Skidans.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "Fig. 11. — Eyes of whale (red). (Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "87": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "Fig. 12. — Over nose: hat of the sea-monster Tsʼᴇmʼâˊs; black. Over the eyebrows: its",
+      "native": "Tsʼᴇmʼâˊs",
+      "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | â = a+U+0302 | ˊ = U+02CA",
+      "second": {
+        "58": {
+          "read": "Tsʼᴇmʼâˊs;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "ears; red. Used by the ʟᵷaiolāˊnas of ʟqāˊgîlt or Skidegate. (Qʼoāˊla.)",
+      "native": "ʟᵷaiolāˊnas ʟqāˊgîlt Qʼoāˊla",
+      "resolved": "ʟ = U+029F | ᵷ = U+1D77 | ā = a+U+0304 | ˊ = U+02CA | î = i+U+0302 | ʼ = U+02BC",
+      "second": {
+        "40": {
+          "read": "the ʟᵷaiolāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "59": {
+          "read": "of ʟqāˊgîlt or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "Fig. 13. — Over nose: horn of mountain-goat. Over eyebrows: its ears; black. Used by"
+    },
+    "30": {
+      "text": "the ʟqênɵ̄ʟlāˊnas of Qʼuˊna or Skidans. (Qʼoāˊla.)",
+      "native": "ʟqênɵ̄ʟlāˊnas Qʼuˊna Qʼoāˊla",
+      "resolved": "ʟ = U+029F | ê = e+U+0302 | ɵ = U+0275 | ɵ̄ = ɵ+U+0304 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "as_printed": {
+        "ʟqênɵ̄ʟlāˊnas": "scan prints e with circumflex (ê) and barred o with macron (ɵ̄), unlike ʟqēnōʟlāˊnas on 1-040"
+      },
+      "second": {
+        "20": {
+          "read": "the ʟqēnōʟlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "of Qʼuˊna or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "89": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "Fig. 14. — Feet of bear; black and red. The part of the painting over the eyebrows"
+    },
+    "32": {
+      "text": "represents the ears. Used by the xoaˊdōs of Naēkuˊn. (Qʼoāˊla.)",
+      "native": "xoaˊdōs Naēkuˊn Qʼoāˊla",
+      "resolved": "ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304 | ʼ = U+02BC | ā = a+U+0304",
+      "second": {
+        "58": {
+          "read": "xoaˊdōs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "of Naēkuˊn.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "Fig. 15. — Nose of devil-fish; red. Used by the Skʼag˙nas xāˊedra of Kaigani. (G˙itʼinaˊ.)",
+      "native": "Skʼag˙nas xāˊedra G˙itʼinaˊ",
+      "resolved": "ʼ = U+02BC | g˙ = g+U+02D9 | ā = a+U+0304 | ˊ = U+02CA | G˙ = G+U+02D9",
+      "second": {
+        "10": {
+          "read": "Fig. 15.—Nose of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "57": {
+          "read": "the Skʼag˙nas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "xāˊedra of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Skʼag˙nas": "the scan prints it so; looked at beside the near word by the coordinator",
+        "xāˊedra": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "34": {
+      "text": "Fig. 16. — Over eyebrows: teeth of sea-lion; black. On chin: throat of killer whale;"
+    },
+    "35": {
+      "text": "red. Used by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor. (Qʼoāˊla.)",
+      "native": "Skoāˊʟʼadas ʟᵷāˊit Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ᵷ = U+1D77",
+      "second": {
+        "54": {
+          "read": "ʟᵷāˊit",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

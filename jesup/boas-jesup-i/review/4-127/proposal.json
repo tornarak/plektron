@@ -1,0 +1,169 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "285"
+    },
+    "2": {
+      "text": "39. There. — The right arm raised to a level with the top of the head, then"
+    },
+    "3": {
+      "text": "extended forward to nearly full length; hand closed excepting forefinger, ex-"
+    },
+    "4": {
+      "text": "tended upwards, slightly bent, and then dropped so that it is parallel to the arm,"
+    },
+    "5": {
+      "text": "but the bent finger pointing slightly down."
+    },
+    "6": {
+      "text": "40. Here. — Hand and finger in the same position as in No. 39, but moved"
+    },
+    "7": {
+      "text": "sharply downwards to left side of body, or sometimes moved down in front of"
+    },
+    "8": {
+      "text": "body."
+    },
+    "9": {
+      "text": "41. Attention or stop! — Hand raised, open palm forward, then shaken."
+    },
+    "10": {
+      "text": "42. Stop! — Hand raised, open palm forward, hand pushed forward."
+    },
+    "11": {
+      "text": "43. Attention! (from a long distance.) — Hands raised high above the head,",
+      "as_printed": {
+        "Attention": "Attention! (exclamation mark, not f)"
+      },
+      "second": {
+        "11": {
+          "read": "3. Attention!",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "Attention! (",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "then moved from side to side, or more often to and fro from each other."
+    },
+    "13": {
+      "text": "44. Quick. — Right arm pushed upward and forward, slightly to the right, at",
+      "as_printed": {
+        "Quick": "Quick. (capital Q, not O)"
+      },
+      "second": {
+        "8": {
+          "read": "Quick.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "Quick.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "the same time left fist striking the breast."
+    },
+    "15": {
+      "text": "45. Good-by; or you remain, we go (from a distance). — The right arm moved"
+    },
+    "16": {
+      "text": "forwards to the right, and describing a half-circle downwards, with the back of"
+    },
+    "17": {
+      "text": "the hand outwards."
+    },
+    "18": {
+      "text": "46. Good-by, or you remain (from near by). — Right arm bent at the side,"
+    },
+    "19": {
+      "text": "elbow extending outwards, the palm held forwards, then the whole arm and"
+    },
+    "20": {
+      "text": "hand several times moved slowly outwards, and hand out and downwards."
+    },
+    "21": {
+      "text": "47. Don’t come. — Both hands held out in front of the body or face, palms"
+    },
+    "22": {
+      "text": "forward."
+    },
+    "23": {
+      "text": "48. Don’t. — Right hand raised, palm forward, then shaken near right"
+    },
+    "24": {
+      "text": "shoulder."
+    },
+    "25": {
+      "text": "49. Look. — Right arm and forefinger extended outwards."
+    },
+    "26": {
+      "text": "50. No, or I will not. — One or both hands raised, open palm forward, then"
+    },
+    "27": {
+      "text": "shaken, and at the same time the head shaken from side to side."
+    },
+    "28": {
+      "text": "51. I will not. — Same sign as No. 50, and immediately afterward the head"
+    },
+    "29": {
+      "text": "dropped, and turned to the left side."
+    },
+    "30": {
+      "text": "52. Will not listen. — Head dropped and turned to the side, and fingers"
+    },
+    "31": {
+      "text": "shaken close to each ear."
+    },
+    "32": {
+      "text": "53. I do not understand. — Palms clapped on ears, then hands taken off and"
+    },
+    "33": {
+      "text": "shaken."
+    },
+    "34": {
+      "text": "54. Running. — Elbows close to body, forearms held horizontally, hands"
+    },
+    "35": {
+      "text": "closed, elbows moving out and in from the body."
+    },
+    "36": {
+      "text": "55. Shooting. — Left arm extended, with hand as if holding a bow, and with"
+    },
+    "37": {
+      "text": "right hand held at left upper arm or shoulder as if holding the end of an arrow."
+    },
+    "38": {
+      "text": "56. Shooting a gun. — The same sign as No. 55, but with one eye closed."
+    },
+    "39": {
+      "text": "57. Fired or shot. — Same sign as No. 55, but with the right hand opened so"
+    },
+    "40": {
+      "text": "that the fingers are apart, and extended, the hand not otherwise moved."
+    },
+    "41": {
+      "text": "58. Four shots or arrows fired. — Same sign as No. 57, but the hand opened"
+    },
+    "42": {
+      "text": "and shut four times."
+    },
+    "43": {
+      "text": "59. Attack or onset. — Palms brought together suddenly so as to make a"
+    },
+    "44": {
+      "text": "sharp noise,"
+    }
+  }
+}

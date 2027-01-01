@@ -1,0 +1,178 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "57"
+    },
+    "2": {
+      "text": "those within that the people of Nuxaˊlk˙ were coming, intending to kill his",
+      "native": "Nuxaˊlk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "48": {
+          "read": "of Nuxaˊlk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "mother because their daughters were all in love with him; but he promised to"
+    },
+    "4": {
+      "text": "vanquish his enemies without any assistance. Now the canoes were approach-"
+    },
+    "5": {
+      "text": "ing. Then he sent his speaker to the beach, and told him to warn the"
+    },
+    "6": {
+      "text": "enemies. When they were within hearing distance, he shouted, “Do not"
+    },
+    "7": {
+      "text": "come ashore! The shaman is here and will kill you.” The people laughed,"
+    },
+    "8": {
+      "text": "and said, “How is that possible? He is in our village.” — “You lie!”"
+    },
+    "9": {
+      "text": "replied the speaker. “He is here.” But they did not believe him. They"
+    },
+    "10": {
+      "text": "ranged themselves in a row, waiting for the tide to carry them in. At high"
+    },
+    "11": {
+      "text": "water the signal was given to land, and then all paddled for the shore. Then"
+    },
+    "12": {
+      "text": "Xēˊmak˙sta took his bear-skin blanket and covered it with down. He stood",
+      "native": "Xēˊmak˙sta",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "7": {
+          "read": "Xēˊmak˙sta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "on the roof of his house and shook himself. The down flew about and set-"
+    },
+    "14": {
+      "text": "tled on the canoes, and all the people fell sick. They groaned with pain, and"
+    },
+    "15": {
+      "text": "their skin became sore and swollen. Then he entered the house and called"
+    },
+    "16": {
+      "text": "his father and his friends. The speaker shouted, “Did I not tell you not to"
+    },
+    "17": {
+      "text": "come here?” The enemies were unable to propel their canoes, and were"
+    },
+    "18": {
+      "text": "groaning with pain. After a few hours the youth said to his mother, “Now"
+    },
+    "19": {
+      "text": "watch me. I am going to cure them.” He took his staff, and pointed the"
+    },
+    "20": {
+      "text": "healing end in the direction of the canoes. Then all the people recovered."
+    },
+    "21": {
+      "text": "The down flew back to him, and he hid it. When they had recovered, they"
+    },
+    "22": {
+      "text": "shouted, and threatened to kill the youth and his mother. They landed, and"
+    },
+    "23": {
+      "text": "were about to enter the house, when he pointed the deadly end of his staff"
+    },
+    "24": {
+      "text": "at them. They fell down dead. Only one of the people who had staid in"
+    },
+    "25": {
+      "text": "the canoe remained alive. After a few hours the youth said to his father,"
+    },
+    "26": {
+      "text": "“Now I will resuscitate them.” He touched the chief of Qōˊmqutis with the",
+      "native": "Qōˊmqutis",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "81": {
+          "read": "Qōˊmqutis",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "end of his staff, and he arose. Now the chief offered the young man his"
+    },
+    "28": {
+      "text": "daughter in marriage, and asked him to resuscitate the other people too."
+    },
+    "29": {
+      "text": "The youth did so, and the people arose, rubbing their eyes as though they"
+    },
+    "30": {
+      "text": "had slept. And every one whom he resuscitated requested him to restore"
+    },
+    "31": {
+      "text": "his friends to life too, and they gave him their daughters in marriage."
+    },
+    "32": {
+      "text": "Sᴇmsiutāˊk˙as’s son had four boys. These young men went up the river",
+      "native": "",
+      "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "11": {
+          "read": "Sᴇmsiutāˊk˙as’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "to hunt mountain-goats. They pitched camp, and then they separated, and"
+    },
+    "34": {
+      "text": "each went to a different creek. Early in the morning they ascended the"
+    },
+    "35": {
+      "text": "mountain, and three of the brothers returned in the evening loaded with"
+    },
+    "36": {
+      "text": "game. But one of the brothers did not return. The other brothers grew"
+    },
+    "37": {
+      "text": "anxious, and when he did not return on the evening of the following day, one"
+    },
+    "38": {
+      "text": "of them went out to search for him. He followed his tracks, but did not find"
+    },
+    "39": {
+      "text": "him. The two remaining brothers waited a long time, but neither of the other"
+    },
+    "40": {
+      "text": "brothers re-appeared. After two days the third brother went out. He said"
+    },
+    "41": {
+      "text": "to the youngest brother, “Please stay here. I must go and find my brothers.”"
+    },
+    "42": {
+      "text": "The young man waited, but his brothers did not return. Two days after the"
+    },
+    "43": {
+      "text": "8—MEM. AM. MUS. NAT. HIST., VOL. II. SEPT., 1898.",
+      "second": {
+        "6": {
+          "read": "8—MEM.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

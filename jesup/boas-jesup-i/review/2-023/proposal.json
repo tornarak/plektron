@@ -1,0 +1,172 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "43"
+    },
+    "2": {
+      "text": "Some of these he gives to the shaman.... A third spirit is the Skaia"
+    },
+    "3": {
+      "text": "[Sxaiˊêxoax], which is believed to live in rivers, and to have the shape of a",
+      "native": "Sxaiˊêxoax",
+      "resolved": "ˊ = U+02CA | ê = e+U+0302",
+      "second": {
+        "8": {
+          "read": "[Sxaiˊêxoax],",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "salmon. When a shaman who is inspired by this spirit makes an incanta-"
+    },
+    "5": {
+      "text": "tion in a house, singing and dancing, as all the shamans do, whoever"
+    },
+    "6": {
+      "text": "approaches the house and hears the song turns back. They believe that"
+    },
+    "7": {
+      "text": "whoever passes the house during the incantation will be punished with death"
+    },
+    "8": {
+      "text": "by the spirit Skaia.”"
+    },
+    "9": {
+      "text": "I believe this spirit is identical with ʟaʟaiāˊiʟ, who, as stated before,",
+      "native": "ʟaʟaiāˊiʟ",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "61": {
+          "read": "ʟaʟaiāˊiʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "has the second name Sxaiˊêxoax. According to Jacobsen, some shamans",
+      "native": "Sxaiˊêxoax",
+      "resolved": "ˊ = U+02CA | ê = e+U+0302",
+      "second": {
+        "38": {
+          "read": "Sxaiˊêxoax.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "are initiated by the ghosts. He says that the ghosts are believed to have"
+    },
+    "12": {
+      "text": "bald heads and blue faces. I am under the impression, however, that the"
+    },
+    "13": {
+      "text": "people initiated by them are not shamans, but kūˊsiut dancers (see Chap. VI).",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "kūˊsiut": "raised curled comma ʼ, heavy at its head, after ū; the scan shows no thin straight stress stroke"
+      },
+      "second": {
+        "64": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Another being who initiates shamans is described in the following tra-"
+    },
+    "15": {
+      "text": "dition: —"
+    },
+    "16": {
+      "text": "Once upon a time there was a man and a woman who had four sons."
+    },
+    "17": {
+      "text": "The three elder ones died. Then the father and mother and the youngest"
+    },
+    "18": {
+      "text": "brother were very unhappy, and the old people cried for grief until they"
+    },
+    "19": {
+      "text": "died. The young man was now left all alone. He left his village, intend-"
+    },
+    "20": {
+      "text": "ing to go away and never to return. He pulled his blanket over his head"
+    },
+    "21": {
+      "text": "and walked on. Sometimes he would stop to pray. He lived on the meat"
+    },
+    "22": {
+      "text": "of mountain-goats which he shot. He built a small hut high up on the"
+    },
+    "23": {
+      "text": "mountains, and dried the meat. He was crying and praying all the time."
+    },
+    "24": {
+      "text": "He prayed to the Sun to give him a gift which would restore his hap-"
+    },
+    "25": {
+      "text": "piness. One day early in the morning he ascended the mountain. He"
+    },
+    "26": {
+      "text": "addressed the rising Sun, saying, “Look at me, how unhappy I am.” After"
+    },
+    "27": {
+      "text": "he had gone a short distance he came to a ravine. The bed of the ravine"
+    },
+    "28": {
+      "text": "was filled with pretty pebbles. There he met a beautiful man, who was no"
+    },
+    "29": {
+      "text": "other than the Sun, who had descended from the sky. He had caused the"
+    },
+    "30": {
+      "text": "water of the creek that runs through the ravine to disappear. When the"
+    },
+    "31": {
+      "text": "young man saw the stranger from a distance, he thought, “He seems to be"
+    },
+    "32": {
+      "text": "looking for me.” He went nearer; and when they met, the Sun said, “I am"
+    },
+    "33": {
+      "text": "the one to whom you are praying all the time, and I came to help you."
+    },
+    "34": {
+      "text": "Now be happy. When you open your mouth and speak to me, I know"
+    },
+    "35": {
+      "text": "your thoughts at once. I help those who address themselves to me. Take"
+    },
+    "36": {
+      "text": "this.” With these words he handed the young man a switch carved in the"
+    },
+    "37": {
+      "text": "shape of a man. The Sun was carrying it under his arm, the point of the"
+    },
+    "38": {
+      "text": "switch directed downward. “Fold your arms and hold this switch to your"
+    },
+    "39": {
+      "text": "chest, and then return to the village. When you approach any one, hide"
+    },
+    "40": {
+      "text": "the switch under your arm. You will find a person who wears a nose-"
+    },
+    "41": {
+      "text": "ornament of beautiful green color. Then you must try to hit the ornament"
+    },
+    "42": {
+      "text": "with this switch, and throw it to your right side.”"
+    }
+  }
+}

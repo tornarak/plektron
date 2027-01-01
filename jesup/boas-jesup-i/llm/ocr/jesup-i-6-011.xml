@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-011.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-011.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-011" HPOS="802" VPOS="428" WIDTH="3565" HEIGHT="5248"><TextLine ID="mz_6-011_l1" HPOS="1175" VPOS="428" WIDTH="2814" HEIGHT="109" BASELINE="1179 502 3989 493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3950 446 3907 441 3864 441 3820 441 3777 441 3733 441 3690 441 3647 441 3603 441 3560 441 3517 441 3473 441 3430 437 3386 437 3343 437 3300 437 3256 437 3213 437 3170 437 3126 437 3083 437 3040 437 2996 433 2953 433 2909 433 2866 433 2823 433 2779 433 2736 433 2693 433 2649 433 2606 433 2602 428 1183 433 1175 441 1179 502 1179 537 3985 528 3989 493 3976 446 3950 446"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l2" HPOS="4154" VPOS="446" WIDTH="195" HEIGHT="108" BASELINE="4158 502 4349 493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4328 446 4284 446 4241 446 4197 446 4154 446 4158 502 4158 533 4210 554 4215 554 4219 554 4345 524 4349 493 4345 480 4328 446"/>
+                        </Shape>
+                        <String CONTENT="407"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l3" HPOS="802" VPOS="650" WIDTH="3556" HEIGHT="130" BASELINE="806 745 4358 736" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 667 975 671 932 676 889 680 845 684 802 689 806 745 806 780 4354 771 4358 736 4349 676 4245 650 4241 650 4236 650 4189 671 4141 650 4137 650 4132 650 4128 650 4124 650 4089 671 3820 650 3816 650 3690 671 3647 650 3642 650 3638 650 3634 650 3547 671 3512 650 3508 650 3504 650 3499 650 3495 650 3491 650 3460 676 3239 676 3165 650 3161 650 3157 650 3152 650 3105 676 2701 676 2580 650 2576 650 2571 650 2567 650 2536 676 2432 654 2428 654 2424 654 2380 676 1721 654 1717 654 1713 654 1665 676 1595 654 1591 654 1587 654 1582 654 1578 654 1548 676 1392 654 1387 654 1383 654 1379 654 1348 676 1196 654 1192 654 1188 654 1110 676 1032 663 1019 667"/>
+                        </Shape>
+                        <String CONTENT="and for him Nicola Valley is named. He was greatly surprised to learn of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l4" HPOS="806" VPOS="793" WIDTH="3543" HEIGHT="108" BASELINE="810 862 4349 853" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 862 810 901 4345 892 4349 853 4336 793 806 797 810 862"/>
+                        </Shape>
+                        <String CONTENT="massacre, and pained to see the dead that had been left by the Shuswap warriors."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l5" HPOS="806" VPOS="888" WIDTH="3548" HEIGHT="125" BASELINE="810 979 4354 970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 979 810 1013 4349 1005 4354 970 4341 896 3230 909 3165 888 3161 888 3157 888 3152 888 3109 909 3057 888 3053 888 3048 888 2870 909 2766 888 2762 888 2758 888 2714 909 2450 892 2445 892 2441 892 2437 892 2411 914 2354 892 2350 892 2346 892 2116 914 1977 892 1973 892 1968 892 1964 892 1938 914 1851 892 1847 892 1843 892 1734 914 1487 892 1483 892 1478 892 1396 914 1183 892 1179 892 1019 914 832 892 828 892 823 892 819 892 819 896 806 905 810 979"/>
+                        </Shape>
+                        <String CONTENT="Some of the children had been tied in pairs, and thrown over the handles of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l6" HPOS="806" VPOS="1009" WIDTH="3552" HEIGHT="122" BASELINE="810 1096 4358 1087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 1096 810 1131 4354 1122 4358 1087 4349 1031 2879 1009 2875 1009 806 1035 810 1096"/>
+                        </Shape>
+                        <String CONTENT="spears that had been stuck into the house-poles; and a number of the older"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l7" HPOS="810" VPOS="1144" WIDTH="3548" HEIGHT="112" BASELINE="810 1213 4358 1213" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 1213 810 1256 4358 1243 4358 1213 4358 1170 2667 1144 2545 1170 2302 1144 2172 1170 2016 1144 1960 1170 1552 1170 1457 1144 1418 1170 810 1170 810 1213"/>
+                        </Shape>
+                        <String CONTENT="persons, as well as some of the children, had been disembowelled. He set out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l8" HPOS="806" VPOS="1239" WIDTH="3548" HEIGHT="121" BASELINE="810 1330 4354 1321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 1330 810 1360 4349 1352 4354 1321 4345 1261 2580 1239 2576 1239 2571 1239 2519 1261 954 1243 949 1243 806 1265 810 1330"/>
+                        </Shape>
+                        <String CONTENT="to bury these people hastily, which took his party over a day and a half. No"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l9" HPOS="806" VPOS="1356" WIDTH="3548" HEIGHT="126" BASELINE="810 1447 4354 1434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 1447 810 1482 4349 1469 4354 1434 4345 1378 3200 1356 3196 1356 3191 1356 3187 1356 3157 1378 2068 1360 2064 1360 806 1386 810 1447"/>
+                        </Shape>
+                        <String CONTENT="avenging party was sent by the Nicola Athapascans. The Thompsons sent out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l10" HPOS="810" VPOS="1473" WIDTH="3548" HEIGHT="121" BASELINE="815 1560 4358 1551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 1560 815 1594 4354 1586 4358 1551 4349 1495 2723 1473 2719 1473 2576 1495 1261 1477 1257 1477 810 1499 815 1560"/>
+                        </Shape>
+                        <String CONTENT="a party, which went to Kamloops by way of Douglas Lake, and returned by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l11" HPOS="815" VPOS="1586" WIDTH="3543" HEIGHT="125" BASELINE="819 1681 4358 1668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 1681 819 1711 4354 1698 4358 1668 4354 1612 4254 1586 4250 1586 4245 1586 4241 1586 4193 1607 4080 1586 4076 1586 4072 1586 4024 1612 3707 1612 3677 1586 3673 1586 3668 1586 3664 1586 3439 1607 3308 1586 3304 1586 3165 1616 2944 1616 2914 1590 2909 1590 2905 1590 2901 1590 2896 1590 2831 1612 2675 1590 2671 1590 2667 1590 2619 1616 2259 1616 2203 1590 2198 1590 1999 1590 1994 1590 1990 1590 1986 1590 1955 1616 1838 1594 1834 1594 1643 1616 1461 1594 1457 1594 1309 1616 815 1607 819 1681"/>
+                        </Shape>
+                        <String CONTENT="Thompson River trails. Their success is unknown. The old men told the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l12" HPOS="810" VPOS="1733" WIDTH="3548" HEIGHT="95" BASELINE="810 1793 4358 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 1793 810 1828 4358 1828 4358 1793 4358 1733 810 1733 810 1793"/>
+                        </Shape>
+                        <String CONTENT="narrator that all of the dogs were killed and buried with their owners, so far as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l13" HPOS="810" VPOS="1841" WIDTH="3548" HEIGHT="104" BASELINE="810 1906 4358 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 1906 810 1945 4358 1945 4358 1906 4354 1841 810 1845 810 1906"/>
+                        </Shape>
+                        <String CONTENT="these were known; but those whose masters were not known were killed and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l14" HPOS="815" VPOS="1954" WIDTH="3543" HEIGHT="108" BASELINE="815 2027 4358 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 2027 815 2062 4358 2062 4358 2027 4358 1967 815 1954 815 2027"/>
+                        </Shape>
+                        <String CONTENT="buried separately. A large number of dentalium shells were buried with one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l15" HPOS="806" VPOS="2054" WIDTH="3556" HEIGHT="125" BASELINE="810 2149 4362 2136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2149 810 2179 4358 2166 4362 2136 4354 2080 3846 2054 3842 2054 3694 2075 3638 2054 3634 2054 3629 2054 3625 2054 3543 2075 3491 2054 3486 2054 3482 2054 3308 2075 3252 2054 3248 2054 3243 2054 3239 2054 3165 2084 2970 2084 2940 2058 2935 2058 2931 2058 2927 2058 2922 2058 2849 2084 2628 2084 2593 2058 2589 2058 2584 2058 2580 2058 2098 2080 2033 2058 2029 2058 2025 2058 2020 2058 2016 2058 1981 2084 1899 2062 1895 2062 1686 2062 1682 2062 1678 2062 1673 2062 1643 2084 1235 2062 1231 2062 1227 2062 1131 2084 1001 2062 997 2062 806 2075 810 2149"/>
+                        </Shape>
+                        <String CONTENT="body. Stone axes, kettles (one of which was of copper), and other things, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l16" HPOS="806" VPOS="2166" WIDTH="3548" HEIGHT="135" BASELINE="810 2266 4354 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2266 810 2301 4349 2288 4354 2253 4349 2192 4276 2166 4271 2166 4267 2166 4263 2166 4171 2192 3898 2192 3859 2166 3855 2166 3851 2166 3846 2166 3842 2166 3764 2188 3703 2166 3699 2166 3694 2166 3556 2188 3430 2166 3426 2166 3421 2166 3417 2166 3382 2188 3334 2166 3330 2166 3326 2166 3321 2166 3317 2166 3287 2188 3178 2166 3174 2166 3170 2166 3165 2166 3135 2192 3035 2171 3031 2171 3027 2171 2983 2192 2909 2171 2905 2171 2901 2171 2896 2171 2853 2192 2797 2171 2792 2171 2788 2171 2784 2171 2779 2171 2749 2197 2445 2197 2350 2171 2346 2171 2341 2171 2337 2171 2250 2192 2159 2171 2155 2171 2151 2171 1981 2197 867 2175 863 2175 858 2175 806 2197 810 2266"/>
+                        </Shape>
+                        <String CONTENT="also buried with their owners when known. A double-bladed iron knife, probably"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l17" HPOS="806" VPOS="2288" WIDTH="3552" HEIGHT="125" BASELINE="810 2379 4358 2370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2379 810 2413 4354 2405 4358 2370 4349 2309 2814 2288 2810 2288 2571 2309 1118 2292 1114 2292 806 2314 810 2379"/>
+                        </Shape>
+                        <String CONTENT="secured by trade from the United States, was buried with one body. The people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l18" HPOS="806" VPOS="2426" WIDTH="3548" HEIGHT="109" BASELINE="810 2496 4354 2483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2496 810 2535 4349 2522 4354 2483 4341 2426 806 2426 810 2496"/>
+                        </Shape>
+                        <String CONTENT="had no guns at that time; and such horses as they had, if any, were taken posses-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l19" HPOS="806" VPOS="2526" WIDTH="3556" HEIGHT="121" BASELINE="810 2617 4362 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2617 810 2647 4358 2634 4362 2604 4354 2543 1994 2526 1990 2526 1730 2548 863 2530 858 2530 854 2530 806 2548 810 2617"/>
+                        </Shape>
+                        <String CONTENT="sion of by relatives. The Thompsons and Athapascans, being close friends, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l20" HPOS="810" VPOS="2660" WIDTH="3548" HEIGHT="104" BASELINE="815 2730 4358 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 2730 815 2764 4354 2756 4358 2721 4349 2660 810 2660 815 2730"/>
+                        </Shape>
+                        <String CONTENT="buried together indiscriminately. Iron-Head had never heard that any burials"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l21" HPOS="815" VPOS="2756" WIDTH="3539" HEIGHT="121" BASELINE="819 2838 4354 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 2838 815 2868 4345 2877 4354 2847 4349 2786 3473 2760 3469 2760 3465 2760 3460 2760 3430 2786 2927 2786 2801 2760 2797 2760 2645 2782 2589 2756 2584 2756 2580 2756 2576 2756 2528 2782 2281 2782 2246 2756 2242 2756 2237 2756 2233 2756 2229 2756 2155 2777 2129 2756 2125 2756 2120 2756 1908 2756 1903 2756 1899 2756 1895 2756 1869 2777 1817 2756 1812 2756 1808 2756 1804 2756 1747 2782 1569 2782 1539 2756 1535 2756 1530 2756 1526 2756 1522 2756 1474 2777 1370 2756 1366 2756 1361 2756 1314 2777 819 2777 819 2838"/>
+                        </Shape>
+                        <String CONTENT="were made in the rock-slide before or since this massacre. The chief, however,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l22" HPOS="810" VPOS="2873" WIDTH="3552" HEIGHT="125" BASELINE="815 2959 4362 2951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 2959 815 2998 4358 2990 4362 2951 4354 2894 2654 2873 2649 2873 2493 2894 915 2877 910 2877 810 2899 815 2959"/>
+                        </Shape>
+                        <String CONTENT="said that later on, an Indian who had died of small-pox had been buried there, it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l23" HPOS="815" VPOS="3016" WIDTH="1323" HEIGHT="99" BASELINE="819 3081 2138 3072" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 3081 819 3115 2133 3107 2138 3072 2129 3016 815 3016 819 3081"/>
+                        </Shape>
+                        <String CONTENT="being an out-of-the-way place."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l24" HPOS="1014" VPOS="3102" WIDTH="3348" HEIGHT="126" BASELINE="1019 3193 4362 3185" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 3193 1019 3228 4358 3219 4362 3185 4354 3128 4098 3102 4093 3102 4089 3102 4085 3102 4059 3128 3720 3128 3603 3102 3599 3102 3595 3102 3508 3124 3365 3102 3360 3102 3356 3102 3269 3124 3200 3102 3196 3102 3191 3102 2957 3124 2896 3102 2892 3102 2888 3102 2883 3102 2840 3124 2701 3102 2697 3102 2693 3102 2597 3128 2393 3107 2389 3107 2224 3128 1569 3107 1565 3107 1561 3107 1556 3107 1526 3133 1348 3133 1062 3107 1058 3107 1053 3107 1049 3107 1014 3124 1019 3193"/>
+                        </Shape>
+                        <String CONTENT="Resources. — The resources of the prehistoric people of the Thompson River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l25" HPOS="810" VPOS="3228" WIDTH="3552" HEIGHT="121" BASELINE="815 3310 4362 3302" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 3310 815 3349 4358 3340 4362 3302 4354 3245 975 3228 971 3228 810 3250 815 3310"/>
+                        </Shape>
+                        <String CONTENT="region, as indicated by the results of these explorations, were practically the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l26" HPOS="806" VPOS="3340" WIDTH="3552" HEIGHT="122" BASELINE="810 3431 4358 3423" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 3431 810 3462 4354 3457 4358 3423 4349 3362 2619 3340 2615 3340 2610 3340 2545 3362 980 3345 975 3345 806 3366 810 3431"/>
+                        </Shape>
+                        <String CONTENT="as those found at Lytton.¹ According to Dawson,² fine-grained augite-porphyrite,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l27" HPOS="810" VPOS="3453" WIDTH="3548" HEIGHT="130" BASELINE="815 3548 4358 3540" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 3548 815 3583 4354 3574 4358 3540 4349 3475 2632 3453 2628 3453 2623 3453 2571 3475 958 3457 954 3457 810 3479 815 3548"/>
+                        </Shape>
+                        <String CONTENT="or basalt, is abundant in the Arrow-stone Hills and near the head of Cache Creek,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l28" HPOS="815" VPOS="3570" WIDTH="3539" HEIGHT="130" BASELINE="819 3661 4354 3652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 3661 819 3700 4349 3696 4354 3652 4349 3596 4289 3570 4284 3570 4280 3570 4276 3570 4189 3592 3959 3570 3955 3570 3768 3592 3707 3570 3703 3570 3699 3570 3694 3570 3690 3570 3660 3596 3339 3596 3204 3570 3200 3570 3196 3570 3135 3592 3074 3570 3070 3570 3066 3570 3061 3570 2992 3592 2840 3570 2836 3570 2831 3570 2762 3592 2697 3570 2693 3570 2688 3570 2528 3596 2419 3574 2415 3574 1713 3596 1379 3574 1374 3574 1370 3574 1305 3596 997 3574 993 3574 815 3600 819 3661"/>
+                        </Shape>
+                        <String CONTENT="a tributary of Bonaparte River, which empties into the Thompson from the north,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l29" HPOS="815" VPOS="3700" WIDTH="3547" HEIGHT="113" BASELINE="819 3778 4362 3769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 3778 819 3813 4358 3804 4362 3769 4349 3700 815 3709 819 3778"/>
+                        </Shape>
+                        <String CONTENT="between Kamloops and Spences Bridge. Although objects made of this material"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l30" HPOS="810" VPOS="3808" WIDTH="3552" HEIGHT="122" BASELINE="815 3899 4362 3886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 3899 815 3930 4358 3917 4362 3886 4354 3826 1994 3808 1990 3808 1986 3808 1921 3830 1001 3813 997 3813 810 3834 815 3899"/>
+                        </Shape>
+                        <String CONTENT="are found in the Lillooet Valley, and even in the Fraser Delta, yet it seems to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l31" HPOS="819" VPOS="3943" WIDTH="3543" HEIGHT="104" BASELINE="823 4012 4362 4003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 4012 823 4047 4358 4038 4362 4003 4354 3943 819 3943 823 4012"/>
+                        </Shape>
+                        <String CONTENT="have been more frequently used for chipped implements the nearer the Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l32" HPOS="823" VPOS="4060" WIDTH="3539" HEIGHT="100" BASELINE="823 4125 4362 4125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 4125 823 4160 4358 4160 4362 4125 4358 4064 823 4060 823 4125"/>
+                        </Shape>
+                        <String CONTENT="River region is approached. One drill-point made of andesitic lava was found,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l33" HPOS="810" VPOS="4177" WIDTH="3552" HEIGHT="100" BASELINE="815 4242 4362 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="815 4242 815 4277 4358 4268 4362 4233 4349 4177 810 4181 815 4242"/>
+                        </Shape>
+                        <String CONTENT="and also one object made of aragonite. Green stones³ are perhaps as numerous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l34" HPOS="815" VPOS="4272" WIDTH="3547" HEIGHT="126" BASELINE="819 4368 4362 4346" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 4368 819 4398 4358 4381 4362 4346 4354 4272 2406 4272 2402 4272 2224 4294 1526 4277 1522 4277 815 4303 819 4368"/>
+                        </Shape>
+                        <String CONTENT="among the bowlders near Spences Bridge as they are at Lytton. Bowlders of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l35" HPOS="819" VPOS="4402" WIDTH="3543" HEIGHT="122" BASELINE="823 4467 4362 4476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 4467 819 4498 902 4524 906 4524 910 4524 4358 4506 4362 4476 4358 4411 823 4402 823 4467"/>
+                        </Shape>
+                        <String CONTENT="nephrite (identified by Mr. George F. Kunz) resembling the same material from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l36" HPOS="819" VPOS="4519" WIDTH="3548" HEIGHT="104" BASELINE="823 4584 4367 4593" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 4584 819 4615 4358 4623 4367 4593 4367 4528 823 4519 823 4584"/>
+                        </Shape>
+                        <String CONTENT="Lytton and the Thompson River region were found by the writer on the beach at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l37" HPOS="815" VPOS="4619" WIDTH="3552" HEIGHT="126" BASELINE="819 4714 4367 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 4714 819 4745 4362 4736 4367 4706 4362 4645 4263 4619 4258 4619 4254 4619 4250 4619 4193 4641 4167 4619 4163 4619 4158 4619 4154 4619 4150 4619 4085 4641 3933 4619 3929 4619 3772 4641 3582 4619 3577 4619 3456 4641 2463 4623 2458 4623 2454 4623 2450 4623 2424 4645 2350 4623 2346 4623 2341 4623 2337 4623 2276 4645 2194 4623 2190 4623 2185 4623 2181 4623 2133 4645 1873 4623 1869 4623 1864 4623 1860 4623 1830 4645 1786 4623 1782 4623 1778 4623 1565 4645 1370 4623 1366 4623 1361 4623 1292 4645 1227 4623 1222 4623 1218 4623 980 4645 871 4623 867 4623 863 4623 815 4645 819 4714"/>
+                        </Shape>
+                        <String CONTENT="the mouth of Nootsack River, in the State of Washington. Flat pebbles of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l38" HPOS="819" VPOS="4740" WIDTH="3548" HEIGHT="126" BASELINE="823 4831 4367 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 4831 823 4866 4362 4849 4367 4814 4358 4758 2749 4740 2745 4740 2554 4762 1934 4745 1929 4745 819 4771 823 4831"/>
+                        </Shape>
+                        <String CONTENT="same material, sharpened and partly cut into strips to form celts, were also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l39" HPOS="1006" VPOS="4987" WIDTH="832" HEIGHT="96" BASELINE="1010 5044 1838 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1010 5044 1006 5074 1830 5083 1838 5052 1834 4996 1010 4987 1010 5044"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part III, pp. 132, ff."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l40" HPOS="1014" VPOS="5078" WIDTH="3353" HEIGHT="96" BASELINE="1014 5135 4367 5135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1014 5135 1014 5174 4367 5174 4367 5135 4367 5078 1014 5078 1014 5135"/>
+                        </Shape>
+                        <String CONTENT="² Notes on the Shuswap People of British Columbia (Transactions of the Royal Society of Canada, Section II,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l41" HPOS="823" VPOS="5165" WIDTH="2403" HEIGHT="91" BASELINE="823 5221 3226 5221" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 5221 823 5256 3226 5256 3226 5221 3226 5165 823 5165 823 5221"/>
+                        </Shape>
+                        <String CONTENT="1891, p. 35); also American Anthropologist, N.S., Vol. I, October, 1899, p. 766."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l42" HPOS="1023" VPOS="5243" WIDTH="3339" HEIGHT="95" BASELINE="1023 5295 4362 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 5295 1023 5338 4358 5338 4362 5295 4358 5243 1023 5243 1023 5295"/>
+                        </Shape>
+                        <String CONTENT="³ See Part III, p. 132; Notes on the Shuswap People of British Columbia, by George M. Dawson (Trans. Roy."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l43" HPOS="823" VPOS="5321" WIDTH="3539" HEIGHT="100" BASELINE="828 5382 4362 5373" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="828 5382 828 5421 4362 5412 4362 5373 4349 5321 823 5325 828 5382"/>
+                        </Shape>
+                        <String CONTENT="Soc. Canada, Section II, 1891, pp. 11, 18); Note on the Occurrence of Jade in British Columbia, and its Employment"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l44" HPOS="828" VPOS="5403" WIDTH="3530" HEIGHT="104" BASELINE="832 5468 4358 5455" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 5468 832 5507 4354 5499 4358 5455 4345 5403 828 5412 832 5468"/>
+                        </Shape>
+                        <String CONTENT="by the Natives, by George M. Dawson (Canadian Record of Science, Vol. II, No. 6, April, 1887, p. 364); Notes on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l45" HPOS="828" VPOS="5490" WIDTH="3526" HEIGHT="100" BASELINE="832 5551 4354 5542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 5551 832 5590 4354 5585 4354 5542 4341 5490 828 5494 832 5551"/>
+                        </Shape>
+                        <String CONTENT="Specimens of Nephrite from British Columbia, by B. J. Harrington (Trans. Roy. Soc. Canada, Section III, 1890,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-011_l46" HPOS="828" VPOS="5577" WIDTH="1722" HEIGHT="99" BASELINE="832 5637 2550 5629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 5637 832 5676 2550 5663 2550 5629 2536 5577 828 5581 832 5637"/>
+                        </Shape>
+                        <String CONTENT="p. 61); and other papers referred to in these publications."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

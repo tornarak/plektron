@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-028.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-028.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-028" HPOS="1773" VPOS="1256" WIDTH="3563" HEIGHT="5304"><TextLine ID="mz_2-028_l2" HPOS="1807" VPOS="1256" WIDTH="87" HEIGHT="139" BASELINE="1807 1352 1894 1352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1807 1352 1807 1395 1894 1386 1894 1352 1890 1256 1807 1274 1807 1352"/>
+                        </Shape>
+                        <String CONTENT="48"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l1" HPOS="2232" VPOS="1278" WIDTH="2649" HEIGHT="108" BASELINE="2236 1347 4881 1356" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4864 1282 2236 1278 2236 1347 2232 1378 4872 1386 4881 1356 4877 1287 4864 1282"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l3" HPOS="1781" VPOS="1503" WIDTH="3555" HEIGHT="130" BASELINE="1786 1581 5336 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1786 1581 1781 1607 1812 1629 1816 1629 1820 1629 1825 1629 3091 1612 3563 1633 3567 1633 5332 1612 5336 1590 5332 1525 1786 1503 1786 1581"/>
+                        </Shape>
+                        <String CONTENT="The Thunder-bird and his companions appear in the kūˊsiut ceremonial."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l4" HPOS="1786" VPOS="1620" WIDTH="3546" HEIGHT="117" BASELINE="1790 1698 5332 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1790 1698 1786 1728 5323 1737 5332 1707 5328 1646 1790 1620 1790 1698"/>
+                        </Shape>
+                        <String CONTENT="When they enter the house, a dancer appears who carries an instrument in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l5" HPOS="1777" VPOS="1754" WIDTH="3555" HEIGHT="122" BASELINE="1781 1819 5332 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1781 1819 1777 1845 2033 1871 2037 1871 3511 1854 3602 1876 3606 1876 3611 1876 5328 1854 5332 1828 5328 1763 1781 1754 1781 1819"/>
+                        </Shape>
+                        <String CONTENT="the shape of a bird-rattle (Plate XI, Fig. 7), which is provided with holes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l6" HPOS="1773" VPOS="1876" WIDTH="3555" HEIGHT="117" BASELINE="1777 1936 5328 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 1936 1773 1962 1937 1988 1942 1988 3515 1971 3546 1993 3550 1993 3554 1993 3559 1993 5323 1971 5328 1945 5323 1884 1777 1876 1777 1936"/>
+                        </Shape>
+                        <String CONTENT="in its lower side, and has a loose back. This implement is filled with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l7" HPOS="1777" VPOS="1997" WIDTH="3555" HEIGHT="100" BASELINE="1781 2058 5332 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1781 2058 1777 2088 5323 2097 5332 2067 5328 2006 1781 1997 1781 2058"/>
+                        </Shape>
+                        <String CONTENT="cedar-bark and eagle-down, and is shaken by the dancer. The eagle-down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l8" HPOS="1777" VPOS="2123" WIDTH="3555" HEIGHT="100" BASELINE="1777 2184 5332 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 2184 1777 2223 5332 2223 5332 2184 5332 2127 1777 2123 1777 2184"/>
+                        </Shape>
+                        <String CONTENT="is thus made to fly about in the house, symbolizing the wealth and power"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l9" HPOS="1781" VPOS="2218" WIDTH="971" HEIGHT="122" BASELINE="1781 2305 2752 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1781 2305 1781 2340 2752 2340 2752 2305 2752 2240 2705 2218 2700 2218 2696 2218 2692 2218 2687 2218 2653 2240 2609 2218 2605 2218 2601 2218 2236 2240 2119 2218 2115 2218 2015 2240 1968 2218 1963 2218 1959 2218 1955 2218 1950 2218 1920 2240 1872 2218 1868 2218 1864 2218 1859 2218 1781 2240 1781 2305"/>
+                        </Shape>
+                        <String CONTENT="of the Thunder-bird."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l10" HPOS="3468" VPOS="2422" WIDTH="177" HEIGHT="113" BASELINE="3476 2517 3645 2504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3476 2517 3476 2535 3645 2530 3645 2504 3632 2422 3468 2431 3476 2517"/>
+                        </Shape>
+                        <String CONTENT="IV."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l11" HPOS="1972" VPOS="2647" WIDTH="3347" HEIGHT="113" BASELINE="1972 2725 5319 2725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="5310 2652 5267 2652 5223 2652 5184 2647 1972 2656 1972 2725 1972 2760 5319 2760 5319 2725 5315 2652 5310 2652"/>
+                        </Shape>
+                        <String CONTENT="In the preceding pages I have summarized the principal features of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l12" HPOS="1773" VPOS="2773" WIDTH="3559" HEIGHT="121" BASELINE="1777 2838 5332 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 2838 1773 2873 1799 2890 1803 2890 1807 2890 1812 2890 3498 2873 3572 2894 3576 2894 3580 2894 5328 2873 5332 2847 5328 2786 1777 2773 1777 2838"/>
+                        </Shape>
+                        <String CONTENT="Bella Coola mythology, which are characteristic of the traditions of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l13" HPOS="1777" VPOS="2899" WIDTH="3555" HEIGHT="112" BASELINE="1781 2959 5332 2968" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1781 2959 1777 2985 1881 3011 1885 3011 5328 2994 5332 2968 5328 2907 1781 2899 1781 2959"/>
+                        </Shape>
+                        <String CONTENT="whole tribe. Besides these, there are other groups of traditions which are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l14" HPOS="1773" VPOS="3020" WIDTH="3555" HEIGHT="113" BASELINE="1777 3081 5328 3089" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 3081 1773 3111 1816 3133 1820 3133 1825 3133 5323 3115 5328 3089 5323 3029 1777 3020 1777 3081"/>
+                        </Shape>
+                        <String CONTENT="very conflicting. One reason for the existence of numerous contradictory"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l15" HPOS="1777" VPOS="3128" WIDTH="3555" HEIGHT="117" BASELINE="1781 3211 5332 3202" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1781 3211 1781 3245 5328 3241 5332 3202 5323 3146 1803 3128 1799 3128 1794 3128 1790 3128 1790 3133 1777 3141 1781 3211"/>
+                        </Shape>
+                        <String CONTENT="traditions must be looked for in the peculiar social organization of the Bella"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l16" HPOS="1777" VPOS="3271" WIDTH="3555" HEIGHT="91" BASELINE="1777 3332 5332 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 3332 1777 3362 5332 3362 5332 3332 5332 3271 1777 3271 1777 3332"/>
+                        </Shape>
+                        <String CONTENT="Coola. In former times, when the tribe was populous, the Bella Coola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l17" HPOS="1773" VPOS="3379" WIDTH="3555" HEIGHT="117" BASELINE="1777 3444 5328 3453" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 3444 1773 3470 1829 3496 1833 3496 1838 3496 5323 3479 5328 3453 5323 3392 1777 3379 1777 3444"/>
+                        </Shape>
+                        <String CONTENT="inhabited a great many villages. The inhabitants of each village are con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l18" HPOS="1773" VPOS="3501" WIDTH="3559" HEIGHT="99" BASELINE="1777 3561 5332 3570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 3561 1773 3592 5323 3600 5332 3570 5328 3509 1777 3501 1777 3561"/>
+                        </Shape>
+                        <String CONTENT="sidered the descendants of a number of mythical ancestors who were sent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l19" HPOS="1773" VPOS="3622" WIDTH="3559" HEIGHT="100" BASELINE="1777 3687 5332 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 3687 1773 3713 5323 3722 5332 3696 5328 3631 1777 3622 1777 3687"/>
+                        </Shape>
+                        <String CONTENT="down by Sᴇnx. Each of these village communities has traditions of its own,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l20" HPOS="1781" VPOS="3752" WIDTH="3551" HEIGHT="95" BASELINE="1781 3813 5332 3813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1781 3813 1781 3847 5332 3847 5332 3813 5332 3752 1781 3752 1781 3813"/>
+                        </Shape>
+                        <String CONTENT="which are its property, and which are not well known to the rest of the tribe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l21" HPOS="1773" VPOS="3843" WIDTH="3555" HEIGHT="121" BASELINE="1777 3934 5328 3925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 3934 1777 3964 5323 3956 5328 3925 5319 3869 4963 3869 4933 3843 4929 3843 4924 3843 4920 3843 4812 3865 4695 3843 4690 3843 4686 3843 4643 3865 4599 3843 4595 3843 4591 3843 4586 3843 4582 3843 4547 3865 4378 3843 4374 3843 4257 3869 3940 3869 3910 3843 3906 3843 3901 3843 3897 3843 3745 3865 3593 3843 3589 3843 3585 3843 3580 3843 3541 3869 3368 3847 3364 3847 3359 3847 3294 3869 3060 3847 3056 3847 2913 3869 2731 3847 2726 3847 1773 3860 1777 3934"/>
+                        </Shape>
+                        <String CONTENT="Many of these traditions refer to the origin of our world, and for this reason"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l22" HPOS="1773" VPOS="3964" WIDTH="3563" HEIGHT="135" BASELINE="1777 4055 5336 4047" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 4055 1777 4081 5297 4099 5302 4099 5306 4099 5310 4099 5336 4077 5336 4047 5328 3986 3667 3964 3663 3964 3437 3986 2072 3969 2067 3969 1773 3990 1777 4055"/>
+                        </Shape>
+                        <String CONTENT="a number of the most important myths differ in various villages. Indications"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l23" HPOS="1777" VPOS="4112" WIDTH="3555" HEIGHT="91" BASELINE="1777 4173 5332 4173" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 4173 1777 4203 5332 4203 5332 4173 5332 4112 1777 4112 1777 4173"/>
+                        </Shape>
+                        <String CONTENT="of such conflicting ideas may be found in the traditions recorded in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l24" HPOS="1773" VPOS="4238" WIDTH="3559" HEIGHT="108" BASELINE="1773 4294 5332 4294" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1773 4294 1773 4333 3364 4324 3563 4346 3567 4346 3728 4324 3966 4346 3971 4346 3975 4346 3979 4346 4010 4324 4274 4324 4695 4346 4699 4346 4703 4346 4708 4346 4742 4324 5332 4324 5332 4294 5332 4238 1773 4238 1773 4294"/>
+                        </Shape>
+                        <String CONTENT="preceding pages. To make this subject clear, it is necessary to describe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l25" HPOS="1773" VPOS="4333" WIDTH="3559" HEIGHT="139" BASELINE="1777 4415 5332 4407" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 4415 1781 4472 1838 4450 3546 4467 3550 4467 3554 4467 3628 4446 5328 4446 5332 4407 5323 4350 2085 4333 2080 4333 1773 4355 1777 4415"/>
+                        </Shape>
+                        <String CONTENT="somewhat fully the traditions belonging to a number of village communities."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l26" HPOS="1781" VPOS="4463" WIDTH="3547" HEIGHT="108" BASELINE="1781 4537 5328 4537" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1781 4537 1781 4571 5328 4571 5328 4537 5328 4476 1781 4463 1781 4537"/>
+                        </Shape>
+                        <String CONTENT="Before recording these traditions I shall enumerate the villages of the tribe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l27" HPOS="1781" VPOS="4580" WIDTH="3542" HEIGHT="108" BASELINE="1781 4654 5323 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1781 4654 1781 4688 5323 4688 5323 4654 5323 4593 1781 4580 1781 4654"/>
+                        </Shape>
+                        <String CONTENT="The following list is the result of repeated inquiries. In it the names and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l28" HPOS="1773" VPOS="4697" WIDTH="3542" HEIGHT="113" BASELINE="1777 4779 5315 4766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 4779 1777 4810 5310 4797 5315 4766 5302 4697 1773 4701 1777 4779"/>
+                        </Shape>
+                        <String CONTENT="locations of the villages are given in consecutive order from the mouth of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l29" HPOS="1777" VPOS="4827" WIDTH="3551" HEIGHT="100" BASELINE="1777 4896 5328 4896" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 4896 1777 4927 5328 4927 5328 4896 5328 4836 1777 4827 1777 4896"/>
+                        </Shape>
+                        <String CONTENT="Bentinck Arm upward along Bella Coola River, and the names of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l30" HPOS="1777" VPOS="4957" WIDTH="3551" HEIGHT="95" BASELINE="1777 5018 5328 5018" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 5018 1777 5052 5328 5052 5328 5018 5328 4957 1777 4957 1777 5018"/>
+                        </Shape>
+                        <String CONTENT="mythical ancestors of the village communities have been added where these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l31" HPOS="1777" VPOS="5070" WIDTH="1058" HEIGHT="104" BASELINE="1777 5135 2835 5135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 5135 1777 5174 2835 5174 2835 5135 2835 5074 1777 5070 1777 5135"/>
+                        </Shape>
+                        <String CONTENT="have been ascertained."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l32" HPOS="2171" VPOS="5286" WIDTH="395" HEIGHT="126" BASELINE="2176 5364 2566 5356" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2176 5364 2176 5395 2514 5412 2518 5412 2523 5412 2527 5412 2566 5386 2566 5356 2557 5304 2193 5286 2189 5286 2184 5286 2180 5286 2180 5291 2176 5291 2171 5291 2176 5364"/>
+                        </Shape>
+                        <String CONTENT="VILLAGE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l33" HPOS="3143" VPOS="5304" WIDTH="455" HEIGHT="91" BASELINE="3147 5369 3598 5360" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3147 5369 3147 5395 3598 5386 3598 5360 3585 5304 3143 5308 3147 5369"/>
+                        </Shape>
+                        <String CONTENT="LOCATION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l34" HPOS="4465" VPOS="5304" WIDTH="455" HEIGHT="95" BASELINE="4469 5369 4920 5360" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4898 5347 4855 5308 4812 5308 4768 5312 4725 5312 4682 5317 4638 5317 4595 5321 4552 5321 4508 5321 4465 5325 4469 5369 4469 5399 4920 5395 4920 5360 4907 5304 4898 5304 4898 5347"/>
+                        </Shape>
+                        <String CONTENT="ANCESTORS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l35" HPOS="1981" VPOS="5477" WIDTH="511" HEIGHT="104" BASELINE="1981 5533 2492 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1981 5533 1981 5564 1998 5581 2002 5581 2007 5581 2011 5581 2015 5581 2072 5559 2106 5581 2111 5581 2115 5581 2119 5581 2492 5555 2492 5533 2492 5477 1981 5477 1981 5533"/>
+                        </Shape>
+                        <String CONTENT="1. Qʼoāˊʟna"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l36" HPOS="2739" VPOS="5473" WIDTH="915" HEIGHT="95" BASELINE="2739 5533 3654 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2739 5533 2739 5568 3654 5568 3654 5533 3654 5473 2739 5473 2739 5533"/>
+                        </Shape>
+                        <String CONTENT="At the bay of this name."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l37" HPOS="1981" VPOS="5594" WIDTH="377" HEIGHT="87" BASELINE="1981 5650 2358 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1981 5650 1981 5681 2358 5681 2358 5650 2358 5594 1981 5594 1981 5650"/>
+                        </Shape>
+                        <String CONTENT="2. Sᴇˊʟia"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l38" HPOS="2752" VPOS="5594" WIDTH="1518" HEIGHT="91" BASELINE="2752 5650 4270 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2752 5594 4270 5594 4270 5685 2752 5685"/>
+                        </Shape>
+                        <String CONTENT="At the entrance of South Bentinck Arm."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-028-5594-4270" HPOS="4270" VPOS="5594" WIDTH="451" HEIGHT="91" BASELINE="4270 5650 4721 5650"><Shape><Polygon POINTS="4270 5594 4721 5594 4721 5685 4270 5685"/></Shape><String HPOS="4270" VPOS="5594" WIDTH="451" HEIGHT="91" CONTENT="Tōtosōˊnx."/></TextLine><TextLine ID="mz_2-028_l42" HPOS="1976" VPOS="5785" WIDTH="508" HEIGHT="134" BASELINE="1976 5876 2484 5867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1976 5876 1976 5906 2410 5919 2414 5919 2419 5919 2484 5889 2484 5867 2475 5806 2315 5785 2310 5785 1985 5811 1976 5876"/>
+                        </Shape>
+                        <String CONTENT="3. Nusxēˊq!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l41" HPOS="2739" VPOS="5789" WIDTH="950" HEIGHT="117" BASELINE="2744 5871 3689 5863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2744 5871 2744 5906 3684 5897 3689 5863 3680 5806 2770 5789 2765 5789 2761 5789 2757 5789 2739 5798 2744 5871"/>
+                        </Shape>
+                        <String CONTENT="On North Bentinck Arm."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l39" HPOS="4252" VPOS="5707" WIDTH="902" HEIGHT="112" BASELINE="4257 5776 5154 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4257 5776 4257 5802 4803 5819 4807 5819 5154 5789 5154 5763 5132 5707 4252 5707 4257 5776"/>
+                        </Shape>
+                        <String CONTENT="Sᴇmsiutāˊk˙as, Nusqoaˊ-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l40" HPOS="4244" VPOS="5776" WIDTH="906" HEIGHT="121" BASELINE="4248 5854 5150 5850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4248 5854 4257 5897 4283 5876 4534 5897 4539 5897 4543 5897 4547 5897 4582 5876 4716 5897 4721 5897 5145 5880 5150 5850 5141 5789 4244 5776 4248 5854"/>
+                        </Shape>
+                        <String CONTENT="xlanē, Sx˙înts, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l43" HPOS="4231" VPOS="5871" WIDTH="940" HEIGHT="122" BASELINE="4235 5954 5171 5962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4235 5954 4231 5984 5163 5993 5171 5962 5171 5902 4747 5876 4742 5876 4738 5876 4734 5876 4708 5897 4582 5871 4578 5871 4573 5871 4569 5871 4530 5893 4235 5889 4235 5954"/>
+                        </Shape>
+                        <String CONTENT="their sister Êˊnʟʼaʟana."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l44" HPOS="1976" VPOS="5997" WIDTH="451" HEIGHT="108" BASELINE="1976 6084 2427 6075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1976 6084 1976 6105 2423 6101 2427 6075 2419 6019 2197 5997 2193 5997 1985 6023 1976 6084"/>
+                        </Shape>
+                        <String CONTENT="4. Pēˊîsᴇla"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l45" HPOS="2748" VPOS="6019" WIDTH="1500" HEIGHT="104" BASELINE="2748 6084 4248 6084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 6084 2748 6110 4244 6123 4248 6084 4244 6019 2748 6019 2748 6084"/>
+                        </Shape>
+                        <String CONTENT="At the entrance of the valley opening on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l47" HPOS="2817" VPOS="6101" WIDTH="1396" HEIGHT="104" BASELINE="2817 6157 4213 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2817 6157 2817 6188 4209 6205 4213 6157 4213 6101 2817 6101 2817 6157"/>
+                        </Shape>
+                        <String CONTENT="the north side of the mouth of Bella"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l49" HPOS="2817" VPOS="6170" WIDTH="477" HEIGHT="104" BASELINE="2822 6231 3294 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2822 6231 2817 6261 3286 6274 3294 6244 3290 6183 2822 6170 2822 6231"/>
+                        </Shape>
+                        <String CONTENT="Coola River."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l46" HPOS="4283" VPOS="6040" WIDTH="875" HEIGHT="122" BASELINE="4287 6097 4339 6114 5158 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4283 6140 5059 6162 5063 6162 5067 6162 5154 6136 5158 6118 5158 6058 4296 6040 4287 6097 4283 6140"/>
+                        </Shape>
+                        <String CONTENT="Stāˊltomx˙ Yuyōˊlkᵘ,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l48" HPOS="4322" VPOS="6131" WIDTH="654" HEIGHT="104" BASELINE="4326 6192 4976 6201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4326 6192 4322 6227 4968 6235 4976 6201 4972 6140 4326 6131 4326 6192"/>
+                        </Shape>
+                        <String CONTENT="Mᴇntsīˊt, Sisiūˊʟ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l52" HPOS="1981" VPOS="6313" WIDTH="503" HEIGHT="122" BASELINE="1985 6391 2484 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1985 6391 1981 6435 2479 6426 2484 6400 2484 6339 2245 6313 2241 6313 1985 6326 1985 6391"/>
+                        </Shape>
+                        <String CONTENT="5. Aʟqlaˊxʟ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l51" HPOS="2744" VPOS="6335" WIDTH="1500" HEIGHT="91" BASELINE="2748 6400 4244 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 6400 2748 6426 4244 6417 4244 6387 4231 6335 2744 6339 2748 6400"/>
+                        </Shape>
+                        <String CONTENT="The present mission at the north side of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l54" HPOS="2826" VPOS="6413" WIDTH="1240" HEIGHT="104" BASELINE="2830 6469 4066 6478" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2830 6469 2826 6508 4057 6517 4066 6478 4062 6422 2830 6413 2830 6469"/>
+                        </Shape>
+                        <String CONTENT="Bella Coola River, near its mouth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l50" HPOS="4296" VPOS="6296" WIDTH="858" HEIGHT="95" BASELINE="4300 6374 4473 6357 5154 6357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4300 6374 4300 6391 5150 6383 5154 6357 5141 6296 4296 6296 4300 6374"/>
+                        </Shape>
+                        <String CONTENT="Isyūˊyōt, Xēmxēˊmtᴇ-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l53" HPOS="4326" VPOS="6383" WIDTH="828" HEIGHT="95" BASELINE="4326 6435 5154 6435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4326 6435 4326 6478 5154 6478 5154 6435 5150 6383 4326 6383 4326 6435"/>
+                        </Shape>
+                        <String CONTENT="nᴇm, Snuxnaʟaˊls, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l55" HPOS="4244" VPOS="6443" WIDTH="910" HEIGHT="117" BASELINE="4248 6513 5154 6526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4248 6513 4244 6560 5150 6560 5154 6526 5128 6465 4248 6443 4248 6513"/>
+                        </Shape>
+                        <String CONTENT="their sister Nuqaiˊtsta."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

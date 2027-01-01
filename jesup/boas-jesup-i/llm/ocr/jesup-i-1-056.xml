@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-1-056.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-1-056.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+                <TextBlock ID="text_1-056" HPOS="1175" VPOS="1014" WIDTH="3277" HEIGHT="4582"><TextLine ID="mz_1-056_l1" HPOS="1955" VPOS="1014" WIDTH="1713" HEIGHT="145" BASELINE="1959 1112 3668 1104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3640 1045 3629 1030 3194 1014 3190 1014 1955 1034 1959 1112 1959 1135 2755 1159 2759 1159 2763 1159 2821 1135 2911 1155 2915 1155 3021 1135 3237 1155 3241 1155 3550 1135 3578 1155 3582 1155 3586 1155 3590 1155 3593 1155 3597 1155 3597 1151 3613 1139 3633 1155 3637 1155 3640 1155 3644 1155 3648 1155 3652 1155 3652 1151 3656 1151 3668 1135 3668 1104 3660 1069 3640 1045"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATION OF PLATE V."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l2" HPOS="1175" VPOS="1778" WIDTH="3261" HEIGHT="113" BASELINE="1179 1864 4436 1856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4389 1786 4373 1786 4362 1797 4319 1786 4311 1786 4271 1786 4248 1786 4209 1797 3539 1778 3535 1778 3350 1797 3276 1778 3272 1778 3268 1778 3151 1797 3045 1778 3041 1778 3037 1778 2966 1797 2892 1778 2888 1778 2884 1778 2676 1801 2508 1782 2504 1782 2500 1782 2429 1801 2304 1782 2300 1782 2296 1782 2230 1801 2128 1782 2124 1782 1179 1797 1175 1809 1179 1864 1179 1891 4432 1883 4436 1856 4432 1797 4413 1786 4389 1786"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1. — On face: bladder of sea-lion; red. On chin: throat of killer whale; red. Used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l3" HPOS="1579" VPOS="1903" WIDTH="2065" HEIGHT="86" BASELINE="1579 1958 3644 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1579 1958 1579 1989 3644 1989 3644 1958 3644 1903 1579 1903 1579 1958"/>
+                        </Shape>
+                        <String CONTENT="by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l4" HPOS="1175" VPOS="2052" WIDTH="3261" HEIGHT="117" BASELINE="1179 2142 4436 2126" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2142 1179 2165 4405 2169 4409 2169 4413 2169 4416 2169 4436 2150 4436 2126 4428 2071 3633 2052 3629 2052 3625 2052 3562 2071 3088 2056 3084 2056 1175 2079 1179 2142"/>
+                        </Shape>
+                        <String CONTENT="Fig. 2. — Tail of the sea-monster Tsʼān xōˊutsē; red and black. Used by the Yakᵘlāˊnas"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l5" HPOS="1571" VPOS="2154" WIDTH="2591" HEIGHT="109" BASELINE="1575 2236 4162 2228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 2236 1575 2263 4158 2259 4162 2228 4154 2173 2915 2154 2911 2154 2786 2173 1653 2158 1650 2158 1646 2158 1571 2177 1575 2236"/>
+                        </Shape>
+                        <String CONTENT="of Iāˊkʼō and the Nanaāˊri of the Stakinqoan of the Tlingit. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l6" HPOS="1179" VPOS="2346" WIDTH="3253" HEIGHT="90" BASELINE="1183 2412 4432 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2412 1183 2436 4428 2428 4432 2400 4420 2346 1179 2350 1183 2412"/>
+                        </Shape>
+                        <String CONTENT="Fig. 3. — Eyebrows of the sea-monster Tsʼān xōˊutsē; red and black. Used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l7" HPOS="1579" VPOS="2444" WIDTH="2849" HEIGHT="105" BASELINE="1583 2502 4428 2510" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1583 2502 1579 2530 1606 2549 1610 2549 1614 2549 1618 2549 4424 2534 4428 2510 4424 2451 1583 2444 1583 2502"/>
+                        </Shape>
+                        <String CONTENT="Yakᵘlāˊnas of Iāˊkʼō and the Nanaāˊri of the Stakinqoan of the Tlingit."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l8" HPOS="1571" VPOS="2526" WIDTH="396" HEIGHT="133" BASELINE="1575 2616 1967 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 2616 1575 2639 1614 2659 1618 2659 1622 2659 1810 2639 1928 2655 1932 2655 1936 2655 1940 2655 1967 2632 1967 2608 1959 2541 1614 2526 1610 2526 1606 2526 1571 2541 1575 2616"/>
+                        </Shape>
+                        <String CONTENT="(Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l9" HPOS="1179" VPOS="2698" WIDTH="3253" HEIGHT="129" BASELINE="1183 2788 4432 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2788 1183 2812 2473 2827 2476 2827 2480 2827 2559 2808 3119 2823 3123 2823 4432 2796 4432 2769 4424 2718 3919 2698 3915 2698 3774 2718 3147 2702 3143 2702 3139 2702 3135 2702 3104 2722 2571 2706 2567 2706 2433 2729 1179 2729 1183 2788"/>
+                        </Shape>
+                        <String CONTENT="Fig. 4. — Face: sea-lion devouring a halibut. Fish-tail; black. On chin: throat of killer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l10" HPOS="1583" VPOS="2827" WIDTH="2779" HEIGHT="87" BASELINE="1583 2882 4362 2882" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1583 2882 1583 2914 4362 2914 4362 2882 4362 2827 1583 2827 1583 2882"/>
+                        </Shape>
+                        <String CONTENT="whale; red. Used by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l11" HPOS="1179" VPOS="2972" WIDTH="2799" HEIGHT="114" BASELINE="1183 3058 3978 3051" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3058 1183 3086 3974 3078 3978 3051 3974 2992 3938 2972 3934 2972 3930 2972 3927 2972 3923 2972 3883 2992 3836 2972 3833 2972 3829 2972 3825 2972 3766 2992 3370 2972 3366 2972 3276 2992 3249 2972 3245 2972 3241 2972 3237 2972 3080 2992 3053 2972 3049 2972 3045 2972 2790 2972 2786 2972 2782 2972 2716 2992 2684 2972 2680 2972 2676 2972 2672 2972 2669 2972 2574 2996 2555 2976 2551 2976 2547 2976 2543 2976 2539 2976 2457 2996 2386 2976 2382 2976 2378 2976 1912 2996 1853 2976 1849 2976 1845 2976 1842 2976 1791 2996 1763 2976 1759 2976 1755 2976 1571 2976 1567 2976 1563 2976 1559 2976 1536 3000 1332 3000 1207 2976 1203 2976 1199 2976 1195 2976 1195 2980 1179 2992 1183 3058"/>
+                        </Shape>
+                        <String CONTENT="Fig. 5. — Bear’s ribs; black. Used by the Yakᵘlāˊnas of Iāˊkʼō. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l12" HPOS="1187" VPOS="3152" WIDTH="2485" HEIGHT="106" BASELINE="1191 3235 3672 3227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 3235 1191 3258 3668 3250 3672 3227 3664 3168 1207 3152 1203 3152 1199 3152 1195 3152 1195 3156 1191 3156 1187 3156 1191 3235"/>
+                        </Shape>
+                        <String CONTENT="Fig. 6. — Head of white-headed eagle; red. Used by the G˙itʼinaˊ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l13" HPOS="1191" VPOS="3317" WIDTH="3245" HEIGHT="117" BASELINE="1195 3407 4436 3391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 3407 1195 3434 4432 3427 4436 3391 4428 3337 3664 3317 3660 3317 3656 3317 3613 3340 1191 3340 1195 3407"/>
+                        </Shape>
+                        <String CONTENT="Fig. 7. — Red wing-feathers of the woodpecker; red. Used by the Taslāˊnas of Dāˊdᴇns."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l14" HPOS="1575" VPOS="3419" WIDTH="392" HEIGHT="125" BASELINE="1579 3505 1967 3497" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1579 3505 1579 3528 1936 3544 1940 3544 1943 3544 1947 3544 1967 3525 1967 3497 1959 3438 1618 3419 1614 3419 1610 3419 1606 3419 1575 3434 1579 3505"/>
+                        </Shape>
+                        <String CONTENT="(Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l15" HPOS="1183" VPOS="3595" WIDTH="3257" HEIGHT="106" BASELINE="1187 3677 4440 3666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3677 1187 3701 4436 3693 4440 3666 4432 3607 1207 3595 1203 3595 1199 3595 1195 3595 1195 3599 1183 3607 1187 3677"/>
+                        </Shape>
+                        <String CONTENT="Fig. 8. — Throat of the killer whale; red. Used principally by the women of the Qʼoāˊla."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l16" HPOS="1183" VPOS="3760" WIDTH="3261" HEIGHT="133" BASELINE="1187 3854 4444 3838" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3854 1187 3893 4440 3865 4444 3838 4436 3779 3633 3760 3629 3760 3625 3760 3621 3760 3621 3763 3601 3779 2837 3763 2833 3763 2739 3783 2002 3767 1998 3767 1994 3767 1951 3791 1183 3791 1187 3854"/>
+                        </Shape>
+                        <String CONTENT="Fig. 9. — Throat of the sea-monster Tsʼān xōˊutsē; red. Used by the Yakᵘlāˊnas of Iāˊkʼō"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l17" HPOS="1587" VPOS="3889" WIDTH="2257" HEIGHT="86" BASELINE="1587 3948 3844 3948" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1587 3948 1587 3975 3844 3975 3844 3948 3844 3889 1587 3889 1587 3948"/>
+                        </Shape>
+                        <String CONTENT="and the Nanaāˊri of the Stakinqoan of the Tlingit. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l18" HPOS="1187" VPOS="4038" WIDTH="1983" HEIGHT="109" BASELINE="1191 4120 3170 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4120 1191 4147 3166 4136 3170 4108 3162 4053 1845 4038 1842 4038 1838 4038 1771 4057 1211 4042 1207 4042 1203 4042 1199 4042 1199 4045 1187 4053 1191 4120"/>
+                        </Shape>
+                        <String CONTENT="Fig. 10. — Nest of eagle; red. Used by the G˙itʼinaˊ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l19" HPOS="1187" VPOS="4214" WIDTH="3257" HEIGHT="106" BASELINE="1191 4292 4444 4284" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4416 4226 1211 4214 1207 4214 1203 4214 1199 4214 1199 4218 1187 4226 1191 4292 1191 4320 4440 4312 4444 4284 4440 4265 4416 4226"/>
+                        </Shape>
+                        <String CONTENT="Fig. 11. — Halibut; black and red. The left side of the face represents the dark upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l20" HPOS="1591" VPOS="4327" WIDTH="2861" HEIGHT="91" BASELINE="1595 4386 4452 4378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1595 4386 1595 4418 4452 4410 4452 4378 4440 4327 1591 4331 1595 4386"/>
+                        </Shape>
+                        <String CONTENT="side of the fish; the right side of the face represents the light lower side of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l21" HPOS="1591" VPOS="4429" WIDTH="1885" HEIGHT="86" BASELINE="1591 4484 3476 4484" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 4484 1591 4515 3476 4515 3476 4484 3476 4429 1591 4429 1591 4484"/>
+                        </Shape>
+                        <String CONTENT="fish. Used by the Tsʼāʟlānas of Iāˊkʼō. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l22" HPOS="1187" VPOS="4574" WIDTH="1623" HEIGHT="114" BASELINE="1191 4664 2810 4653" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4664 1191 4688 2806 4676 2810 4653 2806 4598 2763 4574 2759 4574 2755 4574 2335 4594 2304 4574 2300 4574 2296 4574 2292 4574 2288 4574 2233 4598 1830 4578 1826 4578 1704 4602 1665 4582 1661 4582 1657 4582 1340 4602 1211 4582 1207 4582 1203 4582 1199 4582 1199 4586 1195 4586 1187 4590 1191 4664"/>
+                        </Shape>
+                        <String CONTENT="Fig. 12. — Mosquito bites; red. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l23" HPOS="1187" VPOS="4747" WIDTH="3257" HEIGHT="137" BASELINE="1191 4841 4444 4821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4841 1191 4884 1356 4868 1720 4884 1724 4884 1849 4864 2245 4880 2249 4880 2492 4860 4440 4860 4444 4821 4436 4766 3821 4747 3817 4747 3813 4747 3809 4747 3778 4766 3300 4750 3296 4750 3057 4770 2520 4754 2516 4754 2390 4774 1853 4758 1849 4758 1845 4758 1787 4782 1187 4782 1191 4841"/>
+                        </Shape>
+                        <String CONTENT="Fig. 13. — Tree with holes pecked by the woodpecker; black and red. Used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l24" HPOS="1591" VPOS="4852" WIDTH="1230" HEIGHT="122" BASELINE="1595 4935 2821 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1595 4935 1595 4958 2786 4974 2790 4974 2794 4974 2798 4974 2821 4950 2821 4927 2814 4868 1630 4852 1626 4852 1622 4852 1618 4852 1591 4868 1595 4935"/>
+                        </Shape>
+                        <String CONTENT="Qaoqēˊowai of Iāˊkʼō. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l25" HPOS="1195" VPOS="5040" WIDTH="3171" HEIGHT="94" BASELINE="1199 5099 4366 5107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1199 5099 1195 5126 4358 5134 4366 5107 4362 5048 1199 5040 1199 5099"/>
+                        </Shape>
+                        <String CONTENT="Fig. 14. — Vertical bar of copper; red. Used by the Staˊstas of K˙ʼiūˊstʼa. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l26" HPOS="1203" VPOS="5224" WIDTH="3151" HEIGHT="87" BASELINE="1203 5279 4354 5279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1203 5279 1203 5311 4350 5311 4354 5279 4350 5224 1203 5224 1203 5279"/>
+                        </Shape>
+                        <String CONTENT="Fig. 15. — Vertical bar of copper; red. Used by the Staˊstas of K˙ʼiūˊstʼa. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l27" HPOS="1199" VPOS="5389" WIDTH="3249" HEIGHT="121" BASELINE="1203 5459 4448 5444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1203 5459 1203 5510 4444 5483 4448 5444 4436 5389 1199 5397 1203 5459"/>
+                        </Shape>
+                        <String CONTENT="Fig. 16. — Trees carried down by a rock-slide; black. Used by the ʟqēnōʟlāˊnas of Qʼuˊna"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-056_l28" HPOS="1610" VPOS="5487" WIDTH="839" HEIGHT="109" BASELINE="1614 5546 2449 5553" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1614 5546 1610 5585 1626 5596 1630 5596 1634 5596 1638 5596 2445 5581 2449 5553 2445 5495 1614 5487 1614 5546"/>
+                        </Shape>
+                        <String CONTENT="or Skidans. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

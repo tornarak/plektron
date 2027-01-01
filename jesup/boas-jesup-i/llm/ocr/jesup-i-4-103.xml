@@ -1,0 +1,867 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-103.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-103.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-103" HPOS="303" VPOS="1447" WIDTH="3545" HEIGHT="5325"><TextLine ID="mz_4-103_l2" HPOS="715" VPOS="1469" WIDTH="2665" HEIGHT="108" BASELINE="715 1542 3380 1534" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3354 1516 3315 1469 745 1469 715 1512 715 1542 715 1577 3376 1568 3380 1534 3367 1469 3354 1469 3354 1516"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l1" HPOS="3649" VPOS="1447" WIDTH="177" HEIGHT="121" BASELINE="3653 1538 3826 1529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3653 1538 3653 1568 3826 1568 3826 1529 3818 1464 3731 1447 3727 1447 3722 1447 3649 1469 3653 1538"/>
+                        </Shape>
+                        <String CONTENT="261"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l4" HPOS="303" VPOS="1715" WIDTH="975" HEIGHT="100" BASELINE="303 1776 1278 1776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="303 1741 303 1776 303 1815 1278 1815 1278 1776 1278 1715 338 1715 303 1741"/>
+                        </Shape>
+                        <String CONTENT="For 2 sticks dried salmon:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l3" HPOS="2088" VPOS="1711" WIDTH="980" HEIGHT="100" BASELINE="2093 1776 3068 1767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 1776 2093 1811 3064 1806 3068 1767 3055 1711 2088 1715 2093 1776"/>
+                        </Shape>
+                        <String CONTENT="For 1 dressed moose-skin:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l5" HPOS="459" VPOS="1811" WIDTH="1577" HEIGHT="99" BASELINE="463 1876 2036 1867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="463 1876 463 1910 2036 1902 2036 1867 2023 1811 459 1815 463 1876"/>
+                        </Shape>
+                        <String CONTENT="1 tanned buffalo-skin with hair on and with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l6" HPOS="2262" VPOS="1811" WIDTH="815" HEIGHT="95" BASELINE="2266 1876 3077 1867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3055 1811 2262 1815 2266 1876 2266 1906 3077 1897 3077 1867 3072 1854 3055 1811"/>
+                        </Shape>
+                        <String CONTENT="1 dressed buffalo-skin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l7" HPOS="576" VPOS="1902" WIDTH="680" HEIGHT="99" BASELINE="580 1962 1256 1971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 1962 576 1993 1248 2001 1256 1971 1252 1910 580 1902 580 1962"/>
+                        </Shape>
+                        <String CONTENT="neck or shoulder."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l8" HPOS="2262" VPOS="1910" WIDTH="802" HEIGHT="100" BASELINE="2262 1967 3064 1967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2262 1967 2262 2010 3064 2010 3064 1967 3064 1910 2262 1910 2262 1967"/>
+                        </Shape>
+                        <String CONTENT="2 sticks dried salmon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l9" HPOS="463" VPOS="2010" WIDTH="793" HEIGHT="96" BASELINE="463 2067 1256 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="463 2067 463 2106 1256 2106 1256 2067 1256 2010 463 2010 463 2067"/>
+                        </Shape>
+                        <String CONTENT="1 dressed moose-skin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l10" HPOS="2106" VPOS="1997" WIDTH="858" HEIGHT="109" BASELINE="2106 2067 2964 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2106 2067 2106 2106 2964 2106 2964 2067 2964 2010 2106 1997 2106 2067"/>
+                        </Shape>
+                        <String CONTENT="For 1 dressed elk-skin:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l11" HPOS="307" VPOS="2097" WIDTH="975" HEIGHT="100" BASELINE="312 2158 1282 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="312 2158 307 2188 1274 2197 1282 2166 1282 2106 312 2097 312 2158"/>
+                        </Shape>
+                        <String CONTENT="For 3 sticks dried salmon:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l12" HPOS="2266" VPOS="2110" WIDTH="949" HEIGHT="91" BASELINE="2266 2166 3215 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2266 2166 2266 2201 3215 2201 3215 2166 3215 2110 2266 2110 2266 2166"/>
+                        </Shape>
+                        <String CONTENT="4 to 5 sticks dried salmon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l13" HPOS="463" VPOS="2201" WIDTH="1266" HEIGHT="100" BASELINE="463 2262 1729 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="463 2262 463 2301 1729 2301 1729 2262 1729 2201 463 2201 463 2262"/>
+                        </Shape>
+                        <String CONTENT="1 tanned buffalo-robe without hair."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l14" HPOS="2106" VPOS="2197" WIDTH="1088" HEIGHT="104" BASELINE="2106 2262 3194 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2106 2262 2106 2301 3194 2301 3194 2262 3194 2205 2106 2197 2106 2262"/>
+                        </Shape>
+                        <String CONTENT="For 2 large dressed elk-skins:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l15" HPOS="459" VPOS="2292" WIDTH="919" HEIGHT="100" BASELINE="463 2353 1378 2361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="463 2353 459 2383 1369 2392 1378 2361 1373 2301 463 2292 463 2353"/>
+                        </Shape>
+                        <String CONTENT="1 large dressed buckskin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l16" HPOS="2270" VPOS="2301" WIDTH="1023" HEIGHT="95" BASELINE="2270 2357 3293 2357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 2357 2270 2396 3293 2396 3293 2357 3293 2301 2270 2301 2270 2357"/>
+                        </Shape>
+                        <String CONTENT="1 flintlock gun (nearly new)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l17" HPOS="312" VPOS="2396" WIDTH="1131" HEIGHT="100" BASELINE="312 2452 1443 2452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="312 2452 312 2496 1443 2496 1443 2452 1443 2396 312 2396 312 2452"/>
+                        </Shape>
+                        <String CONTENT="For 4 to 5 sticks dried salmon:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l18" HPOS="2106" VPOS="2387" WIDTH="1105" HEIGHT="104" BASELINE="2106 2452 3211 2452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2106 2452 2106 2491 3211 2491 3211 2452 3211 2396 2106 2387 2106 2452"/>
+                        </Shape>
+                        <String CONTENT="For 1 large cedar-root basket:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l20" HPOS="468" VPOS="2496" WIDTH="671" HEIGHT="91" BASELINE="468 2552 1139 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="468 2552 468 2587 1139 2587 1139 2552 1139 2496 468 2496 468 2552"/>
+                        </Shape>
+                        <String CONTENT="1 dressed elk-skin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l19" HPOS="2275" VPOS="2491" WIDTH="1556" HEIGHT="100" BASELINE="2275 2548 3831 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3792 2496 3748 2491 2275 2491 2275 2548 2275 2591 3831 2591 3831 2548 3831 2522 3792 2496"/>
+                        </Shape>
+                        <String CONTENT="1 medium-sized buckskin and half of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l21" HPOS="307" VPOS="2582" WIDTH="958" HEIGHT="100" BASELINE="312 2643 1265 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="312 2643 307 2673 1256 2682 1265 2652 1261 2591 312 2582 312 2643"/>
+                        </Shape>
+                        <String CONTENT="For 6 sticks dried salmon:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l22" HPOS="2409" VPOS="2595" WIDTH="325" HEIGHT="91" BASELINE="2409 2652 2734 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2409 2652 2409 2686 2734 2686 2734 2652 2734 2595 2409 2595 2409 2652"/>
+                        </Shape>
+                        <String CONTENT="doeskin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l24" HPOS="463" VPOS="2686" WIDTH="1014" HEIGHT="100" BASELINE="463 2747 1477 2747" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="463 2747 463 2786 1477 2786 1477 2747 1477 2686 463 2686 463 2747"/>
+                        </Shape>
+                        <String CONTENT="1 second-hand flintlock gun."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l23" HPOS="2262" VPOS="2678" WIDTH="910" HEIGHT="104" BASELINE="2266 2751 3172 2738" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2266 2751 2266 2782 3172 2777 3172 2738 3159 2678 2262 2686 2266 2751"/>
+                        </Shape>
+                        <String CONTENT="1 large dressed buckskin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l26" HPOS="459" VPOS="2777" WIDTH="780" HEIGHT="100" BASELINE="463 2838 1239 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="463 2838 459 2868 1230 2877 1239 2847 1235 2786 463 2777 463 2838"/>
+                        </Shape>
+                        <String CONTENT="1 two-year-old horse."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l25" HPOS="2101" VPOS="2782" WIDTH="1032" HEIGHT="95" BASELINE="2106 2842 3133 2834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2106 2842 2106 2877 3133 2868 3133 2834 3120 2782 2101 2782 2106 2842"/>
+                        </Shape>
+                        <String CONTENT="For 1 medium-sized basket:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l28" HPOS="312" VPOS="2881" WIDTH="741" HEIGHT="100" BASELINE="312 2942 1053 2942" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="312 2942 312 2981 1053 2981 1053 2942 1053 2886 312 2881 312 2942"/>
+                        </Shape>
+                        <String CONTENT="For 5 dried salmon:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l27" HPOS="2257" VPOS="2877" WIDTH="707" HEIGHT="100" BASELINE="2262 2942 2964 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2262 2942 2262 2977 2964 2968 2964 2933 2951 2877 2257 2881 2262 2942"/>
+                        </Shape>
+                        <String CONTENT="2 bark-twine sacks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l30" HPOS="468" VPOS="2977" WIDTH="1564" HEIGHT="104" BASELINE="468 3042 2032 3042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="468 3042 468 3081 2032 3076 2032 3042 2032 2977 468 2977 468 3042"/>
+                        </Shape>
+                        <String CONTENT="3 sticks of perfume (each 4 to 6 inches long)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l29" HPOS="2266" VPOS="2981" WIDTH="282" HEIGHT="91" BASELINE="2266 3037 2548 3037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2266 3037 2266 3072 2548 3072 2548 3037 2548 2981 2266 2981 2266 3037"/>
+                        </Shape>
+                        <String CONTENT="2 mats."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l31" HPOS="307" VPOS="3068" WIDTH="1079" HEIGHT="104" BASELINE="312 3128 1386 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="312 3128 307 3163 1378 3172 1386 3137 1382 3076 312 3068 312 3128"/>
+                        </Shape>
+                        <String CONTENT="For 1 large dressed buckskin:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l32" HPOS="2101" VPOS="3063" WIDTH="733" HEIGHT="104" BASELINE="2106 3128 2834 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2106 3128 2101 3159 2825 3167 2834 3137 2834 3076 2106 3063 2106 3128"/>
+                        </Shape>
+                        <String CONTENT="For 1 small basket:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l33" HPOS="463" VPOS="3167" WIDTH="1539" HEIGHT="104" BASELINE="468 3232 2002 3224" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="468 3232 468 3271 1997 3263 2002 3224 1989 3167 463 3172 468 3232"/>
+                        </Shape>
+                        <String CONTENT="1 medium-sized buckskin and 1/2 a doeskin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l34" HPOS="2262" VPOS="3163" WIDTH="1573" HEIGHT="108" BASELINE="2266 3237 3835 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2266 3237 2266 3271 3831 3263 3835 3228 3822 3163 2262 3167 2266 3237"/>
+                        </Shape>
+                        <String CONTENT="Enough thick buckskin to make a pair of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l35" HPOS="463" VPOS="3263" WIDTH="1266" HEIGHT="99" BASELINE="468 3323 1729 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="468 3323 463 3353 1720 3362 1729 3332 1724 3271 468 3263 468 3323"/>
+                        </Shape>
+                        <String CONTENT="1 tanned buffalo-robe without hair."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l36" HPOS="2413" VPOS="3276" WIDTH="408" HEIGHT="90" BASELINE="2413 3332 2821 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2413 3332 2413 3366 2821 3366 2821 3332 2821 3276 2413 3276 2413 3332"/>
+                        </Shape>
+                        <String CONTENT="moccasins."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l37" HPOS="468" VPOS="3371" WIDTH="1567" HEIGHT="91" BASELINE="468 3427 2035 3427" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="468 3371 2035 3371 2035 3462 468 3462"/>
+                        </Shape>
+                        <String CONTENT="1 second-hand buckskin shirt (man’s or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l38" HPOS="619" VPOS="3466" WIDTH="382" HEIGHT="91" BASELINE="619 3522 1001 3522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 3522 619 3557 1001 3557 1001 3522 1001 3466 619 3466 619 3522"/>
+                        </Shape>
+                        <String CONTENT="woman’s)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-103-3371-2035" HPOS="2035" VPOS="3371" WIDTH="569" HEIGHT="91" BASELINE="2035 3427 2604 3427"><Shape><Polygon POINTS="2035 3371 2604 3371 2604 3462 2035 3462"/></Shape><String HPOS="2035" VPOS="3371" WIDTH="569" HEIGHT="91" CONTENT="For 1 canoe:"/></TextLine><TextLine ID="mz_4-103_l39" HPOS="2270" VPOS="3440" WIDTH="1556" HEIGHT="121" BASELINE="2275 3522 3826 3531" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2275 3522 2270 3561 3822 3561 3826 3531 3822 3466 3120 3466 3055 3440 3051 3440 3046 3440 2275 3453 2275 3522"/>
+                        </Shape>
+                        <String CONTENT="3 to 3 1/4 fathoms dentalia threaded on string."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l40" HPOS="476" VPOS="3561" WIDTH="1565" HEIGHT="91" BASELINE="476 3618 2041 3618" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 3618 476 3652 2041 3648 2041 3618 2041 3561 476 3561 476 3618"/>
+                        </Shape>
+                        <String CONTENT="1 3/4 to 2 fathoms circular bone or antler"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l41" HPOS="2266" VPOS="3561" WIDTH="928" HEIGHT="96" BASELINE="2266 3622 3194 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2266 3622 2266 3657 3194 3657 3194 3622 3194 3561 2266 3561 2266 3622"/>
+                        </Shape>
+                        <String CONTENT="1 Hudson Bay tomahawk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l43" HPOS="615" VPOS="3661" WIDTH="1148" HEIGHT="95" BASELINE="615 3717 1763 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 3717 615 3756 1763 3756 1763 3717 1763 3661 615 3661 615 3717"/>
+                        </Shape>
+                        <String CONTENT="beads threaded on bark strings."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l42" HPOS="2266" VPOS="3652" WIDTH="910" HEIGHT="104" BASELINE="2270 3722 3176 3713" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 3722 2270 3756 3172 3748 3176 3713 3163 3652 2266 3657 2270 3722"/>
+                        </Shape>
+                        <String CONTENT="1 large dressed buckskin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l44" HPOS="459" VPOS="3748" WIDTH="1577" HEIGHT="95" BASELINE="463 3804 2036 3813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="463 3804 459 3834 2028 3843 2036 3813 2032 3756 463 3748 463 3804"/>
+                        </Shape>
+                        <String CONTENT="2 fathoms and 1/2 an arm’s length bone or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l45" HPOS="2266" VPOS="3752" WIDTH="1088" HEIGHT="108" BASELINE="2270 3817 3354 3808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 3817 2270 3860 3350 3843 3354 3808 3341 3752 2266 3756 2270 3817"/>
+                        </Shape>
+                        <String CONTENT="5 packages Indian-hemp bark."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l46" HPOS="611" VPOS="3847" WIDTH="1421" HEIGHT="100" BASELINE="615 3912 2032 3904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 3912 615 3947 2028 3938 2032 3904 2019 3847 611 3852 615 3912"/>
+                        </Shape>
+                        <String CONTENT="horn beads threaded alternately with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l47" HPOS="2266" VPOS="3856" WIDTH="1157" HEIGHT="95" BASELINE="2266 3912 3423 3912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2266 3912 2266 3951 3423 3951 3423 3912 3423 3856 2266 3856 2266 3912"/>
+                        </Shape>
+                        <String CONTENT="1 cedar-root basket, largest size."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l48" HPOS="615" VPOS="3951" WIDTH="1283" HEIGHT="96" BASELINE="615 4008 1898 4008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 4008 615 4047 1898 4047 1898 4008 1898 3951 615 3951 615 4008"/>
+                        </Shape>
+                        <String CONTENT="dentalia and large blue glass beads."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l49" HPOS="2270" VPOS="3951" WIDTH="1179" HEIGHT="100" BASELINE="2270 4008 3449 4008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 4008 2270 4051 3449 4051 3449 4008 3449 3951 2270 3951 2270 4008"/>
+                        </Shape>
+                        <String CONTENT="2 salmon-skins full of salmon-oil."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l50" HPOS="468" VPOS="4047" WIDTH="706" HEIGHT="95" BASELINE="468 4108 1174 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="468 4108 468 4142 1174 4142 1174 4108 1174 4047 468 4047 468 4108"/>
+                        </Shape>
+                        <String CONTENT="2 fathoms dentalia."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l51" HPOS="2275" VPOS="4051" WIDTH="568" HEIGHT="100" BASELINE="2275 4108 2843 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2275 4108 2275 4151 2843 4142 2843 4108 2843 4051 2275 4051 2275 4108"/>
+                        </Shape>
+                        <String CONTENT="3 sticks salmon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l52" HPOS="472" VPOS="4121" WIDTH="1560" HEIGHT="130" BASELINE="476 4212 2032 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4212 476 4251 2032 4233 2032 4203 2023 4142 1248 4121 1243 4121 472 4147 476 4212"/>
+                        </Shape>
+                        <String CONTENT="3 to 3 1/4 fathoms dentalia threaded on string."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l53" HPOS="2270" VPOS="4147" WIDTH="577" HEIGHT="95" BASELINE="2270 4203 2847 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 4203 2270 4242 2847 4242 2847 4203 2847 4147 2270 4147 2270 4203"/>
+                        </Shape>
+                        <String CONTENT="1 copper kettle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l54" HPOS="468" VPOS="4238" WIDTH="1079" HEIGHT="108" BASELINE="472 4303 1547 4294" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 4303 472 4346 1542 4329 1547 4294 1534 4238 468 4242 472 4303"/>
+                        </Shape>
+                        <String CONTENT="5 packages Indian-hemp bark."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l55" HPOS="2270" VPOS="4242" WIDTH="508" HEIGHT="95" BASELINE="2270 4298 2778 4298" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 4298 2270 4337 2778 4337 2778 4298 2778 4242 2270 4242 2270 4298"/>
+                        </Shape>
+                        <String CONTENT="1 old musket."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l57" HPOS="472" VPOS="4342" WIDTH="1426" HEIGHT="95" BASELINE="472 4398 1898 4398" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 4398 472 4437 1898 4437 1898 4398 1898 4342 472 4342 472 4398"/>
+                        </Shape>
+                        <String CONTENT="10 cakes service-berries or soap-berries."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l56" HPOS="2262" VPOS="4329" WIDTH="446" HEIGHT="104" BASELINE="2266 4398 2708 4389" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2266 4398 2266 4433 2704 4424 2708 4389 2695 4329 2262 4333 2266 4398"/>
+                        </Shape>
+                        <String CONTENT="1 steel trap."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l58" HPOS="472" VPOS="4437" WIDTH="810" HEIGHT="95" BASELINE="472 4493 1282 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 4493 472 4532 1282 4532 1282 4493 1282 4437 472 4437 472 4493"/>
+                        </Shape>
+                        <String CONTENT="10 bundles bitter-root."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l59" HPOS="2123" VPOS="4415" WIDTH="1305" HEIGHT="117" BASELINE="2123 4493 3428 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2123 4493 2123 4532 3428 4528 3428 4493 3428 4433 2123 4415 2123 4493"/>
+                        </Shape>
+                        <String CONTENT="For 12 packages Indian-hemp bark:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l60" HPOS="468" VPOS="4528" WIDTH="1161" HEIGHT="100" BASELINE="472 4593 1629 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 4593 472 4628 1625 4619 1629 4584 1616 4528 468 4532 472 4593"/>
+                        </Shape>
+                        <String CONTENT="1 cedar-root basket, largest size."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l61" HPOS="2262" VPOS="4524" WIDTH="1573" HEIGHT="121" BASELINE="2266 4589 3835 4597" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3826 4541 3809 4524 2266 4524 2266 4589 2262 4619 3826 4645 3835 4597 3831 4541 3826 4541"/>
+                        </Shape>
+                        <String CONTENT="1 pair cloth leggings with fringe ornamented"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l62" HPOS="468" VPOS="4628" WIDTH="1178" HEIGHT="99" BASELINE="472 4693 1646 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 4693 472 4727 1646 4723 1646 4684 1633 4628 468 4632 472 4693"/>
+                        </Shape>
+                        <String CONTENT="2 salmon-skins full of salmon-oil."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l63" HPOS="2409" VPOS="4628" WIDTH="494" HEIGHT="99" BASELINE="2413 4688 2903 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2413 4688 2413 4719 2895 4727 2903 4684 2890 4628 2409 4628 2413 4688"/>
+                        </Shape>
+                        <String CONTENT="with ribbons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l64" HPOS="468" VPOS="4723" WIDTH="650" HEIGHT="100" BASELINE="472 4792 1118 4779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 4792 472 4823 1118 4810 1118 4779 1105 4723 468 4732 472 4792"/>
+                        </Shape>
+                        <String CONTENT="4 bags salmon-oil."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l65" HPOS="2266" VPOS="4723" WIDTH="1487" HEIGHT="100" BASELINE="2270 4788 3753 4779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 4788 2270 4823 3748 4814 3753 4779 3740 4723 2266 4727 2270 4788"/>
+                        </Shape>
+                        <String CONTENT="1 second-hand Hudson Bay coat or shirt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l66" HPOS="472" VPOS="4818" WIDTH="572" HEIGHT="109" BASELINE="476 4888 1044 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4888 476 4927 1044 4909 1044 4875 1031 4818 472 4827 476 4888"/>
+                        </Shape>
+                        <String CONTENT="3 sticks salmon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l67" HPOS="2266" VPOS="4818" WIDTH="672" HEIGHT="100" BASELINE="2270 4883 2938 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 4883 2270 4918 2934 4914 2938 4875 2925 4818 2266 4823 2270 4883"/>
+                        </Shape>
+                        <String CONTENT="1 dressed doeskin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l69" HPOS="472" VPOS="4918" WIDTH="927" HEIGHT="104" BASELINE="472 4979 1399 4979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 4979 472 5022 1399 5022 1399 4979 1399 4918 472 4918 472 4979"/>
+                        </Shape>
+                        <String CONTENT="1 Hudson Bay tomahawk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l68" HPOS="2114" VPOS="4909" WIDTH="1262" HEIGHT="104" BASELINE="2119 4983 3376 4974" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2119 4983 2119 5013 3376 5009 3376 4974 3367 4914 2114 4909 2119 4983"/>
+                        </Shape>
+                        <String CONTENT="For 5 packages Indian-hemp bark:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l70" HPOS="468" VPOS="5009" WIDTH="689" HEIGHT="100" BASELINE="472 5070 1157 5078" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 5070 468 5100 1148 5109 1157 5078 1152 5018 472 5009 472 5070"/>
+                        </Shape>
+                        <String CONTENT="1 Hudson Bay axe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l71" HPOS="2275" VPOS="5013" WIDTH="1560" HEIGHT="109" BASELINE="2279 5083 3835 5074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2279 5083 2279 5122 3835 5113 3835 5074 3822 5013 2275 5018 2279 5083"/>
+                        </Shape>
+                        <String CONTENT="3 to 3 1/4 fathoms dentalia threaded on string."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l73" HPOS="476" VPOS="5117" WIDTH="568" HEIGHT="96" BASELINE="476 5174 1044 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5174 476 5213 1044 5213 1044 5174 1044 5117 476 5117 476 5174"/>
+                        </Shape>
+                        <String CONTENT="1 copper kettle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l72" HPOS="2266" VPOS="5109" WIDTH="1131" HEIGHT="104" BASELINE="2270 5174 3397 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 5174 2270 5213 3393 5208 3397 5165 3384 5109 2266 5113 2270 5174"/>
+                        </Shape>
+                        <String CONTENT="1 largest size cedar-root basket."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l74" HPOS="472" VPOS="5200" WIDTH="507" HEIGHT="99" BASELINE="476 5260 979 5269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5260 472 5295 970 5299 979 5269 975 5208 476 5200 476 5260"/>
+                        </Shape>
+                        <String CONTENT="1 old musket."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l75" HPOS="2270" VPOS="5208" WIDTH="1179" HEIGHT="100" BASELINE="2275 5269 3449 5260" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2275 5269 2275 5308 3449 5308 3449 5260 3436 5208 2270 5213 2275 5269"/>
+                        </Shape>
+                        <String CONTENT="2 salmon-skins full of salmon-oil."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l77" HPOS="472" VPOS="5312" WIDTH="438" HEIGHT="91" BASELINE="472 5369 910 5369" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 5369 472 5403 910 5403 910 5369 910 5312 472 5312 472 5369"/>
+                        </Shape>
+                        <String CONTENT="1 steel trap."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l76" HPOS="2266" VPOS="5304" WIDTH="915" HEIGHT="99" BASELINE="2270 5369 3181 5360" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 5369 2270 5403 3176 5395 3181 5360 3168 5304 2266 5308 2270 5369"/>
+                        </Shape>
+                        <String CONTENT="1 large dressed buckskin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l78" HPOS="476" VPOS="5408" WIDTH="308" HEIGHT="91" BASELINE="476 5464 784 5464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5464 476 5499 784 5499 784 5464 784 5408 476 5408 476 5464"/>
+                        </Shape>
+                        <String CONTENT="1 canoe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l79" HPOS="2270" VPOS="5408" WIDTH="932" HEIGHT="99" BASELINE="2270 5464 3202 5464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3189 5408 2270 5408 2270 5464 2270 5507 3202 5507 3202 5464 3202 5455 3189 5408"/>
+                        </Shape>
+                        <String CONTENT="1 Hudson Bay tomahawk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l80" HPOS="316" VPOS="5477" WIDTH="1114" HEIGHT="117" BASELINE="320 5551 1430 5559" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="320 5503 320 5551 316 5585 1421 5594 1430 5559 1425 5499 351 5477 320 5503"/>
+                        </Shape>
+                        <String CONTENT="For 1 medium-sized buckskin:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l81" HPOS="2275" VPOS="5507" WIDTH="563" HEIGHT="100" BASELINE="2275 5564 2838 5564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2275 5564 2275 5607 2838 5598 2838 5564 2838 5507 2275 5507 2275 5564"/>
+                        </Shape>
+                        <String CONTENT="3 sticks salmon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l82" HPOS="472" VPOS="5590" WIDTH="1543" HEIGHT="104" BASELINE="476 5655 2015 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5655 472 5685 2006 5694 2015 5663 2015 5598 476 5590 476 5655"/>
+                        </Shape>
+                        <String CONTENT="1 pair second-hand long buckskin leggings."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l83" HPOS="2270" VPOS="5598" WIDTH="568" HEIGHT="96" BASELINE="2275 5663 2838 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2275 5663 2275 5694 2838 5689 2838 5655 2825 5598 2270 5603 2275 5663"/>
+                        </Shape>
+                        <String CONTENT="1 copper kettle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l85" HPOS="476" VPOS="5698" WIDTH="958" HEIGHT="95" BASELINE="476 5759 1434 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5759 476 5793 1434 5793 1434 5759 1434 5698 476 5698 476 5759"/>
+                        </Shape>
+                        <String CONTENT="1 fully rigged new dip-net."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l84" HPOS="2275" VPOS="5698" WIDTH="503" HEIGHT="95" BASELINE="2275 5754 2778 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2275 5754 2275 5793 2778 5793 2778 5754 2778 5698 2275 5698 2275 5754"/>
+                        </Shape>
+                        <String CONTENT="1 old musket."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l86" HPOS="472" VPOS="5789" WIDTH="1283" HEIGHT="100" BASELINE="476 5854 1755 5845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5854 476 5889 1750 5884 1755 5845 1742 5789 472 5793 476 5854"/>
+                        </Shape>
+                        <String CONTENT="1 large spear with very long handle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l87" HPOS="2270" VPOS="5798" WIDTH="438" HEIGHT="95" BASELINE="2270 5854 2708 5854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2270 5854 2270 5893 2708 5893 2708 5854 2708 5798 2270 5798 2270 5854"/>
+                        </Shape>
+                        <String CONTENT="1 steel trap."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l88" HPOS="316" VPOS="5884" WIDTH="849" HEIGHT="100" BASELINE="320 5941 1165 5949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="320 5941 316 5975 1157 5984 1165 5949 1165 5893 320 5884 320 5941"/>
+                        </Shape>
+                        <String CONTENT="For 1 dressed doeskin:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l89" HPOS="2275" VPOS="5889" WIDTH="312" HEIGHT="95" BASELINE="2279 5949 2587 5941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2279 5949 2279 5984 2587 5975 2587 5941 2574 5889 2275 5893 2279 5949"/>
+                        </Shape>
+                        <String CONTENT="1 canoe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l90" HPOS="472" VPOS="5984" WIDTH="1122" HEIGHT="100" BASELINE="476 6049 1594 6040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 6049 476 6084 1590 6075 1594 6040 1581 5984 472 5988 476 6049"/>
+                        </Shape>
+                        <String CONTENT="12 packages Indian-hemp bark."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l91" HPOS="2110" VPOS="5980" WIDTH="477" HEIGHT="104" BASELINE="2110 6049 2587 6049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2110 6049 2110 6084 2587 6084 2587 6049 2587 5993 2110 5980 2110 6049"/>
+                        </Shape>
+                        <String CONTENT="For 1 slave:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l92" HPOS="472" VPOS="6079" WIDTH="1564" HEIGHT="104" BASELINE="476 6149 2036 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 6149 476 6183 2032 6175 2036 6140 2023 6079 472 6084 476 6149"/>
+                        </Shape>
+                        <String CONTENT="1 pair cloth leggings with fringe ornamented"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l93" HPOS="2270" VPOS="6084" WIDTH="1153" HEIGHT="99" BASELINE="2270 6144 3423 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3397 6110 3371 6084 2270 6084 2270 6144 2270 6183 3423 6183 3423 6144 3423 6131 3397 6110"/>
+                        </Shape>
+                        <String CONTENT="1 large net for catching salmon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l94" HPOS="615" VPOS="6175" WIDTH="507" HEIGHT="95" BASELINE="619 6235 1122 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 6235 615 6261 1113 6270 1122 6244 1118 6183 619 6175 619 6235"/>
+                        </Shape>
+                        <String CONTENT="with ribbons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l95" HPOS="2114" VPOS="6175" WIDTH="664" HEIGHT="104" BASELINE="2114 6240 2778 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2114 6240 2114 6279 2778 6279 2778 6240 2778 6183 2114 6175 2114 6240"/>
+                        </Shape>
+                        <String CONTENT="For 1 good slave:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l96" HPOS="472" VPOS="6274" WIDTH="1482" HEIGHT="100" BASELINE="476 6339 1954 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 6339 476 6374 1950 6365 1954 6331 1941 6274 472 6279 476 6339"/>
+                        </Shape>
+                        <String CONTENT="1 second-hand Hudson Bay coat or shirt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l97" HPOS="2270" VPOS="6274" WIDTH="1569" HEIGHT="104" BASELINE="2275 6339 3839 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2275 6339 2275 6378 3835 6378 3839 6331 3826 6274 2270 6279 2275 6339"/>
+                        </Shape>
+                        <String CONTENT="10 fathoms dentalia, 2 dressed buckskins,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l98" HPOS="320" VPOS="6374" WIDTH="980" HEIGHT="100" BASELINE="320 6430 1300 6430" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="320 6422 320 6430 320 6474 1300 6474 1300 6430 1300 6374 346 6374 320 6422"/>
+                        </Shape>
+                        <String CONTENT="For 1 good black-fox skin:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l99" HPOS="2426" VPOS="6378" WIDTH="846" HEIGHT="96" BASELINE="2426 6435 3272 6435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2426 6435 2426 6474 3272 6474 3272 6435 3272 6378 2426 6378 2426 6435"/>
+                        </Shape>
+                        <String CONTENT="and 1 dressed elk-skin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l100" HPOS="481" VPOS="6474" WIDTH="1594" HEIGHT="99" BASELINE="481 6530 2075 6530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 6474 2075 6474 2075 6573 481 6573"/>
+                        </Shape>
+                        <String CONTENT="1 Hudson Bay blanket and 1 Hudson Bay,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l102" HPOS="624" VPOS="6573" WIDTH="576" HEIGHT="100" BASELINE="624 6630 1200 6630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 6630 624 6673 1200 6673 1200 6630 1200 6573 624 6573 624 6630"/>
+                        </Shape>
+                        <String CONTENT="coat with hood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-103-6474-2075" HPOS="2075" VPOS="6474" WIDTH="971" HEIGHT="99" BASELINE="2075 6530 3046 6530"><Shape><Polygon POINTS="2075 6474 3046 6474 3046 6573 2075 6573"/></Shape><String HPOS="2075" VPOS="6474" WIDTH="971" HEIGHT="99" CONTENT="For 1 slave of less value:"/></TextLine><TextLine ID="mz_4-103_l101" HPOS="2275" VPOS="6543" WIDTH="1573" HEIGHT="125" BASELINE="2279 6634 3848 6621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2279 6634 2279 6668 3844 6660 3848 6621 3839 6565 3328 6543 3324 6543 3319 6543 3315 6543 3285 6569 2275 6569 2279 6634"/>
+                        </Shape>
+                        <String CONTENT="From 5 double fathoms dentalia to 5 double"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l103" HPOS="481" VPOS="6668" WIDTH="303" HEIGHT="100" BASELINE="481 6725 784 6725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 6720 481 6725 481 6768 784 6768 784 6725 784 6668 489 6668 481 6720"/>
+                        </Shape>
+                        <String CONTENT="1 horse."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-103_l104" HPOS="2435" VPOS="6668" WIDTH="1079" HEIGHT="104" BASELINE="2435 6725 3514 6725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2435 6725 2435 6772 3514 6772 3514 6725 3514 6668 2435 6668 2435 6725"/>
+                        </Shape>
+                        <String CONTENT="fathoms dentalia and 1 canoe."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

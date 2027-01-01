@@ -1,0 +1,83 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "418 SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature printed, A and E joined"
+      }
+    },
+    "1": {
+      "text": "they were used for cutting or for chipping implements. A piece of wood re-"
+    },
+    "2": {
+      "text": "sembling a bow, into which was pressed a chipped stone point (Fig. 332, c), is the"
+    },
+    "3": {
+      "text": "only object found which is suggestive of a knife-handle."
+    },
+    "4": {
+      "text": "One bar of antler about a quarter of an inch in thickness and an inch wide,"
+    },
+    "5": {
+      "text": "tapering to a narrow square end which was rubbed smooth, may have been used"
+    },
+    "6": {
+      "text": "for chipping arrow-points, plaiting baskets, or for similar purposes. According to"
+    },
+    "7": {
+      "text": "Baptiste, implements of this kind were used to rub or scrape small pieces of skin.¹"
+    },
+    "8": {
+      "text": "Some pieces of the metapodial bone of the deer, split or cut lengthwise, were"
+    },
+    "9": {
+      "text": "rubbed on all edges, and sharpened to a spatulate shape; others were rubbed on"
+    },
+    "10": {
+      "text": "the broken edges of the middle part of the bone, as would have been the case"
+    },
+    "11": {
+      "text": "had they been used for skin-scrapers.²"
+    },
+    "12": {
+      "text": "For scraping and cutting, the chipped objects shown in Fig. 352, a-c, would"
+    },
+    "13": {
+      "text": "have been useful. These are rather flat on one side, showing, besides the bulb of"
+    },
+    "14": {
+      "text": "percussion, few if any places where chips have been detached. The other side"
+    },
+    "15": {
+      "text": "is of the shape of a turtle-back, and shows much secondary chipping. The first"
+    },
+    "16": {
+      "text": "of these is made of glassy basalt, the second of chert, the third of opal. Fig. 352"
+    },
+    "17": {
+      "text": "d shows an object similar in shape to the carving-knives used until recently.³ It"
+    },
+    "18": {
+      "text": "is made of chert. Fig. 352, e-g, illustrates the typical chipped specimens suitable"
+    },
+    "19": {
+      "text": "¹ See Part III, Fig. 52."
+    },
+    "20": {
+      "text": "² Ibid., Fig. 65.",
+      "second": {
+        "24": {
+          "read": "² Ibid.,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "³ See Part IV, Figs. 125, 126."
+    }
+  }
+}

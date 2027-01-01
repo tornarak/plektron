@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-102.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-102.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-102" HPOS="1131" VPOS="1529" WIDTH="3562" HEIGHT="5252"><TextLine ID="mz_4-102_l1" HPOS="1178" VPOS="1534" WIDTH="230" HEIGHT="112" BASELINE="1183 1594 1408 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1594 1178 1638 1291 1646 1295 1646 1300 1646 1404 1612 1408 1599 1404 1538 1183 1534 1183 1594"/>
+                        </Shape>
+                        <String CONTENT="260"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l2" HPOS="1590" VPOS="1529" WIDTH="2644" HEIGHT="113" BASELINE="1594 1607 4234 1594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1594 1607 1594 1642 4229 1633 4234 1594 4221 1529 1590 1538 1594 1607"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l3" HPOS="1148" VPOS="1767" WIDTH="3545" HEIGHT="117" BASELINE="1152 1854 4693 1837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 1854 1152 1884 4689 1871 4693 1837 4680 1767 1148 1780 1152 1854"/>
+                        </Shape>
+                        <String CONTENT="at two different times, these people came as far south as Thompson River to buy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l4" HPOS="1152" VPOS="1880" WIDTH="3541" HEIGHT="117" BASELINE="1157 1962 4693 1949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1962 1157 1997 4689 1984 4693 1949 4684 1893 1178 1880 1174 1880 1170 1880 1165 1880 1165 1884 1152 1893 1157 1962"/>
+                        </Shape>
+                        <String CONTENT="food, and wintered in the neighborhood of Spences Bridge. The northern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l5" HPOS="1157" VPOS="1997" WIDTH="3536" HEIGHT="122" BASELINE="1161 2080 4693 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2080 1161 2119 4689 2106 4693 2067 4680 1997 1157 2014 1161 2080"/>
+                        </Shape>
+                        <String CONTENT="Shuswap sometimes wintered near Spences Bridge; and the Okanagon wintered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l6" HPOS="1148" VPOS="2110" WIDTH="3541" HEIGHT="126" BASELINE="1152 2201 4689 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 2201 1152 2236 4684 2227 4689 2184 4680 2123 2036 2110 2032 2110 2028 2110 1950 2132 1330 2114 1326 2114 1148 2136 1152 2201"/>
+                        </Shape>
+                        <String CONTENT="on the Lower Nicola, a few miles from its mouth; but the Walla Walla seldom"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l7" HPOS="1152" VPOS="2223" WIDTH="2159" HEIGHT="125" BASELINE="1157 2309 3311 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2309 1157 2348 3306 2344 3311 2301 3302 2244 2327 2223 2322 2223 2210 2244 1633 2227 1629 2227 1152 2249 1157 2309"/>
+                        </Shape>
+                        <String CONTENT="or never wintered among the Thompson Indians."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l8" HPOS="1352" VPOS="2335" WIDTH="3341" HEIGHT="126" BASELINE="1356 2431 4693 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 2431 1356 2461 4689 2448 4693 2418 4684 2361 4424 2335 4420 2335 4416 2335 4411 2335 4381 2361 4112 2361 4039 2335 4034 2335 4030 2335 3904 2357 3839 2335 3835 2335 3831 2335 3826 2335 3822 2335 3792 2361 3575 2361 2934 2340 2929 2340 2925 2340 2921 2340 2886 2361 2812 2340 2808 2340 2804 2340 2799 2340 2795 2340 2765 2366 1352 2366 1356 2431"/>
+                        </Shape>
+                        <String CONTENT="Indian-hemp bark was put up in bundles about two feet long and two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l9" HPOS="1144" VPOS="2470" WIDTH="3549" HEIGHT="108" BASELINE="1148 2548 4693 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2548 1148 2578 4689 2569 4693 2535 4680 2470 1144 2478 1148 2548"/>
+                        </Shape>
+                        <String CONTENT="inches in diameter, tied at both ends, and six of these bundles constituted a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l10" HPOS="1174" VPOS="2587" WIDTH="3519" HEIGHT="104" BASELINE="1174 2656 4693 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2656 1174 2691 4693 2691 4693 2656 4693 2595 1174 2587 1174 2656"/>
+                        </Shape>
+                        <String CONTENT="“package.” Dried salmon were generally sold by the “stick,” each stick num-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l11" HPOS="1148" VPOS="2699" WIDTH="3541" HEIGHT="113" BASELINE="1152 2777 4689 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 2777 1152 2812 4684 2808 4689 2769 4676 2699 1148 2708 1152 2777"/>
+                        </Shape>
+                        <String CONTENT="bering one hundred fish. Buffalo-skins were sold tanned with the hair on, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l12" HPOS="1152" VPOS="2803" WIDTH="3537" HEIGHT="122" BASELINE="1157 2894 4689 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2894 1157 2925 4684 2916 4689 2886 4680 2825 2955 2803 2951 2803 2817 2825 1243 2808 1239 2808 1235 2808 1152 2829 1157 2894"/>
+                        </Shape>
+                        <String CONTENT="without the neck or shoulder. Some of them were cut in halves. Some buffalo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l13" HPOS="1148" VPOS="2925" WIDTH="3536" HEIGHT="125" BASELINE="1152 3016 4684 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3016 1152 3046 4676 3050 4684 3003 4676 2942 2335 2925 2331 2925 2327 2925 2322 2925 2296 2946 1252 2929 1248 2929 1148 2951 1152 3016"/>
+                        </Shape>
+                        <String CONTENT="robes were painted when bought. Wild-sunflower root, as well as bitter-root,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l14" HPOS="1157" VPOS="3037" WIDTH="3527" HEIGHT="122" BASELINE="1161 3128 4684 3120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3098 1161 3128 1161 3159 4680 3154 4684 3120 4676 3059 3150 3037 3146 3037 2908 3059 1464 3042 1460 3042 1174 3063 1157 3098"/>
+                        </Shape>
+                        <String CONTENT="was sold largely to the Lower Thompsons, in whose country it did not grow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l15" HPOS="1157" VPOS="3172" WIDTH="3532" HEIGHT="99" BASELINE="1161 3241 4689 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3241 1161 3271 4684 3263 4689 3232 4680 3176 1157 3172 1161 3241"/>
+                        </Shape>
+                        <String CONTENT="Both were of about equal value. Fern and other roots eaten by the Lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l16" HPOS="1157" VPOS="3289" WIDTH="3536" HEIGHT="103" BASELINE="1161 3358 4693 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3358 1161 3392 4689 3384 4693 3349 4684 3293 1157 3289 1161 3358"/>
+                        </Shape>
+                        <String CONTENT="Thompsons were not bought by the Upper Thompsons, who did not care to eat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l17" HPOS="1152" VPOS="3410" WIDTH="3541" HEIGHT="99" BASELINE="1152 3470 4693 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3470 1152 3509 4693 3509 4693 3470 4693 3410 1152 3410 1152 3470"/>
+                        </Shape>
+                        <String CONTENT="them. Goat-hair blankets made by the Lower Thompsons seldom or never went"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l18" HPOS="1148" VPOS="3518" WIDTH="3536" HEIGHT="108" BASELINE="1152 3583 4684 3592" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3583 1148 3613 4676 3626 4684 3592 4680 3527 1152 3518 1152 3583"/>
+                        </Shape>
+                        <String CONTENT="farther east than the Lytton band. The Spences Bridge band did not like them,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l19" HPOS="1148" VPOS="3618" WIDTH="3536" HEIGHT="130" BASELINE="1152 3709 4684 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3709 1152 3748 4680 3739 4684 3696 4676 3639 3506 3618 3501 3618 3497 3618 3493 3618 3458 3639 2348 3622 2344 3622 2340 3622 2335 3622 2309 3644 1313 3626 1308 3626 1148 3648 1152 3709"/>
+                        </Shape>
+                        <String CONTENT="as they made their skins itch, and they thought they did not look as well as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l20" HPOS="1144" VPOS="3735" WIDTH="2466" HEIGHT="125" BASELINE="1148 3826 3610 3817" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3826 1148 3860 3605 3856 3610 3817 3601 3756 2392 3735 2387 3735 2383 3735 2305 3756 1200 3739 1196 3739 1191 3739 1144 3756 1148 3826"/>
+                        </Shape>
+                        <String CONTENT="skin robes and clothes in which they themselves dressed."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l21" HPOS="1356" VPOS="3873" WIDTH="3333" HEIGHT="104" BASELINE="1356 3938 4689 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 3938 1356 3977 4689 3977 4689 3938 4684 3873 1356 3873 1356 3938"/>
+                        </Shape>
+                        <String CONTENT="After the Hudson Bay Company and the Northwest Company established"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l22" HPOS="1148" VPOS="3973" WIDTH="3536" HEIGHT="121" BASELINE="1152 4055 4684 4047" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4055 1152 4094 4680 4086 4684 4047 4676 3990 1174 3973 1170 3973 1165 3973 1161 3973 1161 3977 1148 3986 1152 4055"/>
+                        </Shape>
+                        <String CONTENT="forts in different parts of the country, articles obtained from the whites by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l23" HPOS="1148" VPOS="4081" WIDTH="3536" HEIGHT="131" BASELINE="1152 4177 4684 4164" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4177 1152 4212 4680 4203 4684 4164 4676 4103 3844 4081 3839 4081 3488 4103 2370 4086 2366 4086 2361 4086 2314 4112 1148 4112 1152 4177"/>
+                        </Shape>
+                        <String CONTENT="Indians belonging to the neighborhood of these places were often resold to those"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l24" HPOS="1152" VPOS="4225" WIDTH="3537" HEIGHT="99" BASELINE="1157 4294 4689 4285" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4294 1157 4324 4684 4316 4689 4285 4680 4225 1152 4225 1157 4294"/>
+                        </Shape>
+                        <String CONTENT="Indians who lived at a greater distance from the trading-posts. At that time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l25" HPOS="1152" VPOS="4346" WIDTH="3537" HEIGHT="95" BASELINE="1152 4407 4689 4407" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4407 1152 4441 4684 4441 4689 4407 4684 4346 1152 4346 1152 4407"/>
+                        </Shape>
+                        <String CONTENT="there were no trading-posts in the country of the Lower Thompsons. I believe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l26" HPOS="1148" VPOS="4441" WIDTH="3536" HEIGHT="122" BASELINE="1152 4524 4684 4511" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4524 1152 4563 4680 4550 4684 4511 4676 4454 1187 4441 1183 4441 1178 4441 1174 4441 1148 4454 1152 4524"/>
+                        </Shape>
+                        <String CONTENT="the Northwest Company commenced to trade at Fort Kamloops about the year"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l27" HPOS="1152" VPOS="4550" WIDTH="3528" HEIGHT="130" BASELINE="1157 4641 4680 4632" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4641 1157 4680 4676 4680 4680 4632 4671 4571 3090 4550 3085 4550 2843 4576 1152 4576 1157 4641"/>
+                        </Shape>
+                        <String CONTENT="1810, and were superseded by the Hudson Bay Company in 1821. Kamloops,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l28" HPOS="1152" VPOS="4671" WIDTH="3528" HEIGHT="117" BASELINE="1152 4758 4680 4758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4758 1152 4784 4676 4788 4680 4758 4680 4697 4203 4671 4199 4671 4000 4693 3865 4671 3861 4671 3857 4671 3792 4693 3692 4671 3688 4671 3683 4671 3597 4693 3415 4671 3410 4671 3406 4671 3341 4697 2921 4697 2825 4671 2821 4671 2817 4671 2812 4671 2808 4671 2769 4697 2504 4697 2318 4671 2314 4671 1902 4693 1750 4671 1746 4671 1742 4671 1677 4693 1612 4671 1607 4671 1603 4671 1599 4671 1551 4693 1495 4671 1490 4671 1486 4671 1382 4693 1213 4671 1209 4671 1204 4671 1152 4693 1152 4758"/>
+                        </Shape>
+                        <String CONTENT="although in Shuswap territory, was the post to which the Upper Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l29" HPOS="1144" VPOS="4797" WIDTH="3536" HEIGHT="112" BASELINE="1148 4870 4680 4862" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4870 1148 4909 4676 4909 4680 4862 4667 4797 1144 4801 1148 4870"/>
+                        </Shape>
+                        <String CONTENT="Indians carried their furs. Sometimes Hudson Bay Company employees would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l30" HPOS="1139" VPOS="4909" WIDTH="3541" HEIGHT="117" BASELINE="1144 4992 4680 4979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4992 1144 5026 4676 5018 4680 4979 4671 4914 1538 4909 1534 4909 1139 4931 1144 4992"/>
+                        </Shape>
+                        <String CONTENT="come as far down as Spences Bridge, trading tobacco, ribbons, etc., for furs and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l31" HPOS="1148" VPOS="5044" WIDTH="3532" HEIGHT="108" BASELINE="1148 5104 4680 5104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5104 1148 5135 4676 5152 4680 5104 4680 5044 1148 5044 1148 5104"/>
+                        </Shape>
+                        <String CONTENT="dried salmon. In later years, the Lower Thompsons did most of their trading"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l32" HPOS="1139" VPOS="5130" WIDTH="3537" HEIGHT="126" BASELINE="1144 5217 4676 5208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5217 1144 5256 4671 5247 4676 5208 4667 5152 2908 5130 2903 5130 2899 5130 2847 5152 1230 5135 1226 5135 1222 5135 1139 5156 1144 5217"/>
+                        </Shape>
+                        <String CONTENT="with the Hudson Bay Company post at Yale, which was near the borders of their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l33" HPOS="1139" VPOS="5256" WIDTH="3528" HEIGHT="121" BASELINE="1144 5338 4667 5330" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5338 1144 5373 4658 5377 4667 5330 4658 5273 1607 5256 1603 5256 1139 5278 1144 5338"/>
+                        </Shape>
+                        <String CONTENT="country. At the present day the whites have many stores in the Thompson country,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l34" HPOS="1139" VPOS="5373" WIDTH="3532" HEIGHT="117" BASELINE="1144 5460 4671 5451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5460 1144 5490 4667 5481 4671 5451 4663 5390 1217 5373 1213 5373 1209 5373 1139 5395 1144 5460"/>
+                        </Shape>
+                        <String CONTENT="where, at a moderate price, the Indians can obtain almost anything they desire."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l35" HPOS="1144" VPOS="5503" WIDTH="3536" HEIGHT="100" BASELINE="1148 5572 4680 5564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5572 1148 5603 4680 5594 4680 5564 4671 5503 1144 5503 1148 5572"/>
+                        </Shape>
+                        <String CONTENT="Many of the older Indians, however, claim that the clothing now sold to them lasts"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l36" HPOS="1135" VPOS="5594" WIDTH="3541" HEIGHT="134" BASELINE="1139 5689 4676 5676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 5689 1139 5728 4671 5715 4676 5676 4671 5620 4598 5594 4593 5594 4589 5594 4585 5594 4541 5616 4463 5594 4459 5594 4455 5594 4450 5594 4407 5616 4281 5594 4277 5594 4082 5616 3826 5594 3822 5594 3818 5594 3813 5594 3783 5620 3488 5620 3380 5598 3376 5598 3371 5598 3311 5620 3029 5598 3025 5598 3020 5598 3016 5598 2986 5624 2791 5624 2704 5598 2700 5598 2695 5598 2691 5598 2639 5620 2318 5598 2314 5598 2309 5598 2236 5624 1646 5603 1642 5603 1434 5624 1321 5603 1317 5603 1135 5629 1139 5689"/>
+                        </Shape>
+                        <String CONTENT="no time, and that they would willingly pay double the money, if they could obtain"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l37" HPOS="1135" VPOS="5720" WIDTH="3385" HEIGHT="121" BASELINE="1139 5806 4520 5798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 5806 1139 5841 4515 5832 4520 5798 4511 5737 1183 5720 1178 5720 1174 5720 1135 5737 1139 5806"/>
+                        </Shape>
+                        <String CONTENT="the same quality as was formerly sold to them by the Hudson Bay Company."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l38" HPOS="1339" VPOS="5828" WIDTH="3337" HEIGHT="130" BASELINE="1343 5928 4676 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5928 1343 5958 4676 5941 4676 5910 4667 5850 3839 5828 3835 5828 3831 5828 3826 5828 3787 5850 3007 5832 3003 5832 2882 5858 1339 5858 1343 5928"/>
+                        </Shape>
+                        <String CONTENT="I give below the principal commodities of trade, with lists of articles for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l39" HPOS="1131" VPOS="5954" WIDTH="1850" HEIGHT="143" BASELINE="1135 6045 2981 6036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6045 1135 6075 1282 6097 1287 6097 2981 6071 2981 6036 2973 5975 2357 5954 2353 5954 1131 5980 1135 6045"/>
+                        </Shape>
+                        <String CONTENT="any one of which they may be exchanged."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l41" HPOS="1131" VPOS="6170" WIDTH="975" HEIGHT="113" BASELINE="1135 6253 2106 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6253 1135 6283 2101 6279 2106 6244 2097 6188 1157 6170 1152 6170 1148 6170 1144 6170 1144 6175 1131 6183 1135 6253"/>
+                        </Shape>
+                        <String CONTENT="For 1/2 stick dried salmon:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l40" HPOS="2925" VPOS="6162" WIDTH="958" HEIGHT="121" BASELINE="2929 6248 3883 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2929 6248 2929 6283 3878 6279 3883 6240 3874 6183 3402 6162 3397 6162 3393 6162 3389 6162 3358 6183 2951 6166 2947 6166 2942 6166 2938 6166 2938 6170 2925 6179 2929 6248"/>
+                        </Shape>
+                        <String CONTENT="For 1 stick dried salmon:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l43" HPOS="1295" VPOS="6283" WIDTH="499" HEIGHT="95" BASELINE="1300 6339 1794 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 6339 1295 6370 1785 6378 1794 6348 1789 6292 1300 6283 1300 6339"/>
+                        </Shape>
+                        <String CONTENT="1 woven bag."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l42" HPOS="3094" VPOS="6279" WIDTH="1573" HEIGHT="104" BASELINE="3098 6344 4667 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4654 6305 4641 6279 3094 6283 3098 6344 3098 6383 4667 6383 4667 6335 4663 6331 4654 6305"/>
+                        </Shape>
+                        <String CONTENT="1 painted buffalo-skin bag trimmed with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l44" HPOS="1300" VPOS="6387" WIDTH="1530" HEIGHT="100" BASELINE="1300 6443 2830 6443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 6443 1300 6487 2830 6487 2830 6443 2830 6387 1300 6387 1300 6443"/>
+                        </Shape>
+                        <String CONTENT="1 red or yellow stone pipe (catlinite stone)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l45" HPOS="3237" VPOS="6387" WIDTH="277" HEIGHT="87" BASELINE="3237 6443 3514 6443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3237 6443 3237 6474 3514 6474 3514 6443 3514 6387 3237 6387 3237 6443"/>
+                        </Shape>
+                        <String CONTENT="fringe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l46" HPOS="1295" VPOS="6478" WIDTH="473" HEIGHT="104" BASELINE="1300 6543 1768 6534" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 6543 1300 6582 1763 6573 1768 6534 1755 6478 1295 6482 1300 6543"/>
+                        </Shape>
+                        <String CONTENT="1 tomahawk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l47" HPOS="3094" VPOS="6478" WIDTH="1161" HEIGHT="100" BASELINE="3094 6539 4255 6539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3094 6539 3094 6578 4255 6578 4255 6539 4255 6478 3094 6478 3094 6539"/>
+                        </Shape>
+                        <String CONTENT="1 fathom Hudson Bay red cloth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l49" HPOS="1295" VPOS="6582" WIDTH="382" HEIGHT="95" BASELINE="1295 6638 1677 6638" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 6638 1295 6677 1677 6677 1677 6638 1677 6582 1295 6582 1295 6638"/>
+                        </Shape>
+                        <String CONTENT="1 hatchet."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l48" HPOS="3090" VPOS="6573" WIDTH="1139" HEIGHT="104" BASELINE="3094 6638 4229 6630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3094 6638 3094 6677 4229 6673 4229 6630 4216 6573 3090 6578 3094 6638"/>
+                        </Shape>
+                        <String CONTENT="1 fathom Hudson Bay tobacco."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-102_l50" HPOS="1295" VPOS="6686" WIDTH="278" HEIGHT="95" BASELINE="1295 6742 1573 6742" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 6742 1295 6781 1573 6781 1573 6742 1573 6686 1295 6686 1295 6742"/>
+                        </Shape>
+                        <String CONTENT="1 pipe."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

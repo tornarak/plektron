@@ -1,0 +1,145 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "26"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "I."
+    },
+    "3": {
+      "text": "The Bella Coola are a small tribe inhabiting the coasts of Dean Inlet"
+    },
+    "4": {
+      "text": "and Bentinck Arm, two long and narrow fiords situated in about latitude"
+    },
+    "5": {
+      "text": "52° north, in British Columbia. Their habitat extends along Bella Coola"
+    },
+    "6": {
+      "text": "River, which empties into North Bentinck Arm. The name “Bella Coola”"
+    },
+    "7": {
+      "text": "is a corruption of the word “Bîlxula,” by which name the tribe is known",
+      "native": "Bîlxula",
+      "resolved": "î = i+U+0302",
+      "second": {
+        "46": {
+          "read": "“Bîlxula,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "to the Kwakiutl. There is no term in their own language embracing all the"
+    },
+    "9": {
+      "text": "tribes speaking the Bella Coola language. It seems that at a former time"
+    },
+    "10": {
+      "text": "the tribe was quite populous; but, owing to various epidemics and the"
+    },
+    "11": {
+      "text": "introduction of other diseases, its numbers have dwindled down, so that"
+    },
+    "12": {
+      "text": "at the present time it has been reduced to only a few hundred souls. The"
+    },
+    "13": {
+      "text": "language spoken by the tribe belongs to the Salishan family, more par-"
+    },
+    "14": {
+      "text": "ticularly to the group of dialects spoken along the coasts of Oregon, Wash-"
+    },
+    "15": {
+      "text": "ington, and British Columbia. The great similarity between the Bella Coola"
+    },
+    "16": {
+      "text": "and the other Coast-Salishan dialects leads me to assume that at one time"
+    },
+    "17": {
+      "text": "the tribes speaking these dialects inhabited contiguous areas. At the pres-"
+    },
+    "18": {
+      "text": "ent time the Bella Coola are separated from other tribes speaking Salishan"
+    },
+    "19": {
+      "text": "languages by a considerable stretch of country, which is inhabited by tribes"
+    },
+    "20": {
+      "text": "of Athapascan and Kwakiutl lineage. Vocabulary and grammar have been"
+    },
+    "21": {
+      "text": "highly modified, particularly by an extensive elision of vowels. The rela-"
+    },
+    "22": {
+      "text": "tion of their language to the other dialects of the Coast Salish is similar to"
+    },
+    "23": {
+      "text": "that of the Tillamook, another language belonging to the Salishan family,"
+    },
+    "24": {
+      "text": "which is spoken on the coast of Oregon, in an area separated from the rest"
+    },
+    "25": {
+      "text": "of the Salishan territory by the district inhabited by the Chinook."
+    },
+    "26": {
+      "text": "Physically the Bella Coola bear evidence of long-continued contact with"
+    },
+    "27": {
+      "text": "the northern Coast tribes, and also with the Athapascan tribes of the interior.",
+      "note": "small ink specks after 'northern' and 'Coast'; the draft keyed the speck after 'northern' as a full stop",
+      "class": "artifact",
+      "second": {
+        "10": {
+          "read": "northern",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "Evidently intermarriages have been quite frequent, so much so that their"
+    },
+    "29": {
+      "text": "present physical appearance differs considerably from that of the southern"
+    },
+    "30": {
+      "text": "Salishan tribes, of whom they form a branch. The same is true in regard"
+    },
+    "31": {
+      "text": "to their customs and beliefs, which differ fundamentally from those of the"
+    },
+    "32": {
+      "text": "southern Salishan tribes."
+    },
+    "33": {
+      "text": "In the present paper I shall describe the mythology of the Bella Coola,"
+    },
+    "34": {
+      "text": "and discuss its development."
+    },
+    "35": {
+      "text": "II."
+    },
+    "36": {
+      "text": "Our previous knowledge of the mythology of this tribe is based on"
+    },
+    "37": {
+      "text": "studies made by Adrian Jacobsen, Fillip Jacobsen, Goeken, and the writer."
+    },
+    "38": {
+      "text": "In 1886 I published a few brief notes on their traditions.¹ Goeken pub-"
+    },
+    "39": {
+      "text": "¹ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1886, p. 206.",
+      "resolved": "ü = u+U+0308"
+    }
+  }
+}

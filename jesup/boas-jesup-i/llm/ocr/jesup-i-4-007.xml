@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-007.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-007.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-007" HPOS="814" VPOS="1512" WIDTH="3563" HEIGHT="5087"><TextLine ID="mz_4-007_l1" HPOS="2084" VPOS="1512" WIDTH="997" HEIGHT="139" BASELINE="2088 1607 3081 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3042 1516 2595 1512 2561 1512 2517 1512 2474 1512 2431 1512 2387 1512 2344 1512 2301 1512 2257 1512 2214 1512 2171 1512 2127 1512 2084 1538 2088 1607 2088 1633 3055 1651 3059 1651 3064 1651 3068 1651 3068 1646 3072 1646 3081 1633 3081 1599 3072 1555 3042 1516"/>
+                        </Shape>
+                        <String CONTENT="EDITOR’S NOTE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l2" HPOS="1027" VPOS="1815" WIDTH="3341" HEIGHT="108" BASELINE="1027 1889 4368 1889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4364 1850 4320 1850 4277 1845 4234 1845 4190 1841 4147 1841 4104 1837 4060 1837 4017 1832 3974 1832 3930 1828 3887 1828 3844 1824 3800 1824 3783 1819 1027 1815 1027 1889 1027 1923 4368 1923 4368 1889 4368 1850 4364 1850"/>
+                        </Shape>
+                        <String CONTENT="The following description of the Thompson Indians is based on two manu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l3" HPOS="814" VPOS="1915" WIDTH="3554" HEIGHT="125" BASELINE="819 2010 4368 2001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 2010 819 2040 4364 2032 4368 2001 4359 1941 4008 1915 4004 1915 3805 1936 3709 1915 3705 1915 3701 1915 3696 1915 3605 1936 3467 1915 3462 1915 3306 1936 3107 1915 3103 1915 2994 1936 2934 1915 2929 1915 2925 1915 2921 1915 2916 1915 2886 1936 1486 1919 1482 1919 1126 1941 953 1919 949 1919 814 1945 819 2010"/>
+                        </Shape>
+                        <String CONTENT="scripts prepared by Mr. James Teit, — the one a description of the Upper Thomp-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l4" HPOS="823" VPOS="2032" WIDTH="3541" HEIGHT="126" BASELINE="827 2123 4364 2114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2123 827 2158 4359 2149 4364 2114 4355 2058 3891 2032 3887 2032 3883 2032 3878 2032 3848 2058 3631 2058 3579 2032 3575 2032 3571 2032 3566 2032 3484 2054 3432 2032 3428 2032 3423 2032 3419 2032 3376 2054 3324 2032 3319 2032 3315 2032 3142 2054 3081 2032 3077 2032 3072 2032 3068 2032 3025 2054 2973 2032 2968 2032 2964 2032 2830 2054 2769 2032 2765 2032 2760 2032 2587 2058 2465 2036 2461 2036 2357 2058 2249 2036 2244 2036 1833 2058 1763 2036 1759 2036 1755 2036 1750 2036 1707 2058 1499 2036 1495 2036 1347 2058 1014 2036 1009 2036 823 2062 827 2123"/>
+                        </Shape>
+                        <String CONTENT="son Indians, written in 1895; the other a description of the Lower Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l5" HPOS="827" VPOS="2158" WIDTH="3537" HEIGHT="112" BASELINE="832 2227 4364 2236" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 2227 827 2262 4355 2270 4364 2236 4359 2175 832 2158 832 2227"/>
+                        </Shape>
+                        <String CONTENT="Indians, written in 1897 as a result of work done by Mr. Teit for the Jesup North"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l6" HPOS="823" VPOS="2288" WIDTH="3536" HEIGHT="99" BASELINE="827 2357 4359 2348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2357 827 2387 4355 2379 4359 2348 4351 2288 823 2288 827 2357"/>
+                        </Shape>
+                        <String CONTENT="Pacific Expedition. To these manuscripts have been added notes furnished by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l7" HPOS="832" VPOS="2396" WIDTH="3536" HEIGHT="113" BASELINE="832 2470 4368 2470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 2470 832 2509 4364 2509 4368 2470 4364 2409 832 2396 832 2470"/>
+                        </Shape>
+                        <String CONTENT="Mr. Teit, explaining the uses, and methods of manufacture, of specimens which he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l8" HPOS="823" VPOS="2500" WIDTH="3536" HEIGHT="121" BASELINE="823 2582 4359 2582" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 2582 823 2621 4355 2621 4359 2582 4359 2526 4303 2500 4299 2500 4294 2500 4290 2500 4212 2522 3584 2500 3579 2500 3575 2500 3497 2522 3384 2500 3380 2500 3376 2500 3285 2522 3220 2500 3215 2500 3211 2500 3207 2500 3202 2500 3172 2526 2903 2526 2843 2500 2838 2500 2834 2500 2626 2522 2470 2500 2465 2500 2335 2522 2184 2500 2179 2500 1976 2522 1815 2500 1811 2500 1499 2522 1443 2500 1438 2500 1434 2500 1330 2522 1187 2500 1183 2500 1040 2522 931 2500 927 2500 823 2522 823 2582"/>
+                        </Shape>
+                        <String CONTENT="collected for the expedition. Other information was furnished by him in reply"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l9" HPOS="827" VPOS="2643" WIDTH="3541" HEIGHT="95" BASELINE="827 2704 4368 2704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2704 827 2738 4368 2738 4368 2704 4368 2643 827 2643 827 2704"/>
+                        </Shape>
+                        <String CONTENT="to inquiries of the writer concerning questions that seemed of interest. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l10" HPOS="827" VPOS="2760" WIDTH="3545" HEIGHT="95" BASELINE="827 2821 4372 2821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2821 827 2855 4372 2855 4372 2821 4372 2760 827 2760 827 2821"/>
+                        </Shape>
+                        <String CONTENT="detailed descriptions of methods of weaving, and the patterns for costumes, are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l11" HPOS="827" VPOS="2860" WIDTH="3545" HEIGHT="112" BASELINE="827 2933 4372 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2933 827 2972 4372 2972 4372 2933 4372 2877 827 2860 827 2933"/>
+                        </Shape>
+                        <String CONTENT="based on examination of specimens in the Museum. The chapter on art and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l12" HPOS="823" VPOS="2968" WIDTH="3549" HEIGHT="117" BASELINE="827 3050 4372 3042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 3050 827 3085 4368 3076 4372 3042 4364 2968 1027 2968 1022 2968 823 2990 827 3050"/>
+                        </Shape>
+                        <String CONTENT="conclusion were written by the editor. The former is the result of his study of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l13" HPOS="823" VPOS="3102" WIDTH="3549" HEIGHT="109" BASELINE="827 3172 4372 3163" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 3172 827 3211 4368 3202 4372 3163 4359 3102 823 3107 827 3172"/>
+                        </Shape>
+                        <String CONTENT="specimens and photographs, and of personal inquiries conducted with the assist-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l14" HPOS="827" VPOS="3198" WIDTH="776" HEIGHT="121" BASELINE="827 3289 1603 3289" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 3289 827 3319 1603 3319 1603 3289 1603 3224 1135 3198 1131 3198 827 3219 827 3289"/>
+                        </Shape>
+                        <String CONTENT="ance of Mr. Teit."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l15" HPOS="1031" VPOS="3315" WIDTH="3337" HEIGHT="121" BASELINE="1031 3401 4368 3401" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1031 3401 1031 3431 4359 3436 4368 3401 4364 3340 4182 3315 4000 3315 3995 3315 3991 3315 3987 3315 3956 3340 3627 3340 3597 3315 3592 3315 3588 3315 3584 3315 3454 3336 3376 3315 3371 3315 3367 3315 3363 3315 3298 3336 3272 3315 3267 3315 3263 3315 3259 3315 3254 3315 3176 3340 2812 3340 2778 3315 2773 3315 2769 3315 2765 3315 2760 3315 2704 3336 2630 3315 2626 3315 2621 3315 2617 3315 2556 3336 2496 3315 2491 3315 2487 3315 2327 3336 1031 3328 1031 3401"/>
+                        </Shape>
+                        <String CONTENT="Mr. Teit is fully conversant with the language of the Thompson Indians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l16" HPOS="827" VPOS="3457" WIDTH="3537" HEIGHT="100" BASELINE="827 3518 4364 3518" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 3518 827 3557 4359 3557 4364 3518 4359 3457 827 3457 827 3518"/>
+                        </Shape>
+                        <String CONTENT="and, owing to his patient research and intimate acquaintance with the Indians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l17" HPOS="819" VPOS="3548" WIDTH="3549" HEIGHT="122" BASELINE="823 3635 4368 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 3635 823 3670 4364 3661 4368 3626 4359 3548 871 3548 866 3548 862 3548 819 3566 823 3635"/>
+                        </Shape>
+                        <String CONTENT="the information contained in the following pages is remarkably full. Physical"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l18" HPOS="823" VPOS="3661" WIDTH="3549" HEIGHT="152" BASELINE="827 3756 4372 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 3756 827 3813 1022 3791 1898 3808 1902 3808 2119 3787 2743 3804 2747 3804 4368 3778 4372 3743 4364 3683 3189 3661 3185 3661 3181 3661 3103 3683 2071 3665 2067 3665 2062 3665 1993 3687 875 3670 871 3670 866 3670 823 3687 827 3756"/>
+                        </Shape>
+                        <String CONTENT="characteristics, language, and the mythology and traditions of the people, are not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l19" HPOS="827" VPOS="3800" WIDTH="3541" HEIGHT="99" BASELINE="832 3865 4368 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 3865 832 3899 4364 3891 4368 3856 4359 3800 827 3800 832 3865"/>
+                        </Shape>
+                        <String CONTENT="included in the present description. The traditions of the Upper Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l20" HPOS="827" VPOS="3891" WIDTH="3541" HEIGHT="134" BASELINE="832 3982 4368 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 3982 832 4025 4364 4012 4368 3969 4359 3912 3194 3891 3189 3891 3020 3917 827 3917 832 3982"/>
+                        </Shape>
+                        <String CONTENT="Indians, collected by Mr. James Teit, have been published by the American Folk-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l21" HPOS="832" VPOS="4034" WIDTH="615" HEIGHT="104" BASELINE="832 4103 1447 4103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 4103 832 4138 1447 4138 1447 4103 1447 4038 832 4034 832 4103"/>
+                        </Shape>
+                        <String CONTENT="Lore Society."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l22" HPOS="1031" VPOS="4125" WIDTH="3337" HEIGHT="126" BASELINE="1035 4220 4368 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1035 4220 1035 4251 4364 4242 4368 4212 4364 4151 4290 4125 4286 4125 4281 4125 4169 4147 4078 4125 4073 4125 4069 4125 3939 4151 3068 4151 3033 4125 3029 4125 3025 4125 3020 4125 2634 4151 2578 4129 2574 4129 2569 4129 2565 4129 2500 4151 2301 4129 2296 4129 2192 4155 1945 4155 1915 4129 1911 4129 1906 4129 1902 4129 1898 4129 1837 4151 1733 4129 1729 4129 1724 4129 1659 4151 1499 4129 1495 4129 1031 4142 1035 4220"/>
+                        </Shape>
+                        <String CONTENT="The drawings for the text illustrations in this paper were prepared by Mr."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l23" HPOS="836" VPOS="4246" WIDTH="3532" HEIGHT="122" BASELINE="836 4333 4368 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 4333 836 4368 4368 4368 4368 4333 4368 4268 4294 4246 4290 4246 4286 4246 4156 4268 4065 4246 4060 4246 4056 4246 4052 4246 3991 4268 3848 4246 3844 4246 3731 4268 3614 4246 3610 4246 3605 4246 3527 4272 3133 4272 3103 4246 3098 4246 3094 4246 3090 4246 3085 4246 3007 4268 2808 4246 2804 4246 2799 4246 2739 4268 2652 4246 2647 4246 2643 4246 2639 4246 2591 4272 1993 4272 1954 4246 1950 4246 1945 4246 1941 4246 1937 4246 1872 4268 1724 4246 1720 4246 1590 4268 1382 4246 1378 4246 836 4259 836 4333"/>
+                        </Shape>
+                        <String CONTENT="Rudolf Weber. The plates are reproductions of photographs taken by Mr."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l24" HPOS="827" VPOS="4363" WIDTH="3550" HEIGHT="122" BASELINE="832 4454 4377 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 4454 832 4485 4372 4472 4377 4441 4368 4376 853 4363 849 4363 845 4363 840 4363 840 4368 827 4376 832 4454"/>
+                        </Shape>
+                        <String CONTENT="Harlan I. Smith. I am indebted to Prof. N. L. Britton for identification of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l25" HPOS="823" VPOS="4489" WIDTH="3549" HEIGHT="130" BASELINE="827 4576 4372 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 4576 827 4619 4368 4589 4372 4558 4359 4489 823 4502 827 4576"/>
+                        </Shape>
+                        <String CONTENT="plants referred to. I have to thank Miss H. A. Andrews and Miss M. L. Taylor"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l26" HPOS="823" VPOS="4602" WIDTH="2592" HEIGHT="121" BASELINE="827 4684 3415 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 4684 827 4723 3410 4714 3415 4675 3406 4619 853 4602 849 4602 845 4602 840 4602 823 4615 827 4684"/>
+                        </Shape>
+                        <String CONTENT="for valuable help in preparing the manuscript for the press."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l27" HPOS="1027" VPOS="4719" WIDTH="3350" HEIGHT="117" BASELINE="1031 4801 4377 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1031 4801 1031 4836 4372 4827 4377 4792 4364 4719 1027 4732 1031 4801"/>
+                        </Shape>
+                        <String CONTENT="Following are the more important publications bearing on the ethnology of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l28" HPOS="819" VPOS="4818" WIDTH="3532" HEIGHT="135" BASELINE="823 4918 4351 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 4918 823 4953 4346 4940 4351 4905 4333 4818 4281 4840 3280 4823 3276 4823 3163 4844 2019 4827 2015 4827 2010 4827 1932 4853 819 4853 823 4918"/>
+                        </Shape>
+                        <String CONTENT="the Thompson Indians: “Notes on the Shuswap People of British Columbia,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l29" HPOS="823" VPOS="4940" WIDTH="3541" HEIGHT="134" BASELINE="827 5039 4364 5026" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 5039 827 5074 4359 5065 4364 5026 4355 4966 4004 4940 4000 4940 3813 4961 3766 4940 3761 4940 3757 4940 3631 4961 3571 4940 3566 4940 3562 4940 3432 4961 3337 4940 3332 4940 3328 4940 3324 4940 3319 4940 3293 4961 3263 4940 3259 4940 3254 4940 3250 4940 3246 4940 3172 4966 2760 4944 2756 4944 2617 4966 2535 4944 2530 4944 2526 4944 2387 4966 2318 4944 2314 4944 2309 4944 2088 4966 2010 4944 2006 4944 2002 4944 1876 4970 1356 4948 1352 4948 1347 4948 1343 4948 1313 4974 1113 4974 1005 4948 1001 4948 996 4948 927 4970 853 4948 849 4948 845 4948 840 4948 836 4948 836 4953 823 4961 827 5039"/>
+                        </Shape>
+                        <String CONTENT="by George M. Dawson (Transactions Royal Society of Canada, 1891, Sect. II,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l30" HPOS="827" VPOS="5052" WIDTH="3545" HEIGHT="152" BASELINE="832 5169 1841 5148 4372 5139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 5169 832 5204 4368 5169 4372 5139 4364 5065 3939 5052 3935 5052 3930 5052 3926 5052 3896 5078 3523 5078 3480 5057 3475 5057 3471 5057 3467 5057 3389 5078 3267 5057 3263 5057 3259 5057 3168 5078 3124 5057 3120 5057 3116 5057 2804 5083 2691 5061 2686 5061 2513 5083 2405 5061 2400 5061 2396 5061 2392 5061 2361 5083 2127 5065 2123 5065 1941 5087 1716 5065 1711 5065 1707 5065 1703 5065 1672 5087 1607 5065 1603 5065 1599 5065 827 5096 832 5169"/>
+                        </Shape>
+                        <String CONTENT="pp. 3-44); “Sixth Report of the Committee on the North-western Tribes of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l31" HPOS="827" VPOS="5178" WIDTH="3545" HEIGHT="126" BASELINE="832 5269 4372 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 5269 832 5304 4368 5291 4372 5256 4364 5195 2010 5178 2006 5178 2002 5178 1906 5200 866 5182 862 5182 858 5182 853 5182 827 5195 832 5269"/>
+                        </Shape>
+                        <String CONTENT="Canada,” containing the “Second General Report on the Indians of British Co-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l32" HPOS="819" VPOS="5282" WIDTH="3553" HEIGHT="143" BASELINE="823 5390 4372 5369" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 5390 823 5425 4368 5403 4372 5369 4364 5308 3792 5282 3787 5282 3584 5308 3449 5286 3445 5286 3315 5308 3272 5286 3267 5286 3263 5286 3259 5286 3207 5308 3163 5286 3159 5286 3155 5286 3150 5286 3146 5286 3116 5308 2934 5291 2929 5291 2925 5291 2921 5291 2895 5312 2834 5291 2830 5291 2825 5291 2496 5312 2348 5291 2344 5291 2179 5317 1668 5295 1664 5295 1525 5321 1447 5299 1443 5299 1438 5299 819 5317 823 5390"/>
+                        </Shape>
+                        <String CONTENT="lumbia,” by Franz Boas (Report of the British Association for the Advancement"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l33" HPOS="823" VPOS="5403" WIDTH="3549" HEIGHT="135" BASELINE="827 5507 4372 5490" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 5507 827 5538 4368 5520 4372 5490 4368 5429 4294 5403 4290 5403 4286 5403 4281 5403 4195 5425 3922 5403 3917 5403 3913 5403 3909 5403 3874 5429 3631 5429 3545 5403 3540 5403 3536 5403 3532 5403 3454 5429 3020 5408 3016 5408 2752 5429 2634 5408 2630 5408 2500 5434 1997 5412 1993 5412 1880 5434 1807 5412 1802 5412 1798 5412 1655 5438 905 5416 901 5416 897 5416 823 5442 827 5507"/>
+                        </Shape>
+                        <String CONTENT="of Science, 1890, pp. 632-647); “Tenth Report of the Committee on the North-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l34" HPOS="827" VPOS="5520" WIDTH="3545" HEIGHT="130" BASELINE="832 5620 4372 5607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 5620 832 5650 4368 5637 4372 5607 4359 5529 3263 5542 3194 5520 3189 5520 3185 5520 3181 5520 3176 5520 3137 5546 2908 5525 2903 5525 2713 5546 2669 5525 2665 5525 2660 5525 2513 5546 2366 5525 2361 5525 2110 5546 2032 5525 2028 5525 2023 5525 2019 5525 2015 5525 1989 5546 1711 5529 1707 5529 1703 5529 1698 5529 1668 5555 1425 5555 1226 5529 1222 5529 1217 5529 1213 5529 1183 5555 827 5555 832 5620"/>
+                        </Shape>
+                        <String CONTENT="western Tribes of Canada,” containing the “Fifth Report on the Indians of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l35" HPOS="832" VPOS="5633" WIDTH="3540" HEIGHT="152" BASELINE="836 5737 4372 5724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 5737 836 5767 3133 5785 3137 5785 3454 5780 3458 5780 3462 5780 3493 5759 4368 5759 4372 5724 4368 5663 4264 5633 4260 5633 4255 5633 4251 5633 4247 5633 4208 5659 4169 5633 4164 5633 4160 5633 4156 5633 4151 5633 4147 5633 4108 5663 3922 5663 3787 5633 3783 5633 3779 5633 3774 5633 3744 5659 3601 5633 3597 5633 3441 5659 3350 5633 3345 5633 3341 5633 3181 5668 2643 5668 2604 5637 2600 5637 2595 5637 2405 5637 2400 5637 2396 5637 2392 5637 2357 5663 2184 5637 2179 5637 1980 5668 1893 5642 1889 5642 1885 5642 1733 5663 1620 5642 1616 5642 1612 5642 1607 5642 1573 5668 1534 5642 1529 5642 1525 5642 1521 5642 1378 5668 1321 5642 1317 5642 1187 5642 1183 5642 1178 5642 1174 5642 1144 5668 1109 5642 1105 5642 1100 5642 1096 5642 832 5659 836 5737"/>
+                        </Shape>
+                        <String CONTENT="British Columbia,” by Franz Boas (Ibid., 1895, pp. 522, ff.); “Traditions of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l36" HPOS="832" VPOS="5754" WIDTH="3536" HEIGHT="130" BASELINE="836 5854 4368 5837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 5854 836 5884 4368 5867 4368 5837 4359 5776 3896 5754 3891 5754 832 5780 836 5854"/>
+                        </Shape>
+                        <String CONTENT="Thompson River Indians of British Columbia,” collected and annotated by James"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l37" HPOS="832" VPOS="5880" WIDTH="3532" HEIGHT="126" BASELINE="836 5975 4364 5954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 5975 836 6006 4359 5988 4364 5954 4351 5880 832 5893 836 5975"/>
+                        </Shape>
+                        <String CONTENT="Teit, with introduction by Franz Boas, Boston and New York, 1898 (Memoirs of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l38" HPOS="819" VPOS="5997" WIDTH="3536" HEIGHT="121" BASELINE="823 6084 4355 6071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 6084 823 6118 4351 6110 4355 6071 4346 6010 875 5997 871 5997 866 5997 819 6014 823 6084"/>
+                        </Shape>
+                        <String CONTENT="the American Folk-Lore Society, Vol. VI), “Report on the Ethnological Survey"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l39" HPOS="819" VPOS="6105" WIDTH="3514" HEIGHT="135" BASELINE="823 6205 4333 6192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 6205 823 6240 4333 6227 4333 6192 4325 6105 3163 6105 3159 6105 3155 6105 3094 6127 2032 6110 2028 6110 1906 6131 910 6114 905 6114 901 6114 819 6136 823 6205"/>
+                        </Shape>
+                        <String CONTENT="of Canada,” 1899, containing “Studies of the Indians of British Columbia,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l40" HPOS="823" VPOS="6235" WIDTH="433" HEIGHT="135" BASELINE="827 6331 1256 6318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 6331 827 6370 1252 6352 1256 6318 1248 6257 1113 6235 1109 6235 1105 6235 1100 6235 1100 6240 1096 6240 1083 6257 866 6244 862 6244 858 6244 853 6244 823 6257 827 6331"/>
+                        </Shape>
+                        <String CONTENT="pp. 4-88."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l41" HPOS="979" VPOS="6396" WIDTH="1018" HEIGHT="117" BASELINE="983 6482 1997 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="983 6482 983 6513 1997 6504 1997 6469 1989 6413 1321 6396 1317 6396 1161 6417 1001 6400 996 6400 992 6400 988 6400 988 6404 983 6404 979 6404 983 6482"/>
+                        </Shape>
+                        <String CONTENT="New York, February, 1900."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l42" HPOS="3558" VPOS="6400" WIDTH="628" HEIGHT="108" BASELINE="3558 6469 4186 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3558 6469 3558 6508 4186 6508 4186 6469 4186 6400 3558 6400 3558 6469"/>
+                        </Shape>
+                        <String CONTENT="FRANZ BOAS"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-007_l43" HPOS="2470" VPOS="6478" WIDTH="247" HEIGHT="121" BASELINE="2474 6565 2717 6556" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2474 6565 2474 6599 2717 6595 2717 6556 2704 6478 2470 6482 2474 6565"/>
+                        </Shape>
+                        <String CONTENT="[165]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

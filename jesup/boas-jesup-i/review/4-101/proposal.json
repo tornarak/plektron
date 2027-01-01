@@ -1,0 +1,173 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "259"
+    },
+    "2": {
+      "text": "manufacture, elk-skin, dried venison; also Indian-hemp bark, wild sunflower, and"
+    },
+    "3": {
+      "text": "bitter-root, which grew in abundance only in their country. They received in"
+    },
+    "4": {
+      "text": "exchange dried salmon caught in Fraser River, canoes, dried huckleberries,"
+    },
+    "5": {
+      "text": "cedar-root baskets, and sometimes steatite for making pipes. The cedar-root"
+    },
+    "6": {
+      "text": "baskets were often resold. When the Spences Bridge band bought canoes"
+    },
+    "7": {
+      "text": "from the Lytton band, they generally hired a couple of the latter Indians to"
+    },
+    "8": {
+      "text": "bring them up the swift waters of Thompson Cañon to their country. This",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "64": {
+          "read": "Cañon",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "was done by paddling, poling, and towing. These men were paid in buckskins."
+    },
+    "10": {
+      "text": "The Lytton band traded also with the Lower Thompsons. They gave buck-"
+    },
+    "11": {
+      "text": "skins, dentalia, tobacco, big-horn sheep spoons, buffalo-skin bags, bark-twine"
+    },
+    "12": {
+      "text": "bags, pipes, mats, dried roots (such as Peucedanum macrocarpum Nutt., and"
+    },
+    "13": {
+      "text": "Lewisia rediviva Pursh.), berries (especially service-berries, soap-berries, and wild"
+    },
+    "14": {
+      "text": "currants), bark for making thread and string, and red ochre, in exchange for"
+    },
+    "15": {
+      "text": "canoes, dried salmon, smoked salmon-heads, salmon-grease, cedar-bark, wood of"
+    },
+    "16": {
+      "text": "different varieties for making pipe-stems, siskelp-wood for making bows, skins of"
+    },
+    "17": {
+      "text": "black-tailed deer for making moccasins, hazel-nuts, dried huckleberries, vegetable"
+    },
+    "18": {
+      "text": "paint (white and red, the latter made of a fungus growing on hemlock-trees),"
+    },
+    "19": {
+      "text": "woven goat-hair blankets, and baskets. Recently the Upper Thompsons also in-"
+    },
+    "20": {
+      "text": "troduced horses and tomahawks. The Lower Thompsons sold to the Coast"
+    },
+    "21": {
+      "text": "tribes dried goat’s flesh, goat-skins, goat’s hair, dried “kwoīˊa” salmon; dried",
+      "native": "kwoīˊa",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "77": {
+          "read": "“kwoīˊa”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "soap-berries, service-berries, and huckleberries; moss-cakes; roots of the wild lily"
+    },
+    "23": {
+      "text": "(Lilium Columbianum Hanson); “skametc” roots; deer, elk, and goat fat;",
+      "native": "skametc",
+      "second": {
+        "48": {
+          "read": "“skametc”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "dressed elk and deer skins; bark twine; cedar-root baskets; and dentalia. They"
+    },
+    "25": {
+      "text": "received in return “nxoˊitlaxîn” grass, rush mats of one kind, dried dog-salmon,",
+      "native": "nxoˊitlaxîn",
+      "resolved": "ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "31": {
+          "read": "“nxoˊitlaxîn”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "sturgeon-oil, canoes, and abelone shells. There was considerable trade between"
+    },
+    "27": {
+      "text": "the Upper Thompsons and the Shuswap, who exchanged principally caribou and"
+    },
+    "28": {
+      "text": "deer skins, and dentalium shells, for dried fish from the Spences Bridge band."
+    },
+    "29": {
+      "text": "These shells were said to be obtained from the Chilcotin and the Carriers, and"
+    },
+    "30": {
+      "text": "sold again to the Upper Thompsons and Okanagon. At long intervals small"
+    },
+    "31": {
+      "text": "parties of Okanagon came down to Boston Bar and bought dried salmon, paying"
+    },
+    "32": {
+      "text": "for them with roots of Peucedanum macrocarpum Nutt., and Lewisia rediviva"
+    },
+    "33": {
+      "text": "Pursh., some kinds of dried berries, and dressed buffalo and deer skin."
+    },
+    "34": {
+      "text": "A noted resort for trading and fishing was at the “Fountain,” near the"
+    },
+    "35": {
+      "text": "borders of the Shuswap and Lillooet territory, where also the Lower Lillooet"
+    },
+    "36": {
+      "text": "came. Here, on Fraser River, salmon were caught in abundance. Later on, a"
+    },
+    "37": {
+      "text": "pack-train from the Hudson Bay Company came here once a year to buy salmon"
+    },
+    "38": {
+      "text": "and to trade. When fish were scarce in Thompson River, the Spences Bridge"
+    },
+    "39": {
+      "text": "and Nicola bands, Okanagon, and eastern Shuswap came here for salmon. One"
+    },
+    "40": {
+      "text": "of the principal points for intertribal trade was Spences Bridge. Occasionally"
+    },
+    "41": {
+      "text": "Indians of the Spences Bridge, Nicola, and Lytton bands, but principally the"
+    },
+    "42": {
+      "text": "last, traded in the fall with the Similkameen at or near Keremeous. Later, when"
+    },
+    "43": {
+      "text": "the Indian tribes were more friendly to one another, bands of southern Carriers"
+    },
+    "44": {
+      "text": "came into the Shuswap country to trade for fish. A few years previous to 1858,"
+    }
+  }
+}

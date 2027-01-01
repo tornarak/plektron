@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-1-037.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-1-037.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+                <TextBlock ID="text_1-037" HPOS="301" VPOS="669" WIDTH="3590" HEIGHT="5280"><TextLine ID="mz_1-037_l1" HPOS="1269" VPOS="669" WIDTH="1713" HEIGHT="98" BASELINE="1273 732 2982 740" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2955 677 2939 669 1301 669 1277 701 1273 732 1269 759 2974 767 2982 740 2974 716 2955 677"/>
+                        </Shape>
+                        <String CONTENT="OF NORTHERN BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l2" HPOS="3758" VPOS="673" WIDTH="118" HEIGHT="102" BASELINE="3762 744 3876 752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3840 689 3805 673 3762 689 3762 744 3758 767 3868 775 3876 752 3868 701 3840 689"/>
+                        </Shape>
+                        <String CONTENT="23"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l3" HPOS="329" VPOS="904" WIDTH="3562" HEIGHT="98" BASELINE="329 971 3891 971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3883 904 329 908 329 971 329 1002 3891 1002 3891 971 3887 924 3883 904"/>
+                        </Shape>
+                        <String CONTENT="the outlines of the face represent the horizon; and the red spots all round"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l4" HPOS="321" VPOS="1010" WIDTH="3566" HEIGHT="114" BASELINE="325 1092 3887 1084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="325 1092 325 1124 3883 1116 3887 1084 3880 1030 2104 1010 2100 1010 2096 1010 2053 1034 321 1034 325 1092"/>
+                        </Shape>
+                        <String CONTENT="it, the cirrus clouds on the horizon. The same kind of cloud scattered over"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l5" HPOS="317" VPOS="1131" WIDTH="3570" HEIGHT="114" BASELINE="321 1218 3887 1210" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="321 1218 321 1245 3883 1237 3887 1210 3883 1155 3836 1131 3833 1131 3829 1131 3825 1131 3774 1151 3727 1131 3723 1131 3719 1131 3715 1131 3664 1151 3523 1131 3519 1131 3515 1131 3472 1155 2837 1155 2676 1131 2672 1131 2669 1131 2665 1131 2633 1155 2429 1155 2265 1131 2261 1131 2257 1131 2206 1151 2139 1131 2135 1131 2132 1131 2128 1131 2124 1131 2088 1155 1516 1135 1512 1135 1379 1155 1301 1135 1297 1135 1293 1135 917 1155 756 1135 752 1135 485 1155 356 1135 352 1135 348 1135 344 1135 317 1151 321 1218"/>
+                        </Shape>
+                        <String CONTENT="the morning or evening sky is shown in Fig. 3. Fig. 4 represents the dark"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l6" HPOS="325" VPOS="1276" WIDTH="3558" HEIGHT="90" BASELINE="325 1335 3883 1335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="325 1335 325 1366 3880 1366 3883 1335 3880 1276 325 1276 325 1335"/>
+                        </Shape>
+                        <String CONTENT="cumulus cloud of a thunder-storm, the red sections indicating the blue sky"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l7" HPOS="317" VPOS="1370" WIDTH="3566" HEIGHT="118" BASELINE="321 1457 3883 1449" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="321 1457 321 1488 3880 1480 3883 1449 3876 1394 3782 1370 3778 1370 3637 1394 3441 1394 3405 1370 3401 1370 3397 1370 3394 1370 3390 1370 3339 1394 3158 1394 3127 1370 3123 1370 3119 1370 3115 1370 3111 1370 3064 1390 2998 1370 2994 1370 2990 1370 2884 1390 2790 1370 2786 1370 2782 1370 2723 1390 2618 1370 2614 1370 2049 1398 1826 1398 1795 1374 1791 1374 1787 1374 1783 1374 1599 1394 1438 1374 1434 1374 1324 1394 1281 1374 1277 1374 1273 1374 1269 1374 1195 1394 1120 1374 1116 1374 1113 1374 928 1394 826 1374 823 1374 819 1374 740 1394 317 1390 321 1457"/>
+                        </Shape>
+                        <String CONTENT="between the dark clouds, which are symbolized by the black sections of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l8" HPOS="313" VPOS="1492" WIDTH="3574" HEIGHT="113" BASELINE="317 1578 3887 1570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="317 1578 317 1605 3883 1598 3887 1570 3880 1515 3762 1492 3758 1492 3754 1492 3684 1511 3617 1492 3613 1492 3609 1492 3605 1492 3601 1492 3570 1515 3327 1515 3272 1492 3268 1492 3264 1492 3060 1511 2931 1492 2927 1492 2719 1511 2653 1492 2649 1492 2645 1492 2500 1511 2433 1492 2429 1492 2426 1492 2198 1511 2132 1492 2128 1492 2124 1492 2120 1492 2116 1492 2085 1515 2061 1496 2057 1496 2053 1496 2049 1496 1951 1515 1132 1496 1128 1496 846 1515 638 1496 634 1496 517 1515 348 1496 344 1496 340 1496 337 1496 313 1507 317 1578"/>
+                        </Shape>
+                        <String CONTENT="face. Figs. 5 and 6 are always used in conjunction. They also symbolize"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l9" HPOS="317" VPOS="1629" WIDTH="3570" HEIGHT="110" BASELINE="321 1688 3887 1695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="321 1688 317 1715 344 1735 348 1735 352 1735 356 1735 1857 1719 2108 1739 2112 1739 3883 1719 3887 1695 3883 1637 321 1629 321 1688"/>
+                        </Shape>
+                        <String CONTENT="the cumulus cloud of a thunder-storm; the red line in Fig. 6 correspond-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l10" HPOS="317" VPOS="1731" WIDTH="3566" HEIGHT="117" BASELINE="321 1821 3883 1809" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="321 1821 321 1848 3880 1840 3883 1809 3876 1754 3217 1731 3213 1731 3119 1750 3060 1731 3057 1731 3053 1731 3049 1731 3045 1731 3009 1750 2629 1735 2625 1735 2621 1735 2618 1735 2590 1754 2527 1735 2523 1735 2520 1735 2516 1735 2461 1754 2402 1735 2398 1735 2394 1735 2284 1754 2190 1735 2186 1735 2183 1735 2128 1754 2096 1735 2092 1735 2088 1735 2085 1735 1928 1754 1673 1735 1669 1735 1528 1754 317 1754 321 1821"/>
+                        </Shape>
+                        <String CONTENT="ing to the red sections in Fig. 4, and the black lines to the black sections."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l11" HPOS="321" VPOS="1856" WIDTH="3562" HEIGHT="114" BASELINE="321 1938 3883 1938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="321 1938 321 1970 3883 1970 3883 1938 3883 1880 3738 1856 3735 1856 3609 1876 3535 1856 3531 1856 3527 1856 3523 1856 3472 1880 3280 1880 3249 1856 3245 1856 3241 1856 3237 1856 3233 1856 3178 1880 2994 1880 2962 1856 2959 1856 2955 1856 2951 1856 2947 1856 2884 1876 2735 1856 2731 1856 2590 1880 2198 1880 2167 1856 2163 1856 2159 1856 2155 1856 2151 1856 2100 1876 2061 1856 2057 1856 2053 1856 2049 1856 1994 1876 1940 1856 1936 1856 1932 1856 1810 1876 1544 1856 1540 1856 1418 1876 1062 1856 1058 1856 1054 1856 987 1876 321 1868 321 1938"/>
+                        </Shape>
+                        <String CONTENT="In Fig. 7 we observe again two black bars resembling those shown in Figs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l12" HPOS="325" VPOS="1970" WIDTH="3562" HEIGHT="133" BASELINE="329 2068 3887 2056" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="329 2068 329 2103 3883 2079 3887 2056 3880 1997 3531 1997 3488 1974 3484 1974 3480 1974 3476 1974 3425 1993 3374 1970 3370 1970 3366 1970 3362 1970 3358 1970 3323 1997 2708 1997 2657 1974 2653 1974 2649 1974 2645 1974 2602 1993 2555 1974 2551 1974 2547 1974 2429 1997 2316 1974 2312 1974 2308 1974 2304 1974 2265 2001 2077 2001 1908 1974 1904 1974 1900 1974 1849 2001 1602 2001 1532 1974 1528 1974 1524 1974 1520 1974 1418 2001 1348 1977 1344 1977 1340 1977 1211 2001 1179 1977 1175 1977 1171 1977 1167 1977 1030 1997 713 1977 709 1977 705 1977 638 1997 564 1977 560 1977 556 1977 435 2001 380 1981 376 1981 372 1981 368 1981 325 2001 329 2068"/>
+                        </Shape>
+                        <String CONTENT="5 and 16, Plate V. In this case they are intended to represent dark stratus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l13" HPOS="321" VPOS="2095" WIDTH="3566" HEIGHT="114" BASELINE="321 2177 3887 2177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="321 2177 321 2209 3887 2209 3887 2177 3887 2118 3825 2095 3821 2095 3817 2095 3813 2095 3762 2122 3445 2122 3405 2095 3401 2095 3397 2095 3394 2095 3390 2095 3331 2118 3292 2095 3288 2095 3284 2095 3280 2095 3276 2095 3186 2122 2876 2122 2821 2095 2817 2095 2814 2095 2810 2095 2755 2115 2696 2095 2692 2095 2688 2095 2567 2118 2512 2095 2508 2095 2504 2095 2375 2118 2316 2095 2312 2095 2308 2095 2183 2118 2053 2095 2049 2095 2045 2095 2041 2095 1998 2122 1814 2122 1779 2095 1775 2095 1771 2095 1614 2095 1610 2095 1501 2118 1469 2095 1465 2095 1461 2095 1457 2095 1261 2115 979 2095 975 2095 971 2095 909 2118 748 2095 744 2095 627 2118 587 2095 583 2095 580 2095 576 2095 462 2115 388 2095 384 2095 380 2095 376 2095 321 2118 321 2177"/>
+                        </Shape>
+                        <String CONTENT="clouds. Fig. 8, Plate VI, which consists of red painting around the eyes, is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l14" HPOS="313" VPOS="2212" WIDTH="3574" HEIGHT="134" BASELINE="317 2303 3887 2295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="317 2303 317 2326 1015 2326 1116 2346 1120 2346 1226 2326 1367 2346 1371 2346 1375 2346 1442 2326 1885 2346 1889 2346 2261 2322 2375 2342 2378 2342 3883 2322 3887 2295 3883 2240 3785 2212 3782 2212 3778 2212 3774 2212 3723 2236 3672 2212 3668 2212 3664 2212 3660 2212 3656 2212 3613 2240 3123 2240 3080 2212 3076 2212 3072 2212 3068 2212 3064 2212 3013 2236 2888 2212 2884 2212 2880 2212 2825 2240 2253 2240 2218 2212 2214 2212 2210 2212 2206 2212 1971 2240 1908 2216 1904 2216 1783 2216 1779 2216 1775 2216 1771 2216 1736 2240 1579 2216 1575 2216 1442 2244 1203 2244 1136 2216 1132 2216 1128 2216 991 2240 932 2216 928 2216 924 2216 313 2232 317 2303"/>
+                        </Shape>
+                        <String CONTENT="identical with Fig. 11, Plate IV, which represents the large eyes of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l15" HPOS="317" VPOS="2334" WIDTH="3559" HEIGHT="137" BASELINE="321 2412 3876 2424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="321 2412 317 2436 356 2459 360 2459 364 2459 1301 2444 1677 2467 1681 2467 1987 2447 3288 2471 3292 2471 3386 2451 3872 2451 3876 2424 3876 2365 3793 2342 3789 2342 3785 2342 3633 2361 2841 2342 2837 2342 2719 2361 2492 2338 2488 2338 2222 2357 1669 2338 1665 2338 1532 2357 1375 2334 1371 2334 1367 2334 1305 2357 862 2357 830 2334 826 2334 823 2334 819 2334 321 2350 321 2412"/>
+                        </Shape>
+                        <String CONTENT="whale. The present figure signifies the after-image of the rising sun. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l16" HPOS="313" VPOS="2463" WIDTH="3570" HEIGHT="114" BASELINE="313 2541 3883 2541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 2541 313 2577 3883 2565 3883 2541 3883 2487 3688 2487 3656 2463 3652 2463 3648 2463 3644 2463 3405 2483 3339 2463 3335 2463 3331 2463 2116 2483 2034 2463 2030 2463 2026 2463 1461 2483 1199 2463 1195 2463 1191 2463 1109 2483 971 2463 968 2463 854 2483 772 2463 768 2463 764 2463 619 2483 560 2463 556 2463 552 2463 313 2483 313 2541"/>
+                        </Shape>
+                        <String CONTENT="person using this design wears earrings made of abelone shell, which are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l17" HPOS="309" VPOS="2577" WIDTH="3571" HEIGHT="125" BASELINE="313 2655 3880 2663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 2655 309 2679 348 2702 352 2702 356 2702 3876 2686 3880 2663 3876 2604 3754 2581 3750 2581 2966 2600 2821 2581 2817 2581 2814 2581 2810 2581 2774 2604 2492 2604 2437 2581 2433 2581 2429 2581 2296 2600 2218 2581 2214 2581 2210 2581 2206 2581 2155 2600 2041 2577 2038 2577 1896 2596 1869 2577 1865 2577 1861 2577 1857 2577 1853 2577 1783 2596 1685 2577 1681 2577 1540 2596 1461 2577 1457 2577 1454 2577 1450 2577 1387 2600 1199 2600 1167 2577 1164 2577 1160 2577 1156 2577 1152 2577 1097 2600 921 2600 889 2577 885 2577 881 2577 877 2577 873 2577 823 2596 709 2577 705 2577 701 2577 638 2596 544 2577 540 2577 313 2592 313 2655"/>
+                        </Shape>
+                        <String CONTENT="cut in the form shown in Fig. 8, Plate I. A very interesting modification"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l18" HPOS="309" VPOS="2698" WIDTH="3574" HEIGHT="114" BASELINE="313 2784 3883 2776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 2784 313 2812 3880 2804 3883 2776 3876 2722 3652 2698 3648 2698 3515 2718 3378 2698 3374 2698 3370 2698 3319 2718 3111 2698 3107 2698 3104 2698 3057 2718 2919 2698 2915 2698 2911 2698 2837 2718 2723 2698 2719 2698 2539 2718 2465 2698 2461 2698 2457 2698 2363 2718 2034 2702 2030 2702 2026 2702 2022 2702 1994 2722 1924 2702 1920 2702 1916 2702 1912 2702 1838 2722 1787 2702 1783 2702 1779 2702 1775 2702 1700 2722 1269 2702 1265 2702 1034 2722 772 2702 768 2702 630 2722 391 2702 388 2702 384 2702 309 2726 313 2784"/>
+                        </Shape>
+                        <String CONTENT="of this painting consists of a single large red circle placed on the right or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l19" HPOS="313" VPOS="2835" WIDTH="3488" HEIGHT="98" BASELINE="313 2902 3801 2902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 2902 313 2933 3801 2933 3801 2902 3801 2843 313 2835 313 2902"/>
+                        </Shape>
+                        <String CONTENT="left temple, which is also intended to represent the after-image of the sun."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l20" HPOS="517" VPOS="2945" WIDTH="3366" HEIGHT="125" BASELINE="517 3023 3883 3023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="517 3023 517 3047 740 3070 744 3070 3883 3047 3883 3023 3883 2968 3613 2945 3609 2945 3507 2964 3327 2945 3323 2945 3319 2945 3249 2964 2814 2945 2810 2945 2806 2945 2731 2964 2629 2945 2625 2945 2621 2945 2567 2964 2535 2945 2531 2945 2527 2945 2523 2945 2320 2964 2245 2945 2241 2945 2237 2945 2233 2945 2171 2964 2014 2945 2010 2945 2006 2945 1943 2964 1740 2945 1736 2945 1599 2964 1536 2945 1532 2945 1528 2945 1524 2945 1465 2964 1246 2945 1242 2945 1238 2945 1164 2964 1015 2945 1011 2945 517 2953 517 3023"/>
+                        </Shape>
+                        <String CONTENT="The painting shown in Fig. 9 is not used in the same class of cere-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l21" HPOS="313" VPOS="3066" WIDTH="3570" HEIGHT="130" BASELINE="313 3145 3883 3145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 3145 313 3172 1536 3172 1567 3192 1571 3192 1575 3192 1579 3196 2453 3196 2453 3192 2457 3192 2500 3172 2582 3192 2586 3192 2590 3192 2841 3172 3507 3192 3511 3192 3883 3168 3883 3145 3883 3090 3707 3066 3703 3066 2394 3086 2190 3066 2186 3066 1967 3086 1845 3066 1842 3066 1524 3086 1399 3066 1395 3066 1391 3066 1348 3086 1246 3066 1242 3066 1140 3086 936 3066 932 3066 807 3086 736 3066 732 3066 728 3066 725 3066 670 3086 521 3066 517 3066 313 3086 313 3145"/>
+                        </Shape>
+                        <String CONTENT="monials to which all the preceding paintings apply. It is employed in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l22" HPOS="313" VPOS="3207" WIDTH="3570" HEIGHT="86" BASELINE="313 3266 3883 3266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 3266 313 3293 3883 3293 3883 3266 3883 3207 313 3207 313 3266"/>
+                        </Shape>
+                        <String CONTENT="religious ceremonial in which live dogs are torn and devoured. I have not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l23" HPOS="313" VPOS="3317" WIDTH="3567" HEIGHT="98" BASELINE="313 3384 3880 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 3384 313 3415 3880 3415 3880 3384 3880 3321 313 3317 313 3384"/>
+                        </Shape>
+                        <String CONTENT="been able to discover any meaning in the two pairs of black bars placed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l24" HPOS="313" VPOS="3427" WIDTH="3567" HEIGHT="109" BASELINE="313 3509 3880 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 3509 313 3536 3880 3536 3880 3509 3880 3450 3782 3427 3778 3427 3774 3427 3703 3446 3535 3427 3531 3427 3437 3446 3378 3427 3374 3427 3370 3427 2422 3446 2284 3427 2280 3427 2186 3446 2081 3427 2077 3427 2073 3427 2069 3427 2038 3450 1798 3450 1602 3427 1599 3427 1446 3446 1340 3427 1336 3427 1332 3427 1258 3446 1101 3427 1097 3427 709 3446 603 3427 599 3427 595 3427 552 3450 313 3450 313 3509"/>
+                        </Shape>
+                        <String CONTENT="over the eyes, while the painting on the chin and mouth is explained as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l25" HPOS="309" VPOS="3548" WIDTH="3571" HEIGHT="106" BASELINE="309 3626 3880 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 3626 309 3654 3880 3654 3880 3626 3880 3572 3421 3572 3350 3548 3347 3548 3343 3548 3339 3548 3272 3568 3233 3548 3229 3548 3225 3548 3131 3568 2955 3548 2951 3548 2755 3568 309 3556 309 3626"/>
+                        </Shape>
+                        <String CONTENT="blood of the dogs. In Fig. 10 we have a representation of the monster"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l26" HPOS="313" VPOS="3666" WIDTH="3563" HEIGHT="113" BASELINE="313 3748 3876 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 3748 313 3779 3876 3779 3876 3748 3876 3689 3778 3666 3774 3666 3601 3685 3445 3666 3441 3666 3311 3689 3135 3689 3104 3666 3100 3666 3096 3666 2833 3666 2829 3666 2825 3666 2821 3666 2794 3685 2680 3666 2676 3666 2504 3685 2245 3666 2241 3666 2057 3689 1857 3689 1822 3666 1818 3666 1814 3666 1810 3666 1806 3666 1755 3685 1524 3666 1520 3666 1387 3685 1273 3666 1269 3666 1265 3666 1199 3685 313 3677 313 3748"/>
+                        </Shape>
+                        <String CONTENT="TsʼᴇMʼâˊs (see p. 20). Fig. 11 is a painting used by G˙itsēˊes, a tribe of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l27" HPOS="313" VPOS="3783" WIDTH="2152" HEIGHT="114" BASELINE="317 3869 2465 3861" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="317 3869 317 3897 2461 3889 2465 3861 2457 3807 2112 3783 2108 3783 2104 3783 2100 3783 2100 3787 2081 3807 313 3807 317 3869"/>
+                        </Shape>
+                        <String CONTENT="Tsimshian, and is said to represent a fish-net."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l28" HPOS="513" VPOS="3904" WIDTH="3363" HEIGHT="110" BASELINE="513 3987 3876 3987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="513 3987 513 4014 3876 4014 3876 3987 3876 3932 3719 3932 3676 3904 3672 3904 3668 3904 3664 3904 3535 3932 2911 3932 2829 3904 2825 3904 2821 3904 2817 3904 2755 3928 2555 3904 2551 3904 2312 3928 2265 3904 2261 3904 2257 3904 2253 3904 2159 3928 2002 3904 1998 3904 1845 3928 1693 3904 1689 3904 1685 3904 1618 3928 1512 3904 1508 3904 1328 3928 1199 3904 1195 3904 1085 3928 944 3904 764 3904 760 3904 756 3904 752 3904 721 3928 638 3904 634 3904 630 3904 513 3912 513 3987"/>
+                        </Shape>
+                        <String CONTENT="The Indian who made the series of paintings for me was not able to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l29" HPOS="305" VPOS="4030" WIDTH="3571" HEIGHT="117" BASELINE="309 4112 3876 4104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 4112 309 4147 3872 4132 3876 4104 3868 4045 376 4030 372 4030 368 4030 305 4049 309 4112"/>
+                        </Shape>
+                        <String CONTENT="give any explanation of Figs. 12 and 13, which represent the beaver and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l30" HPOS="305" VPOS="4147" WIDTH="3571" HEIGHT="130" BASELINE="309 4230 3876 4218" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 4230 309 4257 1261 4277 1265 4277 1269 4277 1316 4257 1740 4273 1744 4273 2057 4253 2112 4273 2116 4273 2120 4273 2280 4253 2465 4273 2469 4273 2473 4273 2476 4273 2512 4253 3366 4269 3370 4269 3374 4269 3378 4269 3409 4249 3609 4269 3613 4269 3617 4269 3621 4269 3648 4249 3793 4269 3797 4269 3801 4269 3876 4245 3876 4218 3868 4163 1497 4147 1493 4147 1367 4167 560 4151 556 4151 305 4171 309 4230"/>
+                        </Shape>
+                        <String CONTENT="sea-otter respectively. He explained that Fig. 12 was principally used dur-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l31" HPOS="309" VPOS="4284" WIDTH="3567" HEIGHT="98" BASELINE="309 4351 3876 4351" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 4351 309 4382 3876 4382 3876 4351 3876 4292 309 4284 309 4351"/>
+                        </Shape>
+                        <String CONTENT="ing mourning ceremonials, and that the black lines extending from the eyes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l32" HPOS="309" VPOS="4402" WIDTH="3563" HEIGHT="94" BASELINE="313 4461 3872 4468" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 4461 309 4488 3864 4496 3872 4468 3868 4410 313 4402 313 4461"/>
+                        </Shape>
+                        <String CONTENT="downward represented tears; and he presumed that the ornament over the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l33" HPOS="309" VPOS="4508" WIDTH="3567" HEIGHT="109" BASELINE="313 4590 3876 4582" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 4590 313 4617 3876 4609 3876 4582 3868 4527 2112 4508 2108 4508 1775 4527 529 4512 525 4512 309 4531 313 4590"/>
+                        </Shape>
+                        <String CONTENT="mouth represented the beaver’s tail, but he was not certain in regard to that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l34" HPOS="305" VPOS="4621" WIDTH="3567" HEIGHT="129" BASELINE="309 4715 3872 4703" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 4715 309 4750 3868 4731 3872 4703 3868 4649 3793 4621 3789 4621 3785 4621 3782 4621 3684 4645 2594 4625 2590 4625 2586 4625 2582 4625 2551 4649 2484 4625 2480 4625 2476 4625 2175 4649 2120 4625 2116 4625 2112 4625 2108 4625 2057 4649 1865 4625 1861 4625 1673 4649 1528 4625 1524 4625 1520 4625 1469 4653 1293 4633 1289 4633 1136 4653 1073 4629 1069 4629 1066 4629 1062 4629 1058 4629 1019 4656 850 4656 670 4629 666 4629 662 4629 572 4653 435 4629 431 4629 305 4656 309 4715"/>
+                        </Shape>
+                        <String CONTENT="point. Fig. 13 is a tattooing used by the family Kunlāˊnas. He was unable"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l35" HPOS="305" VPOS="4754" WIDTH="3567" HEIGHT="122" BASELINE="309 4829 3872 4821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 4829 309 4856 999 4876 1003 4876 1207 4856 1356 4876 1359 4876 1685 4856 3868 4856 3872 4821 3864 4770 340 4754 337 4754 333 4754 329 4754 305 4766 309 4829"/>
+                        </Shape>
+                        <String CONTENT="to explain why it represents the sea-otter, but merely stated that it was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l36" HPOS="305" VPOS="4864" WIDTH="3567" HEIGHT="133" BASELINE="309 4950 3872 4942" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 4950 309 4978 1955 4997 1959 4997 2245 4978 3872 4978 3872 4942 3864 4888 3711 4864 3707 4864 3703 4864 3660 4884 3445 4864 3441 4864 3284 4884 3233 4864 3229 4864 3225 4864 3041 4884 2990 4864 2986 4864 2982 4864 2708 4884 2520 4864 2516 4864 2398 4884 2351 4864 2347 4864 2343 4864 2198 4884 2112 4864 2108 4864 2104 4864 2100 4864 2049 4888 1920 4868 1916 4868 1912 4868 1849 4888 1442 4868 1438 4868 1434 4868 1367 4888 1105 4868 1101 4868 1097 4868 1042 4888 928 4868 924 4868 921 4868 862 4888 658 4868 654 4868 650 4868 591 4888 376 4868 372 4868 368 4868 305 4891 309 4950"/>
+                        </Shape>
+                        <String CONTENT="obtained by the family immediately after the Deluge, when they landed at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l37" HPOS="313" VPOS="4985" WIDTH="439" HEIGHT="122" BASELINE="313 5072 752 5072" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="313 5072 313 5107 752 5107 752 5072 752 5009 650 4985 646 4985 642 4985 591 5005 536 4985 533 4985 529 4985 313 5001 313 5072"/>
+                        </Shape>
+                        <String CONTENT="Naēkuˊn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l38" HPOS="509" VPOS="5119" WIDTH="3355" HEIGHT="101" BASELINE="513 5197 3864 5189" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="513 5197 513 5220 3860 5213 3864 5189 3852 5119 509 5123 513 5197"/>
+                        </Shape>
+                        <String CONTENT="The explanations given here show that while a considerable series of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l39" HPOS="305" VPOS="5256" WIDTH="3563" HEIGHT="90" BASELINE="305 5314 3868 5314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="305 5314 305 5346 3868 5346 3868 5314 3868 5256 305 5256 305 5314"/>
+                        </Shape>
+                        <String CONTENT="facial paintings are no more conventionalized than the paintings found on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l40" HPOS="301" VPOS="5350" WIDTH="3567" HEIGHT="113" BASELINE="305 5436 3868 5428" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="305 5436 305 5463 3864 5455 3868 5428 3860 5373 3397 5350 3394 5350 3300 5369 3249 5350 3245 5350 3241 5350 3237 5350 3162 5369 3111 5350 3107 5350 3104 5350 3100 5350 3096 5350 3068 5369 3017 5350 3013 5350 3009 5350 2888 5369 2786 5350 2782 5350 2778 5350 2774 5350 2743 5369 2543 5350 2539 5350 2406 5369 2324 5350 2320 5350 2316 5350 2194 5369 2022 5354 2018 5354 2014 5354 2010 5354 1983 5373 1842 5354 1838 5354 1834 5354 1771 5373 1744 5354 1740 5354 1736 5354 1732 5354 1414 5373 1191 5354 1187 5354 1183 5354 1116 5373 999 5354 995 5354 991 5354 909 5373 642 5354 638 5354 634 5354 556 5373 388 5354 384 5354 380 5354 301 5377 305 5436"/>
+                        </Shape>
+                        <String CONTENT="other objects, the intricacy of the decorative field has led the Indians to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l41" HPOS="309" VPOS="5475" WIDTH="3559" HEIGHT="110" BASELINE="309 5553 3868 5553" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 5553 309 5585 3864 5585 3868 5553 3868 5499 3821 5475 3817 5475 3813 5475 3574 5495 3476 5475 3472 5475 3468 5475 3409 5495 3096 5475 3092 5475 3088 5475 3084 5475 3053 5499 2578 5499 2418 5475 2414 5475 2100 5495 2038 5475 2034 5475 2030 5475 2026 5475 1983 5495 1759 5475 1755 5475 1591 5495 1340 5475 1336 5475 1332 5475 1258 5495 1073 5475 1069 5475 670 5495 348 5475 344 5475 340 5475 337 5475 309 5491 309 5553"/>
+                        </Shape>
+                        <String CONTENT="develop geometrical designs, although no other cases are known in which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l42" HPOS="305" VPOS="5608" WIDTH="3563" HEIGHT="114" BASELINE="309 5667 3868 5675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 5667 305 5694 728 5718 732 5718 917 5694 1081 5718 1085 5718 1089 5718 1093 5718 1128 5694 1214 5718 1218 5718 1222 5718 1524 5694 1618 5718 1622 5718 1626 5718 1630 5718 1728 5694 1920 5714 1924 5714 2049 5694 2108 5718 2112 5718 2116 5718 2367 5698 2433 5718 2437 5718 2441 5718 2445 5718 2520 5698 2555 5722 2559 5722 2563 5722 2567 5722 2994 5698 3860 5698 3868 5675 3864 5616 309 5608 309 5667"/>
+                        </Shape>
+                        <String CONTENT="such designs are applied by these tribes to symbolize animal forms. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l43" HPOS="305" VPOS="5730" WIDTH="3559" HEIGHT="98" BASELINE="309 5796 3864 5788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 5796 309 5828 3860 5828 3864 5788 3856 5734 305 5730 309 5796"/>
+                        </Shape>
+                        <String CONTENT="is of importance to note that the same decorations may symbolize a variety"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-037_l44" HPOS="309" VPOS="5831" WIDTH="3551" HEIGHT="118" BASELINE="309 5914 3860 5914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="309 5914 309 5949 3856 5949 3860 5914 3856 5855 3413 5831 3409 5831 3272 5851 3217 5831 3213 5831 3209 5831 3088 5851 3029 5831 3025 5831 3021 5831 2880 5851 2821 5831 2817 5831 2814 5831 2810 5831 2766 5851 2716 5831 2712 5831 2708 5831 2704 5831 2700 5831 2665 5855 2335 5855 2194 5831 2190 5831 2186 5831 2183 5831 2151 5851 2100 5831 2096 5831 2092 5831 1936 5851 1881 5831 1877 5831 1873 5831 1755 5851 1697 5831 1693 5831 1689 5831 1575 5851 1493 5831 1489 5831 1485 5831 1481 5831 1438 5851 1375 5831 1371 5831 1367 5831 1250 5851 1191 5831 1187 5831 1183 5831 1034 5851 885 5831 881 5831 877 5831 873 5831 842 5855 627 5855 509 5831 505 5831 501 5831 450 5851 372 5831 368 5831 364 5831 360 5831 309 5851 309 5914"/>
+                        </Shape>
+                        <String CONTENT="of objects. Thus the design for the whale’s eye, and that for the after-image"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

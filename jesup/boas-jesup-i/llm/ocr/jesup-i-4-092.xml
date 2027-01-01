@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-092.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-092.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-092" HPOS="1105" VPOS="1473" WIDTH="3571" HEIGHT="5286"><TextLine ID="mz_4-092_l2" HPOS="1109" VPOS="1473" WIDTH="238" HEIGHT="134" BASELINE="1113 1560 1347 1551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1243 1473 1131 1495 1109 1529 1113 1560 1113 1577 1213 1607 1217 1607 1222 1607 1226 1607 1347 1568 1347 1551 1339 1495 1248 1473 1243 1473"/>
+                        </Shape>
+                        <String CONTENT="250"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l1" HPOS="1551" VPOS="1473" WIDTH="2691" HEIGHT="117" BASELINE="1555 1560 4242 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4195 1473 1551 1486 1555 1560 1555 1590 4238 1573 4242 1542 4229 1508 4195 1473"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l3" HPOS="1105" VPOS="1698" WIDTH="3558" HEIGHT="134" BASELINE="1109 1802 4663 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 1802 1109 1832 4658 1815 4663 1785 4650 1711 4247 1720 4190 1698 4186 1698 4182 1698 4177 1698 4112 1720 3969 1698 3965 1698 3722 1724 3545 1702 3540 1702 3406 1724 3345 1702 3341 1702 3337 1702 3332 1702 3267 1724 3098 1702 3094 1702 3090 1702 3085 1702 3055 1724 2834 1707 2830 1707 2825 1707 2821 1707 2782 1733 2487 1733 2305 1707 2301 1707 2296 1707 2292 1707 2262 1733 1915 1733 1642 1711 1638 1711 1633 1711 1629 1711 1599 1733 1447 1711 1443 1711 1438 1711 1360 1733 1282 1711 1278 1711 1274 1711 1105 1737 1109 1802"/>
+                        </Shape>
+                        <String CONTENT="made of bark twine woven in large meshes. The size of the mouth is about equal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l4" HPOS="1109" VPOS="1819" WIDTH="3549" HEIGHT="135" BASELINE="1113 1915 4658 1902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 1897 1113 1915 1113 1954 4658 1954 4658 1902 4650 1841 3475 1819 3471 1819 3467 1819 3462 1819 3432 1841 1278 1828 1274 1828 1131 1850 1109 1897"/>
+                        </Shape>
+                        <String CONTENT="to the space enclosed by a man’s extended arms with the middle fingers touching"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l5" HPOS="3432" VPOS="1932" WIDTH="1226" HEIGHT="126" BASELINE="3436 2027 4658 2014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3436 2027 3436 2058 4654 2045 4658 2014 4650 1958 4528 1932 4524 1932 4520 1932 4515 1932 4481 1954 4208 1936 4203 1936 4199 1936 4195 1936 4195 1941 4173 1958 3978 1936 3974 1936 3969 1936 3965 1936 3965 1941 3943 1958 3753 1941 3748 1941 3744 1941 3657 1962 3592 1941 3588 1941 3584 1941 3432 1967 3436 2027"/>
+                        </Shape>
+                        <String CONTENT="each other. This bag is fas-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l6" HPOS="3432" VPOS="2075" WIDTH="1226" HEIGHT="100" BASELINE="3436 2140 4658 2132" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3436 2140 3436 2175 4654 2166 4658 2132 4645 2075 3432 2080 3436 2140"/>
+                        </Shape>
+                        <String CONTENT="tened on a hoop, generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l7" HPOS="3436" VPOS="2166" WIDTH="1227" HEIGHT="122" BASELINE="3441 2257 4663 2249" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3441 2257 3441 2288 4658 2279 4663 2249 4654 2192 4203 2166 4199 2166 4195 2166 4190 2166 4156 2188 3956 2171 3952 2171 3696 2192 3519 2171 3514 2171 3510 2171 3436 2197 3441 2257"/>
+                        </Shape>
+                        <String CONTENT="of fir or cedar, which has a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l8" HPOS="3432" VPOS="2279" WIDTH="1231" HEIGHT="126" BASELINE="3436 2370 4663 2361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3436 2370 3436 2405 4658 2396 4663 2361 4654 2305 4255 2279 4251 2279 4121 2301 4078 2279 4073 2279 4069 2279 4065 2279 4004 2305 3878 2283 3874 2283 3540 2305 3462 2283 3458 2283 3454 2283 3449 2283 3445 2283 3445 2288 3441 2288 3432 2292 3436 2370"/>
+                        </Shape>
+                        <String CONTENT="long, straight handle of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l9" HPOS="3436" VPOS="2400" WIDTH="1227" HEIGHT="122" BASELINE="3441 2491 4663 2483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3441 2491 3441 2522 4658 2513 4663 2483 4654 2422 4047 2400 4043 2400 3436 2426 3441 2491"/>
+                        </Shape>
+                        <String CONTENT="same material. Around the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l10" HPOS="3436" VPOS="2522" WIDTH="1222" HEIGHT="117" BASELINE="3441 2604 4658 2595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3441 2604 3441 2639 4654 2630 4658 2595 4650 2539 3454 2522 3449 2522 3445 2522 3441 2522 3441 2526 3436 2526 3441 2604"/>
+                        </Shape>
+                        <String CONTENT="hoop there are small horn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l11" HPOS="3436" VPOS="2634" WIDTH="1227" HEIGHT="139" BASELINE="3436 2721 4663 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3436 2721 3436 2747 3571 2773 3575 2773 3718 2751 4528 2773 4533 2773 4663 2747 4663 2721 4663 2656 4611 2634 4606 2634 4602 2634 4598 2634 4550 2656 3965 2634 3961 2634 3584 2656 3510 2634 3506 2634 3501 2634 3497 2634 3436 2656 3436 2721"/>
+                        </Shape>
+                        <String CONTENT="rings, to which the bag is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l12" HPOS="3432" VPOS="2747" WIDTH="1231" HEIGHT="121" BASELINE="3436 2842 4663 2829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3436 2842 3436 2868 4663 2855 4663 2829 4658 2773 4559 2747 4554 2747 4550 2747 4546 2747 4502 2769 4468 2747 4463 2747 4459 2747 4455 2747 4450 2747 4446 2747 4446 2751 4424 2773 4138 2773 3523 2756 3519 2756 3514 2756 3432 2782 3436 2842"/>
+                        </Shape>
+                        <String CONTENT="attached. In nets used for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l13" HPOS="3436" VPOS="2864" WIDTH="1222" HEIGHT="121" BASELINE="3441 2955 4658 2946" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3441 2955 3441 2985 4654 2985 4658 2946 4654 2886 4619 2864 4615 2864 4611 2864 4606 2864 4151 2886 4095 2864 4091 2864 4086 2864 4082 2864 4030 2890 3488 2868 3484 2868 3480 2868 3475 2868 3436 2890 3441 2955"/>
+                        </Shape>
+                        <String CONTENT="the capture of small fish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l14" HPOS="3436" VPOS="2998" WIDTH="1231" HEIGHT="113" BASELINE="3441 3059 4667 3068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3441 3059 3436 3094 3462 3111 3467 3111 3471 3111 3475 3111 4663 3094 4667 3068 4663 3007 3441 2998 3441 3059"/>
+                        </Shape>
+                        <String CONTENT="the meshes of the net are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l15" HPOS="3441" VPOS="3098" WIDTH="1204" HEIGHT="121" BASELINE="3445 3185 4645 3176" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3445 3185 3445 3211 4637 3219 4645 3176 4637 3120 4039 3098 4034 3098 4030 3098 4026 3098 4000 3120 3475 3102 3471 3102 3467 3102 3462 3102 3441 3115 3445 3185"/>
+                        </Shape>
+                        <String CONTENT="fastened to the hoop. A"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l16" HPOS="3436" VPOS="3219" WIDTH="1227" HEIGHT="130" BASELINE="3441 3302 4663 3293" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3441 3302 3441 3328 3727 3349 3731 3349 3735 3349 3740 3349 3740 3345 3761 3328 4658 3328 4663 3293 4654 3224 3519 3219 3514 3219 3510 3219 3436 3241 3441 3302"/>
+                        </Shape>
+                        <String CONTENT="string, to which a small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l17" HPOS="1113" VPOS="3336" WIDTH="3554" HEIGHT="130" BASELINE="1118 3418 4667 3410" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2023 3336 1980 3340 1937 3340 1893 3340 1850 3340 1807 3345 1763 3345 1720 3345 1677 3345 1633 3349 1590 3349 1547 3349 1503 3349 1460 3353 1417 3353 1373 3353 1330 3353 1287 3353 1243 3358 1200 3358 1157 3358 1113 3358 1118 3418 1118 3466 4663 3444 4667 3410 4658 3349 2058 3336 2023 3336"/>
+                        </Shape>
+                        <String CONTENT="piece of stick is fastened at one end, for a handle, is attached to the bag, and this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l18" HPOS="1113" VPOS="3444" WIDTH="3554" HEIGHT="126" BASELINE="1118 3535 4667 3522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3535 1118 3570 4663 3557 4667 3522 4658 3462 2301 3444 2296 3444 2292 3444 2236 3466 1139 3449 1135 3449 1131 3449 1126 3449 1126 3453 1113 3462 1118 3535"/>
+                        </Shape>
+                        <String CONTENT="is held in the hand of the fisherman while manipulating the net. When he is sure"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l19" HPOS="1113" VPOS="3557" WIDTH="3550" HEIGHT="134" BASELINE="1118 3657 4663 3639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3657 1118 3691 4658 3674 4663 3639 4654 3579 3783 3557 3779 3557 3774 3557 3770 3557 3744 3579 1196 3570 1191 3570 1187 3570 1113 3592 1118 3657"/>
+                        </Shape>
+                        <String CONTENT="of a capture, he lets go the piece of stick, when the weight of the fish causes the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l20" HPOS="1118" VPOS="3700" WIDTH="3545" HEIGHT="104" BASELINE="1122 3774 4663 3761" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3774 1122 3804 4658 3791 4663 3761 4654 3700 1118 3700 1122 3774"/>
+                        </Shape>
+                        <String CONTENT="horn rings to come together, and thus close the mouth of the net. The fisherman"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l21" HPOS="1122" VPOS="3821" WIDTH="3545" HEIGHT="100" BASELINE="1122 3882 4667 3882" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3882 1122 3921 4667 3921 4667 3882 4667 3821 1122 3821 1122 3882"/>
+                        </Shape>
+                        <String CONTENT="then draws the net ashore, pulls the stick, thereby opening the bag, and throws"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l22" HPOS="1113" VPOS="3917" WIDTH="3554" HEIGHT="121" BASELINE="1118 4003 4667 3995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4003 1118 4034 4658 4038 4667 3995 4658 3934 1165 3917 1161 3917 1157 3917 1113 3934 1118 4003"/>
+                        </Shape>
+                        <String CONTENT="the fish out. It is then put into a rather large circular hole made by scraping"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l23" HPOS="1118" VPOS="4029" WIDTH="3545" HEIGHT="122" BASELINE="1122 4121 4663 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4121 1122 4151 4658 4138 4663 4108 4654 4029 2396 4029 2392 4029 2387 4029 2292 4051 1391 4034 1386 4034 1118 4055 1122 4121"/>
+                        </Shape>
+                        <String CONTENT="away bowlders, which are piled up around the sides, leaving a clear space of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l24" HPOS="1118" VPOS="4142" WIDTH="3549" HEIGHT="139" BASELINE="1122 4233 4667 4225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4233 1122 4281 4663 4259 4667 4225 4658 4168 3103 4142 3098 4142 3094 4142 3090 4142 3055 4164 2895 4142 2890 4142 2886 4142 2882 4142 2834 4168 2132 4147 2127 4147 2123 4147 2119 4147 2080 4173 1755 4173 1685 4147 1681 4147 1677 4147 1464 4168 1239 4147 1235 4147 1118 4173 1122 4233"/>
+                        </Shape>
+                        <String CONTENT="pebbles, sand, or gravel in the centre. The bowlders around the edges form a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l25" HPOS="1122" VPOS="4255" WIDTH="3545" HEIGHT="130" BASELINE="1126 4350 4667 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1126 4350 1126 4385 4663 4372 4667 4337 4663 4281 4572 4255 4567 4255 4563 4255 4559 4255 4502 4277 4307 4255 4303 4255 4299 4255 4294 4255 4264 4281 4021 4281 3969 4255 3965 4255 3961 4255 3787 4277 3662 4255 3657 4255 3653 4255 3575 4277 3497 4255 3493 4255 3488 4255 3484 4255 3480 4255 3436 4281 2535 4259 2530 4259 2387 4281 2309 4259 2305 4259 2301 4259 2296 4259 2223 4285 2106 4264 2101 4264 1612 4285 1434 4264 1430 4264 1425 4264 1421 4264 1391 4285 1248 4264 1243 4264 1122 4290 1126 4350"/>
+                        </Shape>
+                        <String CONTENT="wall a foot or two high. Near this hole is kept a small stick to be put into the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l26" HPOS="1118" VPOS="4381" WIDTH="3549" HEIGHT="121" BASELINE="1122 4467 4667 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4467 1122 4502 4663 4493 4667 4459 4658 4398 1152 4381 1148 4381 1144 4381 1139 4381 1118 4394 1122 4467"/>
+                        </Shape>
+                        <String CONTENT="fish’s mouth and gills, and to break its neck by pressing the head backward, as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l27" HPOS="1122" VPOS="4489" WIDTH="3541" HEIGHT="143" BASELINE="1126 4576 4663 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1126 4576 1122 4606 4654 4632 4663 4584 4658 4519 4541 4493 4537 4493 3605 4515 3471 4493 3467 4493 3462 4493 3380 4515 3328 4493 3324 4493 3319 4493 3189 4515 3038 4493 3033 4493 2899 4515 2808 4489 2804 4489 2799 4489 2795 4489 2739 4515 2387 4515 2357 4489 2353 4489 2348 4489 2344 4489 2340 4489 2288 4511 2097 4489 2093 4489 2088 4489 2010 4511 1854 4489 1850 4489 1846 4489 1802 4511 1603 4489 1599 4489 1594 4489 1547 4515 1339 4515 1308 4489 1304 4489 1300 4489 1295 4489 1126 4506 1126 4576"/>
+                        </Shape>
+                        <String CONTENT="well as a short club of wood or stone for striking the fish on the head and killing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l28" HPOS="1122" VPOS="4636" WIDTH="1586" HEIGHT="96" BASELINE="1122 4697 2708 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4697 1122 4732 2708 4732 2708 4697 2708 4636 1122 4636 1122 4697"/>
+                        </Shape>
+                        <String CONTENT="it when first taken out of the water."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l29" HPOS="1313" VPOS="4723" WIDTH="3354" HEIGHT="130" BASELINE="1317 4818 4667 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1317 4818 1317 4853 4663 4840 4667 4805 4658 4745 3566 4723 3562 4723 3558 4723 3553 4723 3553 4727 3532 4745 2643 4727 2639 4727 1313 4749 1317 4818"/>
+                        </Shape>
+                        <String CONTENT="Drag-nets are occasionally used in winter, spring, and early summer, especially"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l30" HPOS="1118" VPOS="4840" WIDTH="3549" HEIGHT="121" BASELINE="1122 4931 4667 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4931 1122 4961 4663 4953 4667 4922 4658 4866 4316 4840 4312 4840 4307 4840 4303 4840 4273 4866 3809 4866 3748 4840 3744 4840 3740 4840 3735 4840 3670 4862 3562 4840 3558 4840 3553 4840 3475 4866 3038 4866 2895 4840 2890 4840 2886 4840 2795 4866 2526 4844 2522 4844 2517 4844 2461 4866 2431 4844 2426 4844 2422 4844 2418 4844 2413 4844 2331 4866 2279 4844 2275 4844 2270 4844 2162 4866 1937 4844 1932 4844 1928 4844 1854 4866 1776 4844 1772 4844 1768 4844 1118 4862 1122 4931"/>
+                        </Shape>
+                        <String CONTENT="in lakes and in the pools of rivers. They are generally about twenty fathoms"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l31" HPOS="1118" VPOS="4979" WIDTH="3549" HEIGHT="99" BASELINE="1122 5048 4667 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5048 1122 5078 4663 5065 4667 5035 4658 4979 1118 4979 1122 5048"/>
+                        </Shape>
+                        <String CONTENT="long, and their meshes are of about the same size as those of the dip-nets, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l32" HPOS="1113" VPOS="5070" WIDTH="3554" HEIGHT="130" BASELINE="1118 5165 4667 5152" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5165 1118 5200 4663 5195 4667 5152 4663 5091 4624 5070 4619 5070 4615 5070 4611 5070 4606 5070 4563 5091 4390 5070 4385 5070 4381 5070 4377 5070 4346 5096 4047 5096 3956 5070 3952 5070 3948 5070 3692 5091 3640 5070 3636 5070 3631 5070 3467 5096 3345 5074 3341 5074 3337 5074 3276 5096 2890 5074 2886 5074 2530 5096 2340 5074 2335 5074 2197 5100 1170 5078 1165 5078 1161 5078 1113 5100 1118 5165"/>
+                        </Shape>
+                        <String CONTENT="slightly smaller. Some of them are set by being fastened to stakes at each end,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l33" HPOS="1118" VPOS="5191" WIDTH="3549" HEIGHT="121" BASELINE="1122 5282 4667 5269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5282 1122 5312 4663 5304 4667 5269 4658 5208 2357 5191 2353 5191 2348 5191 2275 5213 1256 5195 1252 5195 1118 5217 1122 5282"/>
+                        </Shape>
+                        <String CONTENT="or have sticks for buoys, and stone sinkers at the bottom. They are left in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l34" HPOS="1122" VPOS="5299" WIDTH="2444" HEIGHT="130" BASELINE="1126 5382 3566 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1126 5382 1122 5412 3558 5429 3566 5399 3562 5338 3038 5312 3033 5312 3029 5312 2981 5334 2938 5308 2934 5308 2929 5308 2925 5308 2413 5330 2348 5304 2344 5304 2340 5304 2335 5304 2249 5325 2214 5304 2210 5304 2205 5304 2201 5304 2071 5325 1963 5304 1958 5304 1954 5304 1950 5304 1950 5308 1928 5330 1772 5330 1707 5299 1703 5299 1698 5299 1694 5299 1690 5299 1659 5321 1633 5299 1629 5299 1625 5299 1620 5299 1616 5299 1564 5321 1512 5299 1508 5299 1503 5299 1499 5299 1430 5321 1126 5321 1126 5382"/>
+                        </Shape>
+                        <String CONTENT="water all night, and hauled into a canoe in the morning."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l35" HPOS="1321" VPOS="5416" WIDTH="3350" HEIGHT="130" BASELINE="1326 5512 4671 5499" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1326 5512 1326 5546 4667 5533 4671 5499 4663 5442 4559 5416 4554 5416 4550 5416 4546 5416 4515 5438 4485 5416 4481 5416 4476 5416 4472 5416 4468 5416 4420 5442 3878 5442 3805 5416 3800 5416 3796 5416 3675 5438 3553 5416 3549 5416 3545 5416 3471 5442 2830 5421 2825 5421 2539 5442 2474 5421 2470 5421 2465 5421 2461 5421 2457 5421 2426 5447 2322 5425 2318 5425 2314 5425 2257 5447 2210 5425 2205 5425 2201 5425 2197 5425 2110 5447 2058 5425 2054 5425 2049 5425 1928 5447 1568 5425 1564 5425 1321 5442 1326 5512"/>
+                        </Shape>
+                        <String CONTENT="Platforms reaching a few feet out from the edge of the river are erected for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l36" HPOS="1118" VPOS="5538" WIDTH="3553" HEIGHT="121" BASELINE="1122 5629 4671 5620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5629 1122 5659 4667 5650 4671 5620 4663 5559 2895 5538 2890 5538 2778 5559 1170 5542 1165 5542 1161 5542 1118 5559 1122 5629"/>
+                        </Shape>
+                        <String CONTENT="the fisherman to sit on while dipping his net into the stream, which he does at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l37" HPOS="1118" VPOS="5659" WIDTH="3553" HEIGHT="117" BASELINE="1122 5741 4671 5733" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5741 1122 5776 4667 5772 4671 5733 4663 5676 1174 5659 1170 5659 1165 5659 1118 5676 1122 5741"/>
+                        </Shape>
+                        <String CONTENT="short intervals, drawing it down with the current. These platforms are built at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l38" HPOS="1118" VPOS="5776" WIDTH="3558" HEIGHT="117" BASELINE="1122 5858 4676 5850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5858 1122 5893 4671 5893 4676 5850 4667 5780 1170 5776 1165 5776 1161 5776 1118 5793 1122 5858"/>
+                        </Shape>
+                        <String CONTENT="those spots where the fish “hug the shore” in their attempt to get up a rapid"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l39" HPOS="1113" VPOS="5906" WIDTH="3558" HEIGHT="104" BASELINE="1118 5980 4671 5967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5980 1118 6010 4667 5997 4671 5967 4658 5906 1113 5915 1118 5980"/>
+                        </Shape>
+                        <String CONTENT="stretch of water. About three yards or so upstream, above the platform, a few"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l40" HPOS="1118" VPOS="6019" WIDTH="3553" HEIGHT="108" BASELINE="1122 6092 4671 6079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 6092 1122 6127 4667 6118 4671 6079 4658 6019 1118 6027 1122 6092"/>
+                        </Shape>
+                        <String CONTENT="stakes about half a foot apart, and reaching a few feet above the surface of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l41" HPOS="1131" VPOS="6144" WIDTH="3545" HEIGHT="100" BASELINE="1131 6205 4676 6205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6205 1131 6244 4676 6244 4676 6205 4676 6144 1131 6144 1131 6205"/>
+                        </Shape>
+                        <String CONTENT="water, are driven into the river-bottom. Large flat bowlders held in both hands"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l42" HPOS="1122" VPOS="6235" WIDTH="3549" HEIGHT="122" BASELINE="1126 6326 4671 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1126 6326 1126 6357 4667 6352 4671 6313 4663 6257 3488 6235 3484 6235 3480 6235 3475 6235 3445 6257 2318 6240 2314 6240 2309 6240 2305 6240 2279 6261 1534 6244 1529 6244 1122 6266 1126 6326"/>
+                        </Shape>
+                        <String CONTENT="were used as pile-drivers. The stakes are tied near their tops with withes to a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l43" HPOS="1131" VPOS="6370" WIDTH="3545" HEIGHT="104" BASELINE="1131 6439 4676 6439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6439 1131 6474 4676 6474 4676 6439 4676 6370 1131 6370 1131 6439"/>
+                        </Shape>
+                        <String CONTENT="long pole which reaches to the shore and acts as a brace. This breakwater is used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l44" HPOS="1131" VPOS="6491" WIDTH="3545" HEIGHT="104" BASELINE="1131 6552 4676 6552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6552 1131 6595 4676 6595 4676 6552 4676 6491 1131 6491 1131 6552"/>
+                        </Shape>
+                        <String CONTENT="for the purpose of making the water rough and foamy, to better hide the net when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-092_l45" HPOS="1126" VPOS="6591" WIDTH="3541" HEIGHT="168" BASELINE="1131 6673 4667 6664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6673 1131 6759 1352 6755 1356 6755 1490 6694 2010 6725 2015 6725 2895 6720 3016 6699 4658 6720 4667 6664 4658 6608 1165 6591 1161 6591 1157 6591 1152 6591 1126 6604 1131 6673"/>
+                        </Shape>
+                        <String CONTENT="dipped. Some fishermen drive stakes into the river-bottom not far from shore,"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

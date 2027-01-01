@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-233.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-233.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-233" HPOS="472" VPOS="1495" WIDTH="3558" HEIGHT="4797"><TextLine ID="mz_4-233_l1" HPOS="1915" VPOS="1495" WIDTH="676" HEIGHT="143" BASELINE="1919 1594 2591 1607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2526 1508 2483 1508 2439 1503 2400 1503 2162 1512 2149 1495 2145 1495 2136 1495 2101 1495 1950 1516 1919 1581 1919 1594 1915 1625 2582 1638 2591 1607 2591 1529 2548 1508 2526 1508"/>
+                        </Shape>
+                        <String CONTENT="APPENDIX."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l2" HPOS="1859" VPOS="1893" WIDTH="784" HEIGHT="121" BASELINE="1863 1954 2643 1967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1863 1910 1863 1954 1859 1984 2184 2014 2188 2014 2639 1997 2643 1967 2639 1906 1863 1893 1863 1910"/>
+                        </Shape>
+                        <String CONTENT="NOTE 1 (see p. 177)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l3" HPOS="641" VPOS="2093" WIDTH="2479" HEIGHT="104" BASELINE="645 2162 3120 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3111 2132 3068 2110 3025 2106 2981 2101 2938 2097 2903 2093 671 2101 641 2132 645 2162 645 2197 3116 2188 3120 2149 3111 2119 3111 2132"/>
+                        </Shape>
+                        <String CONTENT="From 1895 to 1899 the vital statistics of the band were as follows: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l5" HPOS="1811" VPOS="2279" WIDTH="282" HEIGHT="95" BASELINE="1815 2344 2093 2335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2071 2283 2058 2279 1811 2283 1815 2344 1815 2374 2093 2366 2093 2335 2080 2288 2071 2283"/>
+                        </Shape>
+                        <String CONTENT="BIRTHS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l4" HPOS="3397" VPOS="2270" WIDTH="299" HEIGHT="104" BASELINE="3402 2331 3696 2340" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3662 2288 3618 2283 3575 2279 3532 2279 3488 2275 3462 2270 3441 2270 3402 2292 3402 2331 3397 2366 3688 2374 3696 2340 3692 2288 3662 2288"/>
+                        </Shape>
+                        <String CONTENT="DEATHS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l6" HPOS="1707" VPOS="2387" WIDTH="507" HEIGHT="100" BASELINE="1707 2439 2214 2439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1707 2439 1707 2487 2214 2487 2214 2439 2214 2387 1707 2387 1707 2439"/>
+                        </Shape>
+                        <String CONTENT="Males. Females."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l7" HPOS="3319" VPOS="2387" WIDTH="507" HEIGHT="96" BASELINE="3319 2439 3826 2439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3809 2387 3319 2387 3319 2439 3319 2483 3826 2483 3826 2439 3826 2409 3809 2387"/>
+                        </Shape>
+                        <String CONTENT="Males. Females."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l8" HPOS="806" VPOS="2465" WIDTH="1031" HEIGHT="104" BASELINE="810 2530 1837 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2530 810 2561 1828 2569 1837 2526 1824 2465 806 2474 810 2530"/>
+                        </Shape>
+                        <String CONTENT="1895 2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l10" HPOS="2292" VPOS="2474" WIDTH="1062" HEIGHT="91" BASELINE="2292 2530 3354 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3072 2478 3029 2478 2986 2478 2942 2478 2899 2478 2856 2478 2812 2478 2769 2478 2726 2478 2682 2478 2639 2478 2595 2478 2552 2478 2509 2478 2465 2478 2422 2478 2379 2478 2335 2478 2292 2478 2292 2530 2292 2565 3354 2565 3354 2530 3354 2478 3081 2474 3072 2478"/>
+                        </Shape>
+                        <String CONTENT="1895"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l12" HPOS="801" VPOS="2552" WIDTH="1040" HEIGHT="95" BASELINE="806 2613 1841 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 2613 806 2643 1833 2647 1841 2604 1828 2552 801 2556 806 2613"/>
+                        </Shape>
+                        <String CONTENT="1896 2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l13" HPOS="2292" VPOS="2552" WIDTH="1071" HEIGHT="95" BASELINE="2292 2604 3363 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2292 2604 2292 2647 3363 2647 3363 2604 3363 2552 2292 2552 2292 2604"/>
+                        </Shape>
+                        <String CONTENT="1896"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l15" HPOS="806" VPOS="2639" WIDTH="1035" HEIGHT="99" BASELINE="806 2691 1841 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 2691 806 2725 1837 2738 1841 2691 1841 2639 806 2639 806 2691"/>
+                        </Shape>
+                        <String CONTENT="1897 4"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l14" HPOS="2283" VPOS="2626" WIDTH="1171" HEIGHT="99" BASELINE="2288 2691 3454 2686" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2288 2691 2288 2721 3445 2725 3454 2686 3441 2626 2283 2634 2288 2691"/>
+                        </Shape>
+                        <String CONTENT="1897 6"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l18" HPOS="801" VPOS="2725" WIDTH="1049" HEIGHT="87" BASELINE="801 2777 1850 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 2777 801 2808 1846 2812 1850 2777 1850 2725 801 2725 801 2777"/>
+                        </Shape>
+                        <String CONTENT="1898 3"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l11" HPOS="1993" VPOS="2595" WIDTH="91" HEIGHT="299" BASELINE="2049 2894 2054 2600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2054 2600 1993 2595 1993 2886 2049 2894 2071 2894 2084 2600 2054 2600"/>
+                        </Shape>
+                        <String CONTENT="1 1 2 1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l16" HPOS="2288" VPOS="2721" WIDTH="1092" HEIGHT="87" BASELINE="2288 2773 3380 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2288 2773 2288 2808 3380 2808 3380 2773 3380 2721 2288 2721 2288 2773"/>
+                        </Shape>
+                        <String CONTENT="1898"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l17" HPOS="3402" VPOS="2708" WIDTH="39" HEIGHT="113" BASELINE="3415 2777 3441 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3415 2777 3419 2821 3441 2821 3441 2773 3419 2708 3402 2712 3415 2777"/>
+                        </Shape>
+                        <String CONTENT="3"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l9" HPOS="3579" VPOS="2522" WIDTH="130" HEIGHT="472" BASELINE="3644 2994 3662 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3662 2526 3601 2522 3579 2981 3644 2994 3705 2994 3709 2526 3662 2526"/>
+                        </Shape>
+                        <String CONTENT="3 0 5 1 3 12"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l19" HPOS="797" VPOS="2803" WIDTH="1049" HEIGHT="91" BASELINE="801 2860 1846 2855" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 2860 801 2894 1841 2894 1846 2855 1833 2803 797 2803 801 2860"/>
+                        </Shape>
+                        <String CONTENT="1899 2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l20" HPOS="2292" VPOS="2795" WIDTH="1149" HEIGHT="108" BASELINE="2292 2855 3441 2855" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2292 2855 2292 2886 3436 2903 3441 2855 3436 2795 2292 2799 2292 2855"/>
+                        </Shape>
+                        <String CONTENT="1899 5"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l21" HPOS="3345" VPOS="2920" WIDTH="126" HEIGHT="57" BASELINE="3419 2977 3423 2929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3423 2929 3350 2920 3345 2964 3419 2977 3471 2968 3458 2929 3423 2929"/>
+                        </Shape>
+                        <String CONTENT="21"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-233-2966" HPOS="1783" VPOS="2966" WIDTH="286" HEIGHT="50" BASELINE="1783 3016 2069 3016"><Shape><Polygon POINTS="1783 2966 2069 2966 2069 3016 1783 3016"/></Shape><String HPOS="1783" VPOS="2966" WIDTH="286" HEIGHT="50" CONTENT="13 7"/></TextLine><TextLine ID="mz_4-233_l23" HPOS="1005" VPOS="3055" WIDTH="1122" HEIGHT="82" BASELINE="1005 3107 2127 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1005 3107 1005 3137 2127 3137 2127 3107 2127 3055 1005 3055 1005 3107"/>
+                        </Shape>
+                        <String CONTENT="Total increase 20"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l22" HPOS="2444" VPOS="3050" WIDTH="1248" HEIGHT="91" BASELINE="2444 3102 3692 3102" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2444 3102 2444 3133 3688 3141 3692 3102 3692 3050 2444 3050 2444 3102"/>
+                        </Shape>
+                        <String CONTENT="Total decrease 33"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l24" HPOS="1590" VPOS="3215" WIDTH="1322" HEIGHT="108" BASELINE="1594 3289 2912 3280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2890 3215 1590 3228 1594 3289 1594 3323 2908 3315 2912 3280 2899 3215 2890 3215"/>
+                        </Shape>
+                        <String CONTENT="DEATHS CLASSIFIED ACCORDING TO AGE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l25" HPOS="1204" VPOS="3362" WIDTH="1972" HEIGHT="91" BASELINE="1209 3418 3176 3414" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3155 3371 3111 3362 1204 3362 1209 3418 1209 3453 3172 3449 3176 3414 3163 3371 3155 3371"/>
+                        </Shape>
+                        <String CONTENT="Infants"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l27" HPOS="1204" VPOS="3449" WIDTH="1951" HEIGHT="86" BASELINE="1204 3501 3155 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 3501 1204 3535 3155 3535 3155 3501 3155 3449 1204 3449 1204 3501"/>
+                        </Shape>
+                        <String CONTENT="Children"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l26" HPOS="3198" VPOS="3414" WIDTH="104" HEIGHT="173" BASELINE="3250 3418 3254 3587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3250 3418 3198 3418 3211 3587 3254 3587 3302 3574 3293 3414 3250 3418"/>
+                        </Shape>
+                        <String CONTENT="5 6 8"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l28" HPOS="1209" VPOS="3531" WIDTH="1933" HEIGHT="91" BASELINE="1209 3583 3142 3583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3583 1209 3622 3142 3622 3142 3583 3142 3531 1209 3531 1209 3583"/>
+                        </Shape>
+                        <String CONTENT="Adults under fifty"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l29" HPOS="1209" VPOS="3596" WIDTH="2041" HEIGHT="113" BASELINE="1213 3670 3246 3665 3250 3631" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3670 1213 3709 3246 3709 3250 3631 3207 3596 1209 3613 1213 3670"/>
+                        </Shape>
+                        <String CONTENT="Adults over sixty¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l30" HPOS="3163" VPOS="3631" WIDTH="152" HEIGHT="186" BASELINE="3233 3813 3250 3631" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3241 3639 3172 3652 3163 3800 3233 3813 3289 3817 3315 3778 3315 3774 3315 3769 3315 3765 3293 3631 3250 3631 3241 3631 3241 3639"/>
+                        </Shape>
+                        <String CONTENT="14 33"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l31" HPOS="1841" VPOS="3943" WIDTH="802" HEIGHT="99" BASELINE="1846 3999 2643 4008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1846 3999 1841 4034 2634 4042 2643 4008 2639 3951 1846 3943 1846 3999"/>
+                        </Shape>
+                        <String CONTENT="NOTE 2 (see p. 184)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l32" HPOS="628" VPOS="4142" WIDTH="3389" HEIGHT="100" BASELINE="632 4207 4017 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="632 4207 632 4242 4013 4233 4017 4199 4004 4142 628 4147 632 4207"/>
+                        </Shape>
+                        <String CONTENT="Stone drills were made of glassy basalt, which was flaked like the arrow-heads. They were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l33" HPOS="472" VPOS="4238" WIDTH="1525" HEIGHT="95" BASELINE="476 4294 1997 4303" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4294 472 4324 1989 4333 1997 4303 1993 4246 498 4238 476 4294"/>
+                        </Shape>
+                        <String CONTENT="hafted in handles made of antler or wood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l34" HPOS="628" VPOS="4337" WIDTH="3402" HEIGHT="96" BASELINE="632 4402 4030 4394" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="632 4402 632 4433 4030 4424 4030 4394 4017 4337 628 4342 632 4402"/>
+                        </Shape>
+                        <String CONTENT="Stone knives and stone chisels were hafted in wooden handles by being placed in a slit which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l35" HPOS="481" VPOS="4441" WIDTH="3532" HEIGHT="91" BASELINE="481 4498 4013 4498" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 4498 481 4532 4013 4532 4013 4498 4013 4441 481 4441 481 4498"/>
+                        </Shape>
+                        <String CONTENT="was filled with gum. Then a lashing was applied around the wood. They were also hafted in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l36" HPOS="476" VPOS="4532" WIDTH="3532" HEIGHT="100" BASELINE="481 4593 4008 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 4593 481 4632 4004 4623 4008 4584 3995 4532 476 4537 481 4593"/>
+                        </Shape>
+                        <String CONTENT="antler. The piece of antler was boiled, so as to make it soft. Then the stone blade was driven into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l37" HPOS="476" VPOS="4636" WIDTH="3537" HEIGHT="96" BASELINE="476 4693 4013 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4693 476 4732 4008 4732 4013 4693 4008 4636 498 4636 476 4693"/>
+                        </Shape>
+                        <String CONTENT="its end. When cooling and drying, the antler became very hard, and held the blade firmly, so that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l38" HPOS="476" VPOS="4727" WIDTH="3537" HEIGHT="100" BASELINE="481 4792 4013 4784" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 4792 481 4827 4008 4818 4013 4784 4000 4727 476 4732 481 4792"/>
+                        </Shape>
+                        <String CONTENT="no lashing and no gum were required to hold it in place. Both of these methods are applied at the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l39" HPOS="476" VPOS="4827" WIDTH="3532" HEIGHT="108" BASELINE="481 4892 4008 4883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 4892 481 4935 4004 4935 4008 4883 3995 4827 476 4831 481 4892"/>
+                        </Shape>
+                        <String CONTENT="present time in hafting iron tools. It would seem that handles of antler, such as described here,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l40" HPOS="476" VPOS="4922" WIDTH="3532" HEIGHT="109" BASELINE="481 4987 4008 4979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 4987 481 5022 4000 5031 4008 4979 3995 4922 476 4927 481 4987"/>
+                        </Shape>
+                        <String CONTENT="were not attached to wooden handles. This method of hafting seems to have been in use among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l41" HPOS="481" VPOS="5026" WIDTH="1079" HEIGHT="100" BASELINE="481 5087 1560 5087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 5087 481 5126 1560 5126 1560 5087 1560 5026 481 5026 481 5087"/>
+                        </Shape>
+                        <String CONTENT="the tribes of the Fraser Delta."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l42" HPOS="1841" VPOS="5200" WIDTH="776" HEIGHT="117" BASELINE="1846 5282 2617 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1846 5282 1846 5317 2613 5312 2617 5278 2608 5221 1867 5200 1863 5200 1859 5200 1854 5200 1854 5204 1841 5213 1846 5282"/>
+                        </Shape>
+                        <String CONTENT="NOTE 3 (see p. 276)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l43" HPOS="641" VPOS="5412" WIDTH="3367" HEIGHT="104" BASELINE="641 5477 4008 5477" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3982 5412 641 5412 641 5477 641 5516 4008 5516 4008 5477 4008 5429 3982 5412"/>
+                        </Shape>
+                        <String CONTENT="The stake was generally valued at twelve counters, which were represented by twelve sticks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l44" HPOS="476" VPOS="5516" WIDTH="3532" HEIGHT="100" BASELINE="481 5581 4008 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 5581 481 5616 4004 5616 4008 5572 3995 5516 476 5520 481 5581"/>
+                        </Shape>
+                        <String CONTENT="Each party had six of these counters. When one party guessed wrong, they forfeited a counter,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l45" HPOS="481" VPOS="5611" WIDTH="3523" HEIGHT="96" BASELINE="485 5676 4004 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="485 5676 485 5707 4000 5698 4004 5668 3991 5611 481 5616 485 5676"/>
+                        </Shape>
+                        <String CONTENT="which was thrown over to the party opposite. When one of the parties guessed right, the gambling-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l46" HPOS="476" VPOS="5707" WIDTH="3532" HEIGHT="95" BASELINE="481 5767 4008 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 5767 481 5802 4008 5798 4008 5759 3995 5707 476 5707 481 5767"/>
+                        </Shape>
+                        <String CONTENT="bones were thrown over to them, and it was their turn to sing and to hide the bones. When one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l47" HPOS="472" VPOS="5802" WIDTH="3532" HEIGHT="113" BASELINE="476 5871 4004 5858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5871 476 5915 4000 5902 4004 5858 3991 5802 472 5811 476 5871"/>
+                        </Shape>
+                        <String CONTENT="party won all the counters, the game was at an end. When a large number of gamblers took part in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l48" HPOS="476" VPOS="5897" WIDTH="1777" HEIGHT="104" BASELINE="481 5958 2253 5967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 5958 476 5993 2244 6001 2253 5967 2249 5906 481 5897 481 5958"/>
+                        </Shape>
+                        <String CONTENT="the game, two pairs of gambling-bones were used."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l49" HPOS="1404" VPOS="6079" WIDTH="1803" HEIGHT="96" BASELINE="1404 6131 3207 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6131 1404 6175 3207 6175 3207 6131 3207 6079 1404 6079 1404 6131"/>
+                        </Shape>
+                        <String CONTENT="¹ No deaths were recorded of adults between fifty and sixty."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-233_l50" HPOS="2123" VPOS="6170" WIDTH="230" HEIGHT="122" BASELINE="2132 6257 2353 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2132 6257 2132 6292 2353 6287 2353 6248 2340 6170 2123 6175 2132 6257"/>
+                        </Shape>
+                        <String CONTENT="[391]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

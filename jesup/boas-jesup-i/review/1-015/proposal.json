@@ -1,0 +1,83 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "MEMOIRS",
+      "second": {
+        "50": {
+          "read": "MEMOIRS",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "OF THE"
+    },
+    "2": {
+      "text": "AMERICAN MUSEUM OF NATURAL HISTORY."
+    },
+    "3": {
+      "text": "The Jesup North Pacific Expedition."
+    },
+    "4": {
+      "text": "INTRODUCTION."
+    },
+    "5": {
+      "text": "It is only a few years since anthropology has begun to take its rank"
+    },
+    "6": {
+      "text": "among other sciences, and it would seem that it is already approaching the"
+    },
+    "7": {
+      "text": "solution of its problem,— that it is laying down the laws governing the"
+    },
+    "8": {
+      "text": "growth of culture."
+    },
+    "9": {
+      "text": "The history of anthropology is but a repetition of that of other sciences."
+    },
+    "10": {
+      "text": "When the facts begin to array themselves in seeming order, the ultimate"
+    },
+    "11": {
+      "text": "goal of inquiry appears to be near at hand. The fundamental laws which"
+    },
+    "12": {
+      "text": "governed the growth of culture and civilization seem to manifest themselves"
+    },
+    "13": {
+      "text": "conspicuously, and the chaos of beliefs and customs appears to fall into"
+    },
+    "14": {
+      "text": "beautiful order. But investigation goes on incessantly. New facts are dis-"
+    },
+    "15": {
+      "text": "closed, and shake the foundation of theories that seemed firmly established."
+    },
+    "16": {
+      "text": "The beautiful, simple order is broken, and the student stands aghast before"
+    },
+    "17": {
+      "text": "the multitude and complexity of facts that belie the symmetry of the edifice"
+    },
+    "18": {
+      "text": "that he had laboriously erected. Such was the history of geology, such the"
+    },
+    "19": {
+      "text": "history of biology. The phenomena, as long as imperfectly known, lend"
+    },
+    "20": {
+      "text": "themselves to grand and simple theories that explain all being. But when"
+    },
+    "21": {
+      "text": "painstaking and laborious inquiry discloses the complexity of the phenomena,"
+    },
+    "22": {
+      "text": "new foundations must be laid, and the new edifice is erected more slowly."
+    }
+  }
+}

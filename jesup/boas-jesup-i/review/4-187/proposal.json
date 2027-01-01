@@ -1,0 +1,207 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "345"
+    },
+    "2": {
+      "text": "One place of this kind is on the west side of Fraser River, opposite Fosters"
+    },
+    "3": {
+      "text": "Bar, in the country of the Upper Fraser band. There are three high mountains"
+    },
+    "4": {
+      "text": "here,— the highest one in the middle, called Aˊmotᴇn, which is believed to be a",
+      "native": "Aˊmotᴇn",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "62": {
+          "read": "Aˊmotᴇn,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "man; and his wives on each side, called Ntsêkêˊlxtîn and Seˊiyuk. If an Indian",
+      "native": "Ntsêkêˊlxtîn Seˊiyuk",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "59": {
+          "read": "Ntsêkêˊlxtîn",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "Seˊiyuk.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "at any time takes a stick, and threatens to strike, or makes the motion of strik-"
+    },
+    "7": {
+      "text": "ing, Aˊmotᴇn with it, it will at once rain. The mountain Kazik, near Lytton,",
+      "native": "Aˊmotᴇn",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "11": {
+          "read": "Aˊmotᴇn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "was also believed to possess supernatural power. When a person who had a"
+    },
+    "9": {
+      "text": "strong guardian spirit pointed at it, it would rain. Still another mountain of"
+    },
+    "10": {
+      "text": "this kind is the peak Skoiäˊiks, north of Spences Bridge.",
+      "native": "Skoiäˊiks",
+      "resolved": "ä = a+U+0308 | ˊ = U+02CA",
+      "second": {
+        "47": {
+          "read": "Skoiäˊiks,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "Roots, etc., growing near a haunted or mysterious lake, should not be dug"
+    },
+    "12": {
+      "text": "or gathered. Vegetation near such a lake is called its “blanket.” Swamp-"
+    },
+    "13": {
+      "text": "grass and reeds growing in the water of the lake are called its “hair.” The lake, if"
+    },
+    "14": {
+      "text": "robbed of its blanket, will take revenge by visiting sickness, bad luck, or death"
+    },
+    "15": {
+      "text": "upon the root-gatherer, or by sending an apparition or death-warning to the"
+    },
+    "16": {
+      "text": "person, shortly after which the offender herself, or one of her near relatives,"
+    },
+    "17": {
+      "text": "will die."
+    },
+    "18": {
+      "text": "Some of the first berries picked each season were given as an offering to"
+    },
+    "19": {
+      "text": "the earth, or more generally to the mountains. The offering was made by an"
+    },
+    "20": {
+      "text": "old gray-haired person, who at the same time danced, and held the fruit out to-"
+    },
+    "21": {
+      "text": "ward the mountain-tops. Before addressing the latter in particular, the word"
+    },
+    "22": {
+      "text": "“qaiˊlūs” was repeated twice. This was perhaps a term of address, or the",
+      "native": "qaiˊlūs",
+      "resolved": "ˊ = U+02CA | ū = u+U+0304",
+      "meaning": {
+        "qaiˊlūs": "perhaps a term of address, or the name of the earth or mountain deity"
+      },
+      "second": {
+        "6": {
+          "read": "“qaiˊlūs”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "name of the earth or mountain deity, after the manner of Indians praying in the"
+    },
+    "24": {
+      "text": "sweat-house, who address the deity presiding over the act of sweat-bathing as"
+    },
+    "25": {
+      "text": "“kwaluˊs” or “swaluˊs.” The people painted their faces red, and danced for",
+      "native": "kwaluˊs swaluˊs",
+      "resolved": "ˊ = U+02CA",
+      "note": "thin vertical speck at the baseline between 'or' and the opening quotation mark",
+      "class": "artifact",
+      "second": {
+        "6": {
+          "read": "“kwaluˊs”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "24": {
+          "read": "“swaluˊs.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "some little time."
+    },
+    "27": {
+      "text": "When wishing to put an end to a spell of heavy rain, the Indians prayed to"
+    },
+    "28": {
+      "text": "the Rain. The supplicant held in the fire for a short time a stick about three"
+    },
+    "29": {
+      "text": "feet long and two inches in diameter, then described a circle with it, commencing"
+    },
+    "30": {
+      "text": "near the east, and following the sun’s course until it reached the east again, to-"
+    },
+    "31": {
+      "text": "ward which quarter he held the stick, and addressed the Rain as follows:"
+    },
+    "32": {
+      "text": "“Now then, you must quit raining, the people are miserable. Ye mountains,"
+    },
+    "33": {
+      "text": "become clear.” The stick was again placed in the fire, and then a circle was"
+    },
+    "34": {
+      "text": "described with it in the same manner, commencing in the east, and following the"
+    },
+    "35": {
+      "text": "sun’s course around to the east again, and stopping in the south, to which quarter"
+    },
+    "36": {
+      "text": "the stick was pointed, and the previous address repeated. The stick was again"
+    },
+    "37": {
+      "text": "passed through the flames, and other circles were described, stopping at the west"
+    },
+    "38": {
+      "text": "and then at the north, each quarter being addressed as before. The stick was"
+    },
+    "39": {
+      "text": "then thrown into the fire, and the supplicant sat down or smoked."
+    },
+    "40": {
+      "text": "In spring the warm Chinook Wind was prayed to: “Remain thou indeed,"
+    },
+    "41": {
+      "text": "and blow and dry up the earth. It is good that thou camest.”",
+      "second": {
+        "93": {
+          "read": "camest.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "Every morning one of the oldest members of each household went out of"
+    },
+    "43": {
+      "text": "the house at the break of day, and prayed to the Dawn. The Dawn of the Day"
+    }
+  }
+}

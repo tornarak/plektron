@@ -1,0 +1,292 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "60"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "front is painted with the design of a raven. They are the ancestors of the"
+    },
+    "3": {
+      "text": "Aʟqlaˊxʟ. It is said that Nuqaiˊtsta married the son of Sᴇmsiutāˊk˙as, the",
+      "native": "Aʟqlaˊxʟ Nuqaiˊtsta Sᴇmsiutāˊk˙as",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | ᴇ = U+1D07 | ā = a+U+0304 | ˙ = U+02D9",
+      "second": {
+        "6": {
+          "read": "Aʟqlaˊxʟ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "42": {
+          "read": "Nuqaiˊtsta",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "Sᴇmsiutāˊk˙as,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "ancestor of the tribe of Nusxēˊq!.",
+      "native": "Nusxēˊq!",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "86": {
+          "read": "Nusxēˊq!.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "TRADITION OF STSK˙ĒˊIL.",
+      "native": "STSK˙ĒˊIL",
+      "resolved": "˙ = U+02D9 | E = U+0045 | Ē = E+U+0304 | ˊ = U+02CA | I = U+0049",
+      "as_printed": {
+        "STSK˙ĒˊIL": "printed in the heading in capitals/small capitals: STSK·ĒˊIL"
+      },
+      "second": {
+        "76": {
+          "read": "STSK˙ĒˊIL.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "STSK˙ĒˊIL.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Alk˙ʼalaˊlîs, with his three brothers, was sent down from heaven to the",
+      "native": "Alk˙ʼalaˊlîs",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "9": {
+          "read": "Alk˙ʼalaˊlîs,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "mountain Skōlōˊk˙ʟ. They descended the mountain and settled in Stsk˙ēˊiʟ.",
+      "native": "Skōlōˊk˙ʟ Stsk˙ēˊiʟ",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F | ē = e+U+0304",
+      "second": {
+        "93": {
+          "read": "in Stsk˙ēˊiʟ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "19": {
+          "read": "Skōlōˊk˙ʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Here they were visited by the Raven and his tribe. They saw that the"
+    },
+    "9": {
+      "text": "people of the Raven had an abundance of abelone shells, while they them-"
+    },
+    "10": {
+      "text": "selves did not possess any. Then Alk˙ʼalaˊlîs said to his brothers, “Let us",
+      "native": "Alk˙ʼalaˊlîs",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "52": {
+          "read": "Alk˙ʼalaˊlîs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "try to find abelone shells.” They covered the bottom of their canoe with"
+    },
+    "12": {
+      "text": "mats, launched it, went aboard, and started. Whenever they met any one,"
+    },
+    "13": {
+      "text": "they hid on the beach. Finally they reached the ocean; and after they had"
+    },
+    "14": {
+      "text": "travelled a long time without finding abelone shells, they intended to return,"
+    },
+    "15": {
+      "text": "but they had lost their way. When they turned their canoe to go back,"
+    },
+    "16": {
+      "text": "they seemed to be surrounded by land on all sides. They did not know"
+    },
+    "17": {
+      "text": "which way to turn, and began to cry. Night came on; and when it grew"
+    },
+    "18": {
+      "text": "daylight again, they saw a Raven soaring over the canoe. He came down"
+    },
+    "19": {
+      "text": "lower and lower, and finally lighted on the canoe. He said to them, “My"
+    },
+    "20": {
+      "text": "name is Qāˊʼxaxsila. I am going to give you supernatural power. I shall",
+      "native": "Qāˊʼxaxsila",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "doubt": {
+        "Qāˊʼxaxsila": "the mark over a is read as macron (ā); it may be a tilde or other mark"
+      },
+      "second": {
+        "19": {
+          "read": "Qāˊʼxaxsila.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "20": {
+          "read": "Qāˊʼxaxsila.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "show you the way you desire to go. You will find a cave in yonder mountain."
+    },
+    "22": {
+      "text": "Cover your canoe with mats, and enter it.” They did as they were bidden."
+    },
+    "23": {
+      "text": "They found that the roof of the cave was covered with starfishes, which fell"
+    },
+    "24": {
+      "text": "down on their canoe, but they were kept from them by the mats with which"
+    },
+    "25": {
+      "text": "they were covered."
+    },
+    "26": {
+      "text": "After some time they emerged into the open. They found themselves"
+    },
+    "27": {
+      "text": "near a beach which was covered with abelone shells. They filled their"
+    },
+    "28": {
+      "text": "canoe, and covered their paddles and their hats with shells. Then Alk˙ʼalaˊlîs’s",
+      "native": "Alk˙ʼalaˊlîs’s",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA | î = i+U+0302",
+      "doubt": {
+        "Alk˙ʼalaˊlîs’s": "the half stroke over i is read as a worn circumflex (î); it may be a plain i"
+      },
+      "second": {
+        "91": {
+          "read": "Alk˙ʼalaˊlîs’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "brother took the name Winx˙sīˊwala, his second brother took the name",
+      "native": "Winx˙sīˊwala",
+      "resolved": "˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA",
+      "doubt": {
+        "Winx˙sīˊwala": "the marked i is read as ī (macron over i); it may be ɪ (small capital I)"
+      },
+      "second": {
+        "41": {
+          "read": "Winx˙sīˊwala,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "42": {
+          "read": "Winx˙sīˊwala,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "Nuswēˊnamx˙, and the third one took the name Sat!īˊla. Now they were",
+      "native": "Nuswēˊnamx˙ Sat!īˊla",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ī = i+U+0304",
+      "doubt": {
+        "Sat!īˊla": "the marked i is read as ī (macron over i); it may be ɪ (small capital I)"
+      },
+      "second": {
+        "72": {
+          "read": "Sat!īˊla.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "Sat!īˊla.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "Nuswēˊnamx˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "glad, and they prepared to return to their home. The Raven, who had staid"
+    },
+    "32": {
+      "text": "with them, gave them directions which way to go. They returned after a"
+    },
+    "33": {
+      "text": "year’s absence. When they were approaching their village, Alk˙ʼalaˊlîs said",
+      "native": "Alk˙ʼalaˊlîs",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "85": {
+          "read": "Alk˙ʼalaˊlîs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "to his youngest brother, to tease him, “I am sure only your wife has re-"
+    },
+    "35": {
+      "text": "mained true to you; but our wives, I think, have given us up for lost, and"
+    },
+    "36": {
+      "text": "have taken new husbands. When the brothers arrived home, they found that"
+    },
+    "37": {
+      "text": "only Sat!īˊla’s wife had remained true to her husband. All the others had",
+      "native": "Sat!īˊla’s",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "doubt": {
+        "Sat!īˊla’s": "the marked i is read as ī (macron over i); it may be ɪ (small capital I)"
+      },
+      "second": {
+        "13": {
+          "read": "Sat!īˊla’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "taken new husbands. Then the elder brothers were ashamed. They showed"
+    },
+    "39": {
+      "text": "the people their canoe filled with abelone shells. They married again; and"
+    },
+    "40": {
+      "text": "Alk˙ʼalaˊlîs had a daughter, to whom he gave the name Aʟpʟlxāˊnyuʟēˊx.",
+      "native": "Alk˙ʼalaˊlîs Aʟpʟlxāˊnyuʟēˊx",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA | î = i+U+0302 | ʟ = U+029F | ā = a+U+0304 | ē = e+U+0304",
+      "doubt": {
+        "Alk˙ʼalaˊlîs": "the half stroke over i is read as a worn circumflex (î); it may be a plain i"
+      },
+      "second": {
+        "9": {
+          "read": "Alk˙ʼalaˊlîs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Aʟpʟlxāˊnyuʟēˊx.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

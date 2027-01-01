@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-030.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-030.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-030" HPOS="1486" VPOS="1222" WIDTH="3568" HEIGHT="5282"><TextLine ID="mz_2-030_l1" HPOS="1508" VPOS="1222" WIDTH="161" HEIGHT="130" BASELINE="1513 1313 1669 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1513 1313 1513 1352 1669 1317 1669 1304 1660 1239 1599 1222 1595 1222 1591 1222 1586 1222 1508 1248 1513 1313"/>
+                        </Shape>
+                        <String CONTENT="50"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l2" HPOS="1950" VPOS="1239" WIDTH="2649" HEIGHT="108" BASELINE="1955 1313 4599 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4560 1239 1950 1243 1955 1313 1955 1347 4595 1339 4599 1304 4595 1291 4560 1239"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l3" HPOS="1695" VPOS="1477" WIDTH="3355" HEIGHT="100" BASELINE="1695 1542 5050 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1695 1542 1695 1577 5050 1577 5050 1542 5050 1482 1695 1477 1695 1542"/>
+                        </Shape>
+                        <String CONTENT="It is very remarkable, that, besides the ancestors of the villages enum-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l4" HPOS="1495" VPOS="1603" WIDTH="3551" HEIGHT="91" BASELINE="1495 1664 5046 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 1664 1495 1694 5046 1694 5046 1664 5046 1603 1495 1603 1495 1664"/>
+                        </Shape>
+                        <String CONTENT="erated here, the Bella Coola state that the Sun created a number of men"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l5" HPOS="1500" VPOS="1715" WIDTH="3541" HEIGHT="96" BASELINE="1504 1776 5041 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 1776 1500 1802 5033 1811 5041 1785 5037 1724 1504 1715 1504 1776"/>
+                        </Shape>
+                        <String CONTENT="whom he sent down to a mountain on Skeena River, and that they became"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l6" HPOS="1500" VPOS="1845" WIDTH="3546" HEIGHT="91" BASELINE="1500 1906 5046 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 1906 1500 1936 5046 1936 5046 1906 5046 1845 1500 1845 1500 1906"/>
+                        </Shape>
+                        <String CONTENT="the ancestors of a part of the Tsimshian. Another group of men was sent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l7" HPOS="1500" VPOS="1962" WIDTH="3541" HEIGHT="100" BASELINE="1500 2023 5041 2023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 2023 1500 2062 5041 2062 5041 2023 5041 1962 1500 1962 1500 2023"/>
+                        </Shape>
+                        <String CONTENT="down to Bute Inlet, and later on migrated to Bella Coola River. The names"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l8" HPOS="1495" VPOS="2062" WIDTH="2107" HEIGHT="135" BASELINE="1500 2140 3602 2132" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 2140 1500 2171 2184 2197 2189 2197 2726 2171 3377 2192 3381 2192 3385 2192 3390 2192 3416 2175 3437 2192 3442 2192 3446 2192 3450 2192 3602 2162 3602 2132 3593 2080 1573 2062 1569 2062 1565 2062 1495 2084 1500 2140"/>
+                        </Shape>
+                        <String CONTENT="of these villages and men are as follows: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l10" HPOS="2393" VPOS="2305" WIDTH="407" HEIGHT="104" BASELINE="2393 2361 2800 2361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2393 2361 2393 2383 2475 2409 2479 2409 2484 2409 2800 2383 2800 2361 2800 2305 2393 2305 2393 2361"/>
+                        </Shape>
+                        <String CONTENT="VILLAGE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l9" HPOS="3671" VPOS="2292" WIDTH="482" HEIGHT="100" BASELINE="3676 2361 4153 2353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3676 2361 3676 2392 4153 2383 4153 2353 4140 2292 3671 2296 3676 2361"/>
+                        </Shape>
+                        <String CONTENT="ANCESTORS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l11" HPOS="2063" VPOS="2444" WIDTH="1037" HEIGHT="91" BASELINE="2063 2500 3100 2500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2063 2444 3100 2444 3100 2535 2063 2535"/>
+                        </Shape>
+                        <String CONTENT="Nusqaˊpts (Skeena River)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-030-2444-3100" HPOS="3100" VPOS="2444" WIDTH="1495" HEIGHT="91" BASELINE="3100 2500 4595 2500"><Shape><Polygon POINTS="3100 2444 4595 2444 4595 2535 3100 2535"/></Shape><String HPOS="3100" VPOS="2444" WIDTH="1495" HEIGHT="91" CONTENT="Teqōˊmnōʟ, Aʼustē, Sxōˊya, and their"/></TextLine><TextLine ID="mz_2-030_l12" HPOS="3299" VPOS="2539" WIDTH="711" HEIGHT="95" BASELINE="3303 2604 4010 2595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3303 2604 3303 2634 4005 2626 4010 2595 3997 2539 3299 2543 3303 2604"/>
+                        </Shape>
+                        <String CONTENT="sister K˙ʼimîʟqaˊn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l13" HPOS="2059" VPOS="2660" WIDTH="750" HEIGHT="96" BASELINE="2059 2721 2809 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2059 2721 2059 2756 2809 2756 2809 2721 2809 2660 2059 2660 2059 2721"/>
+                        </Shape>
+                        <String CONTENT="Naˊus (Bute Inlet)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l14" HPOS="3212" VPOS="2665" WIDTH="1383" HEIGHT="91" BASELINE="3212 2721 4595 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3212 2721 3212 2756 4595 2756 4595 2721 4595 2665 3212 2665 3212 2721"/>
+                        </Shape>
+                        <String CONTENT="Nānatskuīʟ, Anoxēmaˊaxōts, Spāˊn-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l15" HPOS="3307" VPOS="2738" WIDTH="846" HEIGHT="117" BASELINE="3312 2821 4153 2812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3312 2821 3312 2855 4148 2847 4153 2812 4144 2760 3728 2738 3723 2738 3719 2738 3676 2760 3576 2743 3572 2743 3307 2764 3312 2821"/>
+                        </Shape>
+                        <String CONTENT="paʟtnaix˙, Ōʼmeaʟk˙as."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l16" HPOS="1690" VPOS="2933" WIDTH="3356" HEIGHT="135" BASELINE="1695 3020 5046 3029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1695 3020 1690 3042 1734 3068 1738 3068 1742 3068 5041 3050 5046 3029 5046 2964 4981 2938 4976 2938 4972 2938 4855 2959 4829 2938 4825 2938 4820 2938 4816 2938 4812 2938 4725 2959 4673 2938 4669 2938 4664 2938 4443 2959 4339 2938 4335 2938 4131 2959 4079 2938 4075 2938 4070 2938 3940 2959 3893 2938 3888 2938 3884 2938 3754 2959 3563 2938 3559 2938 3420 2959 3260 2933 3255 2933 3251 2933 3195 2959 2952 2959 2904 2933 2900 2933 2895 2933 1695 2951 1695 3020"/>
+                        </Shape>
+                        <String CONTENT="The full traditions referring to them will be found at the end of this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l17" HPOS="1495" VPOS="3076" WIDTH="3551" HEIGHT="100" BASELINE="1500 3141 5046 3150" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 3141 1495 3167 5037 3176 5046 3150 5041 3085 1500 3076 1500 3141"/>
+                        </Shape>
+                        <String CONTENT="chapter. Each of these ancestors, when sent down to our world, received a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l18" HPOS="1495" VPOS="3193" WIDTH="3538" HEIGHT="100" BASELINE="1500 3258 5033 3267" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 3258 1495 3284 5024 3293 5033 3267 5028 3202 1500 3193 1500 3258"/>
+                        </Shape>
+                        <String CONTENT="salmon-weir, which was placed across the river at the locality where they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l19" HPOS="1495" VPOS="3310" WIDTH="3546" HEIGHT="104" BASELINE="1500 3375 5041 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 3375 1495 3405 5033 3414 5041 3384 5037 3323 1500 3310 1500 3375"/>
+                        </Shape>
+                        <String CONTENT="built their village. I shall now relate a number of traditions of the various"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l20" HPOS="1500" VPOS="3418" WIDTH="403" HEIGHT="139" BASELINE="1504 3501 1903 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 3501 1504 3531 1764 3557 1768 3557 1903 3522 1903 3492 1894 3436 1569 3418 1565 3418 1560 3418 1500 3440 1504 3501"/>
+                        </Shape>
+                        <String CONTENT="villages."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l21" HPOS="2726" VPOS="3652" WIDTH="1128" HEIGHT="122" BASELINE="2731 3743 3854 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2731 3743 2731 3774 3849 3765 3854 3735 3845 3678 3502 3652 3498 3652 3494 3652 3489 3652 3489 3657 3468 3678 2891 3678 2748 3657 2744 3657 2739 3657 2735 3657 2735 3661 2731 3661 2726 3661 2731 3743"/>
+                        </Shape>
+                        <String CONTENT="TRADITION OF SEˊLIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l22" HPOS="1690" VPOS="3869" WIDTH="3360" HEIGHT="104" BASELINE="1695 3934 5050 3943" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="5033 3878 4989 3878 4985 3873 1695 3869 1695 3934 1690 3964 5041 3973 5050 3943 5046 3878 5033 3878"/>
+                        </Shape>
+                        <String CONTENT="In the beginning our world was dark. At that time Tōtosōˊnx descended"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l23" HPOS="1491" VPOS="3995" WIDTH="3555" HEIGHT="95" BASELINE="1495 4055 5046 4064" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 4055 1491 4081 5037 4090 5046 4064 5041 4003 1495 3995 1495 4055"/>
+                        </Shape>
+                        <String CONTENT="from heaven, and reached our world on a mountain near the river Waˊk˙i-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l24" HPOS="1491" VPOS="4112" WIDTH="3555" HEIGHT="113" BASELINE="1495 4173 5046 4181" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 4173 1491 4207 1517 4225 1521 4225 1526 4225 1530 4225 5041 4207 5046 4181 5041 4121 1495 4112 1495 4173"/>
+                        </Shape>
+                        <String CONTENT="tᴇmai (Fraser River). Here he built a house, in which he lived in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l25" HPOS="1495" VPOS="4233" WIDTH="3546" HEIGHT="117" BASELINE="1500 4298 5041 4307" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 4298 1495 4329 1521 4346 1526 4346 1530 4346 1534 4346 3238 4329 3264 4350 3268 4350 3273 4350 3277 4350 5037 4329 5041 4307 5037 4238 1500 4233 1500 4298"/>
+                        </Shape>
+                        <String CONTENT="company of the Raven. The latter had a black canoe which was called"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l26" HPOS="1504" VPOS="4346" WIDTH="3542" HEIGHT="130" BASELINE="1508 4402 5046 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 4402 1504 4433 1638 4463 1643 4467 1890 4467 1890 4463 1894 4463 1898 4463 1933 4441 2197 4463 2202 4463 2206 4463 2250 4441 2393 4467 2397 4467 2401 4467 2445 4446 2531 4467 2536 4467 2540 4467 3364 4450 3416 4472 3420 4472 3424 4472 3429 4472 3494 4450 3559 4472 3563 4472 3567 4472 3958 4450 4170 4476 4174 4476 5041 4450 5046 4420 5041 4363 1508 4346 1508 4402"/>
+                        </Shape>
+                        <String CONTENT="“Raven.” The two resolved to travel in order to find people. They de-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l27" HPOS="1495" VPOS="4476" WIDTH="3555" HEIGHT="95" BASELINE="1500 4537 5050 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 4537 1495 4563 5041 4571 5050 4545 5046 4480 1500 4476 1500 4537"/>
+                        </Shape>
+                        <String CONTENT="scended the river until they came to the sea. After some time they reached"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l28" HPOS="1500" VPOS="4602" WIDTH="3541" HEIGHT="91" BASELINE="1500 4662 5041 4662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 4662 1500 4693 5041 4693 5041 4662 5041 4602 1500 4602 1500 4662"/>
+                        </Shape>
+                        <String CONTENT="a house which was covered inside and outside with abelone shells. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l29" HPOS="1491" VPOS="4714" WIDTH="3550" HEIGHT="109" BASELINE="1495 4775 5041 4784" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 4775 1491 4805 1517 4823 1521 4823 1526 4823 1530 4823 5037 4805 5041 4784 5037 4723 1495 4714 1495 4775"/>
+                        </Shape>
+                        <String CONTENT="totem-post of the house was also covered with shells. It shone like the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l30" HPOS="1495" VPOS="4844" WIDTH="3551" HEIGHT="91" BASELINE="1495 4905 5046 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 4905 1495 4935 5046 4935 5046 4905 5046 4844 1495 4844 1495 4905"/>
+                        </Shape>
+                        <String CONTENT="sun. They saw a canoe on the beach, and this too was completely covered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l31" HPOS="1495" VPOS="4953" WIDTH="3546" HEIGHT="108" BASELINE="1500 5018 5041 5026" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 5018 1495 5044 5033 5061 5041 5026 5037 4961 1500 4953 1500 5018"/>
+                        </Shape>
+                        <String CONTENT="with abelone shells. A chief, whose name was Pᴇlxanēˊmx˙ (“abelone man”),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l32" HPOS="1495" VPOS="5078" WIDTH="3551" HEIGHT="96" BASELINE="1500 5143 5046 5135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 5143 1500 5174 5041 5165 5046 5135 5037 5078 1495 5078 1500 5143"/>
+                        </Shape>
+                        <String CONTENT="invited them to enter his house. As soon as Tōtosōˊnx reached this place, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l33" HPOS="1500" VPOS="5178" WIDTH="3541" HEIGHT="117" BASELINE="1500 5265 5041 5265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 5265 1500 5295 5041 5295 5041 5265 5041 5195 5011 5178 5007 5178 5002 5178 4998 5178 4994 5178 4907 5200 4244 5178 4239 5178 4036 5200 3962 5178 3958 5178 3953 5178 3949 5178 3906 5200 3858 5178 3854 5178 3849 5178 3697 5200 3637 5178 3632 5178 3628 5178 3624 5178 3619 5178 3589 5200 3533 5178 3528 5178 3524 5178 3316 5200 3238 5178 3234 5178 3229 5178 3225 5178 3130 5200 3026 5178 3021 5178 3017 5178 3013 5178 2982 5200 2926 5178 2921 5178 2917 5178 2913 5178 2835 5200 2718 5178 2713 5178 2505 5200 2310 5178 2306 5178 2302 5178 2215 5200 2024 5178 2020 5178 2015 5178 2011 5178 1981 5204 1500 5204 1500 5265"/>
+                        </Shape>
+                        <String CONTENT="sun rose. If he had not found the place of the abelone chief, there would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l34" HPOS="1491" VPOS="5308" WIDTH="3546" HEIGHT="117" BASELINE="1495 5377 5037 5386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 5377 1491 5408 1517 5425 1521 5425 1526 5425 1530 5425 5033 5408 5037 5386 5033 5312 1495 5308 1495 5377"/>
+                        </Shape>
+                        <String CONTENT="be no sun. Tōtosōˊnx did not wish to stay. He looked at the house, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l35" HPOS="1495" VPOS="5442" WIDTH="3551" HEIGHT="91" BASELINE="1495 5503 5046 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 5503 1495 5533 5046 5533 5046 5503 5046 5442 1495 5442 1495 5503"/>
+                        </Shape>
+                        <String CONTENT="saw something turning about on top of it. When they came nearer, he saw"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l36" HPOS="1491" VPOS="5555" WIDTH="3550" HEIGHT="117" BASELINE="1495 5616 5041 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 5616 1491 5646 1521 5668 1526 5668 1530 5668 1534 5668 3013 5650 3290 5672 3294 5672 5037 5650 5041 5624 5037 5564 1495 5555 1495 5616"/>
+                        </Shape>
+                        <String CONTENT="that it was a Mink, which was running about on the roof. Many people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l37" HPOS="1495" VPOS="5668" WIDTH="3551" HEIGHT="108" BASELINE="1495 5741 5046 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 5741 1495 5776 5046 5776 5046 5741 5046 5681 1495 5668 1495 5741"/>
+                        </Shape>
+                        <String CONTENT="were inside the house. When Tōtosōˊnx approached and saw the beautiful"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l38" HPOS="1495" VPOS="5793" WIDTH="3555" HEIGHT="113" BASELINE="1500 5858 5050 5871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 5858 1495 5889 1517 5906 1521 5906 1526 5906 1530 5906 5046 5893 5050 5871 5050 5806 1500 5793 1500 5858"/>
+                        </Shape>
+                        <String CONTENT="canoe, he wished to have it. He offered the chief their canoe in exchange."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l39" HPOS="1495" VPOS="5897" WIDTH="3559" HEIGHT="130" BASELINE="1500 5980 5054 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 5980 1495 6010 1521 6027 1526 6027 1530 6027 1534 6027 5050 6010 5054 5988 5050 5928 4868 5902 4864 5902 4690 5923 4556 5902 4552 5902 4547 5902 4473 5923 4391 5902 4387 5902 4382 5902 4205 5928 3984 5928 3953 5902 3949 5902 3945 5902 3940 5902 3736 5923 3125 5897 3121 5897 3008 5919 2973 5897 2969 5897 2965 5897 2960 5897 2804 5919 2718 5897 2713 5897 2709 5897 2375 5919 1500 5910 1500 5980"/>
+                        </Shape>
+                        <String CONTENT="This offer was accepted, and Tōtosōˊnx travelled on with the abelone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l40" HPOS="1491" VPOS="6036" WIDTH="3559" HEIGHT="113" BASELINE="1495 6101 5050 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 6101 1491 6131 1517 6149 1521 6149 1526 6149 1530 6149 5046 6131 5050 6110 5046 6045 1495 6036 1495 6101"/>
+                        </Shape>
+                        <String CONTENT="canoe. The Raven staid with the abelone chief. Tōtosōˊnx continued his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l41" HPOS="1486" VPOS="6157" WIDTH="3568" HEIGHT="113" BASELINE="1491 6222 5054 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 6222 1486 6253 1513 6270 1517 6270 1521 6270 1526 6270 5050 6266 5054 6231 5050 6166 1491 6157 1491 6222"/>
+                        </Shape>
+                        <String CONTENT="travels, following the course of the sun. First he travelled southward,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l42" HPOS="1491" VPOS="6287" WIDTH="3559" HEIGHT="91" BASELINE="1491 6348 5050 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 6348 1491 6370 5046 6378 5050 6348 5050 6287 1491 6287 1491 6348"/>
+                        </Shape>
+                        <String CONTENT="and came to the post which stands in the west of our world. From"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-030_l43" HPOS="1491" VPOS="6396" WIDTH="3563" HEIGHT="108" BASELINE="1491 6465 5054 6465" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 6465 1491 6500 5050 6504 5054 6465 5054 6404 1491 6396 1491 6465"/>
+                        </Shape>
+                        <String CONTENT="here he travelled on, and reached the copper country, which is situated"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

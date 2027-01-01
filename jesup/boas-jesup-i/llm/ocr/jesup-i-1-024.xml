@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-1-024.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-1-024.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+                <TextBlock ID="text_1-024" HPOS="768" VPOS="697" WIDTH="3562" HEIGHT="5326"><TextLine ID="mz_1-024_l1" HPOS="791" VPOS="705" WIDTH="141" HEIGHT="82" BASELINE="795 767 932 759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="791 748 795 767 795 787 928 783 932 759 921 705 815 708 791 748"/>
+                        </Shape>
+                        <String CONTENT="10"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l2" HPOS="1524" VPOS="697" WIDTH="2089" HEIGHT="105" BASELINE="1528 775 3613 767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3601 736 3578 705 2328 697 2308 701 2269 701 2230 701 2190 701 2151 701 2112 701 2073 701 2034 701 1994 701 1955 701 1916 705 1877 705 1838 705 1798 705 1759 705 1720 705 1681 705 1642 705 1602 705 1563 705 1536 705 1524 708 1528 775 1528 802 3609 795 3613 767 3605 748 3601 736"/>
+                        </Shape>
+                        <String CONTENT="OPERATIONS OF THE EXPEDITION IN 1897."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l3" HPOS="779" VPOS="947" WIDTH="3543" HEIGHT="90" BASELINE="779 1002 4322 1002" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4307 951 4268 947 4228 947 779 947 779 959 779 1002 779 1037 4322 1037 4322 1002 4322 951 4307 951"/>
+                        </Shape>
+                        <String CONTENT="mous gap, and a trail leads westward, following a small river that takes its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l4" HPOS="772" VPOS="1053" WIDTH="3547" HEIGHT="122" BASELINE="776 1120 4319 1128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 1120 772 1151 799 1171 803 1171 807 1171 811 1171 2351 1155 2551 1175 2555 1175 4315 1155 4319 1128 4311 1053 776 1057 776 1120"/>
+                        </Shape>
+                        <String CONTENT="rise in the high mountains of the range. Gradually the valley narrows, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l5" HPOS="779" VPOS="1167" WIDTH="3543" HEIGHT="109" BASELINE="779 1249 4322 1249" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="779 1249 779 1276 4322 1276 4322 1249 4322 1190 4221 1167 4217 1167 4087 1186 3578 1167 3574 1167 3570 1167 3566 1167 3535 1190 3080 1190 2955 1167 2951 1167 2778 1186 2684 1167 2680 1167 2574 1186 2516 1167 2512 1167 2508 1167 2504 1167 2457 1186 2406 1167 2402 1167 2398 1167 2179 1186 2116 1167 2112 1167 2108 1167 2104 1167 2049 1186 1987 1167 1983 1167 1979 1167 1889 1186 1834 1167 1830 1167 1826 1167 1650 1186 1555 1167 1552 1167 1387 1186 1222 1167 1218 1167 1077 1186 979 1167 975 1167 971 1167 928 1186 826 1167 823 1167 819 1167 779 1186 779 1249"/>
+                        </Shape>
+                        <String CONTENT="the beautiful peaks and glaciers of the Coast Range come into view. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l6" HPOS="776" VPOS="1300" WIDTH="3546" HEIGHT="110" BASELINE="779 1359 4322 1366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="779 1359 776 1390 803 1410 807 1410 811 1410 815 1410 4319 1394 4322 1366 4319 1308 779 1300 779 1359"/>
+                        </Shape>
+                        <String CONTENT="trail ascends higher and higher, until, at a height of five thousand feet, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l7" HPOS="776" VPOS="1410" WIDTH="3546" HEIGHT="109" BASELINE="776 1488 4322 1488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 1488 776 1519 4322 1519 4322 1488 4319 1421 3695 1429 3593 1410 3590 1410 3586 1410 3582 1410 3550 1433 3370 1433 3209 1410 3205 1410 3202 1410 3151 1429 2939 1410 2935 1410 2931 1410 2927 1410 2896 1433 2618 1433 2523 1410 2520 1410 2280 1429 2163 1410 2159 1410 2155 1410 2151 1410 2120 1433 1892 1433 1755 1410 1751 1410 1638 1429 1446 1410 1442 1410 1222 1429 1058 1410 1054 1410 776 1429 776 1488"/>
+                        </Shape>
+                        <String CONTENT="summit is reached. Here a few small snow-fields have to be crossed, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l8" HPOS="772" VPOS="1523" WIDTH="3550" HEIGHT="114" BASELINE="776 1613 4322 1605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 1613 776 1637 4319 1629 4322 1605 4319 1551 4221 1523 4217 1523 4213 1523 4083 1551 3915 1551 3852 1523 3848 1523 3844 1523 3695 1547 3637 1523 3633 1523 3629 1523 3625 1523 3562 1547 3480 1523 3476 1523 3472 1523 3468 1523 3401 1547 3350 1523 3347 1523 3092 1523 3088 1523 2947 1547 2821 1523 2817 1523 2708 1547 2649 1523 2645 1523 2641 1523 2520 1551 2308 1527 2304 1527 2300 1527 2233 1554 1602 1554 1544 1527 1540 1527 1312 1527 1309 1527 1195 1551 1097 1527 1093 1527 1089 1527 940 1551 811 1527 807 1527 803 1527 799 1527 772 1547 776 1613"/>
+                        </Shape>
+                        <String CONTENT="the trail suddenly emerges on the north side of Bella Coola River. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l9" HPOS="772" VPOS="1645" WIDTH="3543" HEIGHT="133" BASELINE="776 1735 4315 1723" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 1735 776 1758 1732 1778 1736 1778 1740 1778 1783 1758 1873 1774 1877 1774 2492 1754 2614 1774 2618 1774 2727 1754 2755 1774 2759 1774 2763 1774 2766 1778 3072 1778 3072 1774 3076 1774 3139 1750 3350 1750 3382 1770 3386 1770 3390 1770 3394 1770 3492 1750 4048 1770 4052 1770 4056 1770 4095 1750 4271 1770 4275 1770 4279 1770 4283 1770 4315 1746 4315 1723 4311 1668 4240 1645 4236 1645 4232 1645 4123 1664 3974 1645 3970 1645 3966 1645 3923 1668 3617 1668 3558 1645 3554 1645 3550 1645 3354 1664 3292 1645 3288 1645 3284 1645 3123 1668 2073 1648 2069 1648 2065 1648 2061 1648 2030 1668 1842 1652 1838 1652 1834 1652 1830 1652 1798 1672 823 1652 819 1652 815 1652 772 1672 776 1735"/>
+                        </Shape>
+                        <String CONTENT="river is seen almost five thousand feet below; and on the opposite side"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l10" HPOS="776" VPOS="1770" WIDTH="3546" HEIGHT="110" BASELINE="776 1848 4322 1848" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 1848 776 1880 4322 1880 4322 1848 4322 1793 4162 1770 4158 1770 4154 1770 4076 1789 3985 1770 3981 1770 2915 1789 2719 1770 2716 1770 2594 1789 2531 1770 2527 1770 2523 1770 2359 1789 2296 1770 2292 1770 2288 1770 2284 1770 2202 1789 2038 1770 2034 1770 2030 1770 1987 1793 1567 1793 1501 1770 1497 1770 1493 1770 1222 1789 1152 1770 1148 1770 1144 1770 1140 1770 1054 1789 862 1770 858 1770 854 1770 776 1789 776 1848"/>
+                        </Shape>
+                        <String CONTENT="of its deep and narrow valley rises the high peak Nuskulst, which plays"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l11" HPOS="772" VPOS="1887" WIDTH="3547" HEIGHT="130" BASELINE="776 1974 4319 1962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 1974 776 1997 1685 2017 1689 2017 1959 1993 2277 2013 2280 2013 4315 1989 4319 1962 4311 1907 3139 1887 3135 1887 3131 1887 3127 1887 3096 1907 2026 1891 2022 1891 2018 1891 1947 1911 1101 1895 1097 1895 772 1915 776 1974"/>
+                        </Shape>
+                        <String CONTENT="a most important part in the mythology of the Bella Coola. Enormous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l12" HPOS="772" VPOS="2001" WIDTH="3554" HEIGHT="129" BASELINE="776 2099 4326 2079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 2099 776 2130 4322 2107 4326 2079 4319 2024 3919 2024 3876 2001 3872 2001 3868 2001 3605 2028 3280 2028 3229 2005 3225 2005 3221 2005 3100 2024 3045 2005 3041 2005 3037 2005 2829 2028 2774 2009 2770 2009 2766 2009 2763 2009 2708 2028 2410 2009 2406 2009 2402 2009 2339 2028 2194 2009 2190 2009 2065 2032 2022 2013 2018 2013 2014 2013 1810 2032 1626 2013 1622 2013 1618 2013 1552 2032 1489 2013 1485 2013 1481 2013 1477 2013 1399 2032 1183 2017 1179 2017 1175 2017 1171 2017 1140 2036 834 2017 830 2017 826 2017 772 2036 776 2099"/>
+                        </Shape>
+                        <String CONTENT="glaciers flank its sides, and a little farther down the river appear other snow-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l13" HPOS="776" VPOS="2130" WIDTH="3550" HEIGHT="110" BASELINE="776 2209 4326 2209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 2209 776 2240 4322 2240 4326 2209 4326 2154 4256 2130 4252 2130 4248 2130 4040 2150 3946 2130 3942 2130 3938 2130 3880 2150 3848 2130 3844 2130 3840 2130 3836 2130 3742 2150 3413 2130 3409 2130 3260 2150 3198 2130 3194 2130 3190 2130 3021 2150 2923 2130 2919 2130 2915 2130 2837 2150 2755 2130 2751 2130 2747 2130 2563 2150 2480 2130 2476 2130 2473 2130 2316 2150 2135 2130 2132 2130 2128 2130 2124 2130 2096 2150 1928 2130 1924 2130 1751 2150 1606 2130 1602 2130 1426 2150 1356 2130 1352 2130 1348 2130 1011 2150 846 2130 842 2130 838 2130 776 2150 776 2209"/>
+                        </Shape>
+                        <String CONTENT="clad mountains of beautiful form. In early times the villages of the Bella"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l14" HPOS="772" VPOS="2252" WIDTH="3558" HEIGHT="109" BASELINE="776 2334 4330 2326" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 2334 776 2361 4326 2353 4330 2326 4322 2275 4166 2252 4162 2252 4158 2252 4072 2275 3511 2275 3456 2252 3452 2252 3448 2252 3256 2271 3174 2252 3170 2252 3166 2252 2915 2271 2853 2252 2849 2252 2845 2252 2841 2252 2837 2252 2806 2271 2410 2256 2406 2256 2402 2256 2398 2256 2367 2275 2249 2256 2245 2256 2241 2256 2171 2275 1363 2256 1359 2256 1356 2256 1352 2256 1320 2279 1054 2279 799 2256 795 2256 791 2256 787 2256 772 2267 776 2334"/>
+                        </Shape>
+                        <String CONTENT="Coola were found all along the river, up to a place about twenty miles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l15" HPOS="768" VPOS="2365" WIDTH="3558" HEIGHT="118" BASELINE="772 2455 4326 2444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="772 2455 772 2483 4322 2471 4326 2444 4319 2385 4072 2365 4068 2365 3880 2385 3848 2365 3844 2365 3840 2365 3836 2365 3597 2385 3546 2365 3542 2365 3539 2365 3535 2365 3531 2365 3499 2389 3268 2389 3233 2365 3229 2365 3225 2365 3221 2365 3217 2365 3174 2385 3143 2365 3139 2365 3135 2365 3131 2365 3127 2365 3123 2365 3088 2389 3021 2369 3017 2369 3013 2369 2904 2389 2864 2369 2861 2369 2857 2369 2853 2369 2849 2369 2817 2389 2708 2369 2704 2369 2700 2369 2696 2369 2665 2393 2386 2393 2284 2369 2280 2369 2167 2389 2092 2369 2088 2369 2085 2369 1947 2393 1861 2373 1857 2373 1853 2373 1501 2393 1093 2373 1089 2373 1085 2373 1081 2373 1050 2393 834 2373 830 2373 826 2373 768 2389 772 2455"/>
+                        </Shape>
+                        <String CONTENT="above Nuskulst; but the tribe has so diminished in numbers, that all the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l16" HPOS="776" VPOS="2506" WIDTH="3554" HEIGHT="94" BASELINE="779 2565 4330 2573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="779 2565 776 2592 4322 2600 4330 2573 4326 2514 779 2506 779 2565"/>
+                        </Shape>
+                        <String CONTENT="villages on the banks of the river have been abandoned. The trail descends"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l17" HPOS="772" VPOS="2616" WIDTH="3558" HEIGHT="110" BASELINE="776 2694 4330 2686" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 2694 776 2726 4326 2718 4330 2686 4322 2632 811 2616 807 2616 803 2616 799 2616 772 2628 776 2694"/>
+                        </Shape>
+                        <String CONTENT="the steep mountain-side until the river is reached, at a point about twenty-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l18" HPOS="768" VPOS="2729" WIDTH="3554" HEIGHT="114" BASELINE="772 2820 4322 2808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="772 2820 772 2843 4319 2835 4322 2808 4315 2753 4217 2729 4213 2729 4209 2729 4170 2749 3966 2729 3962 2729 3958 2729 3891 2749 3848 2729 3844 2729 3840 2729 3676 2749 3605 2729 3601 2729 3597 2729 3593 2729 3507 2749 3397 2729 3394 2729 3209 2749 3154 2729 3151 2729 3147 2729 3143 2729 3068 2753 2261 2733 2257 2733 2108 2753 2041 2733 2038 2733 2034 2733 1904 2757 1105 2737 1101 2737 952 2757 803 2737 799 2737 795 2737 791 2737 768 2753 772 2820"/>
+                        </Shape>
+                        <String CONTENT="five miles above its mouth. Here the deep and rapid river had to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l19" HPOS="772" VPOS="2851" WIDTH="3547" HEIGHT="113" BASELINE="776 2937 4319 2929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 2937 776 2964 4315 2957 4319 2929 4311 2874 2994 2851 2990 2851 2794 2870 2602 2851 2598 2851 2594 2851 2520 2874 1751 2855 1747 2855 1744 2855 1693 2874 1622 2855 1618 2855 1614 2855 1418 2874 1238 2855 1234 2855 1230 2855 1156 2874 1081 2855 1077 2855 1073 2855 772 2878 776 2937"/>
+                        </Shape>
+                        <String CONTENT="crossed. The party built a raft, on which an Indian embarked in order to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l20" HPOS="776" VPOS="3000" WIDTH="3543" HEIGHT="86" BASELINE="776 3055 4319 3055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 3055 776 3086 4319 3086 4319 3055 4319 3000 776 3000 776 3055"/>
+                        </Shape>
+                        <String CONTENT="fetch a canoe that was seen on the other side. In this the men crossed the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l21" HPOS="768" VPOS="3094" WIDTH="3554" HEIGHT="129" BASELINE="772 3180 4322 3172" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="772 3180 772 3203 1019 3223 1022 3223 1026 3223 1030 3223 1062 3203 4319 3203 4322 3172 4319 3117 4236 3094 4232 3094 4228 3094 4224 3094 4166 3113 3288 3094 3284 3094 3072 3113 2884 3094 2880 3094 2727 3113 2567 3094 2563 3094 2559 3094 2555 3094 2520 3117 1563 3098 1559 3098 1555 3098 1501 3117 1383 3098 1379 3098 1375 3098 1316 3117 1144 3098 1140 3098 1015 3117 830 3098 826 3098 823 3098 768 3117 772 3180"/>
+                        </Shape>
+                        <String CONTENT="river, while the horses swam over. From here a day’s journey brought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l22" HPOS="772" VPOS="3211" WIDTH="3554" HEIGHT="129" BASELINE="776 3301 4326 3290" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 3301 776 3325 2065 3340 2069 3340 2073 3340 2116 3321 2492 3321 2676 3340 2680 3340 2786 3321 2978 3340 2982 3340 2986 3340 3068 3321 4322 3321 4326 3290 4319 3235 3562 3211 3558 3211 3554 3211 3550 3211 3519 3235 3307 3235 3209 3211 3205 3211 3060 3235 2994 3215 2990 3215 2986 3215 2735 3235 2508 3215 2504 3215 2500 3215 2441 3235 2339 3215 2335 3215 2331 3215 2288 3235 2222 3215 2218 3215 2214 3215 1802 3239 995 3219 991 3219 987 3219 932 3239 819 3219 815 3219 811 3219 807 3219 772 3235 776 3301"/>
+                        </Shape>
+                        <String CONTENT="the travellers to the village of the Bella Coola Indians. The road passes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l23" HPOS="772" VPOS="3340" WIDTH="3550" HEIGHT="110" BASELINE="776 3419 4322 3411" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 3419 776 3450 4319 3442 4322 3411 4315 3356 811 3340 807 3340 803 3340 799 3340 772 3352 776 3419"/>
+                        </Shape>
+                        <String CONTENT="through a Norwegian settlement that has recently been established in this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l24" HPOS="772" VPOS="3450" WIDTH="3554" HEIGHT="118" BASELINE="776 3540 4326 3528" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 3540 776 3568 4322 3556 4326 3528 4319 3474 4197 3450 4193 3450 4189 3450 4185 3450 4154 3474 3938 3474 3903 3450 3899 3450 3895 3450 3891 3450 3887 3450 3883 3450 3852 3474 3640 3474 3527 3450 3523 3450 3519 3450 3515 3450 3484 3474 3260 3474 3178 3450 3174 3450 3170 3450 3166 3450 3162 3450 3131 3474 3053 3454 3049 3454 3045 3454 2923 3474 2806 3454 2802 3454 2798 3454 2794 3454 2763 3478 2230 3478 2112 3454 2108 3454 2104 3454 2057 3474 1983 3454 1979 3454 1975 3454 1971 3454 1881 3478 1826 3458 1822 3458 1818 3458 1814 3458 1747 3478 1693 3458 1689 3458 1685 3458 1567 3478 1524 3458 1520 3458 1203 3458 1199 3458 1066 3478 889 3458 885 3458 772 3481 776 3540"/>
+                        </Shape>
+                        <String CONTENT="valley. At Bella Coola Mr. Boas was met by Mr. George Hunt, who, under"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l25" HPOS="772" VPOS="3575" WIDTH="3554" HEIGHT="114" BASELINE="776 3662 4326 3654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 3662 776 3689 4322 3681 4326 3654 4319 3599 3966 3575 3962 3575 3864 3595 3809 3575 3805 3575 3801 3575 3797 3575 3793 3575 3758 3599 3190 3599 3076 3575 3072 3575 3068 3575 3064 3575 3029 3599 2810 3599 2676 3575 2672 3575 2669 3575 2625 3595 2555 3575 2551 3575 2547 3575 2437 3599 2378 3579 2375 3579 2371 3579 1947 3599 1751 3579 1747 3579 1744 3579 1673 3599 975 3579 971 3579 772 3603 776 3662"/>
+                        </Shape>
+                        <String CONTENT="special instructions, had collected valuable specimens among the Indians."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l26" HPOS="776" VPOS="3705" WIDTH="3554" HEIGHT="102" BASELINE="779 3771 4330 3779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="779 3771 776 3799 4322 3807 4330 3779 4326 3720 779 3705 779 3771"/>
+                        </Shape>
+                        <String CONTENT="The pack-train returned over the mountains to Fraser River, while Mr. Boas"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l27" HPOS="772" VPOS="3814" WIDTH="1810" HEIGHT="134" BASELINE="776 3893 2582 3901" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 3893 772 3924 795 3944 799 3944 803 3944 807 3944 1077 3924 1187 3944 1191 3948 1410 3948 1410 3944 1414 3944 1418 3944 1418 3940 1438 3924 1732 3944 1736 3944 2578 3924 2582 3901 2578 3842 2398 3818 2394 3818 2390 3818 2308 3838 2269 3818 2265 3818 2261 3818 2257 3818 2190 3838 2120 3818 2116 3818 2112 3818 2108 3818 2045 3838 1987 3818 1983 3818 1979 3818 1720 3834 1681 3814 1677 3814 1673 3814 1669 3814 1610 3834 1512 3814 1508 3814 1504 3814 1446 3838 1089 3838 1069 3818 1069 3814 1066 3814 1062 3814 1058 3814 1054 3814 1015 3834 776 3834 776 3893"/>
+                        </Shape>
+                        <String CONTENT="stayed among the Bella Coola Indians."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l28" HPOS="975" VPOS="3932" WIDTH="3351" HEIGHT="121" BASELINE="979 4022 4326 4010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 4022 979 4053 4322 4042 4326 4010 4319 3955 3362 3932 3358 3932 3354 3932 3303 3951 3260 3932 3256 3932 3252 3932 3139 3959 2578 3959 2547 3936 2543 3936 2539 3936 2535 3936 2531 3936 2465 3955 2167 3936 2163 3936 2159 3936 2061 3959 1912 3940 1908 3940 1744 3959 1622 3940 1618 3940 975 3951 979 4022"/>
+                        </Shape>
+                        <String CONTENT="Here interesting information on the customs and beliefs of the tribe was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l29" HPOS="776" VPOS="4061" WIDTH="3550" HEIGHT="106" BASELINE="776 4139 4326 4139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 4139 776 4163 4319 4167 4326 4139 4322 4085 4123 4061 4119 4061 4115 4061 4052 4081 3985 4061 3981 4061 3978 4061 2508 4081 2402 4061 2398 4061 2394 4061 2351 4081 2163 4061 2159 4061 2155 4061 2088 4081 2026 4061 2022 4061 2018 4061 1779 4081 1642 4061 1638 4061 1540 4081 1328 4061 1324 4061 1214 4081 1062 4061 1058 4061 1054 4061 999 4081 885 4061 881 4061 776 4081 776 4139"/>
+                        </Shape>
+                        <String CONTENT="collected. After this work had been completed, Mr. Boas started down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l30" HPOS="776" VPOS="4190" WIDTH="3546" HEIGHT="102" BASELINE="776 4261 4322 4261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 4261 776 4292 4322 4292 4322 4261 4322 4202 776 4190 776 4261"/>
+                        </Shape>
+                        <String CONTENT="Bentinck Arm. Then he went by steamer northward to Skeena River, where"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l31" HPOS="776" VPOS="4296" WIDTH="3543" HEIGHT="118" BASELINE="776 4382 4319 4382" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 4382 776 4414 4319 4414 4319 4382 4319 4316 4268 4296 4264 4296 3946 4296 3942 4296 3938 4296 3934 4296 3907 4316 3719 4296 3715 4296 3711 4296 3707 4296 3676 4316 3519 4296 3515 4296 3511 4296 3507 4296 3476 4316 3347 4296 3343 4296 3339 4296 3292 4316 3182 4296 3178 4296 3174 4296 3170 4296 3139 4316 3057 4296 3053 4296 3049 4296 3045 4296 3002 4320 2786 4320 2743 4296 2739 4296 2735 4296 2633 4316 2590 4296 2586 4296 2582 4296 2578 4296 2535 4316 2461 4296 2457 4296 2453 4296 2343 4316 2312 4296 2308 4296 2304 4296 2300 4296 2296 4296 2245 4316 2183 4296 2179 4296 2175 4296 2171 4296 2128 4316 2057 4296 2053 4296 2049 4296 2045 4296 2041 4296 2010 4316 1896 4296 1892 4296 1889 4296 1849 4316 1685 4296 1681 4296 1583 4316 1520 4296 1516 4296 1512 4296 1508 4296 1442 4316 1340 4296 1336 4296 776 4308 776 4382"/>
+                        </Shape>
+                        <String CONTENT="he joined Mr. Smith, who had finished his work in the interior of British"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l32" HPOS="776" VPOS="4445" WIDTH="3543" HEIGHT="106" BASELINE="776 4500 4319 4500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 4500 776 4527 1261 4527 1305 4547 1309 4547 1312 4547 1410 4527 1751 4547 1755 4551 2108 4551 2108 4547 2112 4547 2116 4547 2143 4527 2183 4547 2186 4547 2190 4547 2194 4547 2265 4527 2331 4547 2335 4547 2339 4547 4142 4527 4271 4547 4275 4547 4279 4547 4319 4523 4319 4500 4319 4445 776 4445 776 4500"/>
+                        </Shape>
+                        <String CONTENT="Columbia by the beginning of August. Some time was spent near the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l33" HPOS="772" VPOS="4539" WIDTH="3547" HEIGHT="114" BASELINE="776 4621 4319 4613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 4621 776 4653 4315 4645 4319 4613 4311 4559 2684 4539 2680 4539 2535 4559 987 4543 983 4543 772 4562 776 4621"/>
+                        </Shape>
+                        <String CONTENT="mouth of Skeena River in making investigations on the graphic art of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l34" HPOS="772" VPOS="4653" WIDTH="3547" HEIGHT="121" BASELINE="776 4743 4319 4731" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 4743 776 4774 4315 4774 4319 4731 4311 4676 3856 4653 3852 4653 3735 4672 3680 4653 3676 4653 3672 4653 3668 4653 3617 4672 3562 4653 3558 4653 3554 4653 3550 4653 3495 4676 3127 4680 2900 4680 2868 4656 2864 4656 2861 4656 2857 4656 2853 4656 2790 4676 2735 4656 2731 4656 2727 4656 2504 4676 2363 4656 2359 4656 2355 4656 2284 4676 2120 4656 2116 4656 1857 4680 1740 4660 1736 4660 1501 4680 1297 4660 1293 4660 772 4672 776 4743"/>
+                        </Shape>
+                        <String CONTENT="Haida Indians, and in studying the physical appearance of the Tsimshian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l35" HPOS="776" VPOS="4774" WIDTH="3546" HEIGHT="114" BASELINE="776 4856 4322 4856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 4856 776 4888 4322 4888 4322 4856 4322 4797 4236 4774 4232 4774 4228 4774 4107 4797 4052 4774 4048 4774 4044 4774 3864 4797 3731 4774 3727 4774 3723 4774 3648 4801 3386 4801 3347 4774 3343 4774 3339 4774 3335 4774 3331 4774 3276 4794 3217 4774 3213 4774 3209 4774 3049 4797 2990 4774 2986 4774 2982 4774 2794 4797 2665 4774 2661 4774 2657 4774 2653 4774 2614 4797 2543 4774 2539 4774 2535 4774 2316 4797 2261 4774 2257 4774 2253 4774 2096 4797 2006 4774 2002 4774 1998 4774 1849 4797 1814 4774 1810 4774 1806 4774 1802 4774 1673 4794 1606 4774 1602 4774 1599 4774 1595 4774 1528 4797 1395 4774 1391 4774 1265 4797 1226 4774 1222 4774 1218 4774 928 4774 924 4774 776 4797 776 4856"/>
+                        </Shape>
+                        <String CONTENT="and Haida. Mr. Smith collected a valuable series of photographs, while Mr."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l36" HPOS="776" VPOS="4907" WIDTH="3546" HEIGHT="106" BASELINE="779 4982 4322 4970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="779 4982 779 5013 4319 5005 4322 4970 4311 4907 776 4911 779 4982"/>
+                        </Shape>
+                        <String CONTENT="Boas was engaged in collecting measurements. By this time Mr. Farrand had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l37" HPOS="772" VPOS="5029" WIDTH="3550" HEIGHT="113" BASELINE="776 5087 4322 5095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 5087 772 5115 807 5138 811 5138 815 5138 819 5138 2280 5119 2320 5138 2324 5138 2328 5138 3499 5123 3593 5142 3597 5142 3601 5142 3605 5142 3637 5123 3825 5123 4138 5142 4142 5142 4319 5119 4322 5095 4319 5036 776 5029 776 5087"/>
+                        </Shape>
+                        <String CONTENT="completed his work among the Chilcotin. Accompanied by an Indian, he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l38" HPOS="772" VPOS="5134" WIDTH="3558" HEIGHT="110" BASELINE="776 5217 4330 5209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 5217 776 5244 4326 5236 4330 5209 4322 5154 2582 5134 2578 5134 2574 5134 2571 5134 2539 5154 1073 5138 1069 5138 772 5158 776 5217"/>
+                        </Shape>
+                        <String CONTENT="crossed the mountains, and at Bella Coola met Mr. Hunt, who was com-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l39" HPOS="772" VPOS="5252" WIDTH="3558" HEIGHT="133" BASELINE="776 5342 4330 5334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 5342 776 5377 3378 5361 3452 5381 3456 5381 3460 5381 3464 5381 3515 5361 3542 5381 3546 5381 3550 5381 3554 5385 3856 5385 3856 5381 3860 5381 3899 5361 4095 5381 4099 5381 4103 5381 4142 5361 4256 5381 4260 5381 4264 5381 4330 5354 4330 5334 4326 5271 4291 5252 4287 5252 4283 5252 4279 5252 4275 5252 4228 5271 4185 5252 4181 5252 4177 5252 4173 5252 4130 5271 3927 5252 3923 5252 3919 5252 3915 5252 3883 5275 3633 5275 3590 5252 3586 5252 3582 5252 3578 5252 3519 5271 3468 5252 3464 5252 3460 5252 3366 5271 3315 5252 3311 5252 3307 5252 3064 5271 3006 5252 3002 5252 2998 5252 2904 5271 2837 5252 2833 5252 2829 5252 2637 5271 2555 5252 2551 5252 2547 5252 2543 5252 2484 5275 2312 5256 2308 5256 2175 5275 1990 5256 1987 5256 1983 5256 1940 5279 1552 5279 1485 5256 1481 5256 1477 5256 1273 5275 1136 5256 1132 5256 1038 5275 846 5256 842 5256 838 5256 772 5279 776 5342"/>
+                        </Shape>
+                        <String CONTENT="pleting his work among this tribe. Towards the end of August both left"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l40" HPOS="776" VPOS="5369" WIDTH="3546" HEIGHT="118" BASELINE="779 5455 4322 5448" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="779 5455 779 5487 4319 5479 4322 5448 4319 5393 4256 5369 4252 5369 4248 5369 4244 5369 4240 5369 4213 5389 4150 5369 4146 5369 4142 5369 4138 5369 4103 5389 4076 5369 4072 5369 4068 5369 4064 5369 3970 5389 3778 5369 3774 5369 3770 5369 3707 5389 3676 5369 3672 5369 3668 5369 3664 5369 3660 5369 3593 5389 3511 5369 3507 5369 3503 5369 3499 5369 3437 5389 3409 5369 3405 5369 3401 5369 3397 5369 3213 5389 2970 5369 2966 5369 2520 5393 2437 5373 2433 5373 2429 5373 2316 5397 1736 5397 1693 5373 1689 5373 1685 5373 1559 5393 1430 5373 1426 5373 1422 5373 1367 5393 1285 5373 1281 5373 1277 5373 1273 5373 1199 5393 1156 5373 1152 5373 1148 5373 776 5385 779 5455"/>
+                        </Shape>
+                        <String CONTENT="Bella Coola, intending to pay a visit to the village of Bella Bella, which is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l41" HPOS="772" VPOS="5499" WIDTH="3554" HEIGHT="105" BASELINE="776 5577 4326 5569" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 5577 776 5604 4326 5596 4326 5569 4319 5514 834 5499 830 5499 826 5499 772 5514 776 5577"/>
+                        </Shape>
+                        <String CONTENT="situated just outside the mouth of Bentinck Arm. Mr. Farrand spent here"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l42" HPOS="772" VPOS="5620" WIDTH="3539" HEIGHT="110" BASELINE="776 5698 4311 5690" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 5698 776 5730 4307 5722 4311 5690 4303 5620 807 5620 803 5620 799 5620 795 5620 772 5632 776 5698"/>
+                        </Shape>
+                        <String CONTENT="the remainder of the summer, studying the social organization and arts of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l43" HPOS="776" VPOS="5734" WIDTH="3543" HEIGHT="113" BASELINE="776 5816 4319 5816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 5816 776 5847 4319 5847 4319 5816 4319 5753 4244 5734 4240 5734 4236 5734 4232 5734 4189 5753 4119 5734 4115 5734 4111 5734 3911 5753 3840 5734 3836 5734 3833 5734 3037 5753 2927 5734 2923 5734 2817 5753 2766 5734 2763 5734 2759 5734 2665 5753 2563 5734 2559 5734 2555 5734 2492 5753 2429 5734 2426 5734 2422 5734 2418 5734 2347 5753 2222 5734 2218 5734 2088 5753 2041 5734 2038 5734 2034 5734 2030 5734 1987 5757 1673 5757 1614 5734 1610 5734 1606 5734 1454 5753 1336 5734 1332 5734 1152 5753 1085 5734 1081 5734 1077 5734 944 5753 826 5734 823 5734 819 5734 776 5753 776 5816"/>
+                        </Shape>
+                        <String CONTENT="this tribe. The plan was that Mr. Smith should meet him at Bella Bella in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-024_l44" HPOS="772" VPOS="5855" WIDTH="3550" HEIGHT="168" BASELINE="776 5937 4322 5929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="776 5937 776 6023 995 6019 999 6019 1003 6019 1077 5969 1167 5961 1230 5980 1234 5980 1238 5980 1963 5969 2163 6008 2167 6008 2171 6008 2237 5972 2284 5996 2288 5996 2292 5996 2296 5996 2375 5965 2571 6004 2574 6004 2943 5961 3013 6004 3017 6004 3021 6004 3025 6004 3135 5980 3441 5984 3445 5984 3448 5984 3452 5984 3484 5961 3515 5984 3519 5984 3523 5984 3527 5984 3531 5984 3609 5965 3648 5984 3652 5984 3656 5984 4319 5976 4322 5929 4315 5875 2614 5855 2610 5855 2606 5855 2539 5875 893 5859 889 5859 772 5878 776 5937"/>
+                        </Shape>
+                        <String CONTENT="order to assist him in the study of the physical appearance of the Bella Bella"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-066.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-066.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-066" HPOS="1439" VPOS="1235" WIDTH="3568" HEIGHT="5321"><TextLine ID="mz_2-066_l1" HPOS="1439" VPOS="1235" WIDTH="173" HEIGHT="138" BASELINE="1443 1321 1612 1330" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1573 1256 1530 1248 1486 1239 1469 1235 1443 1243 1443 1321 1439 1339 1521 1373 1526 1373 1530 1373 1534 1373 1608 1347 1612 1330 1612 1265 1573 1256"/>
+                        </Shape>
+                        <String CONTENT="86"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l2" HPOS="1903" VPOS="1269" WIDTH="2636" HEIGHT="104" BASELINE="1907 1330 4539 1343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3641 1269 3598 1269 3554 1269 3511 1269 3468 1269 3424 1269 3381 1269 3338 1269 3294 1269 3251 1269 3208 1269 3164 1269 3121 1269 3078 1274 3034 1274 2991 1274 2947 1274 2904 1274 2861 1274 2817 1274 2774 1274 2731 1274 2687 1274 2644 1274 2601 1274 2557 1274 2514 1274 2471 1274 2427 1274 2384 1278 2341 1278 2297 1278 2254 1278 2210 1278 2167 1278 2124 1278 2080 1278 2037 1278 1994 1278 1950 1278 1907 1278 1907 1330 1903 1360 4530 1373 4539 1343 4534 1274 3658 1269 3641 1269"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l3" HPOS="1439" VPOS="1503" WIDTH="3568" HEIGHT="117" BASELINE="1443 1564 5007 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 1564 1439 1594 1482 1616 1486 1616 1491 1616 3182 1599 3221 1620 3225 1620 3229 1620 3234 1620 5002 1599 5007 1573 5007 1512 1443 1503 1443 1564"/>
+                        </Shape>
+                        <String CONTENT="would happen. He told his boy to beat time on a board, and at once the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l4" HPOS="1447" VPOS="1607" WIDTH="3560" HEIGHT="134" BASELINE="1447 1694 5007 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 1694 1447 1715 1539 1741 1543 1741 1547 1741 1703 1720 3338 1737 3342 1737 3346 1737 3351 1737 3381 1715 4049 1715 4114 1737 4118 1737 4122 1741 4781 1741 4781 1737 4786 1737 4790 1737 4825 1715 4968 1737 4972 1737 4976 1737 4981 1737 5007 1711 5007 1685 4998 1629 3238 1607 3234 1607 3229 1607 3182 1629 1608 1612 1604 1612 1465 1629 1447 1694"/>
+                        </Shape>
+                        <String CONTENT="eagle-down began to ascend to the sky like smoke. He jumped into the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l5" HPOS="1447" VPOS="1754" WIDTH="3555" HEIGHT="104" BASELINE="1447 1815 5002 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 1815 1447 1841 4998 1858 5002 1815 5002 1754 1469 1754 1447 1815"/>
+                        </Shape>
+                        <String CONTENT="down and was wafted upward. The people noticed a strong wind blowing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l6" HPOS="1447" VPOS="1876" WIDTH="2159" HEIGHT="95" BASELINE="1447 1936 3606 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 1936 1447 1971 3606 1971 3606 1936 3606 1876 1469 1876 1447 1936"/>
+                        </Shape>
+                        <String CONTENT="upward, and the young man had disappeared."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l7" HPOS="2835" VPOS="2162" WIDTH="784" HEIGHT="130" BASELINE="2839 2236 3619 2244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2839 2236 2835 2266 2869 2288 2874 2288 2878 2288 2882 2288 3112 2266 3559 2292 3563 2292 3567 2292 3615 2266 3619 2244 3619 2171 2839 2162 2839 2236"/>
+                        </Shape>
+                        <String CONTENT="THE SNĒNĒˊÎQ.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l8" HPOS="1638" VPOS="2366" WIDTH="3360" HEIGHT="95" BASELINE="1638 2426 4998 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4976 2370 4933 2370 4890 2366 4846 2366 1638 2366 1638 2426 1638 2461 4998 2461 4998 2426 4998 2370 4976 2370"/>
+                        </Shape>
+                        <String CONTENT="Once upon a time the people of Qʼōˊmqūtîs found that the bodies from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l9" HPOS="1443" VPOS="2474" WIDTH="3546" HEIGHT="104" BASELINE="1443 2548 4989 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 2548 1443 2578 4989 2578 4989 2548 4985 2474 1443 2483 1443 2548"/>
+                        </Shape>
+                        <String CONTENT="their burial-ground were being carried away. They accused one another of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l10" HPOS="1443" VPOS="2608" WIDTH="3559" HEIGHT="91" BASELINE="1443 2669 5002 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 2669 1443 2699 5002 2699 5002 2669 5002 2608 1443 2608 1443 2669"/>
+                        </Shape>
+                        <String CONTENT="robbing the graves. In one of their disputes a man by the name of Kxuaˊnaʟ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l11" HPOS="1443" VPOS="2725" WIDTH="3559" HEIGHT="96" BASELINE="1443 2786 5002 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 2786 1443 2821 5002 2821 5002 2786 5002 2725 1443 2725 1443 2786"/>
+                        </Shape>
+                        <String CONTENT="arose and said, “I do not think that any human being is robbing our grave-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l12" HPOS="1447" VPOS="2821" WIDTH="3555" HEIGHT="143" BASELINE="1447 2912 5002 2912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 2912 1447 2955 3303 2938 3810 2959 3815 2959 4079 2938 4248 2959 4252 2959 4257 2959 4261 2959 4296 2938 4621 2959 4625 2959 4630 2959 4634 2959 4664 2938 4690 2959 4695 2959 4699 2959 4703 2964 4955 2964 4955 2959 4959 2959 5002 2933 5002 2912 5002 2847 4877 2821 4872 2821 4868 2821 4864 2821 4833 2847 4643 2847 4612 2821 4608 2821 4604 2821 4599 2821 4595 2821 4534 2842 3776 2821 3771 2821 3667 2842 3624 2821 3619 2821 3333 2821 3329 2821 3325 2821 3234 2842 3160 2821 3156 2821 3151 2821 3147 2821 3143 2821 3108 2842 2939 2821 2934 2821 2735 2842 2631 2821 2627 2821 2622 2821 2531 2847 1989 2847 1885 2821 1881 2821 1699 2842 1634 2821 1630 2821 1625 2821 1447 2842 1447 2912"/>
+                        </Shape>
+                        <String CONTENT="yards. Our ancestors told us that the Snēnēˊîq (Plate VII, Fig. 7) carries"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l13" HPOS="1443" VPOS="2959" WIDTH="3555" HEIGHT="113" BASELINE="1447 3024 4998 3033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 3024 1443 3046 1500 3072 1504 3072 1508 3072 4994 3055 4998 3033 4994 2968 1447 2959 1447 3024"/>
+                        </Shape>
+                        <String CONTENT="away the bodies. I will pretend to be dead, and you shall bury me. Then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l14" HPOS="1452" VPOS="3063" WIDTH="3555" HEIGHT="117" BASELINE="1452 3150 5007 3150" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 3150 1452 3180 5007 3180 5007 3150 5007 3089 4656 3063 4651 3063 4526 3089 4335 3089 4304 3063 4300 3063 4296 3063 4291 3063 4287 3063 4244 3085 4057 3063 4053 3063 4049 3063 4001 3085 3901 3063 3897 3063 3763 3085 3689 3063 3684 3063 3680 3063 3572 3085 3520 3063 3515 3063 3511 3063 3394 3085 3368 3063 3364 3063 3359 3063 3355 3063 3351 3063 3299 3085 3212 3063 3208 3063 3203 3063 3199 3063 3138 3089 2804 3089 2757 3063 2752 3063 2748 3063 2553 3085 2423 3063 2419 3063 2414 3063 2362 3085 2284 3063 2280 3063 2276 3063 2271 3063 2176 3085 1864 3063 1859 3063 1452 3076 1452 3150"/>
+                        </Shape>
+                        <String CONTENT="I shall discover who is carrying away the bodies.” His sister begged him not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l15" HPOS="1447" VPOS="3198" WIDTH="3551" HEIGHT="104" BASELINE="1452 3263 4998 3276" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 3263 1447 3289 4989 3302 4998 3276 4994 3211 1452 3198 1452 3263"/>
+                        </Shape>
+                        <String CONTENT="to do so, but he persisted. Then the tribe agreed to it. They placed him in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l16" HPOS="1447" VPOS="3332" WIDTH="3555" HEIGHT="91" BASELINE="1447 3392 5002 3392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 3392 1447 3423 5002 3423 5002 3392 5002 3332 1447 3332 1447 3392"/>
+                        </Shape>
+                        <String CONTENT="a box, and carried him to the graveyard. Then his sister and all the women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l17" HPOS="1443" VPOS="3431" WIDTH="3542" HEIGHT="126" BASELINE="1447 3501 4985 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 3501 1443 3531 1539 3557 1543 3557 1547 3557 4981 3548 4985 3509 4981 3449 1447 3431 1447 3501"/>
+                        </Shape>
+                        <String CONTENT="began to wail, as is customary, “Ananaiˊ qamatsaiˊ!” (“Ananaiˊ, my dear!”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l18" HPOS="1447" VPOS="3553" WIDTH="3555" HEIGHT="108" BASELINE="1452 3626 5002 3635" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 3626 1447 3652 4994 3661 5002 3635 4998 3570 1452 3553 1452 3626"/>
+                        </Shape>
+                        <String CONTENT="In the evening one of Kxuaˊnaʟ’s friends hid near the grave. After a while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l19" HPOS="1443" VPOS="3678" WIDTH="3559" HEIGHT="122" BASELINE="1447 3739 5002 3752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 3739 1443 3769 1504 3795 1508 3795 1513 3795 2440 3778 2635 3800 2640 3800 4998 3782 5002 3752 4998 3691 1447 3678 1447 3739"/>
+                        </Shape>
+                        <String CONTENT="he saw a large black being approaching the grave. It was the Snēnēˊîq, who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l20" HPOS="1443" VPOS="3795" WIDTH="3559" HEIGHT="104" BASELINE="1447 3865 5002 3873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 3865 1443 3891 4994 3899 5002 3873 4998 3804 1447 3795 1447 3865"/>
+                        </Shape>
+                        <String CONTENT="broke the box, took out the man, threw him into the basket that he carried"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l21" HPOS="1443" VPOS="3925" WIDTH="3559" HEIGHT="96" BASELINE="1447 3986 5002 3995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 3986 1443 4012 4994 4021 5002 3995 4998 3925 1447 3925 1447 3986"/>
+                        </Shape>
+                        <String CONTENT="on his shoulders, and started to go up the river. Then Kxuaˊnaʟ’s friend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l22" HPOS="1443" VPOS="4042" WIDTH="3564" HEIGHT="122" BASELINE="1447 4103 5007 4116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 4103 1443 4134 1469 4155 1473 4155 1478 4155 1482 4160 1833 4160 1833 4155 1838 4155 1842 4155 1868 4134 1976 4155 1981 4155 2393 4134 2458 4155 2462 4155 2466 4155 2471 4155 2527 4134 2653 4160 2657 4160 2661 4160 2666 4160 2696 4138 2761 4160 2765 4160 2770 4160 3758 4138 4274 4164 4278 4164 4283 4164 4352 4142 4430 4164 4434 4164 4439 4164 4443 4164 4534 4142 4955 4164 4959 4164 4963 4164 4968 4164 5002 4138 5007 4116 5007 4055 1447 4042 1447 4103"/>
+                        </Shape>
+                        <String CONTENT="shouted, “Hold on to the branches of the trees! We will try to rescue"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l23" HPOS="1447" VPOS="4164" WIDTH="3560" HEIGHT="121" BASELINE="1447 4229 5007 4238" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 4229 1447 4277 2986 4259 3229 4285 3234 4285 3238 4285 3290 4264 4079 4285 4083 4285 4508 4264 4721 4285 4725 4285 4729 4285 4777 4264 4894 4285 4898 4285 5002 4259 5007 4238 5002 4173 1447 4164 1447 4229"/>
+                        </Shape>
+                        <String CONTENT="you.” Then he ran back to the village and aroused the people. They took"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l24" HPOS="1443" VPOS="4281" WIDTH="3191" HEIGHT="104" BASELINE="1447 4346 4634 4359" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 4346 1443 4372 4625 4385 4634 4359 4630 4294 1447 4281 1447 4346"/>
+                        </Shape>
+                        <String CONTENT="up their torches, and started in search of the tracks of the Snēnēˊîq."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l25" HPOS="1638" VPOS="4402" WIDTH="3364" HEIGHT="113" BASELINE="1643 4467 5002 4476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1643 4467 1638 4489 1721 4515 1725 4515 1729 4515 4998 4498 5002 4476 4998 4411 1643 4402 1643 4467"/>
+                        </Shape>
+                        <String CONTENT="Kxuaˊnaʟ watched his opportunity, and when he saw the branch of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l26" HPOS="1443" VPOS="4528" WIDTH="3559" HEIGHT="100" BASELINE="1443 4593 5002 4593" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 4593 1443 4628 5002 4628 5002 4593 5002 4528 1443 4528 1443 4593"/>
+                        </Shape>
+                        <String CONTENT="tree overhanging the trail, he held on to it; but the Snēnēˊîq pulled with all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l27" HPOS="1439" VPOS="4641" WIDTH="3559" HEIGHT="125" BASELINE="1443 4706 4998 4719" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 4706 1439 4732 1816 4758 1820 4758 2254 4740 4989 4766 4998 4719 4994 4654 1443 4641 1443 4706"/>
+                        </Shape>
+                        <String CONTENT="his strength, thus compelling Kxuaˊnaʟ to let go his hold. Then the Snēnēˊîq"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l28" HPOS="1439" VPOS="4762" WIDTH="3559" HEIGHT="104" BASELINE="1443 4827 4998 4840" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 4827 1439 4853 4989 4866 4998 4840 4994 4766 1443 4762 1443 4827"/>
+                        </Shape>
+                        <String CONTENT="fell down forward, his basket tumbled over his head, and the man dropped"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l29" HPOS="1443" VPOS="4883" WIDTH="3555" HEIGHT="113" BASELINE="1447 4948 4998 4961" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 4948 1443 4979 1469 4996 1473 4996 1478 4996 1482 4996 4994 4983 4998 4961 4994 4896 1447 4883 1447 4948"/>
+                        </Shape>
+                        <String CONTENT="to the ground. Then the Snēnēˊîq broke wind and the man began to smile."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l30" HPOS="1447" VPOS="4996" WIDTH="3555" HEIGHT="121" BASELINE="1452 5070 5002 5078" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 5070 1447 5091 1543 5117 1547 5117 1552 5117 4998 5100 5002 5078 4998 5009 1452 4996 1452 5070"/>
+                        </Shape>
+                        <String CONTENT="The Snēnēˊîq observed that he was moving, and said, “Is this a dead"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l31" HPOS="1443" VPOS="5126" WIDTH="3555" HEIGHT="113" BASELINE="1447 5187 4998 5195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 5187 1443 5217 1473 5239 1478 5239 1482 5239 1486 5239 4994 5221 4998 5195 4994 5135 1447 5126 1447 5187"/>
+                        </Shape>
+                        <String CONTENT="salmon?” (qamxamilauˊ nuquawaxaˊ; he called the man a salmon.) The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l32" HPOS="1447" VPOS="5243" WIDTH="3555" HEIGHT="104" BASELINE="1452 5308 5002 5321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 5308 1447 5334 4994 5347 5002 5321 4998 5256 1452 5243 1452 5308"/>
+                        </Shape>
+                        <String CONTENT="Snēnēˊîq put his hand on the man’s chest, in order to feel if the latter were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l33" HPOS="1443" VPOS="5360" WIDTH="3559" HEIGHT="130" BASELINE="1447 5429 5002 5442" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 5429 1443 5455 1803 5481 1807 5481 2540 5464 2843 5486 2848 5486 3689 5468 4994 5490 5002 5442 4998 5377 1447 5360 1447 5429"/>
+                        </Shape>
+                        <String CONTENT="breathing. Then Kxuaˊnaʟ kept perfectly quiet, and as soon as the Snēnēˊîq"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l34" HPOS="1443" VPOS="5481" WIDTH="3559" HEIGHT="109" BASELINE="1447 5546 5002 5564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 5546 1443 5572 4994 5590 5002 5564 4998 5494 1447 5481 1447 5546"/>
+                        </Shape>
+                        <String CONTENT="felt re-assured that the man was dead, he threw him into his basket and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l35" HPOS="1447" VPOS="5585" WIDTH="733" HEIGHT="135" BASELINE="1452 5659 2180 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 5659 1447 5689 1556 5720 1560 5720 1565 5720 2176 5698 2180 5668 2176 5611 1816 5585 1812 5585 1452 5598 1452 5659"/>
+                        </Shape>
+                        <String CONTENT="went off again."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l36" HPOS="1651" VPOS="5707" WIDTH="3356" HEIGHT="138" BASELINE="1656 5789 5007 5798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1656 5789 1651 5815 1708 5841 1712 5841 1716 5841 3299 5824 3346 5845 3351 5845 3355 5845 5002 5824 5007 5798 5007 5733 1656 5707 1656 5789"/>
+                        </Shape>
+                        <String CONTENT="When the day dawned, the Snēnēˊîq arrived at his house. There he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l37" HPOS="1447" VPOS="5828" WIDTH="3560" HEIGHT="126" BASELINE="1447 5910 5007 5919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 5910 1447 5954 5002 5945 5007 5919 5002 5858 4898 5832 4894 5832 4890 5832 4833 5854 4552 5832 4547 5832 4543 5832 4539 5832 4508 5858 4114 5858 3988 5832 3984 5832 3979 5832 3932 5854 3828 5832 3823 5832 3819 5832 3736 5854 3680 5832 3676 5832 3671 5832 3667 5832 3602 5854 3576 5832 3572 5832 3567 5832 3355 5832 3351 5832 3346 5832 3342 5832 3307 5854 3177 5828 2900 5828 2895 5828 2891 5828 2887 5828 2852 5850 2618 5828 2614 5828 2609 5828 2527 5850 2440 5828 2436 5828 2432 5828 2427 5828 2354 5854 1894 5854 1864 5828 1859 5828 1855 5828 1851 5828 1846 5828 1790 5850 1747 5828 1742 5828 1738 5828 1447 5845 1447 5910"/>
+                        </Shape>
+                        <String CONTENT="placed the man on the floor. Kxuaˊnaʟ blinked with his eyes, and saw the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l38" HPOS="1443" VPOS="5967" WIDTH="3559" HEIGHT="112" BASELINE="1447 6027 5002 6040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 6027 1443 6058 1473 6079 1478 6079 1482 6079 1486 6079 4998 6066 5002 6040 4998 5980 1447 5967 1447 6027"/>
+                        </Shape>
+                        <String CONTENT="old Snēnēˊîq, his wife, and his two young ones, sitting round the fire. On"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l39" HPOS="1443" VPOS="6088" WIDTH="3559" HEIGHT="100" BASELINE="1447 6149 5002 6162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 6149 1443 6175 4994 6188 5002 6162 4998 6101 1447 6088 1447 6149"/>
+                        </Shape>
+                        <String CONTENT="the left-hand side of the door there was a harpoon. He resolved to try to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l40" HPOS="1443" VPOS="6205" WIDTH="3559" HEIGHT="126" BASELINE="1447 6270 5002 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 6270 1443 6300 1469 6318 1473 6318 1478 6318 1482 6318 4088 6309 4114 6331 4118 6331 4122 6331 4127 6331 4998 6309 5002 6287 4998 6222 1447 6205 1447 6270"/>
+                        </Shape>
+                        <String CONTENT="take this harpoon if he should succeed in making his escape. Then the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l41" HPOS="1660" VPOS="6378" WIDTH="3329" HEIGHT="117" BASELINE="1664 6435 4989 6456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4981 6396 1664 6378 1664 6435 1660 6474 4981 6495 4989 6456 4985 6409 4981 6396"/>
+                        </Shape>
+                        <String CONTENT="¹ I published another version of this legend in Verhandlungen der Berliner Gesellschaft für Anthropologie"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l42" HPOS="1447" VPOS="6452" WIDTH="1539" HEIGHT="104" BASELINE="1452 6508 2986 6517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 6508 1447 6543 2978 6556 2986 6517 2982 6461 1452 6452 1452 6508"/>
+                        </Shape>
+                        <String CONTENT="Ethnologie und Urgeschichte, 1894, pp. 290, 291."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

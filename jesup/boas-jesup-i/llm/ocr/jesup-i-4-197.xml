@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-197.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-197.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-197" HPOS="689" VPOS="1503" WIDTH="3566" HEIGHT="5196"><TextLine ID="mz_4-197_l1" HPOS="1165" VPOS="1503" WIDTH="2683" HEIGHT="100" BASELINE="1165 1573 3848 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 1573 1165 1603 3848 1603 3848 1573 3848 1503 1165 1503 1165 1573"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l2" HPOS="4060" VPOS="1503" WIDTH="191" HEIGHT="109" BASELINE="4060 1577 4251 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4234 1516 4203 1503 4060 1503 4060 1577 4060 1612 4251 1612 4251 1577 4247 1521 4234 1516"/>
+                        </Shape>
+                        <String CONTENT="355"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l3" HPOS="715" VPOS="1741" WIDTH="3536" HEIGHT="104" BASELINE="715 1806 4251 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 1746 715 1806 715 1845 4247 1845 4251 1806 4247 1741 736 1741 715 1746"/>
+                        </Shape>
+                        <String CONTENT="Animals: grisly bear, wolf, eagles and hawks of all kinds, raven. Part of body:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l4" HPOS="715" VPOS="1841" WIDTH="3536" HEIGHT="121" BASELINE="715 1928 4251 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 1928 715 1958 4242 1962 4251 1928 4251 1867 4190 1841 4186 1841 4182 1841 4082 1863 4013 1841 4008 1841 4004 1841 4000 1841 3930 1867 3705 1867 3675 1841 3670 1841 3666 1841 3662 1841 3454 1863 3276 1841 3272 1841 3267 1841 3215 1867 2847 1867 2799 1841 2795 1841 2791 1841 2600 1863 2539 1841 2535 1841 2530 1841 2526 1841 2474 1867 2080 1867 2041 1841 2036 1841 2032 1841 2028 1841 2023 1841 1958 1863 1867 1841 1863 1841 1573 1841 1568 1841 1564 1841 1560 1841 1525 1863 1265 1841 1261 1841 1083 1863 966 1841 962 1841 715 1850 715 1928"/>
+                        </Shape>
+                        <String CONTENT="blood. Objects: all kinds of weapons, including arrow, bow, knife, tomahawk,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l5" HPOS="710" VPOS="1962" WIDTH="3545" HEIGHT="131" BASELINE="715 2049 4255 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 2049 715 2093 4251 2075 4255 2040 4247 1971 944 1962 940 1962 710 1984 715 2049"/>
+                        </Shape>
+                        <String CONTENT="gun, bullet, arrow-head. The most powerful among these were arrow, knife, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l6" HPOS="706" VPOS="2075" WIDTH="3411" HEIGHT="126" BASELINE="710 2162 4117 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="710 2162 710 2201 4112 2192 4117 2153 4108 2097 2413 2075 2409 2075 2405 2075 2344 2097 801 2080 797 2080 793 2080 706 2101 710 2162"/>
+                        </Shape>
+                        <String CONTENT="other weapons, the sun, the thunder, the eagle, the grisly bear, and the hawk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l7" HPOS="910" VPOS="2201" WIDTH="3345" HEIGHT="117" BASELINE="910 2283 4255 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="910 2283 910 2318 4255 2318 4255 2283 4251 2201 910 2218 910 2283"/>
+                        </Shape>
+                        <String CONTENT="Guardian spirits of the hunter were: — Natural phenomena: water, tops of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l8" HPOS="706" VPOS="2314" WIDTH="3545" HEIGHT="125" BASELINE="710 2405 4251 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="710 2405 710 2439 4247 2439 4251 2396 4242 2335 2517 2314 2513 2314 2509 2314 2504 2314 2465 2335 988 2318 983 2318 706 2340 710 2405"/>
+                        </Shape>
+                        <String CONTENT="mountains. Animals: grisly bear, black bear, wolf, wolverine, lynx, coyote,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l9" HPOS="710" VPOS="2435" WIDTH="3545" HEIGHT="121" BASELINE="715 2517 4255 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 2517 715 2556 4251 2548 4255 2509 4247 2435 910 2435 905 2435 710 2457 715 2517"/>
+                        </Shape>
+                        <String CONTENT="marten, fisher, mink, deer, elk, beaver, hoary marmot, hawks of all kinds, owls of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l10" HPOS="702" VPOS="2548" WIDTH="3553" HEIGHT="125" BASELINE="706 2639 4255 2630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 2639 706 2673 4251 2665 4255 2630 4251 2574 4195 2548 4190 2548 4186 2548 4182 2548 4134 2569 4034 2548 4030 2548 4026 2548 3978 2569 3926 2548 3922 2548 3917 2548 3419 2569 3354 2548 3350 2548 3345 2548 3341 2548 3298 2569 3198 2548 3194 2548 3189 2548 3133 2569 3029 2548 3025 2548 2817 2569 2721 2548 2717 2548 2713 2548 2708 2548 2704 2548 2673 2574 2439 2574 2166 2552 2162 2552 2049 2574 1980 2552 1976 2552 1971 2552 1399 2574 1308 2552 1304 2552 1300 2552 1100 2574 1070 2552 1066 2552 1061 2552 762 2552 758 2552 754 2552 702 2574 706 2639"/>
+                        </Shape>
+                        <String CONTENT="all kinds, raven, crow, magpie, blue grouse. Parts of animals: deer’s tail, deer’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l11" HPOS="706" VPOS="2686" WIDTH="3549" HEIGHT="122" BASELINE="710 2747 4255 2756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="710 2747 706 2782 732 2803 736 2803 741 2803 745 2803 962 2782 1083 2803 1087 2803 2171 2782 2487 2808 2491 2808 2869 2786 3137 2808 3142 2808 3250 2786 3324 2808 3328 2808 3332 2808 4091 2786 4212 2808 4216 2808 4221 2808 4225 2808 4251 2782 4255 2756 4251 2691 710 2686 710 2747"/>
+                        </Shape>
+                        <String CONTENT="nose. Objects: canoe, snare. Most powerful among these were the wolf,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l12" HPOS="702" VPOS="2786" WIDTH="914" HEIGHT="117" BASELINE="706 2877 1616 2868" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 2877 706 2903 1616 2894 1616 2868 1612 2808 1577 2786 1573 2786 1568 2786 1564 2786 1148 2812 736 2790 732 2790 728 2790 723 2790 702 2803 706 2877"/>
+                        </Shape>
+                        <String CONTENT="wolverine, and owl."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l13" HPOS="901" VPOS="2907" WIDTH="3354" HEIGHT="117" BASELINE="905 2994 4255 2985" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 2994 905 3024 4251 3016 4255 2985 4247 2925 944 2907 940 2907 936 2907 931 2907 901 2920 905 2994"/>
+                        </Shape>
+                        <String CONTENT="Guardian spirits of fishermen were: — Natural phenomenon: water. Ani-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l14" HPOS="706" VPOS="3024" WIDTH="3541" HEIGHT="122" BASELINE="706 3111 4247 3111" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 3111 706 3146 4247 3146 4247 3111 4247 3050 3181 3024 3176 3024 3042 3046 2838 3024 2834 3024 2830 3024 2747 3046 2686 3024 2682 3024 2678 3024 2673 3024 2669 3024 2639 3046 2426 3024 2422 3024 2214 3046 2119 3024 2114 3024 2110 3024 2106 3024 2019 3046 1928 3024 1924 3024 1919 3024 1915 3024 1872 3046 1720 3024 1716 3024 1711 3024 1629 3046 1581 3024 1577 3024 1300 3024 1295 3024 1092 3046 1022 3024 1018 3024 1014 3024 1009 3024 923 3046 858 3024 853 3024 849 3024 706 3046 706 3111"/>
+                        </Shape>
+                        <String CONTENT="mals: loon, all kinds of ducks, almost all kinds of fish. Objects: dug-out canoe,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l15" HPOS="706" VPOS="3159" WIDTH="3536" HEIGHT="108" BASELINE="706 3228 4242 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 3228 706 3267 4238 3267 4242 3228 4238 3167 706 3159 706 3228"/>
+                        </Shape>
+                        <String CONTENT="bark canoe, paddle, and fishing utensils, such as nets, spears, lines, hooks, weirs,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l16" HPOS="706" VPOS="3284" WIDTH="680" HEIGHT="104" BASELINE="706 3345 1386 3345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 3345 706 3388 1386 3375 1386 3345 1386 3284 706 3284 706 3345"/>
+                        </Shape>
+                        <String CONTENT="parts of weirs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l17" HPOS="905" VPOS="3371" WIDTH="3346" HEIGHT="125" BASELINE="910 3466 4251 3457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="910 3466 910 3496 4251 3488 4251 3457 4242 3397 4121 3371 4117 3371 4112 3371 4052 3392 4004 3371 4000 3371 3995 3371 3787 3392 3683 3371 3679 3371 3506 3392 3371 3371 3367 3371 3168 3392 3072 3371 3068 3371 3064 3371 2747 3392 2678 3371 2673 3371 2669 3371 2665 3371 2660 3371 2626 3392 2422 3375 2418 3375 2318 3397 2266 3375 2262 3375 2257 3375 2253 3375 2210 3397 2162 3375 2158 3375 2153 3375 2149 3375 2084 3397 2032 3375 2028 3375 2023 3375 2019 3375 2015 3375 1984 3401 1347 3401 1135 3375 1131 3375 1126 3375 1053 3397 949 3375 944 3375 940 3375 936 3375 905 3392 910 3466"/>
+                        </Shape>
+                        <String CONTENT="Gamblers, runners, etc., had the following guardian spirits. Natural phe-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l18" HPOS="697" VPOS="3509" WIDTH="3545" HEIGHT="113" BASELINE="702 3587 4242 3570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3587 702 3622 4238 3609 4242 3570 4229 3509 697 3522 702 3587"/>
+                        </Shape>
+                        <String CONTENT="nomena: creek, spring, stone, dawn of day. Animals: horse, muskrat, common"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l19" HPOS="702" VPOS="3613" WIDTH="3545" HEIGHT="122" BASELINE="706 3704 4247 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 3704 706 3735 4242 3726 4247 3696 4238 3635 2765 3613 2760 3613 702 3639 706 3704"/>
+                        </Shape>
+                        <String CONTENT="marmot, rock-rabbit, big-horn sheep, mountain-goat (used principally by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l20" HPOS="710" VPOS="3735" WIDTH="3532" HEIGHT="117" BASELINE="710 3821 4242 3821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="710 3821 710 3847 4238 3852 4242 3821 4242 3756 4186 3735 4182 3735 4177 3735 4173 3735 4099 3756 3826 3735 3822 3735 3692 3756 3588 3735 3584 3735 3579 3735 3519 3756 3380 3735 3376 3735 3371 3735 3293 3756 3220 3735 3215 3735 3211 3735 3207 3735 3116 3761 2608 3761 2578 3735 2574 3735 2569 3735 2565 3735 2452 3756 2257 3735 2253 3735 2093 3756 1928 3735 1685 3735 1681 3735 1677 3735 1672 3735 1646 3756 1590 3735 1586 3735 1581 3735 1464 3756 710 3748 710 3821"/>
+                        </Shape>
+                        <String CONTENT="Lower Thompsons), buffalo, antelope (these two used often by Okanagon),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l21" HPOS="702" VPOS="3869" WIDTH="3545" HEIGHT="104" BASELINE="706 3938 4247 3930" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 3938 706 3973 4242 3964 4247 3930 4234 3869 702 3873 706 3938"/>
+                        </Shape>
+                        <String CONTENT="caribou (used often by Shuswap), porcupine, woodpeckers of all kinds, whippoor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l22" HPOS="706" VPOS="3995" WIDTH="3536" HEIGHT="99" BASELINE="706 4055 4242 4055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 4055 706 4094 4238 4094 4242 4055 4238 3995 706 3995 706 4055"/>
+                        </Shape>
+                        <String CONTENT="will, bluejay, willow grouse, ptarmigan, prairie-chicken, plover, goose, humming-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l23" HPOS="697" VPOS="4086" WIDTH="3545" HEIGHT="126" BASELINE="702 4173 4242 4164" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 4173 702 4212 4238 4203 4242 4164 4234 4108 2613 4086 2608 4086 2461 4112 697 4112 702 4173"/>
+                        </Shape>
+                        <String CONTENT="bird, frog, some kinds of flies, horsefly, wasp, bee, mosquito, ant, spider, wood-worm"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l24" HPOS="702" VPOS="4203" WIDTH="3545" HEIGHT="126" BASELINE="706 4294 4247 4285" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 4294 706 4329 4242 4320 4247 4285 4238 4229 3649 4203 3644 4203 3501 4225 3449 4203 3445 4203 3441 4203 3289 4225 3228 4203 3224 4203 3220 4203 3215 4203 3133 4225 3064 4203 3059 4203 3055 4203 3051 4203 3003 4229 2669 4229 2617 4203 2613 4203 2608 4203 2348 4233 2136 4233 2101 4207 2097 4207 2093 4207 2088 4207 1906 4233 1685 4233 1651 4207 1646 4207 1642 4207 1638 4207 702 4225 706 4294"/>
+                        </Shape>
+                        <String CONTENT="Part of animal: feathers. Objects: sweat-house, tools of various kinds, mocca-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l25" HPOS="697" VPOS="4320" WIDTH="3541" HEIGHT="134" BASELINE="702 4415 4238 4407" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 4415 702 4454 4234 4454 4238 4407 4234 4346 4173 4320 4169 4320 4164 4320 4160 4320 4108 4342 3813 4320 3809 4320 3805 4320 3800 4320 3770 4346 3553 4346 3497 4320 3493 4320 3488 4320 3484 4320 3419 4342 3376 4320 3371 4320 3367 4320 3129 4342 3033 4320 3029 4320 3025 4320 2912 4342 2795 4320 2791 4320 2656 4342 2591 4320 2587 4320 2582 4320 2457 4346 2413 4324 2409 4324 2405 4324 2400 4324 2335 4346 2214 4324 2210 4324 2205 4324 2149 4346 2097 4324 2093 4324 2088 4324 1811 4346 1755 4324 1750 4324 1746 4324 1599 4346 1486 4324 1482 4324 1477 4324 1425 4346 944 4324 940 4324 840 4346 758 4324 754 4324 749 4324 745 4324 697 4346 702 4415"/>
+                        </Shape>
+                        <String CONTENT="sins, Tsamulaux (?), red and black paint, dentalia. Parts of plants: fir-branch,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l26" HPOS="697" VPOS="4459" WIDTH="832" HEIGHT="112" BASELINE="702 4532 1529 4524" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 4532 702 4571 1529 4554 1529 4524 1516 4459 697 4463 702 4532"/>
+                        </Shape>
+                        <String CONTENT="pine and fir cones."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l27" HPOS="905" VPOS="4584" WIDTH="3337" HEIGHT="100" BASELINE="905 4645 4242 4645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 4645 905 4680 4234 4684 4242 4645 4238 4584 905 4584 905 4645"/>
+                        </Shape>
+                        <String CONTENT="Guardian spirits of women were: — Animal: mountain goat. Objects: basket,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l28" HPOS="697" VPOS="4680" WIDTH="1409" HEIGHT="125" BASELINE="697 4766 2106 4766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 4766 697 4805 2106 4805 2106 4766 2106 4706 1971 4680 1967 4680 1846 4701 1789 4680 1785 4680 1781 4680 1664 4701 1308 4680 1304 4680 1300 4680 1222 4706 970 4706 923 4680 918 4680 914 4680 697 4697 697 4766"/>
+                        </Shape>
+                        <String CONTENT="kettle, root-digger, packing-line."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l29" HPOS="897" VPOS="4801" WIDTH="3354" HEIGHT="121" BASELINE="901 4888 4251 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 4888 901 4922 4247 4909 4251 4875 4242 4805 940 4801 936 4801 931 4801 927 4801 897 4814 901 4888"/>
+                        </Shape>
+                        <String CONTENT="Animals that had no mysterious power did not become guardian spirits of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l30" HPOS="697" VPOS="4944" WIDTH="3554" HEIGHT="95" BASELINE="697 5000 4251 5000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5000 697 5039 4251 5039 4251 5000 4251 4944 697 4944 697 5000"/>
+                        </Shape>
+                        <String CONTENT="men. Such were, for instance, the mouse, chipmunk, squirrel, rat, fool-hen, but-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l31" HPOS="693" VPOS="5031" WIDTH="3549" HEIGHT="125" BASELINE="697 5122 4242 5113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5122 697 5156 4238 5148 4242 5113 4234 5052 3341 5031 3337 5031 3142 5052 3046 5031 3042 5031 3038 5031 3033 5031 3029 5031 3003 5052 2903 5031 2899 5031 2895 5031 2890 5031 2860 5057 2266 5057 2153 5035 2149 5035 2145 5035 2084 5057 1906 5035 1902 5035 1729 5057 1685 5035 1681 5035 1083 5035 1079 5035 957 5057 845 5035 840 5035 693 5057 697 5122"/>
+                        </Shape>
+                        <String CONTENT="terfly. Only few birds, and hardly any trees or herbs, could become guardian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l32" HPOS="693" VPOS="5148" WIDTH="325" HEIGHT="143" BASELINE="697 5230 1018 5239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5230 693 5273 719 5291 723 5291 728 5291 732 5291 1014 5273 1018 5239 1014 5178 836 5148 832 5148 697 5165 697 5230"/>
+                        </Shape>
+                        <String CONTENT="spirits."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l33" HPOS="901" VPOS="5269" WIDTH="3346" HEIGHT="121" BASELINE="901 5356 4247 5356" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 5356 901 5390 4247 5390 4247 5356 4247 5295 4004 5269 4000 5269 3848 5291 3722 5269 3718 5269 3454 5295 3211 5295 3163 5269 3159 5269 3155 5269 3150 5269 3090 5291 3064 5269 3059 5269 3055 5269 3051 5269 3046 5269 2986 5291 2960 5269 2955 5269 2951 5269 2947 5269 2942 5269 2869 5295 2379 5295 2353 5269 2348 5269 2344 5269 2340 5269 2335 5269 2288 5291 2236 5269 2231 5269 2227 5269 2223 5269 2153 5291 2080 5269 2075 5269 2071 5269 2067 5269 1993 5291 1902 5269 1898 5269 1893 5269 1889 5269 1794 5291 1633 5269 1629 5269 1625 5269 1555 5291 1525 5269 1521 5269 1516 5269 1512 5269 1508 5269 1456 5291 1321 5269 1317 5269 901 5286 901 5356"/>
+                        </Shape>
+                        <String CONTENT="It is believed that all animals have names of their own, which may be re-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l34" HPOS="693" VPOS="5386" WIDTH="3549" HEIGHT="121" BASELINE="697 5477 4242 5468" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 5438 697 5477 697 5507 4238 5503 4242 5468 4234 5412 3701 5412 3662 5386 3657 5386 3653 5386 3649 5386 3644 5386 3592 5412 3133 5412 2925 5386 2921 5386 2782 5408 2591 5386 2587 5386 2582 5386 2522 5408 2370 5390 2366 5390 2361 5390 2357 5390 2331 5412 2262 5390 2257 5390 2253 5390 2114 5412 1547 5390 1542 5390 1304 5412 1187 5390 1183 5390 1178 5390 1174 5390 1139 5412 849 5390 845 5390 693 5416 693 5438"/>
+                        </Shape>
+                        <String CONTENT="vealed by the guardian spirits. The knowledge of these names gives a person"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l35" HPOS="693" VPOS="5512" WIDTH="3545" HEIGHT="117" BASELINE="697 5598 4238 5590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5598 697 5629 4234 5624 4238 5590 4229 5529 780 5512 775 5512 771 5512 693 5533 697 5598"/>
+                        </Shape>
+                        <String CONTENT="additional power over the animals. A man who, knowing the name of the grisly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l36" HPOS="693" VPOS="5642" WIDTH="3545" HEIGHT="108" BASELINE="697 5715 4238 5707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5715 697 5750 4234 5741 4238 5707 4229 5646 693 5642 697 5715"/>
+                        </Shape>
+                        <String CONTENT="bear, for instance, addresses him, gains so much power over him that the bear at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l37" HPOS="693" VPOS="5763" WIDTH="3545" HEIGHT="117" BASELINE="697 5824 4238 5832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5824 693 5858 723 5880 728 5880 732 5880 736 5880 4234 5863 4238 5832 4234 5772 697 5763 697 5824"/>
+                        </Shape>
+                        <String CONTENT="once becomes gentle and harmless. This knowledge is not imparted to others,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l38" HPOS="689" VPOS="5880" WIDTH="1672" HEIGHT="117" BASELINE="693 5941 2361 5949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 5941 689 5971 793 5997 797 5997 2357 5980 2361 5949 2357 5889 693 5880 693 5941"/>
+                        </Shape>
+                        <String CONTENT="except perhaps by a father to his son."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l39" HPOS="897" VPOS="5997" WIDTH="3345" HEIGHT="121" BASELINE="901 6058 4242 6066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 6058 897 6088 1070 6114 1074 6114 2556 6097 2591 6118 2595 6118 2600 6118 2604 6118 4238 6097 4242 6066 4238 6006 901 5997 901 6058"/>
+                        </Shape>
+                        <String CONTENT="The frequent occurrence of guardian spirits that are only part of an ani-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l40" HPOS="693" VPOS="6127" WIDTH="3541" HEIGHT="95" BASELINE="693 6183 4234 6183" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 6183 693 6222 4234 6222 4234 6183 4234 6127 693 6127 693 6183"/>
+                        </Shape>
+                        <String CONTENT="mal or weapon, as a deer’s nose, the nipple of a gun, the left or right side of any"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l41" HPOS="689" VPOS="6214" WIDTH="3549" HEIGHT="125" BASELINE="693 6309 4238 6300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 6309 693 6339 4234 6331 4238 6300 4229 6240 3731 6214 3727 6214 3722 6214 3670 6235 3636 6214 3631 6214 3627 6214 3623 6214 3618 6214 3614 6214 3584 6240 3328 6240 3168 6214 3163 6214 3159 6214 3116 6235 3025 6214 3020 6214 3016 6214 2760 6235 2700 6214 2695 6214 2691 6214 2686 6214 2613 6235 2539 6214 2535 6214 2530 6214 2526 6214 2435 6240 2322 6218 2318 6218 2314 6218 2253 6240 1902 6218 1898 6218 1893 6218 1837 6240 1785 6218 1781 6218 1776 6218 1772 6218 1694 6240 1456 6218 1451 6218 1447 6218 1408 6240 1382 6218 1378 6218 1373 6218 1022 6218 1018 6218 879 6240 741 6218 736 6218 732 6218 728 6218 689 6235 693 6309"/>
+                        </Shape>
+                        <String CONTENT="thing, the head, the hand, the hair, the tail of an animal, is remarkable. Some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l42" HPOS="693" VPOS="6352" WIDTH="3545" HEIGHT="104" BASELINE="697 6426 4238 6417" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 6426 697 6456 4234 6448 4238 6417 4229 6357 693 6352 697 6426"/>
+                        </Shape>
+                        <String CONTENT="Indians had guardian spirits of unusual color or of some particular color, — a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l43" HPOS="689" VPOS="6452" WIDTH="3545" HEIGHT="134" BASELINE="693 6552 4234 6539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 6552 693 6586 4229 6569 4234 6539 4225 6478 4073 6452 4069 6452 3939 6474 3553 6452 3549 6452 3046 6478 2999 6456 2994 6456 2990 6456 2986 6456 2925 6478 2665 6456 2660 6456 2500 6478 2049 6456 2045 6456 1863 6482 957 6461 953 6461 949 6461 944 6461 914 6482 732 6465 728 6465 723 6465 719 6465 689 6478 693 6552"/>
+                        </Shape>
+                        <String CONTENT="gray tree, a white stump, a white horse, a black dog, a spotted dog or fish, a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-197_l44" HPOS="693" VPOS="6573" WIDTH="3541" HEIGHT="126" BASELINE="693 6660 4234 6660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 6660 693 6699 4234 6699 4234 6660 4234 6595 4143 6573 4138 6573 4134 6573 4026 6595 3930 6573 3926 6573 3922 6573 3917 6573 3861 6595 3731 6573 3727 6573 3722 6573 3627 6599 3350 6599 3319 6573 3315 6573 3311 6573 3306 6573 3059 6599 2804 6599 2765 6573 2760 6573 2756 6573 2752 6573 2747 6573 2695 6595 2643 6573 2639 6573 2634 6573 2630 6573 2578 6595 2526 6573 2522 6573 2517 6573 2405 6595 2266 6573 2262 6573 2162 6595 2110 6573 2106 6573 2101 6573 2097 6573 2045 6595 1980 6573 1976 6573 1971 6573 1841 6595 1599 6573 1594 6573 1590 6573 1538 6595 1382 6573 1378 6573 1261 6595 693 6586 693 6660"/>
+                        </Shape>
+                        <String CONTENT="black fox, a blue sky, a red cloud, a black fog, a red fish, etc. The favorite"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

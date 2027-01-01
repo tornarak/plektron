@@ -1,0 +1,172 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "94"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "if fat were dripping from them. On the next morning he invited her. He"
+    },
+    "3": {
+      "text": "placed a mat for her near the fire, took a dish, cleaned it, and placed"
+    },
+    "4": {
+      "text": "it on the mat. Then he held his hands over the dish, but not a particle"
+    },
+    "5": {
+      "text": "of fat dripped out of them. His hands, however, were burnt to a crisp by"
+    },
+    "6": {
+      "text": "the heat of the fire. Then he said to the Seal, “Go back! I have no food"
+    },
+    "7": {
+      "text": "for you.” Then he invited the bird Aix˙ʼaˊxonē. He placed a box near the",
+      "native": "Aix˙ʼaˊxonē",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "57": {
+          "read": "Aix˙ʼaˊxonē.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "fire, and tried to sing the bird’s song; but there was only a single berry in"
+    },
+    "9": {
+      "text": "the box. He continued, but did not succeed any better. Finally he sang"
+    },
+    "10": {
+      "text": "“mᴇnk˙,” and the box was full of excrements.",
+      "native": "mᴇnk˙",
+      "resolved": "ᴇ = U+1D07 | ˙ = U+02D9",
+      "second": {
+        "9": {
+          "read": "“mᴇnk˙,” a",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "On the following day he made up his mind to marry the sockeye"
+    },
+    "12": {
+      "text": "Salmon. He said to his sisters, “Let us go to the Salmon country. I want"
+    },
+    "13": {
+      "text": "to marry the sockeye Salmon.” His sisters went with him in his canoe"
+    },
+    "14": {
+      "text": "“Tupaˊnk˙ʟ.” They travelled westward. When they reached the country",
+      "native": "Tupaˊnk˙ʟ",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F",
+      "second": {
+        "9": {
+          "read": "“Tupaˊnk˙ʟ.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "of the Salmon, he told his sisters that he intended to carry away the chief’s"
+    },
+    "16": {
+      "text": "daughter, and he ordered them to make holes in the canoes of all the"
+    },
+    "17": {
+      "text": "Salmon by pulling out the filling of the knot-holes. Then they went up to"
+    },
+    "18": {
+      "text": "the house where he was invited, and feasted. After they had eaten, the"
+    },
+    "19": {
+      "text": "Raven prepared to carry to his canoe the food that was left over. He said"
+    },
+    "20": {
+      "text": "to the chief’s daughter, “Will you please help me to carry my food to the"
+    },
+    "21": {
+      "text": "canoe?” She did so, accompanying him down to the beach. He went"
+    },
+    "22": {
+      "text": "aboard, and asked the girl to step into the water, in order to reach the"
+    },
+    "23": {
+      "text": "canoe more easily. He induced her to step farther and farther, and finally"
+    },
+    "24": {
+      "text": "took her into his canoe. Then his sisters struck the sides of the canoe"
+    },
+    "25": {
+      "text": "“Tupaˊnk˙ʟ” with the palms of their hands, and it went of itself. The",
+      "native": "Tupaˊnk˙ʟ",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F",
+      "second": {
+        "8": {
+          "read": "“Tupaˊnk˙ʟ”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "Salmon rushed to their canoes in order to pursue them; but after they had"
+    },
+    "27": {
+      "text": "gone a short distance, their canoes foundered."
+    },
+    "28": {
+      "text": "The Raven and his sisters carried away the young woman, and reached"
+    },
+    "29": {
+      "text": "their home safely. The woman had beautiful long hair. Her husband asked"
+    },
+    "30": {
+      "text": "her, “Where did you get that long hair?” She replied, “I pulled it and"
+    },
+    "31": {
+      "text": "made it grow.” Then the Raven said, “Oh, please pull my hair too, and"
+    },
+    "32": {
+      "text": "make it grow!” — “No,” she said, “I don’t want to do it. If I should do"
+    },
+    "33": {
+      "text": "so, your hair would become entangled in the salmon there drying over"
+    },
+    "34": {
+      "text": "the fire, and you would pull them down.” But the Raven insisted. Finally"
+    },
+    "35": {
+      "text": "she grew angry, and said, “Well, I will pull your hair.” She did so, and"
+    },
+    "36": {
+      "text": "the Raven found that it reached down to his shoulders; but he was not"
+    },
+    "37": {
+      "text": "satisfied, he wanted to have it longer. Then she pulled it until it reached"
+    },
+    "38": {
+      "text": "down to his waist, but still he was not satisfied. He insisted, until finally"
+    },
+    "39": {
+      "text": "she made it as long as her own hair. Then the Raven arose, intending to"
+    },
+    "40": {
+      "text": "show himself to the people. While he was going out of the house, he"
+    },
+    "41": {
+      "text": "moved his head from side to side, so that his hair flew about. When he"
+    },
+    "42": {
+      "text": "passed under the drying salmon, they became entangled in his hair. He tried"
+    },
+    "43": {
+      "text": "to pull it out, and finally succeeded. Then he went out and showed himself"
+    }
+  }
+}

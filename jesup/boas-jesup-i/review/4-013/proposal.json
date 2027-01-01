@@ -1,0 +1,297 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "171"
+    },
+    "2": {
+      "text": "the Spences Bridge band, are sometimes collectively called “people of Thompson"
+    },
+    "3": {
+      "text": "River.”"
+    },
+    "4": {
+      "text": "Besides these, there are the usual names attached to every little band or com-"
+    },
+    "5": {
+      "text": "munity, which is simply the name of the place or village they inhabit, with the suf-"
+    },
+    "6": {
+      "text": "fix “-mux” (“people”), as we might say in our language “people of London,”",
+      "native": "-mux",
+      "meaning": {
+        "-mux": "people"
+      },
+      "second": {
+        "9": {
+          "read": "fix “-mux”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "“people of Liverpool,” etc. This method of designating their folk according to"
+    },
+    "8": {
+      "text": "the several towns to which they belong, is, so far as I know, the only one em-"
+    },
+    "9": {
+      "text": "ployed by the Lower Thompson Indians."
+    },
+    "10": {
+      "text": "Among the Upper Thompson Indians, the people of some of the bands"
+    },
+    "11": {
+      "text": "or villages are sometimes called after the name of their chief. For instance, the"
+    },
+    "12": {
+      "text": "people on Thompson River immediately above Spences Bridge, who occupy two"
+    },
+    "13": {
+      "text": "or three small villages, but are under one chief, are called Säˊitkînamuxs ha",
+      "native": "Säˊitkînamuxs ha",
+      "resolved": "ä = a+U+0308 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "89": {
+          "read": "Säˊitkînamuxs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Cumaxaꞁᴇˊtza (“people of Cumaxaꞁᴇˊtza,” this being the name of the chief).",
+      "native": "Cumaxaꞁᴇˊtza",
+      "resolved": "ꞁ = U+A781 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "meaning": {
+        "Cumaxaꞁᴇˊtza": "people of Cumaxaɪᴇˊtza"
+      },
+      "second": {
+        "14": {
+          "read": "Cumaxaꞁᴇˊtza (“people",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "43": {
+          "read": "Cumaxaꞁᴇˊtza,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "This custom, however, is of recent origin."
+    },
+    "16": {
+      "text": "The differences in dialect between the several divisions of the tribe are"
+    },
+    "17": {
+      "text": "very trifling. A few words only are used in a different sense, while others vary"
+    },
+    "18": {
+      "text": "slightly in pronunciation. The difference in dialect between the lower and"
+    },
+    "19": {
+      "text": "upper divisions is most clearly marked. The former seem to have borrowed"
+    },
+    "20": {
+      "text": "several words from their neighbors of the coast."
+    },
+    "21": {
+      "text": "During the last twenty-five or thirty years, owing to increased intercourse"
+    },
+    "22": {
+      "text": "and prolonged visits among the different divisions of the tribe, there appears"
+    },
+    "23": {
+      "text": "to have been a tendency towards assimilation of the dialects. The lower half of"
+    },
+    "24": {
+      "text": "the tribe affect the dialect current among the upper half. Through association"
+    },
+    "25": {
+      "text": "with the white man, several new words have been introduced into the language."
+    },
+    "26": {
+      "text": "Most of these have reference to names of things new to the Indian."
+    },
+    "27": {
+      "text": "The following is a fairly accurate list of villages belonging to the upper"
+    },
+    "28": {
+      "text": "divisions of the tribe: —"
+    },
+    "29": {
+      "text": "VILLAGES OF THE LYTTON BAND"
+    },
+    "30": {
+      "text": "Name."
+    },
+    "31": {
+      "text": "Location."
+    },
+    "32": {
+      "text": "1. Nʟaqʟaˊkîtîn (“the crossing-place,”",
+      "native": "Nʟaqʟaˊkîtîn",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | î = i+U+0302",
+      "meaning": {
+        "Nʟaqʟaˊkîtîn": "the crossing-place, place for crossing the river"
+      },
+      "second": {
+        "23": {
+          "read": "1. Nʟaqʟaˊkîtîn",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "crossing-place,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "“place for crossing the river”), Kan-"
+    },
+    "34": {
+      "text": "aka Bar On Fraser River, about 11 miles below Lytton (some",
+      "second": {
+        "9": {
+          "read": "aka Bar",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "Indians class it with the Lower Thompsons)."
+    },
+    "36": {
+      "text": "2. Siˊska (“uncle”), Cisco On Fraser River, about 8 miles below Lytton.",
+      "native": "Siˊska",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Siˊska": "uncle"
+      },
+      "second": {
+        "33": {
+          "read": "Cisco",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "8": {
+          "read": "2. Siˊska",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "3. Nqaˊia (from nqaˊiᴇx, “to swim”) West side of Fraser River, about 2 miles below Lytton.",
+      "native": "Nqaˊia nqaˊiᴇx",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "meaning": {
+        "nqaˊiᴇx": "to swim"
+      },
+      "second": {
+        "35": {
+          "read": "“to swim”)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "6": {
+          "read": "3. Nqaˊia (from",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "22": {
+          "read": "nqaˊiᴇx, “to",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "4. ʟkamtciˊn (“confluence” [of rivers]),",
+      "native": "ʟkamtciˊn",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA",
+      "meaning": {
+        "ʟkamtciˊn": "confluence [of rivers]"
+      },
+      "second": {
+        "18": {
+          "read": "4. ʟkamtciˊn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "Lytton South side of Thompson River, at its junction with the",
+      "second": {
+        "5": {
+          "read": "Lytton",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "Fraser."
+    },
+    "41": {
+      "text": "5. Nᴇqaˊumîn or Nqauˊmîn (so named be-",
+      "native": "Nᴇqaˊumîn Nqauˊmîn",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "19": {
+          "read": "5. Nᴇqaˊumîn or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "66": {
+          "read": "Nqauˊmîn (so named",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "be-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "cause the water comes from a lake"
+    },
+    "43": {
+      "text": "called Nqaumaˊtko [“wolf lake or",
+      "native": "Nqaumaˊtko",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Nqaumaˊtko": "wolf lake or water"
+      },
+      "second": {
+        "37": {
+          "read": "Nqaumaˊtko",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "water” ], from sqaum [“wolf”]),",
+      "native": "sqaum",
+      "meaning": {
+        "sqaum": "wolf"
+      },
+      "second": {
+        "56": {
+          "read": "sqaum",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "45": {
+      "text": "Thompson South side of Thompson River, about 10 miles above",
+      "second": {
+        "12": {
+          "read": "Thompson",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "46": {
+      "text": "Lytton."
+    }
+  }
+}

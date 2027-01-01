@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-072.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-072.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-072" HPOS="1387" VPOS="1226" WIDTH="3568" HEIGHT="5269"><TextLine ID="mz_2-072_l1" HPOS="1400" VPOS="1226" WIDTH="143" HEIGHT="117" BASELINE="1408 1300 1543 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 1300 1408 1343 1539 1317 1543 1291 1530 1226 1400 1230 1408 1300"/>
+                        </Shape>
+                        <String CONTENT="92"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l2" HPOS="1846" VPOS="1226" WIDTH="2649" HEIGHT="108" BASELINE="1851 1300 4495 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1851 1300 1851 1334 4491 1330 4495 1291 4482 1226 1846 1230 1851 1300"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l3" HPOS="1586" VPOS="1464" WIDTH="3364" HEIGHT="100" BASELINE="1591 1529 4950 1521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 1529 1591 1564 4946 1555 4950 1521 4937 1464 1586 1464 1591 1529"/>
+                        </Shape>
+                        <String CONTENT="Now the people sent two messengers to the Raven’s house, in order to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l4" HPOS="1395" VPOS="1590" WIDTH="3555" HEIGHT="95" BASELINE="1395 1651 4950 1651" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1651 1395 1685 4950 1685 4950 1651 4950 1590 1395 1590 1395 1651"/>
+                        </Shape>
+                        <String CONTENT="see if he might have uttered the cries; but they saw him lying down near"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l5" HPOS="1391" VPOS="1702" WIDTH="3559" HEIGHT="117" BASELINE="1395 1763 4950 1772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1763 1391 1793 1417 1815 1421 1815 1426 1815 1430 1815 1569 1793 1634 1815 1638 1815 1643 1819 2223 1819 2223 1815 2228 1815 2232 1815 2263 1793 2388 1815 2393 1819 2622 1819 2622 1815 2627 1815 2631 1815 2661 1793 2874 1815 2878 1815 2882 1815 2943 1793 3052 1815 3056 1815 3060 1815 3147 1793 3229 1819 3234 1819 3238 1819 3338 1798 3416 1819 3420 1819 3424 1819 4946 1793 4950 1772 4946 1711 1395 1702 1395 1763"/>
+                        </Shape>
+                        <String CONTENT="the fireplace, and noticed that he was covered with ashes. Then the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l6" HPOS="1391" VPOS="1824" WIDTH="3559" HEIGHT="121" BASELINE="1395 1880 4950 1889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1880 1391 1919 1417 1936 1421 1936 1426 1936 1430 1936 1955 1919 2371 1941 2375 1941 2380 1941 2384 1941 2414 1919 2583 1941 2588 1941 2592 1941 2596 1941 2627 1919 2774 1941 2778 1941 3086 1919 3472 1945 3476 1945 3481 1945 3567 1923 4365 1923 4395 1945 4400 1945 4404 1945 4408 1945 4946 1919 4950 1889 4946 1832 1395 1824 1395 1880"/>
+                        </Shape>
+                        <String CONTENT="messengers returned, and reported what they had seen. The people dis-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l7" HPOS="1391" VPOS="1941" WIDTH="3559" HEIGHT="99" BASELINE="1395 2001 4950 2010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2001 1391 2032 4942 2040 4950 2010 4946 1949 1395 1941 1395 2001"/>
+                        </Shape>
+                        <String CONTENT="cussed the meaning of the cries, and finally resolved to send to the Raven,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l8" HPOS="1395" VPOS="2067" WIDTH="3551" HEIGHT="95" BASELINE="1400 2132 4946 2123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2132 1400 2162 4942 2153 4946 2123 4933 2067 1395 2071 1400 2132"/>
+                        </Shape>
+                        <String CONTENT="who was renowned on account of his experience, and to ask his opinion."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l9" HPOS="1400" VPOS="2179" WIDTH="3550" HEIGHT="104" BASELINE="1400 2253 4950 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2253 1400 2283 4950 2283 4950 2253 4950 2192 1400 2179 1400 2253"/>
+                        </Shape>
+                        <String CONTENT="Two messengers went to see him. When they asked him, he said, “Those"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l10" HPOS="1391" VPOS="2314" WIDTH="3564" HEIGHT="91" BASELINE="1391 2370 4955 2370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2370 1391 2405 4955 2405 4955 2370 4955 2314 1391 2314 1391 2370"/>
+                        </Shape>
+                        <String CONTENT="cries mean that your enemies will come to kill you. Escape while there is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l11" HPOS="1391" VPOS="2409" WIDTH="3564" HEIGHT="139" BASELINE="1395 2496 4955 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2496 1395 2539 2206 2526 2380 2548 2384 2548 2575 2526 2848 2548 2852 2548 3281 2522 3554 2543 3559 2543 3563 2543 3567 2543 3598 2522 3979 2522 4213 2543 4218 2543 4413 2522 4842 2543 4846 2543 4950 2517 4955 2487 4946 2431 3216 2409 3212 2409 3208 2409 3147 2431 1526 2413 1521 2413 1391 2435 1395 2496"/>
+                        </Shape>
+                        <String CONTENT="yet time. Don’t stop to take your food along, but run away.” The people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l12" HPOS="1395" VPOS="2552" WIDTH="3551" HEIGHT="91" BASELINE="1395 2613 4946 2613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2613 1395 2639 4942 2643 4946 2613 4946 2552 1395 2552 1395 2613"/>
+                        </Shape>
+                        <String CONTENT="followed his advice. He said, “I cannot join you, because I am sick. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l13" HPOS="1391" VPOS="2647" WIDTH="3542" HEIGHT="122" BASELINE="1395 2734 4933 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2734 1395 2769 4929 2756 4933 2721 4920 2647 1391 2673 1395 2734"/>
+                        </Shape>
+                        <String CONTENT="does not matter whether the enemies kill me or whether I die of disease.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l14" HPOS="1391" VPOS="2773" WIDTH="3555" HEIGHT="113" BASELINE="1395 2855 4946 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2855 1395 2886 4942 2877 4946 2847 4937 2790 1430 2773 1426 2773 1421 2773 1417 2773 1391 2786 1395 2855"/>
+                        </Shape>
+                        <String CONTENT="As soon as the people had left, he arose, took all the meat, and hid it near"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l15" HPOS="1395" VPOS="2903" WIDTH="3560" HEIGHT="104" BASELINE="1395 2972 4955 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2972 1395 3007 4955 3007 4955 2972 4955 2916 1395 2903 1395 2972"/>
+                        </Shape>
+                        <String CONTENT="his own house. On the following morning the people returned, and saw that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l16" HPOS="1391" VPOS="3011" WIDTH="3564" HEIGHT="117" BASELINE="1391 3098 4955 3098" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3098 1391 3128 4955 3128 4955 3098 4955 3033 4352 3011 4348 3011 4222 3033 4166 3011 4161 3011 4157 3011 3949 3033 3706 3011 3702 3011 3697 3011 3693 3011 3658 3033 3472 3011 3468 3011 3463 3011 3459 3011 3429 3037 3112 3037 3056 3011 3052 3011 3047 3011 3043 3011 2969 3033 2895 3011 2891 3011 2887 3011 2735 3033 2683 3011 2679 3011 2674 3011 2670 3011 2605 3033 2579 3011 2575 3011 2570 3011 2323 3011 2319 3011 1890 3033 1656 3011 1651 3011 1547 3033 1443 3011 1439 3011 1434 3011 1391 3033 1391 3098"/>
+                        </Shape>
+                        <String CONTENT="the village was undisturbed, only the meat had disappeared. They looked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l17" HPOS="1391" VPOS="3154" WIDTH="2974" HEIGHT="96" BASELINE="1391 3215 4365 3215" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3215 1391 3250 4365 3250 4365 3215 4365 3154 1391 3154 1391 3215"/>
+                        </Shape>
+                        <String CONTENT="askance at the Raven, suspecting that he had stolen their meat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l18" HPOS="1586" VPOS="3254" WIDTH="3356" HEIGHT="134" BASELINE="1591 3328 4942 3336" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 3328 1586 3353 1816 3384 1820 3384 1942 3362 2028 3384 2033 3384 2037 3384 3151 3362 3342 3388 3346 3388 3554 3366 3919 3388 3923 3388 4044 3366 4937 3366 4942 3336 4933 3254 1591 3263 1591 3328"/>
+                        </Shape>
+                        <String CONTENT="On the following day the Raven thought, “I will go to visit the Deer.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l19" HPOS="1391" VPOS="3384" WIDTH="3564" HEIGHT="117" BASELINE="1395 3449 4955 3457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3449 1391 3483 1417 3501 1421 3501 1426 3501 1430 3501 4950 3483 4955 3457 4950 3397 1395 3384 1395 3449"/>
+                        </Shape>
+                        <String CONTENT="He went there, opened the door of the Deer’s house, and said, “At what"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l20" HPOS="1391" VPOS="3518" WIDTH="3559" HEIGHT="91" BASELINE="1391 3574 4950 3574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3574 1391 3609 4950 3609 4950 3574 4950 3518 1391 3518 1391 3574"/>
+                        </Shape>
+                        <String CONTENT="season are you fattest?” The Deer replied, “At the time when the people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l21" HPOS="1391" VPOS="3626" WIDTH="3559" HEIGHT="100" BASELINE="1391 3691 4950 3691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3691 1391 3726 4950 3726 4950 3691 4950 3635 1391 3626 1391 3691"/>
+                        </Shape>
+                        <String CONTENT="have dried all their fish.” Then the Raven left him, and returned at the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l22" HPOS="1391" VPOS="3743" WIDTH="3559" HEIGHT="117" BASELINE="1395 3808 4950 3817" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3808 1391 3843 1417 3860 1421 3860 1426 3860 1430 3860 4946 3843 4950 3817 4946 3752 1395 3743 1395 3808"/>
+                        </Shape>
+                        <String CONTENT="time when all the fish had been dried. He said, “ʟēqumaiˊ, come! I want"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l23" HPOS="1387" VPOS="3869" WIDTH="3563" HEIGHT="113" BASELINE="1391 3930 4950 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3930 1387 3960 1417 3982 1421 3982 1426 3982 1430 3982 4946 3964 4950 3938 4946 3878 1391 3869 1391 3930"/>
+                        </Shape>
+                        <String CONTENT="to speak to you. Let us go up the mountain, and let us tell about our"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l24" HPOS="1387" VPOS="3990" WIDTH="3563" HEIGHT="118" BASELINE="1391 4055 4950 4047" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4055 1391 4086 2219 4108 2223 4108 2228 4108 2289 4086 2397 4108 2401 4108 2557 4086 2670 4108 2674 4108 2679 4108 2731 4086 2757 4108 2761 4108 2765 4108 2770 4108 2930 4086 3104 4108 3108 4108 3411 4103 3416 4103 3420 4103 3450 4081 3615 4103 3619 4103 3624 4103 3671 4081 3728 4103 3732 4103 3736 4103 3862 4081 3923 4103 3927 4103 3932 4103 4946 4081 4950 4047 4937 3990 1387 3995 1391 4055"/>
+                        </Shape>
+                        <String CONTENT="ancestors.” They went up the mountain; and the Raven said, “Here is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l25" HPOS="1391" VPOS="4121" WIDTH="3564" HEIGHT="91" BASELINE="1391 4177 4955 4177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4177 1391 4212 4955 4212 4955 4177 4955 4121 1391 4121 1391 4177"/>
+                        </Shape>
+                        <String CONTENT="the place where I am accustomed to sit and to bask in the sun. Let us sit"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l26" HPOS="1387" VPOS="4225" WIDTH="3563" HEIGHT="117" BASELINE="1391 4290 4950 4298" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4290 1387 4324 1413 4342 1417 4342 1421 4342 1426 4342 4946 4324 4950 4298 4942 4225 1391 4225 1391 4290"/>
+                        </Shape>
+                        <String CONTENT="down here.” It was a meadow near a steep precipice. The Raven induced"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l27" HPOS="1391" VPOS="4359" WIDTH="3564" HEIGHT="95" BASELINE="1391 4420 4955 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4420 1391 4454 4955 4454 4955 4420 4955 4359 1391 4359 1391 4420"/>
+                        </Shape>
+                        <String CONTENT="the Deer to sit down near the precipice, while he himself sat down a little"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l28" HPOS="1387" VPOS="4467" WIDTH="3563" HEIGHT="113" BASELINE="1391 4532 4950 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4532 1387 4563 4942 4580 4950 4545 4946 4480 1391 4467 1391 4532"/>
+                        </Shape>
+                        <String CONTENT="farther back. Now he supported his head on his hand, and began to cry,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l29" HPOS="1404" VPOS="4571" WIDTH="3546" HEIGHT="139" BASELINE="1404 4641 1851 4662 4950 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4688 2596 4710 2601 4710 2605 4710 2683 4688 2952 4710 2956 4710 3147 4688 3468 4710 3472 4710 3676 4688 3706 4710 3710 4710 3715 4710 3719 4710 4018 4706 4023 4706 4066 4684 4122 4706 4127 4706 4131 4706 4335 4684 4907 4706 4911 4706 4916 4706 4920 4706 4950 4680 4950 4654 4946 4597 4846 4571 4842 4571 4838 4571 4833 4571 4781 4593 4283 4571 4278 4571 4044 4593 3875 4571 3871 4571 3680 4602 3251 4602 3203 4576 3199 4576 3195 4576 3190 4576 3138 4597 2939 4576 2934 4576 2930 4576 2878 4597 2527 4576 2306 4576 2302 4576 2297 4576 2293 4576 2263 4597 1404 4584 1404 4641 1404 4688"/>
+                        </Shape>
+                        <String CONTENT="“How long your forelegs are, how long your forelegs are!” Then the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l30" HPOS="1395" VPOS="4697" WIDTH="3555" HEIGHT="117" BASELINE="1395 4784 4950 4784" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4784 1395 4814 4950 4814 4950 4784 4950 4723 4794 4697 4790 4697 4669 4719 4573 4697 4569 4697 4565 4697 4430 4723 3524 4723 3476 4697 3472 4697 3468 4697 3294 4719 3216 4697 3212 4697 3208 4697 3091 4719 2778 4697 2774 4697 2770 4697 2679 4719 2566 4697 2562 4697 2432 4719 2236 4697 2232 4697 2119 4719 1972 4697 1968 4697 1395 4714 1395 4784"/>
+                        </Shape>
+                        <String CONTENT="Deer looked at him. The Raven said, “Now you must cry next.” Then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l31" HPOS="1395" VPOS="4844" WIDTH="3555" HEIGHT="113" BASELINE="1395 4905 4950 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4905 1395 4927 1976 4953 1981 4953 2171 4931 2445 4953 2449 4957 2722 4957 2722 4953 2726 4953 2774 4931 2947 4953 2952 4953 3082 4931 3186 4953 3190 4953 3390 4931 3442 4953 3446 4953 3450 4953 3927 4931 4729 4953 4734 4953 4738 4953 4742 4953 4777 4931 4907 4953 4911 4953 4916 4953 4920 4953 4950 4931 4950 4905 4950 4844 1395 4844 1395 4905"/>
+                        </Shape>
+                        <String CONTENT="the Deer began to cry, and sang, “How gray your nose is!” And the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l32" HPOS="1395" VPOS="4935" WIDTH="2420" HEIGHT="143" BASELINE="1400 5022 3815 5009" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5022 1400 5057 2106 5078 2111 5078 2115 5078 2119 5078 2119 5074 2141 5057 2497 5074 2501 5074 2609 5052 2631 5070 2631 5074 2635 5074 2640 5074 2644 5074 3377 5048 3567 5070 3572 5070 3576 5070 3619 5048 3684 5070 3689 5070 3693 5070 3697 5070 3702 5070 3723 5052 3745 5070 3750 5070 3754 5070 3758 5070 3763 5070 3815 5044 3815 5009 3802 4935 1395 4961 1400 5022"/>
+                        </Shape>
+                        <String CONTENT="Raven retorted, singing, “How long your nose is!¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l33" HPOS="1595" VPOS="5078" WIDTH="3360" HEIGHT="117" BASELINE="1595 5143 4955 5143" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1595 5143 1595 5169 2002 5195 2007 5195 2011 5195 2089 5174 4950 5178 4955 5143 4955 5083 1595 5078 1595 5143"/>
+                        </Shape>
+                        <String CONTENT="Thus they continued for some time. When they had finished crying,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l34" HPOS="1395" VPOS="5178" WIDTH="3560" HEIGHT="117" BASELINE="1395 5265 4955 5265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 5265 1395 5295 4955 5295 4955 5265 4955 5204 4773 5178 4768 5178 4764 5178 4682 5200 4591 5178 4586 5178 4582 5178 3945 5200 3819 5178 3815 5178 3810 5178 3732 5200 3663 5178 3658 5178 3654 5178 3650 5178 3645 5178 3615 5204 3429 5204 3381 5178 3377 5178 3372 5178 3368 5178 3364 5178 3329 5204 2930 5204 2882 5178 2878 5178 2874 5178 2679 5200 2614 5178 2609 5178 2605 5178 2462 5200 2271 5178 2267 5178 2263 5178 2210 5200 2158 5178 2154 5178 2150 5178 2145 5178 2080 5200 2033 5178 2028 5178 2024 5178 1729 5200 1599 5178 1595 5178 1591 5178 1547 5200 1447 5178 1443 5178 1439 5178 1395 5200 1395 5265"/>
+                        </Shape>
+                        <String CONTENT="the Raven asked, “How long have you been in this world?” The Deer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l35" HPOS="1387" VPOS="5295" WIDTH="3563" HEIGHT="134" BASELINE="1391 5386 4950 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5386 1391 5416 4942 5429 4950 5377 4942 5317 3290 5295 3286 5295 3160 5317 1552 5299 1547 5299 1387 5321 1391 5386"/>
+                        </Shape>
+                        <String CONTENT="replied, “It is a long time that I have been here. Tell me first how long"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l36" HPOS="1391" VPOS="5416" WIDTH="3564" HEIGHT="135" BASELINE="1395 5512 4955 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 5512 1395 5551 4950 5529 4955 5503 4950 5442 4851 5416 4846 5416 4842 5416 4838 5416 4786 5438 4604 5416 4599 5416 4595 5416 4547 5442 3841 5442 3615 5416 3611 5416 3606 5416 3550 5438 3446 5416 3442 5416 3147 5442 3073 5421 3069 5421 3065 5421 2731 5442 2479 5421 2475 5421 2471 5421 2432 5442 2406 5421 2401 5421 2397 5421 2132 5421 2128 5421 2124 5421 2119 5421 2085 5442 1877 5421 1872 5421 1868 5421 1864 5421 1833 5442 1621 5421 1617 5421 1391 5447 1395 5512"/>
+                        </Shape>
+                        <String CONTENT="you have been here.” Then the Raven said, “I became a man when the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l37" HPOS="1400" VPOS="5564" WIDTH="3550" HEIGHT="91" BASELINE="1400 5624 4950 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5624 1400 5650 4946 5655 4950 5624 4950 5564 1400 5564 1400 5624"/>
+                        </Shape>
+                        <String CONTENT="mountains began to rise.” The Deer retorted, “That is not so long. I am"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l38" HPOS="1391" VPOS="5676" WIDTH="3559" HEIGHT="113" BASELINE="1395 5737 4950 5746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 5737 1391 5767 1421 5789 1426 5789 1430 5789 1434 5789 4946 5772 4950 5746 4950 5685 1395 5676 1395 5737"/>
+                        </Shape>
+                        <String CONTENT="older than you are. I became a man before the Sun gave the world its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l39" HPOS="1395" VPOS="5798" WIDTH="3560" HEIGHT="108" BASELINE="1395 5863 4955 5871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 5863 1395 5906 4950 5897 4955 5871 4950 5806 1395 5798 1395 5863"/>
+                        </Shape>
+                        <String CONTENT="present form.” Then they began to cry again; and this time the Deer sang,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l40" HPOS="1400" VPOS="5906" WIDTH="3555" HEIGHT="121" BASELINE="1404 5967 4955 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5967 1400 5997 1482 6023 1486 6023 1491 6023 1729 6006 2293 6027 2297 6027 4950 6014 4955 5984 4955 5923 1404 5906 1404 5967"/>
+                        </Shape>
+                        <String CONTENT="“How ugly his foot is! His foot is all covered with scars.” Then the Raven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l41" HPOS="1400" VPOS="6019" WIDTH="3550" HEIGHT="143" BASELINE="1400 6101 4950 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 6101 1400 6149 2579 6131 2839 6153 2843 6153 3091 6131 3251 6153 3255 6153 4096 6136 4131 6157 4135 6157 4140 6157 4144 6162 4404 6162 4404 6157 4946 6131 4950 6110 4946 6049 4803 6023 4799 6023 4083 6045 3971 6023 3966 6023 3962 6023 3871 6045 3663 6023 3658 6023 3654 6023 3580 6045 3420 6023 3416 6023 3411 6023 3368 6045 3164 6019 3160 6019 3156 6019 3091 6040 3047 6019 3043 6019 3039 6019 2869 6040 2670 6019 2666 6019 2562 6040 2458 6019 2453 6019 2449 6019 2388 6040 2336 6019 2332 6019 2328 6019 2323 6019 2245 6040 2197 6019 2193 6019 2189 6019 2184 6019 2132 6040 1400 6040 1400 6101"/>
+                        </Shape>
+                        <String CONTENT="grew angry, pushed the Deer, and threw him down the precipice. Then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l42" HPOS="1391" VPOS="6136" WIDTH="3564" HEIGHT="134" BASELINE="1395 6218 4955 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6218 1391 6244 1482 6270 1486 6270 1491 6270 4950 6266 4955 6231 4955 6170 4807 6144 4803 6144 4621 6166 3988 6144 3984 6144 3979 6144 3897 6166 3723 6140 3719 6140 3715 6140 3645 6162 3485 6140 3481 6140 3203 6162 2926 6140 2921 6140 2640 6157 2588 6136 2583 6136 2579 6136 2575 6136 2510 6157 2280 6136 2276 6136 2271 6136 2210 6157 2067 6136 2063 6136 2059 6136 1994 6157 1933 6136 1929 6136 1924 6136 1920 6136 1877 6157 1395 6153 1395 6218"/>
+                        </Shape>
+                        <String CONTENT="he assumed the shape of the Raven, and flew down the mountain, crying,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l43" HPOS="1404" VPOS="6261" WIDTH="3546" HEIGHT="139" BASELINE="1404 6313 1539 6339 1859 6344 4950 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6374 1547 6400 1552 6400 1777 6378 2306 6378 2336 6400 2341 6400 2345 6400 2349 6400 2566 6378 2601 6396 2605 6396 2609 6396 4950 6374 4950 6335 4942 6279 1404 6261 1404 6313 1404 6374"/>
+                        </Shape>
+                        <String CONTENT="“Qoāx!” He ate part of the Deer’s meat, and concealed the rest under"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l44" HPOS="1391" VPOS="6396" WIDTH="343" HEIGHT="99" BASELINE="1395 6465 1734 6456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6465 1395 6495 1734 6491 1734 6456 1721 6396 1391 6400 1395 6465"/>
+                        </Shape>
+                        <String CONTENT="stones."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

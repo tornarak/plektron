@@ -1,0 +1,203 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "277"
+    },
+    "2": {
+      "text": "face up, alongside the other two. Then the other man plays his card, either taking"
+    },
+    "3": {
+      "text": "or discarding, as the case may be. Thus they play in turn until their cards are"
+    },
+    "4": {
+      "text": "used up. Then the man who deals gives three cards to the other man again, and"
+    },
+    "5": {
+      "text": "takes three himself; and thus they play until all the cards are out. The man who"
+    },
+    "6": {
+      "text": "is able to win a “kokwoi” gains five counters; both “kokwoi,” ten counters; a",
+      "native": "kokwoi",
+      "second": {
+        "27": {
+          "read": "“kokwoi”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "“xwaˊakst,” ten counters; a “xwaˊakst” and a “kokwoi,” fifteen counters; both",
+      "native": "xwaˊakst kokwoi",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "7": {
+          "read": "“xwaˊakst,”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "43": {
+          "read": "a “xwaˊakst”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "a “kokwoi,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "“xwaˊakst,” twenty counters; both “xwaˊakst” and both “kokwoi,” thirty",
+      "native": "xwaˊakst kokwoi",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "83": {
+          "read": "“kokwoi,”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "8": {
+          "read": "“xwaˊakst,”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "55": {
+          "read": "“xwaˊakst”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "counters. If he gains the last, which is the highest, it is called “tsispikst” or",
+      "native": "tsispikst",
+      "second": {
+        "89": {
+          "read": "“tsispikst”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "“tsispelk.” The man who gets the most cards gains five counters. There are",
+      "native": "tsispelk",
+      "second": {
+        "7": {
+          "read": "“tsispelk.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "thus four pairs of winning cards. Some have a fifth pair called “kerastcut,” which",
+      "native": "kerastcut",
+      "second": {
+        "85": {
+          "read": "“kerastcut,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "counts five counters each. Every article"
+    },
+    "13": {
+      "text": "gambled for is valued at so many counters."
+    },
+    "14": {
+      "text": "The pictures are suggested by the dreams of"
+    },
+    "15": {
+      "text": "the owner of the pack. This game has also"
+    },
+    "16": {
+      "text": "nearly gone out of use."
+    },
+    "17": {
+      "text": "Formerly a favorite pastime was playing"
+    },
+    "18": {
+      "text": "ball. The ball used was a kind of knot"
+    },
+    "19": {
+      "text": "found on fir-trees. This knot was nicely"
+    },
+    "20": {
+      "text": "rounded off, and sometimes covered with"
+    },
+    "21": {
+      "text": "buckskin. Other balls were of stone, or of"
+    },
+    "22": {
+      "text": "deerskin stuffed with vegetable material (Fig."
+    },
+    "23": {
+      "text": "265). There were two ways of playing it."
+    },
+    "24": {
+      "text": "One way was quite similar to that of"
+    },
+    "25": {
+      "text": "“rounders.” The bat used in this game was"
+    },
+    "26": {
+      "text": "a short straight stick about four inches wide"
+    },
+    "27": {
+      "text": "at one end (Fig. 266). Each side took turns in batting. Four"
+    },
+    "28": {
+      "text": "stones were placed about twenty yards apart, in the form of a"
+    },
+    "29": {
+      "text": "square. These were called “houses.” The man who held the"
+    },
+    "30": {
+      "text": "bat was bowled to by a man of the opposite party, who stood"
+    },
+    "31": {
+      "text": "about in the centre of the ring. If the batter missed the ball, his"
+    },
+    "32": {
+      "text": "place was immediately taken by the next man of his party. If he"
+    },
+    "33": {
+      "text": "struck the ball with his bat, he immediately dropped the latter,"
+    },
+    "34": {
+      "text": "and ran to the first house, or the second if he could manage it. The"
+    },
+    "35": {
+      "text": "object of the opposite party was to catch the ball as quickly as"
+    },
+    "36": {
+      "text": "possible, and strike the man with it while he was running from one house to the"
+    },
+    "37": {
+      "text": "other, thereby knocking him out of the game. If the man managed to get back"
+    },
+    "38": {
+      "text": "to his starting-point, he was allowed another chance to bat. This game is still"
+    },
+    "39": {
+      "text": "frequently played by the young men."
+    },
+    "40": {
+      "text": "The other game was similar to that of “lacrosse.” There were two sides and"
+    },
+    "41": {
+      "text": "a goal for each, marked by stones or wooden pegs, or by long stakes half the"
+    },
+    "42": {
+      "text": "height of a man, or more. The ball was like that used in the other game. It"
+    },
+    "43": {
+      "text": "was placed in the middle of the ground, between the two goals, and the object of"
+    },
+    "44": {
+      "text": "either party was to drive it through the other’s goal. This was done by lifting"
+    }
+  }
+}

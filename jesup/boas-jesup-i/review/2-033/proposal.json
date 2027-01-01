@@ -1,0 +1,299 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "53"
+    },
+    "2": {
+      "text": "day, and the sea extended far up Bella Coola valley. At their request,"
+    },
+    "3": {
+      "text": "Masmasalāˊnix made a self-moving canoe for them, which was called “Koo-",
+      "native": "Masmasalāˊnix",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Masmasalāˊnix": "the mark after ā is a heavy-headed curled comma (ʼ), not ˊ"
+      },
+      "second": {
+        "9": {
+          "read": "Masmasalāˊnix",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "koo.” They travelled to Fraser River, and then continued their journey"
+    },
+    "5": {
+      "text": "southeastward, accompanied by their speaker. After some time they reached"
+    },
+    "6": {
+      "text": "the house of Pelkhanny (Pᴇlxanēˊmx˙). They were invited in, and received",
+      "native": "Pᴇlxanēˊmx˙",
+      "resolved": "ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "41": {
+          "read": "(Pᴇlxanēˊmx˙).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "as a gift the secrets of the sisauˊk˙ dance and some mother-of-pearl. (There",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "sisauˊk˙": "a heavy-headed curled comma (ʼ) after u and a raised dot (˙) after k"
+      },
+      "second": {
+        "43": {
+          "read": "the sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "is no mention of the appearance of the sun.) After four days they continued"
+    },
+    "9": {
+      "text": "their journey, and reached the house of Klallia (ʟaˊlia), the chief of the",
+      "native": "ʟaˊlia",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA",
+      "as_printed": {
+        "ʟaˊlia": "heavy-headed curled comma (ʼ) after a, as 2-031 also prints it"
+      },
+      "second": {
+        "70": {
+          "read": "(ʟaˊlia),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "(ʟaˊlia),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "coppers, from whom they received other secrets of the sisauˊk˙ and some",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "82": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "copper. On returning, they reached Rivers Inlet, and on a small island met"
+    },
+    "12": {
+      "text": "an old woman who was twisting branches from a tree. When she looked"
+    },
+    "13": {
+      "text": "at their canoe, her eyes assumed the peculiar lustre of mother-of-pearl. The"
+    },
+    "14": {
+      "text": "woman was the crab, whose eyes still retain this lustre. Her answers to"
+    },
+    "15": {
+      "text": "their questions showed them that they had been absent many years, although"
+    },
+    "16": {
+      "text": "they thought their journey had lasted not more than four days. They dragged"
+    },
+    "17": {
+      "text": "their canoe from the head of Rivers Inlet to the lake above, thus creating"
+    },
+    "18": {
+      "text": "the river which empties into Rivers Inlet. Sea-lions and whales ascended"
+    },
+    "19": {
+      "text": "through this river into the lake. Wakitmai transformed the whales into"
+    },
+    "20": {
+      "text": "stone. He threw his canoe-pole at the sea-lions, intending to drive them"
+    },
+    "21": {
+      "text": "back. He missed them, and the pole stuck in the mountain. It may still"
+    },
+    "22": {
+      "text": "be seen there. For this reason the mountain is called Skallakt (Skōlōˊk˙ʟ),",
+      "native": "Skōlōˊk˙ʟ",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F",
+      "meaning": {
+        "Skōlōˊk˙ʟ": "which means “canoe-pole.”"
+      },
+      "as_printed": {
+        "Skōlōˊk˙ʟ": "macrons over both o, heavy-headed curled comma (ʼ), raised dot (˙) after k, small-cap ʟ"
+      },
+      "second": {
+        "91": {
+          "read": "(Skōlōˊk˙ʟ),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "(Skōlōˊk˙ʟ),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "which means “canoe-pole.” He had also received a magic wand from the"
+    },
+    "24": {
+      "text": "chief of mother-of-pearl, one end of which possessed the power of restoring"
+    },
+    "25": {
+      "text": "life, while a touch of the other end caused death. By means of this wand"
+    },
+    "26": {
+      "text": "he transformed the sea-lions into driftwood. The brothers continued their"
+    },
+    "27": {
+      "text": "journey to Tallio (Tāˊlio), where they met a family. Then the brothers",
+      "native": "Tāˊlio",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "32": {
+          "read": "(Tāˊlio),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "separated, and Wakitmai settled at Bella Coola. He married the daughter"
+    },
+    "29": {
+      "text": "of the couple whom he had met at Tallio. He had a son and a daughter,"
+    },
+    "30": {
+      "text": "who grew up in four days. Then Wakitmai initiated them into the sisauˊk˙",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "94": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "ceremonial which he had received. He went up to Alkondam (Aʟkʼuntāˊm),",
+      "native": "Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Aʟkʼuntāˊm": "heavy-headed curled commas (ʼ) after k and after ā, macron over a, small-cap ʟ"
+      },
+      "second": {
+        "90": {
+          "read": "(Aʟkʼuntāˊm),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "from whom he received further instructions. One of his sisauˊk˙ masks",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "85": {
+          "read": "sisauʼk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "represented himself in the form of a raven; the other one, the chief of the"
+    },
+    "34": {
+      "text": "mother-of-pearl."
+    },
+    "35": {
+      "text": "TRADITION OF NUSXĒˊQ!.",
+      "native": "",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | E = U+0045",
+      "as_printed": {
+        "NUSXĒˊQ": "heading prints NUSXĒʼQ!.: macron over Ē, heavy-headed curled comma (ʼ), Q, and!."
+      },
+      "second": {
+        "75": {
+          "read": "Nusxēˊq!.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "79": {
+          "read": "Nusxēˊq!.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "The Sun sent down Sᴇmsiutāˊk˙as, Nusqoaˊxlanē, their sister Êˊnʟʼaʟana",
+      "native": "Sᴇmsiutāˊk˙as Nusqoaˊxlanē Êˊnʟʼaʟana",
+      "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ē = e+U+0304 | Ê = E+U+0302 | ʟ = U+029F | ʼ = U+02BC",
+      "meaning": {
+        "Êˊnʟʼaʟana": "“darkness”"
+      },
+      "note": "a round dot is printed above the a of Nusqoaʼxlanē; it is not a letter of the word",
+      "class": "artifact",
+      "as_printed": {
+        "Êˊnʟʼaʟana": "circumflex over E, heavy-headed curled commas (ʼ) after Ê and after ʟ, small-cap ʟ"
+      },
+      "second": {
+        "92": {
+          "read": "Êˊnʟʼaʟana",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "45": {
+          "read": "Sᴇmsiutāˊk˙as, Nusqoaˊxlanē,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "The Sun sent",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "21": {
+          "read": "down",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "(“darkness”), and the Hermaphrodite (Plate XI, Fig. 10) to Nusxēˊq!, which",
+      "native": "",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "85": {
+          "read": "Nusxēˊq!,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "is situated on Bentinck Arm. The Sun desired that two Bears should assume"
+    },
+    "39": {
+      "text": "human shape and live with them, but his wishes were not realized; only"
+    },
+    "40": {
+      "text": "their eyebrows assumed the shape of human eyebrows. These two Bears"
+    },
+    "41": {
+      "text": "were living at Moʼaslaˊʟ. There is a cascade at this place, at the foot of",
+      "native": "Moʼaslaˊʟ",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "27": {
+          "read": "Moʼaslaˊʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

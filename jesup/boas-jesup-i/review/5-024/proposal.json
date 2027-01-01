@@ -1,0 +1,231 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE XXIII."
+    },
+    "1": {
+      "text": "FIG. 1. — Bag with design representing lakes, lakes connected by streams, ducks flying toward the"
+    },
+    "2": {
+      "text": "lakes, and animals’ footprints. Tribe, Upper Thompson. Height of bag, 21 inches;"
+    },
+    "3": {
+      "text": "1 inch = 9 stitches, 13 rows. Cat. No. 16/1359.",
+      "second": {
+        "16": {
+          "read": "= 9",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "16/1359.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "FIG. 2. — Reverse of preceding. Design represents arrow-heads and crossing trails."
+    },
+    "5": {
+      "text": "FIG. 3. — Bag with design representing rows of lodges. Tribe, Upper Thompson. Height of bag,"
+    },
+    "6": {
+      "text": "23 inches; 1 inch = 5 1/2 stitches, 8 rows. Cat. No. 16/1358.",
+      "second": {
+        "35": {
+          "read": "1 inch = 5½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "Cat. No. 16/1358.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "FIG. 4. — Reverse of preceding. Design represents household utensils, dishes, etc..",
+      "as_printed": {
+        "etc..": "two periods printed"
+      },
+      "second": {
+        "96": {
+          "read": "dishes, etc..",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "FIG. 5. — Basket with design representing mountain-chain. Tribe, Quinault. Height of basket, 8"
+    },
+    "9": {
+      "text": "inches; 1 inch = 6 stitches, 8 rows. Cat. No. 16/4886.",
+      "second": {
+        "28": {
+          "read": "; 1 inch = 6",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Cat. No. 16/4886.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "FIG. 6. — Basket with design representing mountain-chain. Tribe, Quinault. Height of basket, 10"
+    },
+    "11": {
+      "text": "inches; 1 inch = 5 stitches, 7 1/2 rows. Cat. No. 16/4884.",
+      "second": {
+        "26": {
+          "read": "; 1 inch = 5",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "54": {
+          "read": "stitches, 7½ rows.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "Cat. No. 16/4884.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "FIG. 7. — Basket with design said to represent mountains with lakes in the valleys. Tribe, Lower"
+    },
+    "13": {
+      "text": "Thompson. Height of basket, 14 1/2 inches; 1 inch = 6 1/2 stitches, 3 1/2 coils. Cat.",
+      "second": {
+        "36": {
+          "read": "of basket, 14½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "63": {
+          "read": "1 inch = 6½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "83": {
+          "read": "3½ coils.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "No. 16/4637.",
+      "second": {
+        "66": {
+          "read": "16/4637.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "FIG. 8. — Basket with design representing waves or ripples in water. Tribe, Quinault. Height of"
+    },
+    "16": {
+      "text": "basket, 10 inches; 1 inch = 5 1/2 stitches, 9 rows. Cat. No. 16/4882.",
+      "second": {
+        "42": {
+          "read": "1 inch = 5½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "Cat. No. 16/4882.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "FIG. 9. — Basket with very old design, meaning unknown. Tribe, Quinault. Height of basket, 6 1/4",
+      "second": {
+        "97": {
+          "read": "of basket, 6¼",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "inches; 1 inch = 7 stitches, 10 rows. Cat. No. 16/4892.",
+      "second": {
+        "28": {
+          "read": "; 1 inch = 7",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Cat. No. 16/4892.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "FIG. 10. — Basket with design representing lightning. Tribe, Lillooet. Height of basket, 5 inches;"
+    },
+    "20": {
+      "text": "1 inch = 8 stitches, 3 1/2 coils. Cat. No. 16/5890.",
+      "second": {
+        "14": {
+          "read": "1 inch = 8",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "46": {
+          "read": "stitches, 3½ coils.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Cat. No. 16/5890.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "FIG. 11. — Basket with design representmg objects seen in a dream, meaning unknown. Tribe,",
+      "misprint": {
+        "representmg": "representing"
+      }
+    },
+    "22": {
+      "text": "Lillooet. Height of basket, 10 inches; 1 inch. = 5 stitches, 3 1/2 coils. Cat. No. 16/5910.",
+      "note": "period printed after 'inch' before '= 5'",
+      "class": "print",
+      "second": {
+        "52": {
+          "read": "; 1 inch = 5",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "5 stitches, 3½ coils.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "Cat. No. 16/5910.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "FIG. 12. — Basket with unexplained design. Tribe, Chilcotin. Height of basket, 8 1/2 inches; 1",
+      "second": {
+        "87": {
+          "read": "basket, 8½ inches",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "inch = 6 1/2 stitches, 7 coils. Cat. No. 16/1382.",
+      "second": {
+        "17": {
+          "read": "ch = 6½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "16/1382.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

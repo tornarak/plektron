@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-009.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-009.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-009" HPOS="810" VPOS="1629" WIDTH="3601" HEIGHT="5005"><TextLine ID="mz_4-009_l1" HPOS="983" VPOS="1629" WIDTH="3238" HEIGHT="130" BASELINE="983 1728 4221 1720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4186 1642 4143 1642 4099 1642 4056 1642 4013 1642 3969 1642 3926 1642 3883 1642 3839 1642 3796 1642 3753 1638 3709 1638 3666 1638 3623 1638 3579 1638 3536 1638 3493 1638 3449 1638 3406 1638 3363 1638 3319 1638 3276 1633 3233 1633 3189 1633 3146 1633 3103 1633 3059 1633 3016 1633 2973 1633 2929 1633 2886 1633 2843 1629 2799 1629 2756 1629 2713 1629 2669 1629 2626 1629 2582 1629 2539 1629 2496 1629 2452 1629 2422 1629 1005 1642 983 1694 983 1728 983 1759 4216 1754 4221 1720 4212 1642 4186 1642"/>
+                        </Shape>
+                        <String CONTENT="I. — INTRODUCTION, HISTORICAL AND GEOGRAPHICAL."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l2" HPOS="1027" VPOS="1850" WIDTH="3354" HEIGHT="125" BASELINE="1031 1945 4381 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4368 1871 3172 1850 3168 1850 3163 1850 3090 1871 2977 1850 2973 1850 2968 1850 2912 1871 2821 1850 2817 1850 2812 1850 2678 1876 1677 1854 1672 1854 1183 1876 1053 1854 1048 1854 1044 1854 1040 1854 1040 1858 1027 1867 1031 1945 1031 1975 4377 1967 4381 1936 4372 1876 4368 1871"/>
+                        </Shape>
+                        <String CONTENT="NAME OF THE TRIBE. — The Indians to be described in the following pages"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l3" HPOS="832" VPOS="1967" WIDTH="3549" HEIGHT="130" BASELINE="836 2062 4381 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 2062 836 2097 4377 2097 4381 2049 4372 1988 3241 1967 3237 1967 3233 1967 3189 1988 2093 1971 2088 1971 2084 1971 2006 1993 1174 1975 1170 1975 832 1997 836 2062"/>
+                        </Shape>
+                        <String CONTENT="were called “Couteau” or “Knife” Indians by the employees of the Hudson Bay"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l4" HPOS="836" VPOS="2093" WIDTH="3554" HEIGHT="121" BASELINE="840 2179 4390 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 2179 840 2214 4385 2205 4390 2171 4381 2110 871 2093 866 2093 862 2093 858 2093 836 2106 840 2179"/>
+                        </Shape>
+                        <String CONTENT="Company; but at the present day this name has been entirely superseded by that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l5" HPOS="845" VPOS="2205" WIDTH="3545" HEIGHT="122" BASELINE="845 2292 4390 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 2292 845 2327 4390 2327 4390 2292 4390 2227 3878 2205 3874 2205 3696 2227 3640 2205 3636 2205 3631 2205 3627 2205 3566 2227 3501 2205 3497 2205 3493 2205 3488 2205 3410 2227 3289 2205 3285 2205 3280 2205 3202 2227 2999 2205 2994 2205 2990 2205 2942 2231 2591 2231 2543 2205 2539 2205 2535 2205 2331 2227 2275 2205 2270 2205 2266 2205 2123 2227 2071 2205 2067 2205 2062 2205 1880 2227 1733 2205 1729 2205 1724 2205 1720 2205 1690 2227 1529 2205 1525 2205 1178 2227 1148 2205 1144 2205 1139 2205 927 2205 923 2205 918 2205 845 2227 845 2292"/>
+                        </Shape>
+                        <String CONTENT="of “Thompson” Indians, taken from the name of the river in the neighborhood"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l6" HPOS="840" VPOS="2335" WIDTH="3541" HEIGHT="104" BASELINE="845 2400 4381 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 2400 840 2426 4372 2439 4381 2413 4377 2348 845 2335 845 2400"/>
+                        </Shape>
+                        <String CONTENT="of which they have their homes. They call their entire tribe Nʟak˙aˊpamux."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l7" HPOS="845" VPOS="2448" WIDTH="3545" HEIGHT="113" BASELINE="849 2530 4390 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 2530 849 2561 4385 2552 4390 2517 4381 2474 4151 2474 4117 2448 3874 2474 3839 2448 3701 2474 3636 2448 3558 2474 3410 2448 3120 2478 2929 2452 2877 2478 2791 2452 2591 2478 2422 2452 2236 2478 2123 2452 1889 2483 1776 2457 1711 2483 1655 2457 1599 2483 1369 2457 1278 2483 845 2474 849 2530"/>
+                        </Shape>
+                        <String CONTENT="They are also so designated by all the neighboring tribes of the interior, although"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l8" HPOS="840" VPOS="2556" WIDTH="3554" HEIGHT="122" BASELINE="845 2647 4394 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 2647 845 2678 4390 2669 4394 2639 4385 2574 892 2556 888 2556 884 2556 840 2574 845 2647"/>
+                        </Shape>
+                        <String CONTENT="they are sometimes called Lükatimüˊx and Saˊlic by the Okanagon, and Nkoˊata-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l9" HPOS="840" VPOS="2669" WIDTH="3550" HEIGHT="126" BASELINE="845 2764 4390 2756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 2764 845 2795 4385 2795 4390 2756 4385 2691 4346 2669 4342 2669 4338 2669 4333 2669 3818 2691 3644 2669 3640 2669 3523 2691 3207 2669 3202 2669 3081 2691 2782 2669 2778 2669 2604 2695 1443 2673 1438 2673 1434 2673 1382 2695 1282 2673 1278 2673 1274 2673 1213 2695 1096 2673 1092 2673 1087 2673 1083 2673 1053 2699 840 2699 845 2764"/>
+                        </Shape>
+                        <String CONTENT="mux by the Shuswap. The Lillooet occasionally call them Cêˊqtamux, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l10" HPOS="845" VPOS="2790" WIDTH="3545" HEIGHT="135" BASELINE="845 2877 4390 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 2877 845 2907 4385 2925 4390 2877 4390 2816 4260 2790 4255 2790 4251 2790 4169 2812 3961 2790 3956 2790 3952 2790 3891 2812 3826 2790 3822 2790 3818 2790 3571 2812 3384 2790 3380 2790 3376 2790 3371 2790 3337 2812 3246 2790 3241 2790 3237 2790 3233 2790 3159 2812 3068 2790 3064 2790 3059 2790 2955 2812 2643 2790 2639 2790 2634 2790 2630 2790 2600 2816 2344 2816 2132 2790 2127 2790 2123 2790 2036 2812 1893 2790 1889 2790 1707 2812 1677 2790 1672 2790 1668 2790 1404 2790 1399 2790 1395 2790 1352 2812 1291 2790 1287 2790 1282 2790 1278 2790 1209 2812 1152 2790 1148 2790 1144 2790 1139 2790 1135 2790 1105 2816 845 2816 845 2877"/>
+                        </Shape>
+                        <String CONTENT="name is derived from that of Thompson River. In all these words the ending"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l11" HPOS="849" VPOS="2920" WIDTH="3541" HEIGHT="113" BASELINE="853 2977 4390 2985" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 2977 849 3007 931 3033 936 3033 940 3033 4385 3016 4390 2985 4385 2929 853 2920 853 2977"/>
+                        </Shape>
+                        <String CONTENT="“-mux” means “people.” The Indians of the Fraser Delta, whose territory ad-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l12" HPOS="845" VPOS="3020" WIDTH="3532" HEIGHT="143" BASELINE="849 3111 4377 3102" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 3111 849 3163 1074 3141 2123 3159 2127 3159 4372 3133 4377 3102 4364 3020 845 3042 849 3111"/>
+                        </Shape>
+                        <String CONTENT="joins theirs on the southwest, call them Sᴇmāˊmila (said to mean “inland people,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l13" HPOS="858" VPOS="3146" WIDTH="3532" HEIGHT="138" BASELINE="862 3206 4390 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 3206 858 3237 936 3267 940 3267 944 3267 1235 3250 1568 3271 1573 3271 1577 3271 1633 3250 1707 3271 1711 3271 1716 3271 1720 3271 1785 3250 1863 3271 1867 3271 1872 3271 2205 3250 2270 3276 2275 3276 2279 3276 2283 3276 2357 3254 2765 3254 2795 3276 2799 3276 2804 3276 2808 3276 2981 3254 3618 3280 3623 3280 3627 3280 3679 3258 3948 3284 3952 3284 4385 3258 4390 3228 4385 3167 862 3146 862 3206"/>
+                        </Shape>
+                        <String CONTENT="“inland hunters,” or “people up the river”). Their language belongs to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l14" HPOS="845" VPOS="3245" WIDTH="680" HEIGHT="130" BASELINE="849 3345 1525 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 3345 849 3375 1525 3366 1525 3332 1521 3267 1443 3245 1438 3245 1434 3245 1430 3245 1343 3267 1321 3245 1317 3245 1313 3245 1308 3245 1304 3245 1300 3245 1261 3276 1122 3276 1074 3250 1070 3250 1066 3250 866 3254 862 3254 858 3254 845 3263 849 3345"/>
+                        </Shape>
+                        <String CONTENT="Salishan stock."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l15" HPOS="1048" VPOS="3362" WIDTH="3342" HEIGHT="130" BASELINE="1053 3453 4390 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1053 3453 1048 3475 4381 3492 4390 3462 4390 3392 4299 3366 4294 3366 4290 3366 4138 3388 4086 3366 4082 3366 4078 3366 3909 3388 3848 3366 3844 3366 3839 3366 2504 3384 2478 3362 2474 3362 2470 3362 2465 3362 2461 3362 2396 3384 2318 3362 2314 3362 2309 3362 2305 3362 2253 3384 2114 3362 2110 3362 1053 3379 1053 3453"/>
+                        </Shape>
+                        <String CONTENT="HABITAT. — Their habitat is the southern interior of British Columbia,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l16" HPOS="849" VPOS="3488" WIDTH="3541" HEIGHT="117" BASELINE="849 3574 4390 3574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 3574 849 3600 4385 3605 4390 3574 4390 3514 4260 3488 4255 3488 4251 3488 4195 3509 4138 3488 4134 3488 4130 3488 4125 3488 4052 3509 3319 3488 3315 3488 3311 3488 3233 3509 3163 3488 3159 3488 3155 3488 3150 3488 3103 3509 3033 3488 3029 3488 3025 3488 2734 3509 2669 3488 2665 3488 2660 3488 2656 3488 2652 3488 2617 3509 2470 3488 2465 3488 2279 3509 2106 3488 2101 3488 1963 3509 1807 3488 1802 3488 1798 3488 1729 3509 1512 3488 1508 3488 1503 3488 1456 3514 1161 3514 1074 3488 1070 3488 1066 3488 849 3509 849 3574"/>
+                        </Shape>
+                        <String CONTENT="mostly east of the Coast Range, but it extends far into the heart of that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l17" HPOS="845" VPOS="3600" WIDTH="3545" HEIGHT="126" BASELINE="849 3691 4390 3683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 3691 849 3726 4385 3726 4390 3683 4381 3622 2691 3600 2686 3600 2682 3600 2608 3622 1178 3605 1174 3605 845 3626 849 3691"/>
+                        </Shape>
+                        <String CONTENT="range (see opposite map). It is about a hundred miles in length, by ninety in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l18" HPOS="853" VPOS="3735" WIDTH="3545" HEIGHT="104" BASELINE="853 3808 4398 3808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 3808 853 3839 4398 3839 4398 3808 4398 3739 853 3735 853 3808"/>
+                        </Shape>
+                        <String CONTENT="breadth. Through this territory flow three rivers, — Fraser River; its principal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l19" HPOS="853" VPOS="3860" WIDTH="3541" HEIGHT="100" BASELINE="853 3925 4394 3925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 3925 853 3960 4394 3960 4394 3925 4394 3860 853 3860 853 3925"/>
+                        </Shape>
+                        <String CONTENT="tributary, Thompson River; and a smaller tributary of the latter, Nicola River."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l20" HPOS="849" VPOS="3964" WIDTH="3549" HEIGHT="104" BASELINE="853 4034 4398 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 4034 849 4060 4390 4068 4398 4042 4394 3977 853 3964 853 4034"/>
+                        </Shape>
+                        <String CONTENT="In the valleys of these rivers, or in close proximity thereto, are found the princi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l21" HPOS="849" VPOS="4068" WIDTH="3545" HEIGHT="131" BASELINE="849 4160 4394 4160" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 4160 849 4199 4394 4186 4394 4160 4394 4090 4351 4068 4346 4068 4342 4068 4338 4068 4294 4090 3588 4068 3584 4068 3579 4068 3536 4090 3488 4068 3484 4068 3480 4068 3475 4068 3419 4090 3358 4068 3354 4068 3350 4068 3345 4068 3341 4068 3311 4090 3194 4068 3189 4068 3185 4068 3124 4090 2916 4068 2912 4068 2908 4068 2903 4068 2864 4094 2335 4094 2240 4068 2236 4068 2231 4068 2227 4068 2166 4090 2010 4068 2006 4068 1880 4090 1711 4068 1707 4068 1703 4068 1651 4090 1451 4068 1447 4068 1209 4090 970 4068 966 4068 849 4090 849 4160"/>
+                        </Shape>
+                        <String CONTENT="pal villages of the tribe, while the country on either side is their hunting-ground."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l22" HPOS="1057" VPOS="4194" WIDTH="3341" HEIGHT="122" BASELINE="1061 4264 4398 4272" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1061 4264 1057 4290 1222 4316 1226 4316 4394 4298 4398 4272 4394 4212 1061 4194 1061 4264"/>
+                        </Shape>
+                        <String CONTENT="Their neighbors to the north and east are the Shuswap, to whom they are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l23" HPOS="853" VPOS="4316" WIDTH="3545" HEIGHT="108" BASELINE="853 4381 4398 4389" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 4381 853 4424 4394 4424 4398 4389 4394 4324 853 4316 853 4381"/>
+                        </Shape>
+                        <String CONTENT="nearest akin. To the northwest of their territory live the Lillooet, to the south"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l24" HPOS="853" VPOS="4441" WIDTH="3545" HEIGHT="100" BASELINE="853 4506 4398 4506" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 4506 853 4537 4394 4541 4398 4506 4398 4441 853 4441 853 4506"/>
+                        </Shape>
+                        <String CONTENT="and east the Okanagon, while at the mouth of the cañon of Fraser River they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l25" HPOS="858" VPOS="4532" WIDTH="3545" HEIGHT="126" BASELINE="858 4623 4403 4623" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 4658 4403 4658 4403 4623 4403 4558 4281 4532 4277 4532 4273 4532 4268 4532 4242 4554 4203 4532 4199 4532 4195 4532 4190 4532 4117 4554 3120 4532 3116 4532 3111 4532 3064 4558 2752 4558 2647 4532 2643 4532 2374 4554 2309 4532 2305 4532 2301 4532 2296 4532 2253 4554 2171 4532 2166 4532 2162 4532 2036 4554 2010 4532 2006 4532 2002 4532 1794 4532 1789 4532 1616 4554 1512 4532 1508 4532 1503 4532 1460 4554 1369 4532 1365 4532 1360 4532 1113 4554 1048 4532 1044 4532 1040 4532 931 4554 862 4532 858 4623 858 4658"/>
+                        </Shape>
+                        <String CONTENT="border on the Coast Salish. In former times a small tribe of Athapascan affinity"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l26" HPOS="853" VPOS="4662" WIDTH="3554" HEIGHT="109" BASELINE="858 4732 4407 4740" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 4732 853 4762 4398 4771 4407 4740 4403 4671 858 4662 858 4732"/>
+                        </Shape>
+                        <String CONTENT="inhabited the upper portion of Nicola Valley. They have become merged in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l27" HPOS="866" VPOS="4784" WIDTH="876" HEIGHT="104" BASELINE="866 4853 1742 4853" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 4853 866 4888 1742 4888 1742 4853 1742 4788 866 4784 866 4853"/>
+                        </Shape>
+                        <String CONTENT="Thompson Indians."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l28" HPOS="1048" VPOS="4875" WIDTH="3359" HEIGHT="125" BASELINE="1053 4961 4407 4974" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1053 4961 1048 4987 4398 5000 4407 4974 4403 4909 4225 4883 4221 4883 4117 4905 3701 4883 3696 4883 3293 4905 3241 4879 3237 4879 3233 4879 3228 4879 3168 4901 3146 4879 3142 4879 3137 4879 3133 4879 3129 4879 3064 4901 3038 4879 3033 4879 3029 4879 3025 4879 2869 4901 2721 4879 2717 4879 2565 4901 2530 4879 2526 4879 2522 4879 2517 4879 2513 4879 2461 4905 2192 4905 2166 4879 2166 4875 2162 4875 2158 4875 2153 4875 2149 4875 2093 4896 1889 4875 1885 4875 1880 4875 1794 4896 1742 4875 1737 4875 1733 4875 1599 4896 1053 4883 1053 4961"/>
+                        </Shape>
+                        <String CONTENT="The tribes with whom they are familiar, and their names, will be found on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l29" HPOS="849" VPOS="5013" WIDTH="3558" HEIGHT="117" BASELINE="853 5078 4407 5087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 5078 849 5109 879 5130 884 5130 888 5130 892 5130 4403 5113 4407 5087 4403 5022 853 5013 853 5078"/>
+                        </Shape>
+                        <String CONTENT="the map. The Upper Thompson Indians had no knowledge of any Coast tribes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l30" HPOS="858" VPOS="5117" WIDTH="3549" HEIGHT="113" BASELINE="858 5200 4407 5200" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 5200 858 5226 4403 5230 4407 5200 4407 5143 4199 5117 4195 5117 4190 5117 4138 5139 3462 5117 3458 5117 3324 5139 3211 5117 3207 5117 3202 5117 3159 5139 3094 5117 3090 5117 3085 5117 2964 5139 2739 5117 2734 5117 2613 5139 2357 5117 2353 5117 2171 5139 2010 5117 2006 5117 2002 5117 1950 5139 1573 5117 1568 5117 1447 5139 1248 5117 1243 5117 1239 5117 1235 5117 1196 5143 858 5143 858 5200"/>
+                        </Shape>
+                        <String CONTENT="except those of Lower Fraser River. Some of the tribal names, such as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l31" HPOS="853" VPOS="5221" WIDTH="3554" HEIGHT="148" BASELINE="858 5308 4407 5321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 5308 853 5334 897 5360 901 5360 905 5360 2986 5347 3220 5369 3224 5369 4403 5347 4407 5321 4403 5256 4004 5230 4000 5230 3809 5252 3748 5230 3744 5230 3740 5230 3605 5252 3540 5230 3536 5230 3532 5230 3527 5230 3436 5252 3380 5230 3376 5230 3371 5230 3367 5230 3285 5252 3224 5226 3220 5226 3038 5226 3033 5226 3029 5226 3025 5226 2999 5247 2908 5226 2903 5226 2899 5226 2556 5247 2526 5226 2522 5226 2517 5226 2288 5226 2283 5226 2279 5226 2275 5226 2249 5247 2201 5226 2197 5226 2192 5226 2071 5247 2036 5221 2032 5221 2028 5221 2023 5221 2019 5221 1945 5247 1698 5247 1668 5221 1664 5221 1659 5221 1655 5221 858 5239 858 5308"/>
+                        </Shape>
+                        <String CONTENT="Smîlêˊqamux (“the people of Similkameen”), signify the location which the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-009-5381" HPOS="885" VPOS="5381" WIDTH="3504" HEIGHT="90" BASELINE="885 5471 4389 5471"><Shape><Polygon POINTS="885 5381 4389 5381 4389 5471 885 5471"/></Shape><String HPOS="885" VPOS="5381" WIDTH="3504" HEIGHT="90" CONTENT="people inhabit, regardless of their tribal affiliations. A number of more distant"/></TextLine><TextLine ID="mz_4-009_l32" HPOS="858" VPOS="5490" WIDTH="3540" HEIGHT="100" BASELINE="858 5546 4398 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 5546 858 5581 4394 5590 4398 5546 4398 5490 858 5490 858 5546"/>
+                        </Shape>
+                        <String CONTENT="tribes, the location of which is not given on our map, were known to them by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l33" HPOS="853" VPOS="5581" WIDTH="3554" HEIGHT="117" BASELINE="853 5668 4407 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 5668 853 5698 4407 5698 4407 5668 4407 5607 4299 5581 4294 5581 4290 5581 4286 5581 4251 5603 4143 5581 4138 5581 4134 5581 4086 5603 4034 5581 4030 5581 4026 5581 4021 5581 3978 5603 3020 5581 3016 5581 2830 5603 2752 5581 2747 5581 2743 5581 2634 5603 2608 5581 2604 5581 2600 5581 2379 5581 2374 5581 2370 5581 2322 5603 2084 5581 2080 5581 2075 5581 2071 5581 2041 5607 1495 5607 1230 5581 1226 5581 1222 5581 1217 5581 1187 5607 853 5607 853 5668"/>
+                        </Shape>
+                        <String CONTENT="name. These were most of the Salish tribes of Montana, Idaho, and the in-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l34" HPOS="853" VPOS="5694" WIDTH="3554" HEIGHT="121" BASELINE="858 5780 4407 5789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 5780 853 5806 4398 5815 4407 5789 4403 5724 4190 5698 4186 5698 4182 5698 4117 5724 3692 5724 3579 5698 3575 5698 3571 5698 3566 5698 3536 5720 3484 5698 3480 5698 3475 5698 3471 5698 3389 5724 2947 5724 2825 5698 2821 5698 2817 5698 2760 5720 2470 5694 2465 5694 2348 5715 2283 5694 2279 5694 2275 5694 2114 5715 2023 5694 2019 5694 2015 5694 2010 5694 1937 5720 1646 5720 1599 5694 1594 5694 1590 5694 1473 5715 1438 5694 1434 5694 1430 5694 1425 5694 858 5711 858 5780"/>
+                        </Shape>
+                        <String CONTENT="terior of Washington; the Sahaptin; the Kootenay; and the most northern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l35" HPOS="862" VPOS="5832" WIDTH="3545" HEIGHT="109" BASELINE="862 5897 4407 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 5897 862 5928 4403 5941 4407 5897 4407 5837 862 5832 862 5897"/>
+                        </Shape>
+                        <String CONTENT="Shoshone tribes, who were called “tail people” because they wore attached to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l36" HPOS="849" VPOS="5945" WIDTH="3562" HEIGHT="121" BASELINE="853 6010 4411 6019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 6010 849 6036 3098 6066 3103 6066 4407 6045 4411 6019 4411 5954 853 5945 853 6010"/>
+                        </Shape>
+                        <String CONTENT="their head-dresses a long string of feathers reaching down to the feet. A tribe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l37" HPOS="858" VPOS="6071" WIDTH="3553" HEIGHT="95" BASELINE="858 6131 4411 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 6131 858 6166 4411 6166 4411 6131 4411 6071 858 6071 858 6131"/>
+                        </Shape>
+                        <String CONTENT="to the southeast called Stiltx˙, ten days’ journey from Spences Bridge, neither"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l38" HPOS="862" VPOS="6170" WIDTH="3549" HEIGHT="109" BASELINE="866 6240 4411 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 6240 862 6266 4403 6279 4411 6253 4407 6188 866 6170 866 6240"/>
+                        </Shape>
+                        <String CONTENT="Salish nor Sahaptin, came sometimes to trade fish near the mouth of Nicola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l39" HPOS="858" VPOS="6266" WIDTH="3549" HEIGHT="134" BASELINE="862 6352 4407 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 6352 858 6383 4398 6400 4407 6370 4403 6309 4273 6283 4268 6283 3471 6300 3402 6279 3397 6279 3393 6279 3389 6279 3315 6300 3007 6279 3003 6279 2999 6279 2994 6279 2964 6305 2643 6305 2543 6274 2539 6274 2535 6274 2530 6274 2470 6296 2188 6274 2184 6274 2179 6274 2088 6296 2023 6274 2019 6274 2015 6274 1811 6296 1534 6270 1529 6270 1018 6292 862 6266 862 6352"/>
+                        </Shape>
+                        <String CONTENT="River. The Crees were also known by name. Before the advent of the whites"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l40" HPOS="810" VPOS="6413" WIDTH="3593" HEIGHT="108" BASELINE="814 6469 4403 6482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="814 6469 810 6508 4394 6521 4403 6482 4403 6413 814 6413 814 6469"/>
+                        </Shape>
+                        <String CONTENT="no other tribes were known. The Hudson Bay Company’s employees are called"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-009_l41" HPOS="2522" VPOS="6513" WIDTH="230" HEIGHT="121" BASELINE="2526 6586 2752 6595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2526 6586 2522 6625 2743 6634 2752 6595 2752 6521 2526 6513 2526 6586"/>
+                        </Shape>
+                        <String CONTENT="[167]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

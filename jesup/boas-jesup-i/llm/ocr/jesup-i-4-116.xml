@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-116.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-116.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-116" HPOS="1204" VPOS="1512" WIDTH="3563" HEIGHT="5312"><TextLine ID="mz_4-116_l2" HPOS="1230" VPOS="1516" WIDTH="269" HEIGHT="117" BASELINE="1235 1581 1499 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1581 1230 1616 1365 1633 1369 1633 1373 1633 1378 1633 1378 1629 1412 1599 1495 1599 1499 1586 1495 1525 1235 1516 1235 1581"/>
+                        </Shape>
+                        <String CONTENT="274"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l1" HPOS="1646" VPOS="1512" WIDTH="2666" HEIGHT="108" BASELINE="1651 1590 4312 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4290 1512 1646 1521 1651 1590 1651 1620 4307 1612 4312 1577 4307 1555 4290 1512"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l3" HPOS="1204" VPOS="1733" WIDTH="3545" HEIGHT="125" BASELINE="1209 1828 4749 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4715 1759 4671 1754 4628 1754 4602 1750 3566 1733 3562 1733 3558 1733 3462 1754 2595 1737 2591 1737 1204 1763 1209 1828 1209 1858 4745 1850 4749 1815 4741 1759 4715 1759"/>
+                        </Shape>
+                        <String CONTENT="men. They found it warm work, and used to strip off all their clothes except the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l4" HPOS="1209" VPOS="1871" WIDTH="3536" HEIGHT="113" BASELINE="1213 1941 4745 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 1941 1213 1975 4736 1984 4745 1932 4736 1876 1209 1871 1213 1941"/>
+                        </Shape>
+                        <String CONTENT="breech-cloth when playing. The chief implement in this game was a ring"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l5" HPOS="1209" VPOS="1967" WIDTH="3536" HEIGHT="139" BASELINE="1213 2067 4745 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2067 1213 2106 4741 2097 4745 2049 4732 1980 3948 1988 3878 1967 3874 1967 3870 1967 3865 1967 3861 1967 3831 1993 3601 1971 3597 1971 3592 1971 3549 1993 3506 1971 3501 1971 3497 1971 3371 1993 3319 1971 3315 1971 3311 1971 3306 1971 3302 1971 3272 1997 3055 1997 2999 1971 2994 1971 2990 1971 2986 1971 2981 1971 2951 1997 2656 1975 2652 1975 2474 1997 2327 1975 2322 1975 2318 1975 2314 1975 2279 1997 2205 1975 2201 1975 2197 1975 2192 1975 2188 1975 2158 2001 1937 2001 1573 1980 1568 1980 1438 2001 1248 1980 1243 1980 1239 1980 1235 1980 1209 1997 1213 2067"/>
+                        </Shape>
+                        <String CONTENT="(Fig. 260) from two inches to four inches and a half in diameter, and sewed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l6" HPOS="1204" VPOS="2088" WIDTH="3155" HEIGHT="126" BASELINE="1209 2184 4359 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2184 1209 2214 4355 2205 4359 2171 4351 2114 4169 2088 4164 2088 4160 2088 4117 2110 4069 2088 4065 2088 4060 2088 3614 2110 3549 2088 3545 2088 3540 2088 3536 2088 3532 2088 3506 2114 3293 2114 3228 2093 3224 2093 3220 2093 3215 2093 3159 2114 3133 2093 3129 2093 3124 2093 3120 2093 3116 2093 3068 2114 2895 2093 2890 2093 2782 2114 2726 2093 2721 2093 2717 2093 2513 2114 2327 2093 2322 2093 2318 2093 2223 2119 2197 2097 2192 2097 2188 2097 2184 2097 2062 2119 1837 2097 1833 2097 1828 2097 1763 2119 1690 2097 1685 2097 1681 2097 1677 2097 1672 2097 1642 2119 1516 2097 1512 2097 1204 2123 1209 2184"/>
+                        </Shape>
+                        <String CONTENT="over with buckskin, the framework often being made of a stick bent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l7" HPOS="1209" VPOS="2210" WIDTH="3146" HEIGHT="121" BASELINE="1213 2301 4355 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2301 1213 2331 4351 2327 4355 2292 4346 2236 4208 2210 4203 2210 4199 2210 4138 2231 3787 2210 3783 2210 3779 2210 3727 2231 3670 2210 3666 2210 3662 2210 3657 2210 3653 2210 3627 2236 3332 2236 3185 2210 3181 2210 3176 2210 3172 2210 3146 2236 2873 2236 2799 2210 2795 2210 2791 2210 2786 2210 2730 2236 1590 2214 1586 2214 1581 2214 1516 2236 1451 2214 1447 2214 1443 2214 1209 2240 1213 2301"/>
+                        </Shape>
+                        <String CONTENT="round. The buckskin covering was loose, and the space inside not taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l8" HPOS="1213" VPOS="2327" WIDTH="3138" HEIGHT="125" BASELINE="1217 2422 4351 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1217 2422 1217 2452 4346 2444 4351 2413 4342 2353 3748 2327 3744 2327 3562 2348 3488 2327 3484 2327 3480 2327 3371 2348 3319 2327 3315 2327 3311 2327 3306 2327 3215 2348 3163 2327 3159 2327 3155 2327 2908 2348 2856 2327 2851 2327 2847 2327 2843 2327 2773 2353 2119 2331 2114 2331 2110 2331 2106 2331 2080 2357 1885 2357 1755 2331 1750 2331 1646 2353 1538 2331 1534 2331 1529 2331 1482 2353 1369 2331 1365 2331 1213 2357 1217 2422"/>
+                        </Shape>
+                        <String CONTENT="up by the stick was filled in with sand to make the ring solid and heavy."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l9" HPOS="1222" VPOS="2448" WIDTH="3137" HEIGHT="121" BASELINE="1222 2530 4359 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2530 1222 2569 4359 2569 4359 2530 4359 2474 4151 2448 4147 2448 4013 2474 3796 2474 3770 2448 3766 2448 3761 2448 3757 2448 3753 2448 3675 2470 3449 2448 3445 2448 3302 2470 3172 2448 3168 2448 3012 2470 2934 2448 2929 2448 2925 2448 2921 2448 2873 2470 2752 2448 2747 2448 2621 2470 2470 2448 2465 2448 2340 2470 2153 2448 2149 2448 2145 2448 2088 2470 2019 2448 2015 2448 2010 2448 1889 2470 1222 2461 1222 2530"/>
+                        </Shape>
+                        <String CONTENT="The player set this ring rolling. Then he followed it, running, and threw"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l10" HPOS="1213" VPOS="2591" WIDTH="3146" HEIGHT="95" BASELINE="1213 2647 4359 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2647 1213 2686 4359 2686 4359 2647 4359 2591 1213 2591 1213 2647"/>
+                        </Shape>
+                        <String CONTENT="a small spear at it. The object of the game was to throw the spear in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l11" HPOS="1209" VPOS="2686" WIDTH="3150" HEIGHT="117" BASELINE="1213 2773 4359 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2773 1213 2803 4355 2795 4359 2764 4351 2704 1239 2686 1235 2686 1230 2686 1226 2686 1209 2699 1213 2773"/>
+                        </Shape>
+                        <String CONTENT="front of the ring, and make the latter fall on it. Generally the playing-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l12" HPOS="1213" VPOS="2803" WIDTH="3146" HEIGHT="130" BASELINE="1217 2894 4359 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1217 2894 1217 2933 4355 2916 4359 2886 4351 2825 2804 2803 2799 2803 2795 2803 2791 2803 2756 2825 1503 2808 1499 2808 1213 2829 1217 2894"/>
+                        </Shape>
+                        <String CONTENT="ground was marked by two long poles, which prevented the ring from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l13" HPOS="1213" VPOS="2916" WIDTH="3146" HEIGHT="126" BASELINE="1217 3007 4359 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1217 3007 1217 3042 4355 3033 4359 2998 4346 2925 3783 2938 3740 2916 3735 2916 3731 2916 3727 2916 3666 2938 3636 2916 3631 2916 3627 2916 3623 2916 3618 2916 3540 2938 3471 2916 3467 2916 3462 2916 3306 2938 3189 2916 3185 2916 3181 2916 3107 2938 2934 2916 2929 2916 2782 2942 2717 2920 2713 2920 2708 2920 2704 2920 2700 2920 2669 2946 2331 2946 2179 2920 2175 2920 2171 2920 2101 2942 1971 2920 1967 2920 1850 2942 1729 2920 1724 2920 1720 2920 1716 2920 1690 2946 1460 2946 1321 2920 1317 2920 1313 2920 1213 2946 1217 3007"/>
+                        </Shape>
+                        <String CONTENT="rolling too far. Six different marks, which determined the number of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l14" HPOS="1222" VPOS="3063" WIDTH="3142" HEIGHT="109" BASELINE="1222 3124 4364 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3124 1222 3172 4364 3154 4364 3124 4364 3063 1222 3063 1222 3124"/>
+                        </Shape>
+                        <String CONTENT="points, were sewed on the buckskin inside of the circle. In later times"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l15" HPOS="1222" VPOS="3159" WIDTH="3146" HEIGHT="117" BASELINE="1222 3241 4368 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3241 1222 3276 4368 3276 4368 3241 4368 3180 4307 3159 4303 3159 4299 3159 4294 3159 4242 3180 4125 3159 4121 3159 3969 3180 3345 3159 3341 3159 3224 3180 3155 3159 3150 3159 3146 3159 3029 3180 2908 3159 2903 3159 2795 3180 2717 3159 2713 3159 2708 3159 2704 3159 2700 3159 2665 3185 2396 3185 2231 3159 2227 3159 2223 3159 2171 3180 2062 3159 2058 3159 1954 3180 1885 3159 1880 3159 1876 3159 1872 3159 1802 3185 1330 3185 1278 3159 1274 3159 1269 3159 1265 3159 1222 3180 1222 3241"/>
+                        </Shape>
+                        <String CONTENT="these were made with different colored beads. The number of beads"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l16" HPOS="1222" VPOS="3293" WIDTH="3146" HEIGHT="104" BASELINE="1222 3362 4368 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3362 1222 3397 4368 3397 4368 3362 4364 3293 1222 3297 1222 3362"/>
+                        </Shape>
+                        <String CONTENT="was six or four. Four were always blue or some other dark color, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l17" HPOS="1213" VPOS="3397" WIDTH="3151" HEIGHT="117" BASELINE="1217 3479 4364 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1217 3479 1217 3514 4359 3505 4364 3470 4355 3414 1252 3397 1248 3397 1243 3397 1239 3397 1213 3410 1217 3479"/>
+                        </Shape>
+                        <String CONTENT="two were some light color, generally light blue, but frequently white or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l18" HPOS="1213" VPOS="3505" WIDTH="3151" HEIGHT="126" BASELINE="1217 3600 4364 3587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1217 3600 1217 3631 4359 3626 4364 3587 4351 3514 3566 3527 3397 3505 3393 3505 3389 3505 3302 3531 3202 3509 3198 3509 3194 3509 3189 3509 3163 3535 2929 3535 2873 3509 2869 3509 2864 3509 2695 3531 2500 3509 2496 3509 2158 3535 2097 3514 2093 3514 2088 3514 1980 3535 1954 3514 1950 3514 1945 3514 1473 3514 1469 3514 1464 3514 1408 3535 1347 3514 1343 3514 1339 3514 1213 3540 1217 3600"/>
+                        </Shape>
+                        <String CONTENT="red. The light beads counted ten points each. If both fell on top of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l19" HPOS="1217" VPOS="3626" WIDTH="3151" HEIGHT="122" BASELINE="1222 3717 4368 3709" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3717 1222 3748 4364 3739 4368 3709 4359 3652 4082 3626 4078 3626 3965 3648 3922 3626 3917 3626 3913 3626 3909 3626 3904 3626 3874 3652 3675 3652 3540 3626 3536 3626 3532 3626 3527 3626 3497 3652 3202 3652 3133 3626 3129 3626 3124 3626 3003 3648 2873 3626 2869 3626 2726 3652 2634 3631 2630 3631 2626 3631 2496 3652 2062 3631 2058 3631 1733 3652 1659 3631 1655 3631 1651 3631 1646 3631 1642 3631 1607 3652 1477 3631 1473 3631 1469 3631 1373 3652 1269 3631 1265 3631 1261 3631 1256 3631 1217 3648 1222 3717"/>
+                        </Shape>
+                        <String CONTENT="the stick, it counted twenty. The dark beads counted five each. If two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l20" HPOS="1217" VPOS="3765" WIDTH="3142" HEIGHT="113" BASELINE="1222 3830 4359 3839" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3830 1217 3856 1235 3873 1235 3878 1239 3878 1243 3878 1248 3878 4355 3869 4359 3839 4355 3774 1222 3765 1222 3830"/>
+                        </Shape>
+                        <String CONTENT="fell on top of the stick, it counted ten; if one dark and one light,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l21" HPOS="1217" VPOS="3869" WIDTH="3147" HEIGHT="121" BASELINE="1222 3951 4364 3943" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3951 1222 3990 4359 3990 4364 3943 4355 3878 1248 3869 1243 3869 1239 3869 1235 3869 1217 3882 1222 3951"/>
+                        </Shape>
+                        <String CONTENT="fifteen. If the ring did not fall on top of the throwing-stick, but stood"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l22" HPOS="1222" VPOS="4012" WIDTH="3146" HEIGHT="91" BASELINE="1222 4073 4368 4073" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4073 1222 4103 4368 4103 4368 4073 4368 4012 1222 4012 1222 4073"/>
+                        </Shape>
+                        <String CONTENT="up against it, it counted forty, which was the highest. The beads were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l23" HPOS="1222" VPOS="4125" WIDTH="3146" HEIGHT="104" BASELINE="1222 4190 4368 4190" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4190 1222 4229 4368 4229 4368 4190 4364 4125 1222 4125 1222 4190"/>
+                        </Shape>
+                        <String CONTENT="not then counted. Before beads were known, porcupine-quills were used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l24" HPOS="1222" VPOS="4225" WIDTH="3142" HEIGHT="121" BASELINE="1222 4311 4364 4311" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4311 1222 4337 4359 4346 4364 4311 4364 4251 4199 4225 4195 4225 4190 4225 4099 4246 3705 4225 3701 4225 3588 4246 3519 4225 3514 4225 3510 4225 3506 4225 3501 4225 3475 4251 3215 4251 3120 4225 3116 4225 3111 4225 3107 4225 3103 4225 3077 4251 2921 4251 2713 4225 2708 4225 2704 4225 2700 4225 2673 4251 2435 4251 2305 4225 2301 4225 2296 4225 2292 4225 2262 4251 2071 4251 1997 4225 1993 4225 1989 4225 1880 4246 1815 4225 1811 4225 1807 4225 1616 4246 1512 4225 1508 4225 1222 4246 1222 4311"/>
+                        </Shape>
+                        <String CONTENT="as marks on the rings. The two light marks were in white or yellow,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l25" HPOS="1222" VPOS="4355" WIDTH="3142" HEIGHT="108" BASELINE="1226 4420 4364 4428" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4420 1222 4454 4355 4463 4364 4428 4359 4363 1226 4355 1226 4420"/>
+                        </Shape>
+                        <String CONTENT="and the four dark marks were black. It seems, therefore, that the colors"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l26" HPOS="1222" VPOS="4454" WIDTH="1941" HEIGHT="126" BASELINE="1226 4532 3163 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4532 1222 4567 3155 4580 3163 4545 3159 4485 2574 4463 2569 4463 2565 4463 2517 4480 2405 4459 2400 4459 1911 4476 1880 4454 1876 4454 1872 4454 1867 4454 1226 4467 1226 4532"/>
+                        </Shape>
+                        <String CONTENT="were not exactly fixed, further than that they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l27" HPOS="1226" VPOS="4597" WIDTH="1127" HEIGHT="100" BASELINE="1226 4662 2353 4662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4662 1226 4697 2353 4697 2353 4662 2353 4597 1226 4597 1226 4662"/>
+                        </Shape>
+                        <String CONTENT="had to be light and dark."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l28" HPOS="1430" VPOS="4719" WIDTH="1746" HEIGHT="99" BASELINE="1430 4779 3176 4779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4779 1430 4818 3176 4818 3176 4779 3176 4719 1430 4719 1430 4779"/>
+                        </Shape>
+                        <String CONTENT="Another game was played with the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l29" HPOS="1217" VPOS="4814" WIDTH="1959" HEIGHT="121" BASELINE="1222 4901 3176 4892" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4901 1222 4935 3172 4927 3176 4892 3168 4836 2192 4814 2188 4814 2023 4836 1274 4818 1269 4818 1265 4818 1217 4836 1222 4901"/>
+                        </Shape>
+                        <String CONTENT="ring and throwing-stick, and the points were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l30" HPOS="1226" VPOS="4931" WIDTH="1937" HEIGHT="121" BASELINE="1230 5018 3163 5009" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1230 5018 1230 5052 3159 5052 3163 5009 3155 4953 2318 4931 2314 4931 1226 4957 1230 5018"/>
+                        </Shape>
+                        <String CONTENT="counted as in the game just described. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l31" HPOS="1222" VPOS="5048" WIDTH="1946" HEIGHT="121" BASELINE="1226 5135 3168 5126" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5135 1226 5169 3163 5161 3168 5126 3159 5070 2192 5048 2188 5048 2184 5048 2088 5070 1248 5052 1243 5052 1239 5052 1235 5052 1235 5057 1222 5065 1226 5135"/>
+                        </Shape>
+                        <String CONTENT="fact, this game was like that, except that in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l32" HPOS="1226" VPOS="5169" WIDTH="1950" HEIGHT="117" BASELINE="1226 5252 3176 5252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5252 1226 5286 3176 5286 3176 5252 3176 5187 3129 5169 3124 5169 3120 5169 3116 5169 3111 5169 3111 5174 3090 5195 2838 5195 2786 5169 2782 5169 2778 5169 2652 5191 2595 5169 2591 5169 2587 5169 2582 5169 2578 5169 2548 5195 2361 5195 2283 5169 2279 5169 2275 5169 2270 5169 2266 5169 2231 5191 2166 5169 2162 5169 2158 5169 2153 5169 2149 5169 2149 5174 2127 5195 1945 5195 1690 5169 1685 5169 1681 5169 1586 5191 1482 5169 1477 5169 1473 5169 1404 5191 1274 5169 1269 5169 1265 5169 1226 5187 1226 5252"/>
+                        </Shape>
+                        <String CONTENT="this the players sat facing each other, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l33" HPOS="1217" VPOS="5282" WIDTH="1959" HEIGHT="130" BASELINE="1222 5373 3176 5364" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5373 1222 5395 3146 5412 3150 5412 3155 5412 3159 5412 3159 5408 3176 5390 3176 5364 3168 5308 3029 5282 3025 5282 3020 5282 2955 5304 2700 5282 2695 5282 2535 5304 2478 5282 2474 5282 2470 5282 2465 5282 2461 5282 2431 5304 2335 5286 2331 5286 2179 5308 1326 5286 1321 5286 1317 5286 1217 5312 1222 5373"/>
+                        </Shape>
+                        <String CONTENT="rolled the ring from one to the other. One"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l34" HPOS="1222" VPOS="5399" WIDTH="1950" HEIGHT="121" BASELINE="1226 5490 3172 5481" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5490 1226 5520 3168 5512 3172 5481 3163 5421 2236 5399 2231 5399 2227 5399 2149 5421 1516 5403 1512 5403 1222 5425 1226 5490"/>
+                        </Shape>
+                        <String CONTENT="man started the ring rolling, and then threw"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l35" HPOS="1226" VPOS="5525" WIDTH="1942" HEIGHT="108" BASELINE="1226 5603 3168 5603" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5603 1226 5633 3168 5633 3168 5603 3163 5525 1226 5533 1226 5603"/>
+                        </Shape>
+                        <String CONTENT="his stick in front of it, so as to stop it, if"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l36" HPOS="1226" VPOS="5663" WIDTH="1933" HEIGHT="100" BASELINE="1226 5724 3159 5724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5724 1226 5763 3159 5754 3159 5724 3159 5663 1226 5663 1226 5724"/>
+                        </Shape>
+                        <String CONTENT="possible, before it reached the other man."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l37" HPOS="1230" VPOS="5780" WIDTH="1942" HEIGHT="96" BASELINE="1230 5841 3172 5841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1230 5841 1230 5876 3172 5876 3172 5841 3172 5780 1230 5780 1230 5841"/>
+                        </Shape>
+                        <String CONTENT="Sometimes one man rolled, and the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l38" HPOS="1222" VPOS="5889" WIDTH="1946" HEIGHT="108" BASELINE="1226 5954 3168 5962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5954 1222 5980 3159 5997 3168 5962 3163 5897 1226 5889 1226 5954"/>
+                        </Shape>
+                        <String CONTENT="threw, in turn, instead of both men running"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l39" HPOS="1226" VPOS="6019" WIDTH="3536" HEIGHT="95" BASELINE="1226 6079 4762 6079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6079 1226 6114 4758 6114 4762 6079 4758 6019 1226 6019 1226 6079"/>
+                        </Shape>
+                        <String CONTENT="abreast and throwing their sticks in front of the ring, as in the other game, one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l40" HPOS="1222" VPOS="6127" WIDTH="2960" HEIGHT="100" BASELINE="1226 6188 4182 6196" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6188 1222 6218 4173 6227 4182 6196 4177 6136 1226 6127 1226 6188"/>
+                        </Shape>
+                        <String CONTENT="after the other. If the player missed, the other man took his turn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l41" HPOS="1430" VPOS="6244" WIDTH="3332" HEIGHT="104" BASELINE="1434 6305 4762 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 6305 1430 6339 4754 6348 4762 6313 4758 6253 1434 6244 1434 6305"/>
+                        </Shape>
+                        <String CONTENT="Another game was generally played by boys and girls, but occasionally by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l42" HPOS="1230" VPOS="6370" WIDTH="3537" HEIGHT="95" BASELINE="1230 6430 4767 6430" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4754 6370 1230 6370 1230 6430 1230 6465 4762 6465 4767 6430 4762 6417 4754 6370"/>
+                        </Shape>
+                        <String CONTENT="adults. It was played out of doors, but also, in cold weather, inside the winter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l43" HPOS="1230" VPOS="6478" WIDTH="3537" HEIGHT="108" BASELINE="1230 6547 4767 6547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1230 6547 1230 6586 4762 6586 4767 6547 4762 6487 1230 6478 1230 6547"/>
+                        </Shape>
+                        <String CONTENT="houses. In this a ring from six to ten inches in diameter was used. It was made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l44" HPOS="1226" VPOS="6578" WIDTH="3541" HEIGHT="125" BASELINE="1230 6668 4767 6660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1230 6668 1230 6703 4762 6694 4767 6660 4758 6604 4567 6578 4563 6578 4559 6578 4507 6599 4316 6578 4312 6578 4307 6578 4255 6599 4134 6578 4130 6578 4125 6578 4121 6578 4091 6599 3965 6578 3961 6578 3956 6578 3952 6578 3917 6599 3757 6578 3753 6578 3514 6599 2951 6582 2947 6582 2942 6582 2938 6582 2908 6604 2752 6582 2747 6582 2743 6582 2682 6604 2613 6582 2608 6582 2604 6582 1932 6604 1755 6582 1750 6582 1746 6582 1655 6604 1620 6582 1616 6582 1612 6582 1300 6582 1295 6582 1291 6582 1226 6604 1230 6668"/>
+                        </Shape>
+                        <String CONTENT="of pliable sticks, around which bark or dry grass was thickly twisted. Sometimes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-116_l45" HPOS="1222" VPOS="6716" WIDTH="3545" HEIGHT="108" BASELINE="1226 6777 4767 6785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6777 1222 6816 4758 6824 4767 6785 4762 6725 1226 6716 1226 6777"/>
+                        </Shape>
+                        <String CONTENT="it was made of reeds (the same as those used in tent-mats) bent in the form of a"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

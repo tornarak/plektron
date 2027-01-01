@@ -1,0 +1,215 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "42"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "There is a special deity who initiates the shamans. His name is ʟaʟa-",
+      "native": "ʟaʟa-",
+      "resolved": "ʟ = U+029F",
+      "second": {
+        "96": {
+          "read": "ʟaʟa-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "iāˊiʟ or Sxaiˊêxoax (Plate XI, Fig. 9). He lives in the woods. He carries",
+      "native": "iāˊiʟ Sxaiˊêxoax",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ê = e+U+0302",
+      "second": {
+        "3": {
+          "read": "iāˊiʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "19": {
+          "read": "Sxaiˊêxoax",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "a wooden wand wound with red cedar-bark, which he swings in his hands,"
+    },
+    "5": {
+      "text": "producing a singing noise. Around his neck he wears a large ring made"
+    },
+    "6": {
+      "text": "of strips of bear-skin and red cedar-bark. He sometimes plays in ponds"
+    },
+    "7": {
+      "text": "which are believed to be in certain mountains. When he jumps into the"
+    },
+    "8": {
+      "text": "water, it boils. When a woman meets him, she begins to menstruate; when"
+    },
+    "9": {
+      "text": "a man meets him, his nose begins to bleed. When initiating a person, he"
+    },
+    "10": {
+      "text": "touches the chest of the latter with his wand, and paints his face with"
+    },
+    "11": {
+      "text": "the design of the rainbow. Then he swings his wand, the noise of which"
+    },
+    "12": {
+      "text": "causes the person who hears it to faint. He creates sexual desire in man"
+    },
+    "13": {
+      "text": "and animals. A shaman who was initiated by this being told me that he"
+    },
+    "14": {
+      "text": "very often sees ʟaʟaiāˊiʟ, who tells him who will die and who will fall sick.",
+      "native": "ʟaʟaiāˊiʟ",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "27": {
+          "read": "ʟaʟaiāˊiʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "Sometimes he sees that the body of a person is black. Others he sees"
+    },
+    "16": {
+      "text": "dancing on their heads. These are signs that they will die at an early date."
+    },
+    "17": {
+      "text": "I obtained from this man the description of the visit to the country of the"
+    },
+    "18": {
+      "text": "ghosts, quoted before (p. 38). He told me that when reaching the country"
+    },
+    "19": {
+      "text": "of the dead, he saw the ghosts of his deceased relatives sitting in the house."
+    },
+    "20": {
+      "text": "When they saw him, they began to weep, and said, “Don’t come here. We"
+    },
+    "21": {
+      "text": "don’t want to see you so soon.” While they were speaking to him, the"
+    },
+    "22": {
+      "text": "chief’s speaker entered the house, and called all the people to come to the"
+    },
+    "23": {
+      "text": "dancing-house of the ghosts. One of the ghosts painted his face black and"
+    },
+    "24": {
+      "text": "white, and tied long strips of white and red cedar-bark in his hair. The"
+    },
+    "25": {
+      "text": "people were called four times. Then they started to go to the dancing-house."
+    },
+    "26": {
+      "text": "The entrance to the door was over a narrow plank. When he had just"
+    },
+    "27": {
+      "text": "stepped on the plank, he suddenly saw ʟaʟaiāˊiʟ, with his large neck-ring",
+      "native": "ʟaʟaiāˊiʟ",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "59": {
+          "read": "ʟaʟaiāˊiʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "made of red cedar-bark and strips of black bear-skin, who took hold of"
+    },
+    "29": {
+      "text": "him, turned him round, and told him to return to his own country, because,"
+    },
+    "30": {
+      "text": "if he should once enter the dancing-house, he would not be able to return."
+    },
+    "31": {
+      "text": "Then he revived; and from that time on, ʟaʟaiāˊiʟ was his supernatural",
+      "native": "ʟaʟaiāˊiʟ",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "63": {
+          "read": "ʟaʟaiāˊiʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "helper."
+    },
+    "33": {
+      "text": "A. Jacobsen describes this spirit as follows:¹—"
+    },
+    "34": {
+      "text": "“The most prominent among the spirits of the shamans is Kle-klati-ēˊīl",
+      "native": "Kle-klati-ēˊīl",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ī = i+U+0304",
+      "second": {
+        "90": {
+          "read": "Kle-klati-ēˊīl",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "[ʟaʟaiāˊiʟ]. He lives in the woods, where the youth who intends to be",
+      "native": "ʟaʟaiāˊiʟ",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "9": {
+          "read": "[ʟaʟaiāˊiʟ].",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "initiated tries to find him. When the spirit meets him, the youth faints."
+    },
+    "37": {
+      "text": "When he recovers, he begins to sing a song, the tune and words of which"
+    },
+    "38": {
+      "text": "have been given to him by the spirit. Now he has become a shaman, who"
+    },
+    "39": {
+      "text": "uses this song in all his incantations; but he does not retain it throughout"
+    },
+    "40": {
+      "text": "life, because he meets his guardian spirit almost every year, and then he"
+    },
+    "41": {
+      "text": "receives new songs. The Indians believe that Kle-klati-ēˊīl has human shape,",
+      "native": "Kle-klati-ēˊīl",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ī = i+U+0304",
+      "second": {
+        "68": {
+          "read": "Kle-klati-ēˊīl",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "but he is clothed in cedar-bark, and wears a great many rings of cedar-bark."
+    },
+    "43": {
+      "text": "¹ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1894, p. 104.",
+      "resolved": "ü = u+U+0308",
+      "second": {
+        "42": {
+          "read": "für",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

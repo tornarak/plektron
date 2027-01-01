@@ -1,0 +1,91 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "271"
+    },
+    "2": {
+      "text": "dangerous to proceed farther. Knowing the warlike and treacherous nature of"
+    },
+    "3": {
+      "text": "the people above, and seeing the extremely rough nature of the mountains, they"
+    },
+    "4": {
+      "text": "concluded to return, which they did without striking a blow. It seems likely that"
+    },
+    "5": {
+      "text": "most of these wars were carried on during the last and the early part of the present"
+    },
+    "6": {
+      "text": "century. The Lower Thompsons were on very friendly terms with the upper"
+    },
+    "7": {
+      "text": "bands and the Okanagon, and, when their hunting-parties met members of the"
+    },
+    "8": {
+      "text": "latter tribe in the mountains, they invariably interchanged presents. The reverse,"
+    },
+    "9": {
+      "text": "however, was the case when they fell in with hunting-parties of Klickitat, for they"
+    },
+    "10": {
+      "text": "always fought one another. In 1858 some of the Lower Thompsons carried on"
+    },
+    "11": {
+      "text": "a desultory war for several months with the white miners. One engagement was"
+    },
+    "12": {
+      "text": "fought near Boston Bar, in which the Indians had eight or nine men killed. It"
+    },
+    "13": {
+      "text": "seems that the quarrel arose partly out of the rough manner in which some Indians"
+    },
+    "14": {
+      "text": "had been treated by the whites, and the killing of an Indian by a white man with-"
+    },
+    "15": {
+      "text": "out any apparent cause. The natives retaliated by murdering a number of"
+    },
+    "16": {
+      "text": "whites. This affair was known as the “Fraser River War.” The lower bands"
+    },
+    "17": {
+      "text": "took no part in the trouble, and their noted chief, Kaupêllst, offered himself to the",
+      "native": "Kaupêllst",
+      "resolved": "ê = e+U+0302",
+      "second": {
+        "67": {
+          "read": "Kaupêllst,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "whites as a hostage for the good conduct of his people."
+    },
+    "19": {
+      "text": "Some men of the upper bands were also at first hostile to the whites, and"
+    },
+    "20": {
+      "text": "made frequent inroads upon them; but the leading chiefs and the majority of the"
+    },
+    "21": {
+      "text": "people were friendly, appreciating the advantages of law and order, and the facili-"
+    },
+    "22": {
+      "text": "ties for obtaining food and clothing. With the steady progress of civilization the"
+    },
+    "23": {
+      "text": "tribe have become equally as law-abiding as the whites themselves, and even"
+    },
+    "24": {
+      "text": "more hospitable."
+    }
+  }
+}

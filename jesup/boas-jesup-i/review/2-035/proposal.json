@@ -1,0 +1,190 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "55"
+    },
+    "2": {
+      "text": "more the Bear stretched his hand backward in his bed, and took out some"
+    },
+    "3": {
+      "text": "eagle-down, which he gave to the youth; and he gave him a bear-skin"
+    },
+    "4": {
+      "text": "blanket and said, “If any one should maltreat you when you return home,"
+    },
+    "5": {
+      "text": "take this down, put it on your left shoulder, and shake it. Then it will"
+    },
+    "6": {
+      "text": "fly up, and when it settles on his skin, he will fall sick. Then, if you wish"
+    },
+    "7": {
+      "text": "to cure him, approach him with the healing end of your staff, and he will"
+    },
+    "8": {
+      "text": "recover.” The Bears gave him the name Stsk˙!la, and said, “When you",
+      "native": "Stsk˙!la",
+      "resolved": "˙ = U+02D9",
+      "second": {
+        "63": {
+          "read": "Stsk˙!la,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "“When",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "arrive at the house of your parents, do not enter at the door. Stay behind"
+    },
+    "10": {
+      "text": "the house. Soon somebody will come, and then you may show yourself."
+    },
+    "11": {
+      "text": "And when they find you, tell them to open the rear of the house. There"
+    },
+    "12": {
+      "text": "you shall enter, and you shall sleep in the elevated room in the rear of the"
+    },
+    "13": {
+      "text": "house.” The Bears accompanied him until they were near the village. Then"
+    },
+    "14": {
+      "text": "they returned. The youth staid behind the village."
+    },
+    "15": {
+      "text": "Soon he heard his mother crying in her house. Then he approached"
+    },
+    "16": {
+      "text": "cautiously, and knocked on the wall close to the place where she was sitting;"
+    },
+    "17": {
+      "text": "but she only cried the louder. She thought that the people were teasing"
+    },
+    "18": {
+      "text": "her. Again he knocked on the wall. Then the woman wiped her face and"
+    },
+    "19": {
+      "text": "stopped crying. She told her youngest son to see who was knocking on the"
+    },
+    "20": {
+      "text": "wall of the house. He ran out and soon returned, saying, “My brother is"
+    },
+    "21": {
+      "text": "standing outside.” Then she struck him with a stick, saying, “Why do you"
+    },
+    "22": {
+      "text": "say that? He died long ago.” Then she said to her older son, “Go out"
+    },
+    "23": {
+      "text": "and see who is knocking on the wall.” Soon he returned, saying, “My"
+    },
+    "24": {
+      "text": "younger brother spoke the truth. Our elder brother has returned, but he"
+    },
+    "25": {
+      "text": "does not want us to come to meet him. He wants father to open the rear"
+    },
+    "26": {
+      "text": "of the house.” This was done, and an elevated room in the rear of the"
+    },
+    "27": {
+      "text": "house was prepared. Xēˊmak˙sta entered, and staid in the room for three",
+      "native": "Xēˊmak˙sta",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "35": {
+          "read": "Xēˊmak˙sta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "nights. His youngest brother always staid with him."
+    },
+    "29": {
+      "text": "On the fourth evening he said to his youngest brother, “To-morrow I"
+    },
+    "30": {
+      "text": "shall go to Nuxaˊlk˙. I wish to see my relatives. But I shall soon return.",
+      "native": "Nuxaˊlk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "Nuxaˊlk˙": "curled comma ʼ after a (not the straight stress ˊ), raised dot ˙ after k"
+      },
+      "second": {
+        "22": {
+          "read": "to Nuxaˊlk˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "Do not be sad because I am going to leave.” Then he walked along the"
+    },
+    "32": {
+      "text": "north side of the fiord, over the mountains. He came to a house at"
+    },
+    "33": {
+      "text": "Aʟxlaˊxʟ. He saw a man sitting behind the house, and addressed him,",
+      "native": "Aʟxlaˊxʟ",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA",
+      "second": {
+        "7": {
+          "read": "Aʟxlaˊxʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Aʟxlaˊxʟ": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "34": {
+      "text": "saying, “Tell my relatives that I wish to see them. Let the young women"
+    },
+    "35": {
+      "text": "come out here.” The man entered the house, and soon returned, leading"
+    },
+    "36": {
+      "text": "two women. When they reached the place where Xēˊmak˙sta was standing,",
+      "native": "Xēˊmak˙sta",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "72": {
+          "read": "Xēˊmak˙sta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "he said, “Sit down. You shall see who I am. Look at me well. Now I"
+    },
+    "38": {
+      "text": "shall stand over there.” Then he took his staff and pointed its deadly end"
+    },
+    "39": {
+      "text": "towards the women. They fell down dead. While they were lying there,"
+    },
+    "40": {
+      "text": "he touched their bodies with his hands. Then he turned his staff, pointed it"
+    },
+    "41": {
+      "text": "at them, and they arose. Now they loved the young man because he had"
+    },
+    "42": {
+      "text": "resuscitated them, and they wished to marry him. The young man stepped"
+    },
+    "43": {
+      "text": "behind their backs, went round them, and when he came in sight again he"
+    }
+  }
+}

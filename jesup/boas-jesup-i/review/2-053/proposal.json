@@ -1,0 +1,227 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "73"
+    },
+    "2": {
+      "text": "to free their canoe. But the Crane hauled in his line, and pulled the canoe"
+    },
+    "3": {
+      "text": "ashore. Then the Crane said to the chief of the canoe, “I caught your"
+    },
+    "4": {
+      "text": "canoe.” The chief replied, “If you have succeeded in doing so, you have"
+    },
+    "5": {
+      "text": "obtained me as your supernatural helper. This is the canoe ‘Nōˊak˙nᴇm.’",
+      "native": "Nōˊak˙nᴇm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+      "second": {
+        "91": {
+          "read": "‘Nōˊak˙nᴇm.’",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Nōˊak˙nᴇm": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "6": {
+      "text": "We carry food all over the world. What do you wish to have? Do you"
+    },
+    "7": {
+      "text": "wish to have my box? You may have it. It is always full.” But the"
+    },
+    "8": {
+      "text": "Crane did not reply. He wished to have the chief’s song. After a while"
+    },
+    "9": {
+      "text": "the chief asked, “Do you wish to have my song?” Then the Crane replied"
+    },
+    "10": {
+      "text": "in the affirmative, and the chief gave him the names K˙aˊmspōxtamēm and",
+      "native": "K˙aˊmspōxtamēm",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304",
+      "second": {
+        "84": {
+          "read": "K˙aˊmspōxtamēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "Spuˊxpuxtemēm.",
+      "native": "Spuˊxpuxtemēm",
+      "resolved": "ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "50": {
+          "read": "Spuˊxpuxtemēm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "The Crane returned to his house, and sang the song which he had"
+    },
+    "13": {
+      "text": "obtained. The canoe returned to its own country. When the Crane"
+    },
+    "14": {
+      "text": "approached the house, the Eagle cried with a different noise, because he"
+    },
+    "15": {
+      "text": "knew that the Crane had obtained supernatural power. Then he entered,"
+    },
+    "16": {
+      "text": "and said to the Raven, “I have found supernatural power, and captured a"
+    },
+    "17": {
+      "text": "large canoe; and the chief of the canoe gave me his song and his dance,"
+    },
+    "18": {
+      "text": "and he told me the name of the canoe. Take what I have found. The"
+    },
+    "19": {
+      "text": "dance is called sqoaˊlxoalᴇm. When you perform this dance, use my mask.",
+      "native": "sqoaˊlxoalᴇm",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "31": {
+          "read": "sqoaˊlxoalᴇm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "You shall never cease using this dance, and you shall give it to your"
+    },
+    "21": {
+      "text": "children, and to your children’s children.”"
+    },
+    "22": {
+      "text": "V."
+    },
+    "23": {
+      "text": "Before I begin to discuss these legends, I will give a number of tradi-"
+    },
+    "24": {
+      "text": "tions in detail, some of which illustrate the beliefs set forth in the preceding"
+    },
+    "25": {
+      "text": "remarks, while others furnish important points of view for an investigation"
+    },
+    "26": {
+      "text": "on the origin of the mythology of the tribe."
+    },
+    "27": {
+      "text": "THE SALMON.¹"
+    },
+    "28": {
+      "text": "In a place named K˙ʼīˊpōts, near Sᴇnxl, on Bella Coola River, there",
+      "native": "K˙ʼīˊpōts Sᴇnxl",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ī = i+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ᴇ = U+1D07",
+      "as_printed": {
+        "Sᴇnxl": "a tall lowercase l after x"
+      },
+      "second": {
+        "53": {
+          "read": "Sᴇnxl,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "33": {
+          "read": "K˙ʼīˊpōts,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "54": {
+          "read": "Sᴇnxl,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "used to be a salmon-weir. A chief lived at this place whose name was"
+    },
+    "30": {
+      "text": "Sianōˊk!pt (“satiated”) and Sīˊʟmak˙ (“salmon-weir”). His wife’s name",
+      "native": "Sianōˊk!pt Sīˊʟmak˙",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ī = i+U+0304 | ʟ = U+029F | ˙ = U+02D9",
+      "meaning": {
+        "Sianōˊk!pt": "satiated",
+        "Sīˊʟmak˙": "salmon-weir"
+      },
+      "second": {
+        "7": {
+          "read": "Sianōˊk!pt",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "58": {
+          "read": "Sīˊʟmak˙ (“salmon-weir”).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "was Atsqutōˊʟ. One day she was cutting salmon on the bank of the river.",
+      "native": "Atsqutōˊʟ",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "12": {
+          "read": "Atsqutōˊʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "When she opened the last salmon, she found a small boy in it. She took"
+    },
+    "33": {
+      "text": "him out and washed him in the river. She placed him near by, entered the"
+    },
+    "34": {
+      "text": "house, and said to the people, “Come and see what I have found in my",
+      "second": {
+        "49": {
+          "read": "“Come",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "salmon!” She had a child in her house, which was still in the cradle."
+    },
+    "36": {
+      "text": "The little boy whom she had found was half as long as her fore-arm. She"
+    },
+    "37": {
+      "text": "¹ Fillip Jacobsen records a version of this tradition in Ymer, 1894, pp. 193 ff. He calls the young man who"
+    },
+    "38": {
+      "text": "visits heaven Kloma, which corresponds to ʟōˊma in my spelling.",
+      "native": "ʟōˊma",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "spelling.": "a full stop"
+      },
+      "second": {
+        "92": {
+          "read": "spelling.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "ʟōˊma",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "10—MEM. AM. MUS. NAT. HIST., VOL. II. OCT., 1898."
+    }
+  }
+}

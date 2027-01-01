@@ -1,0 +1,371 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "261"
+    },
+    "2": {
+      "text": "For 2 sticks dried salmon:"
+    },
+    "3": {
+      "text": "For 1 dressed moose-skin:"
+    },
+    "4": {
+      "text": "1 tanned buffalo-skin with hair on and with"
+    },
+    "5": {
+      "text": "1 dressed buffalo-skin."
+    },
+    "6": {
+      "text": "neck or shoulder."
+    },
+    "7": {
+      "text": "2 sticks dried salmon."
+    },
+    "8": {
+      "text": "1 dressed moose-skin."
+    },
+    "9": {
+      "text": "For 1 dressed elk-skin:"
+    },
+    "10": {
+      "text": "For 3 sticks dried salmon:"
+    },
+    "11": {
+      "text": "4 to 5 sticks dried salmon."
+    },
+    "12": {
+      "text": "1 tanned buffalo-robe without hair."
+    },
+    "13": {
+      "text": "For 2 large dressed elk-skins:"
+    },
+    "14": {
+      "text": "1 large dressed buckskin."
+    },
+    "15": {
+      "text": "1 flintlock gun (nearly new)."
+    },
+    "16": {
+      "text": "For 4 to 5 sticks dried salmon:"
+    },
+    "17": {
+      "text": "For 1 large cedar-root basket:"
+    },
+    "18": {
+      "text": "1 dressed elk-skin."
+    },
+    "19": {
+      "text": "1 medium-sized buckskin and half of a"
+    },
+    "20": {
+      "text": "For 6 sticks dried salmon:"
+    },
+    "21": {
+      "text": "doeskin."
+    },
+    "22": {
+      "text": "1 second-hand flintlock gun."
+    },
+    "23": {
+      "text": "1 large dressed buckskin."
+    },
+    "24": {
+      "text": "1 two-year-old horse."
+    },
+    "25": {
+      "text": "For 1 medium-sized basket:"
+    },
+    "26": {
+      "text": "For 5 dried salmon:"
+    },
+    "27": {
+      "text": "2 bark-twine sacks."
+    },
+    "28": {
+      "text": "3 sticks of perfume (each 4 to 6 inches long)."
+    },
+    "29": {
+      "text": "2 mats."
+    },
+    "30": {
+      "text": "For 1 large dressed buckskin:"
+    },
+    "31": {
+      "text": "For 1 small basket:"
+    },
+    "32": {
+      "text": "1 medium-sized buckskin and 1/2 a doeskin.",
+      "second": {
+        "70": {
+          "read": "and ½ a does",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "Enough thick buckskin to make a pair of"
+    },
+    "34": {
+      "text": "1 tanned buffalo-robe without hair."
+    },
+    "35": {
+      "text": "moccasins."
+    },
+    "36": {
+      "text": "1 second-hand buckskin shirt (man’s or"
+    },
+    "37": {
+      "text": "woman’s)."
+    },
+    "38": {
+      "text": "For 1 canoe:"
+    },
+    "39": {
+      "text": "3 to 3 1/4 fathoms dentalia threaded on string.",
+      "second": {
+        "16": {
+          "read": "3 to 3¼ fathoms",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "1 3/4 to 2 fathoms circular bone or antler",
+      "second": {
+        "6": {
+          "read": "1¾ to 2",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "1 Hudson Bay tomahawk."
+    },
+    "42": {
+      "text": "beads threaded on bark strings."
+    },
+    "43": {
+      "text": "1 large dressed buckskin."
+    },
+    "44": {
+      "text": "2 fathoms and 1/2 an arm’s length bone or",
+      "second": {
+        "38": {
+          "read": "and ½ an",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "45": {
+      "text": "5 packages Indian-hemp bark."
+    },
+    "46": {
+      "text": "horn beads threaded alternately with"
+    },
+    "47": {
+      "text": "1 cedar-root basket, largest size."
+    },
+    "48": {
+      "text": "dentalia and large blue glass beads."
+    },
+    "49": {
+      "text": "2 salmon-skins full of salmon-oil."
+    },
+    "50": {
+      "text": "2 fathoms dentalia."
+    },
+    "51": {
+      "text": "3 sticks salmon."
+    },
+    "52": {
+      "text": "3 to 3 1/4 fathoms dentalia threaded on string.",
+      "second": {
+        "16": {
+          "read": "3 to 3¼ fathoms",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "53": {
+      "text": "1 copper kettle."
+    },
+    "54": {
+      "text": "5 packages Indian-hemp bark."
+    },
+    "55": {
+      "text": "1 old musket."
+    },
+    "56": {
+      "text": "10 cakes service-berries or soap-berries."
+    },
+    "57": {
+      "text": "1 steel trap."
+    },
+    "58": {
+      "text": "10 bundles bitter-root."
+    },
+    "59": {
+      "text": "For 12 packages Indian-hemp bark:"
+    },
+    "60": {
+      "text": "1 cedar-root basket, largest size."
+    },
+    "61": {
+      "text": "1 pair cloth leggings with fringe ornamented"
+    },
+    "62": {
+      "text": "2 salmon-skins full of salmon-oil."
+    },
+    "63": {
+      "text": "with ribbons."
+    },
+    "64": {
+      "text": "4 bags salmon-oil."
+    },
+    "65": {
+      "text": "1 second-hand Hudson Bay coat or shirt."
+    },
+    "66": {
+      "text": "3 sticks salmon."
+    },
+    "67": {
+      "text": "1 dressed doeskin."
+    },
+    "68": {
+      "text": "1 Hudson Bay tomahawk."
+    },
+    "69": {
+      "text": "For 5 packages Indian-hemp bark:"
+    },
+    "70": {
+      "text": "1 Hudson Bay axe."
+    },
+    "71": {
+      "text": "3 to 3 1/4 fathoms dentalia threaded on string.",
+      "second": {
+        "16": {
+          "read": "3 to 3¼ fathoms",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "72": {
+      "text": "1 copper kettle."
+    },
+    "73": {
+      "text": "1 largest size cedar-root basket."
+    },
+    "74": {
+      "text": "1 old musket."
+    },
+    "75": {
+      "text": "2 salmon-skins full of salmon-oil."
+    },
+    "76": {
+      "text": "1 steel trap."
+    },
+    "77": {
+      "text": "1 large dressed buckskin."
+    },
+    "78": {
+      "text": "1 canoe."
+    },
+    "79": {
+      "text": "1 Hudson Bay tomahawk."
+    },
+    "80": {
+      "text": "For 1 medium-sized buckskin:"
+    },
+    "81": {
+      "text": "3 sticks salmon."
+    },
+    "82": {
+      "text": "1 pair second-hand long buckskin leggings."
+    },
+    "83": {
+      "text": "1 copper kettle."
+    },
+    "84": {
+      "text": "1 fully rigged new dip-net."
+    },
+    "85": {
+      "text": "1 old musket."
+    },
+    "86": {
+      "text": "1 large spear with very long handle."
+    },
+    "87": {
+      "text": "1 steel trap."
+    },
+    "88": {
+      "text": "For 1 dressed doeskin:"
+    },
+    "89": {
+      "text": "1 canoe."
+    },
+    "90": {
+      "text": "12 packages Indian-hemp bark."
+    },
+    "91": {
+      "text": "For 1 slave:"
+    },
+    "92": {
+      "text": "1 pair cloth leggings with fringe ornamented"
+    },
+    "93": {
+      "text": "1 large net for catching salmon."
+    },
+    "94": {
+      "text": "with ribbons."
+    },
+    "95": {
+      "text": "For 1 good slave:"
+    },
+    "96": {
+      "text": "1 second-hand Hudson Bay coat or shirt."
+    },
+    "97": {
+      "text": "10 fathoms dentalia, 2 dressed buckskins,"
+    },
+    "98": {
+      "text": "For 1 good black-fox skin:"
+    },
+    "99": {
+      "text": "and 1 dressed elk-skin."
+    },
+    "100": {
+      "text": "1 Hudson Bay blanket and 1 Hudson Bay,",
+      "as_printed": {
+        "Bay,": "a comma"
+      },
+      "second": {
+        "94": {
+          "read": "Hudson Bay.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "101": {
+      "text": "coat with hood."
+    },
+    "102": {
+      "text": "For 1 slave of less value:"
+    },
+    "103": {
+      "text": "From 5 double fathoms dentalia to 5 double"
+    },
+    "104": {
+      "text": "1 horse."
+    },
+    "105": {
+      "text": "fathoms dentalia and 1 canoe."
+    }
+  }
+}

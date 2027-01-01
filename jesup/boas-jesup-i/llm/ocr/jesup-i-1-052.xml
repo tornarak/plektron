@@ -1,0 +1,323 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-1-052.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-1-052.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+                <TextBlock ID="text_1-052" HPOS="1085" VPOS="877" WIDTH="3292" HEIGHT="5064"><TextLine ID="mz_1-052_l1" HPOS="1818" VPOS="877" WIDTH="1760" HEIGHT="102" BASELINE="1818 951 3578 951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3554 877 1818 877 1818 951 1818 979 3578 979 3578 951 3574 928 3554 877"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATION OF PLATE IV."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l2" HPOS="1085" VPOS="1457" WIDTH="3253" HEIGHT="152" BASELINE="1089 1551 1865 1535 4338 1539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1477 1457 1454 1480 1214 1480 1179 1468 1164 1468 1124 1468 1109 1468 1085 1480 1089 1551 1089 1609 1273 1605 1277 1605 1395 1566 1595 1582 1599 1582 1736 1558 1791 1582 1795 1582 1798 1582 1802 1582 1881 1554 1912 1578 1916 1578 1920 1578 1924 1578 1928 1578 2010 1554 2233 1590 2237 1590 2241 1590 2245 1590 2288 1562 2429 1578 2433 1578 2437 1578 2531 1551 2567 1578 2571 1578 2574 1578 2578 1582 2727 1582 2727 1578 2731 1578 2735 1578 2759 1558 2821 1594 2825 1594 2829 1594 2833 1594 2837 1594 2888 1554 2919 1578 2923 1578 2927 1578 2931 1578 3049 1554 3076 1578 3080 1578 3084 1578 3088 1582 3327 1582 3327 1578 3331 1578 3335 1578 3370 1551 3405 1578 3409 1578 3413 1578 3417 1578 3421 1578 3484 1551 3574 1594 3578 1594 3582 1594 3586 1594 3637 1574 3684 1594 3688 1594 3691 1594 3695 1594 3801 1551 3836 1578 3840 1578 3844 1578 3848 1578 3852 1578 3923 1551 3966 1578 3970 1578 3974 1578 3978 1578 4115 1574 4154 1594 4158 1594 4162 1594 4334 1562 4338 1539 4334 1480 3088 1457 3084 1457 2986 1476 2955 1457 2951 1457 2947 1457 2943 1457 2939 1457 2864 1476 2716 1457 2712 1457 2708 1457 2653 1476 2563 1457 2559 1457 2449 1476 2410 1457 2406 1457 2402 1457 2128 1476 1967 1457 1963 1457 1849 1476 1787 1457 1783 1457 1779 1457 1775 1457 1732 1476 1693 1457 1689 1457 1685 1457 1583 1476 1504 1457 1477 1457"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1. — Dorsal fin of Wasx; red. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l3" HPOS="1477" VPOS="1558" WIDTH="423" HEIGHT="110" BASELINE="1481 1645 1900 1637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1481 1645 1481 1668 1900 1660 1900 1637 1892 1574 1520 1558 1516 1558 1512 1558 1477 1574 1481 1645"/>
+                        </Shape>
+                        <String CONTENT="(G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l4" HPOS="1093" VPOS="1707" WIDTH="3257" HEIGHT="122" BASELINE="1097 1801 4350 1786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4346 1774 4338 1727 3840 1707 3836 1707 3531 1731 3492 1711 3488 1711 3484 1711 3076 1731 2970 1711 2966 1711 2962 1711 2900 1731 2817 1711 2814 1711 2810 1711 2653 1735 2606 1715 2602 1715 2598 1715 2175 1735 1920 1715 1916 1715 1912 1715 1908 1715 1869 1739 1795 1719 1791 1719 1787 1719 1250 1739 1116 1719 1113 1719 1109 1719 1105 1719 1105 1723 1093 1731 1097 1801 1097 1829 4346 1813 4350 1786 4346 1778 4346 1774"/>
+                        </Shape>
+                        <String CONTENT="Fig. 2. — Dorsal fin of Wasx; red and black. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skide-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l5" HPOS="1493" VPOS="1817" WIDTH="654" HEIGHT="125" BASELINE="1493 1895 2147 1895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1493 1895 1493 1927 2112 1942 2116 1942 2120 1942 2124 1942 2147 1923 2147 1895 2147 1833 2124 1817 2120 1817 2116 1817 2112 1817 2006 1836 1775 1817 1771 1817 1767 1817 1763 1817 1763 1821 1744 1840 1493 1840 1493 1895"/>
+                        </Shape>
+                        <String CONTENT="gate. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l6" HPOS="1089" VPOS="1962" WIDTH="3261" HEIGHT="125" BASELINE="1093 2056 4350 2036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1093 2056 1093 2087 4346 2064 4350 2036 4342 1981 3699 1962 3695 1962 3691 1962 3688 1962 3664 1981 3045 1966 3041 1966 2923 1985 2394 1970 2390 1970 2386 1970 2343 1989 1802 1974 1798 1974 1700 1997 1089 1997 1093 2056"/>
+                        </Shape>
+                        <String CONTENT="Fig. 3. — Back and dorsal fin of the sea-monster Tsʼān xōˊutsē; black. Used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l7" HPOS="1501" VPOS="2083" WIDTH="2845" HEIGHT="90" BASELINE="1501 2146 4346 2146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1501 2146 1501 2173 4346 2173 4346 2146 4346 2091 1501 2083 1501 2146"/>
+                        </Shape>
+                        <String CONTENT="Yakᵘlāˊnas of Iāˊkʼō and the Nanaāˊri of the Stakinqoan of the Tlingit."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l8" HPOS="1485" VPOS="2165" WIDTH="372" HEIGHT="126" BASELINE="1489 2252 1857 2244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1489 2252 1489 2275 1830 2291 1834 2291 1838 2291 1842 2291 1842 2287 1857 2271 1857 2244 1849 2181 1524 2165 1520 2165 1516 2165 1485 2181 1489 2252"/>
+                        </Shape>
+                        <String CONTENT="(Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l9" HPOS="1089" VPOS="2318" WIDTH="3261" HEIGHT="114" BASELINE="1093 2404 4350 2393" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1093 2404 1093 2432 4346 2420 4350 2393 4342 2338 3335 2318 3331 2318 3327 2318 3252 2342 1089 2342 1093 2404"/>
+                        </Shape>
+                        <String CONTENT="Fig. 4. — Short bear’s tail of the sea-monster Tsʼān xōˊutsē; black and red. Used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l10" HPOS="1497" VPOS="2444" WIDTH="2853" HEIGHT="82" BASELINE="1497 2498 4350 2498" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1497 2498 1497 2526 4350 2526 4350 2498 4350 2444 1497 2444 1497 2498"/>
+                        </Shape>
+                        <String CONTENT="Yakᵘlāˊnas of Iāˊkʼō and the Nanaāˊri of the Stakinqoan of the Tlingit."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l11" HPOS="1493" VPOS="2541" WIDTH="380" HEIGHT="94" BASELINE="1493 2604 1873 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1493 2604 1493 2635 1873 2635 1873 2604 1873 2541 1493 2541 1493 2604"/>
+                        </Shape>
+                        <String CONTENT="(Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l12" HPOS="1093" VPOS="2675" WIDTH="3261" HEIGHT="109" BASELINE="1097 2761 4354 2749" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1097 2761 1097 2784 4350 2773 4354 2749 4346 2694 3280 2675 3276 2675 3272 2675 3221 2698 1093 2698 1097 2761"/>
+                        </Shape>
+                        <String CONTENT="Fig. 5. — The lips represent the mouth of the sculpin; red. Over mouth and on nose:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l13" HPOS="1493" VPOS="2780" WIDTH="2861" HEIGHT="106" BASELINE="1497 2855 4354 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1497 2855 1497 2886 4350 2878 4354 2847 4346 2796 1591 2780 1587 2780 1493 2800 1497 2855"/>
+                        </Shape>
+                        <String CONTENT="spines; blue. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate, and of Sᵷaˊnguai"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l14" HPOS="1493" VPOS="2874" WIDTH="956" HEIGHT="110" BASELINE="1497 2957 2449 2949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1497 2957 1497 2984 2445 2980 2449 2949 2441 2894 2081 2874 2077 2874 1493 2898 1497 2957"/>
+                        </Shape>
+                        <String CONTENT="or Ninstance. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l15" HPOS="1093" VPOS="3027" WIDTH="3265" HEIGHT="118" BASELINE="1097 3117 4358 3102" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1097 3117 1097 3145 4354 3145 4358 3102 4350 3047 3644 3027 3640 3027 3523 3047 2727 3031 2723 3031 2719 3031 2716 3031 2680 3055 1093 3055 1097 3117"/>
+                        </Shape>
+                        <String CONTENT="Fig. 6. — The lips represent the mouth of the sculpin; red. Over the mouth: spines;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l16" HPOS="1501" VPOS="3156" WIDTH="2853" HEIGHT="83" BASELINE="1501 3211 4354 3211" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1501 3211 1501 3239 4354 3239 4354 3211 4354 3156 1501 3156 1501 3211"/>
+                        </Shape>
+                        <String CONTENT="blue. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate, and of Sᵷaˊnguai or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l17" HPOS="1501" VPOS="3231" WIDTH="870" HEIGHT="121" BASELINE="1504 3305 2371 3313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 3305 1501 3337 1520 3352 1524 3352 1528 3352 1532 3352 2367 3337 2371 3313 2371 3254 2351 3235 2351 3231 2347 3231 2343 3231 2339 3231 2245 3250 2198 3231 2194 3231 2190 3231 1504 3243 1504 3305"/>
+                        </Shape>
+                        <String CONTENT="Ninstance. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l18" HPOS="1097" VPOS="3403" WIDTH="3261" HEIGHT="94" BASELINE="1101 3466 4358 3454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 3466 1101 3497 4354 3485 4358 3454 4350 3403 1097 3403 1101 3466"/>
+                        </Shape>
+                        <String CONTENT="Fig. 7. — The lips represent the mouth of the sculpin; red. On nose and forehead: verte-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l19" HPOS="1501" VPOS="3513" WIDTH="2853" HEIGHT="82" BASELINE="1501 3568 4354 3568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1501 3568 1501 3595 4354 3595 4354 3568 4354 3513 1501 3513 1501 3568"/>
+                        </Shape>
+                        <String CONTENT="bræ of the sculpin; blue. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l20" HPOS="1504" VPOS="3583" WIDTH="1427" HEIGHT="126" BASELINE="1508 3658 2931 3666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 3658 1504 3689 1524 3705 1528 3705 1532 3705 1536 3705 2077 3689 2241 3709 2245 3709 2927 3689 2931 3666 2931 3607 2904 3587 2900 3587 2896 3587 2892 3587 2798 3607 2559 3587 2555 3587 2551 3587 2547 3587 2547 3591 2527 3611 2226 3611 2183 3583 2179 3583 2175 3583 2171 3583 2069 3603 1959 3583 1955 3583 1951 3583 1908 3603 1771 3583 1767 3583 1763 3583 1759 3583 1732 3603 1508 3603 1508 3658"/>
+                        </Shape>
+                        <String CONTENT="of Sᵷaˊnguai or Ninstance. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l21" HPOS="1101" VPOS="3763" WIDTH="3257" HEIGHT="91" BASELINE="1105 3822 4358 3814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 3822 1105 3850 4350 3854 4358 3814 4350 3763 1101 3763 1105 3822"/>
+                        </Shape>
+                        <String CONTENT="Fig. 8. — The lips represent the mouth of the sculpin; red. Over the mouth: flippers;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l22" HPOS="1504" VPOS="3857" WIDTH="2854" HEIGHT="114" BASELINE="1508 3912 4358 3924" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 3912 1504 3940 1524 3959 1524 3963 1528 3963 1532 3963 1536 3963 2382 3944 2484 3963 2488 3963 3174 3948 3409 3971 3413 3971 4354 3948 4358 3924 4354 3869 1508 3857 1508 3912"/>
+                        </Shape>
+                        <String CONTENT="blue. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate, and of Sᵷaˊnguai or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l23" HPOS="1504" VPOS="3944" WIDTH="867" HEIGHT="117" BASELINE="1508 4014 2371 4022" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 4014 1504 4045 1524 4061 1528 4061 1532 4061 1536 4061 2367 4045 2371 4022 2371 3963 2343 3944 2339 3944 2335 3944 2331 3944 2237 3963 2194 3944 2190 3944 2186 3944 1508 3955 1508 4014"/>
+                        </Shape>
+                        <String CONTENT="Ninstance. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l24" HPOS="1105" VPOS="4104" WIDTH="2038" HEIGHT="102" BASELINE="1109 4183 3143 4171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 4183 1109 4206 3139 4194 3143 4171 3135 4116 1128 4104 1124 4104 1120 4104 1116 4104 1116 4108 1105 4116 1109 4183"/>
+                        </Shape>
+                        <String CONTENT="Fig. 9. — Hat of raven; blue. Used by the G˙itʼinaˊ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l25" HPOS="1109" VPOS="4312" WIDTH="3257" HEIGHT="90" BASELINE="1109 4371 4366 4371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4362 4339 4350 4312 1109 4312 1109 4371 1109 4402 4366 4402 4366 4371 4366 4355 4362 4339"/>
+                        </Shape>
+                        <String CONTENT="Fig. 10. — Horns of mountain-goat; black. Used by the ʟqēnōʟlāˊnas of Qʼuˊna or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l26" HPOS="1512" VPOS="4414" WIDTH="808" HEIGHT="101" BASELINE="1512 4468 2320 4468" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1512 4468 1512 4496 1889 4496 1908 4512 1908 4515 1912 4515 1916 4515 1920 4515 2320 4492 2320 4468 2320 4414 1512 4414 1512 4468"/>
+                        </Shape>
+                        <String CONTENT="Skidans. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l27" HPOS="1113" VPOS="4543" WIDTH="1567" HEIGHT="113" BASELINE="1116 4629 2680 4617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1116 4629 1116 4656 2676 4645 2680 4617 2672 4562 2159 4543 2155 4543 2151 4543 2147 4543 2147 4547 2143 4547 2132 4562 1132 4551 1128 4551 1124 4551 1120 4551 1120 4555 1116 4555 1113 4555 1116 4629"/>
+                        </Shape>
+                        <String CONTENT="Fig. 11. — Eyes of whale (red). (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l28" HPOS="1109" VPOS="4743" WIDTH="3260" HEIGHT="105" BASELINE="1113 4825 4369 4813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4362 4770 4350 4754 2214 4743 2210 4743 2085 4762 1132 4747 1128 4747 1124 4747 1120 4747 1120 4750 1109 4758 1113 4825 1113 4848 4366 4841 4369 4813 4362 4778 4362 4770"/>
+                        </Shape>
+                        <String CONTENT="Fig. 12. — Over nose: hat of the sea-monster Tsʼᴇmʼâˊs; black. Over the eyebrows: its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l29" HPOS="1508" VPOS="4841" WIDTH="2638" HEIGHT="125" BASELINE="1512 4919 4146 4911" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1512 4919 1512 4946 2257 4966 2261 4966 2265 4966 2269 4966 2292 4946 4142 4946 4146 4911 4138 4860 2900 4841 2896 4841 2892 4841 2817 4860 1849 4844 1845 4844 1508 4864 1512 4919"/>
+                        </Shape>
+                        <String CONTENT="ears; red. Used by the ʟᵷaiolāˊnas of ʟqāˊgîlt or Skidegate. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l30" HPOS="1113" VPOS="4997" WIDTH="3253" HEIGHT="106" BASELINE="1116 5076 4366 5068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1116 5076 1116 5103 4362 5099 4366 5068 4358 5017 2845 4997 2841 4997 2688 5021 1113 5021 1116 5076"/>
+                        </Shape>
+                        <String CONTENT="Fig. 13. — Over nose: horn of mountain-goat. Over eyebrows: its ears; black. Used by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l31" HPOS="1512" VPOS="5091" WIDTH="1842" HEIGHT="126" BASELINE="1516 5166 3354 5177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1516 5166 1512 5201 1540 5217 1544 5217 1548 5217 1552 5217 3350 5205 3354 5177 3354 5119 3331 5099 3327 5099 3323 5099 3006 5099 3002 5099 2998 5099 2994 5099 2994 5103 2974 5123 2814 5123 2735 5095 2731 5095 2727 5095 2606 5115 2414 5095 2410 5095 2406 5095 2367 5115 2304 5095 2300 5095 2296 5095 2292 5095 2257 5115 2226 5095 2222 5095 2218 5095 2214 5095 2210 5095 2206 5095 2179 5115 2045 5115 2018 5091 2014 5091 2010 5091 2006 5091 1912 5111 1516 5111 1516 5166"/>
+                        </Shape>
+                        <String CONTENT="the ʟqênɵ̄ʟlāˊnas of Qʼuˊna or Skidans. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l32" HPOS="1116" VPOS="5248" WIDTH="3257" HEIGHT="121" BASELINE="1120 5334 4373 5318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1120 5334 1120 5361 3554 5369 3558 5369 3562 5369 3644 5350 4369 5350 4373 5318 4366 5267 3895 5248 3891 5248 3550 5267 2747 5252 2743 5252 2645 5275 1116 5275 1120 5334"/>
+                        </Shape>
+                        <String CONTENT="Fig. 14. — Feet of bear; black and red. The part of the painting over the eyebrows"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l33" HPOS="1520" VPOS="5365" WIDTH="2403" HEIGHT="90" BASELINE="1524 5428 3923 5420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1524 5428 1524 5455 3919 5448 3923 5420 3911 5365 1520 5369 1524 5428"/>
+                        </Shape>
+                        <String CONTENT="represents the ears. Used by the xoaˊdōs of Naēkuˊn. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l34" HPOS="1116" VPOS="5534" WIDTH="3261" HEIGHT="113" BASELINE="1120 5620 4377 5608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1120 5620 1120 5647 4377 5636 4377 5608 4369 5553 3307 5534 3303 5534 3300 5534 3256 5553 2320 5538 2316 5538 2194 5561 1116 5561 1120 5620"/>
+                        </Shape>
+                        <String CONTENT="Fig. 15. — Nose of devil-fish; red. Used by the Skʼag˙nas xāˊedra of Kaigani. (G˙itʼinaˊ.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l35" HPOS="1124" VPOS="5753" WIDTH="3249" HEIGHT="86" BASELINE="1124 5808 4373 5808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1124 5808 1124 5835 4369 5839 4373 5808 4373 5753 1124 5753 1124 5808"/>
+                        </Shape>
+                        <String CONTENT="Fig. 16. — Over eyebrows: teeth of sea-lion; black. On chin: throat of killer whale;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-052_l36" HPOS="1528" VPOS="5828" WIDTH="2450" HEIGHT="113" BASELINE="1528 5906 3978 5906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1528 5906 1528 5941 3978 5941 3978 5906 3978 5843 3950 5828 3946 5828 3942 5828 3938 5828 2578 5847 2539 5828 2535 5828 2531 5828 2527 5828 2488 5847 2390 5828 2386 5828 2382 5828 2300 5847 2241 5828 2237 5828 2233 5828 2230 5828 2151 5847 2128 5828 2124 5828 2120 5828 2116 5828 2006 5847 1932 5828 1928 5828 1924 5828 1920 5828 1849 5847 1775 5828 1771 5828 1767 5828 1763 5828 1759 5828 1759 5831 1740 5851 1528 5851 1528 5906"/>
+                        </Shape>
+                        <String CONTENT="red. Used by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor. (Qʼoāˊla.)"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

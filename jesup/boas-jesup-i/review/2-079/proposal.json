@@ -1,0 +1,147 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "99"
+    },
+    "2": {
+      "text": "Now they were all asleep. Then the Deer cut off their heads with his"
+    },
+    "3": {
+      "text": "knives. Only one old woman had not been overcome with sleep. She ran"
+    },
+    "4": {
+      "text": "about, calling the people, who awoke, and attacked the Deer. He jumped"
+    },
+    "5": {
+      "text": "out of the house and ran along the beach, pursued by four men. When his"
+    },
+    "6": {
+      "text": "pursuers gained upon him, he climbed a large tree. His pursuers sat down"
+    },
+    "7": {
+      "text": "at the foot of the tree, and one of them said to his comrades, “Go home"
+    },
+    "8": {
+      "text": "and ask the old woman if she does not know of some means of getting him"
+    },
+    "9": {
+      "text": "down.” One of the men went back, while the other three staid at the foot"
+    },
+    "10": {
+      "text": "of the tree, watching the Deer. The messenger told the old woman that the"
+    },
+    "11": {
+      "text": "Deer had climbed the tree, and asked her advice. Then she said, “Why"
+    },
+    "12": {
+      "text": "don’t you sing?”—“Teach me the song I have to sing;” and she sang,"
+    },
+    "13": {
+      "text": "“Fall down, leg!”",
+      "second": {
+        "85": {
+          "read": "leg!”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Stētîkʟaq - te - wā - ʟa",
+      "native": "Stētîkʟaq te wā ʟa",
+      "resolved": "ē = e+U+0304 | î = i+U+0302 | ʟ = U+029F | ā = a+U+0304",
+      "second": {
+        "29": {
+          "read": "Stētîkʟaq - te -",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "75": {
+          "read": "- wā -",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "- ʟa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "The young man returned; but when he reached the tree on which the Deer"
+    },
+    "16": {
+      "text": "was sitting, he had forgotten the song. Then they sent two men back to"
+    },
+    "17": {
+      "text": "the old woman, hoping that the two would not forget the song. After they"
+    },
+    "18": {
+      "text": "had learned the song, they returned. When they had nearly reached the"
+    },
+    "19": {
+      "text": "tree, they jumped over a log; and as soon as they had done so, they had"
+    },
+    "20": {
+      "text": "forgotten the song. Again they sent back two of the young men to learn"
+    },
+    "21": {
+      "text": "the song. After the old woman had taught them the song, she advised them"
+    },
+    "22": {
+      "text": "to continue to sing it while they were running back. They were humming"
+    },
+    "23": {
+      "text": "the song all the time; and when they had nearly reached the tree, they"
+    },
+    "24": {
+      "text": "jumped over a log. Immediately the song was forgotten. They returned"
+    },
+    "25": {
+      "text": "again. Then the old woman said to them, “How does it happen that you"
+    },
+    "26": {
+      "text": "always forget the song? Do you jump over a log?” When the old woman"
+    },
+    "27": {
+      "text": "heard that they did so, she said, “You must go around the log.” Now they"
+    },
+    "28": {
+      "text": "returned, humming the tune all the way. When they reached the log that"
+    },
+    "29": {
+      "text": "lay over their trail, they went around it. Now they remembered the song."
+    },
+    "30": {
+      "text": "They sat down at the foot of the tree and sang it four times. Then a leg"
+    },
+    "31": {
+      "text": "of the Deer fell down. They sang again, and the other leg fell down. Now"
+    },
+    "32": {
+      "text": "the Deer clung to the branches of the tree with his arms. They sang again,"
+    },
+    "33": {
+      "text": "and an arm fell down. Now the Deer clung to the branches of the tree"
+    },
+    "34": {
+      "text": "with his only remaining arm. They sang again, and the other arm fell"
+    },
+    "35": {
+      "text": "down; and when they sang once more, the whole body fell down. They tore"
+    },
+    "36": {
+      "text": "the Deer to pieces. One of the men took up one of the Deer’s legs and"
+    },
+    "37": {
+      "text": "said, “Later on some men shall have one leg shorter than the other one.”"
+    },
+    "38": {
+      "text": "That is the reason why some people limp."
+    }
+  }
+}

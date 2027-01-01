@@ -1,0 +1,274 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "30"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "the House of Myths, but who has given up his place in favor of Sᴇnx and",
+      "native": "Sᴇnx",
+      "resolved": "ᴇ = U+1D07",
+      "second": {
+        "91": {
+          "read": "Sᴇnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Aʟkʼuntāˊm. These two might be called the rulers of mankind. In most",
+      "native": "Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "8": {
+          "read": "Aʟkʼuntāˊm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "traditions they are described as trying to destroy man, notwithstanding the"
+    },
+    "5": {
+      "text": "fact that they are considered the creators of mankind. This peculiar charac-"
+    },
+    "6": {
+      "text": "teristic of these deities is clearly brought out in the traditions recorded on"
+    },
+    "7": {
+      "text": "pp. 78 ff. In one legend which I collected in 1890, Aʟkʼuntāˊm’s mother,",
+      "native": "Aʟkʼuntāˊm’s",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "80": {
+          "read": "Aʟkʼuntāˊm’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Nūnusōmik˙ēeqonᴇˊm, is described as a Cannibal, who inserts her long",
+      "native": "Nūnusōmik˙ēeqonᴇˊm",
+      "resolved": "ū = u+U+0304 | ō = o+U+0304 | ˙ = U+02D9 | ē = e+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "14": {
+          "read": "Nūnusōmik˙ēeqonᴇˊm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "snout in the ears of man, and sucks out his brain. Eventually she was"
+    },
+    "10": {
+      "text": "transformed into the mosquito.¹ I did not hear her mentioned as one of the"
+    },
+    "11": {
+      "text": "deities residing in the House of Myths. According to the same tradition,"
+    },
+    "12": {
+      "text": "the salmon were obtained by a man who gambled with Aʟkʼuntāˊm, the",
+      "native": "Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "13": {
+      "text": "stake being the salmon. Aʟkʼuntāˊm lost, and the man took the salmon down",
+      "native": "Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "14": {
+      "text": "from heaven. Another legend of the origin of the salmon is recorded on p. 38,"
+    },
+    "15": {
+      "text": "where it is told how the birds obtained the salmon. According to still another"
+    },
+    "16": {
+      "text": "tradition (p. 94), the Raven obtained the salmon by marrying a salmon girl."
+    },
+    "17": {
+      "text": "In the tradition quoted above, Aʟkʼuntāˊm also gives to man the power to cure",
+      "native": "Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "18": {
+      "text": "disease by means of the water of life, which the shaman sprinkles on the"
+    },
+    "19": {
+      "text": "sick person."
+    },
+    "20": {
+      "text": "A number of inferior deities live in the House of Myths. They might"
+    },
+    "21": {
+      "text": "be called the assistants of the principal deities. In order to understand their"
+    },
+    "22": {
+      "text": "functions, it is necessary to state that the deities residing in the House"
+    },
+    "23": {
+      "text": "of Myths have particular charge of the religious winter ceremonial of the"
+    },
+    "24": {
+      "text": "Bella Coola which is called kūˊsiut, and which corresponds to the tsʼētsāˊeqa",
+      "native": "kūˊsiut tsʼētsāˊeqa",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ē = e+U+0304 | ā = a+U+0304",
+      "second": {
+        "41": {
+          "read": "kūˊsiut,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "tsʼētsāˊeqa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "of the Kwakiutl. I have described this ceremonial, and its importance in"
+    },
+    "26": {
+      "text": "the social life of the Kwakiutl, in another paper.² The kūˊsiut is of equal",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "79": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "importance to an understanding of the social life and mythology of the"
+    },
+    "28": {
+      "text": "Bella Coola. It is sufficient to say at this place that the ceremonials per-"
+    },
+    "29": {
+      "text": "formed during the kūˊsiut are mostly dramatic representations of myths",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA"
+    },
+    "30": {
+      "text": "referring to the various deities, particularly to those of the House of Myths:"
+    },
+    "31": {
+      "text": "therefore masks representing these deities are used in the ceremonials."
+    },
+    "32": {
+      "text": "Plates VII to XII³ show a series of these masks. Figs. 1, 2, and 4 (Plate VII)"
+    },
+    "33": {
+      "text": "are Sᴇnx, Aʟkʼuntāˊm, and Snūʟkʼulx˙āˊls. The functions of many of the",
+      "native": "Sᴇnx Aʟkʼuntāˊm Snūʟkʼulx˙āˊls",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ū = u+U+0304 | ˙ = U+02D9",
+      "second": {
+        "17": {
+          "read": "Sᴇnx, Aʟkʼuntāˊm,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "48": {
+          "read": "Snūʟkʼulx˙āˊls.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Snūʟkʼulx˙āˊls": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "34": {
+      "text": "inferior deities seem to refer solely to the kūˊsiut. These deities and their",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA"
+    },
+    "35": {
+      "text": "functions are as follows: Sîx˙sēk˙îlaiˊx˙ (Plate VII, Fig. 6) ordains the death",
+      "native": "Sîx˙sēk˙îlaiˊx˙",
+      "resolved": "î = i+U+0302 | ˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "42": {
+          "read": "Sîx˙sēk˙îlaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "of man and animals. According to one statement that I received, there are"
+    },
+    "37": {
+      "text": "four deities of this name in the House of Myths. It is his particular duty"
+    },
+    "38": {
+      "text": "to kill those who transgress the laws of the kūˊsiut. This deity is men-",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "68": {
+          "read": "kūˊsiut.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "tioned by Jacobsen, who calls him Sek-seik Kallai.⁴ Nusnēˊneqʼals (Plate",
+      "native": "Nusnēˊneqʼals",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "second": {
+        "81": {
+          "read": "Nusnēˊneqʼals",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "VII, Fig. 7), or the Snēnēˊîq of the House of Myths, sits by himself in one",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "33": {
+          "read": "Snēnēˊîq of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "¹ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1894, p. 293."
+    },
+    "42": {
+      "text": "² Report of the U. S. National Museum, 1895, pp. 311-738."
+    },
+    "43": {
+      "text": "³ Drawings by Mr. Rudolph Weber.",
+      "as_printed": {
+        "Weber.": "a full stop"
+      },
+      "second": {
+        "90": {
+          "read": "Rudolph Weber.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "⁴ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie and Urgeschichte, 1891, p. 388.",
+      "misprint": {
+        "and Urgeschichte": "und Urgeschichte"
+      },
+      "second": {
+        "7": {
+          "read": "⁴ Verhandlungen",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "42": {
+          "read": "für",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

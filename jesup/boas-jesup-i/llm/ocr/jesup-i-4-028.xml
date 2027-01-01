@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-028.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-028.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-028" HPOS="1148" VPOS="1252" WIDTH="3558" HEIGHT="5248"><TextLine ID="mz_4-028_l1" HPOS="1187" VPOS="1252" WIDTH="286" HEIGHT="91" BASELINE="1191 1317 1473 1321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 1317 1187 1343 1469 1330 1473 1321 1469 1261 1191 1252 1191 1317"/>
+                        </Shape>
+                        <String CONTENT="186"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l2" HPOS="1581" VPOS="1256" WIDTH="2674" HEIGHT="104" BASELINE="1586 1330 4255 1321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1586 1330 1586 1360 4251 1352 4255 1321 4242 1256 1581 1261 1586 1330"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l3" HPOS="1165" VPOS="1473" WIDTH="3541" HEIGHT="143" BASELINE="1170 1573 4706 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4676 1508 4632 1503 4589 1499 4546 1495 4524 1490 4524 1495 4485 1486 4459 1486 4416 1482 4372 1477 4364 1473 4299 1495 4264 1473 4260 1473 4255 1473 4251 1473 4247 1473 4242 1473 4212 1499 4039 1499 3991 1473 3987 1473 3982 1473 3978 1473 3926 1495 3874 1473 3870 1473 3865 1473 3861 1473 3857 1473 3826 1495 3614 1473 3610 1473 3605 1473 3497 1499 3415 1477 3410 1477 3406 1477 3250 1499 3159 1477 3155 1477 3150 1477 3146 1477 3103 1499 3055 1477 3051 1477 3046 1477 2795 1499 2673 1477 2669 1477 2318 1508 2045 1508 1997 1482 1993 1482 1989 1482 1984 1482 1928 1503 1876 1482 1872 1482 1867 1482 1863 1482 1815 1503 1768 1482 1763 1482 1759 1482 1633 1503 1538 1482 1534 1482 1529 1482 1525 1482 1451 1503 1165 1499 1170 1573 1170 1599 3506 1616 3510 1616 3514 1616 3566 1594 4645 1612 4650 1612 4654 1612 4706 1586 4706 1560 4697 1508 4676 1508"/>
+                        </Shape>
+                        <String CONTENT="Then the skin is hung over a pole and dried. When dried, it is smoked as be-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l4" HPOS="1157" VPOS="1599" WIDTH="3545" HEIGHT="121" BASELINE="1161 1685 4702 1676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1685 1161 1720 4697 1711 4702 1676 4693 1620 2929 1599 2925 1599 2812 1625 1157 1625 1161 1685"/>
+                        </Shape>
+                        <String CONTENT="fore described, put into a basket or other vessel with some warm water and a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l5" HPOS="1161" VPOS="1741" WIDTH="3541" HEIGHT="96" BASELINE="1161 1802 4702 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1802 1161 1837 4702 1837 4702 1802 4702 1741 1161 1741 1161 1802"/>
+                        </Shape>
+                        <String CONTENT="strong solution of soap, where it remains for twenty-four hours or more, and is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l6" HPOS="1152" VPOS="1837" WIDTH="3550" HEIGHT="117" BASELINE="1157 1919 4702 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1919 1157 1954 4697 1945 4702 1906 4693 1845 1191 1837 1187 1837 1183 1837 1178 1837 1152 1850 1157 1919"/>
+                        </Shape>
+                        <String CONTENT="then rolled lengthwise, together with a little dry grass. One end is fastened"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l7" HPOS="1165" VPOS="1967" WIDTH="3537" HEIGHT="104" BASELINE="1165 2032 4702 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 2032 1165 2071 4697 2071 4702 2032 4693 1967 1165 1967 1165 2032"/>
+                        </Shape>
+                        <String CONTENT="with a rope to a log, while the other end is folded around a short stout stick held"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l8" HPOS="1157" VPOS="2062" WIDTH="3545" HEIGHT="122" BASELINE="1161 2153 4702 2145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2153 1161 2184 4697 2175 4702 2145 4693 2084 2938 2062 2934 2062 2929 2062 2925 2062 2899 2088 1157 2088 1161 2153"/>
+                        </Shape>
+                        <String CONTENT="in the hands. The stick is then turned until the skin is well twisted and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l9" HPOS="1152" VPOS="2188" WIDTH="3550" HEIGHT="143" BASELINE="1157 2270 4702 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2270 1161 2331 1239 2305 1677 2327 1681 2327 2227 2305 2322 2327 2327 2327 2331 2327 2634 2301 4697 2301 4702 2257 4693 2201 1308 2188 1304 2188 1152 2210 1157 2270"/>
+                        </Shape>
+                        <String CONTENT="water wrung out. The dry grass is intended to soak up the moisture oozing out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l10" HPOS="1161" VPOS="2296" WIDTH="615" HEIGHT="126" BASELINE="1161 2383 1776 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2383 1161 2422 1776 2422 1776 2383 1776 2322 1490 2296 1486 2296 1482 2296 1404 2318 1334 2296 1330 2296 1326 2296 1321 2296 1317 2296 1317 2301 1295 2322 1161 2322 1161 2383"/>
+                        </Shape>
+                        <String CONTENT="on the inside."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l11" HPOS="1352" VPOS="3263" WIDTH="3341" HEIGHT="121" BASELINE="1356 3349 4693 3336" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4645 3276 4602 3276 4559 3276 4515 3276 4472 3276 4429 3276 4385 3276 4342 3276 4299 3276 4255 3276 4212 3276 4169 3276 4125 3276 4082 3276 4039 3276 3995 3271 3952 3271 3909 3271 3865 3271 3822 3271 3779 3271 3735 3271 3692 3271 3649 3271 3605 3271 3562 3271 3519 3271 3475 3271 3432 3271 3389 3271 3345 3267 3302 3267 3259 3267 3215 3267 3172 3267 3129 3267 3085 3267 3042 3267 2999 3267 2955 3267 2912 3267 2869 3267 2825 3267 2782 3267 2739 3267 2695 3263 2652 3263 2608 3263 2565 3263 2522 3263 2478 3263 2470 3263 2448 3280 1399 3263 1395 3263 1391 3263 1352 3280 1356 3349 1356 3384 4689 3371 4693 3336 4684 3276 4645 3276"/>
+                        </Shape>
+                        <String CONTENT="After wringing, the skin is stretched on a frame and pounded on the inside"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l12" HPOS="1152" VPOS="3401" WIDTH="3545" HEIGHT="95" BASELINE="1152 3462 4697 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3462 1152 3496 4697 3496 4697 3462 4697 3401 1152 3401 1152 3462"/>
+                        </Shape>
+                        <String CONTENT="in the usual way until quite dry and soft, when it is again smoked as before. To"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l13" HPOS="1152" VPOS="3492" WIDTH="3545" HEIGHT="126" BASELINE="1157 3583 4697 3574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3583 1157 3618 4693 3609 4697 3574 4689 3514 3020 3492 3016 3492 2882 3514 1300 3496 1295 3496 1152 3518 1157 3583"/>
+                        </Shape>
+                        <String CONTENT="assist the drying process, especially in cool weather, a fire is often lighted close"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l14" HPOS="1152" VPOS="3605" WIDTH="3537" HEIGHT="130" BASELINE="1157 3704 4689 3691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3704 1157 3735 4684 3735 4689 3691 4684 3631 4615 3605 4611 3605 4606 3605 4602 3605 4550 3626 4307 3605 4303 3605 4047 3626 3952 3605 3948 3605 3943 3605 3722 3626 3666 3605 3662 3605 3657 3605 3653 3605 3649 3605 3618 3626 3510 3605 3506 3605 3501 3605 3423 3631 3215 3609 3211 3609 3207 3609 3150 3631 3090 3609 3085 3609 3081 3609 2647 3631 2539 3609 2535 3609 2327 3635 2283 3613 2279 3613 2275 3613 1152 3626 1157 3704"/>
+                        </Shape>
+                        <String CONTENT="by, and the stretched skin gently warmed in front of it from time to time. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l15" HPOS="1152" VPOS="3722" WIDTH="3541" HEIGHT="125" BASELINE="1157 3813 4693 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3813 1157 3847 4689 3834 4693 3800 4684 3743 3579 3722 3575 3722 3571 3722 3501 3743 1261 3730 1256 3730 1152 3752 1157 3813"/>
+                        </Shape>
+                        <String CONTENT="cold weather, skins are dressed inside the house. To give a skin a bright yellow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l16" HPOS="1148" VPOS="3843" WIDTH="3554" HEIGHT="117" BASELINE="1152 3930 4702 3921" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3930 1152 3960 4697 3951 4702 3921 4693 3865 2925 3843 2921 3843 2916 3843 2830 3865 1265 3847 1261 3847 1148 3869 1152 3930"/>
+                        </Shape>
+                        <String CONTENT="color, dry corncobs with a little wood are burned under it. Fawn-skins are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l17" HPOS="1152" VPOS="3956" WIDTH="3545" HEIGHT="138" BASELINE="1157 4051 4697 4038" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4051 1157 4094 4693 4068 4697 4038 4689 3977 3514 3956 3510 3956 3389 3977 2370 3960 2366 3960 2361 3960 2301 3982 1451 3964 1447 3964 1152 3986 1157 4051"/>
+                        </Shape>
+                        <String CONTENT="generally softened by spreading over the knee and rubbing with a sharp stone or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l18" HPOS="1157" VPOS="4077" WIDTH="3302" HEIGHT="122" BASELINE="1157 4164 4459 4164" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4164 1157 4199 4459 4199 4459 4164 4459 4099 4407 4077 4403 4077 4398 4077 4290 4099 4255 4077 4251 4077 4247 4077 4242 4077 2158 4099 2088 4077 2084 4077 2080 4077 2075 4077 2071 4077 2036 4103 1802 4103 1616 4077 1612 4077 1607 4077 1603 4077 1577 4103 1157 4103 1157 4164"/>
+                        </Shape>
+                        <String CONTENT="scraper. Skins are also tanned in a decoction of Betula papyrifera Marsh."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l19" HPOS="1356" VPOS="4190" WIDTH="3346" HEIGHT="143" BASELINE="1360 4281 4702 4268" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 4281 1360 4333 4702 4298 4702 4268 4693 4207 2474 4190 2470 4190 2465 4190 2461 4190 2431 4212 1382 4194 1378 4194 1373 4194 1369 4194 1369 4199 1356 4207 1360 4281"/>
+                        </Shape>
+                        <String CONTENT="Sometimes skins are left in water in a warm place till the hair can be pulled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l20" HPOS="1148" VPOS="4298" WIDTH="3549" HEIGHT="135" BASELINE="1152 4402 4697 4385" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4402 1152 4433 4693 4420 4697 4385 4689 4320 3904 4298 3900 4298 3896 4298 3800 4324 3207 4303 3202 4303 3094 4324 3042 4303 3038 4303 3033 4303 3029 4303 3025 4303 2990 4324 2934 4303 2929 4303 2925 4303 2921 4303 2916 4303 2873 4329 2396 4307 2392 4307 2184 4329 2080 4307 2075 4307 2071 4307 2067 4307 2023 4333 1412 4311 1408 4311 1404 4311 1330 4333 1239 4311 1235 4311 1230 4311 1226 4311 1148 4333 1152 4402"/>
+                        </Shape>
+                        <String CONTENT="off. By this means the outside cuticle of the skin is left on. Skins thus treated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l21" HPOS="1152" VPOS="4441" WIDTH="3545" HEIGHT="109" BASELINE="1157 4515 4697 4502" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4515 1157 4550 4693 4537 4697 4502 4684 4441 1152 4450 1157 4515"/>
+                        </Shape>
+                        <String CONTENT="are never smoked, and after being softened present a glossy appearance on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l22" HPOS="1152" VPOS="4537" WIDTH="3545" HEIGHT="177" BASELINE="1157 4628 4697 4619" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4628 1157 4714 1378 4710 1382 4710 1534 4649 1659 4675 1664 4675 1915 4654 2110 4701 2114 4701 2119 4701 2340 4671 2465 4697 2470 4697 2474 4697 2478 4697 2526 4662 2752 4675 2756 4675 2760 4675 2765 4675 2791 4654 3029 4697 3033 4697 3038 4697 3150 4662 3302 4671 3306 4671 3311 4671 3315 4671 3345 4645 3467 4671 3471 4671 3644 4649 3692 4671 3696 4671 3701 4675 3987 4675 4017 4697 4021 4697 4026 4697 4030 4697 4034 4697 4112 4667 4264 4671 4268 4671 4273 4671 4277 4671 4307 4649 4342 4675 4346 4675 4351 4675 4355 4675 4693 4654 4697 4619 4689 4563 4554 4537 4550 4537 4546 4537 4485 4558 4398 4537 4394 4537 4390 4537 4385 4537 4325 4558 4177 4537 4173 4537 3887 4558 3683 4537 3679 4537 3675 4537 3618 4558 3445 4537 3441 4537 3436 4537 3432 4537 3402 4563 3211 4563 3072 4537 3068 4537 3064 4537 3016 4558 2821 4541 2817 4541 2812 4541 2808 4541 2782 4563 2717 4541 2713 4541 2708 4541 2704 4541 2608 4563 2452 4541 2448 4541 1807 4563 1633 4541 1629 4541 1486 4563 1356 4541 1352 4541 1152 4567 1157 4628"/>
+                        </Shape>
+                        <String CONTENT="outside. These are generally made into gloves. The Indians prefer the first"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l23" HPOS="1148" VPOS="5659" WIDTH="3549" HEIGHT="126" BASELINE="1152 5754 4697 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4615 5668 4572 5668 4528 5668 4502 5668 4459 5676 4446 5668 4442 5668 4398 5668 4385 5668 4368 5676 4229 5668 4225 5668 4182 5668 4138 5663 4095 5663 4052 5663 4008 5663 3965 5663 3948 5663 3848 5676 3809 5663 3792 5663 3748 5663 3705 5663 3675 5663 3475 5681 2374 5659 2370 5659 2366 5659 2361 5659 2318 5685 1525 5668 1495 5668 1451 5672 1408 5672 1365 5676 1321 5676 1278 5676 1235 5681 1222 5681 1148 5689 1152 5754 1152 5785 4693 5772 4697 5741 4689 5681 4628 5668 4615 5668"/>
+                        </Shape>
+                        <String CONTENT="method of curing. Some Indians claim that the custom of smoking buckskins"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l24" HPOS="1152" VPOS="5785" WIDTH="3537" HEIGHT="121" BASELINE="1157 5871 4689 5854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5871 1157 5906 4684 5893 4689 5854 4680 5798 2041 5785 2036 5785 2032 5785 1963 5806 1373 5789 1369 5789 1152 5811 1157 5871"/>
+                        </Shape>
+                        <String CONTENT="was learned from the Okanagon. It is said that, after being smoked, the skin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l25" HPOS="1152" VPOS="5915" WIDTH="3532" HEIGHT="104" BASELINE="1157 5980 4684 5971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5980 1157 6019 4680 6010 4684 5971 4671 5915 1152 5919 1157 5980"/>
+                        </Shape>
+                        <String CONTENT="does not shrink so much when it gets wet as it otherwise would; while many"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l26" HPOS="1152" VPOS="6014" WIDTH="3251" HEIGHT="122" BASELINE="1157 6101 4403 6092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6101 1157 6136 4398 6127 4403 6092 4394 6032 1178 6014 1174 6014 1170 6014 1165 6014 1165 6019 1152 6027 1157 6101"/>
+                        </Shape>
+                        <String CONTENT="insist that if the skin be rubbed with brains, it need not be smoked at all."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l27" HPOS="1356" VPOS="6127" WIDTH="3333" HEIGHT="126" BASELINE="1360 6218 4689 6205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 6218 1360 6253 4684 6240 4689 6205 4680 6149 3861 6127 3857 6127 3540 6153 1356 6153 1360 6218"/>
+                        </Shape>
+                        <String CONTENT="The implements formerly used for sewing skins were wooden, bone, and horn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l28" HPOS="1148" VPOS="6240" WIDTH="3541" HEIGHT="125" BASELINE="1152 6335 4689 6322" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 6335 1152 6365 4689 6352 4689 6322 4684 6266 4585 6240 4580 6240 4576 6240 3982 6261 3835 6240 3831 6240 3718 6261 3549 6240 3545 6240 3540 6240 3471 6266 2825 6244 2821 6244 2613 6266 2548 6244 2543 6244 2539 6244 2535 6244 2530 6244 2496 6266 2136 6248 2132 6248 2127 6248 2123 6248 2097 6270 2041 6248 2036 6248 2032 6248 2028 6248 1941 6270 1876 6248 1872 6248 1867 6248 1742 6270 1668 6248 1664 6248 1659 6248 1495 6270 1339 6248 1334 6248 1148 6274 1152 6335"/>
+                        </Shape>
+                        <String CONTENT="needles, and awls of different sizes. Bone awls are still used, but steel needles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-028_l29" HPOS="1152" VPOS="6357" WIDTH="3524" HEIGHT="143" BASELINE="1157 6443 4676 6435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6443 1157 6482 4624 6500 4628 6500 4632 6500 4676 6474 4676 6435 4663 6357 1152 6378 1157 6443"/>
+                        </Shape>
+                        <String CONTENT="have entirely supplanted the old-fashioned needles. In sewing skins, glovers’"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

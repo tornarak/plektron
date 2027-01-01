@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-009.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-009.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-009" HPOS="1036" VPOS="1239" WIDTH="3568" HEIGHT="5295"><TextLine ID="mz_2-009_l2" HPOS="1504" VPOS="1243" WIDTH="2675" HEIGHT="104" BASELINE="1508 1308 4179 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 1269 1508 1308 1504 1339 4170 1347 4179 1317 4174 1248 1534 1243 1508 1269"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l1" HPOS="4452" VPOS="1239" WIDTH="134" HEIGHT="134" BASELINE="4465 1317 4582 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4465 1317 4465 1352 4521 1373 4526 1373 4530 1373 4534 1373 4586 1347 4582 1304 4569 1239 4452 1248 4465 1317"/>
+                        </Shape>
+                        <String CONTENT="29"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l3" HPOS="1044" VPOS="1477" WIDTH="3560" HEIGHT="122" BASELINE="1049 1538 4604 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 1486 1049 1538 1044 1564 1109 1590 1114 1590 1118 1590 1608 1573 1638 1594 1643 1594 1647 1594 1651 1594 1851 1573 1916 1594 1920 1594 1924 1599 2215 1599 2215 1594 2219 1594 2223 1594 2258 1573 2661 1594 2666 1594 2670 1594 2713 1573 2947 1599 2952 1599 2956 1599 3047 1577 3381 1599 3385 1599 4599 1573 4604 1547 4599 1486 1083 1477 1049 1486"/>
+                        </Shape>
+                        <String CONTENT="white crane (?), Qôˊxôx, is sitting on top of the post. The master of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l4" HPOS="1044" VPOS="1577" WIDTH="3560" HEIGHT="121" BASELINE="1049 1668 4604 1659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 1668 1049 1698 4599 1689 4604 1659 4595 1603 4439 1577 4434 1577 4430 1577 4361 1599 4261 1577 4257 1577 4252 1577 4179 1599 3979 1577 3975 1577 3971 1577 3888 1599 3767 1577 3763 1577 3628 1599 3394 1577 3390 1577 3385 1577 3329 1599 3182 1577 2956 1577 2952 1577 2947 1577 2943 1577 2917 1599 2830 1577 2826 1577 2822 1577 2817 1577 2813 1577 2774 1603 2575 1581 2570 1581 2566 1581 2501 1603 2414 1581 2410 1581 2406 1581 2401 1581 2358 1603 2289 1581 2284 1581 2280 1581 2163 1603 1955 1581 1950 1581 1946 1581 1872 1603 1799 1581 1794 1581 1790 1581 1786 1581 1712 1603 1508 1581 1504 1581 1500 1581 1421 1603 1387 1581 1382 1581 1378 1581 1374 1581 1044 1594 1049 1668"/>
+                        </Shape>
+                        <String CONTENT="house is Sᴇnx, the Sun. He is also called Tāˊata (“our father”), or Smaiˊya-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l5" HPOS="1049" VPOS="1711" WIDTH="3546" HEIGHT="108" BASELINE="1049 1785 4595 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 1785 1049 1819 4595 1819 4595 1785 4595 1728 1049 1711 1049 1785"/>
+                        </Shape>
+                        <String CONTENT="kila (“the sacred one”), or Smayalōˊoʟla. It seems that he is the only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l6" HPOS="1040" VPOS="1837" WIDTH="3559" HEIGHT="121" BASELINE="1044 1897 4599 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1044 1897 1040 1928 1200 1954 1205 1954 2817 1936 2921 1958 2926 1958 4595 1936 4599 1906 4595 1845 1044 1837 1044 1897"/>
+                        </Shape>
+                        <String CONTENT="deity to whom the Bella Coola pray. They do not pray to Qamāˊits, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l7" HPOS="1040" VPOS="1958" WIDTH="3564" HEIGHT="117" BASELINE="1044 2019 4604 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1044 2019 1040 2054 1070 2075 1075 2075 1079 2075 1083 2075 4599 2058 4604 2027 4599 1967 1044 1958 1044 2019"/>
+                        </Shape>
+                        <String CONTENT="deity of the supreme heaven. I have not found any prayers directed to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l8" HPOS="1049" VPOS="2088" WIDTH="3550" HEIGHT="96" BASELINE="1049 2149 4599 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 2149 1049 2184 4599 2184 4599 2149 4599 2088 1049 2088 1049 2149"/>
+                        </Shape>
+                        <String CONTENT="other deities of the lower heaven. I recorded a number of such prayers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l9" HPOS="1044" VPOS="2201" WIDTH="2168" HEIGHT="117" BASELINE="1049 2262 3212 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 2262 1044 2301 1062 2314 1066 2314 1070 2314 1075 2314 2076 2296 2124 2318 2128 2318 2132 2318 3208 2296 3212 2270 3208 2210 1049 2201 1049 2262"/>
+                        </Shape>
+                        <String CONTENT="directed to the Sun. They are as follows: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l10" HPOS="1369" VPOS="2400" WIDTH="2610" HEIGHT="96" BASELINE="1369 2461 3979 2461" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2461 1369 2496 3979 2496 3979 2461 3979 2400 1369 2400 1369 2461"/>
+                        </Shape>
+                        <String CONTENT="Aʟk˙!x˙iʟōˊʟsux Tāatauˊ! (“Look on us where we are going, Father!”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l11" HPOS="1361" VPOS="2517" WIDTH="2167" HEIGHT="100" BASELINE="1365 2582 3528 2574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2582 1365 2617 3524 2617 3528 2574 3515 2517 1361 2522 1365 2582"/>
+                        </Shape>
+                        <String CONTENT="Tāatauˊ! aʟk˙altx˙omdōˊʟx! (“Take care of us, Father!”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l12" HPOS="1369" VPOS="2634" WIDTH="3057" HEIGHT="100" BASELINE="1374 2699 4426 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 2699 1374 2734 4421 2725 4426 2691 4413 2634 1369 2639 1374 2699"/>
+                        </Shape>
+                        <String CONTENT="Tāatauˊ! ʟk˙altxumtōˊʟx ala mᴇntaʟtʼaˊts! Tāatauˊ aʟēpʼalōsaʟtōʟx! (“Father!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l13" HPOS="1287" VPOS="2738" WIDTH="1608" HEIGHT="91" BASELINE="1287 2795 2895 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 2795 1287 2825 2891 2829 2895 2795 2895 2738 1287 2738 1287 2795"/>
+                        </Shape>
+                        <String CONTENT="take care of our road! Take care of us!”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l14" HPOS="1244" VPOS="2942" WIDTH="2003" HEIGHT="139" BASELINE="1248 3029 3247 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2985 1248 3029 1248 3059 1838 3081 1842 3081 1846 3081 1851 3081 1851 3076 1872 3059 2124 3076 2128 3076 2332 3055 2536 3076 2540 3076 2544 3076 2549 3076 2583 3055 3004 3076 3008 3076 3013 3076 3017 3076 3043 3059 3065 3076 3069 3076 3073 3076 3078 3076 3242 3050 3247 3020 3238 2964 2263 2942 2258 2942 2254 2942 2193 2964 1287 2946 1283 2946 1278 2946 1274 2946 1248 2959 1244 2985"/>
+                        </Shape>
+                        <String CONTENT="After a long-continued rain, they pray: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l15" HPOS="1369" VPOS="3094" WIDTH="3078" HEIGHT="99" BASELINE="1374 3163 4447 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 3163 1374 3193 4443 3189 4447 3154 4434 3094 1369 3098 1374 3163"/>
+                        </Shape>
+                        <String CONTENT="Tspōsᴇˊmx Tāatauˊ! kōʟʼiêˊlxustimōˊtx, Tāatauˊ! (“Wipe your face, Father! that it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l16" HPOS="1283" VPOS="3193" WIDTH="828" HEIGHT="100" BASELINE="1287 3254 2111 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3254 1283 3284 2102 3293 2111 3263 2106 3198 1287 3193 1287 3254"/>
+                        </Shape>
+                        <String CONTENT="may be fair weather.”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l17" HPOS="1248" VPOS="3427" WIDTH="1704" HEIGHT="117" BASELINE="1252 3492 2952 3483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3492 1252 3518 1998 3544 2002 3544 2145 3518 2718 3540 2722 3540 2952 3509 2952 3483 2943 3427 1248 3427 1252 3492"/>
+                        </Shape>
+                        <String CONTENT="The mountain-goat hunter prays: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l18" HPOS="1361" VPOS="3579" WIDTH="3082" HEIGHT="99" BASELINE="1361 3639 4443 3639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 3639 1361 3678 4443 3678 4443 3639 4443 3579 1361 3579 1361 3639"/>
+                        </Shape>
+                        <String CONTENT="Ōsqa yūstūtānx, Tāatauˊ, ta mᴇnmᴇˊntsnō, Smāyalōʟlauˊ! (“Let your children look"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l19" HPOS="1287" VPOS="3687" WIDTH="1088" HEIGHT="95" BASELINE="1287 3743 2375 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3743 1287 3782 2375 3782 2375 3743 2375 3687 1287 3687 1287 3743"/>
+                        </Shape>
+                        <String CONTENT="at me, Smayalōʟla, Father!”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l20" HPOS="1248" VPOS="3886" WIDTH="2003" HEIGHT="143" BASELINE="1252 3977 3251 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3977 1252 4008 1777 4029 1781 4029 3251 3995 3251 3964 3242 3908 2579 3886 2575 3886 2570 3886 2518 3908 1283 3895 1278 3895 1274 3895 1270 3895 1248 3908 1252 3977"/>
+                        </Shape>
+                        <String CONTENT="A person pursued by misfortune prays: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l21" HPOS="1356" VPOS="4038" WIDTH="3078" HEIGHT="104" BASELINE="1361 4108 4434 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4417 4038 1356 4047 1361 4108 1361 4142 4430 4129 4434 4094 4421 4042 4417 4038"/>
+                        </Shape>
+                        <String CONTENT="Nuqlamēk˙îˊmtsx Tāatauˊ! anuqomak˙maˊtō ti q!ayanᴇmtnᴇmtʼaiˊx˙. (“Make me"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l22" HPOS="1278" VPOS="4142" WIDTH="2185" HEIGHT="104" BASELINE="1283 4212 3463 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 4212 1283 4246 3459 4233 3463 4199 3450 4142 1278 4151 1283 4212"/>
+                        </Shape>
+                        <String CONTENT="happy, Father! You have given me too much misfortune.”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l23" HPOS="1248" VPOS="4372" WIDTH="1166" HEIGHT="117" BASELINE="1252 4437 2414 4428" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4437 1252 4463 1664 4489 1669 4489 2414 4454 2414 4428 2401 4372 1248 4376 1252 4437"/>
+                        </Shape>
+                        <String CONTENT="A sick person prays: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l24" HPOS="1369" VPOS="4498" WIDTH="3065" HEIGHT="95" BASELINE="1374 4563 4434 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4417 4498 1374 4498 1374 4563 1369 4589 4426 4593 4434 4567 4430 4524 4417 4498"/>
+                        </Shape>
+                        <String CONTENT="Nuqlamēk˙îˊmtsx Tāatauˊ! sk˙a sasq!oalostōˊmx Tāatauˊ! (“Let my life be long,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l25" HPOS="1287" VPOS="4602" WIDTH="386" HEIGHT="99" BASELINE="1287 4662 1673 4662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4662 1287 4701 1673 4701 1673 4662 1673 4602 1287 4602 1287 4662"/>
+                        </Shape>
+                        <String CONTENT="Father!”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l26" HPOS="1248" VPOS="4801" WIDTH="3338" HEIGHT="134" BASELINE="1252 4875 4586 4862" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4875 1252 4935 1447 4905 2254 4931 2258 4931 2432 4901 2947 4922 2952 4922 2956 4922 2960 4922 2995 4901 3381 4918 3385 4918 3763 4896 3862 4922 3867 4922 3871 4922 4582 4901 4586 4862 4578 4801 1248 4801 1252 4875"/>
+                        </Shape>
+                        <String CONTENT="The successful hunter, or the woman who has found a plentiful supply"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l27" HPOS="1044" VPOS="4914" WIDTH="967" HEIGHT="134" BASELINE="1049 4992 2011 4983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1044 4979 1049 4992 1049 5026 1517 5048 1521 5048 2007 5018 2011 4983 2002 4931 1122 4914 1118 4914 1114 4914 1070 4927 1044 4979"/>
+                        </Shape>
+                        <String CONTENT="of berries, prays: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l28" HPOS="1365" VPOS="5057" WIDTH="3078" HEIGHT="99" BASELINE="1369 5122 4443 5113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5122 1369 5156 4439 5148 4443 5113 4430 5057 1365 5061 1369 5122"/>
+                        </Shape>
+                        <String CONTENT="Nōnōqalamēˊk˙tuts ti mānʟtʼaix˙ sk˙a nōqlamēk˙îmts sk˙a pōʟtus anoaiˊk˙mētsʼats"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l29" HPOS="1287" VPOS="5165" WIDTH="3143" HEIGHT="95" BASELINE="1287 5221 4430 5221" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 5221 1287 5260 4430 5260 4430 5221 4430 5165 1287 5165 1287 5221"/>
+                        </Shape>
+                        <String CONTENT="sk˙êtsk˙îs ti sq!aitstʼaix˙. (“Father! You make me happy. You give me what I desire."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l30" HPOS="1291" VPOS="5260" WIDTH="1180" HEIGHT="100" BASELINE="1291 5321 2471 5321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5321 1291 5360 2471 5360 2471 5321 2471 5260 1291 5260 1291 5321"/>
+                        </Shape>
+                        <String CONTENT="Thus I find what I wished for.”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l31" HPOS="1239" VPOS="5464" WIDTH="3356" HEIGHT="130" BASELINE="1244 5564 4595 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4578 5507 4534 5490 4508 5477 4421 5464 4417 5464 4413 5464 4408 5464 4378 5490 4179 5490 4131 5464 4127 5464 4122 5464 4118 5464 4070 5490 3828 5490 3758 5464 3754 5464 3750 5464 3745 5464 3650 5490 3377 5468 3372 5468 3264 5490 3208 5468 3203 5468 3199 5468 3195 5468 3190 5468 3160 5490 3056 5473 3052 5473 2908 5494 2843 5473 2839 5473 2835 5473 2236 5494 2115 5473 2111 5473 2106 5473 2102 5473 2063 5499 1981 5477 1976 5477 1972 5477 1716 5499 1486 5477 1482 5477 1478 5477 1473 5477 1439 5499 1265 5477 1261 5477 1257 5477 1252 5477 1252 5481 1239 5490 1244 5564 1244 5594 4591 5577 4595 5546 4586 5512 4578 5507"/>
+                        </Shape>
+                        <String CONTENT="The Bella Coola also make offerings to the Sun. Hunters throw four"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l32" HPOS="1036" VPOS="5616" WIDTH="3559" HEIGHT="99" BASELINE="1040 5681 4595 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 5681 1040 5715 4591 5707 4595 5672 4582 5616 1036 5620 1040 5681"/>
+                        </Shape>
+                        <String CONTENT="small slices of seal-meat, of mountain-goat tallow, etc., into the fire as an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l33" HPOS="1040" VPOS="5720" WIDTH="3551" HEIGHT="117" BASELINE="1044 5802 4591 5793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1044 5802 1044 5837 4586 5828 4591 5793 4582 5737 1131 5720 1127 5720 1122 5720 1040 5741 1044 5802"/>
+                        </Shape>
+                        <String CONTENT="offering to the Sun, in order to obtain success in hunting. Sick people burn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l34" HPOS="1036" VPOS="5837" WIDTH="3550" HEIGHT="134" BASELINE="1040 5928 4586 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 5928 1040 5971 4582 5949 4586 5915 4578 5858 3403 5837 3398 5837 3251 5858 2267 5841 2263 5841 2258 5841 2180 5863 1218 5845 1213 5845 1036 5867 1040 5928"/>
+                        </Shape>
+                        <String CONTENT="parts of their clothing, which they decorate with red cedar-bark, as an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l35" HPOS="1044" VPOS="5962" WIDTH="1179" HEIGHT="139" BASELINE="1049 6049 2223 6040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 6049 1049 6075 1395 6101 1400 6101 1404 6101 1408 6101 1408 6097 1430 6079 2184 6092 2189 6092 2193 6092 2197 6092 2223 6071 2223 6040 2215 5980 1127 5962 1122 5962 1118 5962 1044 5984 1049 6049"/>
+                        </Shape>
+                        <String CONTENT="offering to regain health."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l36" HPOS="1235" VPOS="6153" WIDTH="3369" HEIGHT="130" BASELINE="1239 6257 4604 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 6257 1239 6283 4599 6266 4604 6240 4595 6179 4352 6153 4348 6153 4127 6175 4070 6153 4066 6153 4062 6153 3897 6175 3849 6153 3845 6153 3841 6153 3836 6153 3745 6179 2947 6157 2943 6157 2809 6183 2739 6162 2735 6162 2731 6162 2440 6183 2375 6162 2371 6162 2367 6162 2362 6162 2310 6183 2206 6162 2202 6162 2072 6188 1989 6166 1985 6166 1981 6166 1447 6188 1261 6166 1257 6166 1252 6166 1248 6166 1248 6170 1235 6179 1239 6257"/>
+                        </Shape>
+                        <String CONTENT="The second deity, who is called Aʟkʼuntāˊm, seems to be of equal im-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l37" HPOS="1036" VPOS="6287" WIDTH="3568" HEIGHT="130" BASELINE="1040 6378 4604 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 6378 1040 6417 4599 6387 4604 6361 4595 6300 1955 6287 1950 6287 1838 6309 1218 6292 1213 6292 1036 6313 1040 6378"/>
+                        </Shape>
+                        <String CONTENT="portance. Sᴇnx and Aʟkʼuntāˊm stay in the rear of the House of Myths."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l38" HPOS="1040" VPOS="6396" WIDTH="3559" HEIGHT="138" BASELINE="1044 6495 4599 6478" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1044 6495 1044 6534 4595 6517 4599 6478 4591 6417 3741 6396 3736 6396 3732 6396 3728 6396 3693 6417 2861 6400 2856 6400 2852 6400 2809 6422 1950 6404 1946 6404 1942 6404 1937 6404 1911 6430 1040 6430 1044 6495"/>
+                        </Shape>
+                        <String CONTENT="Near the fire stays Snūʟkʼulx˙āˊls. He is an old man who formerly ruled over"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

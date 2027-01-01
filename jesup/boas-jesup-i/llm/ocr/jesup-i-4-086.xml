@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-086.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-086.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-086" HPOS="1269" VPOS="1486" WIDTH="3558" HEIGHT="5243"><TextLine ID="mz_4-086_l1" HPOS="1282" VPOS="1486" WIDTH="3099" HEIGHT="126" BASELINE="1287 1551 4381 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4364 1538 4325 1490 1287 1486 1287 1551 1282 1577 1360 1607 1365 1607 1369 1607 1477 1586 2726 1607 2730 1607 2734 1607 2817 1586 2877 1612 2882 1612 2886 1612 4377 1586 4381 1560 4381 1495 4364 1490 4364 1538"/>
+                        </Shape>
+                        <String CONTENT="244 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l2" HPOS="1269" VPOS="1711" WIDTH="3558" HEIGHT="121" BASELINE="1274 1802 4827 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4780 1741 4736 1737 4693 1733 4671 1728 3051 1711 3046 1711 3042 1711 2981 1733 1313 1715 1308 1715 1304 1715 1300 1715 1269 1728 1274 1802 1274 1832 4823 1824 4827 1793 4819 1741 4780 1741"/>
+                        </Shape>
+                        <String CONTENT="to buckskin strings fastened to the quiver. Some quivers had small pouches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l3" HPOS="1274" VPOS="1824" WIDTH="3553" HEIGHT="143" BASELINE="1278 1919 4827 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 1919 1278 1954 4784 1967 4788 1967 4793 1967 4797 1967 4827 1945 4827 1910 4823 1850 4723 1824 4719 1824 4715 1824 4710 1824 4663 1845 4442 1824 4437 1824 4433 1824 4429 1824 4398 1850 4199 1850 4065 1824 4060 1824 4056 1824 4052 1824 4021 1850 3727 1850 3679 1824 3675 1824 3670 1824 3666 1824 3601 1845 3549 1824 3545 1824 3540 1824 3371 1845 3289 1824 3285 1824 3280 1824 3098 1845 3055 1824 3051 1824 3046 1824 3042 1824 3038 1824 2994 1850 2834 1828 2830 1828 2825 1828 2778 1850 2305 1828 2301 1828 2171 1850 2136 1828 2132 1828 2127 1828 1898 1828 1893 1828 1889 1828 1885 1828 1850 1850 1508 1828 1503 1828 1274 1854 1278 1919"/>
+                        </Shape>
+                        <String CONTENT="attached for holding fire-drill and tinder. Some had covers (Fig. 225) for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l4" HPOS="1278" VPOS="1954" WIDTH="1109" HEIGHT="121" BASELINE="1282 2036 2387 2023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1282 2036 1282 2075 2387 2054 2387 2023 2379 1967 1451 1954 1447 1954 1278 1975 1282 2036"/>
+                        </Shape>
+                        <String CONTENT="protection of the arrows."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l5" HPOS="1486" VPOS="2058" WIDTH="945" HEIGHT="121" BASELINE="1490 2149 2431 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1490 2149 1490 2179 2426 2171 2431 2140 2426 2084 2405 2062 2405 2058 2400 2058 2396 2058 2392 2058 2387 2058 2383 2058 2344 2080 1486 2080 1490 2149"/>
+                        </Shape>
+                        <String CONTENT="The first guns used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l6" HPOS="1274" VPOS="2179" WIDTH="1157" HEIGHT="122" BASELINE="1278 2266 2431 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 2266 1278 2301 2426 2292 2431 2257 2422 2197 1291 2179 1287 2179 1282 2179 1278 2179 1278 2184 1274 2184 1278 2266"/>
+                        </Shape>
+                        <String CONTENT="by the Thompson Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l7" HPOS="1278" VPOS="2309" WIDTH="1144" HEIGHT="100" BASELINE="1282 2370 2422 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1282 2370 1278 2409 2418 2409 2422 2383 2418 2322 1282 2309 1282 2370"/>
+                        </Shape>
+                        <String CONTENT="were flintlock muskets,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l8" HPOS="1278" VPOS="2413" WIDTH="1153" HEIGHT="113" BASELINE="1282 2496 2431 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1282 2496 1282 2526 2431 2517 2431 2487 2422 2431 1356 2413 1352 2413 1347 2413 1278 2435 1282 2496"/>
+                        </Shape>
+                        <String CONTENT="which were soon adopted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l9" HPOS="1274" VPOS="2530" WIDTH="1148" HEIGHT="117" BASELINE="1278 2617 2422 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 2617 1278 2647 2418 2639 2422 2608 2413 2548 1291 2530 1287 2530 1282 2530 1278 2530 1278 2535 1274 2535 1278 2617"/>
+                        </Shape>
+                        <String CONTENT="in warfare and in hunting."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l10" HPOS="1278" VPOS="2647" WIDTH="1148" HEIGHT="113" BASELINE="1282 2734 2426 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1282 2734 1282 2760 2426 2747 2426 2721 2418 2652 1295 2647 1291 2647 1287 2647 1282 2647 1282 2652 1278 2652 1282 2734"/>
+                        </Shape>
+                        <String CONTENT="Some of the old men still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l11" HPOS="1278" VPOS="2786" WIDTH="1144" HEIGHT="95" BASELINE="1278 2847 2422 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 2847 1278 2881 2422 2881 2422 2847 2422 2786 1278 2786 1278 2847"/>
+                        </Shape>
+                        <String CONTENT="use them, but repeating-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l12" HPOS="1274" VPOS="2873" WIDTH="1152" HEIGHT="117" BASELINE="1278 2964 2426 2955" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 2964 1278 2990 2422 2981 2426 2955 2418 2899 2188 2873 2184 2873 2179 2873 2175 2873 2175 2877 2153 2899 1958 2899 1893 2873 1889 2873 1885 2873 1880 2873 1876 2873 1833 2899 1330 2877 1326 2877 1321 2877 1274 2899 1278 2964"/>
+                        </Shape>
+                        <String CONTENT="rifles of the latest Win-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l13" HPOS="1274" VPOS="2998" WIDTH="1157" HEIGHT="126" BASELINE="1278 3081 2431 3068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 3081 1278 3107 2041 3124 2045 3124 2049 3124 2054 3124 2054 3120 2075 3102 2400 3120 2405 3120 2409 3120 2413 3120 2413 3115 2431 3094 2431 3068 2422 3011 1330 2998 1326 2998 1321 2998 1274 3016 1278 3081"/>
+                        </Shape>
+                        <String CONTENT="chester and Colt models"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l14" HPOS="1278" VPOS="3133" WIDTH="1140" HEIGHT="95" BASELINE="1282 3198 2418 3189" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1282 3198 1282 3228 2413 3219 2418 3189 2405 3133 1278 3137 1282 3198"/>
+                        </Shape>
+                        <String CONTENT="are now generally used."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l15" HPOS="1291" VPOS="3237" WIDTH="1135" HEIGHT="103" BASELINE="1291 3306 2426 3306" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3306 1291 3340 2426 3340 2426 3306 2426 3250 1291 3237 1291 3306"/>
+                        </Shape>
+                        <String CONTENT="They used wooden pow-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l16" HPOS="1274" VPOS="3345" WIDTH="1148" HEIGHT="112" BASELINE="1278 3427 2422 3418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 3427 1278 3457 2422 3449 2422 3418 2413 3362 1313 3345 1308 3345 1304 3345 1300 3345 1274 3358 1278 3427"/>
+                        </Shape>
+                        <String CONTENT="der-horns decorated with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l17" HPOS="1274" VPOS="3466" WIDTH="1144" HEIGHT="113" BASELINE="1278 3548 2418 3535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 3548 1278 3579 2413 3566 2418 3535 2409 3470 1291 3466 1287 3466 1282 3466 1278 3466 1278 3470 1274 3470 1278 3548"/>
+                        </Shape>
+                        <String CONTENT="feathers, and suspended"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l18" HPOS="1278" VPOS="3566" WIDTH="1140" HEIGHT="147" BASELINE="1282 3665 2418 3648" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1282 3665 1282 3696 1742 3691 1837 3713 1841 3713 1846 3713 1980 3687 2374 3704 2379 3704 2383 3704 2387 3704 2418 3678 2418 3648 2409 3592 2253 3566 2249 3566 2123 3592 2080 3570 2075 3570 2071 3570 2067 3570 2062 3570 2032 3592 1876 3570 1872 3570 1867 3570 1755 3596 1586 3574 1581 3574 1577 3574 1573 3574 1542 3600 1300 3579 1295 3579 1291 3579 1287 3579 1287 3583 1282 3583 1278 3583 1282 3665"/>
+                        </Shape>
+                        <String CONTENT="from the right shoulder"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l19" HPOS="1278" VPOS="3709" WIDTH="3545" HEIGHT="104" BASELINE="1278 3778 4823 3778" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4788 3717 4745 3713 4741 3709 1278 3709 1278 3778 1278 3813 4823 3813 4823 3778 4823 3722 4788 3717"/>
+                        </Shape>
+                        <String CONTENT="by a buckskin strap (Fig. 226). The powder-horn was worn under the left arm,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l20" HPOS="1282" VPOS="3808" WIDTH="2501" HEIGHT="130" BASELINE="1282 3895 3783 3895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1282 3895 1282 3938 3783 3938 3783 3895 3783 3830 3705 3808 3701 3808 3696 3808 3584 3830 3553 3808 3549 3808 3545 3808 3540 3808 3536 3808 3488 3830 3142 3808 3137 3808 3025 3830 2973 3808 2968 3808 2964 3808 2960 3808 2955 3808 2916 3834 2600 3834 2548 3808 2543 3808 2539 3808 2535 3808 2530 3808 2509 3830 2461 3808 2457 3808 2452 3808 2448 3808 2444 3808 2413 3834 2231 3834 2041 3808 2036 3808 2032 3808 1980 3834 1642 3834 1594 3808 1590 3808 1586 3808 1581 3808 1516 3830 1373 3808 1369 3808 1365 3808 1282 3830 1282 3895"/>
+                        </Shape>
+                        <String CONTENT="while the ammunition-pouch hung on the right-hand side."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l21" HPOS="3280" VPOS="3947" WIDTH="1547" HEIGHT="100" BASELINE="3280 4008 4827 4008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3280 4008 3280 4047 4827 4038 4827 4008 4827 3947 3280 3947 3280 4008"/>
+                        </Shape>
+                        <String CONTENT="Deer were generally hunted with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l22" HPOS="3068" VPOS="4038" WIDTH="1746" HEIGHT="139" BASELINE="3072 4121 4814 4129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3072 4121 3068 4155 3094 4173 3098 4173 3103 4173 3107 4173 3272 4151 3354 4173 3358 4173 3363 4173 3523 4151 3627 4173 3631 4177 3887 4177 3887 4173 3891 4173 3896 4173 3896 4168 3917 4151 4806 4168 4814 4129 4810 4064 4455 4042 4450 4042 4333 4064 4281 4042 4277 4042 4273 4042 4156 4064 4030 4042 4026 4042 4021 4042 4017 4042 4017 4047 3995 4064 3540 4064 3519 4042 3519 4038 3514 4038 3510 4038 3506 4038 3501 4038 3454 4064 3150 4064 3129 4042 3129 4038 3124 4038 3120 4038 3116 4038 3111 4038 3072 4055 3072 4121"/>
+                        </Shape>
+                        <String CONTENT="bow and arrows. The hunting-dog"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l23" HPOS="3072" VPOS="4160" WIDTH="1751" HEIGHT="117" BASELINE="3077 4246 4823 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 4246 3077 4277 4823 4264 4823 4233 4810 4160 3072 4186 3077 4246"/>
+                        </Shape>
+                        <String CONTENT="was of great assistance in the pursuit of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l24" HPOS="3077" VPOS="4268" WIDTH="1742" HEIGHT="126" BASELINE="3081 4363 4819 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3081 4363 3081 4394 4814 4385 4819 4350 4810 4294 4338 4268 4333 4268 4329 4268 4325 4268 4325 4272 4303 4290 4095 4272 4091 4272 3900 4294 3826 4272 3822 4272 3818 4272 3705 4294 3657 4272 3653 4272 3649 4272 3644 4272 3549 4298 3124 4277 3120 4277 3116 4277 3111 4277 3077 4294 3081 4363"/>
+                        </Shape>
+                        <String CONTENT="the deer. The dogs of the Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l25" HPOS="3077" VPOS="4394" WIDTH="1742" HEIGHT="117" BASELINE="3081 4476 4819 4467" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3081 4476 3081 4511 4814 4502 4819 4467 4810 4411 3094 4394 3090 4394 3085 4394 3081 4394 3081 4398 3077 4398 3081 4476"/>
+                        </Shape>
+                        <String CONTENT="Indians resembled in appearance the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l26" HPOS="3077" VPOS="4532" WIDTH="1746" HEIGHT="113" BASELINE="3077 4593 4823 4593" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 4593 3077 4619 3181 4645 3185 4645 3419 4623 3792 4645 3796 4645 3930 4623 4485 4645 4489 4645 4823 4619 4823 4593 4823 4532 3077 4532 3077 4593"/>
+                        </Shape>
+                        <String CONTENT="coyote. Through interbreeding with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l27" HPOS="3072" VPOS="4628" WIDTH="1747" HEIGHT="121" BASELINE="3077 4714 4819 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 4714 3077 4749 4814 4736 4819 4701 4810 4641 3124 4628 3120 4628 3116 4628 3072 4645 3077 4714"/>
+                        </Shape>
+                        <String CONTENT="the dogs introduced by the whites, they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l28" HPOS="3077" VPOS="4736" WIDTH="1750" HEIGHT="121" BASELINE="3081 4827 4827 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3081 4827 3081 4857 4823 4844 4827 4814 4819 4758 4407 4736 4403 4736 3077 4762 3081 4827"/>
+                        </Shape>
+                        <String CONTENT="have become totally extinct. The nu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l29" HPOS="3072" VPOS="4875" WIDTH="1751" HEIGHT="121" BASELINE="3077 4944 4823 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 4944 3077 4974 3649 4996 3653 4996 3657 4996 3662 4996 3705 4970 3978 4992 3982 4992 3987 4992 4034 4970 4819 4970 4823 4931 4810 4875 3072 4883 3077 4944"/>
+                        </Shape>
+                        <String CONTENT="merous dogs found among the tribe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l30" HPOS="3072" VPOS="4974" WIDTH="1755" HEIGHT="122" BASELINE="3077 5061 4827 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 5061 3077 5096 4823 5087 4827 5052 4819 4996 4026 4974 4021 4974 3896 4996 3337 4979 3332 4979 3072 5000 3077 5061"/>
+                        </Shape>
+                        <String CONTENT="nowadays are mongrel hounds and curs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l31" HPOS="3081" VPOS="5113" WIDTH="927" HEIGHT="95" BASELINE="3081 5174 4008 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3081 5174 3081 5204 4004 5208 4008 5174 4008 5113 3081 5113 3081 5174"/>
+                        </Shape>
+                        <String CONTENT="of every description."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l32" HPOS="3285" VPOS="5204" WIDTH="1542" HEIGHT="134" BASELINE="3289 5291 4827 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3289 5291 3289 5317 3978 5338 3982 5338 3987 5338 4060 5317 4654 5334 4658 5334 4827 5308 4827 5282 4819 5226 4416 5204 4411 5204 3285 5226 3289 5291"/>
+                        </Shape>
+                        <String CONTENT="The native dogs were rather poor"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l33" HPOS="3077" VPOS="5321" WIDTH="1746" HEIGHT="134" BASELINE="3081 5408 4823 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3081 5408 3081 5434 3588 5455 3592 5455 3597 5455 3601 5455 3601 5451 3623 5434 3826 5434 3922 5455 3926 5455 3930 5455 4099 5429 4411 5451 4416 5451 4819 5425 4823 5399 4814 5343 4047 5321 4043 5321 3926 5343 3285 5325 3280 5325 3077 5347 3081 5408"/>
+                        </Shape>
+                        <String CONTENT="watch-dogs, but good hunters. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l34" HPOS="3072" VPOS="5442" WIDTH="1751" HEIGHT="117" BASELINE="3077 5529 4823 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 5529 3077 5559 4819 5546 4823 5516 4814 5442 3090 5442 3085 5442 3081 5442 3077 5442 3077 5447 3072 5447 3077 5529"/>
+                        </Shape>
+                        <String CONTENT="best ones for deer-hunting were valued"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l35" HPOS="3072" VPOS="5559" WIDTH="1747" HEIGHT="135" BASELINE="3077 5646 4819 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 5646 3077 5672 3380 5694 3384 5694 3389 5694 3393 5694 3393 5689 3415 5672 3744 5689 3748 5689 3904 5668 3965 5689 3969 5689 3974 5689 4151 5668 4225 5689 4229 5689 4234 5689 4238 5689 4286 5668 4550 5685 4554 5685 4814 5659 4819 5633 4810 5572 3090 5559 3085 5559 3081 5559 3077 5559 3077 5564 3072 5564 3077 5646"/>
+                        </Shape>
+                        <String CONTENT="highly, and were taken great care of."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l36" HPOS="3081" VPOS="5694" WIDTH="1746" HEIGHT="99" BASELINE="3081 5754 4827 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3081 5754 3081 5793 4827 5793 4827 5754 4827 5694 3081 5694 3081 5754"/>
+                        </Shape>
+                        <String CONTENT="For several days before starting to hunt"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l37" HPOS="3072" VPOS="5793" WIDTH="1751" HEIGHT="113" BASELINE="3077 5876 4823 5863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 5876 3077 5906 4819 5893 4823 5863 4814 5798 3163 5793 3159 5793 3155 5793 3072 5815 3077 5876"/>
+                        </Shape>
+                        <String CONTENT="with them, they were tied up, and fed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l38" HPOS="3072" VPOS="5902" WIDTH="1751" HEIGHT="125" BASELINE="3077 5997 4823 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 5997 3077 6027 4819 6010 4823 5980 4814 5919 3943 5902 3939 5902 3072 5932 3077 5997"/>
+                        </Shape>
+                        <String CONTENT="sparingly on good food. Some Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l39" HPOS="3077" VPOS="6036" WIDTH="1746" HEIGHT="104" BASELINE="3081 6105 4823 6092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3081 6105 3081 6140 4819 6127 4823 6092 4810 6036 3077 6045 3081 6105"/>
+                        </Shape>
+                        <String CONTENT="went so far as to purge them with medi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l40" HPOS="3077" VPOS="6153" WIDTH="1226" HEIGHT="100" BASELINE="3081 6214 4303 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3081 6214 3077 6244 4294 6253 4303 6222 4299 6162 3081 6153 3081 6214"/>
+                        </Shape>
+                        <String CONTENT="cine, and sweat-bathe them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l41" HPOS="3285" VPOS="6244" WIDTH="1538" HEIGHT="130" BASELINE="3289 6339 4823 6326" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3289 6339 3289 6374 4819 6361 4823 6326 4814 6266 4320 6244 4316 6244 4312 6244 4307 6244 4307 6248 4303 6248 4290 6266 4091 6248 4086 6248 3285 6270 3289 6339"/>
+                        </Shape>
+                        <String CONTENT="The hunter started out before day-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l42" HPOS="3072" VPOS="6357" WIDTH="1751" HEIGHT="134" BASELINE="3077 6461 4823 6443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 6461 3077 6491 4819 6474 4823 6443 4814 6383 4632 6357 4628 6357 4624 6357 4563 6378 4528 6357 4524 6357 4520 6357 4515 6357 4511 6357 4507 6357 4507 6361 4485 6378 4251 6361 4247 6361 4117 6383 4052 6361 4047 6361 4043 6361 3909 6387 3571 6365 3566 6365 3562 6365 3558 6365 3558 6370 3540 6383 3519 6365 3514 6365 3510 6365 3506 6365 3363 6391 3098 6370 3094 6370 3090 6370 3085 6370 3085 6374 3081 6374 3072 6378 3077 6461"/>
+                        </Shape>
+                        <String CONTENT="break with his dog or dogs in hand. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l43" HPOS="3081" VPOS="6482" WIDTH="1729" HEIGHT="139" BASELINE="3081 6573 4810 6573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3081 6573 3081 6604 3098 6621 3103 6621 3107 6621 3111 6621 3441 6599 3649 6621 3653 6621 3657 6621 3662 6621 3696 6599 3978 6599 4026 6621 4030 6621 4034 6621 4039 6621 4104 6599 4567 6599 4632 6621 4637 6621 4641 6621 4645 6621 4650 6621 4684 6599 4771 6621 4775 6621 4780 6621 4784 6621 4788 6621 4810 6599 4810 6573 4810 6508 4728 6482 4723 6482 4602 6482 4598 6482 4593 6482 4589 6482 4589 6487 4563 6508 4294 6482 4290 6482 4286 6482 4281 6482 4281 6487 4255 6513 4108 6513 3995 6482 3991 6482 3987 6482 3982 6482 3978 6482 3948 6508 3865 6482 3861 6482 3857 6482 3852 6482 3796 6508 3753 6482 3748 6482 3744 6482 3740 6482 3735 6482 3731 6482 3731 6487 3705 6513 3428 6513 3367 6482 3363 6482 3358 6482 3354 6482 3302 6508 3220 6482 3215 6482 3211 6482 3081 6508 3081 6573"/>
+                        </Shape>
+                        <String CONTENT="animals were held by a halter (Fig."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-086_l44" HPOS="3081" VPOS="6599" WIDTH="1738" HEIGHT="130" BASELINE="3085 6690 4819 6677" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3085 6690 3085 6729 4819 6716 4819 6677 4810 6617 3809 6599 3805 6599 3081 6625 3085 6690"/>
+                        </Shape>
+                        <String CONTENT="227) with a toggle, which prevented the"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

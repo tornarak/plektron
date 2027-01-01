@@ -1,0 +1,158 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "18"
+    },
+    "1": {
+      "text": "BOAS, FACIAL PAINTINGS OF THE INDIANS"
+    },
+    "2": {
+      "text": "perforated at its base. Very often a human face is shown at the base of the fin."
+    },
+    "3": {
+      "text": "The Indians maintain that this face is characteristic of the sea-monster; but"
+    },
+    "4": {
+      "text": "it must be borne in mind that in all the representations of animals we find a"
+    },
+    "5": {
+      "text": "tendency to indicate joints by means of eyes, which often develop into faces,"
+    },
+    "6": {
+      "text": "and that fins and tails are always shown as connected to the body by means"
+    },
+    "7": {
+      "text": "of joints. Fig. 8 is the long proboscis of the mosquito. In Fig. 9 the"
+    },
+    "8": {
+      "text": "beak of the hawk is shown, characterized by the returning point of the"
+    },
+    "9": {
+      "text": "beak;¹ the red line under the beak represents the tongue of the bird. In"
+    },
+    "10": {
+      "text": "Fig. 10 we see the large toothless mouth of the frog. Sometimes the lips"
+    },
+    "11": {
+      "text": "are reddened as a symbol of the frog, also symbolizing its toothless mouth."
+    },
+    "12": {
+      "text": "It is interesting to note that the last-named painting is utilized for a variety"
+    },
+    "13": {
+      "text": "of purposes. I mentioned before, in describing Fig. 1, Plate I, that this"
+    },
+    "14": {
+      "text": "painting represented copper, the symbol of wealth. This seems to be the"
+    },
+    "15": {
+      "text": "most frequent interpretation. In the present case it represents the frog, while"
+    },
+    "16": {
+      "text": "in other cases it seems to indicate the blood of the slave killed during the"
+    },
+    "17": {
+      "text": "celebration of the festival, and buried under a post of the house; but it"
+    },
+    "18": {
+      "text": "seems that in the last-named case the painting is not confined to the lips,"
+    },
+    "19": {
+      "text": "but extends slightly beyond their margins."
+    },
+    "20": {
+      "text": "In the following series of figures the feet of the animals are used as"
+    },
+    "21": {
+      "text": "symbols. In Figs. 11 and 12 we see the feet of the sea-lion. In Fig. 11"
+    },
+    "22": {
+      "text": "its tail is shown attached to the base of the foot, extending over the cheek,"
+    },
+    "23": {
+      "text": "under the right eye. Fig. 13 represents the tracks of the bear, and the"
+    },
+    "24": {
+      "text": "bear’s tail on the chin. In Fig. 14 we have the feet of the sea-monster"
+    },
+    "25": {
+      "text": "Tsʼān xōˊutsē; in Fig. 15, the feet of the wolf; and in Fig. 16, the talons",
+      "native": "Tsʼān xōˊutsē",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA | ā = a+U+0304 | ō = o+U+0304 | ē = e+U+0304",
+      "meaning": {
+        "Tsʼān xōˊutsē": "sea-monster"
+      },
+      "as_typed": "{Tsa_1a=n} {xo='utse=}; in Fig. 15, the feet of the wolf; and in Fig. 16, the talons",
+      "second": {
+        "9": {
+          "read": "Tsʼān xōˊutsē;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "of the eagle. The last named are also used in a variety of ways. Some-"
+    },
+    "27": {
+      "text": "times, instead of painting the cheeks with the eagle’s talons, the hair is put"
+    },
+    "28": {
+      "text": "up in a bunch on top of the head, tied with cedar-bark dyed red in a de-"
+    },
+    "29": {
+      "text": "coction of alder-bark, and an eagle’s talon protruding from the knot forward."
+    },
+    "30": {
+      "text": "A large square piece of an abelone shell is fastened to it in such a way"
+    },
+    "31": {
+      "text": "that the eagle’s talon appears to hold the shell. Still another method of"
+    },
+    "32": {
+      "text": "wearing the eagle’s talons is as follows: A head-ring is made of twisted"
+    },
+    "33": {
+      "text": "cedar-bark dyed red in a decoction of alder-bark, and the eagle’s talons are"
+    },
+    "34": {
+      "text": "tied to the sides of the ring in such a way that they extend from the sides"
+    },
+    "35": {
+      "text": "towards the middle on the forehead. This ornament is used by the chief of"
+    },
+    "36": {
+      "text": "the Yakᵘlāˊnas when celebrating the erection of a new house. On this occa-",
+      "native": "Yakᵘlāˊnas",
+      "resolved": "ᵘ = U+1D58 | ˊ = U+02CA | ā = a+U+0304",
+      "as_typed": "the {Yaku_2la='nas} when celebrating the erection of a new house. On this occa-",
+      "second": {
+        "12": {
+          "read": "Yakᵘlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "sion slaves are killed, and buried under the house-post. This ceremony is"
+    },
+    "38": {
+      "text": "symbolized by the red painting of the lips, and of the skin immediately sur-"
+    },
+    "39": {
+      "text": "rounding the lips. Women wear the symbol of the eagle in the form of"
+    },
+    "40": {
+      "text": "ear ornaments made of abelone shell, which are cut in the shape of eagle’s"
+    },
+    "41": {
+      "text": "talons. Fig. 1, Plate III, shows the hoofs of the mountain-goat."
+    },
+    "42": {
+      "text": "¹ See Bulletin of the American Museum of Natural History, 1897, p. 131."
+    }
+  }
+}

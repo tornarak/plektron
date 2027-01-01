@@ -1,0 +1,221 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "438"
+    },
+    "1": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature printed, not E"
+      },
+      "second": {
+        "25": {
+          "read": "ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "(Typha latifolia) sewed together as shown in Fig. 131 c, Part IV. The talus material covered"
+    },
+    "3": {
+      "text": "this to a depth of about two feet. The skull was south, the face east; the body, which was"
+    },
+    "4": {
+      "text": "that of an old woman, lay upon its back, with the legs closely flexed and projecting upward."
+    },
+    "5": {
+      "text": "There were no objects with the skeleton or in the tent."
+    },
+    "6": {
+      "text": "99/2613, 16/7044-16/7051. Grave 2 (also covered by about two feet of talus). — The skull was south,",
+      "second": {
+        "13": {
+          "read": "99/2613, 16/7044-16/7051.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "the face east, the body lying on its back with legs closely flexed and knees projecting upward."
+    },
+    "8": {
+      "text": "A broken nephrite celt, a rubbed stone, a fresh-water unio shell, 2 chipped pieces, 2 chipped"
+    },
+    "9": {
+      "text": "points, and a chip of glassy basalt, were found at the right side (see Fig. 351 c). The leg-"
+    },
+    "10": {
+      "text": "bones were much decomposed, and badly broken by the rocks."
+    },
+    "11": {
+      "text": "MOUTH OF NICOLA LAKE."
+    },
+    "12": {
+      "text": "16/6984. Surface find. — Skeletons of two children found near here were eighteen inches deep, massed",
+      "second": {
+        "4": {
+          "read": "16/6984.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "in a pocket of black soil, which extended down into the yellow subsoil about six inches. The"
+    },
+    "14": {
+      "text": "top of each grave, which was level with the surrounding surface, was covered with five or six"
+    },
+    "15": {
+      "text": "bowlders.",
+      "as_printed": {
+        "bowlders": "bowlders (w printed)"
+      },
+      "second": {
+        "44": {
+          "read": "bowlders.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "99/2611, 16/7041, 16/7054. Skeleton of a man found near the children mentioned above was known to",
+      "second": {
+        "13": {
+          "read": "99/2611, 16/7041, 16/7054.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "be that of a large person from Lytton, who was born at Cisco. He was murdered in the fifties,"
+    },
+    "18": {
+      "text": "and his family buried him. The body lay upon the back, with head to the west, the legs"
+    },
+    "19": {
+      "text": "closely flexed, and was covered with woven fabrics, some of which had evidently been secured"
+    },
+    "20": {
+      "text": "from the whites. A bundle of half-round wooden rods about three feet long, with a longitu-"
+    },
+    "21": {
+      "text": "dinal groove down the middle of the flat side, was found in the grave. The tibia and fibula"
+    },
+    "22": {
+      "text": "had been broken; and the latter had fully healed, while the former was still in the process of"
+    },
+    "23": {
+      "text": "healing. The tradition regarding this burial does not relate that the man was ever lame. The"
+    },
+    "24": {
+      "text": "fact that the grave is of recent date proves that this style of burial prevailed until the middle"
+    },
+    "25": {
+      "text": "of the century, and suggests that the children’s graves, being similar to and near his, may also"
+    },
+    "26": {
+      "text": "be recent. Graves of this type known to be very old have not been found by us in the"
+    },
+    "27": {
+      "text": "Thompson River region."
+    },
+    "28": {
+      "text": "HEAD OF NICOLA LAKE."
+    },
+    "29": {
+      "text": "16/7040. Surface find.",
+      "second": {
+        "18": {
+          "read": "16/7040.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "16/6986-16/6988. Found in excavating.",
+      "second": {
+        "22": {
+          "read": "16/6986-16/6988.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "99/2603. Grave 1 (a child) in the talus on the Indian reserve here. — The head was towards the east,",
+      "second": {
+        "4": {
+          "read": "99/2603.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "the face towards the north. The skeleton was covered with about four inches of earth and"
+    },
+    "33": {
+      "text": "eighteen inches of rock-slide material. It rested upon its right side, and a thin stratum of"
+    },
+    "34": {
+      "text": "yellow ochre was found in the earth near the head. This was probably the yellow paint from"
+    },
+    "35": {
+      "text": "the face or garments. Among the rocks near this grave a piece of a human occiput was found,"
+    },
+    "36": {
+      "text": "which bore knife-marks, as though the head had been cut off."
+    },
+    "37": {
+      "text": "99/2605, 16/6989-16/6999. Grave 2. — The bones, which were fully bleached, rested on the surface of the",
+      "second": {
+        "12": {
+          "read": "99/2605, 16/6989-16/6999.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "soil, and were covered to a depth of about two feet by the rock-slide material. The head was"
+    },
+    "39": {
+      "text": "east, face west, and the legs were closely flexed. A double-edged celt of nephrite nearly four-"
+    },
+    "40": {
+      "text": "teen inches in length was found lying diagonally across the chest, with its grooved edge south-"
+    },
+    "41": {
+      "text": "west, curved corners northwest, and most perfectly formed edge to the southwest. A bone"
+    },
+    "42": {
+      "text": "sap-scraper, beaver-teeth, two bone implements, and a piece of pointed wood, were found at the"
+    },
+    "43": {
+      "text": "top of the skull. Dentalium shells and an awl of bone or antler were found under the head."
+    },
+    "44": {
+      "text": "Baptiste, the Indian guide, believed this to be a girl’s head-scratcher. A knife of glassy"
+    },
+    "45": {
+      "text": "basalt was found under the left upper arm, and a wooden cylinder at the left elbow. The",
+      "as_printed": {
+        "cylinder": "y printed, not v"
+      },
+      "second": {
+        "69": {
+          "read": "cylinder",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "46": {
+      "text": "skeleton of a dog, also fully bleached, was found with the head west, and tail near the left"
+    },
+    "47": {
+      "text": "shoulder of the skeleton."
+    }
+  }
+}

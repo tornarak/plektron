@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-096.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-096.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-096" HPOS="1126" VPOS="1477" WIDTH="3602" HEIGHT="4269"><TextLine ID="mz_4-096_l1" HPOS="1191" VPOS="1477" WIDTH="3112" HEIGHT="126" BASELINE="1196 1547 4303 1555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4281 1482 1196 1477 1196 1547 1191 1573 1239 1599 1243 1599 1248 1599 2713 1581 2743 1603 2747 1603 2752 1603 2756 1603 4299 1581 4303 1555 4299 1495 4281 1482"/>
+                        </Shape>
+                        <String CONTENT="254 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l2" HPOS="1183" VPOS="1720" WIDTH="3545" HEIGHT="121" BASELINE="1183 1785 4728 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1785 1183 1819 2791 1819 3007 1841 3012 1841 4723 1819 4728 1793 4723 1728 1183 1720 1183 1785"/>
+                        </Shape>
+                        <String CONTENT="A few feet above the hook a stone sinker is fastened to the line. The whole"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l3" HPOS="1174" VPOS="1828" WIDTH="3541" HEIGHT="117" BASELINE="1178 1897 4715 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 1897 1174 1932 4706 1945 4715 1910 4710 1850 1178 1828 1178 1897"/>
+                        </Shape>
+                        <String CONTENT="line is coiled up in the hand, and thrown out into the stream as far as possible,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l4" HPOS="1174" VPOS="1949" WIDTH="2782" HEIGHT="122" BASELINE="1178 2014 3956 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 2014 1174 2049 1196 2067 1200 2067 1204 2067 1209 2067 1837 2049 1885 2071 1889 2071 1893 2071 3952 2058 3956 2032 3952 1967 1178 1949 1178 2014"/>
+                        </Shape>
+                        <String CONTENT="then gradually hauled in. The bait used is roe of salmon-trout."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l5" HPOS="1386" VPOS="2062" WIDTH="3337" HEIGHT="113" BASELINE="1386 2136 4723 2136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 2136 1386 2175 4719 2175 4723 2136 4719 2080 1386 2062 1386 2136"/>
+                        </Shape>
+                        <String CONTENT="Weirs and traps were also used for fishing. The former were built in shal-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l6" HPOS="1170" VPOS="2175" WIDTH="3549" HEIGHT="117" BASELINE="1170 2253 4719 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2253 1170 2292 4719 2292 4719 2253 4715 2175 1170 2184 1170 2253"/>
+                        </Shape>
+                        <String CONTENT="low rivers, and intended principally for catching salmon. They were made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l7" HPOS="1178" VPOS="2314" WIDTH="3532" HEIGHT="112" BASELINE="1178 2370 4710 2370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 2370 1178 2413 4706 2426 4710 2370 4710 2314 1178 2314 1178 2370"/>
+                        </Shape>
+                        <String CONTENT="small poles, sticks, and limbs of bushes, set close together in the water, standing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l8" HPOS="1161" VPOS="4103" WIDTH="3558" HEIGHT="122" BASELINE="1165 4194 4719 4181" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4671 4121 4628 4121 4585 4121 4541 4121 4498 4121 4489 4121 4455 4121 4411 4116 4368 4116 4325 4116 4281 4116 4238 4116 4195 4116 4182 4112 4169 4125 3835 4125 3714 4108 3675 4108 3631 4103 3523 4125 3350 4103 3345 4103 3341 4103 3276 4125 2591 4103 2587 4103 2582 4103 2578 4103 2543 4129 2244 4129 2093 4108 2088 4108 1521 4129 1490 4125 1464 4129 1421 4129 1378 4129 1334 4134 1291 4134 1248 4138 1204 4138 1161 4138 1165 4194 1165 4225 4715 4212 4719 4181 4710 4125 4676 4116 4671 4121"/>
+                        </Shape>
+                        <String CONTENT="upright, and stretching across the river like a fence. These were fastened to-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l9" HPOS="1165" VPOS="4220" WIDTH="3550" HEIGHT="135" BASELINE="1170 4307 4715 4298" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4307 1170 4355 4710 4333 4715 4298 4706 4242 2942 4220 2938 4220 2934 4220 2838 4242 1300 4225 1295 4225 1165 4246 1170 4307"/>
+                        </Shape>
+                        <String CONTENT="gether or to horizontal cross-poles, and the whole was supported and kept in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l10" HPOS="1170" VPOS="4337" WIDTH="3545" HEIGHT="135" BASELINE="1170 4420 4715 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4420 1170 4472 4715 4450 4715 4420 4715 4363 4173 4337 4169 4337 4039 4359 3978 4337 3974 4337 3969 4337 3761 4359 3579 4337 3575 4337 3458 4359 3341 4337 3337 4337 3332 4337 3241 4359 3150 4337 3146 4337 3142 4337 3137 4337 3064 4359 2999 4337 2994 4337 2990 4337 2986 4337 2981 4337 2951 4363 2634 4363 2496 4337 2491 4337 2487 4337 2483 4337 2452 4359 2335 4337 2331 4337 2214 4359 2097 4337 2093 4337 2088 4337 2041 4363 1798 4363 1733 4337 1729 4337 1724 4337 1720 4337 1664 4359 1581 4337 1577 4337 1573 4337 1464 4359 1334 4337 1330 4337 1170 4359 1170 4420"/>
+                        </Shape>
+                        <String CONTENT="position by large poles with braces set in the river (Fig. 235). The salmon"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l11" HPOS="1161" VPOS="4472" WIDTH="3545" HEIGHT="104" BASELINE="1165 4541 4706 4532" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 4541 1165 4576 4702 4571 4706 4532 4693 4472 1161 4476 1165 4541"/>
+                        </Shape>
+                        <String CONTENT="ascended to this obstruction, where they were stopped and speared by hundreds."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l12" HPOS="1178" VPOS="4571" WIDTH="3541" HEIGHT="117" BASELINE="1178 4658 4719 4658" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 4658 1178 4688 4719 4688 4719 4658 4719 4597 4416 4597 4368 4571 4364 4571 4359 4571 4355 4571 4307 4597 3887 4597 3818 4571 3813 4571 3809 4571 3805 4571 3757 4593 3653 4571 3649 4571 3644 4571 3579 4593 3506 4571 3501 4571 3497 4571 3493 4571 3432 4593 3237 4571 3233 4571 3107 4593 2942 4571 2938 4571 2934 4571 2873 4593 2791 4571 2786 4571 2782 4571 2582 4593 2509 4571 2504 4571 2500 4571 2335 4597 2149 4597 2119 4571 2114 4571 2110 4571 2106 4571 1863 4593 1178 4576 1178 4658"/>
+                        </Shape>
+                        <String CONTENT="The fish were raked out with gaff-hooks. These hooks have come into use"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l13" HPOS="1165" VPOS="4697" WIDTH="2947" HEIGHT="117" BASELINE="1170 4758 4112 4775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4758 1165 4792 1196 4814 1200 4814 1204 4814 1209 4814 4108 4805 4112 4775 4108 4714 1170 4697 1170 4758"/>
+                        </Shape>
+                        <String CONTENT="within the last twenty or thirty years. Spears were formerly used."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l14" HPOS="1373" VPOS="4797" WIDTH="3346" HEIGHT="125" BASELINE="1378 4883 4719 4896" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 4883 1373 4909 4710 4922 4719 4896 4719 4827 4680 4805 4676 4805 4671 4805 4667 4805 4663 4805 4567 4827 4164 4805 4160 4805 3926 4827 3857 4805 3852 4805 3848 4805 3844 4805 3753 4827 3523 4801 3519 4801 3514 4801 3436 4823 3337 4801 3332 4801 3328 4801 3233 4823 3068 4801 3064 4801 3059 4801 3012 4823 2981 4801 2977 4801 2973 4801 2968 4801 2964 4801 2960 4801 2929 4823 2877 4801 2873 4801 2869 4801 2864 4801 2769 4823 2600 4801 2595 4801 2496 4823 2405 4797 2400 4797 2396 4797 2392 4797 2344 4818 2296 4797 2292 4797 2288 4797 2179 4818 1378 4805 1378 4883"/>
+                        </Shape>
+                        <String CONTENT="Traps are of two kinds. One kind is made of split pieces of pine-wood,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l15" HPOS="1165" VPOS="4922" WIDTH="3550" HEIGHT="122" BASELINE="1165 5009 4715 5009" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5009 1165 5044 4715 5044 4715 5009 4715 4944 4645 4922 4641 4922 4637 4922 4632 4922 4576 4944 3761 4922 3757 4922 3753 4922 3748 4922 3714 4944 3666 4922 3662 4922 3657 4922 3536 4944 3467 4922 3462 4922 3458 4922 3246 4944 3090 4922 3085 4922 3081 4922 3012 4944 2908 4922 2903 4922 2899 4922 2838 4944 2717 4922 2713 4922 2595 4944 2431 4922 2426 4922 2422 4922 2348 4944 2279 4922 2275 4922 2270 4922 2266 4922 2175 4944 1984 4922 1980 4922 1976 4922 1932 4944 1824 4922 1820 4922 1815 4922 1750 4944 1677 4922 1672 4922 1668 4922 1664 4922 1659 4922 1629 4944 1434 4922 1430 4922 1165 4944 1165 5009"/>
+                        </Shape>
+                        <String CONTENT="sometimes in the form of a box, with the slats so placed that the fish can go in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l16" HPOS="1165" VPOS="5039" WIDTH="3550" HEIGHT="135" BASELINE="1170 5117 4715 5126" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5117 1165 5143 3402 5174 3406 5174 4710 5152 4715 5126 4710 5039 1170 5039 1170 5117"/>
+                        </Shape>
+                        <String CONTENT="but cannot get out again. The other kind is cylindrical, and composed of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l17" HPOS="1161" VPOS="5169" WIDTH="3554" HEIGHT="100" BASELINE="1165 5230 4715 5239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5230 1161 5260 4706 5269 4715 5239 4710 5178 1165 5169 1165 5230"/>
+                        </Shape>
+                        <String CONTENT="willow switches made into a basket. There are several varieties of these. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l18" HPOS="1161" VPOS="5273" WIDTH="3554" HEIGHT="117" BASELINE="1165 5356 4715 5347" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5356 1165 5390 4710 5386 4715 5347 4706 5291 1200 5273 1196 5273 1191 5273 1187 5273 1161 5286 1165 5356"/>
+                        </Shape>
+                        <String CONTENT="traps are used in the spring or fall for trout, and are set in streams near the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l19" HPOS="1165" VPOS="5412" WIDTH="3550" HEIGHT="95" BASELINE="1165 5473 4715 5473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5473 1165 5507 4715 5507 4715 5473 4715 5412 1165 5412 1165 5473"/>
+                        </Shape>
+                        <String CONTENT="outlets of lakes, the stream on each side of the trap being dammed up to allow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l20" HPOS="1126" VPOS="5503" WIDTH="3589" HEIGHT="130" BASELINE="1131 5590 4715 5581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5590 1131 5633 4715 5620 4715 5581 4706 5525 3007 5503 3003 5503 2882 5525 1386 5507 1382 5507 1126 5529 1131 5590"/>
+                        </Shape>
+                        <String CONTENT="no other passage for the fish. Weirs and traps were hardly ever used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-096_l21" HPOS="1170" VPOS="5637" WIDTH="871" HEIGHT="109" BASELINE="1170 5702 2041 5702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5702 1170 5746 2041 5746 2041 5702 2041 5642 1170 5637 1170 5702"/>
+                        </Shape>
+                        <String CONTENT="Lower Thompsons."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,356 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "51"
+    },
+    "2": {
+      "text": "a little farther to the north. When he saw the country from a distance, it"
+    },
+    "3": {
+      "text": "looked like fire. When he came near, he saw a house which was built"
+    },
+    "4": {
+      "text": "of copper. On the beach there was a canoe, which was also made of copper."
+    },
+    "5": {
+      "text": "The chief was sitting in front of the house, and invited him to come in."
+    },
+    "6": {
+      "text": "A carved post in the shape of a man was standing in front of the chief’s"
+    },
+    "7": {
+      "text": "house. It also was made of copper. Then Tōtosōˊnx offered to exchange",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "64": {
+          "read": "Tōtosōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Tōtosōˊnx": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "8": {
+      "text": "canoes with the chief. The chief took the abelone canoe, while Tōtosōˊnx",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "93": {
+          "read": "Tōtosōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "took the copper canoe. The chief also gave him a large box made of"
+    },
+    "10": {
+      "text": "copper, and he gave him his daughter ʟaˊliayōts in marriage. Besides this,",
+      "native": "ʟaˊliayōts",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | ō = o+U+0304",
+      "second": {
+        "57": {
+          "read": "ʟaˊliayōts in",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "he gave him olachen, which was to serve as food for his daughter. In the"
+    },
+    "12": {
+      "text": "copper box were all the whistles and other paraphernalia of the sisauˊk˙",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "94": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "ceremonial. He travelled on, and reached our country in the north. When"
+    },
+    "14": {
+      "text": "he arrived, the sun began to shine for the first time. He met a chief, to"
+    },
+    "15": {
+      "text": "whom he gave the sisauˊk˙ whistles. Wherever he met people, he presented",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "29": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "to them the whistles of this ceremonial. Thus he met the Haida, the Tsim-"
+    },
+    "17": {
+      "text": "shian, the Gitʼamāˊt, the Gitlōˊp, the Xaˊexaês, the Hēˊiltsuq.",
+      "native": "Gitʼamāˊt Gitlōˊp Xaˊexaês Hēˊiltsuq",
+      "resolved": "ā = a+U+0304 | ē = e+U+0304 | ō = o+U+0304 | ê = e+U+0302 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "47": {
+          "read": "Gitlōˊp,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Hēˊiltsuq.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "5": {
+          "read": "shian,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "25": {
+          "read": "Gitʼamāˊt,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "69": {
+          "read": "Xaˊexaês,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "He travelled on, and reached Waˊnuk (Rivers Inlet). There he threw the",
+      "native": "Waˊnuk",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Waˊnuk": "Rivers Inlet"
+      },
+      "second": {
+        "45": {
+          "read": "Waˊnuk",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "olachen into the water. They multiplied, and since that time there have been"
+    },
+    "20": {
+      "text": "many olachen in that river. He travelled on, and came to Nux˙īˊts, to",
+      "native": "Nux˙īˊts",
+      "resolved": "˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Nux˙īˊts": "x˙, not k˙"
+      },
+      "second": {
+        "88": {
+          "read": "Nux˙īˊts, to",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Sōˊmxōʟ, and to Tsʼīˊo, on the lake above Rivers Inlet. He gave the chiefs",
+      "native": "Sōˊmxōʟ Tsʼīˊo",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ī = i+U+0304",
+      "second": {
+        "5": {
+          "read": "Sōˊmxōʟ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "26": {
+          "read": "Tsʼīˊo,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "of these places the sisauˊk˙ whistles. He arrived at Asēˊîx, in Talioˊmx˙.",
+      "native": "sisauˊk˙ Asēˊîx Talioˊmx˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ē = e+U+0304 | î = i+U+0302",
+      "second": {
+        "32": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "Asēˊîx,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "Talioˊmx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Talioˊmx˙": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "23": {
+      "text": "Here he left whistles and olachen. He did the same at Qʼoaˊpx and",
+      "native": "Qʼoaˊpx",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "88": {
+          "read": "at Qʼoaˊpx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Nūˊikᵘ! in South Bentinck Arm. Then he travelled down the fiord to the",
+      "native": "Nūˊikᵘ!",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ᵘ = U+1D58",
+      "second": {
+        "5": {
+          "read": "Nūˊikᵘ! in",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Nūˊikᵘ": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "25": {
+      "text": "little island Qᴇˊnk˙îlst, at the mouth of South Bentinck Arm. Here he left",
+      "native": "Qᴇˊnk˙îlst",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9 | î = i+U+0302",
+      "as_printed": {
+        "Qᴇˊnk˙îlst": "stress after E, k˙, î"
+      },
+      "second": {
+        "25": {
+          "read": "Qᴇˊnk˙îlst,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "26": {
+          "read": "Qᴇˊnk˙îlst,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "the sisauˊk˙ whistles. Finally he came to Sᴇˊʟia, near the entrance to South",
+      "native": "sisauˊk˙ Sᴇˊʟia",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07 | ʟ = U+029F",
+      "second": {
+        "60": {
+          "read": "Sᴇˊʟia,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "Bentinck Arm. He liked this place very much, and was surprised not to"
+    },
+    "28": {
+      "text": "see any people. He travelled on, and reached the mouth of Bella Coola River."
+    },
+    "29": {
+      "text": "Here he staid four winters. He used his whistles, and performed the sisauˊk˙",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "94": {
+          "read": "the sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "ceremonial. At the end of this time a quarrel arose between him and the"
+    },
+    "31": {
+      "text": "chief at Bella Coola, therefore he turned back. When he came to Sᴇˊʟia,",
+      "native": "Sᴇˊʟia",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "95": {
+          "read": "Sᴇˊʟia,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "he stopped and built a house. The house resembled in shape that of the"
+    },
+    "33": {
+      "text": "chief ʟaˊlia. He called the house “ʟaˊlia.” His wife, the daughter of the",
+      "native": "ʟaˊlia ʟaˊlia",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA",
+      "second": {
+        "52": {
+          "read": "“ʟaˊlia.”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "chief ʟaˊlia.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "chief of the copper country, had many children. They increased rapidly,"
+    },
+    "35": {
+      "text": "and became the tribe Sᴇʟiaˊmx˙. He invited the neighboring tribes to a",
+      "native": "Sᴇʟiaˊmx˙",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "37": {
+          "read": "Sᴇʟiaˊmx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "feast. He performed the sisauˊk˙ ceremonial. He never gave feasts in",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+    },
+    "37": {
+      "text": "honor of his youngest son, Sᴇˊnxag˙ila.",
+      "native": "Sᴇˊnxag˙ila",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "84": {
+          "read": "Sᴇˊnxag˙ila.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "Sᴇˊnxag˙ila was dissatisfied with the way in which his father treated",
+      "native": "Sᴇˊnxag˙ila",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "8": {
+          "read": "Sᴇˊnxag˙ila",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "him. He went to bed, and for four days could not be induced to rise. On"
+    },
+    "40": {
+      "text": "the fifth day he rose early in the morning and left his father’s house. He"
+    },
+    "41": {
+      "text": "lay down on a point of land, crying. There he staid all day. For four days"
+    },
+    "42": {
+      "text": "he staid at this place. At midnight he returned home and lay down in his"
+    },
+    "43": {
+      "text": "bed. He would not be induced to come down to the fire in the middle of"
+    }
+  }
+}

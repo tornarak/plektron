@@ -1,0 +1,340 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "48"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "The Thunder-bird and his companions appear in the kūˊsiut ceremonial.",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA"
+    },
+    "3": {
+      "text": "When they enter the house, a dancer appears who carries an instrument in"
+    },
+    "4": {
+      "text": "the shape of a bird-rattle (Plate XI, Fig. 7), which is provided with holes"
+    },
+    "5": {
+      "text": "in its lower side, and has a loose back. This implement is filled with"
+    },
+    "6": {
+      "text": "cedar-bark and eagle-down, and is shaken by the dancer. The eagle-down"
+    },
+    "7": {
+      "text": "is thus made to fly about in the house, symbolizing the wealth and power"
+    },
+    "8": {
+      "text": "of the Thunder-bird."
+    },
+    "9": {
+      "text": "IV."
+    },
+    "10": {
+      "text": "In the preceding pages I have summarized the principal features of"
+    },
+    "11": {
+      "text": "Bella Coola mythology, which are characteristic of the traditions of the"
+    },
+    "12": {
+      "text": "whole tribe. Besides these, there are other groups of traditions which are"
+    },
+    "13": {
+      "text": "very conflicting. One reason for the existence of numerous contradictory"
+    },
+    "14": {
+      "text": "traditions must be looked for in the peculiar social organization of the Bella"
+    },
+    "15": {
+      "text": "Coola. In former times, when the tribe was populous, the Bella Coola"
+    },
+    "16": {
+      "text": "inhabited a great many villages. The inhabitants of each village are con-"
+    },
+    "17": {
+      "text": "sidered the descendants of a number of mythical ancestors who were sent"
+    },
+    "18": {
+      "text": "down by Sᴇnx. Each of these village communities has traditions of its own,",
+      "native": "Sᴇnx",
+      "resolved": "ᴇ = U+1D07"
+    },
+    "19": {
+      "text": "which are its property, and which are not well known to the rest of the tribe."
+    },
+    "20": {
+      "text": "Many of these traditions refer to the origin of our world, and for this reason"
+    },
+    "21": {
+      "text": "a number of the most important myths differ in various villages. Indications"
+    },
+    "22": {
+      "text": "of such conflicting ideas may be found in the traditions recorded in the"
+    },
+    "23": {
+      "text": "preceding pages. To make this subject clear, it is necessary to describe"
+    },
+    "24": {
+      "text": "somewhat fully the traditions belonging to a number of village communities."
+    },
+    "25": {
+      "text": "Before recording these traditions I shall enumerate the villages of the tribe."
+    },
+    "26": {
+      "text": "The following list is the result of repeated inquiries. In it the names and"
+    },
+    "27": {
+      "text": "locations of the villages are given in consecutive order from the mouth of"
+    },
+    "28": {
+      "text": "Bentinck Arm upward along Bella Coola River, and the names of the"
+    },
+    "29": {
+      "text": "mythical ancestors of the village communities have been added where these"
+    },
+    "30": {
+      "text": "have been ascertained."
+    },
+    "31": {
+      "text": "VILLAGE."
+    },
+    "32": {
+      "text": "LOCATION."
+    },
+    "33": {
+      "text": "ANCESTORS."
+    },
+    "34": {
+      "text": "1. Qʼoāˊʟna",
+      "native": "Qʼoāˊʟna",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "50": {
+          "read": "1. Qʼoāˊʟna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "At the bay of this name."
+    },
+    "36": {
+      "text": "2. Sᴇˊʟia",
+      "native": "Sᴇˊʟia",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "66": {
+          "read": "Sᴇˊʟia",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "At the entrance of South Bentinck Arm."
+    },
+    "38": {
+      "text": "Tōtosōˊnx.",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "n. Tōtosōˊnx.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Tōtosōˊnx": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "39": {
+      "text": "3. Nusxēˊq!",
+      "native": "Nusxēˊq!",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ! = U+0021",
+      "second": {
+        "63": {
+          "read": "3. Nusxē˙ˊq!",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "On North Bentinck Arm."
+    },
+    "41": {
+      "text": "Sᴇmsiutāˊk˙as, Nusqoaˊ-",
+      "native": "Sᴇmsiutāˊk˙as",
+      "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "50": {
+          "read": "Sᴇmsiutāˊk˙as, Nusqoaˊ-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "xlanē, Sx˙înts, and",
+      "native": "xlanē Sx˙înts",
+      "resolved": "ē = e+U+0304 | ˙ = U+02D9 | î = i+U+0302",
+      "second": {
+        "39": {
+          "read": "xlanē, Sx˙înts,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Sx˙înts, and",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "their sister Êˊnʟʼaʟana.",
+      "native": "Êˊnʟʼaʟana",
+      "resolved": "Ê = E+U+0302 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "second": {
+        "10": {
+          "read": "their sister",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "77": {
+          "read": "Êˊnʟʼaʟana.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "37": {
+          "read": "their sister",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "4. Pēˊîsᴇla",
+      "native": "Pēˊîsᴇla",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302 | ᴇ = U+1D07",
+      "second": {
+        "63": {
+          "read": "Pēˊîsᴇla",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "45": {
+      "text": "At the entrance of the valley opening on"
+    },
+    "46": {
+      "text": "the north side of the mouth of Bella"
+    },
+    "47": {
+      "text": "Coola River."
+    },
+    "48": {
+      "text": "Stāˊltomx˙ Yuyōˊlkᵘ,",
+      "native": "Stāˊltomx˙ Yuyōˊlkᵘ",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ō = o+U+0304 | ᵘ = U+1D58",
+      "second": {
+        "77": {
+          "read": "Yuyōˊlkᵘ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "25": {
+          "read": "Stāˊltomx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "49": {
+      "text": "Mᴇntsīˊt, Sisiūˊʟ.",
+      "native": "Mᴇntsīˊt Sisiūˊʟ",
+      "resolved": "ᴇ = U+1D07 | ī = i+U+0304 | ˊ = U+02CA | ū = u+U+0304 | ʟ = U+029F",
+      "as_printed": {
+        "Sisiūˊʟ": "capital S, i-s-i, long u before the stress mark, then small capital L",
+        "Mᴇntsīˊt": "the scan prints it so; looked at beside the near word by the coordinator"
+      },
+      "second": {
+        "75": {
+          "read": "Sisiūˊʟ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "77": {
+          "read": "Sisiūˊʟ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "25": {
+          "read": "Mᴇntsīˊt,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "50": {
+      "text": "5. Aʟqlaˊxʟ",
+      "native": "Aʟqlaˊxʟ",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA",
+      "second": {
+        "63": {
+          "read": "5. Aʟqlaˊxʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "51": {
+      "text": "The present mission at the north side of"
+    },
+    "52": {
+      "text": "Bella Coola River, near its mouth."
+    },
+    "53": {
+      "text": "Isyūˊyōt, Xēmxēˊmtᴇ-",
+      "native": "Isyūˊyōt Xēmxēˊmtᴇ-",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304 | ᴇ = U+1D07",
+      "second": {
+        "75": {
+          "read": "Xēmxēˊmtᴇ-",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "22": {
+          "read": "Isyūˊyōt,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "54": {
+      "text": "nᴇm, Snuxnaʟaˊls, and",
+      "native": "nᴇm Snuxnaʟaˊls",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA",
+      "second": {
+        "52": {
+          "read": "nᴇm, Snuxnaʟaˊls,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "nᴇm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "55": {
+      "text": "their sister Nuqaiˊtsta.",
+      "native": "Nuqaiˊtsta",
+      "resolved": "ˊ = U+02CA",
+      "as_printed": {
+        "Nuqaiˊtsta.": "a full stop"
+      },
+      "note": "short low dash just right of the final period",
+      "class": "artifact",
+      "second": {
+        "77": {
+          "read": "Nuqaiˊtsta.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "10": {
+          "read": "their sister",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "87"
+    },
+    "2": {
+      "text": "young Snēnēˊîqs stepped up to the man, took hold of his testicles, and said,",
+      "native": "Snēnēˊîqs",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "as_printed": {
+        "Snēnēˊîqs": "plural -s printed after the name"
+      },
+      "second": {
+        "13": {
+          "read": "Snēnēˊîqs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "“These will be our ear ornaments.” But the old Snēnēˊîq remarked, “Don’t",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "4": {
+          "read": "“These",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "say that. I am not sure if this is the right kind of salmon. I never caught"
+    },
+    "5": {
+      "text": "anything like it. It was so heavy that I was hardly able to reach our house.”"
+    },
+    "6": {
+      "text": "He sharpened his knife, spread a mat on the floor close to the man, and"
+    },
+    "7": {
+      "text": "placed the latter on it. Then he blew on the man’s chest, as the Indians"
+    },
+    "8": {
+      "text": "do when they begin to cut a bear. As soon as he began to cut, the blood"
+    },
+    "9": {
+      "text": "flowed. Kxuaˊnaʟ jumped up, clapped his hands together, and the four",
+      "native": "Kxuaˊnaʟ",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "17": {
+          "read": "Kxuaˊnaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Snēnēˊîqs were so much frightened that they all fainted. Kxuaˊnaʟ took the",
+      "native": "Snēnēˊîqs Kxuaˊnaʟ",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302 | ʟ = U+029F",
+      "second": {
+        "6": {
+          "read": "Snēnēˊîqs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "Kxuaˊnaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "harpoon and ran out of the house down the mountain. When he had almost"
+    },
+    "12": {
+      "text": "reached Bilqula River, he heard the Snēnēˊîq, who was pursuing him. The",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "57": {
+          "read": "Snēnēˊîq,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "monster was about to overtake him. Then the man jumped into the river,"
+    },
+    "14": {
+      "text": "for the Snēnēˊîq is unable to swim. Finally Kxuaˊnaʟ went ashore again,",
+      "native": "Snēnēˊîq Kxuaˊnaʟ",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302 | ʟ = U+029F",
+      "second": {
+        "17": {
+          "read": "Snēnēˊîq is",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "Kxuaˊnaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "and reached his own village."
+    },
+    "16": {
+      "text": "He invited the people to his house, told them of his adventure, and"
+    },
+    "17": {
+      "text": "proposed to them to kill the Snēnēˊîq. He told the people to gather together",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "44": {
+          "read": "Snēnēˊîq.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "all the cast-off cedar-bark towels and cedar-bark blankets that lay under their"
+    },
+    "19": {
+      "text": "houses, and to take a large bucket full of urine. They did so, took their"
+    },
+    "20": {
+      "text": "bows and arrows, and went up the river until they came to Nuʟʟēˊîx. The",
+      "native": "Nuʟʟēˊîx",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "as_printed": {
+        "Nuʟʟēˊîx": "curled ʼ, heavy at its head (not thin acute ˊ); the 2-029 pair shows the same shape"
+      },
+      "second": {
+        "87": {
+          "read": "Nuʟʟēˊîx.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Nuʟʟēˊîx.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Snēnēˊîq’s house was on top of a mountain near by. They climbed the",
+      "native": "Snēnēˊîq’s",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "7": {
+          "read": "Snēnēˊîq’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "mountain, and when they approached the house they saw the Snēnēˊîq sitting",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "84": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "in front of his house. When he looked at them, lightning came out of his"
+    },
+    "24": {
+      "text": "eyes and made the people faint. Nevertheless they continued to climb the"
+    },
+    "25": {
+      "text": "mountain. They attacked the Snēnēˊîq with their bows and arrows, and he",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "45": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "retired into his house, shutting the door behind him. Then they tied the"
+    },
+    "27": {
+      "text": "cedar-bark blankets and towels, which they had brought along, to the ends"
+    },
+    "28": {
+      "text": "of long poles, ignited them, and pushed the burning cedar-bark into the"
+    },
+    "29": {
+      "text": "Snēnēˊîq’s house. They poured the urine into the house. The poisonous",
+      "native": "Snēnēˊîq’s",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "7": {
+          "read": "Snēnēˊîq’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "smoke of the old cedar-bark and of the urine made the Snēnēˊîq, his wife,",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "80": {
+          "read": "Snēnēˊîq,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "and his children sick. They began to cough and to sneeze, but very soon"
+    },
+    "32": {
+      "text": "every thing was quiet. Then Kxuaˊnaʟ and his friends opened the door and",
+      "native": "Kxuaˊnaʟ",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "44": {
+          "read": "Kxuaˊnaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "took off the roof boards, and they found that all the Snēnēˊîqs were dead.",
+      "native": "Snēnēˊîqs",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "79": {
+          "read": "Snēnēˊîqs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "The people went into the house, and took all the wealth that was there"
+    },
+    "35": {
+      "text": "accumulated. Then they returned home."
+    },
+    "36": {
+      "text": "THE SNĒNĒˊÎQ.¹",
+      "native": "SNĒNĒˊÎQ",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | Î = I+U+0302 | E = U+0045 | I = U+0049",
+      "second": {
+        "64": {
+          "read": "Snēnēˊîq.¹",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "In early times the people in Nuʟʟēˊîx lived in underground lodges, the",
+      "native": "Nuʟʟēˊîx",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "47": {
+          "read": "Nuʟʟēˊîx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "entrance to which was through a hole in the middle of the roof. One night"
+    },
+    "39": {
+      "text": "a woman was awakened by a noise on the roof of the house. On looking"
+    },
+    "40": {
+      "text": "¹ I published another version of this legend in Verhandlungen der Berliner Gesellschaft für Anthropologie,",
+      "resolved": "ü = u+U+0308",
+      "second": {
+        "84": {
+          "read": "für",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "Ethnologie und Urgeschichte, 1894, p. 288."
+    }
+  }
+}

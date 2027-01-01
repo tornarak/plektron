@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-087.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-087.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-087" HPOS="611" VPOS="1274" WIDTH="3549" HEIGHT="5239"><TextLine ID="mz_4-087_l1" HPOS="1083" VPOS="1274" WIDTH="2670" HEIGHT="104" BASELINE="1087 1347 3753 1343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1087 1347 1087 1378 3748 1373 3753 1343 3740 1274 1083 1274 1087 1347"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l2" HPOS="3961" VPOS="1274" WIDTH="186" HEIGHT="125" BASELINE="3965 1352 4147 1343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3965 1352 3965 1378 4121 1399 4125 1399 4130 1399 4134 1399 4134 1395 4138 1395 4147 1382 4147 1343 4134 1274 3961 1282 3965 1352"/>
+                        </Shape>
+                        <String CONTENT="245"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l3" HPOS="615" VPOS="1512" WIDTH="3545" HEIGHT="117" BASELINE="619 1577 4160 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 1516 619 1521 619 1577 615 1603 1282 1629 1287 1629 4156 1612 4160 1586 4160 1521 697 1512 658 1516"/>
+                        </Shape>
+                        <String CONTENT="noose from closing tightly. Some hunters carried a small quantity of sweet"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l4" HPOS="611" VPOS="1612" WIDTH="3545" HEIGHT="121" BASELINE="615 1698 4156 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4138 1629 2383 1612 2379 1612 2374 1612 2305 1633 801 1616 797 1616 611 1638 615 1698 615 1733 4151 1728 4156 1689 4151 1664 4138 1629"/>
+                        </Shape>
+                        <String CONTENT="service-berries, which they ate when feeling exhausted. Having reached a place"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l5" HPOS="619" VPOS="1754" WIDTH="3532" HEIGHT="100" BASELINE="619 1815 4151 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 1815 619 1850 4147 1854 4151 1815 4151 1754 619 1754 619 1815"/>
+                        </Shape>
+                        <String CONTENT="which the deer frequented, the hunter singled out the tracks of some large buck,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l6" HPOS="611" VPOS="1841" WIDTH="3545" HEIGHT="121" BASELINE="615 1928 4156 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 1928 611 1954 4147 1962 4156 1936 4151 1871 3987 1845 3982 1845 3978 1845 3926 1867 3809 1845 3805 1845 3675 1871 3436 1871 3406 1845 3402 1845 3397 1845 3393 1845 3263 1867 3038 1845 3033 1845 3029 1845 3025 1845 2994 1871 2795 1871 2730 1845 2726 1845 2721 1845 2582 1867 2487 1845 2483 1845 2478 1845 2474 1845 2396 1867 2322 1841 2318 1841 2314 1841 2140 1863 1980 1841 1976 1841 1824 1863 1698 1841 1694 1841 1521 1867 1226 1867 1196 1841 1191 1841 1187 1841 1183 1841 1178 1841 1126 1863 983 1841 979 1841 975 1841 927 1863 823 1841 819 1841 615 1854 615 1928"/>
+                        </Shape>
+                        <String CONTENT="let the dogs loose, and then followed himself as fast as he could run. The dogs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l7" HPOS="619" VPOS="1967" WIDTH="3537" HEIGHT="130" BASELINE="624 2049 4156 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 2049 624 2097 4151 2080 4156 2040 4147 1975 689 1967 684 1967 680 1967 619 1988 624 2049"/>
+                        </Shape>
+                        <String CONTENT="generally ran the deer to water, very often driving him to the larger rivers; and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l8" HPOS="619" VPOS="2106" WIDTH="3528" HEIGHT="99" BASELINE="619 2166 4147 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 2166 619 2197 4143 2205 4147 2166 4147 2106 619 2106 619 2166"/>
+                        </Shape>
+                        <String CONTENT="the deer, if possible, made for some favorite crossing-place. At these places,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l9" HPOS="615" VPOS="2214" WIDTH="3541" HEIGHT="100" BASELINE="619 2275 4156 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 2275 615 2305 4147 2314 4156 2283 4151 2223 619 2214 619 2275"/>
+                        </Shape>
+                        <String CONTENT="especially in the fall of the year, Indians were always on the watch. As soon as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l10" HPOS="619" VPOS="2331" WIDTH="3532" HEIGHT="100" BASELINE="624 2392 4151 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 2392 619 2422 4143 2431 4151 2400 4147 2340 624 2331 624 2392"/>
+                        </Shape>
+                        <String CONTENT="the deer took to the water to swim across, two or three pursued him in a canoe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l11" HPOS="624" VPOS="2431" WIDTH="3532" HEIGHT="117" BASELINE="628 2509 4156 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4147 2448 628 2431 628 2509 624 2539 4147 2548 4156 2517 4151 2483 4147 2448"/>
+                        </Shape>
+                        <String CONTENT="When overtaken, he was caught by the antlers by means of a long stick with a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l12" HPOS="611" VPOS="2561" WIDTH="3549" HEIGHT="104" BASELINE="615 2626 4160 2634" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 2626 611 2656 4151 2665 4160 2634 4156 2569 615 2561 615 2626"/>
+                        </Shape>
+                        <String CONTENT="crook at the end. His head was pulled under water, and kept there until he was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l13" HPOS="615" VPOS="2678" WIDTH="3545" HEIGHT="99" BASELINE="619 2734 4160 2743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 2734 615 2769 4151 2777 4160 2743 4156 2686 619 2678 619 2734"/>
+                        </Shape>
+                        <String CONTENT="drowned. The deer was then pulled ashore, skinned, and cut up. Often the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l14" HPOS="619" VPOS="2803" WIDTH="3532" HEIGHT="100" BASELINE="619 2860 4151 2860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 2860 619 2903 4151 2903 4151 2860 4151 2803 619 2803 619 2860"/>
+                        </Shape>
+                        <String CONTENT="dog brought the deer to bay in some creek, keeping him there until the Indian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l15" HPOS="615" VPOS="2912" WIDTH="3333" HEIGHT="108" BASELINE="619 2972 3948 2981" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 2972 615 3011 3939 3020 3948 2981 3943 2920 619 2912 619 2972"/>
+                        </Shape>
+                        <String CONTENT="came up and despatched him. A dog that could do this was most valuable."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l16" HPOS="806" VPOS="4524" WIDTH="3354" HEIGHT="117" BASELINE="810 4610 4160 4602" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 4610 810 4641 4156 4632 4160 4602 4151 4541 836 4524 832 4524 827 4524 823 4524 806 4537 810 4610"/>
+                        </Shape>
+                        <String CONTENT="In the fall of the year, during the rutting season, and also at a later date"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l17" HPOS="615" VPOS="4641" WIDTH="3541" HEIGHT="121" BASELINE="619 4727 4156 4719" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 4727 619 4762 4151 4753 4156 4719 4147 4658 702 4641 697 4641 693 4641 615 4662 619 4727"/>
+                        </Shape>
+                        <String CONTENT="when the deer came down from the higher mountains to their winter grounds in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l18" HPOS="619" VPOS="4779" WIDTH="3541" HEIGHT="100" BASELINE="619 4844 4160 4844" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 4844 619 4879 4160 4879 4160 4844 4160 4779 619 4779 619 4844"/>
+                        </Shape>
+                        <String CONTENT="the lower hills, the people of the Spences Bridge band lay in wait for game dur-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l19" HPOS="615" VPOS="4870" WIDTH="3545" HEIGHT="122" BASELINE="619 4961 4160 4953" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 4961 619 4992 4160 4983 4160 4953 4151 4892 2387 4870 2383 4870 2379 4870 2301 4896 615 4896 619 4961"/>
+                        </Shape>
+                        <String CONTENT="ing the night at the regular swimming-places, and shot them with bow and arrows"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l20" HPOS="611" VPOS="5005" WIDTH="697" HEIGHT="121" BASELINE="615 5078 1308 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5078 615 5104 931 5126 936 5126 940 5126 944 5126 944 5122 966 5104 1252 5122 1256 5122 1261 5122 1308 5096 1308 5070 1295 5005 611 5009 615 5078"/>
+                        </Shape>
+                        <String CONTENT="as they landed."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l21" HPOS="814" VPOS="5096" WIDTH="3342" HEIGHT="134" BASELINE="819 5195 4156 5182" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 5195 819 5230 4151 5217 4156 5182 4147 5122 3679 5122 3653 5096 3649 5096 3644 5096 3640 5096 3636 5096 3584 5117 3519 5096 3514 5096 3510 5096 3506 5096 3501 5096 3471 5122 3293 5122 3246 5096 3241 5096 3237 5096 3033 5122 2197 5100 2192 5100 2080 5122 2006 5100 2002 5100 1997 5100 1846 5126 1785 5104 1781 5104 1776 5104 1534 5126 1473 5104 1469 5104 1464 5104 1460 5104 1456 5104 1425 5126 1135 5104 1131 5104 1027 5126 840 5104 836 5104 832 5104 827 5104 827 5109 814 5117 819 5195"/>
+                        </Shape>
+                        <String CONTENT="It is said that formerly during these seasons large numbers of deer were in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l22" HPOS="615" VPOS="5217" WIDTH="3532" HEIGHT="126" BASELINE="619 5304 4147 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 5304 615 5330 4138 5343 4147 5312 4143 5247 3276 5221 3272 5221 3267 5221 3176 5243 3055 5221 3051 5221 3046 5221 2964 5243 2856 5221 2851 5221 2691 5243 2587 5221 2582 5221 2396 5243 2366 5217 2361 5217 2357 5217 2353 5217 2227 5239 2023 5217 2019 5217 2015 5217 1941 5239 1759 5217 1755 5217 1750 5217 1681 5239 1555 5217 1551 5217 1547 5217 1490 5239 1356 5217 1352 5217 1347 5217 1343 5217 1313 5239 1174 5217 1170 5217 1165 5217 1118 5239 1005 5217 1001 5217 619 5234 619 5304"/>
+                        </Shape>
+                        <String CONTENT="the habit of swimming from the south to the north side of Thompson River,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l23" HPOS="619" VPOS="5360" WIDTH="3537" HEIGHT="100" BASELINE="619 5421 4156 5421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 5421 619 5460 4151 5460 4156 5421 4151 5360 619 5360 619 5421"/>
+                        </Shape>
+                        <String CONTENT="where there were favorite rutting-grounds. In the winter-time, owing to exposure"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l24" HPOS="611" VPOS="5455" WIDTH="3545" HEIGHT="122" BASELINE="615 5546 4156 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 5546 615 5577 4151 5568 4156 5538 4147 5477 2383 5455 2379 5455 2227 5477 775 5460 771 5460 611 5481 615 5546"/>
+                        </Shape>
+                        <String CONTENT="to the sun’s rays, there was also generally less snow on these hillsides than on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l25" HPOS="615" VPOS="5568" WIDTH="3541" HEIGHT="126" BASELINE="619 5663 4156 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 5663 619 5694 4151 5689 4156 5655 4147 5594 3909 5568 3904 5568 3683 5590 3640 5568 3636 5568 3631 5568 3501 5590 3458 5568 3454 5568 3449 5568 3350 5590 3298 5568 3293 5568 3289 5568 3285 5568 3237 5594 2986 5594 2951 5568 2947 5568 2942 5568 2938 5568 2934 5568 2886 5594 2483 5594 2409 5568 2405 5568 2400 5568 2231 5594 2097 5572 2093 5572 1781 5594 1607 5572 1603 5572 1599 5572 1529 5594 1330 5572 1326 5572 1321 5572 1243 5594 1109 5572 1105 5572 1100 5572 1048 5594 975 5572 970 5572 966 5572 780 5594 667 5572 663 5572 658 5572 654 5572 615 5594 619 5663"/>
+                        </Shape>
+                        <String CONTENT="the south side of the river. During the last ten years or so the deer have almost"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l26" HPOS="619" VPOS="5694" WIDTH="3532" HEIGHT="117" BASELINE="624 5776 4151 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 5776 624 5811 4147 5802 4151 5767 4143 5694 754 5694 749 5694 619 5715 624 5776"/>
+                        </Shape>
+                        <String CONTENT="entirely stopped swimming the river, as was their wont: hence this method of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l27" HPOS="615" VPOS="5802" WIDTH="3536" HEIGHT="121" BASELINE="619 5893 4151 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 5893 619 5923 4147 5919 4151 5884 4147 5828 4047 5802 4043 5802 4039 5802 4034 5802 4030 5802 3991 5824 3475 5802 3471 5802 3467 5802 3419 5824 3384 5802 3380 5802 3376 5802 3371 5802 3172 5824 3120 5802 3116 5802 3111 5802 3107 5802 3068 5824 3033 5802 3029 5802 3025 5802 2769 5802 2765 5802 2491 5824 2396 5802 2392 5802 2387 5802 2383 5802 2379 5802 2348 5828 2266 5806 2262 5806 2257 5806 2062 5828 1833 5806 1828 5806 1824 5806 1750 5828 1690 5806 1685 5806 1681 5806 1677 5806 1599 5828 1261 5806 1256 5806 1252 5806 1178 5828 1053 5806 1048 5806 1044 5806 979 5828 866 5806 862 5806 615 5824 619 5893"/>
+                        </Shape>
+                        <String CONTENT="hunting has become obsolete. This change of habit is probably due to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l28" HPOS="611" VPOS="5915" WIDTH="3545" HEIGHT="130" BASELINE="615 6014 4156 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 6014 615 6045 4151 6036 4156 6001 4147 5941 3605 5915 3601 5915 3597 5915 3592 5915 3562 5941 3328 5941 3207 5915 3202 5915 3051 5936 2977 5915 2973 5915 2968 5915 2964 5915 2912 5941 2851 5919 2847 5919 2843 5919 2838 5919 2765 5941 2595 5919 2591 5919 2357 5941 2244 5919 2240 5919 2236 5919 2179 5941 2032 5919 2028 5919 1859 5941 1798 5919 1794 5919 1789 5919 1612 5945 1503 5923 1499 5923 1495 5923 1430 5945 1053 5923 1048 5923 1044 5923 970 5945 845 5923 840 5923 611 5949 615 6014"/>
+                        </Shape>
+                        <String CONTENT="scarcity of deer in the south, and to the erection of a line of fence, which extends"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l29" HPOS="619" VPOS="6062" WIDTH="3532" HEIGHT="95" BASELINE="619 6127 4151 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 6127 619 6153 4147 6157 4151 6127 4151 6062 619 6062 619 6127"/>
+                        </Shape>
+                        <String CONTENT="along the railway the entire length of Thompson River on the south. This"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l30" HPOS="615" VPOS="6166" WIDTH="3536" HEIGHT="117" BASELINE="619 6231 4151 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 6231 615 6261 4143 6283 4151 6244 4147 6179 619 6166 619 6231"/>
+                        </Shape>
+                        <String CONTENT="fence has been built within the last twelve years, and the Indians say that during"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l31" HPOS="615" VPOS="6296" WIDTH="3536" HEIGHT="108" BASELINE="615 6361 4151 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 6361 615 6391 4143 6404 4151 6361 4147 6296 615 6296 615 6361"/>
+                        </Shape>
+                        <String CONTENT="that time there has been a perceptible decrease in the number of deer frequenting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-087_l32" HPOS="624" VPOS="6387" WIDTH="3536" HEIGHT="126" BASELINE="624 6474 4160 6474" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 6474 624 6508 4151 6513 4160 6474 4156 6413 2704 6387 2700 6387 2517 6409 2413 6387 2409 6387 2405 6387 2361 6409 2149 6387 2145 6387 2140 6387 2045 6409 1941 6387 1937 6387 1932 6387 1880 6409 1607 6387 1603 6387 1599 6387 1529 6409 1339 6387 1334 6387 1330 6387 1243 6409 1122 6387 1118 6387 1113 6387 1053 6409 992 6387 988 6387 983 6387 732 6409 680 6387 676 6387 671 6387 667 6387 624 6409 624 6474"/>
+                        </Shape>
+                        <String CONTENT="the north side of the river in the winter-time. Hunting with dogs has also gone"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

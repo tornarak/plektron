@@ -1,0 +1,378 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE V.",
+      "note": "black speck in upper right margin outside the text lines",
+      "class": "artifact"
+    },
+    "1": {
+      "text": "Fig. 1. — On face: bladder of sea-lion; red. On chin: throat of killer whale; red. Used",
+      "second": {
+        "8": {
+          "read": "Fig. 1.—On",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor. (Qʼoāˊla.)",
+      "native": "Skoāˊʟʼadas ʟᵷāˊit Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ᵷ = U+1D77",
+      "second": {
+        "45": {
+          "read": "ʟᵷāˊit",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "2": {
+          "read": "by",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "69": {
+          "read": "Gold Harbor.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Fig. 2. — Tail of the sea-monster Tsʼān xōˊutsē; red and black. Used by the Yakᵘlāˊnas",
+      "native": "Tsʼān xōˊutsē Yakᵘlāˊnas",
+      "resolved": "ā = a+U+0304 | ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304 | ᵘ = U+1D58",
+      "second": {
+        "10": {
+          "read": "Fig. 2.—Tail of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "46": {
+          "read": "Tsʼān xōˊutsē;",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "the Yakᵘlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "of Iāˊkʼō and the Nanaāˊri of the Stakinqoan of the Tlingit. (Qʼoāˊla.)",
+      "native": "Iāˊkʼō Nanaāˊri Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "92": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Fig. 3. — Eyebrows of the sea-monster Tsʼān xōˊutsē; red and black. Used by the",
+      "native": "Tsʼān xōˊutsē",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "13": {
+          "read": "3.—Eyebrows",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "50": {
+          "read": "Tsʼān",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Yakᵘlāˊnas of Iāˊkʼō and the Nanaāˊri of the Stakinqoan of the Tlingit.",
+      "native": "Yakᵘlāˊnas Iāˊkʼō Nanaāˊri",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "7": {
+          "read": "Yakᵘlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "(Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Fig. 4. — Face: sea-lion devouring a halibut. Fish-tail; black. On chin: throat of killer",
+      "second": {
+        "10": {
+          "read": "Fig. 4.—Face:",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "whale; red. Used by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor. (Qʼoāˊla.)",
+      "native": "Skoāˊʟʼadas ʟᵷāˊit Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ᵷ = U+1D77",
+      "second": {
+        "58": {
+          "read": "of ʟᵷāˊit or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Fig. 5. — Bear’s ribs; black. Used by the Yakᵘlāˊnas of Iāˊkʼō. (Qʼoāˊla.)",
+      "native": "Yakᵘlāˊnas Iāˊkʼō Qʼoāˊla",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "13": {
+          "read": "5.—Bear’s",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "62": {
+          "read": "the Yakᵘlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "Iāˊkʼō. (Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "Fig. 6. — Head of white-headed eagle; red. Used by the G˙itʼinaˊ.",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "13": {
+          "read": "6.—Head of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "G˙itʼinaˊ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "Fig. 7. — Red wing-feathers of the woodpecker; red. Used by the Taslāˊnas of Dāˊdᴇns.",
+      "native": "Taslāˊnas Dāˊdᴇns",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "10": {
+          "read": "Fig. 7.—Red",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "the Taslāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "of Dāˊdᴇns.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "(Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Fig. 8. — Throat of the killer whale; red. Used principally by the women of the Qʼoāˊla.",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "note": "stray curly quotation mark set between the dash and Throat",
+      "class": "print",
+      "second": {
+        "11": {
+          "read": "8.—Throat",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "of the Qʼoāˊla.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "Fig. 9. — Throat of the sea-monster Tsʼān xōˊutsē; red. Used by the Yakᵘlāˊnas of Iāˊkʼō",
+      "native": "Tsʼān xōˊutsē Yakᵘlāˊnas Iāˊkʼō",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304 | ᵘ = U+1D58",
+      "second": {
+        "11": {
+          "read": "9.—Throat",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "Tsʼān xōˊutsē;",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "the Yakᵘlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "of Iāˊkʼō",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "and the Nanaāˊri of the Stakinqoan of the Tlingit. (Qʼoāˊla.)",
+      "native": "Nanaāˊri Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC"
+    },
+    "17": {
+      "text": "Fig. 10. — Nest of eagle; red. Used by the G˙itʼinaˊ.",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "17": {
+          "read": "10.—Nest of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "the G˙itʼinaˊ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "Fig. 11. — Halibut; black and red. The left side of the face represents the dark upper",
+      "second": {
+        "13": {
+          "read": "11.—Halibut;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "side of the fish; the right side of the face represents the light lower side of the"
+    },
+    "20": {
+      "text": "fish. Used by the Tsʼāʟlānas of Iāˊkʼō. (G˙itʼinaˊ.)",
+      "native": "Tsʼāʟlānas Iāˊkʼō G˙itʼinaˊ",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ʟ = U+029F | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9",
+      "second": {
+        "44": {
+          "read": "the Tsʼāʟlānas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "Iāˊkʼō. (G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "fish. Used by",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Fig. 12. — Mosquito bites; red. (G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "26": {
+          "read": "12.—Mosquito",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Fig. 13. — Tree with holes pecked by the woodpecker; black and red. Used by the",
+      "second": {
+        "11": {
+          "read": "13.—Tree",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "Qaoqēˊowai of Iāˊkʼō. (Qʼoāˊla.)",
+      "native": "Qaoqēˊowai Iāˊkʼō Qʼoāˊla",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ā = a+U+0304 | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "16": {
+          "read": "Qaoqēˊowai of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "Iāˊkʼō. (Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Fig. 14. — Vertical bar of copper; red. Used by the Staˊstas of K˙ʼiūˊstʼa. (G˙itʼinaˊ.)",
+      "native": "Staˊstas K˙ʼiūˊstʼa G˙itʼinaˊ",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ū = u+U+0304",
+      "second": {
+        "86": {
+          "read": "of K˙ʼiūˊstʼa. (G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Fig. 15. — Vertical bar of copper; red. Used by the Staˊstas of K˙ʼiūˊstʼa. (G˙itʼinaˊ.)",
+      "native": "Staˊstas K˙ʼiūˊstʼa G˙itʼinaˊ",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ū = u+U+0304",
+      "second": {
+        "12": {
+          "read": "15.—Vertical",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "86": {
+          "read": "of K□ʼiūˊstʼa. (G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "Fig. 16. — Trees carried down by a rock-slide; black. Used by the ʟqēnōʟlāˊnas of Qʼuˊna",
+      "native": "ʟqēnōʟlāˊnas Qʼuˊna",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ō = o+U+0304 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "second": {
+        "11": {
+          "read": "16.—Trees",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "81": {
+          "read": "ʟqēnōʟlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "of Qʼuˊna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "or Skidans. (Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "77": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "93"
+    },
+    "2": {
+      "text": "Then he returned home and lay down. He thought, “What shall I do"
+    },
+    "3": {
+      "text": "next?” He made up his mind to travel. After some time he reached a house"
+    },
+    "4": {
+      "text": "the door of which was open. He stepped in and looked about. He saw that"
+    },
+    "5": {
+      "text": "the house was full of dried fish, which was moving as though women were"
+    },
+    "6": {
+      "text": "working at it; but he did not see anybody. Then he went out and called"
+    },
+    "7": {
+      "text": "his sisters Stsuwaastᴇˊlqs (“crow”), Nuk˙ʼēxnᴇˊm (“mouse”), X˙îlx˙ (“gull”),",
+      "native": "Stsuwaastᴇˊlqs Nuk˙ʼēxnᴇˊm X˙îlx˙",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ē = e+U+0304 | î = i+U+0302",
+      "meaning": {
+        "Stsuwaastᴇˊlqs": "crow",
+        "Nuk˙ʼēxnᴇˊm": "mouse",
+        "X˙îlx˙": "gull"
+      },
+      "second": {
+        "25": {
+          "read": "Stsuwaastᴇˊlqs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "56": {
+          "read": "Nuk˙ʼēxnᴇˊm",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "X˙îlx˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "7": {
+          "read": "his sisters",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "41": {
+          "read": "(“crow”),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "(“mouse”),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "(“gull”),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "and K˙ʼēxwaˊqs (“rat”). He told them what he had seen, and asked them",
+      "native": "K˙ʼēxwaˊqs",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "K˙ʼēxwaˊqs": "rat"
+      },
+      "second": {
+        "13": {
+          "read": "K˙ʼēxwaˊqs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "to help him carry away the provisions. He said, “I do not see any people;"
+    },
+    "10": {
+      "text": "but implements moving by themselves are at work on the provisions.” They"
+    },
+    "11": {
+      "text": "entered the house, and the Raven took the fish down from the drying-"
+    },
+    "12": {
+      "text": "frames, and asked his sisters to pack it into baskets and to carry it away."
+    },
+    "13": {
+      "text": "After he had thrown all the fish down, he descended to the floor of the"
+    },
+    "14": {
+      "text": "house, and intended to go out; but he felt himself held by arms and feet,"
+    },
+    "15": {
+      "text": "and was beaten without mercy. His sisters were treated in the same man-"
+    },
+    "16": {
+      "text": "ner. They were taken, and their private parts rubbed over his face. Then"
+    },
+    "17": {
+      "text": "he found that the Echo inhabited this house."
+    },
+    "18": {
+      "text": "He returned home, and thought what to do next. He was hungry, and"
+    },
+    "19": {
+      "text": "was glad when, after a little while, Maxuat!āˊlaqa (a small water-fowl)",
+      "native": "Maxuat!āˊlaqa",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Maxuat!āˊlaqa": "a small water-fowl"
+      },
+      "second": {
+        "61": {
+          "read": "Maxuat!āˊlaqa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "invited him to his house. He accepted the invitation, and sat down near"
+    },
+    "21": {
+      "text": "the fire. Then Maxuat!āˊlaqa took a box, held his foot over it, and cut his",
+      "native": "Maxuat!āˊlaqa",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "29": {
+          "read": "Maxuat!āˊlaqa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "ankle with a stone knife. At once salmon-eggs fell down into the box,"
+    },
+    "23": {
+      "text": "filling it entirely. The Raven ate, and carried home to his sisters what was"
+    },
+    "24": {
+      "text": "left over."
+    },
+    "25": {
+      "text": "On the next morning a woman named Kʼuēlaˊîs (“young seal”) invited",
+      "native": "Kʼuēlaˊîs",
+      "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "meaning": {
+        "Kʼuēlaˊîs": "young seal"
+      },
+      "second": {
+        "58": {
+          "read": "Kʼuēlaˊîs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "him to a feast. He sat down near the fire, and she took a dish. She cleaned"
+    },
+    "27": {
+      "text": "it, placed it near the fire, and held her hands over it. Then grease dropped"
+    },
+    "28": {
+      "text": "down into the dish, filling it entirely. She gave it to the Raven, who ate"
+    },
+    "29": {
+      "text": "heartily, and took home to his sisters what was left over."
+    },
+    "30": {
+      "text": "On the following day the bird Aix˙ʼaˊxonē invited him to a feast. He",
+      "native": "Aix˙ʼaˊxonē",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "52": {
+          "read": "Aix˙ʼaˊxonē",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "placed a box near the fire and sang,"
+    },
+    "32": {
+      "text": "Aix˙ - a-xo-nē xo-nē xo-nē qāx.",
+      "native": "Aix˙ a-xo-nē xo-nē xo-nē qāx",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ā = a+U+0304",
+      "doubt": {
+        "Aix˙": "the raised mark after x is a round blob; it may be the dot ˙ (Aix˙) rather than the curled comma ʼ"
+      },
+      "second": {
+        "6": {
+          "read": "Aix˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "23": {
+          "read": "Aix˙ - a - xo-nē",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "74": {
+          "read": "xo-nē xo-nē qāx.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "At once the box was full of salmon-berries. The Raven ate, and carried"
+    },
+    "34": {
+      "text": "home to his sisters what was left over."
+    },
+    "35": {
+      "text": "Now he resolved to invite Maxuat!āˊlaqa. On the following day the",
+      "native": "Maxuat!āˊlaqa",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "51": {
+          "read": "Maxuat!āˊlaqa.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "bird came. Then the Raven took a box, put his foot into it, and cut his"
+    },
+    "37": {
+      "text": "ankle, but nothing came out of it; and he said to Maxuat!āˊlaqa, “Go",
+      "native": "Maxuat!āˊlaqa",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "84": {
+          "read": "Maxuat!āˊlaqa,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "back! I have nothing to give to you.” In the evening he made up his"
+    },
+    "39": {
+      "text": "mind to invite the young Seal. He felt of his hands all the time, to see"
+    }
+  }
+}

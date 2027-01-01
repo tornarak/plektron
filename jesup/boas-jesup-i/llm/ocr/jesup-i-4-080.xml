@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-080.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-080.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-080" HPOS="1144" VPOS="1512" WIDTH="3553" HEIGHT="5256"><TextLine ID="mz_4-080_l1" HPOS="1174" VPOS="1512" WIDTH="243" HEIGHT="134" BASELINE="1174 1599 1417 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1599 1174 1633 1269 1646 1274 1646 1417 1612 1417 1599 1417 1538 1321 1512 1317 1512 1313 1512 1174 1529 1174 1599"/>
+                        </Shape>
+                        <String CONTENT="238"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l2" HPOS="1560" VPOS="1529" WIDTH="2656" HEIGHT="104" BASELINE="1560 1599 4216 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4203 1534 4182 1529 1560 1529 1560 1599 1560 1633 4216 1633 4216 1599 4216 1538 4203 1534"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l3" HPOS="1339" VPOS="1741" WIDTH="2674" HEIGHT="130" BASELINE="1343 1837 4013 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 1837 1343 1871 4008 1863 4013 1828 4004 1767 3774 1741 3770 1741 3766 1741 3714 1763 3670 1741 3666 1741 3662 1741 3657 1741 3653 1741 3653 1746 3631 1767 3445 1767 3410 1741 3406 1741 3402 1741 3397 1741 3393 1741 3389 1741 3389 1746 3367 1767 2964 1767 2903 1741 2899 1741 2895 1741 2786 1763 2673 1741 2669 1741 2665 1741 2660 1741 2630 1767 2049 1746 2045 1746 2041 1746 2036 1746 2036 1750 2015 1772 1785 1772 1655 1746 1651 1746 1646 1746 1642 1746 1625 1763 1603 1746 1599 1746 1594 1746 1590 1746 1586 1746 1538 1767 1391 1746 1386 1746 1382 1746 1378 1746 1339 1763 1343 1837"/>
+                        </Shape>
+                        <String CONTENT="First Moon, or Tcuktcukt. — The deer rut, and people hunt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l4" HPOS="1343" VPOS="1858" WIDTH="3346" HEIGHT="130" BASELINE="1347 1958 4689 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 1958 1347 1988 4684 1975 4689 1945 4676 1876 3852 1880 3696 1858 3692 1858 3688 1858 3683 1858 3653 1884 3289 1884 3237 1863 3233 1863 3228 1863 3107 1884 3051 1863 3046 1863 3042 1863 3038 1863 2968 1884 2895 1863 2890 1863 2886 1863 2882 1863 2804 1884 2730 1863 2726 1863 2721 1863 2717 1863 2673 1884 2530 1863 2526 1863 2522 1863 2517 1863 2491 1884 2106 1867 2101 1867 1919 1889 1391 1867 1386 1867 1382 1867 1378 1867 1343 1884 1347 1958"/>
+                        </Shape>
+                        <String CONTENT="Second Moon, or Nʼūˊlxtîn (“going-in time,” so named because most people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l5" HPOS="1148" VPOS="1975" WIDTH="3536" HEIGHT="131" BASELINE="1152 2071 4684 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 2071 1152 2106 4680 2093 4684 2054 4676 1997 3865 1975 3861 1975 3857 1975 3792 1997 2136 1984 2132 1984 1148 2010 1152 2071"/>
+                        </Shape>
+                        <String CONTENT="went into their winter houses during this month). — The weather begins to get"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l6" HPOS="1148" VPOS="2123" WIDTH="2132" HEIGHT="100" BASELINE="1148 2184 3280 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2184 1148 2223 3280 2223 3280 2184 3280 2123 1148 2123 1148 2184"/>
+                        </Shape>
+                        <String CONTENT="cold, and the people go into their winter houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l7" HPOS="1347" VPOS="2210" WIDTH="2822" HEIGHT="125" BASELINE="1352 2305 4169 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 2305 1352 2335 4164 2327 4169 2296 4160 2236 3965 2210 3961 2210 3956 2210 3913 2231 2730 2214 2726 2214 2721 2214 2717 2214 2686 2236 2656 2214 2652 2214 2647 2214 2643 2214 2639 2214 2582 2236 2561 2214 2556 2214 2552 2214 2548 2214 2543 2214 2496 2236 2231 2214 2227 2214 2223 2214 2158 2236 2075 2214 2071 2214 2067 2214 2062 2214 2058 2214 2058 2218 2036 2240 1820 2240 1785 2214 1781 2214 1776 2214 1382 2214 1378 2214 1373 2214 1369 2214 1347 2231 1352 2305"/>
+                        </Shape>
+                        <String CONTENT="Third Moon. — Bucks shed their antlers, and does become lean."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l8" HPOS="1339" VPOS="2322" WIDTH="3350" HEIGHT="130" BASELINE="1343 2422 4689 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 2422 1343 2452 4684 2439 4689 2409 4684 2348 4637 2322 4632 2322 4628 2322 4468 2344 4034 2322 4030 2322 4026 2322 4021 2322 3995 2348 3636 2348 3575 2322 3571 2322 3566 2322 3562 2322 3558 2322 3558 2327 3532 2348 3406 2327 3402 2327 3397 2327 3354 2348 3324 2327 3319 2327 3315 2327 3311 2327 2695 2348 2617 2327 2613 2327 2608 2327 2604 2327 2600 2327 2569 2353 2340 2353 2188 2331 2184 2331 1945 2353 1386 2331 1382 2331 1378 2331 1373 2331 1339 2348 1343 2422"/>
+                        </Shape>
+                        <String CONTENT="Fourth Moon, or Pᴇsqaˊpts (“spring [winds] time,” so named because Chi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l9" HPOS="1148" VPOS="2470" WIDTH="3541" HEIGHT="99" BASELINE="1148 2530 4689 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2530 1148 2565 4684 2569 4689 2530 4689 2470 1148 2470 1148 2530"/>
+                        </Shape>
+                        <String CONTENT="nook winds generally blow in this month, melting all the snow). — The weather"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l10" HPOS="1144" VPOS="2582" WIDTH="3545" HEIGHT="104" BASELINE="1148 2652 4689 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2652 1148 2686 4684 2678 4689 2643 4680 2587 1144 2582 1148 2652"/>
+                        </Shape>
+                        <String CONTENT="improves, and the spring plants begin to sprout. The people come out of their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l11" HPOS="1144" VPOS="2682" WIDTH="650" HEIGHT="117" BASELINE="1148 2769 1794 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2769 1148 2799 1794 2795 1794 2760 1785 2704 1464 2682 1460 2682 1144 2708 1148 2769"/>
+                        </Shape>
+                        <String CONTENT="winter houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l12" HPOS="1343" VPOS="2786" WIDTH="3346" HEIGHT="134" BASELINE="1347 2890 4689 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 2890 1347 2920 4684 2903 4689 2873 4684 2812 4593 2786 4589 2786 4585 2786 4580 2786 4528 2812 4199 2812 4147 2786 4143 2786 4138 2786 4134 2786 4130 2786 4104 2808 4065 2786 4060 2786 4056 2786 3844 2812 3545 2790 3540 2790 3436 2812 3371 2790 3367 2790 3363 2790 3358 2790 3267 2812 3215 2790 3211 2790 3207 2790 3202 2790 3142 2812 3072 2790 3068 2790 3064 2790 3059 2790 2986 2816 2921 2795 2916 2795 2912 2795 2908 2795 2856 2816 2634 2795 2630 2795 2526 2816 2179 2795 2175 2795 2171 2795 2166 2795 2127 2821 1386 2799 1382 2799 1378 2799 1373 2799 1343 2816 1347 2890"/>
+                        </Shape>
+                        <String CONTENT="Fifth Moon, or Nxūˊitîn (“coming-forth time,” so named because the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l13" HPOS="1144" VPOS="2912" WIDTH="3545" HEIGHT="138" BASELINE="1148 3003 4689 2994" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3003 1148 3050 4684 3029 4689 2994 4680 2933 3107 2912 3103 2912 2908 2933 1365 2916 1360 2916 1144 2938 1148 3003"/>
+                        </Shape>
+                        <String CONTENT="people came forth from their winter houses in this month, although many came"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l14" HPOS="1148" VPOS="3033" WIDTH="3536" HEIGHT="121" BASELINE="1152 3120 4684 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3120 1152 3154 4680 3141 4684 3107 4676 3050 2400 3033 2396 3033 2392 3033 2318 3055 1287 3037 1282 3037 1148 3059 1152 3120"/>
+                        </Shape>
+                        <String CONTENT="out in the fourth month). — The grass grows, and people come forth from their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l15" HPOS="1152" VPOS="3176" WIDTH="655" HEIGHT="95" BASELINE="1152 3237 1807 3237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3237 1152 3271 1807 3271 1807 3237 1807 3176 1152 3176 1152 3237"/>
+                        </Shape>
+                        <String CONTENT="winter houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l16" HPOS="1343" VPOS="3254" WIDTH="3346" HEIGHT="130" BASELINE="1347 3349 4689 3336" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3349 1347 3384 4684 3371 4689 3336 4684 3280 4598 3254 4593 3254 4589 3254 4585 3254 4524 3280 4108 3280 4034 3254 4030 3254 4026 3254 4021 3254 3926 3276 3813 3254 3809 3254 3805 3254 3800 3254 3770 3280 3415 3280 3337 3258 3332 3258 3328 3258 3324 3258 3263 3280 3155 3258 3150 3258 3146 3258 3098 3284 2812 3284 2756 3258 2752 3258 2747 3258 2543 3280 2474 3258 2470 3258 2465 3258 2461 3258 2457 3258 2413 3284 1391 3263 1386 3263 1382 3263 1378 3263 1343 3280 1347 3349"/>
+                        </Shape>
+                        <String CONTENT="Sixth Moon. — The people catch trout with dip-nets, and begin to go to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l17" HPOS="1144" VPOS="3375" WIDTH="3124" HEIGHT="126" BASELINE="1148 3466 4268 3453" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3466 1148 3501 4264 3488 4268 3453 4260 3397 3337 3375 3332 3375 3211 3401 1144 3401 1148 3466"/>
+                        </Shape>
+                        <String CONTENT="lakes to trap fish. The trees put forth leaves, and the waters increase."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l18" HPOS="1343" VPOS="3492" WIDTH="1760" HEIGHT="126" BASELINE="1347 3587 3103 3574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3587 1347 3618 3098 3605 3103 3574 3094 3518 2695 3492 2691 3492 2686 3492 2630 3514 2565 3492 2561 3492 2556 3492 2552 3492 2548 3492 2504 3518 2140 3496 2136 3496 2132 3496 2127 3496 2127 3501 2106 3518 1755 3501 1750 3501 1746 3501 1742 3501 1720 3518 1703 3505 1703 3501 1698 3501 1694 3501 1382 3501 1378 3501 1373 3501 1369 3501 1343 3518 1347 3587"/>
+                        </Shape>
+                        <String CONTENT="Seventh Moon. — The people dig roots."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l19" HPOS="1339" VPOS="3600" WIDTH="3350" HEIGHT="135" BASELINE="1343 3704 4689 3691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3704 1343 3735 4684 3726 4689 3691 4684 3626 4606 3600 4602 3600 4598 3600 4593 3600 4507 3622 4325 3600 4320 3600 4316 3600 4312 3600 4281 3626 4073 3626 4017 3600 4013 3600 4008 3600 3878 3622 3835 3600 3831 3600 3826 3600 3722 3622 3666 3600 3662 3600 3657 3600 3488 3626 2838 3605 2834 3605 2830 3605 2778 3626 2726 3605 2721 3605 2717 3605 2595 3626 2561 3605 2556 3605 2552 3605 2548 3605 2543 3605 2431 3631 1399 3609 1395 3609 1391 3609 1339 3631 1343 3704"/>
+                        </Shape>
+                        <String CONTENT="Eighth Moon, or Kwᴇkwêˊkwäit (plural of the diminutive form of kwäˊit,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l20" HPOS="1170" VPOS="3730" WIDTH="3523" HEIGHT="130" BASELINE="1170 3791 1282 3813 1850 3817 4693 3804" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3852 4463 3860 4468 3860 4689 3834 4693 3804 4684 3739 1170 3730 1170 3791 1170 3852"/>
+                        </Shape>
+                        <String CONTENT="“ripe,” “they are a little ripe”). — The deer drop their young, and service-berries"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l21" HPOS="1152" VPOS="3865" WIDTH="663" HEIGHT="125" BASELINE="1152 3934 1815 3934" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3934 1152 3964 1261 3990 1265 3990 1815 3964 1815 3934 1815 3873 1152 3865 1152 3934"/>
+                        </Shape>
+                        <String CONTENT="begin to ripen."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l22" HPOS="1343" VPOS="3960" WIDTH="3350" HEIGHT="121" BASELINE="1347 4051 4693 4034" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 4051 1347 4081 4693 4064 4693 4034 4684 3973 2188 3960 2184 3960 2010 3982 1391 3964 1386 3964 1382 3964 1343 3982 1347 4051"/>
+                        </Shape>
+                        <String CONTENT="Ninth Moon, or Têxwauzsīˊkêntîn (“middle time,” so named because of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l23" HPOS="1148" VPOS="4073" WIDTH="3541" HEIGHT="143" BASELINE="1152 4168 4689 4151" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4168 1152 4216 4684 4186 4689 4151 4680 4094 3805 4073 3800 4073 3796 4073 3792 4073 3761 4094 2054 4081 2049 4081 2045 4081 2041 4081 2015 4103 1625 4086 1620 4086 1148 4108 1152 4168"/>
+                        </Shape>
+                        <String CONTENT="summer solstice). — The sun returns, and all the berries ripen. Some of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l24" HPOS="1152" VPOS="4225" WIDTH="568" HEIGHT="104" BASELINE="1152 4285 1720 4285" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4285 1152 4329 1720 4316 1720 4285 1720 4225 1152 4225 1152 4285"/>
+                        </Shape>
+                        <String CONTENT="people hunt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l25" HPOS="1356" VPOS="4307" WIDTH="3328" HEIGHT="126" BASELINE="1360 4402 4684 4389" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 4402 1360 4433 4680 4420 4684 4389 4676 4324 2491 4307 2487 4307 2483 4307 2478 4307 2452 4329 1386 4311 1382 4311 1378 4311 1373 4311 1356 4324 1360 4402"/>
+                        </Shape>
+                        <String CONTENT="Tenth Moon, or ʟaxaˊks (“first of run,” first or “nose” of ascending fish)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l26" HPOS="1144" VPOS="4428" WIDTH="1529" HEIGHT="117" BASELINE="1148 4515 2673 4511" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4515 1148 4545 2669 4541 2673 4511 2665 4454 1612 4428 1607 4428 1404 4450 1269 4428 1265 4428 1144 4454 1148 4515"/>
+                        </Shape>
+                        <String CONTENT="—The sockeye or red salmon run."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l27" HPOS="1360" VPOS="4528" WIDTH="3333" HEIGHT="139" BASELINE="1365 4632 4693 4615" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 4632 1365 4667 4689 4649 4693 4615 4684 4554 4580 4528 4576 4528 4572 4528 4481 4550 4450 4528 4446 4528 4442 4528 4437 4528 4433 4528 4429 4528 4398 4554 4130 4554 4082 4528 4078 4528 4073 4528 4069 4528 4026 4550 3956 4528 3952 4528 3948 4528 3943 4528 3852 4554 3818 4532 3813 4532 3809 4532 3805 4532 3800 4532 3748 4554 3514 4532 3510 4532 3506 4532 3454 4554 3419 4532 3415 4532 3410 4532 3406 4532 3402 4532 3350 4554 3324 4532 3319 4532 3315 4532 3120 4532 3116 4532 3111 4532 3107 4532 3085 4554 3033 4532 3029 4532 3025 4532 3020 4532 3016 4532 2986 4558 2717 4537 2713 4537 2708 4537 2704 4537 2673 4563 2422 4563 2318 4537 2314 4537 2171 4563 1620 4541 1616 4541 1612 4541 1542 4563 1395 4541 1391 4541 1386 4541 1382 4541 1360 4558 1365 4632"/>
+                        </Shape>
+                        <String CONTENT="The Next Moon, or Kwīsuꞁ (“[poor] fish”) kēkaitkaˊin (“they reach the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l28" HPOS="1152" VPOS="4658" WIDTH="3537" HEIGHT="126" BASELINE="1157 4749 4689 4740" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4749 1157 4784 4684 4775 4689 4740 4680 4684 3627 4658 3623 4658 3519 4680 3324 4658 3319 4658 3315 4658 3237 4684 2799 4684 2691 4662 2686 4662 2491 4684 2387 4662 2383 4662 2379 4662 2374 4662 2335 4688 2097 4688 1984 4662 1980 4662 1976 4662 1880 4684 1703 4662 1698 4662 1564 4684 1456 4662 1451 4662 1152 4688 1157 4749"/>
+                        </Shape>
+                        <String CONTENT="source”). — The cohoes or silver salmon come, and the salmon begin to get poor."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l29" HPOS="1161" VPOS="4775" WIDTH="1617" HEIGHT="126" BASELINE="1165 4866 2778 4857" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 4866 1165 4901 2773 4892 2778 4857 2769 4801 2270 4775 2266 4775 2262 4775 2214 4801 1161 4801 1165 4866"/>
+                        </Shape>
+                        <String CONTENT="They reach the sources of the rivers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l30" HPOS="1365" VPOS="4879" WIDTH="3332" HEIGHT="156" BASELINE="1369 4983 4697 4966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 4983 1369 5013 1798 5013 1867 5035 1872 5035 1876 5035 1880 5035 1885 5035 1915 5013 2383 5031 2387 5031 2392 5031 2396 5031 2422 5009 2968 5009 3020 5031 3025 5031 3029 5031 3033 5031 3090 5005 3454 5026 3458 5026 3623 5005 4693 5005 4697 4966 4684 4892 4663 4879 4658 4879 4654 4879 4650 4879 4645 4879 4641 4879 4615 4905 4242 4905 4195 4879 4190 4879 4186 4879 4182 4879 4134 4901 3761 4883 3757 4883 3588 4905 3510 4883 3506 4883 3501 4883 3402 4905 3337 4883 3332 4883 3328 4883 3324 4883 3272 4905 3250 4883 3246 4883 3241 4883 3029 4883 3025 4883 3020 4883 3016 4883 2986 4909 2773 4888 2769 4888 2283 4909 2201 4888 2197 4888 2192 4888 2188 4888 2136 4914 1603 4892 1599 4892 1594 4892 1547 4914 1395 4892 1391 4892 1386 4892 1382 4892 1382 4896 1365 4909 1369 4983"/>
+                        </Shape>
+                        <String CONTENT="The Rest of the Year, or ʟwäˊistîn (“fall time”). — The people trap and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l31" HPOS="1148" VPOS="5026" WIDTH="1491" HEIGHT="104" BASELINE="1152 5091 2639 5100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 5091 1148 5122 2630 5130 2639 5100 2634 5035 1152 5026 1152 5091"/>
+                        </Shape>
+                        <String CONTENT="hunt, and the bucks begin to run."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l32" HPOS="1360" VPOS="5117" WIDTH="3337" HEIGHT="126" BASELINE="1365 5217 4697 5200" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5217 1365 5243 4697 5226 4697 5200 4684 5143 4034 5143 3965 5117 3961 5117 3956 5117 3831 5143 3358 5122 3354 5122 3350 5122 3272 5148 1360 5148 1365 5217"/>
+                        </Shape>
+                        <String CONTENT="The Lower Thompsons also called the months by numerals up to ten, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l33" HPOS="1152" VPOS="5239" WIDTH="3541" HEIGHT="130" BASELINE="1157 5334 4693 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5334 1157 5369 4689 5347 4693 5312 4684 5256 3315 5239 3311 5239 3306 5239 3302 5239 3263 5260 1997 5247 1993 5247 1152 5273 1157 5334"/>
+                        </Shape>
+                        <String CONTENT="sometimes eleven, the remainder of the year being called the autumn. Their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l34" HPOS="1157" VPOS="5382" WIDTH="1100" HEIGHT="95" BASELINE="1161 5447 2257 5438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5447 1161 5477 2257 5468 2257 5438 2244 5382 1157 5386 1161 5447"/>
+                        </Shape>
+                        <String CONTENT="names are as follows: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l35" HPOS="1360" VPOS="5473" WIDTH="1812" HEIGHT="121" BASELINE="1360 5564 3172 5564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 5564 1360 5594 3172 5594 3172 5564 3172 5503 2882 5473 2877 5473 2734 5499 2639 5473 2634 5473 2630 5473 2504 5499 2435 5473 2431 5473 2426 5473 2192 5499 2166 5477 2166 5473 2162 5473 2158 5473 2058 5473 2054 5473 2049 5473 2045 5473 2045 5477 2019 5503 1794 5503 1768 5477 1768 5473 1763 5473 1759 5473 1672 5473 1668 5473 1664 5473 1659 5473 1659 5477 1638 5494 1612 5477 1607 5477 1603 5477 1599 5477 1594 5477 1542 5499 1412 5473 1408 5473 1404 5473 1399 5473 1360 5494 1360 5564"/>
+                        </Shape>
+                        <String CONTENT="First Moon. — The rutting time of deer."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l36" HPOS="1356" VPOS="5581" WIDTH="3337" HEIGHT="134" BASELINE="1360 5685 4693 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 5685 1360 5715 4689 5698 4693 5668 4684 5607 4125 5581 4121 5581 4117 5581 4030 5603 3965 5581 3961 5581 3956 5581 3952 5581 3909 5603 3861 5581 3857 5581 3852 5581 3848 5581 3844 5581 3805 5607 3363 5585 3358 5585 3354 5585 3259 5607 3155 5585 3150 5585 3020 5611 2960 5590 2955 5590 2951 5590 2695 5611 2431 5590 2426 5590 2422 5590 2418 5590 2383 5611 2192 5590 2188 5590 2036 5616 1404 5594 1399 5594 1395 5594 1391 5594 1356 5611 1360 5685"/>
+                        </Shape>
+                        <String CONTENT="Second Moon, or Nʼulx˙ (“going in”). — People go into their winter houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l37" HPOS="1365" VPOS="5698" WIDTH="3332" HEIGHT="134" BASELINE="1369 5802 4697 5785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5802 1369 5832 4693 5815 4697 5785 4671 5715 4598 5698 4593 5698 4589 5698 4585 5698 4533 5720 4489 5698 4485 5698 4481 5698 4277 5720 4216 5698 4212 5698 4208 5698 4203 5698 4125 5720 4000 5698 3995 5698 3857 5724 3805 5702 3800 5702 3796 5702 3224 5724 3159 5702 3155 5702 3150 5702 3146 5702 3077 5724 3033 5702 3029 5702 3025 5702 3020 5702 3016 5702 2981 5728 2921 5707 2916 5707 2912 5707 2908 5707 2860 5728 2669 5707 2665 5707 2435 5728 2348 5707 2344 5707 2340 5707 2335 5707 2266 5728 2201 5707 2197 5707 2192 5707 1997 5733 1395 5711 1391 5711 1386 5711 1382 5711 1382 5715 1365 5728 1369 5802"/>
+                        </Shape>
+                        <String CONTENT="Third Moon, or Wawiˊt ta snʼulx˙ (“the last going in”). — The last of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l38" HPOS="1157" VPOS="5828" WIDTH="1543" HEIGHT="130" BASELINE="1161 5919 2700 5906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5919 1161 5958 2695 5941 2700 5906 2691 5845 1668 5828 1664 5828 1659 5828 1603 5850 1378 5832 1373 5832 1157 5854 1161 5919"/>
+                        </Shape>
+                        <String CONTENT="people go into their winter houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l39" HPOS="1352" VPOS="5932" WIDTH="3345" HEIGHT="130" BASELINE="1356 6027 4697 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 6027 1356 6062 4693 6049 4697 6014 4689 5958 4195 5958 4125 5932 4121 5932 4117 5932 3987 5954 3900 5932 3896 5932 3891 5932 3709 5954 3618 5932 3614 5932 3610 5932 3605 5932 3601 5932 3571 5958 3510 5936 3506 5936 3501 5936 2903 5958 2621 5936 2617 5936 2448 5962 2370 5941 2366 5941 2361 5941 2357 5941 2314 5962 2240 5941 2236 5941 2231 5941 1889 5962 1859 5941 1854 5941 1850 5941 1638 5941 1633 5941 1503 5962 1408 5941 1404 5941 1399 5941 1395 5941 1391 5941 1352 5962 1356 6027"/>
+                        </Shape>
+                        <String CONTENT="Fourth Moon, or Nxuˊxuet (“little coming out”) skapts (“spring or warm"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l40" HPOS="1157" VPOS="6045" WIDTH="3540" HEIGHT="143" BASELINE="1161 6153 4697 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6153 1161 6188 4693 6162 4697 6127 4680 6066 4351 6045 4346 6045 4342 6045 4338 6045 4312 6066 4255 6045 4251 6045 4247 6045 4242 6045 4195 6066 4138 6045 4134 6045 4130 6045 4125 6045 4047 6075 3657 6075 3588 6049 3584 6049 3579 6049 3575 6049 3480 6075 3133 6053 3129 6053 2994 6075 2929 6053 2925 6053 2921 6053 2743 6079 1750 6062 1746 6062 1742 6062 1659 6088 1248 6066 1243 6066 1239 6066 1157 6092 1161 6153"/>
+                        </Shape>
+                        <String CONTENT="wind”). — Alternate cold and warm winds. Some people camp out in lodges for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l41" HPOS="1161" VPOS="6179" WIDTH="334" HEIGHT="117" BASELINE="1165 6270 1495 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 6270 1165 6296 1490 6292 1495 6261 1486 6205 1326 6179 1321 6179 1161 6209 1165 6270"/>
+                        </Shape>
+                        <String CONTENT="a time."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l42" HPOS="1356" VPOS="6279" WIDTH="3337" HEIGHT="134" BASELINE="1360 6378 4693 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 6378 1360 6413 4689 6400 4693 6365 4684 6305 4476 6279 4472 6279 4468 6279 4394 6300 4043 6279 4039 6279 4034 6279 4030 6279 3995 6305 3792 6305 3735 6279 3731 6279 3727 6279 3575 6305 3540 6283 3536 6283 3532 6283 3527 6283 3523 6283 3449 6305 3393 6283 3389 6283 3384 6283 3380 6283 3328 6305 3116 6283 3111 6283 3003 6305 2942 6283 2938 6283 2934 6283 2830 6305 2747 6283 2743 6283 2739 6283 2734 6283 2730 6283 2700 6305 2535 6287 2530 6287 2383 6309 2322 6287 2318 6287 2314 6287 1824 6309 1698 6287 1694 6287 1690 6287 1685 6287 1655 6309 1629 6287 1625 6287 1620 6287 1408 6287 1404 6287 1399 6287 1395 6287 1356 6309 1360 6378"/>
+                        </Shape>
+                        <String CONTENT="Fifth Moon, or Nʼulx˙waˊuas (“going in again”). — Last cold. People go"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l43" HPOS="1161" VPOS="6413" WIDTH="1816" HEIGHT="121" BASELINE="1165 6500 2977 6491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 6500 1165 6534 2973 6534 2977 6491 2968 6430 1178 6413 1174 6413 1170 6413 1165 6413 1165 6417 1161 6417 1165 6500"/>
+                        </Shape>
+                        <String CONTENT="into winter houses again for a short time."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l44" HPOS="1352" VPOS="6508" WIDTH="3341" HEIGHT="143" BASELINE="1356 6617 4693 6595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 6617 1356 6651 4689 6634 4693 6595 4689 6530 4650 6508 4645 6508 4641 6508 4637 6508 4632 6508 4628 6508 4593 6530 4268 6508 4264 6508 4260 6508 4186 6530 4138 6508 4134 6508 4130 6508 4125 6508 4121 6508 4091 6530 4052 6508 4047 6508 4043 6508 4039 6508 4034 6508 4004 6534 3358 6513 3354 6513 3350 6513 3293 6539 3090 6517 3085 6517 2799 6539 2756 6517 2752 6517 2747 6517 2743 6517 2678 6543 2496 6521 2491 6521 2487 6521 2483 6521 2448 6543 2132 6521 2127 6521 1984 6547 1404 6526 1399 6526 1395 6526 1391 6526 1352 6547 1356 6617"/>
+                        </Shape>
+                        <String CONTENT="Sixth Moon, or Nxuˊit (“coming out”). — Winter houses left for good."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-080_l45" HPOS="1165" VPOS="6638" WIDTH="1292" HEIGHT="130" BASELINE="1170 6729 2457 6720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6729 1170 6768 2457 6759 2457 6720 2448 6664 2114 6664 2067 6638 2062 6638 2058 6638 2054 6638 2049 6638 2015 6660 1950 6638 1945 6638 1941 6638 1937 6638 1932 6638 1906 6660 1807 6638 1802 6638 1798 6638 1750 6664 1707 6643 1703 6643 1698 6643 1694 6643 1638 6664 1399 6643 1395 6643 1391 6643 1295 6664 1187 6643 1183 6643 1178 6643 1174 6643 1174 6647 1170 6647 1165 6647 1170 6729"/>
+                        </Shape>
+                        <String CONTENT="People catch fish in bag-nets."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

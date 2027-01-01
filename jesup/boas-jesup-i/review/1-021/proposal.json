@@ -1,0 +1,133 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "OPERATIONS OF THE EXPEDITION IN 1897."
+    },
+    "1": {
+      "text": "MAP."
+    },
+    "2": {
+      "text": "The Jesup North Pacific Expedition was organized early in the year"
+    },
+    "3": {
+      "text": "1897. The area in which its investigations are carried on is little known."
+    },
+    "4": {
+      "text": "Although the literature relating to the North Pacific coast is quite exten-"
+    },
+    "5": {
+      "text": "sive, very few thorough anthropological researches dealing with it have"
+    },
+    "6": {
+      "text": "been published. On the Asiatic side the description of Kamtchatka, by"
+    },
+    "7": {
+      "text": "Steller, is worthy of note, and the reports of Leopold von Schrenck, on the",
+      "note": "ink blot over the t of Steller",
+      "class": "artifact",
+      "as_printed": {
+        "Steller": "S-t-e-l-l-e-r, t partly covered by an ink blot"
+      },
+      "second": {
+        "5": {
+          "read": "Steller, is",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "tribes of the Amoor region, are of fundamental importance. In America the"
+    },
+    "9": {
+      "text": "Russian missionary Vemiaminof gave descriptions of the languages of Alaska,"
+    },
+    "10": {
+      "text": "which are of permanent value. Later on, Horatio Hale’s work as a member"
+    },
+    "11": {
+      "text": "of the Wilkes Expedition brought clearness into the confusion of languages"
+    },
+    "12": {
+      "text": "of the southern part of the coast. Still later important work was done by"
+    },
+    "13": {
+      "text": "George Gibbs and Myron Eells in Washington and southern British Columbia;"
+    },
+    "14": {
+      "text": "by George M. Dawson in British Columbia; and by William H. Dall in"
+    },
+    "15": {
+      "text": "Alaska. A systematic investigation of the tribes of British Columbia was in-"
+    },
+    "16": {
+      "text": "augurated by the British Association for the Advancement of Science, which",
+      "note": "ink blot in left margin beside 'augurated'",
+      "class": "artifact"
+    },
+    "17": {
+      "text": "in 1883 appointed a committee charged with this work. The operations of"
+    },
+    "18": {
+      "text": "the committee extended over a period of fourteen years, and field-work was",
+      "note": "ink blot over the end of 'committee'",
+      "class": "artifact"
+    },
+    "19": {
+      "text": "conducted under the auspices of the committee from 1888 to 1897. The",
+      "note": "fly speck between 'the' and 'auspices'",
+      "class": "artifact"
+    },
+    "20": {
+      "text": "Jesup Expedition continues the systematic work of this committee over a"
+    },
+    "21": {
+      "text": "wider area, and expands it on lines that were not touched upon before."
+    },
+    "22": {
+      "text": "The committee directed its attention mainly to the languages, customs,"
+    },
+    "23": {
+      "text": "and physical characteristics of the tribes of British Columbia, and its work"
+    },
+    "24": {
+      "text": "was nearly completed in 1896. It only remained to study the physical types"
+    },
+    "25": {
+      "text": "of the northern interior of British Columbia. The plan for this final work"
+    },
+    "26": {
+      "text": "had been elaborated prior to the organization of the Jesup Expedition. Since"
+    },
+    "27": {
+      "text": "the plan of the latter expedition made it necessary to supplement the work"
+    },
+    "28": {
+      "text": "of the committee of the British Association, particularly in regard to archæ-"
+    },
+    "29": {
+      "text": "ological and somatological research, it was deemed best to combine the"
+    },
+    "30": {
+      "text": "two expeditions. The committee of the British Association and Mr. Jesup"
+    },
+    "31": {
+      "text": "agreed to pursue a common plan. It is due to this enlightened policy that"
+    },
+    "32": {
+      "text": "unnecessary duplication of work was avoided, and that the new work can"
+    },
+    "33": {
+      "text": "be taken up where the old work ceased. During the year 1897 anthro-"
+    },
+    "34": {
+      "text": "pometric work in northern British Columbia, and linguistic work on the"
+    },
+    "35": {
+      "text": "[7]"
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "406"
+    },
+    "1": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "resolved": "Æ = U+00C6",
+      "as_printed": {
+        "ARCHÆOLOGY": "ARCHÆOLOGY, Æ ligature as printed"
+      },
+      "second": {
+        "25": {
+          "read": "ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "(Qwîltcaˊna). There are three main talus slopes between this knoll and the lake,",
+      "native": "Qwîltcaˊna",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA",
+      "second": {
+        "8": {
+          "read": "(Qwîltcaˊna).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "in all of which were graves marked by sticks and twigs. Charlie Tcilaxitca, who",
+      "native": "Tcilaxitca",
+      "second": {
+        "88": {
+          "read": "Tcilaxitca,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "is about sixty years of age and a brother of the chief of this reserve, related that"
+    },
+    "5": {
+      "text": "when he first saw the place, it resembled a patch of small dead trees, so numerous"
+    },
+    "6": {
+      "text": "were the twigs marking graves on the slope. The rocks were piled up over the"
+    },
+    "7": {
+      "text": "graves, but the piles were so low that they were difficult to find, except when"
+    },
+    "8": {
+      "text": "marked by twigs (Plate XXV, Fig. 2)."
+    },
+    "9": {
+      "text": "Ululaˊmqēn, or Iron-Head, a man about seventy years of age, who was born at",
+      "native": "Ululaˊmqēn",
+      "resolved": "ˊ = U+02CA | ē = e+U+0304",
+      "meaning": {
+        "Ululaˊmqēn": "Iron-Head"
+      },
+      "second": {
+        "7": {
+          "read": "Ululaˊmqēn,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "the lower end of Nicola Lake, and lived on this reserve, gave the following history"
+    },
+    "11": {
+      "text": "of these graves. One spring, when his father was a young man, and before he"
+    },
+    "12": {
+      "text": "himself was born, about fifty Nicola Athapascans were living in an underground"
+    },
+    "13": {
+      "text": "house where the church is now.¹ From there on to the flat close to the lake,"
+    },
+    "14": {
+      "text": "between it and the rock-slides, a party of about a hundred Thompson Indians"
+    },
+    "15": {
+      "text": "were camping in lodges among the bushes which skirt the shore, and give the"
+    },
+    "16": {
+      "text": "place its name. A few of them had come from near Spences Bridge, and many"
+    },
+    "17": {
+      "text": "from Lytton, to fish in Nicola Lake. In the evening one of the Nicola"
+    },
+    "18": {
+      "text": "Athapascans noticed some people without horses walking along the hillsides on"
+    },
+    "19": {
+      "text": "the northern border of the lake. He reported what he had seen, but the people"
+    },
+    "20": {
+      "text": "thought they were only hunters or some persons out for a stroll. All went well"
+    },
+    "21": {
+      "text": "until some time after dark, when they heard a cry like that of an owl from the hill-"
+    },
+    "22": {
+      "text": "side to the eastward. Then a coyote-cry answered, and so on, along the hillside"
+    },
+    "23": {
+      "text": "surrounding the camp on the eastward, until the cries of two owls, one fox, two"
+    },
+    "24": {
+      "text": "coyotes, and a bald-headed eagle, had been heard. The fires were burning"
+    },
+    "25": {
+      "text": "brightly in the dark night, and the people were all eating. When they noticed"
+    },
+    "26": {
+      "text": "these cries, they grew suspicious, especially when later they heard the note of a"
+    },
+    "27": {
+      "text": "robin nearer the camp than that bird would naturally come. A boy was sent"
+    },
+    "28": {
+      "text": "out to see who uttered the cr?e objected; but the people made him go, never",
+      "doubt": {
+        "cr?e": "letters under the black blot, possibly y. H"
+      },
+      "second": {
+        "39": {
+          "read": "cr□e",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "thinking it might be an enemy’s cry. Being afraid, the boy stuck a lighted piece"
+    },
+    "30": {
+      "text": "of pitch-wood in his head-dress. When he had gone a little distance, a Shuswap"
+    },
+    "31": {
+      "text": "warrior, one of a party from near Kamloops, who had probably made the noise,"
+    },
+    "32": {
+      "text": "jumped up and struck him on the head, killing him. Immediately, while most of"
+    },
+    "33": {
+      "text": "the people were still eating, not having had time to learn of this murder, the"
+    },
+    "34": {
+      "text": "war-cries of the entire attacking party were heard. The enemy consisted of about"
+    },
+    "35": {
+      "text": "two hundred young warriors. They killed the whole fishing-party except a few"
+    },
+    "36": {
+      "text": "young women, whom they made their slaves. Two Thompsons, one man and one"
+    },
+    "37": {
+      "text": "woman, escaped by swimming across the lake. All the people in the underground"
+    },
+    "38": {
+      "text": "house were killed. The narrator did not know of any noted Indians being"
+    },
+    "39": {
+      "text": "present among the victims. The Shuswap left most of the property of the slain"
+    },
+    "40": {
+      "text": "behind, in their haste to return before an avenging party could be organized."
+    },
+    "41": {
+      "text": "Shortly after this, Nkwalaˊ, a chief of the Nicola Athapascans, but partly of",
+      "native": "Nkwalaˊ",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "31": {
+          "read": "Nkwalaˊ, a",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "Okanagon blood, arrived with a party of friends from his home on the eastern"
+    },
+    "43": {
+      "text": "side of Douglas Lake. He was one of the greatest chiefs of the whole region,"
+    },
+    "44": {
+      "text": "¹ Remains of underground houses were found where he said, and were probably known to him."
+    }
+  }
+}

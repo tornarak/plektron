@@ -1,0 +1,455 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+  },
+  "1": {
+   "text": "33"
+  },
+  "2": {
+   "text": "paint. They taught him the methods of hunting, and, according to some,"
+  },
+  "3": {
+   "text": "they made the fish. The Bella Coola say, when carving a design, that Mas-"
+  },
+  "4": {
+   "text": "masalāˊnix gives them the idea which they are working out.",
+   "native": "masalāˊnix",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "9": {
+     "read": "masalāˊnix",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "Sᴇnx has a daughter named Spʼîx˙pʼîk˙nᴇˊm, who invented the art of",
+   "native": "Sᴇnx Spʼîx˙pʼîk˙nᴇˊm",
+   "resolved": "ᴇ = U+1D07 | ʼ = U+02BC | î = i+U+0302 | ˙ = U+02D9 | ˊ = U+02CA",
+   "second": {
+    "3": {
+     "read": "Sᴇnx",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "51": {
+     "read": "Spʼîx˙pʼîk˙nᴇˊm,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "working cedar-bark. Her figure is also used in the kūˊsiut ceremonial, in",
+   "native": "kūˊsiut",
+   "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+   "as_typed": "working cedar-bark. Her figure is also used in the {ku='siut} ceremonial, in"
+  },
+  "7": {
+   "text": "which the invention of the preparation of cedar-bark is represented. This",
+   "second": {
+    "96": {
+     "read": "This",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "deity has an assistant called Ōmatōsêˊk˙, who supports the stick over the",
+   "native": "Ōmatōsêˊk˙",
+   "resolved": "Ō = O+U+0304 | ō = o+U+0304 | ê = e+U+0302 | ˊ = U+02CA | ˙ = U+02D9",
+   "second": {
+    "49": {
+     "read": "Ōmatōsêˊk˙,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "edge of which she is breaking the bark. When first breaking bark, she"
+  },
+  "10": {
+   "text": "shouts, “Aʟētx siäyaˊltxau ti Ōmatōsêˊk˙stix˙” (“Bring to me Ōmatōsêˊk˙”).",
+   "native": "Aʟētx siäyaˊltxau ti Ōmatōsêˊk˙stix˙ Ōmatōsêˊk˙",
+   "resolved": "ʟ = U+029F | ē = e+U+0304 | ä = a+U+0308 | ˊ = U+02CA | Ō = O+U+0304 | ō = o+U+0304 | ê = e+U+0302 | ˙ = U+02D9",
+   "second": {
+    "51": {
+     "read": "Ōmatōsêˊk˙stix˙”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "Ōmatōsêˊk˙”).",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "18": {
+     "read": "shouts, “Aʟētx siäyaˊltxau",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "72": {
+     "read": "(“Bring to me",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "After he has been given to her, she shouts, “Aʟētx siäyaˊltxau ta tqᴇnk˙ʟts”",
+   "native": "Aʟētx siäyaˊltxau ta tqᴇnk˙ʟts",
+   "resolved": "ʟ = U+029F | ē = e+U+0304 | ä = a+U+0308 | ˊ = U+02CA | ᴇ = U+1D07 | ˙ = U+02D9",
+   "second": {
+    "61": {
+     "read": "“Aʟētx",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "74": {
+     "read": "siäyaˊltxau",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "tqᴇnk˙ʟts”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "(“Bring me the board on which to break the bark”). After receiving this,"
+  },
+  "13": {
+   "text": "she demands the cedar-bark breaker, saying, “Aʟētx snukpānʟaiˊts ti",
+   "native": "Aʟētx snukpānʟaiˊts ti",
+   "resolved": "ʟ = U+029F | ē = e+U+0304 | ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "80": {
+     "read": "“Aʟētx snukpānʟaiˊts",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "spʼēˊk˙tats.” Finally she asks for cedar-bark, saying, “Aʟētx kᵘʟōlʟōlᴇmx˙laix˙",
+   "native": "spʼēˊk˙tats Aʟētx kᵘʟōlʟōlᴇmx˙laix˙",
+   "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F | ᵘ = U+1D58 | ō = o+U+0304 | ᴇ = U+1D07",
+   "doubt": {
+    "kᵘʟōlʟōlᴇmx˙laix˙": "final mark may be a hyphen -"
+   },
+   "second": {
+    "89": {
+     "read": "kᵘʟōlʟōlᴇmx˙laix˙",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "8": {
+     "read": "spʼēˊk˙tats.”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "84": {
+     "read": "“Aʟētx kᵘʟōlʟōlᴇmx˙laix˙",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "27": {
+     "read": "Finally she asks",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "54": {
+     "read": "for cedar-bark, saying,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "ti spʼēˊk˙ētstēx˙.” Then she begins to work, singing,—",
+   "native": "ti spʼēˊk˙ētstēx˙",
+   "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+   "second": {
+    "20": {
+     "read": "spʼēˊk˙ētstēx˙.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "“Ēˊsta aʟk˙ʼx˙auwēˊt ōʟʼᴇnsʟʼᴇˊmsta la lauˊs",
+   "native": "Ēˊsta aʟk˙ʼx˙auwēˊt ōʟʼᴇnsʟʼᴇˊmsta la lauˊs",
+   "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9 | ʼ = U+02BC | ē = e+U+0304 | ō = o+U+0304 | ᴇ = U+1D07",
+   "second": {
+    "40": {
+     "read": "“Ēˊsta aʟk˙ʼx˙auwēˊt ōʟʼᴇnsʟʼᴇˊmsta",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "la lauˊs",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "Ēˊsta ntsanēˊts tsi Spʼēx˙pʼēk˙înᴇˊmtas Sᴇnxalâˊoʟla.”",
+   "native": "Ēˊsta ntsanēˊts tsi Spʼēx˙pʼēk˙înᴇˊmtas Sᴇnxalâˊoʟla",
+   "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304 | ʼ = U+02BC | ˙ = U+02D9 | î = i+U+0302 | ᴇ = U+1D07 | â = a+U+0302 | ʟ = U+029F",
+   "as_printed": {
+    "Sᴇnxalâˊoʟla": "the scan shows o-ʟ-l-a (no ᴇ)"
+   },
+   "second": {
+    "85": {
+     "read": "Sᴇnxalâˊoʟla.”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "5": {
+     "read": "Ēˊsta",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "55": {
+     "read": "Spʼēx˙pʼēk˙înᴇˊmtas",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "23": {
+     "read": "ntsanēˊts tsi",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "(“Behold me, ye who are not initiated!"
+  },
+  "19": {
+   "text": "I am the Cedar-bark Breaker of Sᴇnxalâˊoʟla.”)",
+   "native": "Sᴇnxalâˊoʟla",
+   "resolved": "ᴇ = U+1D07 | â = a+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+   "second": {
+    "83": {
+     "read": "Sᴇnxalâˊoʟla.”)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "It seems that most of the Bella Coola maintain that the Raven also"
+  },
+  "21": {
+   "text": "lives in the House of Myths, but this point of their mythology is somewhat"
+  },
+  "22": {
+   "text": "obscure and contradictory. According to the tradition of a number of fami-"
+  },
+  "23": {
+   "text": "lies, the Raven was one of the beings sent down by Sᴇnx to our world to",
+   "native": "Sᴇnx",
+   "resolved": "ᴇ = U+1D07",
+   "as_typed": "lies, the Raven was one of the beings sent down by {Se_nx} to our world to"
+  },
+  "24": {
+   "text": "become the ancestor of man, but at the same time it is told that he invented"
+  },
+  "25": {
+   "text": "certain arts. It is stated that he made the first salmon-trap (aʟtkʼuˊl), which",
+   "native": "aʟtkʼuˊl",
+   "resolved": "ʟ = U+029F | ʼ = U+02BC | ˊ = U+02CA",
+   "second": {
+    "85": {
+     "read": "(aʟtkʼuˊl),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "is used in connection with the salmon-weir."
+  },
+  "27": {
+   "text": "It is also said that Masmasalāˊnix attempted to make the whistles for the",
+   "native": "Masmasalāˊnix",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "note": "small ink speck off the end of the line, not type",
+   "class": "artifact",
+   "second": {
+    "37": {
+     "read": "Masmasalāˊnix",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "winter ceremonial, that he was unsuccessful, and that the Raven succeeded"
+  },
+  "29": {
+   "text": "in making them; also that the Raven came down to give the world its"
+  },
+  "30": {
+   "text": "present shape. He instituted the festivals of the Bella Coola, and then"
+  },
+  "31": {
+   "text": "returned to the House of Myths."
+  },
+  "32": {
+   "text": "Besides all these deities, there are nine brothers and their sister particu-"
+  },
+  "33": {
+   "text": "larly concerned with the observations of the kūˊsiut ceremonial (Plate IX,",
+   "native": "kūˊsiut",
+   "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+   "as_typed": "larly concerned with the observations of the {ku='siut} ceremonial (Plate IX,",
+   "second": {
+    "65": {
+     "read": "kūˊsiut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "Figs. 1-9). The names of the brothers are, Xēmxēmalâˊoʟla, Xēˊmtsiwa,",
+   "native": "Xēmxēmalâˊoʟla Xēˊmtsiwa",
+   "resolved": "ē = e+U+0304 | â = a+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+   "as_printed": {
+    "Xēmxēmalâˊoʟla": "the scan shows a curled comma ʼ after â",
+    "Xēˊmtsiwa": "the scan shows a curled comma ʼ after ē"
+   },
+   "second": {
+    "72": {
+     "read": "Xēmxēmalâˊoʟla,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "92": {
+     "read": "Xēˊmtsiwa,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "81": {
+     "read": "Xēmxēmalâˊoʟla, Xēˊmtsiwa,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Ōmqʼōmkīˊlik˙a, Qʼōˊmtsiwa, Aimalâˊôʟᴇla, Aiʼumkiˊlik˙a, Kᵘlēˊlias, Qʼulaxāˊwa,",
+   "native": "Ōmqʼōmkīˊlik˙a Qʼōˊmtsiwa Aimalâˊôʟᴇla Aiʼumkiˊlik˙a Kᵘlēˊlias Qʼulaxāˊwa",
+   "resolved": "Ō = O+U+0304 | ʼ = U+02BC | ō = o+U+0304 | ī = i+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | â = a+U+0302 | ô = o+U+0302 | ʟ = U+029F | ᴇ = U+1D07 | ᵘ = U+1D58 | ē = e+U+0304 | ā = a+U+0304",
+   "doubt": {
+    "Kᵘlēˊlias": "mark after ē may be ˊ"
+   },
+   "as_printed": {
+    "Ōmqʼōmkīˊlik˙a": "the scan shows qʼ, ō, kɪˊlik˙a",
+    "Aimalâˊôʟᴇla": "the scan prints it so; looked at beside the near word by the coordinator",
+    "Aiʼumkiˊlik˙a": "the scan prints it so; looked at beside the near word by the coordinator",
+    "Kᵘlēˊlias": "the scan prints it so; looked at beside the near word by the coordinator"
+   },
+   "second": {
+    "9": {
+     "read": "Ōmqʼōmkīˊlik˙a,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "Kᵘlēˊlias,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "26": {
+     "read": "Ōmqʼōmkīˊlik˙a, Qʼōˊmtsiwa, Aimalâˊôʟᴇla,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "76": {
+     "read": "Aiʼumkiˊlik˙a, Kᵘlēˊlias, Qʼulaxāˊwa,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "Āˊtʼmākᵘ; and of their sister, ʟʼētsāˊaplēʟāna. These deities are painted with",
+   "native": "Āˊtʼmākᵘ ʟʼētsāˊaplēʟāna",
+   "resolved": "Ā = A+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ā = a+U+0304 | ᵘ = U+1D58 | ʟ = U+029F | ē = e+U+0304",
+   "doubt": {
+    "ʟʼētsāˊaplēʟāna": "first e may have no macron"
+   },
+   "second": {
+    "49": {
+     "read": "ʟʼētsāˊaplēʟāna.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "6": {
+     "read": "Āˊtʼmākᵘ;",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "50": {
+     "read": "ʟʼētsāˊaplēʟāna.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "certain designs. Xēmxēmalâˊoʟla and Xēˊmtsiwa are painted with the de-",
+   "native": "Xēmxēmalâˊoʟla Xēˊmtsiwa",
+   "resolved": "ē = e+U+0304 | â = a+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+   "second": {
+    "34": {
+     "read": "Xēmxēmalâˊoʟla",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "58": {
+     "read": "Xēˊmtsiwa",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "signs of the full moon (the former carries a staff wound with red and white",
+   "second": {
+    "96": {
+     "read": "white",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "cedar-bark); Ōmqʼōmkīˊlik˙a and Qʼōˊmtsiwa, with the design of the half-",
+   "native": "Ōmqʼōmkīˊlik˙a Qʼōˊmtsiwa",
+   "resolved": "Ō = O+U+0304 | ʼ = U+02BC | ō = o+U+0304 | ī = i+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+   "second": {
+    "28": {
+     "read": "Ōmqʼōmkīˊlik˙a",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "52": {
+     "read": "Qʼōˊmtsiwa,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "moon; Aimalâˊôʟᴇla and Aiʼumkiˊlik˙a, with the design representing the",
+   "native": "Aimalâˊôʟᴇla Aiʼumkiˊlik˙a",
+   "resolved": "â = a+U+0302 | ˊ = U+02CA | ô = o+U+0302 | ʟ = U+029F | ᴇ = U+1D07 | ʼ = U+02BC | ˙ = U+02D9",
+   "second": {
+    "17": {
+     "read": "Aimalâˊôʟᴇla",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "42": {
+     "read": "Aiʼumkiˊlik˙a,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "stars; Kᵘlēˊlias, with the design of the rainbow; Qʼulaxāˊwa, with the de-",
+   "native": "Kᵘlēˊlias Qʼulaxāˊwa",
+   "resolved": "ᵘ = U+1D58 | ē = e+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ā = a+U+0304",
+   "doubt": {
+    "Kᵘlēˊlias": "mark after ē may be ˊ"
+   },
+   "second": {
+    "15": {
+     "read": "Kᵘlēˊlias,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "16": {
+     "read": "Kᵘlēˊlias,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "75": {
+     "read": "Qʼulaxāˊwa,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "5—MEM. AM. MUS. NAT. HIST., VOL. II. AUG., 1898."
+  }
+ }
+}

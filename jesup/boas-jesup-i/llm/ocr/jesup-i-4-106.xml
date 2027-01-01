@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-106.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-106.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-106" HPOS="1196" VPOS="1490" WIDTH="3562" HEIGHT="5261"><TextLine ID="mz_4-106_l1" HPOS="1226" VPOS="1490" WIDTH="3068" HEIGHT="126" BASELINE="1230 1560 4294 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1230 1560 1226 1586 1343 1612 1347 1612 2739 1594 2760 1612 2760 1616 2765 1616 2769 1616 2773 1616 4290 1594 4294 1568 4290 1499 1230 1490 1230 1560"/>
+                        </Shape>
+                        <String CONTENT="264 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l2" HPOS="1404" VPOS="1724" WIDTH="3354" HEIGHT="117" BASELINE="1408 1811 4758 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 1811 1408 1841 4754 1837 4758 1802 4749 1737 1451 1724 1447 1724 1443 1724 1404 1741 1408 1811"/>
+                        </Shape>
+                        <String CONTENT="Another weapon was made of a polished greenish stone. Its blade, sharpened"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l3" HPOS="1209" VPOS="1841" WIDTH="3540" HEIGHT="130" BASELINE="1209 1928 4749 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1928 1209 1958 4745 1971 4749 1928 4749 1867 4624 1841 4619 1841 3380 1863 3324 1841 3319 1841 3315 1841 3311 1841 3267 1863 3207 1841 3202 1841 3198 1841 3194 1841 3116 1863 2973 1841 2968 1841 2752 1863 2656 1841 2652 1841 2647 1841 2643 1841 2639 1841 2608 1863 2539 1841 2535 1841 2530 1841 2526 1841 2448 1863 2305 1841 2301 1841 2296 1841 2236 1863 2049 1841 2045 1841 2041 1841 2036 1841 2006 1867 1789 1867 1659 1841 1655 1841 1651 1841 1568 1863 1512 1841 1508 1841 1503 1841 1499 1841 1495 1841 1456 1867 1209 1867 1209 1928"/>
+                        </Shape>
+                        <String CONTENT="on each edge, was from three inches to three inches and a half wide, terminating"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l4" HPOS="1209" VPOS="1975" WIDTH="3545" HEIGHT="109" BASELINE="1209 2040 4754 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2040 1209 2084 4754 2084 4754 2040 4749 1975 1209 1975 1209 2040"/>
+                        </Shape>
+                        <String CONTENT="at one end in a long point for stabbing. The other end was small, and finished"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l5" HPOS="2999" VPOS="2075" WIDTH="1742" HEIGHT="117" BASELINE="3003 2162 4741 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3003 2162 3003 2192 4736 2184 4741 2153 4732 2093 3085 2075 3081 2075 3077 2075 2999 2097 3003 2162"/>
+                        </Shape>
+                        <String CONTENT="with a knob for grasping in the hand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l6" HPOS="3003" VPOS="2188" WIDTH="1746" HEIGHT="121" BASELINE="3007 2275 4749 2266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3007 2275 3007 2309 4745 2301 4749 2266 4741 2210 4143 2188 4138 2188 3003 2210 3007 2275"/>
+                        </Shape>
+                        <String CONTENT="The whole weapon was about two feet"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l7" HPOS="2999" VPOS="2301" WIDTH="1742" HEIGHT="130" BASELINE="3003 2396 4741 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3003 2396 3003 2431 4736 2418 4741 2383 4732 2322 4177 2301 4173 2301 4169 2301 4164 2301 4138 2322 3991 2305 3987 2305 2999 2327 3003 2396"/>
+                        </Shape>
+                        <String CONTENT="long. It was scarce, and highly prized by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l8" HPOS="2994" VPOS="2413" WIDTH="1747" HEIGHT="126" BASELINE="2999 2509 4741 2496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2999 2509 2999 2539 4736 2526 4741 2496 4732 2439 4628 2413 4624 2413 4619 2413 4559 2435 4494 2413 4489 2413 4485 2413 4481 2413 4476 2413 4446 2435 4091 2418 4086 2418 4082 2418 4078 2418 4078 2422 4056 2439 3657 2418 3653 2418 3649 2418 3566 2444 3042 2422 3038 2422 3033 2422 3029 2422 2994 2439 2999 2509"/>
+                        </Shape>
+                        <String CONTENT="the Indians. It was evidently similar"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l9" HPOS="2999" VPOS="2535" WIDTH="1746" HEIGHT="138" BASELINE="3003 2626 4745 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3003 2626 3003 2652 3826 2673 3831 2673 3956 2652 4745 2652 4745 2617 4736 2556 4000 2535 3995 2535 3861 2556 3168 2539 3163 2539 2999 2561 3003 2626"/>
+                        </Shape>
+                        <String CONTENT="to the stone daggers found by Harlan"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l10" HPOS="2999" VPOS="2647" WIDTH="1742" HEIGHT="122" BASELINE="3003 2743 4741 2734" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3003 2743 3003 2769 4736 2764 4741 2734 4732 2673 4407 2647 4403 2647 4398 2647 4394 2647 4394 2652 4372 2673 4052 2673 3917 2647 3913 2647 3779 2673 3150 2652 3146 2652 3142 2652 3085 2673 3029 2652 3025 2652 3020 2652 3016 2652 3012 2652 3012 2656 3007 2656 2999 2660 3003 2743"/>
+                        </Shape>
+                        <String CONTENT="I. Smith in the shell-heap of Eburne"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l11" HPOS="2999" VPOS="2760" WIDTH="1733" HEIGHT="143" BASELINE="3003 2851 4732 2864" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3003 2851 2999 2886 3020 2903 3025 2903 3029 2903 3033 2903 4728 2890 4732 2864 4732 2795 4693 2769 4689 2769 4684 2769 4680 2769 4676 2769 4563 2795 4277 2769 4273 2769 4268 2769 4264 2769 4229 2795 4082 2764 3982 2764 3978 2764 3974 2764 3969 2764 3969 2769 3943 2790 3757 2790 3735 2769 3735 2764 3731 2764 3727 2764 3722 2764 3480 2786 3441 2760 3436 2760 3432 2760 3428 2760 3423 2760 3419 2760 3389 2782 3354 2760 3350 2760 3345 2760 3341 2760 3337 2760 3332 2760 3332 2764 3306 2786 3207 2764 3202 2764 3003 2782 3003 2851"/>
+                        </Shape>
+                        <String CONTENT="on the delta of Fraser River (Fig. 249)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l12" HPOS="2999" VPOS="2886" WIDTH="1742" HEIGHT="121" BASELINE="3003 2977 4741 2964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3003 2977 3003 3007 4736 3007 4741 2964 4728 2886 3896 2907 3761 2886 3757 2886 3540 2912 3025 2890 3020 2890 3016 2890 3012 2890 3012 2894 3007 2894 2999 2899 3003 2977"/>
+                        </Shape>
+                        <String CONTENT="Shorter stone clubs of this kind, of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l13" HPOS="1196" VPOS="5676" WIDTH="3558" HEIGHT="143" BASELINE="1200 5789 4754 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4359 5681 4316 5681 4299 5676 4173 5676 4143 5676 4099 5676 4056 5676 4013 5676 3969 5676 3961 5676 3909 5694 2448 5689 2409 5694 2392 5694 2357 5711 2062 5698 2062 5702 2019 5702 1976 5702 1932 5702 1889 5707 1846 5707 1802 5707 1759 5707 1716 5711 1672 5711 1629 5711 1607 5711 1568 5711 1542 5715 1503 5715 1196 5724 1200 5789 1200 5819 4749 5780 4754 5750 4745 5689 4364 5681 4359 5681"/>
+                        </Shape>
+                        <String CONTENT="square cross-section, were often concealed about the person, and used in sudden"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l14" HPOS="1196" VPOS="5789" WIDTH="3545" HEIGHT="165" BASELINE="1200 5906 4741 5863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5906 1200 5954 4741 5893 4741 5863 4732 5802 3679 5789 3675 5789 3670 5789 3666 5789 3636 5815 1573 5815 1568 5815 1564 5815 1560 5815 1534 5837 1425 5819 1421 5819 1196 5841 1200 5906"/>
+                        </Shape>
+                        <String CONTENT="attacks (Fig. 250). A similar instrument was made of elk-antler, bone, or wood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l15" HPOS="1209" VPOS="5897" WIDTH="3545" HEIGHT="152" BASELINE="1213 6019 4754 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6019 1213 6049 4749 6010 4754 5980 4745 5923 4416 5897 4411 5897 4407 5897 4346 5923 3822 5906 3818 5906 3813 5906 3727 5928 3666 5906 3662 5906 3657 5906 3458 5932 3176 5910 3172 5910 3168 5910 3090 5936 2964 5915 2960 5915 2778 5941 2743 5919 2739 5919 2734 5919 2730 5919 2474 5941 2396 5919 2392 5919 2387 5919 2383 5919 2275 5945 2110 5923 2106 5923 1945 5949 1209 5949 1213 6019"/>
+                        </Shape>
+                        <String CONTENT="The one represented in Fig. 251 is made of birch-wood. The groups of cross-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l16" HPOS="1200" VPOS="6014" WIDTH="3549" HEIGHT="156" BASELINE="1204 6136 4749 6097" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 6136 1204 6170 3094 6170 3094 6166 3250 6144 3562 6162 3566 6162 3571 6162 3618 6140 3952 6157 3956 6157 4745 6127 4749 6097 4728 6032 4355 6014 4351 6014 4346 6014 4342 6014 4342 6019 4320 6036 4169 6019 4164 6019 3952 6040 3666 6023 3662 6023 3514 6045 3267 6027 3263 6027 3146 6049 2799 6032 2795 6032 2791 6032 2747 6053 2379 6036 2374 6036 2370 6036 2318 6058 2166 6040 2162 6040 1200 6062 1204 6136"/>
+                        </Shape>
+                        <String CONTENT="lines represent ribs. To this class of weapons belongs the copper club found at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l17" HPOS="1200" VPOS="6127" WIDTH="3549" HEIGHT="156" BASELINE="1204 6257 4749 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 6257 1204 6283 4745 6248 4749 6214 4728 6149 4390 6127 4385 6127 4381 6127 4281 6153 4195 6131 4190 6131 4186 6131 4004 6157 3748 6136 3744 6136 3740 6136 3675 6162 3649 6140 3644 6140 3640 6140 3636 6140 3497 6162 3363 6140 3358 6140 3354 6140 3350 6140 3315 6166 3155 6144 3150 6144 3146 6144 3068 6166 2734 6149 2730 6149 2726 6149 2721 6149 2691 6170 2483 6153 2478 6153 2374 6175 2262 6153 2257 6153 2253 6153 2179 6179 1989 6157 1984 6157 1980 6157 1976 6157 1945 6179 1707 6162 1703 6162 1499 6188 1235 6166 1230 6166 1226 6166 1222 6166 1200 6183 1204 6257"/>
+                        </Shape>
+                        <String CONTENT="Spuzzum (Part III, Fig. 82). Still another kind had a broad, thin head"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l18" HPOS="1204" VPOS="6248" WIDTH="3541" HEIGHT="148" BASELINE="1209 6365 4745 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6365 1209 6396 4741 6370 4745 6331 4736 6270 4303 6248 4299 6248 3848 6279 1347 6279 1343 6279 1204 6300 1209 6365"/>
+                        </Shape>
+                        <String CONTENT="ending in a spike in front. Into a wooden handle a foot and a half in length,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l19" HPOS="1200" VPOS="6361" WIDTH="3549" HEIGHT="160" BASELINE="1204 6482 4749 6443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 6482 1204 6521 3168 6521 3168 6517 3172 6517 3241 6495 3562 6513 3566 6513 3571 6513 3649 6491 3952 6508 3956 6508 3961 6508 3965 6508 4000 6487 4342 6504 4346 6504 4351 6504 4355 6504 4355 6500 4377 6482 4745 6482 4749 6443 4723 6378 4658 6361 4654 6361 4650 6361 4546 6383 4307 6365 4303 6365 4299 6365 4294 6365 4260 6387 3961 6365 3956 6365 3618 6391 3566 6370 3562 6370 3558 6370 3553 6370 3549 6370 3510 6396 3172 6374 3168 6374 3016 6400 2856 6378 2851 6378 2847 6378 2843 6378 2808 6400 2556 6383 2552 6383 2548 6383 2500 6409 1906 6413 1854 6391 1850 6391 1846 6391 1729 6413 1664 6391 1659 6391 1655 6391 1651 6391 1586 6417 1503 6396 1499 6396 1495 6396 1490 6396 1486 6396 1451 6422 1200 6422 1204 6482"/>
+                        </Shape>
+                        <String CONTENT="stone heads, often axe or tomahawk shaped (Fig. 252), or V (Fig. 299) or spike"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l20" HPOS="1200" VPOS="6491" WIDTH="3554" HEIGHT="143" BASELINE="1204 6599 4754 6560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 6599 1204 6634 4754 6591 4754 6560 4745 6500 3172 6491 3168 6491 3163 6491 3094 6513 2817 6495 2812 6495 2808 6495 2804 6495 2769 6517 1256 6513 1252 6513 1248 6513 1200 6530 1204 6599"/>
+                        </Shape>
+                        <String CONTENT="shaped, were fastened with thongs. Some of these had back spikes. Sometimes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-106_l21" HPOS="1200" VPOS="6617" WIDTH="3549" HEIGHT="134" BASELINE="1204 6720 4749 6677" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 6720 1204 6751 4749 6707 4749 6677 4728 6617 1200 6647 1204 6720"/>
+                        </Shape>
+                        <String CONTENT="horn or bone was substituted for stone. Tomahawks were not used by the"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

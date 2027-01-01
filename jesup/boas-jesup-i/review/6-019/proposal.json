@@ -1,0 +1,144 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature"
+      }
+    },
+    "1": {
+      "text": "415"
+    },
+    "2": {
+      "text": "While the stone hammers or pestles with convex bases were possibly largely"
+    },
+    "3": {
+      "text": "used for crushing food and for a variety of other purposes, yet those with concave"
+    },
+    "4": {
+      "text": "bases were undoubtedly oftener used as hammers for driving wedges, etc. The"
+    },
+    "5": {
+      "text": "deeply-pitted hammer-stone, such as is found in the Great Lake region, was not"
+    },
+    "6": {
+      "text": "seen, but tough pebbles were used for pounding. Some of these are small, and"
+    },
+    "7": {
+      "text": "battered on only one end. Similar unbattered pebbles found with pieces of"
+    },
+    "8": {
+      "text": "glassy basalt in the caches suggest that the former might have been chipping-"
+    },
+    "9": {
+      "text": "hammers. Others are mere pebbles the ends of which were flattened by use in"
+    },
+    "10": {
+      "text": "pounding. One of these hammers (Fig. 346) is very smooth on one side, while"
+    },
+    "11": {
+      "text": "the opposite side is slightly polished. The flattened ends are not battered, but"
+    },
+    "12": {
+      "text": "appear as if the object had been used to pound some soft material, or as if while"
+    },
+    "13": {
+      "text": "in use it had been protected, perhaps by being covered with skin. It may have"
+    },
+    "14": {
+      "text": "served as a club-head.¹ The rubbed sides would tend to confirm the idea that"
+    },
+    "15": {
+      "text": "it had been hafted."
+    },
+    "16": {
+      "text": "The specimen shown in Fig. 347 is a pebble which has been notched or"
+    },
+    "17": {
+      "text": "grooved on two edges. It does not show any battered ends; but another object"
+    },
+    "18": {
+      "text": "of the same kind is slightly abraded on one side. These may have been sinkers"
+    },
+    "19": {
+      "text": "for nets used when fishing in Kamloops Lake, or club-heads which were covered"
+    },
+    "20": {
+      "text": "with skin when in use. Round stones somewhat similar to these were covered"
+    },
+    "21": {
+      "text": "with skin and used as balls.²"
+    },
+    "22": {
+      "text": "Possibly some stones of the"
+    },
+    "23": {
+      "text": "kind here described³ may"
+    },
+    "24": {
+      "text": "have been used for this pur-"
+    },
+    "25": {
+      "text": "pose."
+    },
+    "26": {
+      "text": "Stone celts, the longest"
+    },
+    "27": {
+      "text": "specimens of which Baptiste"
+    },
+    "28": {
+      "text": "said may have been used either as battle-axes or chisels,⁴ were found throughout"
+    },
+    "29": {
+      "text": "the entire region."
+    },
+    "30": {
+      "text": "The bleached piece of antler shown in Fig. 348 was possibly the handle of a"
+    },
+    "31": {
+      "text": "stone chisel. The lower end is cut squarely across, and the upper end is bevelled."
+    },
+    "32": {
+      "text": "The specimen was found in pieces, the soft inner part of the antler being too much"
+    },
+    "33": {
+      "text": "decomposed to determine whether the object was a handle or merely a cylinder of"
+    },
+    "34": {
+      "text": "antler. It is the only archæological evidence secured in this region that tends to"
+    },
+    "35": {
+      "text": "prove a statement of Baptiste, that celt handles were made of antler."
+    },
+    "36": {
+      "text": "The material of the celts is green stone, apparently such as was used for the"
+    },
+    "37": {
+      "text": "¹ See Part IV, Fig. 248. ² Ibid., p. 279. ³ See Part III, p. 142.",
+      "second": {
+        "44": {
+          "read": "² Ibid.,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "68": {
+          "read": "³ See",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "⁴ See Part IV, p. 183.",
+      "second": {
+        "11": {
+          "read": "⁴ See",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

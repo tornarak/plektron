@@ -1,0 +1,19 @@
+{
+  "ref": "4-162",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-162.xml",
+    "bands_sha256": "7b0ea899ca9ea6ba5cada2dd6fe40c622f19e5e88a85c2dce3032aa898a55001",
+    "lines_sha256": "663b9bc8651ee804fd739f7c64f7e04a3a7a36b683b9ad0869777fc3945b2e6c"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 starts flush at hpos 1135 with lower-case 'mile,' mid-sentence, and continues the paragraph from the previous page; by the MainZone-Continued type it has no opening indent and must be a continuation, not MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

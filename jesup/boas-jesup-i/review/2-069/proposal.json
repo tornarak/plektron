@@ -1,0 +1,237 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "89"
+    },
+    "2": {
+      "text": "the Snēnēˊîq will come and take you away.” Then the girl cried, “I wish",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "11": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "the Snēnēˊîq would come and take me.” All of a sudden they heard some",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "11": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "one trying to open the door, and saying, “Come here, I will give you some"
+    },
+    "5": {
+      "text": "tallow.” The girl said, “Now I shall get what I desire;” but her mother",
+      "second": {
+        "73": {
+          "read": "I desire;”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "warned her, saying, “Don’t go. I think that is the Snēnēˊîq. I will give",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "77": {
+          "read": "Snēnēˊîq.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "you some tallow now.” But the girl refused to obey. She ran to the house"
+    },
+    "8": {
+      "text": "door and opened it. The Snēnēˊîq took her, threw her into her basket, and",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "38": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "carried her to her house. She spoke very kindly to her, and offered to fetch"
+    },
+    "10": {
+      "text": "her little sister as a playmate; but the girl asked her for the tallow which"
+    },
+    "11": {
+      "text": "she had promised. While the Snēnēˊîq was gone to get the tallow, the girl",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "44": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "felt somebody touching her rabbit-skin blanket. She looked around, and saw"
+    },
+    "13": {
+      "text": "an old woman sitting just behind her on the floor of the house. The old"
+    },
+    "14": {
+      "text": "woman said, “Don’t eat the tallow that she has gone to fetch. It is not"
+    },
+    "15": {
+      "text": "mountain-goat tallow, but it is the fat of dead people. Also don’t touch any"
+    },
+    "16": {
+      "text": "of the berries that she may bring you, for they are insects, and if you eat"
+    },
+    "17": {
+      "text": "them a root will grow from your back, and you will not be able to move."
+    },
+    "18": {
+      "text": "I ate from her food, and a root grew from my back into the ground, so that"
+    },
+    "19": {
+      "text": "I cannot move. If she offers to bring your little sister, ask her to do so, and"
+    },
+    "20": {
+      "text": "then I will show you how you may kill her. There is only one box in"
+    },
+    "21": {
+      "text": "which she keeps food that you may eat. It stands in that corner. Ask her"
+    },
+    "22": {
+      "text": "to give you food from that box.”"
+    },
+    "23": {
+      "text": "After a while the Snēnēˊîq came with a small basket of berries. She",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "32": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "said to the girl, “I have been picking berries for you. Now eat. They are"
+    },
+    "25": {
+      "text": "good and sweet.” But the girl refused, saying, “Those are not berries, those"
+    },
+    "26": {
+      "text": "are insects, and I don’t eat them.” Then she threw the basket into the fire;"
+    },
+    "27": {
+      "text": "and as soon as what seemed to be berries touched the fire, they began to run"
+    },
+    "28": {
+      "text": "in all directions. Next the Snēnēˊîq went to fetch some tallow. When she",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "44": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "brought it to the girl, the latter said, “I don’t eat man’s fat, I want to have"
+    },
+    "30": {
+      "text": "mountain-goat tallow.” Then the Snēnēˊîq was surprised. She said, “I will",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "49": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "go now and fetch your sister.” The girl encouraged her, saying that she"
+    },
+    "32": {
+      "text": "felt lonely."
+    },
+    "33": {
+      "text": "In the evening the Snēnēˊîq started to fetch the girl. Then the old",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "34": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "woman addressed the girl, saying, “Now you must kill the Snēnēˊîq. If you",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "84": {
+          "read": "Snēnēˊîq.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "don’t do so, you will never return to your home. I was carried away by"
+    },
+    "36": {
+      "text": "her. I ate of her food, and now a root holds me to the ground; and if any"
+    },
+    "37": {
+      "text": "one tries to cut it, I must die. If you stay here more than four nights, a"
+    },
+    "38": {
+      "text": "root will grow from your back, and fasten you to the floor of the house. It"
+    },
+    "39": {
+      "text": "is easy to kill her.” The girl replied, “She is so large, and I am so small,"
+    },
+    "40": {
+      "text": "how shall I accomplish such a feat?” Then the old woman continued,"
+    },
+    "41": {
+      "text": "“ Do you see the mountain-goat horns in that corner of the house? Take"
+    },
+    "42": {
+      "text": "ten of those, and put one on each finger, and one on each thumb. When"
+    },
+    "43": {
+      "text": "the Snēnēˊîq comes back to-morrow morning, stand at the door of this house,",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "10": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "12—MEM. AM. MUS. NAT. HIST., VOL. II. OCT., 1898."
+    }
+  }
+}

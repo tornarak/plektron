@@ -1,0 +1,278 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "96"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS.",
+      "note": "small ink speck before BOAS",
+      "class": "artifact"
+    },
+    "2": {
+      "text": "to their use. Early the next morning, Tʼōtqoaˊya started on the course of",
+      "native": "Tʼōtqoaˊya",
+      "resolved": "ō = o+U+0304 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "59": {
+          "read": "Tʼōtqoaˊya",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "the sun, carrying the torches. Soon he grew impatient, and lighted all the"
+    },
+    "4": {
+      "text": "torches at once. Then it grew very hot. The trees began to burn, and"
+    },
+    "5": {
+      "text": "many animals jumped into the water to save themselves, but the water began"
+    },
+    "6": {
+      "text": "to boil. Then Nūspusᴇlxsak˙aiˊx˙ covered the people with her blanket, and",
+      "native": "Nūspusᴇlxsak˙aiˊx˙",
+      "resolved": "ū = u+U+0304 | ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "31": {
+          "read": "Nūspusᴇlxsak˙aiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "thus saved them. The animals hid under stones. The ermine crept into a"
+    },
+    "8": {
+      "text": "hole, which, however, was not quite large enough, so that the tip of its tail"
+    },
+    "9": {
+      "text": "protruded from the entrance. It was scorched, and since that time the tip"
+    },
+    "10": {
+      "text": "of the ermine’s tail has been black. The mountain-goat hid in a cave, hence"
+    },
+    "11": {
+      "text": "its skin is perfectly white. All the animals that did not hide were scorched,"
+    },
+    "12": {
+      "text": "and therefore have black skins, but the skin on their lower side remained"
+    },
+    "13": {
+      "text": "lighter. When Smaiˊyakila saw what was happening, he said to his son,",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA"
+    },
+    "14": {
+      "text": "“Why do you do so? Do you think it is good that there are no people"
+    },
+    "15": {
+      "text": "on the earth!”¹",
+      "second": {
+        "73": {
+          "read": "earth!”¹",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Smaiˊyakila took him and cast him down from the heavens, saying,",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA"
+    },
+    "17": {
+      "text": "“You shall be the mink, and future generations of man shall hunt you.”"
+    },
+    "18": {
+      "text": "Then Smaiˊyakila caused the waters to rise, so that they covered the",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA"
+    },
+    "19": {
+      "text": "whole country except a few mountains. The mountains Sqtsʟ, Smaʟ, and",
+      "native": "Sqtsʟ Smaʟ",
+      "resolved": "ʟ = U+029F",
+      "second": {
+        "90": {
+          "read": "Smaʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "Nusq!ᴇˊlst on Bella Coola River, and Sîmsᴇmtaˊnē near Bella Bella, were",
+      "native": "Nusq!ᴇˊlst Sîmsᴇmtaˊnē",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | î = i+U+0302 | ē = e+U+0304",
+      "second": {
+        "7": {
+          "read": "Nusq!ᴇˊlst",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "60": {
+          "read": "Sîmsᴇmtaˊnē",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "not covered by the waters. The Bella Coola and Bella Bella tied their"
+    },
+    "22": {
+      "text": "canoes to the tops of these mountains, and for this reason they were not"
+    },
+    "23": {
+      "text": "lost. The Kîˊmxkuitx tied their canoe to the mountain Suwak˙. The",
+      "native": "Kîˊmxkuitx Suwak˙",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "88": {
+          "read": "Suwak˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "23": {
+          "read": "Kîˊmxkuitx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Taliôˊmx˙ tied theirs to the mountain Astsʼᴇlēˊk˙ʟ. Some of the canoe ropes",
+      "native": "Taliôˊmx˙ Astsʼᴇlēˊk˙ʟ",
+      "resolved": "ô = o+U+0302 | ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ᴇ = U+1D07 | ē = e+U+0304 | ʟ = U+029F",
+      "as_printed": {
+        "Taliôˊmx˙": "o carries a circumflex roof (ô)"
+      },
+      "second": {
+        "6": {
+          "read": "Taliôˊmx˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "59": {
+          "read": "Astsʼᴇlēˊk˙ʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "broke, and the people drifted away to distant countries. The deluge extend-"
+    },
+    "26": {
+      "text": "ed over the country of Skeena River; and the people of Nusmāˊmt, the",
+      "native": "Nusmāˊmt",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Nusmāˊmt": "a has a printed macron bar"
+      },
+      "second": {
+        "86": {
+          "read": "Nusmāˊmt,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "Nusmāˊmt,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "descendants of Tēqōˊmnōʟ, drifted away from there, until finally they",
+      "native": "Tēqōˊmnōʟ",
+      "resolved": "ē = e+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "29": {
+          "read": "Tēqōˊmnōʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Tēqōˊmnōʟ": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "28": {
+      "text": "succeeded in tying their canoe to the mountain Sqtsʟ.",
+      "native": "Sqtsʟ",
+      "resolved": "ʟ = U+029F"
+    },
+    "29": {
+      "text": "Finally Smaiˊyakila caused the waters to subside, and the people",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA"
+    },
+    "30": {
+      "text": "descended from the mountains, and rebuilt their villages. The people of"
+    },
+    "31": {
+      "text": "Nusmāˊmt returned to Skeena River, and told their descendants that, since they",
+      "native": "Nusmāˊmt",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "5": {
+          "read": "Nusmāˊmt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "had tied their canoe to the mountain Sqtsʟ, the mountain belonged to them,",
+      "native": "Sqtsʟ",
+      "resolved": "ʟ = U+029F"
+    },
+    "33": {
+      "text": "so that they claimed two countries as their home,—the Bella Coola country",
+      "second": {
+        "66": {
+          "read": "home,—the",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "and that of the Tsimshian. I think that one of the canoes drifted into the"
+    },
+    "35": {
+      "text": "country of the whites."
+    },
+    "36": {
+      "text": "After the water had subsided, Smaiˊyakila said, “I shall not make",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA"
+    },
+    "37": {
+      "text": "another deluge, and I will make the world beautiful.” He told the porcupine"
+    },
+    "38": {
+      "text": "that its meat should serve as food for man, and that the soup made of its"
+    },
+    "39": {
+      "text": "meat should strengthen man, and prevent him from falling sick. And he"
+    },
+    "40": {
+      "text": "said, “Your quills will be used for piercing the ears of women when they"
+    },
+    "41": {
+      "text": "want to perforate them for the use of ear ornaments.” And he gave the"
+    },
+    "42": {
+      "text": "¹ Iaiˊa tōtō tʼaiˊx˙k˙a k˙ʼâs ʟʼᴇˊmstalalōs?",
+      "native": "Iaiˊa tōtō tʼaiˊx˙k˙a k˙ʼâs ʟʼᴇˊmstalalōs",
+      "resolved": "ˊ = U+02CA | ō = o+U+0304 | ʼ = U+02BC | ˙ = U+02D9 | â = a+U+0302 | ʟ = U+029F | ᴇ = U+1D07",
+      "second": {
+        "42": {
+          "read": "tōtō tʼaiˊx˙k˙a k˙ʼâs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "ʟʼᴇˊmstalalōs?",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "10": {
+          "read": "¹ Iaiˊa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

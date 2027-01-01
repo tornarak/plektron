@@ -1,0 +1,208 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "14"
+    },
+    "1": {
+      "text": "BOAS, FACIAL PAINTINGS OF THE INDIANS"
+    },
+    "2": {
+      "text": "and to adapt to animal forms, than the human face. For this reason I"
+    },
+    "3": {
+      "text": "resolved to make a collection of facial paintings such as are used by the"
+    },
+    "4": {
+      "text": "Indians when adorning themselves for festive dances."
+    },
+    "5": {
+      "text": "The subjects that are used for this purpose are largely the crests of the"
+    },
+    "6": {
+      "text": "various families. These are laid on in black, red, blue, and green; the"
+    },
+    "7": {
+      "text": "colors being mixed with grease, and put on with the fingers, with brushes,"
+    },
+    "8": {
+      "text": "or by means of wooden stamps cut out for this purpose."
+    },
+    "9": {
+      "text": "The collection which is discussed in the present paper was obtained"
+    },
+    "10": {
+      "text": "from Ēˊdᴇnsâ, a Haida chief from Masset, one of the most famous artists of",
+      "native": "Ēˊdᴇnsâ",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | â = a+U+0302",
+      "second": {
+        "12": {
+          "read": "Ēˊdᴇnsâ, a",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "the tribe. I have arranged the material in such an order as to begin with"
+    },
+    "12": {
+      "text": "the most realistic, and proceed to higher and higher degrees of convention-"
+    },
+    "13": {
+      "text": "alism, until in the last group of paintings we find a number of purely"
+    },
+    "14": {
+      "text": "geometrical designs representing animal forms."
+    },
+    "15": {
+      "text": "One interesting point was brought out in the beginning of my investi-"
+    },
+    "16": {
+      "text": "gation. The decorations differ according to the rank and wealth of the"
+    },
+    "17": {
+      "text": "wearer. The full and rather realistic representations of animals are consid-"
+    },
+    "18": {
+      "text": "ered of greater value, and as indicating higher rank, than conventional repre-"
+    },
+    "19": {
+      "text": "sentations which consist of symbols of the animals."
+    },
+    "20": {
+      "text": "Before I begin to discuss the meanings of the facial paintings, it may be"
+    },
+    "21": {
+      "text": "well to make a brief statement explaining the social organization of the"
+    },
+    "22": {
+      "text": "Haida. The tribe is divided into two clans,—the Raven clan, or Qʼoāˊla;",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Qʼoāˊla": "Raven clan"
+      },
+      "second": {
+        "94": {
+          "read": "or Qʼoāˊla;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "and the Eagle clan, or G˙itʼinaˊ,—which are exogamous. Each of these clans",
+      "native": "G˙itʼinaˊ",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "meaning": {
+        "G˙itʼinaˊ": "Eagle clan"
+      },
+      "as_printed": {
+        "G˙itʼinaˊ": "G˙itʼinaˊ,—which"
+      },
+      "second": {
+        "37": {
+          "read": "G˙itʼinaˊ,—which",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "42": {
+          "read": "G˙itʼinaˊ,—which",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "is subdivided into a great number of families, many of which derive their"
+    },
+    "25": {
+      "text": "names from the localities at which they are believed to have originated."
+    },
+    "26": {
+      "text": "Each family has a number of crests. A few of these are common to all"
+    },
+    "27": {
+      "text": "the families of the clan. All the G˙itʼinaˊ, for instance, have the eagle, and",
+      "native": "G˙itʼinaˊ",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "G˙itʼinaˊ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "almost all the Qʼoāˊla have the bear and the killer whale. But besides",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "26": {
+          "read": "Qʼoāˊla",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "these, each family has a number of special crests, all of which are derived"
+    },
+    "30": {
+      "text": "from certain traditions setting forth the adventures of an ancestor of the"
+    },
+    "31": {
+      "text": "family. Most of these traditions tell of his encounter with an animal or a"
+    },
+    "32": {
+      "text": "spirit, which, from that time on, became the crest of his family. The"
+    },
+    "33": {
+      "text": "Haida have maternal institutions counting descent in the female line; that"
+    },
+    "34": {
+      "text": "is to say, the child belongs to its mother’s clan, and inherits its maternal"
+    },
+    "35": {
+      "text": "uncle’s rank and property. Not all the members of the family use all its"
+    },
+    "36": {
+      "text": "crests. In the beginning the youth seems to possess the most general crest"
+    },
+    "37": {
+      "text": "of the clan only,—the G˙itʼinaˊ the eagle, and the Qʼoāˊla the bear and the",
+      "native": "G˙itʼinaˊ Qʼoāˊla",
+      "resolved": "G˙ = G+U+02D9 | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "29": {
+          "read": "only,—the G˙itʼinaˊ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "Qʼoāˊla",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "killer whale. As he reaches higher social rank by repeated distributions"
+    },
+    "39": {
+      "text": "of property among the members of the opposite clan, he becomes entitled"
+    },
+    "40": {
+      "text": "to the privilege of using other crests; but the use of the total number be-"
+    },
+    "41": {
+      "text": "longing to the family seems to be restricted to its chief."
+    },
+    "42": {
+      "text": "I shall now proceed to a description of the designs represented on"
+    },
+    "43": {
+      "text": "Plates I-VI.¹"
+    },
+    "44": {
+      "text": "¹ From drawings by Mr. Rudolph Weber."
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "98"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "son?” It did not reply, and he asked the thwarts. He asked the boards"
+    },
+    "3": {
+      "text": "in the bottom of the canoe, and he asked the canoe line; but they did not"
+    },
+    "4": {
+      "text": "reply. He asked the knot-hole. It answered his question, saying, “Those"
+    },
+    "5": {
+      "text": "people whom you abused have returned, and have eaten him.” Then the"
+    },
+    "6": {
+      "text": "Deer was very sad. He paddled on, not caring where he went. He sang"
+    },
+    "7": {
+      "text": "while he was paddling, —"
+    },
+    "8": {
+      "text": "“Aʟnix˙nē kʼōtsanē wasiaiˊs tā mnatsaiˊ anuswāˊʟax˙dē, anuswāˊʟax˙dē.”",
+      "native": "Aʟnix˙nē kʼōtsanē wasiaiˊs tā mnatsaiˊ anuswāˊʟax˙dē anuswāˊʟax˙dē",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ē = e+U+0304 | ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ā = a+U+0304",
+      "second": {
+        "13": {
+          "read": "“Aʟnix˙nē kʼōtsanē",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "anuswāˊʟax˙dē, anuswāˊʟax˙dē.”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "33": {
+          "read": "wasiaiˊs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "(“It is calm, it is calm, but my child is dead.”)"
+    },
+    "10": {
+      "text": "When he was rounding a point of land, he discovered many people. Then"
+    },
+    "11": {
+      "text": "he stopped singing and rubbed his eyes, in order to brush away the tears."
+    },
+    "12": {
+      "text": "Now he saw a large village. Smoke was rising from one of the houses"
+    },
+    "13": {
+      "text": "where a feast was going on. All the people had assembled in this house."
+    },
+    "14": {
+      "text": "They had built a large fire, on which they were heating stones. Two young"
+    },
+    "15": {
+      "text": "men came out of the house and discovered the canoe of the Deer. They"
+    },
+    "16": {
+      "text": "returned, in order to report to the host that a stranger was coming. The"
+    },
+    "17": {
+      "text": "host told the people to wait before beginning to eat, because he desired to"
+    },
+    "18": {
+      "text": "invite the stranger. When he came near, a person recognized him, and said,"
+    },
+    "19": {
+      "text": "“Oh, I know him. He is a very good dancer. Invite him, by all means.”"
+    },
+    "20": {
+      "text": "The host sent a messenger to the beach to call him. The Deer went ashore"
+    },
+    "21": {
+      "text": "and entered the house. On looking round, he discovered his son’s blanket."
+    },
+    "22": {
+      "text": "The host sent three messengers to the Deer, whom he told to sit down"
+    },
+    "23": {
+      "text": "near the door. “We are informed that you are a good dancer, and we wish to"
+    },
+    "24": {
+      "text": "see you dance.” The Deer did not reply. He was sad because he had seen"
+    },
+    "25": {
+      "text": "his son’s blanket. After a short while he said, “How can I dance? All"
+    },
+    "26": {
+      "text": "my paraphernalia are at home. If they were here, I should be glad to dance."
+    },
+    "27": {
+      "text": "I have no dancing-apron.” The messengers asked, “What do you wear when"
+    },
+    "28": {
+      "text": "you are dancing?”—“I wear knives made of mussel-shells tied to my arms.”"
+    },
+    "29": {
+      "text": "The messengers went and searched for shell knives, but they did not find"
+    },
+    "30": {
+      "text": "any. Finally it occurred to them that an old woman who lived in the village"
+    },
+    "31": {
+      "text": "was in possession of some shell knives. A messenger was sent to the old"
+    },
+    "32": {
+      "text": "woman, who knew at once what they wanted. She gave them ten shell"
+    },
+    "33": {
+      "text": "knives, five to be tied to each hand. The messengers sharpened them, and"
+    },
+    "34": {
+      "text": "the Deer tied them to his hands. They gave him a dancing-apron. Then"
+    },
+    "35": {
+      "text": "the Deer arose. He said, “Now I am ready to dance. Prepare your mats,"
+    },
+    "36": {
+      "text": "and lie down. Soon you will be asleep. My dance will make you sleep."
+    },
+    "37": {
+      "text": "Take some boards and place them on your mats, because soon you will"
+    },
+    "38": {
+      "text": "want to rest your faces on them.” Then he stood up near the doorway, and,"
+    },
+    "39": {
+      "text": "dancing around the fire, he sang,—"
+    },
+    "40": {
+      "text": "“Aˊxkō tik˙asᴇˊmsmas aʟāˊqula smāˊo ti sxoāˊxult wa sᴇˊmsmas; aʟāˊqula smāˊo",
+      "native": "Aˊxkō tik˙asᴇˊmsmas aʟāˊqula smāˊo ti sxoāˊxult wa sᴇˊmsmas aʟāˊqula smāˊo",
+      "resolved": "ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9 | ᴇ = U+1D07 | ʟ = U+029F | ā = a+U+0304",
+      "note": "small ink speck above a letter in the middle of the line",
+      "class": "artifact",
+      "second": {
+        "4": {
+          "read": "“Aˊxkō",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "28": {
+          "read": "tik˙asᴇˊmsmas aʟāˊqula smāˊo",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "57": {
+          "read": "ti sxoāˊxult wa",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "sᴇˊmsmas; aʟāˊqula smāˊo",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "ti sxoāˊxult wa sᴇˊmsmas aʟāˊqula.",
+      "native": "ti sxoāˊxult wa sᴇˊmsmas aʟāˊqula",
+      "resolved": "ˊ = U+02CA | ā = a+U+0304 | ᴇ = U+1D07 | ʟ = U+029F",
+      "second": {
+        "22": {
+          "read": "ti sxoāˊxult",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "sᴇˊmsmas aʟāˊqula.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "Tsēntsitōmᴇˊlx˙ax slāˊlᴇmtsanai, sxoāˊxults xoaxuˊlt.”",
+      "native": "Tsēntsitōmᴇˊlx˙ax slāˊlᴇmtsanai sxoāˊxults xoaxuˊlt",
+      "resolved": "ē = e+U+0304 | ō = o+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9 | ā = a+U+0304",
+      "second": {
+        "16": {
+          "read": "Tsēntsitōmᴇˊlx˙ax",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "66": {
+          "read": "slāˊlᴇmtsanai, sxoāˊxults xoaxuˊlt.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "(“I have no story. Only sleep is my story; only sleep, my story. Slumber, chil-"
+    },
+    "44": {
+      "text": "dren, sleep!”)"
+    }
+  }
+}

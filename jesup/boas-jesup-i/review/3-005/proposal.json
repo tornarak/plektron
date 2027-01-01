@@ -1,0 +1,160 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "III. — ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+      "resolved": "Æ = U+00C6",
+      "second": {
+        "17": {
+          "read": "III.—Archæology",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "BY HARLAN I. SMITH."
+    },
+    "2": {
+      "text": "PLATE XIII."
+    },
+    "3": {
+      "text": "Lytton is situated at the confluence of the Thompson and Fraser Rivers, in"
+    },
+    "4": {
+      "text": "southern British Columbia. Below Lytton the Fraser River breaks through the"
+    },
+    "5": {
+      "text": "Coast Range, forming a deep cañon, while above Lytton it flows through the",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "41": {
+          "read": "cañon,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "plateau which extends from the Coast Range to the western range of the Rocky"
+    },
+    "7": {
+      "text": "Mountains. The climate of this area is rather dry, and consequently the vegeta-"
+    },
+    "8": {
+      "text": "tion is somewhat scanty. The higher parts of the country are covered with open"
+    },
+    "9": {
+      "text": "timber. The Indians inhabiting this area at the present time subsist largely on"
+    },
+    "10": {
+      "text": "fish, of which there is an abundant supply in the rivers, particularly at the time"
+    },
+    "11": {
+      "text": "when the salmon ascend to spawn; but fish is not by any means as important a"
+    },
+    "12": {
+      "text": "staple as it is among the tribes of the coast. Roots and berries, which are"
+    },
+    "13": {
+      "text": "gathered on the hills, form an important part of the diet of the people, who also"
+    },
+    "14": {
+      "text": "hunt deer and bear, on which they subsist when living at a distance from the"
+    },
+    "15": {
+      "text": "rivers."
+    },
+    "16": {
+      "text": "On account of the importance of the fish diet, the more permanent villages"
+    },
+    "17": {
+      "text": "of the Indians are located on the larger rivers, principally on the Fraser and"
+    },
+    "18": {
+      "text": "Thompson. Places on the banks of the river which are not too far removed from"
+    },
+    "19": {
+      "text": "berrying and root-digging grounds are the favorite resorts of the Indians. Lytton",
+      "second": {
+        "95": {
+          "read": "Lytton",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "is most favorably located for all these pursuits, and consequently it has always"
+    },
+    "21": {
+      "text": "been an important village. Evidently the same conditions prevailed in prehistoric"
+    },
+    "22": {
+      "text": "times, as is shown by the extensive remains of villages and the large burial-grounds"
+    },
+    "23": {
+      "text": "found at this place."
+    },
+    "24": {
+      "text": "A large burial-ground on the point of land between the Fraser and Thompson"
+    },
+    "25": {
+      "text": "Rivers has long been known. It was first described by Dr. George M. Dawson,"
+    },
+    "26": {
+      "text": "who investigated it while engaged in geological work in southern British Columbia"
+    },
+    "27": {
+      "text": "during the years 1877 and 1888-90.¹ The collections made by Dr. Dawson are",
+      "second": {
+        "97": {
+          "read": "are",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "40": {
+          "read": "1888-90.¹",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "in the Museum of the Geological Survey of Canada. The botanist Diercks, while"
+    },
+    "29": {
+      "text": "studying the flora of this country, collected a number of fine stone carvings, princi-"
+    },
+    "30": {
+      "text": "pally from the region below Lytton. These are now in the Royal Ethnographical"
+    },
+    "31": {
+      "text": "Museum at Berlin. In the Provincial Museum at Victoria, B. C., and in various"
+    },
+    "32": {
+      "text": "private cabinets of antiquities, are several small collections, the results of casual"
+    },
+    "33": {
+      "text": "visits to the old burial-place near Lytton. The specimens from similar sources",
+      "second": {
+        "94": {
+          "read": "sources",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "which were preserved in the City Museum of New Westminster, B. C., were"
+    },
+    "35": {
+      "text": "totally destroyed by fire in 1898."
+    },
+    "36": {
+      "text": "¹ Transactions of the Royal Society of Canada, Section II, 1891, pp. 10-12."
+    },
+    "37": {
+      "text": "[129]",
+      "note": "isolated dot left of [129] not keyed",
+      "class": "artifact"
+    }
+  }
+}

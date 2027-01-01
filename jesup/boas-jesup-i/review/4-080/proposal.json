@@ -1,0 +1,322 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "238"
+    },
+    "1": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "2": {
+      "text": "First Moon, or Tcuktcukt. — The deer rut, and people hunt.",
+      "native": "Tcuktcukt",
+      "second": {
+        "34": {
+          "read": "Tcuktcukt.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Second Moon, or Nʼūˊlxtîn (“going-in time,” so named because most people",
+      "native": "Nʼūˊlxtîn",
+      "resolved": "ʼ = U+02BC | ū = u+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "meaning": {
+        "Nʼūˊlxtîn": "going-in time"
+      },
+      "second": {
+        "28": {
+          "read": "or Nʼūˊlxtîn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "went into their winter houses during this month). — The weather begins to get"
+    },
+    "5": {
+      "text": "cold, and the people go into their winter houses."
+    },
+    "6": {
+      "text": "Third Moon. — Bucks shed their antlers, and does become lean."
+    },
+    "7": {
+      "text": "Fourth Moon, or Pᴇsqaˊpts (“spring [winds] time,” so named because Chi-",
+      "native": "Pᴇsqaˊpts",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "meaning": {
+        "Pᴇsqaˊpts": "spring [winds] time"
+      },
+      "second": {
+        "29": {
+          "read": "or Pᴇsqaˊpts",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "nook winds generally blow in this month, melting all the snow). — The weather"
+    },
+    "9": {
+      "text": "improves, and the spring plants begin to sprout. The people come out of their"
+    },
+    "10": {
+      "text": "winter houses."
+    },
+    "11": {
+      "text": "Fifth Moon, or Nxūˊitîn (“coming-forth time,” so named because the",
+      "native": "Nxūˊitîn",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "meaning": {
+        "Nxūˊitîn": "coming-forth time"
+      },
+      "second": {
+        "28": {
+          "read": "Nxūˊitîn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "people came forth from their winter houses in this month, although many came"
+    },
+    "13": {
+      "text": "out in the fourth month). — The grass grows, and people come forth from their"
+    },
+    "14": {
+      "text": "winter houses."
+    },
+    "15": {
+      "text": "Sixth Moon. — The people catch trout with dip-nets, and begin to go to the"
+    },
+    "16": {
+      "text": "lakes to trap fish. The trees put forth leaves, and the waters increase."
+    },
+    "17": {
+      "text": "Seventh Moon. — The people dig roots."
+    },
+    "18": {
+      "text": "Eighth Moon, or Kwᴇkwêˊkwäit (plural of the diminutive form of kwäˊit,",
+      "native": "Kwᴇkwêˊkwäit kwäˊit",
+      "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ˊ = U+02CA | ä = a+U+0308",
+      "breakdown": {
+        "Kwᴇkwêˊkwäit": "plural of the diminutive form of kwäˊit"
+      },
+      "meaning": {
+        "kwäˊit": "ripe",
+        "Kwᴇkwêˊkwäit": "they are a little ripe"
+      },
+      "second": {
+        "31": {
+          "read": "Kwᴇkwêˊkwäit",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "kwäˊit,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "“ripe,” “they are a little ripe”). — The deer drop their young, and service-berries"
+    },
+    "20": {
+      "text": "begin to ripen."
+    },
+    "21": {
+      "text": "Ninth Moon, or Têxwauzsīˊkêntîn (“middle time,” so named because of the",
+      "native": "Têxwauzsīˊkêntîn",
+      "resolved": "ê = e+U+0302 | ī = i+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "meaning": {
+        "Têxwauzsīˊkêntîn": "middle time"
+      },
+      "second": {
+        "32": {
+          "read": "Têxwauzsīˊkêntîn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "summer solstice). — The sun returns, and all the berries ripen. Some of the"
+    },
+    "23": {
+      "text": "people hunt."
+    },
+    "24": {
+      "text": "Tenth Moon, or ʟaxaˊks (“first of run,” first or “nose” of ascending fish).",
+      "native": "ʟaxaˊks",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA",
+      "meaning": {
+        "ʟaxaˊks": "first of run, first or “nose” of ascending fish"
+      },
+      "second": {
+        "25": {
+          "read": "or ʟaxaˊks",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "—The sockeye or red salmon run."
+    },
+    "26": {
+      "text": "The Next Moon, or Kwīsuꞁ (“[poor] fish”) kēkaitkaˊin (“they reach the",
+      "native": "Kwīsuꞁ kēkaitkaˊin",
+      "resolved": "ī = i+U+0304 | ꞁ = U+A781 | ē = e+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Kwīsuꞁ": "[poor] fish",
+        "kēkaitkaˊin": "they reach the source"
+      },
+      "doubt": {
+        "Kwīsuꞁ": "bar over i may be a breve (ĭ), not a macron"
+      },
+      "second": {
+        "30": {
+          "read": "or Kwīsuꞁ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "kēkaitkaˊin",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "source”). — The cohoes or silver salmon come, and the salmon begin to get poor."
+    },
+    "28": {
+      "text": "They reach the sources of the rivers."
+    },
+    "29": {
+      "text": "The Rest of the Year, or ʟwäˊistîn (“fall time”). — The people trap and",
+      "native": "ʟwäˊistîn",
+      "resolved": "ʟ = U+029F | ä = a+U+0308 | ˊ = U+02CA | î = i+U+0302",
+      "meaning": {
+        "ʟwäˊistîn": "fall time"
+      },
+      "second": {
+        "41": {
+          "read": "or ʟwäˊistîn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "hunt, and the bucks begin to run."
+    },
+    "31": {
+      "text": "The Lower Thompsons also called the months by numerals up to ten, or"
+    },
+    "32": {
+      "text": "sometimes eleven, the remainder of the year being called the autumn. Their"
+    },
+    "33": {
+      "text": "names are as follows: —"
+    },
+    "34": {
+      "text": "First Moon. — The rutting time of deer."
+    },
+    "35": {
+      "text": "Second Moon, or Nʼulx˙ (“going in”). — People go into their winter houses.",
+      "native": "Nʼulx˙",
+      "resolved": "ʼ = U+02BC | ˙ = U+02D9",
+      "meaning": {
+        "Nʼulx˙": "going in"
+      },
+      "second": {
+        "25": {
+          "read": "or Nʼulx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "Third Moon, or Wawiˊt ta snʼulx˙ (“the last going in”). — The last of the",
+      "native": "Wawiˊt ta snʼulx˙",
+      "resolved": "ˊ = U+02CA | ʼ = U+02BC | ˙ = U+02D9",
+      "meaning": {
+        "Wawiˊt ta snʼulx˙": "the last going in"
+      },
+      "second": {
+        "24": {
+          "read": "or Wawiˊt",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "39": {
+          "read": "ta snʼulx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "people go into their winter houses."
+    },
+    "38": {
+      "text": "Fourth Moon, or Nxuˊxuet (“little coming out”) skapts (“spring or warm",
+      "native": "Nxuˊxuet skapts",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Nxuˊxuet": "little coming out",
+        "skapts": "spring or warm wind"
+      },
+      "second": {
+        "83": {
+          "read": "spring",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "28": {
+          "read": "or Nxuˊxuet",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "skapts",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "wind”). — Alternate cold and warm winds. Some people camp out in lodges for"
+    },
+    "40": {
+      "text": "a time."
+    },
+    "41": {
+      "text": "Fifth Moon, or Nʼulx˙waˊuas (“going in again”). — Last cold. People go",
+      "native": "Nʼulx˙waˊuas",
+      "resolved": "ʼ = U+02BC | ˙ = U+02D9 | ˊ = U+02CA",
+      "meaning": {
+        "Nʼulx˙waˊuas": "going in again"
+      },
+      "second": {
+        "30": {
+          "read": "Nʼulx˙waˊuas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "into winter houses again for a short time."
+    },
+    "43": {
+      "text": "Sixth Moon, or Nxuˊit (“coming out”). — Winter houses left for good.",
+      "native": "Nxuˊit",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Nxuˊit": "coming out"
+      },
+      "second": {
+        "26": {
+          "read": "or Nxuˊit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "People catch fish in bag-nets."
+    }
+  }
+}

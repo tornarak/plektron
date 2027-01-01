@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-133.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-133.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-133" HPOS="814" VPOS="1525" WIDTH="3567" HEIGHT="5273"><TextLine ID="mz_4-133_l2" HPOS="1278" VPOS="1525" WIDTH="2678" HEIGHT="104" BASELINE="1278 1594 3956 1594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 1538 1278 1594 1278 1629 3956 1629 3956 1594 3956 1525 1300 1525 1278 1538"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l1" HPOS="4164" VPOS="1525" WIDTH="191" HEIGHT="121" BASELINE="4169 1594 4355 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4169 1594 4169 1616 4247 1646 4251 1646 4255 1646 4260 1646 4355 1607 4355 1586 4342 1525 4164 1529 4169 1594"/>
+                        </Shape>
+                        <String CONTENT="291"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l3" HPOS="814" VPOS="1750" WIDTH="3558" HEIGHT="117" BASELINE="819 1837 4372 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4346 1763 979 1750 944 1754 901 1759 858 1763 819 1763 814 1763 819 1837 819 1867 4368 1858 4372 1828 4368 1806 4346 1763"/>
+                        </Shape>
+                        <String CONTENT="from either its father’s or mother’s ancestors or people. The most honorable"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l4" HPOS="814" VPOS="1867" WIDTH="3558" HEIGHT="134" BASELINE="819 1958 4372 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="819 1958 819 1988 3415 2001 3419 2001 3597 1980 4299 1997 4303 1997 4307 1997 4372 1971 4372 1941 4364 1880 1707 1867 1703 1867 1698 1867 1638 1889 962 1871 957 1871 814 1893 819 1958"/>
+                        </Shape>
+                        <String CONTENT="and satisfactory method of giving a name is that of calling the neighboring peo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l5" HPOS="819" VPOS="1988" WIDTH="3545" HEIGHT="131" BASELINE="823 2075 4364 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 2075 823 2119 4359 2097 4364 2062 4355 2001 879 1988 875 1988 871 1988 819 2006 823 2075"/>
+                        </Shape>
+                        <String CONTENT="ple together, giving a feast, and proclaiming before them the name by which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l6" HPOS="819" VPOS="2097" WIDTH="3549" HEIGHT="117" BASELINE="823 2184 4368 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 2184 823 2214 4364 2210 4368 2175 4359 2119 2630 2097 2626 2097 2621 2097 2617 2097 2578 2119 871 2101 866 2101 862 2101 819 2119 823 2184"/>
+                        </Shape>
+                        <String CONTENT="the child is to be known. This was also the custom when grown-up people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l7" HPOS="819" VPOS="2210" WIDTH="3545" HEIGHT="130" BASELINE="823 2305 4364 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 2305 823 2340 4359 2331 4364 2288 4355 2231 3501 2210 3497 2210 3493 2210 3488 2210 3462 2231 871 2223 866 2223 862 2223 819 2240 823 2305"/>
+                        </Shape>
+                        <String CONTENT="changed their names, although it is not much in vogue now. The name generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l8" HPOS="819" VPOS="2335" WIDTH="3549" HEIGHT="117" BASELINE="823 2422 4368 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 2422 823 2452 4364 2444 4368 2413 4359 2353 875 2335 871 2335 866 2335 819 2353 823 2422"/>
+                        </Shape>
+                        <String CONTENT="chosen is that of some deceased relative, such as father, brother, uncle, etc., in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l9" HPOS="823" VPOS="2448" WIDTH="3545" HEIGHT="121" BASELINE="827 2535 4368 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2535 827 2569 4364 2556 4368 2522 4359 2465 2006 2448 2002 2448 1997 2448 1945 2470 1105 2452 1100 2452 823 2474 827 2535"/>
+                        </Shape>
+                        <String CONTENT="case of males. Through this custom some Indians have been known by four or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l10" HPOS="819" VPOS="2565" WIDTH="3553" HEIGHT="121" BASELINE="823 2652 4372 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 2652 823 2686 4368 2678 4372 2643 4364 2582 853 2565 849 2565 845 2565 840 2565 819 2578 823 2652"/>
+                        </Shape>
+                        <String CONTENT="five different names during their lifetime. The name of a deceased relative is not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l11" HPOS="823" VPOS="2682" WIDTH="3549" HEIGHT="117" BASELINE="827 2769 4372 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2769 827 2799 4368 2790 4372 2760 4364 2699 923 2682 918 2682 914 2682 823 2704 827 2769"/>
+                        </Shape>
+                        <String CONTENT="taken until at least a year or more after his death; and it is a matter of pure"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l12" HPOS="823" VPOS="2803" WIDTH="3545" HEIGHT="117" BASELINE="827 2886 4368 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2886 827 2920 4364 2912 4368 2873 4359 2803 875 2803 871 2803 866 2803 823 2821 827 2886"/>
+                        </Shape>
+                        <String CONTENT="choice, among a group of relations, who shall take the name of the deceased"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l13" HPOS="819" VPOS="2912" WIDTH="3553" HEIGHT="121" BASELINE="823 2998 4372 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 2998 823 3033 4368 3024 4372 2990 4364 2933 2634 2912 2630 2912 2626 2912 2621 2912 2582 2933 918 2916 914 2916 910 2916 819 2938 823 2998"/>
+                        </Shape>
+                        <String CONTENT="relative, or whether it shall be taken at all. However, the nearest of kin gener-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l14" HPOS="819" VPOS="3024" WIDTH="3553" HEIGHT="126" BASELINE="823 3120 4372 3111" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 3120 823 3150 4368 3141 4372 3111 4368 3050 4294 3024 4290 3024 4286 3024 4281 3024 4203 3046 2522 3029 2517 3029 2513 3029 2457 3050 1105 3029 1100 3029 1096 3029 1009 3050 879 3029 875 3029 871 3029 819 3050 823 3120"/>
+                        </Shape>
+                        <String CONTENT="ally takes it, and the older takes precedence of the younger. No two persons in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l15" HPOS="827" VPOS="3167" WIDTH="3545" HEIGHT="100" BASELINE="827 3228 4372 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 3228 827 3267 4372 3267 4372 3228 4372 3167 827 3167 827 3228"/>
+                        </Shape>
+                        <String CONTENT="the same tribal division bear the same name. Even in the whole tribe there are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l16" HPOS="823" VPOS="3280" WIDTH="1590" HEIGHT="99" BASELINE="827 3340 2413 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 3340 823 3371 2405 3379 2413 3349 2409 3289 827 3280 827 3340"/>
+                        </Shape>
+                        <String CONTENT="few persons bearing the same name."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l17" HPOS="1022" VPOS="3401" WIDTH="3359" HEIGHT="100" BASELINE="1022 3462 4381 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1022 3462 1022 3501 4381 3501 4381 3462 4381 3401 1022 3401 1022 3462"/>
+                        </Shape>
+                        <String CONTENT="New names are being invented all the time, and these are often transmitted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l18" HPOS="823" VPOS="3496" WIDTH="3554" HEIGHT="117" BASELINE="827 3583 4377 3574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 3583 827 3613 4377 3600 4377 3574 4368 3514 1005 3496 1001 3496 823 3518 827 3583"/>
+                        </Shape>
+                        <String CONTENT="to children and grandchildren. Such names are nicknames, like “Struck-on-the-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l19" HPOS="827" VPOS="3626" WIDTH="3545" HEIGHT="104" BASELINE="827 3696 4372 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 3696 827 3730 4372 3730 4372 3696 4372 3635 827 3626 827 3696"/>
+                        </Shape>
+                        <String CONTENT="head,” the name of a man who when a boy had been struck over the head by a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l20" HPOS="836" VPOS="3726" WIDTH="3536" HEIGHT="117" BASELINE="836 3808 4372 3808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 3808 836 3843 4368 3843 4372 3808 4368 3752 3844 3752 3740 3726 3735 3726 3731 3726 3727 3726 3701 3748 3627 3726 3623 3726 3618 3726 3614 3726 3610 3726 3575 3748 3484 3726 3480 3726 3475 3726 3471 3726 3423 3748 3298 3726 3293 3726 3289 3726 3233 3748 3172 3726 3168 3726 3163 3726 3159 3726 3116 3748 2968 3726 2964 3726 2773 3748 2461 3726 2457 3726 2452 3726 2361 3748 2301 3726 2296 3726 2292 3726 1859 3748 1698 3726 1694 3726 1690 3726 1685 3726 1655 3748 1564 3726 1560 3726 1555 3726 1447 3748 1339 3726 1334 3726 1109 3748 1048 3726 1044 3726 1040 3726 836 3748 836 3808"/>
+                        </Shape>
+                        <String CONTENT="warrior; “Shot-back,” a man who had been shot in his back by an arrow;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l21" HPOS="845" VPOS="3852" WIDTH="3527" HEIGHT="108" BASELINE="849 3912 4372 3925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 3912 845 3947 4364 3960 4372 3925 4368 3865 849 3852 849 3912"/>
+                        </Shape>
+                        <String CONTENT="“Hairy-face,” a man who had heavy whiskers. Other names were taken from sig-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l22" HPOS="832" VPOS="3956" WIDTH="3540" HEIGHT="121" BASELINE="836 4047 4372 4038" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 4047 836 4077 4368 4068 4372 4038 4364 3977 2643 3956 2639 3956 2634 3956 2556 3977 905 3960 901 3960 897 3960 832 3982 836 4047"/>
+                        </Shape>
+                        <String CONTENT="nificant dreams that a person had had. “Lakes-similar-to-each-other,” “Reached-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l23" HPOS="832" VPOS="4068" WIDTH="3536" HEIGHT="126" BASELINE="836 4160 4368 4151" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 4160 836 4194 4364 4190 4368 4151 4359 4094 2825 4068 2821 4068 2574 4094 1178 4073 1174 4073 949 4094 888 4073 884 4073 879 4073 875 4073 871 4073 832 4094 836 4160"/>
+                        </Shape>
+                        <String CONTENT="the-top,” “Able-to-make-a-blaze,” are names of this kind. The names used by men"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l24" HPOS="832" VPOS="4216" WIDTH="3540" HEIGHT="100" BASELINE="832 4277 4372 4277" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 4277 832 4316 4372 4316 4372 4277 4372 4216 832 4216 832 4277"/>
+                        </Shape>
+                        <String CONTENT="and those used by women are distinct. The majority of names of men of the Upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l25" HPOS="840" VPOS="4324" WIDTH="3532" HEIGHT="104" BASELINE="845 4398 4372 4389" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 4398 845 4428 4368 4420 4372 4389 4364 4324 840 4324 845 4398"/>
+                        </Shape>
+                        <String CONTENT="Thompsons end with the nominal suffixes -êskit (“day”), -qain (“head”), -êlst"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l26" HPOS="832" VPOS="4428" WIDTH="3540" HEIGHT="117" BASELINE="836 4515 4372 4498" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 4515 836 4545 4368 4532 4372 4498 4364 4437 871 4428 866 4428 862 4428 858 4428 832 4441 836 4515"/>
+                        </Shape>
+                        <String CONTENT="(“stone”). Such names were, for instance, “Bright-day,” “Knife-day,” which latter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l27" HPOS="836" VPOS="4563" WIDTH="3532" HEIGHT="99" BASELINE="836 4623 4368 4623" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 4623 836 4662 4368 4662 4368 4623 4368 4563 836 4563 836 4623"/>
+                        </Shape>
+                        <String CONTENT="was taken by a man who had the knife for his guardian spirit; “Grisly-bear-day,” a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l28" HPOS="832" VPOS="4662" WIDTH="3540" HEIGHT="117" BASELINE="836 4749 4372 4736" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 4749 836 4779 4368 4771 4372 4736 4364 4667 1066 4662 1061 4662 832 4684 836 4749"/>
+                        </Shape>
+                        <String CONTENT="war-chief whose guardian spirit was the grisly bear. The last two names originated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l29" HPOS="836" VPOS="4797" WIDTH="3536" HEIGHT="99" BASELINE="836 4862 4372 4862" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 4862 836 4896 4368 4896 4372 4862 4368 4797 836 4797 836 4862"/>
+                        </Shape>
+                        <String CONTENT="three generations ago, and have since been used by the descendants of their bearers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l30" HPOS="832" VPOS="4901" WIDTH="3540" HEIGHT="125" BASELINE="836 4966 4372 4974" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 4966 832 4996 871 5022 875 5022 879 5022 884 5026 1135 5026 1135 5022 1139 5022 1144 5022 1178 4996 1213 5022 1217 5022 1222 5022 1226 5026 1339 5026 1339 5022 1343 5022 1347 5022 1382 4996 1529 5022 1534 5026 1945 5026 1945 5022 1950 5022 1954 5022 1989 4996 2119 4996 2608 5026 2613 5026 2617 5026 2717 5000 3332 5026 3337 5026 3675 5005 3848 5026 3852 5026 3857 5026 3861 5026 3896 5000 4034 5000 4325 5026 4329 5026 4333 5026 4338 5026 4368 4996 4372 4974 4368 4909 836 4901 836 4966"/>
+                        </Shape>
+                        <String CONTENT="Others are “Arrow-day,” “Straight-day,” “Slow-moving-cloud-day,” “Young-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l31" HPOS="832" VPOS="4996" WIDTH="3540" HEIGHT="130" BASELINE="836 5096 4372 5083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 5096 836 5126 4368 5126 4372 5083 4364 5022 4125 4996 4121 4996 3987 5018 3956 4996 3952 4996 3948 4996 3943 4996 3800 5018 3718 4996 3714 4996 3709 4996 3506 5018 3462 4996 3458 4996 3454 4996 3449 4996 3358 5018 3259 4996 3254 4996 3250 4996 3181 5022 3120 5000 3116 5000 3111 5000 3107 5000 3103 5000 3072 5022 3025 5000 3020 5000 3016 5000 3012 5000 3007 5000 2968 5026 2669 5026 2578 5000 2574 5000 2569 5000 2565 5000 2491 5022 2465 5000 2461 5000 2457 5000 2266 5000 2262 5000 2062 5022 2019 5000 2015 5000 2010 5000 1698 5026 1664 5005 1659 5005 1655 5005 1651 5005 1646 5005 1581 5026 1087 5005 1083 5005 1079 5005 1074 5005 1044 5031 832 5031 836 5096"/>
+                        </Shape>
+                        <String CONTENT="man-day,” “Wet-day,” “Sleepy-day.” Compounded with the suffix “head” are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l32" HPOS="832" VPOS="5117" WIDTH="3519" HEIGHT="143" BASELINE="836 5208 4351 5195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 5208 836 5239 1980 5260 1984 5260 2257 5234 2929 5256 2934 5256 2938 5256 2942 5256 2973 5234 4303 5252 4307 5252 4312 5252 4316 5252 4351 5226 4351 5195 4342 5117 2006 5117 2002 5117 1997 5117 1993 5117 1958 5139 983 5122 979 5122 832 5143 836 5208"/>
+                        </Shape>
+                        <String CONTENT="such names as “Evening-head,” “Many-heads,” “Flying-head,” “Little-head,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l33" HPOS="845" VPOS="5243" WIDTH="3527" HEIGHT="126" BASELINE="849 5304 4372 5325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 5304 845 5330 927 5360 931 5360 936 5364 1495 5364 1495 5360 1499 5360 1503 5360 1525 5343 1551 5364 1555 5364 1560 5364 1564 5364 2214 5343 2253 5369 2257 5369 2262 5369 2266 5369 4368 5351 4372 5325 4368 5265 849 5243 849 5304"/>
+                        </Shape>
+                        <String CONTENT="“Coyote-head,” and “Head.” Compounded with “stone” are such names as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l34" HPOS="849" VPOS="5343" WIDTH="3502" HEIGHT="147" BASELINE="853 5421 4351 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 5421 849 5451 927 5481 931 5481 936 5486 1568 5486 1568 5481 1685 5460 2119 5486 2123 5486 2127 5486 2205 5464 2552 5486 2556 5486 2973 5464 4299 5490 4303 5490 4307 5490 4312 5490 4346 5464 4351 5434 4342 5351 4238 5373 3532 5351 3527 5351 3523 5351 3519 5351 3488 5377 3198 5377 3090 5347 3085 5347 3081 5347 2786 5373 2435 5373 2370 5347 2366 5347 2361 5347 1776 5364 1746 5343 1742 5343 1737 5343 1733 5343 853 5360 853 5421"/>
+                        </Shape>
+                        <String CONTENT="“Running-stone,” “Iron-stone,” “Dance-stone,” “Flame-stone,” “Walking-stone,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l35" HPOS="845" VPOS="5481" WIDTH="3514" HEIGHT="113" BASELINE="849 5542 4359 5551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 5542 845 5577 4351 5594 4359 5551 4355 5481 849 5481 849 5542"/>
+                        </Shape>
+                        <String CONTENT="“Arrow-stone.” Most of the women’s names end with the suffixes -ko (“water”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l36" HPOS="836" VPOS="5581" WIDTH="3519" HEIGHT="143" BASELINE="840 5672 4355 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 5672 840 5702 2496 5724 2500 5724 2769 5720 2773 5720 2778 5720 2812 5698 3259 5720 3263 5720 3770 5698 3800 5720 3805 5720 3809 5720 3813 5724 4312 5724 4312 5720 4316 5720 4320 5720 4355 5694 4355 5663 4346 5581 2786 5581 2782 5581 2587 5603 979 5585 975 5585 836 5607 840 5672"/>
+                        </Shape>
+                        <String CONTENT="and -inek (“bow”): as “Returning-water,” “Dried-up-water,” “High-water,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l37" HPOS="849" VPOS="5707" WIDTH="3519" HEIGHT="134" BASELINE="853 5767 4368 5785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 5767 849 5793 936 5828 940 5828 944 5832 1482 5832 1482 5828 1486 5828 1490 5828 1525 5802 1768 5832 1772 5837 2435 5837 2435 5832 2439 5832 2444 5832 2483 5806 2591 5806 2621 5832 2626 5832 2630 5832 2634 5832 3181 5815 3428 5837 3432 5837 3436 5837 3441 5837 3484 5811 4000 5841 4004 5841 4008 5841 4013 5841 4047 5815 4160 5815 4325 5841 4329 5841 4333 5841 4338 5841 4364 5815 4368 5785 4364 5724 853 5707 853 5767"/>
+                        </Shape>
+                        <String CONTENT="“Twin-waters,” “Walk-in-the-water,” “Dance-in-the-water,” “One-bow,” “Big-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l38" HPOS="836" VPOS="5811" WIDTH="3536" HEIGHT="125" BASELINE="840 5910 4372 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 5910 840 5936 4368 5936 4372 5897 4364 5832 3211 5811 3207 5811 3202 5811 3198 5811 3172 5832 2015 5815 2010 5815 2006 5815 1924 5841 836 5841 840 5910"/>
+                        </Shape>
+                        <String CONTENT="bow,” “Revolving-bow,” “Red-bow,” “Standing-bows,” “In-view-bow.” Names"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l39" HPOS="840" VPOS="5932" WIDTH="3515" HEIGHT="117" BASELINE="845 6023 4355 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 6023 845 6049 4351 6040 4355 6014 4346 5932 2634 5932 2630 5932 2626 5932 2621 5932 2582 5954 914 5936 910 5936 905 5936 840 5958 845 6023"/>
+                        </Shape>
+                        <String CONTENT="of both men and women end in -itsa (“skin” or ‘robe”), as “White-skin,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l40" HPOS="845" VPOS="6053" WIDTH="3532" HEIGHT="126" BASELINE="849 6110 1009 6131 4377 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 6153 1027 6179 1031 6179 4372 6157 4377 6131 4372 6066 853 6053 849 6110 845 6153"/>
+                        </Shape>
+                        <String CONTENT="“Veratrum-Californicum-Durand-Robe,” “Stabbed-skin.” Some men have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l41" HPOS="836" VPOS="6166" WIDTH="3536" HEIGHT="126" BASELINE="840 6257 4372 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 6257 840 6292 4368 6283 4372 6244 4364 6183 2015 6166 2010 6166 2006 6166 2002 6166 1963 6188 1174 6170 1170 6170 836 6192 840 6257"/>
+                        </Shape>
+                        <String CONTENT="names taken from objects in nature, mostly those of their guardian spirits. Such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l42" HPOS="840" VPOS="6274" WIDTH="3537" HEIGHT="148" BASELINE="845 6374 4377 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 6374 845 6396 1295 6422 1300 6422 1304 6422 1308 6422 1347 6396 1590 6422 1594 6422 1599 6422 1711 6396 2132 6417 2136 6417 2140 6417 2197 6391 2552 6417 2556 6417 2561 6417 2613 6391 2986 6417 2990 6417 2994 6417 3064 6391 4368 6396 4377 6361 4368 6300 4078 6274 4073 6274 4069 6274 3982 6296 3935 6274 3930 6274 3926 6274 3922 6274 3917 6274 3883 6300 3618 6300 3562 6274 3558 6274 3553 6274 3345 6296 3241 6274 3237 6274 3233 6274 3129 6300 3068 6279 3064 6279 3059 6279 3055 6279 2994 6300 2587 6279 2582 6279 2474 6300 2288 6279 2283 6279 2279 6279 2275 6279 2240 6300 2171 6279 2166 6279 2162 6279 1967 6305 1915 6283 1911 6283 1906 6283 1768 6305 1737 6283 1733 6283 1729 6283 1724 6283 1243 6300 1092 6283 1087 6283 840 6309 845 6374"/>
+                        </Shape>
+                        <String CONTENT="are “Sun,” “Sky,” “Sunset,” “Stars,” “Moon,” “Mountain-range.” Names"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l43" HPOS="845" VPOS="6422" WIDTH="3532" HEIGHT="99" BASELINE="845 6482 4377 6482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 6482 845 6521 4377 6521 4377 6482 4377 6422 845 6422 845 6482"/>
+                        </Shape>
+                        <String CONTENT="taken from animals are less frequent among the Upper Thompsons, while they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l44" HPOS="845" VPOS="6539" WIDTH="3536" HEIGHT="95" BASELINE="845 6599 4381 6599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 6599 845 6634 4377 6634 4381 6599 4377 6539 845 6539 845 6599"/>
+                        </Shape>
+                        <String CONTENT="are common among the Lower Thompsons, as “Goat-sucker,” “Buffalo,” “Black-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-133_l45" HPOS="845" VPOS="6621" WIDTH="3536" HEIGHT="177" BASELINE="849 6720 4381 6712" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 6720 849 6798 1022 6794 1027 6794 1122 6742 1551 6777 1555 6777 1560 6777 1694 6742 1867 6794 1872 6794 1876 6794 1880 6794 1980 6742 2101 6768 2106 6768 2435 6768 2470 6790 2474 6790 2478 6790 2483 6790 2739 6764 2743 6764 2747 6764 2782 6738 2916 6764 2921 6768 3376 6768 3376 6764 3380 6764 3384 6764 3410 6742 3683 6790 3688 6790 3948 6751 4372 6755 4381 6712 4372 6647 3549 6647 3436 6621 3432 6621 3428 6621 3423 6621 3393 6647 3181 6647 3124 6621 3120 6621 3116 6621 3111 6621 3020 6643 2908 6621 2903 6621 2899 6621 2817 6643 2708 6621 2704 6621 2700 6621 2656 6643 2630 6621 2626 6621 2621 6621 2617 6621 2613 6621 2522 6647 2409 6625 2405 6625 2400 6625 2357 6647 1525 6625 1521 6625 1391 6647 1347 6625 1343 6625 1083 6625 1079 6625 927 6647 875 6625 871 6625 866 6625 862 6625 858 6625 858 6630 845 6638 849 6720"/>
+                        </Shape>
+                        <String CONTENT="bear,” “Weasel,” “Dog,” “Humming-bird.” The Lower Thompsons also take"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

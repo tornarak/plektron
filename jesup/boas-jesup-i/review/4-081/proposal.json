@@ -1,0 +1,154 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "239"
+    },
+    "2": {
+      "text": "Seventh Moon. — People go on short hunts."
+    },
+    "3": {
+      "text": "Eighth Moon. — People pick berries."
+    },
+    "4": {
+      "text": "Ninth Moon. — People commence to fish salmon."
+    },
+    "5": {
+      "text": "Tenth Moon. — People fish and cure salmon."
+    },
+    "6": {
+      "text": "Eleventh Moon, or Kokauxᴇmuˊs (“to boil food a little”), so named because",
+      "native": "Kokauxᴇmuˊs",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "meaning": {
+        "Kokauxᴇmuˊs": "to boil food a little"
+      },
+      "second": {
+        "32": {
+          "read": "Kokauxᴇmuˊs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "people prepared fish-oil."
+    },
+    "8": {
+      "text": "Autumn. — People hunt large game, and go trapping."
+    },
+    "9": {
+      "text": "The moons are grouped in five seasons: winter, beginning with the first"
+    },
+    "10": {
+      "text": "snow that stays on the ground, and lasting until its disappearance from the"
+    },
+    "11": {
+      "text": "valleys, generally the second, third, and fourth months; spring, beginning with"
+    },
+    "12": {
+      "text": "the disappearance of the snow, and embracing the period of frequent Chinook"
+    },
+    "13": {
+      "text": "winds, the fifth and sixth months; summer, the seventh, eighth, and ninth"
+    },
+    "14": {
+      "text": "months; early autumn (Indian summer), embracing the tenth and eleventh"
+    },
+    "15": {
+      "text": "months; and late fall, which takes up the rest of the year. This indefinite period"
+    },
+    "16": {
+      "text": "of unnamed months enabled the Indians to bring the lunar and solar years into"
+    },
+    "17": {
+      "text": "harmony."
+    },
+    "18": {
+      "text": "The Indians could tell the solstices to within a day by the position of the"
+    },
+    "19": {
+      "text": "sun in relation to certain trees or other marks on mountains. There were trees"
+    },
+    "20": {
+      "text": "in certain places, with stones to sit on near them, to which they frequently re-"
+    },
+    "21": {
+      "text": "paired to observe the sun when they believed it to be near the solstice."
+    },
+    "22": {
+      "text": "HUNTING. — Hunting, trapping, and snaring of game was one of the most"
+    },
+    "23": {
+      "text": "important occupations of the Thompson Indians. The Lower Thompsons,"
+    },
+    "24": {
+      "text": "although they had an abundance of fish, spent much time in hunting. They even"
+    },
+    "25": {
+      "text": "hunted on the mountains on the western slope of the Coast Range. Hunt-"
+    },
+    "26": {
+      "text": "ing-parties who visited the most southern part of their hunting-grounds were"
+    },
+    "27": {
+      "text": "sometimes absent for seven months, returning only when the snow began to melt"
+    },
+    "28": {
+      "text": "in the mountains."
+    },
+    "29": {
+      "text": "Bows and arrows were the principal weapons used in the pursuit of game."
+    },
+    "30": {
+      "text": "The best bows of the tribe were sinew-backed. Most of them were made of"
+    },
+    "31": {
+      "text": "juniper-wood. The Lower Thompsons used hemlock, yew-wood, and dogwood."
+    },
+    "32": {
+      "text": "When a bow is being made, a layer of deer-sinew is glued to its concave side."
+    },
+    "33": {
+      "text": "When the glue has set, two men bend the bow over so that what was originally"
+    },
+    "34": {
+      "text": "the concave side becomes the back of the bow. The bow shown in Fig. 216 is"
+    },
+    "35": {
+      "text": "made in this manner. When the bowstring is released, this bow is perfectly"
+    },
+    "36": {
+      "text": "flat. When mounted, it assumes the form shown in the illustration. The centre,"
+    },
+    "37": {
+      "text": "which for convenience in grasping is made a little narrower than the rest, is"
+    },
+    "38": {
+      "text": "wrapped with bird-cherry bark. The string is made of the back-sinew of deer."
+    },
+    "39": {
+      "text": "Fig. 217 shows a bow similar in form to the preceding one. The elasticity"
+    },
+    "40": {
+      "text": "of this bow is increased by a wrapping of bird-cherry bark, which, however, is not"
+    },
+    "41": {
+      "text": "as effective as sinew backing. The string is central. Loon-down is wrapped"
+    },
+    "42": {
+      "text": "on the ends of the string to keep it from twanging."
+    },
+    "43": {
+      "text": "The bow shown in Fig. 218 is made of birch. It is backed with sinew and cov-"
+    },
+    "44": {
+      "text": "ered with snakeskin. The great thickness of the bow in the middle produces the"
+    }
+  }
+}

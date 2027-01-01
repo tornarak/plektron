@@ -1,0 +1,273 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "100"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "THE HAUˊHAU.",
+      "native": "HAUˊHAU",
+      "resolved": "ˊ = U+02CA",
+      "as_printed": {
+        "HAUˊHAU": "the scan prints HAUˊHAU with the straight slanted stress stroke ˊ between U and H; 2-046 prints hauhau unmarked"
+      },
+      "second": {
+        "62": {
+          "read": "Hauˊhau.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "The Hauˊhau lives on the mountain Nuslaˊxᴇm, in a large cave. His",
+      "native": "Hauˊhau Nuslaˊxᴇm",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "11": {
+          "read": "Hauˊhau",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "60": {
+          "read": "Nuslaˊxᴇm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "cry is “Hauhauhau!” His wings are very large and beautiful. Some time",
+      "native": "Hauhauhau",
+      "second": {
+        "19": {
+          "read": "“Hauhauhau!”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "ago the woods on the mountain were burned, and he moved away from it."
+    },
+    "6": {
+      "text": "He flew to Nuʟōˊʟkʼōʟ, on the north side of Bella Coola River, where is",
+      "native": "Nuʟōˊʟkʼōʟ",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "second": {
+        "23": {
+          "read": "Nuʟōˊʟkʼōʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "a stone pillar similar in appearance to a tree. There he put up his residence."
+    },
+    "8": {
+      "text": "Last year he was heard in Nuʟōˊʟkʼōʟ.",
+      "native": "Nuʟōˊʟkʼōʟ",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "second": {
+        "85": {
+          "read": "Nuʟōˊʟkʼōʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Once upon a time four men went mountain-goat hunting. In the evening"
+    },
+    "10": {
+      "text": "they started a fire, and lay down to sleep, turning their backs toward the fire."
+    },
+    "11": {
+      "text": "One of them took his mountain-stick and placed it upright at his feet. Then"
+    },
+    "12": {
+      "text": "they all went to sleep. Early in the morning the man who had placed his"
+    },
+    "13": {
+      "text": "staff at his feet was awakened by the violent movements of his neighbor."
+    },
+    "14": {
+      "text": "He turned and looked at his friend, then he saw that he was dead. The two"
+    },
+    "15": {
+      "text": "other men were also dead. He raised his head and looked toward the fire."
+    },
+    "16": {
+      "text": "Then he saw a long, slim hook coming out of the fire. He did not know"
+    },
+    "17": {
+      "text": "what it was; but he soon discovered that it was a long beak. The beak"
+    },
+    "18": {
+      "text": "came out farther and farther, and now he saw a neck as white as a swan’s."
+    },
+    "19": {
+      "text": "Now it entered the anus of one of his friends. Then he knew that it was"
+    },
+    "20": {
+      "text": "the Hauˊhau who had killed his friends. He took his bow and arrow and",
+      "native": "Hauˊhau",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "10": {
+          "read": "Hauˊhau",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "hit the throat of the bird. After a little while the head came out again."
+    },
+    "22": {
+      "text": "Again he shot it. Thus he continued until all his arrows were spent. Then"
+    },
+    "23": {
+      "text": "he took those of his friends. When almost all the arrows were used up, the"
+    },
+    "24": {
+      "text": "sun arose; then the Hauˊhau flew away, and the man thought he had not suc-",
+      "native": "Hauˊhau",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "32": {
+          "read": "Hauˊhau",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "ceeded in killing him. Flying away, the bird shouted “Hâ hâ hauhaua",
+      "native": "Hâ hâ hauhaua",
+      "resolved": "â = a+U+0302",
+      "as_printed": {
+        "hauhaua": "the scan prints hauhaua with a final a, after Hâ hâ; the book hauhau on 2-046 has no final a"
+      },
+      "second": {
+        "94": {
+          "read": "hâ hauhaua",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "“Hâ hâ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "niʟiʟakōˊ!” (“Our name is Hauhau!”) The four men had camped on a",
+      "native": "niʟiʟakōˊ Hauhau",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "9": {
+          "read": "niʟiʟakōˊ!” (“",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "auhau!”)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Hauhau": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "27": {
+      "text": "small grassy slope over a precipice. The survivor crept to the precipice"
+    },
+    "28": {
+      "text": "from where the beaks came. Then he saw many dead Hauˊhaus lying at the",
+      "native": "Hauˊhaus",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "76": {
+          "read": "Hauˊhaus",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Hauˊhaus": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "29": {
+      "text": "foot of the precipice. Some were very large, others were small. Then he"
+    },
+    "30": {
+      "text": "knew that he had killed a great many, thinking that there had been only"
+    },
+    "31": {
+      "text": "one of these beings. He returned to the village, and told the people that"
+    },
+    "32": {
+      "text": "the Hauˊhaus had killed his friends, and that he had shot them. They buried",
+      "native": "Hauˊhaus",
+      "resolved": "ˊ = U+02CA",
+      "note": "small comma-shaped ink speck below the H of Hauˊhaus, under the baseline",
+      "class": "artifact",
+      "as_printed": {
+        "them": "the scan prints them (t-h-e-m), as keyed; the draft reads rhem"
+      },
+      "second": {
+        "80": {
+          "read": "them.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "10": {
+          "read": "Hauˊhaus",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "the men, placing the bodies in boxes, which were put on the tops of poles"
+    },
+    "34": {
+      "text": "which were surrounded by a fence."
+    },
+    "35": {
+      "text": "THE WOMAN WHO MARRIED THE STUMP.",
+      "as_printed": {
+        "STUMP": "the scan prints STUMP with final P, as keyed; the draft reads STUMB"
+      },
+      "second": {
+        "89": {
+          "read": "Stump.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "Stump.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "Once upon a time there was a woman who went into the woods intend-"
+    },
+    "37": {
+      "text": "ing to pick berries. She lost her way. Finally she reached a river. There"
+    },
+    "38": {
+      "text": "she saw a wild-looking man approaching her. When he came near, she asked,"
+    },
+    "39": {
+      "text": "“Who are you?” He replied, “My name is Stump.” She asked, “Where"
+    },
+    "40": {
+      "text": "is your house?” and he replied, “It is not far from here.”—“Do you know",
+      "second": {
+        "80": {
+          "read": "here.”—“Do",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "where my father’s village is?” she asked. He replied, “I know where it is,"
+    }
+  }
+}

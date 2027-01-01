@@ -1,0 +1,193 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "20"
+  },
+  "1": {
+   "text": "BOAS, FACIAL PAINTINGS OF THE INDIANS"
+  },
+  "2": {
+   "text": "by the black color and a perforation in the middle of the fin. Fig. 1, Plate"
+  },
+  "3": {
+   "text": "IV, represents the dorsal fin of the Wasx (see p. 19). It differs from the",
+   "native": "Wasx"
+  },
+  "4": {
+   "text": "fin of the whale and of the shark in that its tip is turned backward. Fig. 2"
+  },
+  "5": {
+   "text": "shows the same fin in a different position, occupying the whole chin and"
+  },
+  "6": {
+   "text": "lower part of the cheeks. Fig. 3 shows the dorsal fin of the sea-monster"
+  },
+  "7": {
+   "text": "Tsʼān xōˊutsē. Its peculiar characteristic is the black color, and its great",
+   "native": "Tsʼān xōˊutsē",
+   "resolved": "ʼ = U+02BC | ā = a+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+   "second": {
+    "9": {
+     "read": "Tsʼān xōˊutsē.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "width as compared to the dorsal fin of the killer whale. Fig. 4 is the short"
+  },
+  "9": {
+   "text": "bear’s tail of the same sea-monster, characterized by the two colors black"
+  },
+  "10": {
+   "text": "and red. Figs. 5-8 are all symbols of the sculpin. In all of them the lips"
+  },
+  "11": {
+   "text": "are painted red, representing the mouth of the fish. In Fig. 5 the spines of"
+  },
+  "12": {
+   "text": "the back are represented in blue on upper lip and nose. In Fig. 6 the two"
+  },
+  "13": {
+   "text": "spines which rise over the mouth are shown in blue, diverging upward from"
+  },
+  "14": {
+   "text": "the mouth. In Fig. 7 the vertebræ of the fish are added to the mouth."
+  },
+  "15": {
+   "text": "They are represented by a series of four blue circles extending upward from"
+  },
+  "16": {
+   "text": "nose to forehead, each circle representing one vertebra. In Fig. 8 the pec-"
+  },
+  "17": {
+   "text": "toral fins are placed on each side of the mouth."
+  },
+  "18": {
+   "text": "Fig. 9 is difficult to explain. It is said to symbolize the raven’s hat;"
+  },
+  "19": {
+   "text": "but the form of the ornament does not agree with the typical conventional-"
+  },
+  "20": {
+   "text": "ized hat design, which consists of a series of rings, as in Figs. 12 and 13."
+  },
+  "21": {
+   "text": "The significance of the painting is therefore doubtful. In Fig. 10 we find"
+  },
+  "22": {
+   "text": "the horns of the mountain-goat; in Fig. 11, the large eyes of the whale,"
+  },
+  "23": {
+   "text": "indicated by a red painting all round the eyes."
+  },
+  "24": {
+   "text": "Fig. 12 represents another sea-monster called Tsʼᴇmʼâˊs. It is symbol-",
+   "native": "Tsʼᴇmʼâˊs",
+   "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | â = a+U+0302 | ˊ = U+02CA",
+   "second": {
+    "72": {
+     "read": "Tsʼᴇmʼâˊs.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "ized by its hat and two large red ears, which are painted over the eyebrows,"
+  },
+  "26": {
+   "text": "and extend down over the upper eyelids. The tradition of the Tsʼᴇmʼâˊs has",
+   "native": "Tsʼᴇmʼâˊs",
+   "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | â = a+U+0302 | ˊ = U+02CA",
+   "second": {
+    "88": {
+     "read": "Tsʼᴇmʼâˊs",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "evidently been borrowed from the Tsimshian, among whom the same mon-"
+  },
+  "28": {
+   "text": "ster is called Tsʼᴇmʼaˊks, which means “in the water.” It is said to live",
+   "native": "Tsʼᴇmʼaˊks",
+   "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | ˊ = U+02CA",
+   "meaning": {
+    "Tsʼᴇmʼaˊks": "in the water"
+   },
+   "language": {
+    "Tsʼᴇmʼaˊks": "tsi"
+   },
+   "second": {
+    "28": {
+     "read": "Tsʼᴇmʼaˊks,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "in rivers, and to be a dangerous foe to travellers. The traditions rather"
+  },
+  "30": {
+   "text": "suggest that the Tsʼᴇmʼâˊs is the personified snag. This opinion is supported",
+   "native": "Tsʼᴇmʼâˊs",
+   "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | â = a+U+0302 | ˊ = U+02CA"
+  },
+  "31": {
+   "text": "by the painting shown in Fig. 10, Plate VI, in which the Tsʼᴇmʼâˊs is repre-",
+   "native": "Tsʼᴇmʼâˊs",
+   "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | â = a+U+0302 | ˊ = U+02CA"
+  },
+  "32": {
+   "text": "sented by a long bar, broadening at its lower end. Fig. 13 was described"
+  },
+  "33": {
+   "text": "originally as the mountain-goat, the ears being placed over the eyes, and"
+  },
+  "34": {
+   "text": "the ornament in the middle representing a single horn. It is not certain that"
+  },
+  "35": {
+   "text": "this interpretation is correct. At a later date I revised the collection, and"
+  },
+  "36": {
+   "text": "asked the Indian to repeat the names of the beings whom he intended to"
+  },
+  "37": {
+   "text": "represent in his sketches. His answers were in almost all cases identical"
+  },
+  "38": {
+   "text": "with the first descriptions ; but in the present painting he said first that it",
+   "second": {
+    "27": {
+     "read": "descriptions ;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "represented the Tsʼᴇmʼâˊs. He interpreted it as identical with Fig. 12; but",
+   "native": "Tsʼᴇmʼâˊs",
+   "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | â = a+U+0302 | ˊ = U+02CA"
+  },
+  "40": {
+   "text": "later on he corrected himself, saying that the ears of the Tsʼᴇmʼâˊs are not",
+   "native": "Tsʼᴇmʼâˊs",
+   "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | â = a+U+0302 | ˊ = U+02CA"
+  },
+  "41": {
+   "text": "black. The interpretation of the central ornament on the forehead as the"
+  },
+  "42": {
+   "text": "horn of the mountain-goat remained doubtful, however. It resembles in type"
+  },
+  "43": {
+   "text": "the representations of the hat; but it is likely that the rings surrounding"
+  }
+ }
+}

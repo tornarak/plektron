@@ -1,0 +1,187 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "97"
+    },
+    "2": {
+      "text": "marten its beautiful fur, and told the people to use it for blankets; and he"
+    },
+    "3": {
+      "text": "taught them to make blankets of lynx and marmot skins; and he told the"
+    },
+    "4": {
+      "text": "mountain-goat that man should use its hair for spinning and weaving, and"
+    },
+    "5": {
+      "text": "that he should eat its meat; and he told the black bear that people should"
+    },
+    "6": {
+      "text": "use its skin, and that man should eat its meat, while he forbade the women"
+    },
+    "7": {
+      "text": "to eat bear meat; and he told the grisly bear that its skin should be used"
+    },
+    "8": {
+      "text": "for blankets, and that its meat should be eaten by men and women."
+    },
+    "9": {
+      "text": "Then the Raven instructed the people in the kūˊsiut ceremonials, while",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "as_typed": "Then the Raven instructed the people in the {ku='siut} ceremonials, while"
+    },
+    "10": {
+      "text": "to others he taught the sisauˊk˙.",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "as_typed": "to others he taught the {sisau'k*}."
+    },
+    "11": {
+      "text": "THE DEER.¹"
+    },
+    "12": {
+      "text": "The Deer said to his son Tʼōˊpewas, “Let us go in our canoe to fetch",
+      "native": "Tʼōˊpewas",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "44": {
+          "read": "Tʼōˊpewas,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "fuel.” They launched their canoe, and paddled to the place where they were"
+    },
+    "14": {
+      "text": "going to cut wood. The Deer went ashore, while his son remained in the"
+    },
+    "15": {
+      "text": "canoe. He carried his stone hammer and his wedges to a large tree, which"
+    },
+    "16": {
+      "text": "he began to fell. After he had left, two men and one woman passed by in"
+    },
+    "17": {
+      "text": "their canoe. They stopped alongside of the Deer’s canoe, and one of the"
+    },
+    "18": {
+      "text": "men touched Tʼōˊpewas, feeling all over his body, and said to his companion,",
+      "native": "Tʼōˊpewas",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "22": {
+          "read": "Tʼōˊpewas,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "“He is good to eat.”"
+    },
+    "20": {
+      "text": "The Deer, who was working in the woods, thought he heard a noise"
+    },
+    "21": {
+      "text": "near his canoe; but the man stopped speaking, and it was quiet again."
+    },
+    "22": {
+      "text": "Therefore he thought he had been mistaken, and continued his work. After"
+    },
+    "23": {
+      "text": "a while the strange canoe went on, and passed out of sight, behind a point"
+    },
+    "24": {
+      "text": "of land. When the Deer had finished his work, he carried the wood to his"
+    },
+    "25": {
+      "text": "canoe. He said to his son, “Did any people come here? I thought I heard"
+    },
+    "26": {
+      "text": "some noise.”—“Yes,” replied Tʼōˊpewas, “there were two men and one",
+      "native": "Tʼōˊpewas",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "18": {
+          "read": "noise.”—“Yes,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "woman; and one of the men touched me, felt all over my body, and said I"
+    },
+    "28": {
+      "text": "was good to eat.” Then the Deer grew angry. He said, turning his face"
+    },
+    "29": {
+      "text": "toward the direction in which the canoe had disappeared, “Why do they say"
+    },
+    "30": {
+      "text": "so?—those people who whistle through nose and anus, those long-tailed"
+    },
+    "31": {
+      "text": "people.” Then he returned to the woods to get more wood."
+    },
+    "32": {
+      "text": "The woman in the strange canoe heard what the Deer said, and she"
+    },
+    "33": {
+      "text": "remarked to her companions, “The father of that boy who you said is good"
+    },
+    "34": {
+      "text": "to eat is scolding us.” Her name was Nutsekoaˊlsik˙an, which means “long",
+      "native": "Nutsekoaˊlsik˙an",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "Nutsekoaˊlsik˙an": "long ear"
+      },
+      "second": {
+        "63": {
+          "read": "Nutsekoaˊlsik˙an,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "ear.” She induced her companions to return. When they reached the"
+    },
+    "36": {
+      "text": "canoe, they took hold of Tʼōˊpewas and killed him, biting him in the nape",
+      "native": "Tʼōˊpewas",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA"
+    },
+    "37": {
+      "text": "of the neck; then they devoured him."
+    },
+    "38": {
+      "text": "Soon the Deer came back and found that his son had disappeared."
+    },
+    "39": {
+      "text": "Then he cried. The tears ran down his face. He threw the mucus from his"
+    },
+    "40": {
+      "text": "nose down into the bottom of the canoe. Then he said to it, “Where is my"
+    },
+    "41": {
+      "text": "¹ See also Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1895, pp. 193 ff.",
+      "resolved": "ü = u+U+0308",
+      "second": {
+        "45": {
+          "read": "für",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "18—MEM. AM. MUS. NAT. HIST., VOL. II. OCT., 1898."
+    }
+  }
+}

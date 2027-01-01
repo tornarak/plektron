@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-132.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-132.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-132" HPOS="1183" VPOS="1495" WIDTH="3558" HEIGHT="5260"><TextLine ID="mz_4-132_l1" HPOS="1191" VPOS="1495" WIDTH="252" HEIGHT="130" BASELINE="1191 1577 1443 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 1577 1191 1594 1248 1625 1252 1625 1256 1625 1443 1590 1443 1577 1443 1521 1278 1495 1274 1495 1269 1495 1191 1516 1191 1577"/>
+                        </Shape>
+                        <String CONTENT="290"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l2" HPOS="1625" VPOS="1503" WIDTH="2656" HEIGHT="113" BASELINE="1629 1577 4281 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4273 1538 4234 1508 1629 1503 1629 1577 1625 1607 4273 1616 4281 1586 4277 1560 4273 1538"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l3" HPOS="1183" VPOS="1759" WIDTH="3549" HEIGHT="104" BASELINE="1183 1824 4732 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1824 1183 1863 4732 1863 4732 1824 4732 1759 1183 1759 1183 1824"/>
+                        </Shape>
+                        <String CONTENT="expected to furnish food for the people assembled. If a war-council decided for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l4" HPOS="1183" VPOS="1871" WIDTH="3545" HEIGHT="104" BASELINE="1187 1932 4728 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1932 1183 1967 4719 1975 4728 1941 4723 1880 1187 1871 1187 1932"/>
+                        </Shape>
+                        <String CONTENT="war, a war-chief was elected, who sent an active young man through the country"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l5" HPOS="1183" VPOS="1980" WIDTH="3545" HEIGHT="117" BASELINE="1187 2062 4728 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2062 1187 2097 4723 2084 4728 2049 4719 1984 1217 1980 1213 1980 1209 1980 1204 1980 1183 1993 1187 2062"/>
+                        </Shape>
+                        <String CONTENT="to invite the warriors to join the party. They generally accompanied the herald"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l6" HPOS="1183" VPOS="2093" WIDTH="3545" HEIGHT="121" BASELINE="1187 2179 4728 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2179 1187 2214 4723 2197 4728 2162 4719 2106 2071 2093 2067 2093 2062 2093 1984 2114 1430 2097 1425 2097 1183 2119 1187 2179"/>
+                        </Shape>
+                        <String CONTENT="upon his return to the meeting-place or to the home of the war-chief who had sent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l7" HPOS="1187" VPOS="2218" WIDTH="3545" HEIGHT="109" BASELINE="1187 2288 4732 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2288 1187 2327 4732 2327 4732 2288 4732 2231 1187 2218 1187 2288"/>
+                        </Shape>
+                        <String CONTENT="him. It was considered a mark of distinction for a young man to be chosen for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l8" HPOS="1183" VPOS="2322" WIDTH="3545" HEIGHT="122" BASELINE="1187 2409 4728 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2409 1187 2444 4723 2431 4728 2396 4719 2340 2383 2322 2379 2322 2015 2344 1226 2327 1222 2327 1217 2327 1213 2327 1183 2340 1187 2409"/>
+                        </Shape>
+                        <String CONTENT="this purpose. He dressed in his war dress and paint, and generally went first to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l9" HPOS="1183" VPOS="2431" WIDTH="3549" HEIGHT="130" BASELINE="1187 2526 4732 2513" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2526 1187 2561 4728 2548 4732 2513 4723 2457 4524 2431 4520 2431 4420 2452 4390 2431 4385 2431 4381 2431 4377 2431 4372 2431 4368 2431 4338 2457 3974 2457 3926 2431 3922 2431 3917 2431 3913 2431 3909 2431 3878 2452 3419 2435 3415 2435 3410 2435 3406 2435 3376 2457 2487 2435 2483 2435 2478 2435 2474 2435 2448 2457 2392 2435 2387 2435 2383 2435 2379 2435 2322 2461 2279 2439 2275 2439 2270 2439 1924 2461 1707 2439 1703 2439 1698 2439 1625 2461 1222 2439 1217 2439 1213 2439 1209 2439 1183 2457 1187 2526"/>
+                        </Shape>
+                        <String CONTENT="the house of the recognized chief of the district. Women had no voice in these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l10" HPOS="1183" VPOS="2569" WIDTH="2136" HEIGHT="104" BASELINE="1187 2630 3319 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2630 1183 2660 3311 2673 3319 2643 3315 2582 1187 2569 1187 2630"/>
+                        </Shape>
+                        <String CONTENT="councils, nor in any other matters of importance."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l11" HPOS="1382" VPOS="2673" WIDTH="3350" HEIGHT="117" BASELINE="1386 2756 4732 2747" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 2756 1386 2790 4728 2782 4732 2747 4723 2691 1412 2673 1408 2673 1404 2673 1399 2673 1382 2686 1386 2756"/>
+                        </Shape>
+                        <String CONTENT="Captives made in war became slaves. When a captive woman bore children"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l12" HPOS="1183" VPOS="2795" WIDTH="3549" HEIGHT="117" BASELINE="1187 2877 4732 2864" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2877 1187 2912 4728 2899 4732 2864 4723 2808 1222 2795 1217 2795 1213 2795 1209 2795 1183 2808 1187 2877"/>
+                        </Shape>
+                        <String CONTENT="to her master, she was considered one of the tribe, and neither she nor her chil-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l13" HPOS="1191" VPOS="2929" WIDTH="3537" HEIGHT="95" BASELINE="1191 2990 4728 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 2990 1191 3024 4723 3024 4728 2990 4723 2929 1191 2929 1191 2990"/>
+                        </Shape>
+                        <String CONTENT="dren were ever afterward called slaves, at least openly. Some captive children"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l14" HPOS="1187" VPOS="3037" WIDTH="3545" HEIGHT="100" BASELINE="1191 3098 4732 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 3098 1187 3128 4723 3137 4732 3107 4728 3046 1191 3037 1191 3098"/>
+                        </Shape>
+                        <String CONTENT="were treated well, and were even adopted into the family of their master, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l15" HPOS="1187" VPOS="3163" WIDTH="1712" HEIGHT="95" BASELINE="1187 3224 2899 3224" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3224 1187 3254 2895 3258 2899 3224 2899 3163 1187 3163 1187 3224"/>
+                        </Shape>
+                        <String CONTENT="other slaves were often treated cruelly."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l16" HPOS="1386" VPOS="3245" WIDTH="3350" HEIGHT="130" BASELINE="1391 3340 4736 3328" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3340 1391 3375 4732 3362 4736 3328 4728 3267 3705 3245 3701 3245 3696 3245 3610 3267 2639 3250 2634 3250 2478 3276 1386 3276 1391 3340"/>
+                        </Shape>
+                        <String CONTENT="It appears from these remarks that the whole organization of the tribe was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l17" HPOS="1187" VPOS="3392" WIDTH="3545" HEIGHT="96" BASELINE="1187 3453 4732 3453" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3453 1187 3488 4732 3488 4732 3453 4732 3392 1187 3392 1187 3453"/>
+                        </Shape>
+                        <String CONTENT="exceedingly loose. Neither the band nor the village community formed a perma-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l18" HPOS="1191" VPOS="3509" WIDTH="3541" HEIGHT="100" BASELINE="1191 3570 4732 3570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 3570 1191 3609 4732 3609 4732 3570 4732 3509 1191 3509 1191 3570"/>
+                        </Shape>
+                        <String CONTENT="nent social unit; but it was the duty of members of the tribe to avenge the death"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l19" HPOS="1187" VPOS="3600" WIDTH="3549" HEIGHT="122" BASELINE="1191 3687 4736 3678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 3687 1191 3722 4732 3713 4736 3678 4728 3622 3003 3600 2999 3600 2817 3622 1261 3605 1256 3605 1252 3605 1187 3626 1191 3687"/>
+                        </Shape>
+                        <String CONTENT="of those of its members whose blood relations were unable to do so. There were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l20" HPOS="1187" VPOS="3735" WIDTH="3545" HEIGHT="108" BASELINE="1191 3804 4732 3791" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 3804 1191 3843 4728 3830 4732 3791 4719 3735 1187 3743 1191 3804"/>
+                        </Shape>
+                        <String CONTENT="no totems, except at Spuzzum, where two families who were descendants of mem-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l21" HPOS="1187" VPOS="3830" WIDTH="3541" HEIGHT="126" BASELINE="1191 3917 4728 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 3917 1191 3956 4723 3947 4728 3908 4719 3852 3155 3830 3150 3830 2947 3856 1187 3856 1191 3917"/>
+                        </Shape>
+                        <String CONTENT="bers of the Coast tribes claimed the totems of their ancestors. They used certain"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l22" HPOS="1187" VPOS="3951" WIDTH="3545" HEIGHT="122" BASELINE="1191 4038 4732 4029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4038 1191 4073 4728 4064 4732 4029 4723 3973 2960 3951 2955 3951 2851 3973 1360 3956 1356 3956 1187 3977 1191 4038"/>
+                        </Shape>
+                        <String CONTENT="masks and carvings on grave-boxes, and owned traditions and songs relating to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l23" HPOS="1191" VPOS="4064" WIDTH="3541" HEIGHT="126" BASELINE="1196 4155 4732 4147" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4121 1196 4155 1196 4190 4728 4181 4732 4147 4723 4090 4260 4064 4255 4064 4251 4064 4203 4090 3848 4090 3701 4064 3696 4064 3571 4086 3441 4064 3436 4064 3432 4064 3358 4086 3168 4064 3163 4064 3159 4064 3111 4086 2600 4068 2595 4068 2591 4068 2548 4090 2439 4068 2435 4068 2132 4090 1932 4068 1928 4068 1924 4068 1846 4090 1577 4068 1573 4068 1356 4090 1235 4068 1230 4068 1226 4068 1222 4068 1213 4068 1191 4121"/>
+                        </Shape>
+                        <String CONTENT="the acquisition of the totem by the ancestor of the clan. The names of these two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l24" HPOS="1191" VPOS="4177" WIDTH="3545" HEIGHT="126" BASELINE="1196 4272 4736 4264" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4272 1196 4303 4732 4294 4736 4264 4728 4203 4589 4177 4585 4177 4580 4177 4537 4199 3462 4177 3458 4177 3272 4199 3085 4177 3081 4177 2843 4203 2695 4181 2691 4181 2114 4203 1698 4181 1694 4181 1690 4181 1685 4181 1651 4207 1330 4207 1256 4181 1252 4181 1248 4181 1243 4181 1191 4203 1196 4272"/>
+                        </Shape>
+                        <String CONTENT="clans were Tsatsaˊkwe, which originated at Yale, and Wauˊas, which originated at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l25" HPOS="1200" VPOS="4298" WIDTH="3536" HEIGHT="122" BASELINE="1200 4385 4736 4385" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4385 1200 4420 4732 4420 4736 4385 4736 4324 4676 4298 4671 4298 4667 4298 4663 4298 4589 4320 4468 4298 4463 4298 4333 4320 4164 4298 4160 4298 4008 4320 3956 4298 3952 4298 3948 4298 3943 4298 3883 4320 3813 4298 3809 4298 3627 4298 3623 4298 3618 4298 3614 4298 3588 4320 3558 4298 3553 4298 3549 4298 3545 4298 3540 4298 3488 4320 3259 4298 3254 4298 3250 4298 3198 4320 3085 4298 3081 4298 3077 4298 3016 4320 2912 4298 2908 4298 2743 4320 2526 4298 2522 4298 2357 4320 2201 4298 2197 4298 2192 4298 2132 4320 1932 4298 1928 4298 1794 4320 1685 4298 1681 4298 1200 4311 1200 4385"/>
+                        </Shape>
+                        <String CONTENT="Hope. The right to the privileges of the clan descended in both male and female"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l26" HPOS="1187" VPOS="4411" WIDTH="3545" HEIGHT="130" BASELINE="1191 4506 4732 4489" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4506 1191 4541 4728 4524 4732 4489 4723 4433 3848 4411 3844 4411 3839 4411 3766 4437 1187 4437 1191 4506"/>
+                        </Shape>
+                        <String CONTENT="line, but the person marrying a member of these clans did not acquire their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l27" HPOS="1183" VPOS="4532" WIDTH="489" HEIGHT="126" BASELINE="1187 4628 1672 4615" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4628 1187 4658 1668 4649 1672 4615 1664 4554 1378 4532 1373 4532 1183 4563 1187 4628"/>
+                        </Shape>
+                        <String CONTENT="privileges."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l28" HPOS="1395" VPOS="4671" WIDTH="3337" HEIGHT="100" BASELINE="1395 4732 4732 4732" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4732 1395 4771 4728 4771 4732 4732 4728 4671 1395 4671 1395 4732"/>
+                        </Shape>
+                        <String CONTENT="Blood relationship was considered a tie which extended over generations,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l29" HPOS="1191" VPOS="4762" WIDTH="3545" HEIGHT="121" BASELINE="1196 4853 4736 4844" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4853 1196 4883 4732 4875 4736 4844 4728 4788 4307 4788 4277 4762 4273 4762 4268 4762 4264 4762 4156 4784 4108 4762 4104 4762 4099 4762 3939 4788 3553 4788 3523 4762 3519 4762 3514 4762 3510 4762 3506 4762 3428 4784 3250 4762 3246 4762 3020 4784 2808 4766 2804 4766 2799 4766 2795 4766 2765 4788 2574 4766 2569 4766 2565 4766 2487 4788 2431 4766 2426 4766 2422 4766 2418 4766 2348 4788 2231 4766 2227 4766 1997 4788 1924 4766 1919 4766 1915 4766 1755 4788 1651 4766 1646 4766 1642 4766 1560 4788 1490 4766 1486 4766 1482 4766 1191 4779 1196 4853"/>
+                        </Shape>
+                        <String CONTENT="both in the male and female line. The relatives of a person killed by a mem-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l30" HPOS="1191" VPOS="4901" WIDTH="3545" HEIGHT="99" BASELINE="1196 4970 4736 4961" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4970 1196 5000 4732 4992 4736 4961 4728 4901 1191 4901 1196 4970"/>
+                        </Shape>
+                        <String CONTENT="ber of some other tribe had to avenge his death by a war-expedition against"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l31" HPOS="1196" VPOS="4996" WIDTH="3536" HEIGHT="117" BASELINE="1196 5083 4732 5083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5083 1196 5113 4728 5113 4732 5083 4728 5022 4589 4996 4585 4996 4459 5018 4385 4996 4381 4996 4377 4996 4372 4996 4307 5022 3939 5022 3891 4996 3887 4996 3883 4996 3878 4996 3874 4996 3844 5018 3761 4996 3757 4996 3753 4996 3748 4996 3744 4996 3709 5022 3293 5022 3237 4996 3233 4996 3228 4996 2999 5018 2938 4996 2934 4996 2929 4996 2773 5018 2717 4996 2713 4996 2708 4996 2704 4996 2700 4996 2669 5018 2522 4996 2517 4996 2374 5018 2166 4996 2162 4996 1993 5018 1911 4996 1906 4996 1902 4996 1746 5018 1642 4996 1638 4996 1633 4996 1555 5018 1469 4996 1464 4996 1460 4996 1304 5018 1252 4996 1248 4996 1243 4996 1239 4996 1196 5018 1196 5083"/>
+                        </Shape>
+                        <String CONTENT="the offending tribe. If they failed to do so, they were called “women.” Time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l32" HPOS="1196" VPOS="5139" WIDTH="3545" HEIGHT="100" BASELINE="1196 5200 4741 5200" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5200 1196 5239 4741 5239 4741 5200 4741 5139 1196 5139 1196 5200"/>
+                        </Shape>
+                        <String CONTENT="was of no account in this vendetta; and old scores were sometimes paid off after"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l33" HPOS="1196" VPOS="5234" WIDTH="3540" HEIGHT="117" BASELINE="1196 5317 4736 5317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5317 1196 5351 4736 5351 4736 5317 4732 5234 1196 5252 1196 5317"/>
+                        </Shape>
+                        <String CONTENT="the lapse of ten or twenty years, or even after the death of the originators of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l34" HPOS="1191" VPOS="5338" WIDTH="425" HEIGHT="126" BASELINE="1196 5421 1616 5429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5421 1191 5455 1607 5464 1616 5429 1616 5369 1542 5343 1538 5343 1534 5343 1529 5343 1460 5364 1408 5338 1404 5338 1399 5338 1395 5338 1391 5338 1365 5360 1278 5338 1274 5338 1269 5338 1265 5338 1196 5356 1196 5421"/>
+                        </Shape>
+                        <String CONTENT="the feud."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l35" HPOS="1399" VPOS="5460" WIDTH="3342" HEIGHT="121" BASELINE="1399 5546 4741 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4736 5499 4732 5481 4637 5460 4632 5460 4628 5460 4567 5481 4481 5460 4476 5460 4472 5460 4468 5460 4424 5481 4143 5460 4138 5460 4134 5460 4065 5481 3891 5460 3887 5460 3883 5460 3831 5481 3761 5460 3757 5460 3753 5460 3748 5460 3683 5486 3163 5486 3116 5460 3111 5460 3107 5460 3103 5460 3051 5481 2990 5460 2986 5460 2981 5460 2851 5481 2821 5460 2817 5460 2812 5460 2808 5460 2804 5460 2747 5481 2643 5460 2639 5460 2634 5460 2578 5481 2548 5460 2543 5460 2539 5460 2535 5460 2530 5460 2457 5481 2327 5460 2322 5460 2318 5460 2244 5481 2071 5460 2067 5460 1889 5481 1737 5460 1733 5460 1399 5468 1399 5546 1399 5581 4741 5581 4741 5546 4741 5486 4736 5481 4736 5499"/>
+                        </Shape>
+                        <String CONTENT="This idea of the unity of the family is most strongly brought out in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l36" HPOS="1187" VPOS="5603" WIDTH="3554" HEIGHT="99" BASELINE="1187 5668 4741 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5668 1187 5702 4741 5702 4741 5668 4741 5603 1187 5603 1187 5668"/>
+                        </Shape>
+                        <String CONTENT="hereditary names of the Indians. Each family had certain names, and no one but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l37" HPOS="1196" VPOS="5724" WIDTH="3540" HEIGHT="95" BASELINE="1196 5785 4736 5785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5785 1196 5819 4736 5819 4736 5785 4736 5724 1196 5724 1196 5785"/>
+                        </Shape>
+                        <String CONTENT="members of the family were permitted to use them. Thus the same names in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l38" HPOS="1191" VPOS="5828" WIDTH="3541" HEIGHT="104" BASELINE="1196 5893 4732 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5893 1191 5923 4723 5932 4732 5902 4728 5837 1196 5828 1196 5893"/>
+                        </Shape>
+                        <String CONTENT="different dialectic forms are found among the Shuswap, Okanagon, and Upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l39" HPOS="1191" VPOS="5954" WIDTH="3550" HEIGHT="99" BASELINE="1191 6014 4741 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 6014 1191 6053 4741 6053 4741 6014 4741 5954 1191 5954 1191 6014"/>
+                        </Shape>
+                        <String CONTENT="and Lower Thompsons. These names can always be traced to a common ancestor"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l40" HPOS="1196" VPOS="6071" WIDTH="3545" HEIGHT="95" BASELINE="1196 6131 4741 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6131 1196 6166 4741 6166 4741 6131 4741 6071 1196 6071 1196 6131"/>
+                        </Shape>
+                        <String CONTENT="of the persons bearing them. They do not seem, however, to have been the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l41" HPOS="1191" VPOS="6157" WIDTH="3550" HEIGHT="135" BASELINE="1196 6253 4741 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6253 1196 6292 4736 6274 4741 6244 4732 6183 4372 6157 4368 6157 4255 6179 4225 6157 4221 6157 4216 6157 4212 6157 4208 6157 4203 6157 4169 6183 3930 6183 3883 6157 3878 6157 3874 6157 3770 6179 3666 6157 3662 6157 3519 6179 3449 6157 3445 6157 3441 6157 3436 6157 3393 6179 3345 6157 3341 6157 3337 6157 2903 6183 1672 6162 1668 6162 1664 6162 1599 6183 1516 6162 1512 6162 1508 6162 1191 6188 1196 6253"/>
+                        </Shape>
+                        <String CONTENT="property of families for a long time, new names being often invented. It is not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l42" HPOS="1191" VPOS="6287" WIDTH="3545" HEIGHT="109" BASELINE="1196 6352 4736 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6352 1191 6387 4728 6396 4736 6361 4736 6287 1196 6287 1196 6352"/>
+                        </Shape>
+                        <String CONTENT="known whether there are any other customs based on the idea of the unity of all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l43" HPOS="1196" VPOS="6391" WIDTH="1655" HEIGHT="126" BASELINE="1200 6478 2851 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6478 1200 6517 2847 6508 2851 6469 2843 6413 2019 6391 2015 6391 2010 6391 1932 6413 1226 6396 1222 6396 1217 6396 1213 6396 1196 6409 1200 6478"/>
+                        </Shape>
+                        <String CONTENT="the descendants of a remote ancestor."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l44" HPOS="1395" VPOS="6534" WIDTH="3346" HEIGHT="100" BASELINE="1395 6595 4741 6595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6595 1395 6634 4741 6634 4741 6595 4741 6534 1395 6534 1395 6595"/>
+                        </Shape>
+                        <String CONTENT="Children receive a name some time after they are able to walk easily. A few"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-132_l45" HPOS="1187" VPOS="6634" WIDTH="3545" HEIGHT="121" BASELINE="1191 6699 4732 6716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 6699 1187 6738 4723 6755 4732 6716 4723 6634 1191 6634 1191 6699"/>
+                        </Shape>
+                        <String CONTENT="children, however, are named while yet in the cradle. A child could be named"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

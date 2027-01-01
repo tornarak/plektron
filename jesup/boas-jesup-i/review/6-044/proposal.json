@@ -1,0 +1,188 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "440"
+    },
+    "1": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "resolved": "Æ = U+00C6",
+      "note": "small stray dot before 'SMITH' at the head of the line",
+      "class": "artifact",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature (U+00C6) printed, not plain E"
+      }
+    },
+    "2": {
+      "text": "material. The skull was to the east, face west, and the legs were closely flexed. The hands"
+    },
+    "3": {
+      "text": "covered the face."
+    },
+    "4": {
+      "text": "99/2609, 16/7036, 16/7037. Grave 8. — The skeleton rested on the surface of the soil, below about eighteen",
+      "note": "small ink speck above the dash before 'The'",
+      "class": "artifact",
+      "second": {
+        "12": {
+          "read": "99/2609, 16/7036, 16/7037.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "34": {
+          "read": "8.—The",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "inches of rock-slide material. The neck-bones were west, and there was no skull. The legs"
+    },
+    "6": {
+      "text": "were flexed. The left arm as far as the elbow extended along the side, the fore-arm then"
+    },
+    "7": {
+      "text": "crossed to the pelvis. An ornamented implement made of antler lay diagonally across the"
+    },
+    "8": {
+      "text": "breast, with the point towards the left wrist, and the butt towards the right elbow. Two elk-"
+    },
+    "9": {
+      "text": "tooth pendants were found near the neck. (See Figs. 360 b, 378.)"
+    },
+    "10": {
+      "text": "99/2610, 16/7038, 16/7039, 16/7052, 16/7053. Grave 9. — The skeleton rested on the surface of the soil, and was",
+      "second": {
+        "12": {
+          "read": "99/2610, 16/7038, 16/7039,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "32": {
+          "read": "16/7052, 16/7053.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "covered to a depth of about one foot by rock-slide material. Above the skeleton were found"
+    },
+    "12": {
+      "text": "pieces of birch-bark, the bones of a dog colored with red ochre, a chipped point of glassy basalt,"
+    },
+    "13": {
+      "text": "and pieces of charcoal. The body rested on its back, with the hands to the shoulders, and legs"
+    },
+    "14": {
+      "text": "flexed in such a manner that the knees projected upward, the head turned towards the east."
+    },
+    "15": {
+      "text": "At the side, extending from the femur to the skull, were fragments of a much-decayed wooden"
+    },
+    "16": {
+      "text": "bow. It was of very hard, close-grained wood, and was elliptical, tending towards lozenge-"
+    },
+    "17": {
+      "text": "shape, in cross-section. The surface was very smooth, and one side was ornamented with little"
+    },
+    "18": {
+      "text": "cuneiform incisions arranged like the marks on birch-bark. A celt of green nephrite, with the"
+    },
+    "19": {
+      "text": "long grooved side down, and the square blade toward the feet, lay with the bow, and parallel"
+    },
+    "20": {
+      "text": "to it. A shorter celt with one broken corner lay with this, having its square blade towards the"
+    },
+    "21": {
+      "text": "feet. Its grooved side was down and bevelled side up. (See Fig. 349, a, c.)"
+    },
+    "22": {
+      "text": "APPENDIX II."
+    },
+    "23": {
+      "text": "ADDITIONAL INFORMATION REGARDING SPECIMENS FIGURED IN PART III."
+    },
+    "24": {
+      "text": "The following additional information regarding specimens figured in Part III of this volume"
+    },
+    "25": {
+      "text": "was secured at Spences Bridge and in Nicola Valley during 1899, from Baptiste, an old Indian shaman"
+    },
+    "26": {
+      "text": "living in the valley; Michel, an intelligent old Indian of Lytton; Salictᴇ, chief at Nicola Lake; and",
+      "native": "Salictᴇ",
+      "resolved": "ᴇ = U+1D07",
+      "as_typed": "living in the valley; Michel, an intelligent old Indian of Lytton; {Salicte_}, chief at Nicola Lake; and",
+      "second": {
+        "70": {
+          "read": "on; Salictᴇ, chief",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "the brothers of the last named, James Michel Tcilaxitca and Charlie Tcilaxitca. When Baptiste and",
+      "native": "Tcilaxitca Tcilaxitca",
+      "as_typed": "the brothers of the last named, James Michel {Tcilaxitca} and Charlie {Tcilaxitca}. When Baptiste and"
+    },
+    "28": {
+      "text": "Michel were children, objects of white manufacture were rarely if ever seen by them."
+    },
+    "29": {
+      "text": "Fig. 1. This Baptiste considered to represent an unfinished pipe. The theory seems plausi-"
+    },
+    "30": {
+      "text": "ble, although the pipe would have been very small. Michel of Lytton thought it represented a small"
+    },
+    "31": {
+      "text": "hammer, to be hafted in a little handle and used by a slave or servant to crush food for a rich and"
+    },
+    "32": {
+      "text": "toothless old person, the food being put between two pieces of skin or fabric, which accounts for"
+    },
+    "33": {
+      "text": "the absence of a bruised surface on the object."
+    },
+    "34": {
+      "text": "Fig. 20. Baptiste thought that this represented a beaver-spear, and that a string was tied"
+    },
+    "35": {
+      "text": "through the perforation in the base, so that the point might not pull out of the handle and allow the"
+    },
+    "36": {
+      "text": "animal to escape with it. This opinion was also held by Michel of Lytton."
+    },
+    "37": {
+      "text": "Fig. 38. According to Baptiste, this represents an anvil upon which to crush food in mouthful"
+    },
+    "38": {
+      "text": "quantities for rich, toothless old persons when travelling, larger anvils being used when in camp (see"
+    },
+    "39": {
+      "text": "Part III, p. 139)."
+    },
+    "40": {
+      "text": "Fig. 39. This is thought by Baptiste to represent a stone that, when covered with skin, was used"
+    },
+    "41": {
+      "text": "as a ball in the game described on p. 279 of Part IV. Mr. Teit approved this opinion, but Michel"
+    },
+    "42": {
+      "text": "of Lytton believed it to have been covered with skin and used as a club-head (see Part IV, p. 264)."
+    },
+    "43": {
+      "text": "It is hardly probable that specimens like the one shown in Fig. 247, which are not nearly so"
+    },
+    "44": {
+      "text": "spherical even as the one illustrated in Fig. 39, should have been used in the game."
+    },
+    "45": {
+      "text": "Fig. 49 illustrates a specimen which Baptiste and Mr. Teit agree was undoubtedly used for"
+    },
+    "46": {
+      "text": "such purposes as chipping arrow-points, carving wood, and cutting out steatite pipes. They were"
+    }
+  }
+}

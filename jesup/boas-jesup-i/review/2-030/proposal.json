@@ -1,0 +1,332 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "50"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "It is very remarkable, that, besides the ancestors of the villages enum-"
+    },
+    "3": {
+      "text": "erated here, the Bella Coola state that the Sun created a number of men"
+    },
+    "4": {
+      "text": "whom he sent down to a mountain on Skeena River, and that they became"
+    },
+    "5": {
+      "text": "the ancestors of a part of the Tsimshian. Another group of men was sent"
+    },
+    "6": {
+      "text": "down to Bute Inlet, and later on migrated to Bella Coola River. The names"
+    },
+    "7": {
+      "text": "of these villages and men are as follows: —"
+    },
+    "8": {
+      "text": "VILLAGE."
+    },
+    "9": {
+      "text": "ANCESTORS."
+    },
+    "10": {
+      "text": "Nusqaˊpts (Skeena River)",
+      "native": "Nusqaˊpts",
+      "resolved": "ˊ = U+02CA",
+      "as_printed": {
+        "Nusqaˊpts": "scan shows a curled ʼ (U+02BC), not stress ˊ"
+      },
+      "second": {
+        "19": {
+          "read": "Nusqaˊpts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "(Skeena Riveɪ)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "Teqōˊmnōʟ, Aʼustē, Sxōˊya, and their",
+      "native": "Teqōˊmnōʟ Aʼustē Sxōˊya",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ē = e+U+0304",
+      "as_printed": {
+        "Teqōˊmnōʟ": "scan shows short e with no macron (2-049 prints ē)",
+        "Aʼustē": "scan shows a curled ʼ (U+02BC), not stress ˊ",
+        "Sxōˊya": "scan shows a curled ʼ (U+02BC), not stress ˊ"
+      },
+      "second": {
+        "12": {
+          "read": "Teqōˊmnōʟ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "39": {
+          "read": "Aˊustē,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "61": {
+          "read": "Aˊustē, Sxōˊya,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "sister K˙ʼimîʟqaˊn.",
+      "native": "K˙ʼimîʟqaˊn",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | î = i+U+0302 | ʟ = U+029F | ˊ = U+02CA",
+      "as_printed": {
+        "K˙ʼimîʟqaˊn": "scan shows ˙ followed by ʼ before i (2-049 has only ˙)"
+      },
+      "second": {
+        "65": {
+          "read": "K˙ʼimîʟqaˊn.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "68": {
+          "read": "K˙ʼimîʟqaˊn.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "Naˊus (Bute Inlet)",
+      "native": "Naˊus",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "14": {
+          "read": "Naˊus",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "66": {
+          "read": "(Bute Inlet)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Nānatskuīʟ, Anoxēmaˊaxōts, Spāˊn-",
+      "native": "Nānatskuīʟ Anoxēmaˊaxōts",
+      "resolved": "ā = a+U+0304 | ī = i+U+0304 | ʟ = U+029F | ē = e+U+0304 | ˊ = U+02CA | ō = o+U+0304",
+      "second": {
+        "50": {
+          "read": "Nānatskuīʟ, Anoxēmaˊaxōts, Spāˊn-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Nānatskuīʟ": "the scan prints it so; looked at beside the near word by the coordinator",
+        "Anoxēmaˊaxōts": "the scan prints it so; looked at beside the near word by the coordinator",
+        "Spāˊnpaʟtnaix˙": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "15": {
+      "text": "paʟtnaix˙, Ōʼmeaʟk˙as.",
+      "native": "paʟtnaix˙ Ōʼmeaʟk˙as",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | Ō = O+U+0304 | ʼ = U+02BC",
+      "second": {
+        "75": {
+          "read": "Ōʼmeaʟk˙as.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "23": {
+          "read": "paʟtnaix˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Ōʼmeaʟk˙as": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "16": {
+      "text": "The full traditions referring to them will be found at the end of this"
+    },
+    "17": {
+      "text": "chapter. Each of these ancestors, when sent down to our world, received a"
+    },
+    "18": {
+      "text": "salmon-weir, which was placed across the river at the locality where they"
+    },
+    "19": {
+      "text": "built their village. I shall now relate a number of traditions of the various"
+    },
+    "20": {
+      "text": "villages."
+    },
+    "21": {
+      "text": "TRADITION OF SEˊLIA.",
+      "native": "SEˊLIA",
+      "resolved": "ˊ = U+02CA | E = U+0045 | L = U+004C",
+      "as_printed": {
+        "SEˊLIA": "scan shows a curled ʼ (U+02BC) and small capitals ᴇ, ʟ, ɪ, ᴀ"
+      },
+      "second": {
+        "80": {
+          "read": "Seˊlia.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "Seˊlia.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "30": {
+          "read": "Tradition of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "In the beginning our world was dark. At that time Tōtosōˊnx descended",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "79": {
+          "read": "Tōtosōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Tōtosōˊnx": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "23": {
+      "text": "from heaven, and reached our world on a mountain near the river Waˊk˙i-",
+      "native": "",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "95": {
+          "read": "Waˊk˙i-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "tᴇmai (Fraser River). Here he built a house, in which he lived in the",
+      "native": "tᴇmai",
+      "resolved": "ᴇ = U+1D07",
+      "second": {
+        "4": {
+          "read": "tᴇmai",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "company of the Raven. The latter had a black canoe which was called"
+    },
+    "26": {
+      "text": "“Raven.” The two resolved to travel in order to find people. They de-"
+    },
+    "27": {
+      "text": "scended the river until they came to the sea. After some time they reached"
+    },
+    "28": {
+      "text": "a house which was covered inside and outside with abelone shells. The"
+    },
+    "29": {
+      "text": "totem-post of the house was also covered with shells. It shone like the"
+    },
+    "30": {
+      "text": "sun. They saw a canoe on the beach, and this too was completely covered"
+    },
+    "31": {
+      "text": "with abelone shells. A chief, whose name was Pᴇlxanēˊmx˙ (“abelone man”),",
+      "native": "Pᴇlxanēˊmx˙",
+      "resolved": "ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "Pᴇlxanēˊmx˙": "abelone man"
+      },
+      "second": {
+        "69": {
+          "read": "Pᴇlxanēˊmx˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "man”),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "invited them to enter his house. As soon as Tōtosōˊnx reached this place, the",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "63": {
+          "read": "as Tōtosōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "sun rose. If he had not found the place of the abelone chief, there would"
+    },
+    "34": {
+      "text": "be no sun. Tōtosōˊnx did not wish to stay. He looked at the house, and",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "22": {
+          "read": "Tōtosōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "saw something turning about on top of it. When they came nearer, he saw"
+    },
+    "36": {
+      "text": "that it was a Mink, which was running about on the roof. Many people"
+    },
+    "37": {
+      "text": "were inside the house. When Tōtosōˊnx approached and saw the beautiful",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "46": {
+          "read": "Tōtosōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "canoe, he wished to have it. He offered the chief their canoe in exchange."
+    },
+    "39": {
+      "text": "This offer was accepted, and Tōtosōˊnx travelled on with the abelone",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "49": {
+          "read": "Tōtosōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "canoe. The Raven staid with the abelone chief. Tōtosōˊnx continued his",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "73": {
+          "read": "Tōtosōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "travels, following the course of the sun. First he travelled southward,"
+    },
+    "42": {
+      "text": "and came to the post which stands in the west of our world. From"
+    },
+    "43": {
+      "text": "here he travelled on, and reached the copper country, which is situated"
+    }
+  }
+}

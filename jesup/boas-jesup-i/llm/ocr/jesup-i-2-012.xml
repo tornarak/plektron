@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-012.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-012.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-012" HPOS="1612" VPOS="1252" WIDTH="3594" HEIGHT="5256"><TextLine ID="mz_2-012_l2" HPOS="1625" VPOS="1252" WIDTH="152" HEIGHT="104" BASELINE="1634 1330 1777 1321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1755 1252 1625 1256 1634 1330 1634 1356 1773 1339 1777 1321 1764 1252 1755 1252"/>
+                        </Shape>
+                        <String CONTENT="32"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l1" HPOS="2085" VPOS="1252" WIDTH="2640" HEIGHT="104" BASELINE="2085 1317 4725 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 1252 2258 1252 2215 1252 2171 1256 2128 1261 2085 1265 2085 1317 2085 1356 4721 1356 4725 1317 4716 1291 4686 1252"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l3" HPOS="1612" VPOS="1460" WIDTH="3568" HEIGHT="139" BASELINE="1617 1555 5180 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="5167 1529 5124 1482 5080 1477 5037 1473 5028 1469 5007 1482 4842 1460 4838 1460 4213 1482 3945 1460 3940 1460 3936 1460 3932 1460 3901 1486 3706 1486 3645 1460 3641 1460 3637 1460 3632 1460 3585 1482 3450 1460 3446 1460 3238 1486 3143 1464 3138 1464 3134 1464 3034 1486 3008 1464 3004 1464 3000 1464 2995 1464 2991 1464 2908 1486 2393 1464 2388 1464 2271 1486 2033 1464 2028 1464 1877 1486 1803 1464 1799 1464 1794 1464 1790 1464 1738 1486 1638 1464 1634 1464 1630 1464 1625 1464 1625 1469 1612 1477 1617 1555 1617 1581 5145 1599 5150 1599 5154 1599 5158 1599 5180 1577 5180 1547 5171 1529 5167 1529"/>
+                        </Shape>
+                        <String CONTENT="having charge of the birth of all animal beings. While she is rocking the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l4" HPOS="1625" VPOS="1594" WIDTH="954" HEIGHT="134" BASELINE="1625 1676 2579 1676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1625 1676 1625 1702 1903 1728 1907 1728 1911 1728 1968 1707 2289 1728 2293 1728 2579 1702 2579 1676 2579 1620 2024 1594 2020 1594 1916 1616 1803 1594 1799 1594 1625 1616 1625 1676"/>
+                        </Shape>
+                        <String CONTENT="cradle, she sings, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l5" HPOS="2119" VPOS="1828" WIDTH="2459" HEIGHT="104" BASELINE="2124 1884 4578 1897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2124 1884 2119 1919 4569 1932 4578 1897 4573 1841 2124 1828 2124 1884"/>
+                        </Shape>
+                        <String CONTENT="“xoēsxoēsmaix˙nimōta nēkōˊk˙s ʟa nōēx˙ʟ!ᴇˊmalsaix˙ au au au au."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l6" HPOS="2167" VPOS="1958" WIDTH="2662" HEIGHT="100" BASELINE="2171 2023 4829 2014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4812 1975 4803 1958 2167 1962 2171 2023 2171 2058 4825 2049 4829 2014 4820 1984 4812 1975"/>
+                        </Shape>
+                        <String CONTENT="Aayotsētskʼōx˙ʼats sîx˙ʼixōʟayāˊmk˙tētsʼats snᴇmnᴇmk˙ʼāˊltowasōats ayawa"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l7" HPOS="2310" VPOS="2045" WIDTH="993" HEIGHT="108" BASELINE="2315 2123 3303 2110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2315 2123 2315 2153 3303 2140 3303 2110 3290 2045 2310 2067 2315 2123"/>
+                        </Shape>
+                        <String CONTENT="sōyōnxsōats au au au au.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l8" HPOS="1825" VPOS="2296" WIDTH="3364" HEIGHT="122" BASELINE="1825 2387 5189 2387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="5163 2340 5119 2335 5076 2331 5033 2327 4989 2322 4950 2318 3546 2296 3541 2296 3338 2318 3147 2296 3143 2296 3043 2318 2995 2296 2991 2296 2986 2296 2982 2296 2900 2318 2835 2296 2830 2296 2826 2296 2709 2318 2527 2296 2523 2296 2518 2296 2453 2318 2289 2296 2284 2296 2124 2318 2080 2296 2076 2296 2072 2296 1942 2318 1881 2296 1868 2301 1825 2327 1825 2387 1825 2413 5180 2418 5189 2387 5184 2340 5163 2340"/>
+                        </Shape>
+                        <String CONTENT="Another deity living in the House of Myths is the mother of flowers,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l9" HPOS="1625" VPOS="2413" WIDTH="3555" HEIGHT="126" BASELINE="1630 2509 5180 2500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1630 2509 1630 2539 5176 2535 5180 2500 5176 2439 5119 2413 5115 2413 5111 2413 5106 2413 5059 2435 4326 2413 4322 2413 4161 2435 4031 2413 4027 2413 4023 2413 3966 2435 3849 2413 3845 2413 3719 2435 3667 2413 3663 2413 3658 2413 3654 2413 3576 2435 3520 2413 3515 2413 3511 2413 3507 2413 3446 2435 3411 2413 3407 2413 3403 2413 3398 2413 3394 2413 3390 2413 3346 2439 1742 2418 1738 2418 1734 2418 1625 2444 1630 2509"/>
+                        </Shape>
+                        <String CONTENT="called Nonōˊosqa (Plate X, Figs. 7 and 9), the daughter of Snukpaˊnʟîts. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l10" HPOS="1625" VPOS="2556" WIDTH="3559" HEIGHT="104" BASELINE="1630 2630 5184 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1630 2630 1630 2660 5180 2647 5184 2617 5171 2556 1625 2565 1630 2630"/>
+                        </Shape>
+                        <String CONTENT="seems that this last name means “going to the right.” This evidently refers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l11" HPOS="1625" VPOS="2665" WIDTH="3564" HEIGHT="117" BASELINE="1630 2751 5189 2743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1630 2751 1630 2777 5180 2782 5189 2743 5180 2682 1664 2665 1660 2665 1656 2665 1651 2665 1625 2678 1630 2751"/>
+                        </Shape>
+                        <String CONTENT="to the fact that the Sun is believed to move on his path towards the west,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l12" HPOS="1630" VPOS="2799" WIDTH="3550" HEIGHT="100" BASELINE="1634 2868 5180 2860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 2868 1634 2899 5176 2894 5180 2860 5167 2799 1630 2803 1634 2868"/>
+                        </Shape>
+                        <String CONTENT="face forward, and consequently during the spring months ascends the sky"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l13" HPOS="1634" VPOS="2899" WIDTH="3550" HEIGHT="121" BASELINE="1638 2990 5184 2981" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 2990 1638 3020 5180 3011 5184 2981 5176 2920 3463 2899 3459 2899 3277 2920 1846 2903 1842 2903 1634 2925 1638 2990"/>
+                        </Shape>
+                        <String CONTENT="moving towards the right; so that Snukpaˊnʟîts, moving to the right, means"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l14" HPOS="1638" VPOS="3050" WIDTH="3542" HEIGHT="113" BASELINE="1638 3107 5180 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 3107 1638 3133 1716 3159 1721 3159 1725 3159 1729 3159 1734 3159 1764 3137 2731 3137 2778 3159 2783 3159 2787 3163 3242 3163 3242 3159 3247 3159 3251 3159 3281 3137 3940 3159 3945 3159 3949 3159 3997 3137 4452 3159 4456 3159 4968 3137 5119 3159 5124 3159 5128 3159 5180 3133 5180 3107 5180 3050 1638 3050 1638 3107"/>
+                        </Shape>
+                        <String CONTENT="at the same time the springtime, when the sun is moving up the sky."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l15" HPOS="1634" VPOS="3137" WIDTH="3555" HEIGHT="121" BASELINE="1638 3232 5189 3219" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 3232 1638 3258 5184 3254 5189 3219 5180 3163 4716 3137 4712 3137 4578 3159 4517 3137 4513 3137 4508 3137 4504 3137 4456 3163 4157 3163 4036 3137 4031 3137 4027 3137 4023 3137 3988 3167 3372 3167 3320 3141 3316 3141 3312 3141 3307 3141 3234 3163 3164 3141 3160 3141 3156 3141 3151 3141 3091 3163 1634 3163 1638 3232"/>
+                        </Shape>
+                        <String CONTENT="This is the time when flowers begin to sprout. Every spring Nonōˊosqa"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l16" HPOS="1634" VPOS="3267" WIDTH="3550" HEIGHT="130" BASELINE="1638 3353 5184 3345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 3353 1638 3397 1894 3375 2501 3375 2540 3397 2544 3397 2549 3397 2553 3397 2670 3375 2705 3397 2709 3397 2713 3397 2718 3397 3008 3375 5176 3375 5184 3345 5176 3284 1708 3267 1703 3267 1699 3267 1634 3289 1638 3353"/>
+                        </Shape>
+                        <String CONTENT="gives birth to all the plants in the order in which they begin to appear."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l17" HPOS="1643" VPOS="3384" WIDTH="3546" HEIGHT="125" BASELINE="1643 3470 5189 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1643 3470 1643 3501 5184 3509 5189 3470 5189 3405 5145 3384 5141 3384 5137 3384 5024 3405 4881 3384 4877 3384 4721 3405 4565 3384 4560 3384 4556 3384 4508 3405 4421 3384 4417 3384 4413 3384 4309 3405 4101 3384 4096 3384 3632 3405 3520 3384 3515 3384 3511 3384 3463 3410 3212 3410 2965 3384 2960 3384 2787 3405 2731 3384 2726 3384 2722 3384 2570 3405 2380 3384 2375 3384 2236 3405 2176 3384 2171 3384 2167 3384 2163 3384 2158 3384 2128 3410 1890 3410 1838 3384 1833 3384 1829 3384 1825 3384 1742 3405 1708 3384 1703 3384 1699 3384 1695 3384 1690 3384 1643 3405 1643 3470"/>
+                        </Shape>
+                        <String CONTENT="A shaman is called to her aid by two old women who assist her (Plate X,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l18" HPOS="1638" VPOS="3505" WIDTH="789" HEIGHT="139" BASELINE="1638 3592 2427 3592" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 3592 1638 3618 1747 3644 1751 3644 1894 3622 2362 3644 2367 3644 2371 3644 2427 3618 2427 3592 2427 3527 2367 3505 2362 3505 2358 3505 2354 3505 2284 3527 1937 3505 1933 3505 1929 3505 1851 3527 1664 3505 1660 3505 1656 3505 1651 3505 1651 3509 1638 3522 1638 3592"/>
+                        </Shape>
+                        <String CONTENT="Figs. 8 and 11)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l19" HPOS="1829" VPOS="3622" WIDTH="3364" HEIGHT="121" BASELINE="1833 3709 5193 3700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1833 3709 1833 3743 5189 3735 5193 3700 5184 3639 1855 3622 1851 3622 1846 3622 1842 3622 1842 3626 1829 3635 1833 3709"/>
+                        </Shape>
+                        <String CONTENT="Every year, at the time of the winter solstice, the deities determine who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l20" HPOS="1634" VPOS="3743" WIDTH="3559" HEIGHT="117" BASELINE="1634 3830 5193 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 3830 1634 3860 5193 3860 5193 3830 5193 3765 5119 3743 5115 3743 5111 3743 5106 3743 5033 3765 4881 3743 4877 3743 4872 3743 4777 3765 4591 3743 4586 3743 3914 3765 3845 3743 3841 3743 3836 3743 3832 3743 3789 3765 3736 3743 3732 3743 3728 3743 3723 3743 3645 3765 3446 3743 3442 3743 3437 3743 3433 3743 3403 3769 2965 3769 2895 3743 2891 3743 2887 3743 2601 3765 2536 3743 2531 3743 2527 3743 2362 3765 2167 3743 2163 3743 2054 3765 1950 3743 1946 3743 1942 3743 1881 3765 1807 3743 1803 3743 1799 3743 1794 3743 1751 3765 1703 3743 1699 3743 1695 3743 1690 3743 1634 3765 1634 3830"/>
+                        </Shape>
+                        <String CONTENT="shall die during the ensuing year. Two beings called Kakêstsaiˊōʟ ōla"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l21" HPOS="1638" VPOS="3891" WIDTH="3555" HEIGHT="91" BASELINE="1638 3951 5193 3951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 3951 1638 3982 5193 3982 5193 3951 5193 3891 1638 3891 1638 3951"/>
+                        </Shape>
+                        <String CONTENT="xmāˊnoas are placed on the ends of a long plank, which is supported at its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l22" HPOS="1634" VPOS="3986" WIDTH="3559" HEIGHT="113" BASELINE="1638 4073 5193 4064" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 4073 1638 4099 5189 4094 5193 4064 5184 4008 3416 3986 3411 3986 3286 4008 1820 3990 1816 3990 1634 4012 1638 4073"/>
+                        </Shape>
+                        <String CONTENT="centre, and swings like a seesaw. Then all the men and all the animals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l23" HPOS="1634" VPOS="4108" WIDTH="3559" HEIGHT="125" BASELINE="1634 4194 5193 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 4194 1634 4220 5189 4233 5193 4194 5193 4134 5054 4108 5050 4108 5046 4108 4985 4129 4924 4108 4920 4108 4916 4108 4911 4108 4859 4134 4686 4134 4656 4108 4651 4108 4647 4108 4643 4108 4200 4129 3927 4108 3923 4108 3810 4129 3619 4108 3615 4108 3611 4108 3515 4129 3294 4108 3290 4108 3186 4129 3112 4108 3108 4108 3104 4108 2939 4129 2830 4108 2826 4108 2553 4129 2484 4108 2479 4108 2475 4108 2137 4129 1942 4108 1937 4108 1933 4108 1885 4134 1634 4134 1634 4194"/>
+                        </Shape>
+                        <String CONTENT="are called to stand near the ends of the plank. When one of the swinging"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l24" HPOS="1634" VPOS="4246" WIDTH="3559" HEIGHT="100" BASELINE="1634 4311 5193 4311" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 4311 1634 4346 5193 4346 5193 4311 5193 4251 1634 4246 1634 4311"/>
+                        </Shape>
+                        <String CONTENT="beings falls down from the plank, the person standing near it will die sooner"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l25" HPOS="1630" VPOS="4342" WIDTH="3567" HEIGHT="143" BASELINE="1634 4437 5197 4424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 4437 1634 4463 2648 4485 2653 4485 2826 4459 3199 4480 3203 4480 4586 4454 4617 4476 4621 4476 4625 4476 4630 4480 5158 4480 5158 4476 5163 4476 5167 4476 5197 4450 5197 4424 5189 4368 4044 4342 4040 4342 4036 4342 4031 4342 3997 4368 3867 4346 3862 4346 3732 4368 3307 4346 3303 4346 2986 4368 2861 4346 2856 4346 2852 4346 2848 4346 2809 4372 2765 4350 2761 4350 2757 4350 2752 4350 2692 4372 2475 4350 2471 4350 2037 4372 1911 4350 1907 4350 1903 4350 1842 4372 1673 4350 1669 4350 1664 4350 1660 4350 1630 4368 1634 4437"/>
+                        </Shape>
+                        <String CONTENT="than the one standing at the opposite end. The deities have a messenger"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l26" HPOS="1630" VPOS="4459" WIDTH="3567" HEIGHT="125" BASELINE="1634 4558 5197 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 4558 1634 4584 5193 4571 5197 4545 5189 4485 4443 4485 4387 4459 4382 4459 4378 4459 4096 4480 4049 4459 4044 4459 4040 4459 4036 4459 3958 4485 3841 4463 3836 4463 3706 4485 2709 4467 2705 4467 2700 4467 2696 4467 2670 4489 2536 4467 2531 4467 2341 4489 2263 4467 2258 4467 1751 4467 1747 4467 1630 4493 1634 4558"/>
+                        </Shape>
+                        <String CONTENT="called Nutsᴇkoaˊlsika (that means “long ear”), who carries all the news"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l27" HPOS="1630" VPOS="4589" WIDTH="3563" HEIGHT="117" BASELINE="1634 4680 5193 4667" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 4680 1634 4706 5189 4693 5193 4667 5184 4606 2839 4589 2835 4589 2830 4589 2826 4589 2800 4610 1669 4593 1664 4593 1660 4593 1656 4593 1630 4606 1634 4680"/>
+                        </Shape>
+                        <String CONTENT="from our earth up to the House of Myths. Aʟkʼuntāˊm has two children, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l28" HPOS="1630" VPOS="4701" WIDTH="3567" HEIGHT="126" BASELINE="1634 4801 5197 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 4801 1634 4827 5193 4818 5197 4788 5189 4727 4976 4727 4946 4701 4942 4701 4937 4701 4933 4701 4586 4723 4443 4701 4439 4701 4434 4701 4352 4723 4300 4701 4296 4701 4291 4701 4287 4701 4205 4723 4075 4701 4070 4701 4066 4701 3997 4727 3867 4706 3862 4706 3368 4727 3307 4706 3303 4706 2826 4706 2822 4706 2817 4706 2813 4706 2787 4727 2765 4710 2761 4710 2757 4710 2752 4710 2041 4732 1864 4710 1859 4710 1855 4710 1790 4732 1682 4710 1677 4710 1673 4710 1669 4710 1630 4732 1634 4801"/>
+                        </Shape>
+                        <String CONTENT="the deer, who is called Snoōˊlᴇxᴇlts Aʟkʼuntāˊm, that is, “the foolish son"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l29" HPOS="1634" VPOS="4818" WIDTH="3563" HEIGHT="130" BASELINE="1638 4922 5197 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 4922 1638 4948 5193 4935 5197 4909 5189 4844 4244 4818 4239 4818 4122 4840 4057 4818 4053 4818 4049 4818 4044 4818 4040 4818 4005 4844 3979 4823 3975 4823 3971 4823 3966 4823 3962 4823 3914 4849 3589 4849 3541 4823 3537 4823 3533 4823 3333 4844 3238 4823 3234 4823 3229 4823 3225 4823 3151 4844 2995 4823 2991 4823 2986 4823 2982 4823 2952 4844 2822 4823 2817 4823 2813 4823 2713 4849 2579 4827 2575 4827 2063 4849 2015 4827 2011 4827 1725 4827 1721 4827 1716 4827 1634 4853 1638 4922"/>
+                        </Shape>
+                        <String CONTENT="of Aʟkʼuntāˊm” (Plate VII, Fig. 8), and ʟēᴇxonix˙îs Aʟkʼuntāˊm. I have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l30" HPOS="1634" VPOS="4953" WIDTH="3563" HEIGHT="112" BASELINE="1638 5035 5197 5026" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 5035 1638 5065 5193 5057 5197 5026 5189 4970 1838 4953 1833 4953 1634 4974 1638 5035"/>
+                        </Shape>
+                        <String CONTENT="not been able to learn any thing in regard to the functions of these two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l31" HPOS="1638" VPOS="5074" WIDTH="351" HEIGHT="121" BASELINE="1638 5161 1989 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 5161 1638 5191 1985 5195 1989 5161 1989 5100 1790 5074 1786 5074 1638 5091 1638 5161"/>
+                        </Shape>
+                        <String CONTENT="beings."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l32" HPOS="1846" VPOS="5187" WIDTH="3360" HEIGHT="121" BASELINE="1846 5273 5206 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1846 5273 1846 5308 5206 5308 5206 5273 5197 5208 5020 5187 5015 5187 5011 5187 4959 5208 4846 5187 4842 5187 4838 5187 4781 5208 4699 5187 4695 5187 4690 5187 4543 5208 4469 5187 4465 5187 4460 5187 4456 5187 4378 5213 3984 5213 3927 5187 3923 5187 3919 5187 3819 5208 3763 5187 3758 5187 3754 5187 3750 5187 3689 5208 3628 5187 3624 5187 3619 5187 3502 5208 3147 5187 3143 5187 3000 5208 2939 5187 2934 5187 2744 5187 2739 5187 2735 5187 2731 5187 2709 5208 2644 5187 2640 5187 2635 5187 2523 5208 2241 5187 2236 5187 2232 5187 2167 5208 2111 5187 2106 5187 2102 5187 1846 5200 1846 5273"/>
+                        </Shape>
+                        <String CONTENT="While Sᴇnx and Aʟkʼuntāˊm are principally concerned with the fates"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l33" HPOS="1634" VPOS="5312" WIDTH="3568" HEIGHT="117" BASELINE="1638 5399 5202 5390" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 5399 1638 5429 5197 5421 5202 5390 5193 5330 1721 5312 1716 5312 1712 5312 1634 5334 1638 5399"/>
+                        </Shape>
+                        <String CONTENT="of mankind, they do not personally interfere with the doings of man. Their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l34" HPOS="1638" VPOS="5455" WIDTH="3568" HEIGHT="96" BASELINE="1638 5516 5206 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 5516 1638 5551 5206 5551 5206 5516 5197 5455 1638 5455 1638 5516"/>
+                        </Shape>
+                        <String CONTENT="thoughts are carried out by four brothers, who are called collectively Mas-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l35" HPOS="1638" VPOS="5538" WIDTH="3564" HEIGHT="130" BASELINE="1643 5637 5202 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1643 5637 1643 5668 5197 5655 5202 5624 5193 5564 4443 5564 4330 5538 4326 5538 4192 5559 4144 5538 4140 5538 4135 5538 3992 5564 3797 5542 3793 5542 3684 5564 3628 5542 3624 5542 3429 5542 3424 5542 3420 5542 3416 5542 3385 5564 3242 5542 3238 5542 3091 5564 2319 5546 2315 5546 2310 5546 2306 5546 2276 5568 1885 5546 1881 5546 1638 5572 1643 5637"/>
+                        </Shape>
+                        <String CONTENT="masalāˊnix or Ōntsk˙ēˊmtᴇnᴇm (Plate VIII, Figs. 1-4). These brothers are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l36" HPOS="1638" VPOS="5685" WIDTH="3568" HEIGHT="117" BASELINE="1643 5754 5206 5746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1643 5754 1643 5785 5106 5802 5111 5802 5115 5802 5206 5776 5206 5746 5197 5685 1638 5685 1643 5754"/>
+                        </Shape>
+                        <String CONTENT="Maʟapāˊlitsêk˙ (“the one who finishes his work by chopping once”), Yulaˊ-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l37" HPOS="1638" VPOS="5785" WIDTH="3559" HEIGHT="121" BASELINE="1643 5876 5197 5867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1643 5876 1643 5906 5193 5897 5197 5867 5189 5806 3420 5785 3416 5785 3411 5785 3407 5785 3377 5806 1690 5789 1686 5789 1682 5789 1638 5806 1643 5876"/>
+                        </Shape>
+                        <String CONTENT="timot (“the one who finishes his work by rubbing once”), Maʟʼapēˊexoêk˙"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l38" HPOS="1664" VPOS="5923" WIDTH="3525" HEIGHT="113" BASELINE="1664 5988 5189 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1664 5988 1664 6036 5184 6023 5189 5997 5184 5932 1664 5923 1664 5988"/>
+                        </Shape>
+                        <String CONTENT="(“the one who finishes his work by cutting once”), and Iʟʼiʟuˊlak˙. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l39" HPOS="1638" VPOS="6049" WIDTH="3564" HEIGHT="100" BASELINE="1638 6114 5202 6114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 6114 1638 6149 5202 6149 5202 6114 5202 6049 1638 6049 1638 6114"/>
+                        </Shape>
+                        <String CONTENT="have a sister called ʟʼaˊqumêîks. These four brothers live in an elevated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l40" HPOS="1634" VPOS="6144" WIDTH="3563" HEIGHT="130" BASELINE="1638 6240 5197 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 6240 1638 6257 5193 6274 5197 6231 5189 6170 5054 6144 5050 6144 5046 6144 5041 6144 5011 6166 3763 6144 3758 6144 3632 6166 3416 6144 3411 6144 3203 6170 2674 6149 2670 6149 2666 6149 2661 6149 2631 6170 2566 6149 2562 6149 2557 6149 2215 6170 2093 6149 2089 6149 2085 6149 2020 6170 1946 6149 1942 6149 1937 6149 1933 6149 1929 6149 1894 6175 1634 6175 1638 6240"/>
+                        </Shape>
+                        <String CONTENT="room in the rear of the House of Myths. They are engaged in carving"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l41" HPOS="1638" VPOS="6270" WIDTH="3559" HEIGHT="134" BASELINE="1643 6357 5197 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1643 6357 1643 6383 2215 6404 2219 6404 2223 6404 2228 6404 2263 6383 3047 6383 3346 6404 3351 6404 3507 6378 4421 6400 4426 6400 4430 6400 4526 6378 5033 6400 5037 6400 5041 6400 5046 6400 5076 6378 5150 6400 5154 6400 5158 6400 5163 6400 5167 6400 5197 6374 5197 6348 5189 6287 1777 6270 1773 6270 1638 6292 1643 6357"/>
+                        </Shape>
+                        <String CONTENT="and painting. It is said that they gave man his arts. They taught him to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-012_l42" HPOS="1638" VPOS="6409" WIDTH="3559" HEIGHT="99" BASELINE="1643 6478 5197 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1643 6478 1643 6508 5197 6500 5197 6469 5189 6409 1638 6409 1643 6478"/>
+                        </Shape>
+                        <String CONTENT="build canoes, to make boxes, to build houses, and to carve in wood and to"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

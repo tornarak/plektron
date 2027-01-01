@@ -1,0 +1,187 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "OPERATIONS OF THE EXPEDITION IN 1897."
+    },
+    "1": {
+      "text": "investigate the physical characteristics of the Indians inhabiting the banks of",
+      "second": {
+        "7": {
+          "read": "investigate",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "Fraser River north of Lytton. Furthermore, it was desirable to study the",
+      "as_printed": {
+        "Fraser": "the scan reads F-r-a-s-e-r, a capital F"
+      },
+      "second": {
+        "4": {
+          "read": "Fraser",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "customs and physical characteristics of the Chilcotin, the most southern"
+    },
+    "4": {
+      "text": "Athapascan tribe of British Columbia. From here it was intended to con-"
+    },
+    "5": {
+      "text": "tinue the journey over the mountains to the coast, in order to study the"
+    },
+    "6": {
+      "text": "Bella Coola, an interesting tribe, whose customs and beliefs had never been"
+    },
+    "7": {
+      "text": "subjected to systematic inquiry. The party started with a train of ten horses"
+    },
+    "8": {
+      "text": "from Spences Bridge. The mountains between Spences Bridge and Lillooet"
+    },
+    "9": {
+      "text": "were crossed on narrow trails. It was hoped that a considerable number of"
+    },
+    "10": {
+      "text": "Indians would be met with in the high valley of Botani, where the tribes"
+    },
+    "11": {
+      "text": "of Fraser River and Thompson River assemble every spring; but only com-"
+    },
+    "12": {
+      "text": "paratively few were met with, and for this reason the journey was continued"
+    },
+    "13": {
+      "text": "after a short delay. At Lillooet Mr. Farrand separated from the main party,"
+    },
+    "14": {
+      "text": "and visited the villages of the Upper Lillooet on Seton and Anderson"
+    },
+    "15": {
+      "text": "Lakes. Meanwhile the pack-train slowly proceeded along the wagon-road"
+    },
+    "16": {
+      "text": "leading to Caribou. All the Indian villages that are situated on or near this"
+    },
+    "17": {
+      "text": "wagon-road were visited, and a considerable number of anthropometric"
+    },
+    "18": {
+      "text": "measurements were collected. After about a week Mr. Farrand, who had"
+    },
+    "19": {
+      "text": "completed his work among the Lillooet tribe, rejoined the party. On the"
+    },
+    "20": {
+      "text": "3d of July they reached Soda Creek, on Fraser River, the most northern"
+    },
+    "21": {
+      "text": "village inhabited by the Shuswap tribe. Then they crossed the river and"
+    },
+    "22": {
+      "text": "proceeded westward, in order to visit the territory of the Chilcotin. After a"
+    },
+    "23": {
+      "text": "few days the first village of this tribe was reached. The party proceeded",
+      "second": {
+        "2": {
+          "read": "few",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "slowly from village to village until the most western Chilcotin village of any"
+    },
+    "25": {
+      "text": "considerable size was reached. Now the further investigation of the inter-"
+    },
+    "26": {
+      "text": "esting tribe was left to Mr. Farrand, while Mr. Boas proceeded on his"
+    },
+    "27": {
+      "text": "journey across the mountains to Bella Coola."
+    },
+    "28": {
+      "text": "The Chilcotin have been brought into contact with the whites compara-"
+    },
+    "29": {
+      "text": "tively recently; and, although they live in log-cabins at the present time,"
+    },
+    "30": {
+      "text": "raise cattle and horses, and till the soil, they are probably the most primi-"
+    },
+    "31": {
+      "text": "tive among the tribes of British Columbia. A number of families still roam"
+    },
+    "32": {
+      "text": "in the mountains between Lillooet and Chilcotin River, and have not been"
+    },
+    "33": {
+      "text": "induced to settle on reservations; consequently the field of investigation was"
+    },
+    "34": {
+      "text": "a most interesting one, and the results of Mr. Farrand’s ethnological inquiries"
+    },
+    "35": {
+      "text": "are of great value. He spent most of his time in the larger villages of the"
+    },
+    "36": {
+      "text": "Chilcotin; but during the month of August he visited the isolated families"
+    },
+    "37": {
+      "text": "which live on the shores of Tatla Lake and in the mountains. From here"
+    },
+    "38": {
+      "text": "he proceeded northward until the pass which leads to Bella Coola was"
+    },
+    "39": {
+      "text": "reached. Mr. Boas followed the more northern route towards this pass,"
+    },
+    "40": {
+      "text": "crossing the wild plateau north of Tatla Lake. On this journey a few of"
+    },
+    "41": {
+      "text": "the Chilcotin who make their home near Lake Nakoontloon were met with."
+    },
+    "42": {
+      "text": "At this place the Coast Range, seen from the east, seems to form an enor-"
+    },
+    "43": {
+      "text": "—MEM. AM. MUS. NAT. HIST., VOL. II. JUNE, 1898.",
+      "doubt": {
+        "—MEM.": "signature numeral before the dash is lost under the blot; may be 1 or 2"
+      },
+      "note": "a blot at the left margin covers the signature numeral before the dash",
+      "class": "artifact",
+      "as_printed": {
+        "JUNE": "the scan reads J-U-N-E,"
+      },
+      "second": {
+        "81": {
+          "read": "VOL. II. JUNE, 1898.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "5": {
+          "read": "—MEM. AM.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "25": {
+          "read": "—MEM. AM. MUS.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "II. JUNE, 1898.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-186.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-186.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-186" HPOS="1165" VPOS="1495" WIDTH="3563" HEIGHT="5212"><TextLine ID="mz_4-186_l2" HPOS="1178" VPOS="1495" WIDTH="273" HEIGHT="138" BASELINE="1183 1590 1451 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1590 1183 1607 1287 1633 1291 1633 1451 1594 1451 1581 1443 1516 1287 1495 1282 1495 1278 1495 1178 1521 1183 1590"/>
+                        </Shape>
+                        <String CONTENT="344"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l1" HPOS="1620" VPOS="1503" WIDTH="2657" HEIGHT="113" BASELINE="1625 1586 4277 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4221 1508 4177 1508 4134 1508 4091 1508 4047 1508 4004 1508 3961 1508 3917 1508 3874 1508 3831 1508 3787 1508 3744 1508 3701 1508 3657 1508 3640 1503 1620 1512 1625 1586 1625 1616 4273 1607 4277 1573 4260 1534 4221 1508"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l3" HPOS="1174" VPOS="1741" WIDTH="3549" HEIGHT="113" BASELINE="1178 1819 4723 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4684 1746 4641 1741 1174 1750 1178 1819 1178 1854 4719 1841 4723 1806 4710 1746 4684 1746"/>
+                        </Shape>
+                        <String CONTENT="souls of animals, except those of horses and dogs, go to their own respective"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l4" HPOS="1178" VPOS="1845" WIDTH="3537" HEIGHT="135" BASELINE="1183 1936 4715 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1936 1183 1971 4706 1980 4715 1928 4706 1867 2947 1845 2942 1845 2938 1845 2934 1845 2903 1867 1352 1850 1347 1850 1178 1871 1183 1936"/>
+                        </Shape>
+                        <String CONTENT="worlds. Others say that they all go to the same land to which human beings go."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l5" HPOS="1183" VPOS="1975" WIDTH="3536" HEIGHT="122" BASELINE="1187 2058 4719 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2058 1187 2097 4715 2080 4719 2040 4710 1984 1217 1975 1213 1975 1209 1975 1204 1975 1183 1988 1187 2058"/>
+                        </Shape>
+                        <String CONTENT="Animals wander around in this world to benefit mankind; but as soon as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l6" HPOS="1183" VPOS="2101" WIDTH="2756" HEIGHT="104" BASELINE="1187 2162 3939 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2162 1183 2197 3930 2205 3939 2171 3935 2110 1187 2101 1187 2162"/>
+                        </Shape>
+                        <String CONTENT="Indian ill-uses them, or does not need them, they return home."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l7" HPOS="1382" VPOS="2205" WIDTH="3346" HEIGHT="117" BASELINE="1386 2288 4728 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 2288 1386 2322 4728 2318 4728 2279 4719 2223 1408 2205 1404 2205 1399 2205 1395 2205 1395 2210 1382 2218 1386 2288"/>
+                        </Shape>
+                        <String CONTENT="Some Indians believe that the deer and other game were provided by nature"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l8" HPOS="1174" VPOS="2322" WIDTH="3549" HEIGHT="122" BASELINE="1178 2409 4723 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 2409 1178 2444 4719 2435 4723 2400 4715 2340 1209 2322 1204 2322 1200 2322 1196 2322 1174 2335 1178 2409"/>
+                        </Shape>
+                        <String CONTENT="for the Indians, and not for the whites. As long as the Indians required them,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l9" HPOS="1174" VPOS="2439" WIDTH="3545" HEIGHT="126" BASELINE="1178 2530 4719 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 2530 1178 2565 4715 2552 4719 2517 4710 2457 2374 2439 2370 2439 2366 2439 2301 2461 1213 2444 1209 2444 1204 2444 1200 2444 1174 2457 1178 2530"/>
+                        </Shape>
+                        <String CONTENT="they were plentiful; but when the Indians become extinct there will be none."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l10" HPOS="1183" VPOS="2574" WIDTH="3536" HEIGHT="112" BASELINE="1187 2647 4719 2630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2647 1187 2686 4715 2669 4719 2630 4710 2574 1183 2574 1187 2647"/>
+                        </Shape>
+                        <String CONTENT="This they say is proved by the fact that as the Indians decrease in numbers, so"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l11" HPOS="1178" VPOS="2699" WIDTH="3428" HEIGHT="100" BASELINE="1178 2760 4606 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 2760 1178 2799 4606 2799 4606 2760 4606 2699 1178 2699 1178 2760"/>
+                        </Shape>
+                        <String CONTENT="do also the deer and other game, although they are not hunted by the whites."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l12" HPOS="1382" VPOS="2790" WIDTH="3341" HEIGHT="126" BASELINE="1386 2886 4723 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 2886 1386 2916 4719 2903 4723 2873 4715 2812 4104 2790 4099 2790 1382 2816 1386 2886"/>
+                        </Shape>
+                        <String CONTENT="PRAYERS AND OBSERVANCES. — The prayers and observances of the Thomp-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l13" HPOS="1170" VPOS="2925" WIDTH="3553" HEIGHT="112" BASELINE="1174 3003 4723 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3003 1174 3037 4719 3024 4723 2990 4710 2925 1170 2933 1174 3003"/>
+                        </Shape>
+                        <String CONTENT="son Indians were founded on their belief in mysterious powers pervading all na-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l14" HPOS="1174" VPOS="3050" WIDTH="3549" HEIGHT="104" BASELINE="1178 3115 4723 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 3115 1178 3154 4719 3146 4723 3107 4710 3050 1174 3055 1178 3115"/>
+                        </Shape>
+                        <String CONTENT="ture. The stars, the dawn, mountains, trees, and animals were all believed to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l15" HPOS="1174" VPOS="3146" WIDTH="3549" HEIGHT="134" BASELINE="1178 3241 4723 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 3241 1178 3280 4719 3258 4723 3228 4715 3167 3601 3146 3597 3146 3592 3146 3532 3167 2713 3150 2708 3150 1174 3176 1178 3241"/>
+                        </Shape>
+                        <String CONTENT="possessed of mysterious powers. It is not clear whether, in their prayers, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l16" HPOS="1178" VPOS="3263" WIDTH="3545" HEIGHT="129" BASELINE="1183 3358 4723 3345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3358 1183 3392 4719 3379 4723 3345 4715 3284 3597 3263 3592 3263 3588 3263 3510 3289 1178 3289 1183 3358"/>
+                        </Shape>
+                        <String CONTENT="Indians supplicated any of the Transformers or other important personages ap-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l17" HPOS="1174" VPOS="3379" WIDTH="3545" HEIGHT="139" BASELINE="1178 3475 4719 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 3475 1178 3518 4715 3496 4719 3462 4710 3401 3575 3379 3571 3379 3566 3379 3562 3379 3523 3401 2465 3384 2461 3384 1174 3410 1178 3475"/>
+                        </Shape>
+                        <String CONTENT="pearing in their myths. In all their old prayers the spirit supplicated was simply"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l18" HPOS="1174" VPOS="3492" WIDTH="3549" HEIGHT="147" BASELINE="1178 3592 4723 3574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 3592 1178 3622 2647 3618 2869 3639 2873 3639 3077 3613 3415 3635 3419 3635 3423 3635 3497 3613 3588 3635 3592 3635 3597 3639 3809 3639 3809 3635 3813 3635 3818 3635 3848 3609 3926 3631 3930 3631 3935 3631 4719 3609 4723 3574 4719 3518 4619 3492 4615 3492 4611 3492 4606 3492 4559 3518 3991 3518 3939 3492 3935 3492 3930 3492 3926 3492 3826 3518 3324 3496 3319 3496 3181 3518 3133 3496 3129 3496 3124 3496 2938 3522 2266 3501 2262 3501 2058 3527 2023 3505 2019 3505 2015 3505 2010 3505 1859 3527 1828 3505 1824 3505 1820 3505 1265 3505 1261 3505 1256 3505 1174 3531 1178 3592"/>
+                        </Shape>
+                        <String CONTENT="addressed “Thou” or “Chief.” They say the chief objects of prayer were the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l19" HPOS="1174" VPOS="3626" WIDTH="3549" HEIGHT="117" BASELINE="1178 3709 4723 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 3709 1178 3743 4719 3730 4723 3696 4715 3631 1200 3626 1196 3626 1191 3626 1187 3626 1187 3631 1174 3639 1178 3709"/>
+                        </Shape>
+                        <String CONTENT="fulfilment of their desires, and protection from harm. A person who prayed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l20" HPOS="1174" VPOS="3730" WIDTH="3549" HEIGHT="135" BASELINE="1178 3830 4723 3813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 3830 1178 3865 4719 3847 4723 3813 4715 3756 4190 3730 4186 3730 4182 3730 4177 3730 4147 3752 3146 3735 3142 3735 3137 3735 3081 3756 3025 3735 3020 3735 3016 3735 3012 3735 2938 3761 2678 3739 2673 3739 2669 3739 2621 3761 2314 3739 2309 3739 1976 3765 1360 3743 1356 3743 1174 3769 1178 3830"/>
+                        </Shape>
+                        <String CONTENT="would be better preserved from danger of all kinds, and was more liable to be-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l21" HPOS="1174" VPOS="3860" WIDTH="3541" HEIGHT="117" BASELINE="1178 3947 4715 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 3947 1178 3977 4710 3969 4715 3938 4706 3882 2947 3860 2942 3860 2938 3860 2847 3882 1846 3865 1841 3865 1174 3886 1178 3947"/>
+                        </Shape>
+                        <String CONTENT="come possessed of wealth, than one who did not pray. Prayer is a mystery."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l22" HPOS="1183" VPOS="3990" WIDTH="3540" HEIGHT="109" BASELINE="1187 4064 4723 4051" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4064 1187 4099 4719 4086 4723 4051 4715 3995 1183 3990 1187 4064"/>
+                        </Shape>
+                        <String CONTENT="The mind of a person who made fun of prayer was sure in a short time to become"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l23" HPOS="1174" VPOS="4086" WIDTH="3549" HEIGHT="134" BASELINE="1178 4181 4723 4164" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4129 1178 4181 1178 4220 4719 4203 4723 4164 4715 4108 3835 4086 3831 4086 3826 4086 3774 4108 1213 4099 1209 4099 1204 4099 1200 4099 1187 4103 1174 4129"/>
+                        </Shape>
+                        <String CONTENT="deranged, or some bodily affliction would seize on him. Indians seldom or never"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l24" HPOS="1170" VPOS="4212" WIDTH="3553" HEIGHT="121" BASELINE="1174 4298 4723 4285" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4298 1174 4333 4719 4320 4723 4285 4715 4229 2439 4212 2435 4212 2431 4212 2340 4233 1343 4216 1339 4216 1170 4238 1174 4298"/>
+                        </Shape>
+                        <String CONTENT="made fun of prayer. It would seem that only the sun, the dawn of the day, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l25" HPOS="1174" VPOS="4346" WIDTH="3549" HEIGHT="113" BASELINE="1178 4420 4723 4407" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 4420 1178 4459 4719 4446 4723 4407 4710 4346 1174 4355 1178 4420"/>
+                        </Shape>
+                        <String CONTENT="rain, tops of mountains, certain lakes, the spirit of sweat-bathing, and perhaps also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l26" HPOS="1170" VPOS="4441" WIDTH="3553" HEIGHT="130" BASELINE="1174 4541 4723 4528" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4541 1174 4571 4719 4558 4723 4528 4715 4467 4546 4441 4541 4441 4537 4441 4481 4463 4091 4441 4086 4441 3887 4463 3688 4441 3683 4441 3679 4441 3627 4463 3579 4441 3575 4441 3571 4441 3566 4441 3562 4441 3527 4467 3501 4446 3497 4446 3493 4446 3488 4446 3363 4467 2908 4446 2903 4446 2899 4446 2895 4446 2864 4472 2621 4472 2569 4446 2565 4446 2561 4446 2344 4472 1386 4450 1382 4450 1378 4450 1334 4472 1226 4450 1222 4450 1217 4450 1170 4472 1174 4541"/>
+                        </Shape>
+                        <String CONTENT="the Old Man, can in any way be considered as tribal deities. All the others"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l27" HPOS="1174" VPOS="4567" WIDTH="2353" HEIGHT="121" BASELINE="1178 4658 3527 4649" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 4658 1178 4688 3523 4680 3527 4649 3519 4589 2578 4567 2574 4567 1174 4593 1178 4658"/>
+                        </Shape>
+                        <String CONTENT="were guardian spirits that were individually acquired."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l28" HPOS="1369" VPOS="4688" WIDTH="3354" HEIGHT="122" BASELINE="1373 4775 4723 4758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1373 4775 1373 4810 4719 4792 4723 4758 4715 4701 2210 4688 2205 4688 2036 4710 1404 4693 1399 4693 1395 4693 1391 4693 1369 4706 1373 4775"/>
+                        </Shape>
+                        <String CONTENT="Certain parts of the high mountains, especially peaks or hills, were con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l29" HPOS="1170" VPOS="4805" WIDTH="3553" HEIGHT="122" BASELINE="1174 4888 4723 4879" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4888 1174 4927 4719 4918 4723 4879 4715 4823 1230 4805 1226 4805 1222 4805 1170 4823 1174 4888"/>
+                        </Shape>
+                        <String CONTENT="sidered sacred, being the residence of “land mysteries” (see p. 338). Some of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l30" HPOS="1174" VPOS="4922" WIDTH="3549" HEIGHT="135" BASELINE="1178 5013 4723 5000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 5013 1178 5057 4719 5031 4723 5000 4715 4940 2383 4922 2379 4922 2374 4922 2370 4922 2344 4944 1235 4927 1230 4927 1226 4927 1174 4944 1178 5013"/>
+                        </Shape>
+                        <String CONTENT="places, when trodden upon by human foot, were always visited by snow or rain."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l31" HPOS="1174" VPOS="5035" WIDTH="3545" HEIGHT="126" BASELINE="1178 5126 4719 5113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 5126 1178 5161 4715 5152 4719 5113 4710 5057 3722 5035 3718 5035 3471 5057 2366 5039 2361 5039 2357 5039 2275 5065 1174 5065 1178 5126"/>
+                        </Shape>
+                        <String CONTENT="In other places, snow or rain fell only when they were trodden upon or visited by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l32" HPOS="1170" VPOS="5156" WIDTH="3549" HEIGHT="126" BASELINE="1174 5252 4719 5234" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5252 1174 5282 4715 5265 4719 5234 4710 5156 2947 5156 2942 5156 2938 5156 2890 5178 2058 5161 2054 5161 2049 5161 1980 5182 1326 5165 1321 5165 1170 5187 1174 5252"/>
+                        </Shape>
+                        <String CONTENT="a stranger for the first time. Indians, therefore, when hunting in the vicinity of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l33" HPOS="1174" VPOS="5278" WIDTH="3536" HEIGHT="121" BASELINE="1178 5364 4710 5351" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 5364 1178 5399 4706 5395 4710 5351 4702 5291 1226 5278 1222 5278 1217 5278 1174 5295 1178 5364"/>
+                        </Shape>
+                        <String CONTENT="these places, visited them, and appeased the spirits by making an offering to them,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l34" HPOS="1174" VPOS="5390" WIDTH="3536" HEIGHT="122" BASELINE="1178 5477 4710 5468" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 5477 1178 5512 4706 5507 4710 5468 4702 5412 2960 5390 2955 5390 2951 5390 2947 5390 2916 5412 1226 5395 1222 5395 1217 5395 1174 5412 1178 5477"/>
+                        </Shape>
+                        <String CONTENT="thus insuring good weather during their stay, and good luck while hunting."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l35" HPOS="1178" VPOS="5529" WIDTH="3545" HEIGHT="104" BASELINE="1183 5598 4723 5590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5598 1183 5633 4719 5624 4723 5590 4715 5529 1178 5529 1183 5598"/>
+                        </Shape>
+                        <String CONTENT="These offerings generally consisted of a lock of hair, a rag from the clothing, a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l36" HPOS="1165" VPOS="5637" WIDTH="2813" HEIGHT="117" BASELINE="1170 5720 3978 5711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5720 1170 5754 3974 5746 3978 5711 3969 5655 1187 5637 1183 5637 1178 5637 1174 5637 1174 5642 1170 5642 1165 5642 1170 5720"/>
+                        </Shape>
+                        <String CONTENT="little powder, a few shot, a piece of tobacco, a stone, and so on."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l37" HPOS="1378" VPOS="5746" WIDTH="3341" HEIGHT="125" BASELINE="1382 5837 4719 5824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5837 1382 5871 4715 5863 4719 5824 4710 5767 4108 5746 4104 5746 1378 5767 1382 5837"/>
+                        </Shape>
+                        <String CONTENT="The women, when picking berries or digging roots on certain mountains,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l38" HPOS="1170" VPOS="5871" WIDTH="3549" HEIGHT="122" BASELINE="1174 5958 4719 5936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5958 1174 5993 4715 5971 4719 5936 4710 5880 1889 5871 1885 5871 1503 5893 1226 5876 1222 5876 1217 5876 1170 5893 1174 5958"/>
+                        </Shape>
+                        <String CONTENT="always painted their faces red. In general, they paint their faces wholly red be-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l39" HPOS="1170" VPOS="6001" WIDTH="3553" HEIGHT="104" BASELINE="1174 6071 4723 6062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6071 1174 6105 4719 6097 4723 6062 4710 6001 1170 6006 1174 6071"/>
+                        </Shape>
+                        <String CONTENT="fore coming in sight of certain lakes, that they may be favored with good weather"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l40" HPOS="1170" VPOS="6101" WIDTH="3549" HEIGHT="121" BASELINE="1174 6188 4719 6179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6188 1174 6222 4715 6214 4719 6179 4710 6123 3033 6101 3029 6101 2925 6123 1321 6105 1317 6105 1170 6127 1174 6188"/>
+                        </Shape>
+                        <String CONTENT="and good fishing. The paint is considered as an offering to the spirits. Some-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l41" HPOS="1170" VPOS="6218" WIDTH="3553" HEIGHT="139" BASELINE="1174 6309 4723 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6309 1174 6339 3397 6357 3402 6357 4723 6326 4723 6296 4715 6235 2357 6218 2353 6218 2348 6218 2305 6240 1226 6222 1222 6222 1217 6222 1170 6240 1174 6309"/>
+                        </Shape>
+                        <String CONTENT="times, when they came in sight of these lakes, they made the sign of good will or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l42" HPOS="1170" VPOS="6335" WIDTH="3549" HEIGHT="126" BASELINE="1174 6430 4719 6417" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6430 1174 6461 4719 6456 4719 6417 4710 6357 3796 6335 3792 6335 3501 6361 1170 6361 1174 6430"/>
+                        </Shape>
+                        <String CONTENT="blessing (see p. 287), and prayed to them to give them good weather and plenty"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l43" HPOS="1170" VPOS="6443" WIDTH="3545" HEIGHT="143" BASELINE="1174 6552 4715 6530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6552 1174 6586 4710 6578 4715 6530 4706 6469 4394 6469 4355 6443 4351 6443 4346 6443 4342 6443 4338 6443 4333 6443 4299 6465 4238 6443 4234 6443 4229 6443 4225 6443 4177 6465 4143 6443 4138 6443 4134 6443 4130 6443 3995 6469 3727 6448 3722 6448 3545 6469 3480 6448 3475 6448 3471 6448 3276 6474 2908 6452 2903 6452 2899 6452 2851 6474 2296 6456 2292 6456 2288 6456 2244 6478 2101 6456 2097 6456 1980 6478 1911 6456 1906 6456 1902 6456 1898 6456 1893 6456 1854 6482 1252 6461 1248 6461 1243 6461 1170 6487 1174 6552"/>
+                        </Shape>
+                        <String CONTENT="of fish. They also did this to some of the mountain-peaks near their hunting-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-186_l44" HPOS="1170" VPOS="6586" WIDTH="416" HEIGHT="121" BASELINE="1174 6673 1586 6664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6673 1174 6707 1581 6703 1586 6664 1577 6604 1243 6586 1239 6586 1235 6586 1170 6608 1174 6673"/>
+                        </Shape>
+                        <String CONTENT="grounds."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

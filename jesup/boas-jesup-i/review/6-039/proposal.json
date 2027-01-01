@@ -1,0 +1,256 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "note": "a short vertical rule stands between the title and the folio, in the gap outside both line boxes",
+      "class": "layout",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature printed"
+      },
+      "second": {
+        "25": {
+          "read": "ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "435"
+    },
+    "2": {
+      "text": "knees drawn up to the chest. The bones were much decayed. In some cases it was even"
+    },
+    "3": {
+      "text": "impossible to distinguish a single bone, as the whole skeleton was decomposed to a mass"
+    },
+    "4": {
+      "text": "resembling sawdust. This may be due to the fact that the land bordering the river is low, so"
+    },
+    "5": {
+      "text": "that the lower layers of sand are always wet."
+    },
+    "6": {
+      "text": "16/2501-16/2511. Grave 1 (objects found as if they had been buried in a pouch). — 2 pairs arrowshaft-",
+      "second": {
+        "8": {
+          "read": "16/2501—16/2511.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "81": {
+          "read": "— 2",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "smoothers made of sandstone; 1 rubbed stone; 4 whetstones; 2 broken skin-scrapers made"
+    },
+    "8": {
+      "text": "of deer-bone; 1 fragment of bone showing artificial shaping; 1 notched bone; 8 sharp bone"
+    },
+    "9": {
+      "text": "implements; 3 pieces of pecten shell; 25 pieces of chipped glassy basalt, including arrow-"
+    },
+    "10": {
+      "text": "points, etc.; and fragments of bark. (See Figs. 336 d, f-h, 376.)"
+    },
+    "11": {
+      "text": "16/2512-16/2518. Grave 2. — Stone pipe ornamented with incised lines; 2 large whetstones; 3 small",
+      "second": {
+        "8": {
+          "read": "16/2512—16/2518.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "whetstones; 1 rubbed slate point; a piece of mica; a piece of red ochre; 9 chipped pieces"
+    },
+    "13": {
+      "text": "of glassy basalt, some of them forming rude arrow-points. (See Figs. 335 a, 351 a, 374 b.)"
+    },
+    "14": {
+      "text": "16/2519-16/2526. Grave 3. — A broken stone pipe; a large white chalcedony chipped point; 1 chipped",
+      "second": {
+        "8": {
+          "read": "16/2519—16/2526.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "point; 9 chips of glassy basalt; dentalium shells; 1 piece of copper clay; charcoal. (See"
+    },
+    "16": {
+      "text": "Figs. 333 a, 374 a.)"
+    },
+    "17": {
+      "text": "16/2527-16/2536. Grave 4. — 2 carved penis-bones of the bear; 1 bone awl; 4 bone needles: birch-",
+      "second": {
+        "8": {
+          "read": "16/2527—16/2536.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "bark; bark; charcoal; 31 chips of glassy basalt; dentalium shells; fragments of bone. (See"
+    },
+    "19": {
+      "text": "Figs. 358 d, 375 a, b.)"
+    },
+    "20": {
+      "text": "16/2537-16/2543. Grave 5. — 1 stone hammer; 1 pair arrowshaft-smoothers; 3 pieces chipped glassy",
+      "second": {
+        "8": {
+          "read": "16/2537—16/2543.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "basalt; 1 whetstone; copper clay; a piece of carved antler bearing copper stains; 1 bone"
+    },
+    "22": {
+      "text": "implement. (See Fig. 341 b.)"
+    },
+    "23": {
+      "text": "16/2544-16/2553. Grave 6 (close to Grave 5). — 2 pieces of copper; 1 bone awl; 2 bone implements:",
+      "second": {
+        "8": {
+          "read": "16/2544—16/2553.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "48": {
+          "read": "). — 2 pieces of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "dentalia beads; fragments of antler and human bones; 1 arrowshaft-smoother; 1 chipped"
+    },
+    "25": {
+      "text": "point; a stone knife; 6 pieces of chipped glassy basalt."
+    },
+    "26": {
+      "text": "16/2554-16/2556. Grave 7 (near Grave 5). — 3 chipped points; 1 chipped piece of chert; dentalia",
+      "second": {
+        "8": {
+          "read": "16/2554—16/2556.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "45": {
+          "read": "5). — 3 chipped",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "beads."
+    },
+    "28": {
+      "text": "16/2557-16/2565. Grave 8. — Dentalia beads; a carved bone awl; fragments of bone; a bone imple-",
+      "second": {
+        "8": {
+          "read": "16/2557—16/2565.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "ment; a roll of birch-bark; 2 nephrite celts; a large whetstone; a stone implement. (See"
+    },
+    "30": {
+      "text": "Fig. 362.)"
+    },
+    "31": {
+      "text": "16/2566-16/2584. Grave 9. — Cylindrical shell beads; a burned bone awl; a piece of galena; 5 pieces",
+      "second": {
+        "8": {
+          "read": "16/2566—16/2584.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "of copper clay; a slate fish-knife; chips of chalcedony; a fragment of a stone pipe; a small"
+    },
+    "33": {
+      "text": "celt of green stone; 5 chipped scrapers of glassy basalt; 7 chipped points of glassy basalt, six"
+    },
+    "34": {
+      "text": "of them being leaf-shaped; 1 chipped point of chalcedony; 1 stone; 2 chips of glassy"
+    },
+    "35": {
+      "text": "basalt; 1 chip of stone; 1 little arrow-point; piece of object made of bone of whale; a bone"
+    },
+    "36": {
+      "text": "tube; burned bones, some of which were human. (See Figs. 332 a, 333 b, 344, 350 b, 353.)"
+    },
+    "37": {
+      "text": "16/2585-16/2591. Grave 10. — Dentalium shells, some bearing incised designs; a large chipped point;",
+      "second": {
+        "8": {
+          "read": "16/2585—16/2591.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "burned bone; 7 chipped points; 4 chips of glassy basalt; red ochre. (See Figs. 332 g,"
+    },
+    "39": {
+      "text": "i, j, 379.)",
+      "second": {
+        "23": {
+          "read": "i, j,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "16/2592-16/2605. Grave 11. — 2 pieces of sandstone; copper clay; 2 whetstones; 2 claws; a beaver-",
+      "second": {
+        "8": {
+          "read": "16/2592—16/2605.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "tooth; a bear’s canine tooth; fragments of pecten shells; dentalium shells; a celt made of"
+    },
+    "42": {
+      "text": "nephrite; 16 chips and chipped points of glassy basalt; bone implements; copper disk."
+    },
+    "43": {
+      "text": "(See Figs. 340 a, 364.)"
+    },
+    "44": {
+      "text": "99/2602, 16/6957-16/6979. Grave 12 (partly uncovered by the wind; the skeleton, that of a man about fifty",
+      "second": {
+        "12": {
+          "read": "99/2602, 16/6957—16/6979. Grave",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "45": {
+      "text": "years of age, lay flexed, on the left side). — 2 pairs of arrowshaft-smoothers; 2 rubbed stones;"
+    },
+    "46": {
+      "text": "2 pieces of galena; 2 pieces of yellow paint; 1 piece of copper clay; 4 cache forms; 32"
+    },
+    "47": {
+      "text": "chips, 2 pieces, and 4 points of glassy basalt; 2 chipped chert scrapers; a wedge of antler; a"
+    },
+    "48": {
+      "text": "bone needle; pieces of bone, some of which are cut; a broken harpoon-point of antler;"
+    }
+  }
+}

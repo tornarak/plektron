@@ -1,0 +1,207 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "resolved": "Æ = U+00C6",
+      "as_printed": {
+        "ARCHÆOLOGY": "printed with the Æ ligature"
+      },
+      "second": {
+        "25": {
+          "read": "ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "439"
+    },
+    "2": {
+      "text": "99/2606, 16/7000-16/7010. Grave 3. — The skeleton rested upon the soil, and was covered to a depth of one",
+      "second": {
+        "12": {
+          "read": "99/2606, 16/7000-16/7010. Grave",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "foot with rock. The body lay upon the back, with the head west, face east, and legs flexed,"
+    },
+    "4": {
+      "text": "the knees projecting upward. The right hand was flexed to the shoulder. Three beaver-"
+    },
+    "5": {
+      "text": "teeth and a celt of nephrite over thirteen inches in length, with grooved side down and blade"
+    },
+    "6": {
+      "text": "west, were found on the right side of the skull. Near the blade of the celt was found a"
+    },
+    "7": {
+      "text": "chipped point of glassy basalt daubed with red ochre. A drinking-tube lay near the top of"
+    },
+    "8": {
+      "text": "the skull, and a small celt of nephrite was secured from under the head. A bone needle, such"
+    },
+    "9": {
+      "text": "as was used for sewing tules into mats, and a finer bone needle, were found parallel to this"
+    },
+    "10": {
+      "text": "celt, and with it a double-bladed celt somewhat larger in size, also made of nephrite, with"
+    },
+    "11": {
+      "text": "grooved side down, the square blade east, and the diagonal blade west. Near the pelvis was"
+    },
+    "12": {
+      "text": "a chip of glassy basalt. Pieces of burned skull-bones and a chipped point of chalcedony were"
+    },
+    "13": {
+      "text": "also found in the grave. Probably the lodges of the victims were set on fire by the war-party,"
+    },
+    "14": {
+      "text": "which may account for the charred appearance of the bones. (See Fig. 358 a, b.)"
+    },
+    "15": {
+      "text": "99/2607, 16/7011-16/7018. Grave 4. — The skull was found about one foot west of the skull of the third.",
+      "second": {
+        "12": {
+          "read": "99/2607, 16/7011-16/7018.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "The body lay upon the surface of the ground, and was covered with small fragments of rock"
+    },
+    "17": {
+      "text": "of the talus. Above these were bowlders weighing from thirty to a hundred pounds. A post"
+    },
+    "18": {
+      "text": "stood at the head, which was to the east, and faced northward. The right hand was flexed to"
+    },
+    "19": {
+      "text": "the shoulder. Dentalium shells were found under the skull, and matting made of cat-tail"
+    },
+    "20": {
+      "text": "stalks sewed together, as shown in Fig. 131 c, Part IV, was taken from under the back and arms."
+    },
+    "21": {
+      "text": "A handle made of antler, for a root-digger, lay along the left upper arm, with its larger end at"
+    },
+    "22": {
+      "text": "the shoulder, where were also a little mass of red ochre, a beaver-tooth, beads made of sections"
+    },
+    "23": {
+      "text": "of dentalium shells, a small arrow-point of glassy basalt with its point towards the head, and a"
+    },
+    "24": {
+      "text": "bone needle. Under the middle of the back was found a cylinder of copper, copper"
+    },
+    "25": {
+      "text": "beads, and short cylindrical beads of sections of dentalium shells. A bone of a bear, and a"
+    },
+    "26": {
+      "text": "stray radius of an adult human being, were found in the rocks above the pelvis of this"
+    },
+    "27": {
+      "text": "skeleton."
+    },
+    "28": {
+      "text": "16/6985, 16/7019-16/7032. Grave 5. — The skeleton was that of a youth, and lay on the surface of the soil,",
+      "second": {
+        "12": {
+          "read": "16/6985, 16/7019-16/7032.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "under eighteen inches of rock-slide material. The head was south, with face west. The left"
+    },
+    "30": {
+      "text": "parietal and some bones of the body were stained with copper salts, and covered with woven"
+    },
+    "31": {
+      "text": "fabric and deer-skin on which the hair still remained. South of the head was a bundle, prob-"
+    },
+    "32": {
+      "text": "ably a pouch made of deer-skin from which the hair had not been removed. Four strands of"
+    },
+    "33": {
+      "text": "beads made of sections of dentalium shells strung upon a cord were around the neck. The"
+    },
+    "34": {
+      "text": "whole formed a necklace tied at the back. From the front a copper pendant was suspended."
+    },
+    "35": {
+      "text": "A copper object of similar shape was found with a mass of material around the skull. Being"
+    },
+    "36": {
+      "text": "suspended by a string which passed through a whole dentalium shell and a bead, it seems"
+    },
+    "37": {
+      "text": "probable that the whole formed an ear-pendant. Another copper ornament, and dentalium"
+    },
+    "38": {
+      "text": "shells, probably the remains of the other ear-pendant, were found in the same mass. A piece"
+    },
+    "39": {
+      "text": "of rope or slow-match of shredded cedar-bark, to which was attached a skin of a small mammal,"
+    },
+    "40": {
+      "text": "part of a bird-skin, a perforated bear-claw through which was part of a thong, and two copper"
+    },
+    "41": {
+      "text": "pendants, were found in this mass of material. A celt made of nephrite lay with"
+    },
+    "42": {
+      "text": "its irregular blade east, flat side up, near the beads and skin. It may have been in the pouch."
+    },
+    "43": {
+      "text": "The skull of a dog was found among the rocks covering the skeleton, and with it was a large"
+    },
+    "44": {
+      "text": "wedge made of antler. (See Figs. 349 b, 363, 365, 366.)"
+    },
+    "45": {
+      "text": "16/7033-16/7035. Grave 6 contained only one bone, the fibula of an adult person. It rested on",
+      "second": {
+        "9": {
+          "read": "16/7033-16/7035.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "46": {
+      "text": "the surface of the soil, covered by rock-slide material. Three chipped pieces of stone, a nat-"
+    },
+    "47": {
+      "text": "ural piece of chalcedony of cone shape, and five fantastically chipped points of glassy basalt,"
+    },
+    "48": {
+      "text": "were also in the grave. Among the stones above the grave was found a celt of green nephrite."
+    },
+    "49": {
+      "text": "(See Fig. 334, b-e.)",
+      "second": {
+        "87": {
+          "read": "b-e.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "50": {
+      "text": "99/2608. Grave 7. — The skeleton rested on the surface of the soil, under eighteen inches of rock-slide",
+      "second": {
+        "4": {
+          "read": "99/2608.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

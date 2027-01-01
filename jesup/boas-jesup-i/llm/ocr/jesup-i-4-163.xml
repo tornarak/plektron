@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-163.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-163.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-163" HPOS="715" VPOS="1278" WIDTH="3562" HEIGHT="5239"><TextLine ID="mz_4-163_l1" HPOS="1135" VPOS="1278" WIDTH="2670" HEIGHT="100" BASELINE="1139 1347 3805 1339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3779 1295 3735 1295 3692 1295 3649 1295 3605 1295 3562 1291 3519 1291 3475 1291 3432 1291 3389 1291 3345 1291 3302 1291 3259 1291 3215 1287 3172 1287 3129 1287 3085 1287 3042 1287 2999 1287 2955 1287 2912 1287 2869 1282 2825 1282 2782 1282 2739 1282 2695 1282 2652 1282 2608 1282 2565 1282 2522 1278 2478 1278 2461 1278 1135 1278 1139 1347 1139 1378 3800 1369 3805 1339 3796 1295 3779 1295"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l2" HPOS="4073" VPOS="1300" WIDTH="182" HEIGHT="95" BASELINE="4078 1347 4255 1339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4203 1300 4160 1300 4117 1300 4073 1300 4078 1347 4078 1373 4130 1395 4134 1395 4138 1395 4143 1395 4255 1365 4255 1339 4242 1300 4203 1300"/>
+                        </Shape>
+                        <String CONTENT="321"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l3" HPOS="715" VPOS="1499" WIDTH="3553" HEIGHT="134" BASELINE="719 1594 4268 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 1594 719 1633 4264 1616 4268 1581 4260 1516 1902 1499 1898 1499 1893 1499 1846 1521 1304 1503 1300 1503 715 1525 719 1594"/>
+                        </Shape>
+                        <String CONTENT="person, especially tied to their hair. It has been mentioned before (p. 219) that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l4" HPOS="723" VPOS="1620" WIDTH="3056" HEIGHT="130" BASELINE="723 1707 3779 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 1707 723 1750 3779 1737 3779 1707 3779 1646 3666 1620 3662 1620 3506 1642 2717 1620 2713 1620 2708 1620 2647 1642 2539 1620 2535 1620 2530 1620 2526 1620 2500 1642 2439 1620 2435 1620 2431 1620 2426 1620 2344 1642 2275 1620 2270 1620 2266 1620 1616 1642 1551 1620 1547 1620 1542 1620 1538 1620 1464 1642 1291 1620 1287 1620 1282 1620 1278 1620 1243 1646 1001 1646 944 1620 940 1620 936 1620 931 1620 927 1620 897 1646 723 1646 723 1707"/>
+                        </Shape>
+                        <String CONTENT="ponchos, neck-bands, etc., were made of the skins of guardian spirits."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l5" HPOS="918" VPOS="1733" WIDTH="3350" HEIGHT="121" BASELINE="923 1819 4268 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="923 1819 923 1854 4264 1845 4268 1811 4260 1754 3176 1733 3172 1733 918 1754 923 1819"/>
+                        </Shape>
+                        <String CONTENT="Boys at the period of adolescence did not go near the lodge of a menstruat-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l6" HPOS="715" VPOS="1850" WIDTH="3549" HEIGHT="121" BASELINE="719 1941 4264 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 1941 719 1971 4260 1967 4264 1932 4255 1871 2561 1850 2556 1850 2552 1850 2461 1876 715 1876 719 1941"/>
+                        </Shape>
+                        <String CONTENT="ing woman; should they do so, they would bleed at the nose. As a rule, they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l7" HPOS="723" VPOS="1988" WIDTH="3545" HEIGHT="105" BASELINE="723 2054 4268 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 2054 723 2093 4268 2093 4268 2054 4268 1988 723 1988 723 2054"/>
+                        </Shape>
+                        <String CONTENT="did not touch the winter-house ladder with their hands, because women defiled it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l8" HPOS="728" VPOS="2080" WIDTH="3545" HEIGHT="121" BASELINE="728 2166 4273 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 2166 728 2201 4273 2201 4273 2166 4273 2101 4182 2080 4177 2080 4173 2080 4169 2080 4108 2101 4021 2080 4017 2080 4013 2080 3874 2101 3792 2080 3787 2080 3783 2080 3527 2101 3471 2080 3467 2080 3462 2080 3350 2101 3293 2080 3289 2080 3285 2080 3159 2101 3116 2080 3111 2080 3107 2080 3103 2080 3055 2101 3003 2080 2999 2080 2994 2080 2990 2080 2942 2101 2890 2080 2886 2080 2882 2080 2877 2080 2804 2101 2756 2080 2752 2080 2747 2080 2743 2080 2739 2080 2708 2106 2444 2106 2392 2080 2387 2080 2383 2080 2379 2080 2374 2080 2344 2101 2262 2080 2257 2080 2253 2080 2127 2101 2075 2080 2071 2080 2067 2080 2062 2080 2002 2101 1876 2080 1872 2080 1737 2101 1646 2080 1642 2080 1638 2080 1633 2080 1629 2080 1594 2101 1516 2080 1512 2080 1508 2080 1365 2101 1313 2080 1308 2080 1304 2080 1300 2080 1209 2101 1118 2080 1113 2080 1109 2080 1105 2080 1061 2101 1018 2080 1014 2080 1009 2080 1005 2080 923 2101 819 2080 814 2080 810 2080 728 2101 728 2166"/>
+                        </Shape>
+                        <String CONTENT="with theirs; but if they did, they had to wash their hands afterward. Youths"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l9" HPOS="723" VPOS="2201" WIDTH="3545" HEIGHT="121" BASELINE="723 2288 4268 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 2288 723 2322 4268 2322 4268 2288 4268 2218 4234 2201 4229 2201 4225 2201 4221 2201 4112 2227 3904 2227 3874 2201 3870 2201 3865 2201 3861 2201 3744 2223 3610 2201 3605 2201 2830 2223 2600 2201 2595 2201 2374 2223 2205 2201 2201 2201 2197 2201 2110 2223 1837 2201 1833 2201 1828 2201 1824 2201 1794 2227 1326 2227 1131 2201 1126 2201 962 2223 810 2201 806 2201 801 2201 723 2223 723 2288"/>
+                        </Shape>
+                        <String CONTENT="when at home never washed in close proximity to married people. If a youth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l10" HPOS="719" VPOS="2331" WIDTH="3549" HEIGHT="126" BASELINE="723 2405 4268 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 2405 723 2457 4264 2426 4268 2392 4255 2331 719 2340 723 2405"/>
+                        </Shape>
+                        <String CONTENT="should enter a sweat-house where a married couple were or had been sweat-bath-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l11" HPOS="723" VPOS="2457" WIDTH="1916" HEIGHT="95" BASELINE="723 2517 2639 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 2517 723 2552 2639 2552 2639 2517 2639 2457 723 2457 723 2517"/>
+                        </Shape>
+                        <String CONTENT="ing together, he would become a poor man."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l12" HPOS="927" VPOS="2569" WIDTH="3350" HEIGHT="100" BASELINE="927 2630 4277 2630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="927 2630 927 2669 4277 2669 4277 2630 4277 2569 927 2569 927 2630"/>
+                        </Shape>
+                        <String CONTENT="A young man while training did not drink the brew, or water in which deer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l13" HPOS="715" VPOS="2656" WIDTH="3558" HEIGHT="130" BASELINE="719 2756 4273 2743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 2756 719 2786 4268 2777 4273 2743 4264 2682 3982 2656 3978 2656 3865 2678 3822 2656 3818 2656 3813 2656 3657 2678 3614 2656 3610 2656 3605 2656 3432 2678 3376 2656 3371 2656 3367 2656 3363 2656 3358 2656 3328 2682 3137 2682 3090 2656 3085 2656 3081 2656 3077 2656 3072 2656 3042 2682 2496 2660 2491 2660 2292 2682 2231 2660 2227 2660 2223 2660 2075 2682 1902 2660 1898 2660 1746 2686 944 2665 940 2665 715 2691 719 2756"/>
+                        </Shape>
+                        <String CONTENT="or other flesh had been boiled, as it would make him heavy-footed. He did not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l14" HPOS="723" VPOS="2795" WIDTH="3545" HEIGHT="104" BASELINE="723 2868 4268 2868" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 2868 723 2894 4264 2899 4268 2868 4264 2795 723 2803 723 2868"/>
+                        </Shape>
+                        <String CONTENT="eat berries or roots, or any food prepared by women. He ate only deer and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l15" HPOS="719" VPOS="2899" WIDTH="3549" HEIGHT="121" BASELINE="723 2985 4268 2977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 2985 723 3020 4264 3016 4268 2977 4260 2903 2452 2899 2448 2899 2444 2899 2383 2920 2292 2899 2288 2899 2283 2899 2279 2899 2227 2920 2041 2899 2036 2899 2032 2899 2028 2899 1989 2925 1768 2925 1616 2899 1612 2899 1607 2899 1603 2899 1573 2925 1347 2925 1317 2899 1313 2899 1308 2899 1113 2899 1109 2899 983 2920 819 2899 814 2899 810 2899 719 2925 723 2985"/>
+                        </Shape>
+                        <String CONTENT="other animal meat, but especially the former, either fresh or dried, grouse and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l16" HPOS="719" VPOS="3011" WIDTH="3554" HEIGHT="122" BASELINE="723 3102 4273 3094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 3102 723 3133 4268 3124 4273 3094 4268 3037 4203 3011 4199 3011 4195 3011 4190 3011 4143 3033 4082 3011 4078 3011 4073 3011 4069 3011 4000 3033 3740 3011 3735 3011 3731 3011 3683 3037 3289 3037 3228 3011 3224 3011 3220 3011 3215 3011 3120 3033 2994 3011 2990 3011 2986 3011 2981 3011 2951 3037 2491 3037 2400 3016 2396 3016 2392 3016 1716 3037 1685 3016 1681 3016 1677 3016 1408 3016 1404 3016 1239 3037 1204 3016 1200 3016 1196 3016 819 3016 814 3016 810 3016 719 3042 723 3102"/>
+                        </Shape>
+                        <String CONTENT="other birds, and fresh or dried salmon or trout. He always ate alone. Lads"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l17" HPOS="719" VPOS="3128" WIDTH="3554" HEIGHT="135" BASELINE="723 3224 4273 3211" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 3224 723 3263 4268 3241 4273 3211 4264 3150 3090 3128 3085 3128 3081 3128 3033 3150 827 3137 823 3137 719 3159 723 3224"/>
+                        </Shape>
+                        <String CONTENT="painted records, which were pictures representing their ceremonies and their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l18" HPOS="723" VPOS="3271" WIDTH="3550" HEIGHT="100" BASELINE="723 3332 4273 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 3332 723 3371 4273 3371 4273 3332 4273 3271 723 3271 723 3332"/>
+                        </Shape>
+                        <String CONTENT="dreams, on bowlders, or oftener on cliffs, especially in wild spots, like cañons, near"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l19" HPOS="728" VPOS="3388" WIDTH="3536" HEIGHT="108" BASELINE="728 3444 4264 3444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 3444 728 3479 4255 3496 4264 3444 4260 3388 728 3388 728 3444"/>
+                        </Shape>
+                        <String CONTENT="waterfalls, etc. These were generally pictures of animals, birds, fishes, arrows,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l20" HPOS="723" VPOS="3505" WIDTH="3554" HEIGHT="100" BASELINE="723 3566 4277 3566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 3566 723 3605 4277 3605 4277 3566 4277 3505 723 3505 723 3566"/>
+                        </Shape>
+                        <String CONTENT="fir-branches, lakes, sun, thunder, etc. Figures of women symbolized their future"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l21" HPOS="723" VPOS="3609" WIDTH="3307" HEIGHT="104" BASELINE="728 3670 4030 3678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 3670 723 3704 4021 3713 4030 3678 4026 3618 728 3609 728 3670"/>
+                        </Shape>
+                        <String CONTENT="wives. It was believed that the making of rock-paintings insured long life."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l22" HPOS="927" VPOS="3726" WIDTH="3346" HEIGHT="104" BASELINE="931 3791 4273 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="931 3791 927 3821 4264 3830 4273 3800 4268 3739 931 3726 931 3791"/>
+                        </Shape>
+                        <String CONTENT="The perforations for nose-ornaments and ear-rings were generally made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l23" HPOS="719" VPOS="3834" WIDTH="3554" HEIGHT="117" BASELINE="723 3917 4273 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 3917 723 3951 4268 3947 4273 3908 4264 3852 780 3834 775 3834 771 3834 719 3852 723 3917"/>
+                        </Shape>
+                        <String CONTENT="about the time of puberty or after the ceremonial training. At the present day a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l24" HPOS="719" VPOS="3947" WIDTH="3554" HEIGHT="117" BASELINE="723 4034 4273 4025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 4034 723 4064 4268 4060 4273 4025 4264 3964 745 3947 741 3947 736 3947 732 3947 732 3951 719 3960 723 4034"/>
+                        </Shape>
+                        <String CONTENT="few females have their ears bored when infants. Tattooing was also done at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l25" HPOS="719" VPOS="4060" WIDTH="2774" HEIGHT="121" BASELINE="723 4142 3493 4151" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 4142 719 4173 3484 4181 3493 4151 3488 4090 3380 4064 3376 4064 2947 4086 2834 4064 2830 4064 2825 4064 2747 4086 2613 4064 2608 4064 2509 4086 2478 4064 2474 4064 2470 4064 2465 4064 2461 4064 2413 4086 2296 4064 2292 4064 1950 4081 1915 4060 1911 4060 1906 4060 1755 4060 1750 4060 1746 4060 1742 4060 1742 4064 1720 4081 1495 4060 1490 4060 1486 4060 1421 4086 1109 4086 1074 4060 1070 4060 1066 4060 1061 4060 1057 4060 1053 4060 1014 4086 845 4086 823 4064 823 4060 819 4060 814 4060 810 4060 723 4077 723 4142"/>
+                        </Shape>
+                        <String CONTENT="about the same time. This applied to both males and females."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l26" HPOS="923" VPOS="4177" WIDTH="3354" HEIGHT="126" BASELINE="927 4264 4277 4255" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="927 4264 927 4303 4273 4294 4277 4255 4268 4199 2600 4177 2595 4177 2435 4199 970 4181 966 4181 962 4181 923 4199 927 4264"/>
+                        </Shape>
+                        <String CONTENT="Almost all the customs connected with the puberty of males have fallen into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l27" HPOS="728" VPOS="4298" WIDTH="3549" HEIGHT="117" BASELINE="732 4381 4277 4372" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 4381 732 4415 4273 4407 4277 4372 4268 4316 771 4298 767 4298 762 4298 758 4298 728 4311 732 4381"/>
+                        </Shape>
+                        <String CONTENT="disuse. They are practised by a very few in a much modified form. Those per-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l28" HPOS="723" VPOS="4411" WIDTH="3554" HEIGHT="126" BASELINE="728 4502 4277 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 4502 728 4537 4273 4528 4277 4493 4268 4433 2500 4411 2496 4411 2366 4433 823 4415 819 4415 814 4415 723 4437 728 4502"/>
+                        </Shape>
+                        <String CONTENT="taining to the puberty of females are still maintained to a great extent; but some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l29" HPOS="723" VPOS="4524" WIDTH="3554" HEIGHT="125" BASELINE="728 4615 4277 4606" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 4615 728 4649 4273 4641 4277 4606 4268 4550 2886 4524 2882 4524 2695 4545 2556 4524 2552 4524 2548 4524 2439 4550 1269 4528 1265 4528 1261 4528 1256 4528 1222 4550 1092 4528 1087 4528 1083 4528 1018 4550 806 4528 801 4528 797 4528 723 4554 728 4615"/>
+                        </Shape>
+                        <String CONTENT="of the old rites have also become somewhat modified either in their observance"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l30" HPOS="732" VPOS="4645" WIDTH="3541" HEIGHT="121" BASELINE="732 4732 4273 4732" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 4732 732 4766 4273 4766 4273 4732 4273 4667 4203 4645 4199 4645 4195 4645 4030 4667 3272 4645 3267 4645 3263 4645 3259 4645 3228 4667 3146 4645 3142 4645 3137 4645 3133 4645 3129 4645 3090 4671 2613 4671 2435 4645 2431 4645 2318 4667 2262 4645 2257 4645 2253 4645 2123 4667 2097 4645 2093 4645 2088 4645 1876 4645 1872 4645 1729 4667 1603 4645 1599 4645 1594 4645 1590 4645 1560 4671 1343 4671 1278 4645 1274 4645 1269 4645 1265 4645 1209 4667 1152 4645 1148 4645 1144 4645 1139 4645 1096 4667 1048 4645 1044 4645 1040 4645 1035 4645 953 4667 888 4645 884 4645 879 4645 732 4667 732 4732"/>
+                        </Shape>
+                        <String CONTENT="or in their form. Sweat-bathing is still very commonly indulged in, especially"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l31" HPOS="723" VPOS="4771" WIDTH="3550" HEIGHT="134" BASELINE="728 4853 4273 4840" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 4853 728 4883 1759 4905 1763 4905 1958 4879 2279 4901 2283 4901 4268 4879 4273 4840 4260 4771 723 4775 728 4853"/>
+                        </Shape>
+                        <String CONTENT="by men, but principally for sanitary purposes. The practice of having a cold"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l32" HPOS="732" VPOS="4892" WIDTH="3545" HEIGHT="108" BASELINE="732 4966 4277 4966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 4966 732 5000 4277 5000 4277 4966 4277 4905 732 4892 732 4966"/>
+                        </Shape>
+                        <String CONTENT="bath after each steam-bath, as among the Shuswap and the Okanagon, is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l33" HPOS="723" VPOS="5009" WIDTH="538" HEIGHT="108" BASELINE="728 5074 1261 5083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 5074 723 5109 1252 5117 1261 5083 1256 5018 728 5009 728 5074"/>
+                        </Shape>
+                        <String CONTENT="maintained."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l34" HPOS="940" VPOS="5113" WIDTH="3337" HEIGHT="121" BASELINE="944 5200 4277 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="944 5200 944 5234 4273 5221 4277 5187 4264 5113 940 5122 944 5200"/>
+                        </Shape>
+                        <String CONTENT="The custom of a man or a woman dressing and behaving like a member of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l35" HPOS="723" VPOS="5230" WIDTH="3554" HEIGHT="121" BASELINE="728 5317 4277 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 5317 728 5351 4273 5338 4277 5304 4268 5239 762 5230 758 5230 754 5230 749 5230 723 5243 728 5317"/>
+                        </Shape>
+                        <String CONTENT="the opposite sex, which is so frequent among the Coast tribes, did not prevail"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l36" HPOS="732" VPOS="5369" WIDTH="3545" HEIGHT="95" BASELINE="732 5429 4277 5429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 5429 732 5464 4277 5464 4277 5429 4277 5369 732 5369 732 5429"/>
+                        </Shape>
+                        <String CONTENT="among the Thompsons. Only two people at Spuzzum were known to do so, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l37" HPOS="728" VPOS="5464" WIDTH="3545" HEIGHT="113" BASELINE="732 5538 4273 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 5538 728 5568 4264 5577 4273 5546 4264 5464 732 5473 732 5538"/>
+                        </Shape>
+                        <String CONTENT="they were more closely related to the Coast tribes than to the Thompsons, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l38" HPOS="723" VPOS="5577" WIDTH="1955" HEIGHT="121" BASELINE="728 5668 2678 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 5668 728 5698 2673 5689 2678 5659 2669 5598 1781 5577 1776 5577 723 5603 728 5668"/>
+                        </Shape>
+                        <String CONTENT="spent the greater part of their lives at Yale."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l39" HPOS="936" VPOS="5694" WIDTH="3341" HEIGHT="121" BASELINE="936 5780 4277 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="936 5780 936 5815 4277 5815 4277 5780 4277 5720 2721 5694 2717 5694 2713 5694 2652 5715 2591 5694 2587 5694 2582 5694 2392 5715 2335 5694 2331 5694 2327 5694 2322 5694 2275 5715 2123 5694 2119 5694 2114 5694 2067 5720 1785 5720 1586 5694 1581 5694 1577 5694 1573 5694 1542 5720 1096 5720 936 5694 936 5780"/>
+                        </Shape>
+                        <String CONTENT="MARRIAGE. — Girls were often betrothed while mere infants to men some-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l40" HPOS="728" VPOS="5828" WIDTH="3549" HEIGHT="104" BASELINE="732 5897 4277 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 5897 732 5932 4273 5923 4277 5889 4264 5828 728 5832 732 5897"/>
+                        </Shape>
+                        <String CONTENT="times twenty years their senior. They were considered marriageable only after"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l41" HPOS="732" VPOS="5949" WIDTH="3536" HEIGHT="100" BASELINE="732 6014 4268 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 6014 732 6049 4264 6049 4268 6014 4264 5949 732 5949 732 6014"/>
+                        </Shape>
+                        <String CONTENT="they had finished the ceremonies attendant upon reaching the age of puberty."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l42" HPOS="736" VPOS="6058" WIDTH="3541" HEIGHT="108" BASELINE="736 6127 4277 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="736 6127 736 6166 4277 6166 4277 6127 4277 6066 736 6058 736 6127"/>
+                        </Shape>
+                        <String CONTENT="This was approximately in the seventeenth or eighteenth year, but sometimes the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l43" HPOS="728" VPOS="6162" WIDTH="3549" HEIGHT="121" BASELINE="732 6248 4277 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 6248 732 6283 4273 6274 4277 6240 4268 6170 1096 6162 1092 6162 728 6183 732 6248"/>
+                        </Shape>
+                        <String CONTENT="ceremonies were continued until the twenty-third year. Most of the men married"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l44" HPOS="732" VPOS="6300" WIDTH="3545" HEIGHT="100" BASELINE="732 6361 4277 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 6361 732 6400 4277 6400 4277 6361 4277 6300 732 6300 732 6361"/>
+                        </Shape>
+                        <String CONTENT="from three to seven years after finishing the puberty ceremonials, and it may be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-163_l45" HPOS="723" VPOS="6391" WIDTH="3554" HEIGHT="126" BASELINE="728 6482 4277 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 6482 728 6517 4277 6504 4277 6469 4268 6409 1976 6391 1971 6391 1967 6391 1893 6413 827 6396 823 6396 723 6417 728 6482"/>
+                        </Shape>
+                        <String CONTENT="said that most of them married between the ages of twenty-two and twenty-five"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

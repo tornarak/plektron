@@ -1,0 +1,443 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-043.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-043.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-043" HPOS="854" VPOS="1044" WIDTH="3573" HEIGHT="5252"><TextLine ID="mz_6-043_l1" HPOS="1218" VPOS="1044" WIDTH="2819" HEIGHT="104" BASELINE="1222 1113 4037 1122" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3994 1070 3950 1066 3907 1066 3864 1066 3820 1066 3777 1066 3733 1066 3690 1066 3647 1066 3603 1066 3560 1066 3517 1066 3473 1061 3430 1061 3386 1061 3343 1061 3300 1061 3256 1061 3213 1061 3170 1061 3126 1061 3083 1061 3040 1057 2996 1057 2953 1057 2909 1057 2866 1057 2823 1057 2779 1057 2736 1057 2693 1057 2649 1057 2606 1057 2563 1053 2519 1053 2476 1053 2432 1053 2389 1053 2346 1053 2302 1053 2259 1053 2216 1053 2172 1053 2129 1048 2085 1048 2042 1048 1999 1048 1955 1048 1912 1048 1869 1048 1825 1048 1782 1048 1739 1048 1695 1048 1652 1044 1608 1044 1565 1044 1522 1044 1478 1044 1435 1044 1392 1044 1348 1044 1305 1044 1261 1044 1222 1061 1222 1113 1218 1139 4028 1148 4037 1122 4033 1070 3994 1070"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l2" HPOS="4206" VPOS="1070" WIDTH="191" HEIGHT="108" BASELINE="4206 1122 4397 1122" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4380 1070 4336 1070 4293 1070 4250 1070 4206 1070 4206 1122 4206 1157 4250 1178 4254 1178 4258 1178 4397 1152 4397 1122 4397 1109 4380 1070"/>
+                        </Shape>
+                        <String CONTENT="439"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l3" HPOS="854" VPOS="1278" WIDTH="3552" HEIGHT="113" BASELINE="858 1369 2285 1347 4406 1352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4388 1287 915 1278 910 1278 906 1278 889 1282 854 1334 858 1369 858 1391 4406 1382 4406 1352 4401 1295 4388 1287"/>
+                        </Shape>
+                        <String CONTENT="99/2606, 16/7000-16/7010. Grave 3. — The skeleton rested upon the soil, and was covered to a depth of one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l4" HPOS="1014" VPOS="1395" WIDTH="3387" HEIGHT="91" BASELINE="1014 1451 4401 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1014 1451 1014 1482 4393 1486 4401 1451 4397 1395 1014 1395 1014 1451"/>
+                        </Shape>
+                        <String CONTENT="foot with rock. The body lay upon the back, with the head west, face east, and legs flexed,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l5" HPOS="1019" VPOS="1490" WIDTH="3382" HEIGHT="91" BASELINE="1019 1547 4401 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 1547 1019 1581 4397 1581 4401 1547 4397 1490 1019 1490 1019 1547"/>
+                        </Shape>
+                        <String CONTENT="the knees projecting upward. The right hand was flexed to the shoulder. Three beaver-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l6" HPOS="1019" VPOS="1586" WIDTH="3387" HEIGHT="99" BASELINE="1019 1642 4406 1642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 1642 1019 1685 4401 1685 4406 1642 4401 1586 1019 1586 1019 1642"/>
+                        </Shape>
+                        <String CONTENT="teeth and a celt of nephrite over thirteen inches in length, with grooved side down and blade"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l7" HPOS="1019" VPOS="1676" WIDTH="3382" HEIGHT="96" BASELINE="1023 1733 4401 1746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 1733 1019 1759 4393 1772 4401 1746 4397 1689 1023 1676 1023 1733"/>
+                        </Shape>
+                        <String CONTENT="west, were found on the right side of the skull. Near the blade of the celt was found a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l8" HPOS="1023" VPOS="1772" WIDTH="3383" HEIGHT="104" BASELINE="1027 1841 4406 1832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 1841 1027 1876 4401 1867 4406 1832 4393 1772 1023 1785 1027 1841"/>
+                        </Shape>
+                        <String CONTENT="chipped point of glassy basalt daubed with red ochre. A drinking-tube lay near the top of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l9" HPOS="1019" VPOS="1876" WIDTH="3382" HEIGHT="99" BASELINE="1023 1936 4401 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 1936 1023 1975 4397 1967 4401 1928 4388 1876 1019 1880 1023 1936"/>
+                        </Shape>
+                        <String CONTENT="the skull, and a small celt of nephrite was secured from under the head. A bone needle, such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l10" HPOS="1023" VPOS="1975" WIDTH="3378" HEIGHT="96" BASELINE="1027 2036 4401 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 2036 1027 2071 4397 2062 4401 2027 4388 1975 1023 1980 1027 2036"/>
+                        </Shape>
+                        <String CONTENT="as was used for sewing tules into mats, and a finer bone needle, were found parallel to this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l11" HPOS="1023" VPOS="2071" WIDTH="3378" HEIGHT="100" BASELINE="1027 2132 4401 2123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 2132 1027 2171 4397 2162 4401 2123 4388 2071 1023 2075 1027 2132"/>
+                        </Shape>
+                        <String CONTENT="celt, and with it a double-bladed celt somewhat larger in size, also made of nephrite, with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l12" HPOS="1023" VPOS="2166" WIDTH="3387" HEIGHT="104" BASELINE="1027 2236 4410 2223" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 2236 1027 2270 4406 2257 4410 2223 4397 2166 1023 2175 1027 2236"/>
+                        </Shape>
+                        <String CONTENT="grooved side down, the square blade east, and the diagonal blade west. Near the pelvis was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l13" HPOS="1027" VPOS="2266" WIDTH="3379" HEIGHT="100" BASELINE="1032 2331 4406 2318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 2331 1032 2366 4401 2353 4406 2318 4393 2266 1027 2275 1032 2331"/>
+                        </Shape>
+                        <String CONTENT="a chip of glassy basalt. Pieces of burned skull-bones and a chipped point of chalcedony were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l14" HPOS="1027" VPOS="2361" WIDTH="3374" HEIGHT="104" BASELINE="1032 2422 4401 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 2422 1027 2452 4393 2465 4401 2431 4397 2370 1032 2361 1032 2422"/>
+                        </Shape>
+                        <String CONTENT="also found in the grave. Probably the lodges of the victims were set on fire by the war-party,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l15" HPOS="1027" VPOS="2461" WIDTH="2971" HEIGHT="95" BASELINE="1032 2517 3998 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 2517 1027 2548 3989 2556 3998 2526 3994 2461 1032 2461 1032 2517"/>
+                        </Shape>
+                        <String CONTENT="which may account for the charred appearance of the bones. (See Fig. 358 a, b.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l16" HPOS="858" VPOS="2613" WIDTH="3552" HEIGHT="112" BASELINE="863 2704 4410 2678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="863 2704 863 2725 4410 2708 4410 2678 4401 2621 2042 2613 2038 2613 1916 2634 915 2621 910 2621 906 2621 858 2639 863 2704"/>
+                        </Shape>
+                        <String CONTENT="99/2607, 16/7011-16/7018. Grave 4. — The skull was found about one foot west of the skull of the third."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l17" HPOS="1036" VPOS="2725" WIDTH="3378" HEIGHT="96" BASELINE="1040 2790 4414 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 2790 1040 2821 4410 2812 4414 2782 4406 2725 1036 2725 1040 2790"/>
+                        </Shape>
+                        <String CONTENT="The body lay upon the surface of the ground, and was covered with small fragments of rock"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l18" HPOS="1032" VPOS="2825" WIDTH="3382" HEIGHT="95" BASELINE="1032 2881 4414 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 2881 1032 2920 4410 2920 4414 2881 4410 2825 1032 2825 1032 2881"/>
+                        </Shape>
+                        <String CONTENT="of the talus. Above these were bowlders weighing from thirty to a hundred pounds. A post"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l19" HPOS="1027" VPOS="2916" WIDTH="3387" HEIGHT="95" BASELINE="1032 2981 4414 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 2981 1032 3011 4410 3003 4414 2972 4401 2916 1027 2920 1032 2981"/>
+                        </Shape>
+                        <String CONTENT="stood at the head, which was to the east, and faced northward. The right hand was flexed to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l20" HPOS="1032" VPOS="3016" WIDTH="3378" HEIGHT="95" BASELINE="1036 3076 4410 3068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 3076 1036 3111 4406 3107 4410 3068 4397 3016 1032 3020 1036 3076"/>
+                        </Shape>
+                        <String CONTENT="the shoulder. Dentalium shells were found under the skull, and matting made of cat-tail"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l21" HPOS="1036" VPOS="3115" WIDTH="3378" HEIGHT="96" BASELINE="1036 3172 4414 3172" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 3172 1036 3211 4414 3211 4414 3172 4414 3115 1036 3115 1036 3172"/>
+                        </Shape>
+                        <String CONTENT="stalks sewed together, as shown in Fig. 131 c, Part IV, was taken from under the back and arms."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l22" HPOS="1032" VPOS="3211" WIDTH="3382" HEIGHT="99" BASELINE="1036 3276 4414 3267" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 3276 1036 3310 4410 3302 4414 3267 4401 3211 1032 3215 1036 3276"/>
+                        </Shape>
+                        <String CONTENT="A handle made of antler, for a root-digger, lay along the left upper arm, with its larger end at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l23" HPOS="1036" VPOS="3315" WIDTH="3378" HEIGHT="95" BASELINE="1036 3371 4414 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 3371 1036 3410 4414 3410 4414 3371 4414 3315 1036 3315 1036 3371"/>
+                        </Shape>
+                        <String CONTENT="the shoulder, where were also a little mass of red ochre, a beaver-tooth, beads made of sections"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l24" HPOS="1032" VPOS="3405" WIDTH="3382" HEIGHT="100" BASELINE="1036 3466 4414 3457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 3466 1036 3505 4410 3496 4414 3457 4401 3405 1032 3410 1036 3466"/>
+                        </Shape>
+                        <String CONTENT="of dentalium shells, a small arrow-point of glassy basalt with its point towards the head, and a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l25" HPOS="1036" VPOS="3505" WIDTH="3378" HEIGHT="91" BASELINE="1036 3566 4414 3566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 3566 1036 3596 4414 3596 4414 3566 4414 3509 1036 3505 1036 3566"/>
+                        </Shape>
+                        <String CONTENT="bone needle. Under the middle of the back was found a cylinder of copper, copper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l26" HPOS="1036" VPOS="3600" WIDTH="3378" HEIGHT="100" BASELINE="1036 3661 4414 3661" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 3661 1036 3700 4414 3700 4414 3661 4414 3605 1036 3600 1036 3661"/>
+                        </Shape>
+                        <String CONTENT="beads, and short cylindrical beads of sections of dentalium shells. A bone of a bear, and a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l27" HPOS="1027" VPOS="3691" WIDTH="3387" HEIGHT="100" BASELINE="1032 3752 4414 3761" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 3752 1027 3782 4406 3791 4414 3761 4410 3700 1032 3691 1032 3752"/>
+                        </Shape>
+                        <String CONTENT="stray radius of an adult human being, were found in the rocks above the pelvis of this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l28" HPOS="1036" VPOS="3800" WIDTH="356" HEIGHT="95" BASELINE="1036 3852 1392 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 3852 1036 3895 1392 3895 1392 3852 1392 3800 1036 3800 1036 3852"/>
+                        </Shape>
+                        <String CONTENT="skeleton."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l29" HPOS="867" VPOS="3925" WIDTH="3547" HEIGHT="117" BASELINE="871 4021 2133 3999 4414 4008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="867 3960 871 4021 871 4038 4410 4042 4414 4008 4410 3947 941 3925 936 3925 932 3925 884 3938 867 3960"/>
+                        </Shape>
+                        <String CONTENT="16/6985, 16/7019-16/7032. Grave 5. — The skeleton was that of a youth, and lay on the surface of the soil,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l30" HPOS="1032" VPOS="4042" WIDTH="3382" HEIGHT="96" BASELINE="1036 4108 4414 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 4108 1036 4138 4410 4129 4414 4099 4401 4042 1032 4047 1036 4108"/>
+                        </Shape>
+                        <String CONTENT="under eighteen inches of rock-slide material. The head was south, with face west. The left"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l31" HPOS="1036" VPOS="4142" WIDTH="3378" HEIGHT="96" BASELINE="1036 4199 4414 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 4199 1036 4238 4414 4233 4414 4199 4414 4142 1036 4142 1036 4199"/>
+                        </Shape>
+                        <String CONTENT="parietal and some bones of the body were stained with copper salts, and covered with woven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l32" HPOS="1036" VPOS="4242" WIDTH="3378" HEIGHT="95" BASELINE="1036 4298 4414 4298" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 4298 1036 4337 4414 4337 4414 4298 4414 4242 1036 4242 1036 4298"/>
+                        </Shape>
+                        <String CONTENT="fabric and deer-skin on which the hair still remained. South of the head was a bundle, prob-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l33" HPOS="1036" VPOS="4329" WIDTH="3383" HEIGHT="104" BASELINE="1040 4398 4419 4389" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 4398 1040 4433 4414 4424 4419 4389 4406 4329 1036 4337 1040 4398"/>
+                        </Shape>
+                        <String CONTENT="ably a pouch made of deer-skin from which the hair had not been removed. Four strands of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l34" HPOS="1036" VPOS="4428" WIDTH="3383" HEIGHT="96" BASELINE="1040 4485 4419 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 4485 1036 4515 4410 4524 4419 4493 4419 4433 1040 4428 1040 4485"/>
+                        </Shape>
+                        <String CONTENT="beads made of sections of dentalium shells strung upon a cord were around the neck. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l35" HPOS="1045" VPOS="4532" WIDTH="3374" HEIGHT="96" BASELINE="1045 4589 4419 4589" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 4589 1045 4628 4419 4628 4419 4589 4419 4532 1045 4532 1045 4589"/>
+                        </Shape>
+                        <String CONTENT="whole formed a necklace tied at the back. From the front a copper pendant was suspended."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l36" HPOS="1049" VPOS="4632" WIDTH="3370" HEIGHT="91" BASELINE="1049 4688 4419 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 4688 1049 4719 4414 4723 4419 4688 4419 4632 1049 4632 1049 4688"/>
+                        </Shape>
+                        <String CONTENT="A copper object of similar shape was found with a mass of material around the skull. Being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l37" HPOS="1036" VPOS="4719" WIDTH="3387" HEIGHT="99" BASELINE="1040 4775 4423 4784" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 4775 1036 4810 4414 4818 4423 4784 4423 4727 1040 4719 1040 4775"/>
+                        </Shape>
+                        <String CONTENT="suspended by a string which passed through a whole dentalium shell and a bead, it seems"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l38" HPOS="1036" VPOS="4823" WIDTH="3378" HEIGHT="95" BASELINE="1040 4883 4414 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 4883 1040 4918 4410 4909 4414 4875 4401 4823 1036 4827 1040 4883"/>
+                        </Shape>
+                        <String CONTENT="probable that the whole formed an ear-pendant. Another copper ornament, and dentalium"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l39" HPOS="1040" VPOS="4922" WIDTH="3379" HEIGHT="96" BASELINE="1040 4974 4419 4974" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 4974 1040 5018 4419 5018 4419 4974 4419 4922 1040 4922 1040 4974"/>
+                        </Shape>
+                        <String CONTENT="shells, probably the remains of the other ear-pendant, were found in the same mass. A piece"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l40" HPOS="1040" VPOS="5022" WIDTH="3379" HEIGHT="95" BASELINE="1040 5078 4419 5078" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 5078 1040 5113 4414 5117 4419 5078 4419 5022 1040 5022 1040 5078"/>
+                        </Shape>
+                        <String CONTENT="of rope or slow-match of shredded cedar-bark, to which was attached a skin of a small mammal,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l41" HPOS="1045" VPOS="5109" WIDTH="3374" HEIGHT="104" BASELINE="1045 5169 4419 5178" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 5169 1045 5213 4414 5208 4419 5178 4414 5117 1045 5109 1045 5169"/>
+                        </Shape>
+                        <String CONTENT="part of a bird-skin, a perforated bear-claw through which was part of a thong, and two copper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l42" HPOS="1045" VPOS="5217" WIDTH="3374" HEIGHT="95" BASELINE="1045 5273 4419 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 5273 1045 5312 4419 5299 4419 5273 4419 5217 1045 5217 1045 5273"/>
+                        </Shape>
+                        <String CONTENT="pendants, were found in this mass of material. A celt made of nephrite lay with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l43" HPOS="1040" VPOS="5299" WIDTH="3379" HEIGHT="104" BASELINE="1045 5360 4419 5373" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 5360 1040 5390 4410 5403 4419 5373 4414 5312 1045 5299 1045 5360"/>
+                        </Shape>
+                        <String CONTENT="its irregular blade east, flat side up, near the beads and skin. It may have been in the pouch."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l44" HPOS="1045" VPOS="5399" WIDTH="3374" HEIGHT="104" BASELINE="1049 5455 4419 5473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 5455 1045 5486 4410 5503 4419 5473 4419 5416 1049 5399 1049 5455"/>
+                        </Shape>
+                        <String CONTENT="The skull of a dog was found among the rocks covering the skeleton, and with it was a large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l45" HPOS="1040" VPOS="5499" WIDTH="2026" HEIGHT="117" BASELINE="1045 5555 3066 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 5555 1040 5585 1127 5611 1131 5611 1136 5616 3061 5616 3066 5572 3061 5512 1045 5499 1045 5555"/>
+                        </Shape>
+                        <String CONTENT="wedge made of antler. (See Figs. 349 b, 363, 365, 366.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l46" HPOS="880" VPOS="5655" WIDTH="3543" HEIGHT="91" BASELINE="884 5728 1821 5707 4423 5711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="880 5681 884 5728 884 5746 4419 5741 4423 5711 4414 5655 893 5655 880 5681"/>
+                        </Shape>
+                        <String CONTENT="16/7033-16/7035. Grave 6 contained only one bone, the fibula of an adult person. It rested on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l47" HPOS="1040" VPOS="5741" WIDTH="3379" HEIGHT="100" BASELINE="1045 5802 4419 5811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 5802 1040 5832 4410 5841 4419 5811 4414 5750 1045 5741 1045 5802"/>
+                        </Shape>
+                        <String CONTENT="the surface of the soil, covered by rock-slide material. Three chipped pieces of stone, a nat-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l48" HPOS="1040" VPOS="5841" WIDTH="3374" HEIGHT="100" BASELINE="1045 5902 4414 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 5902 1040 5932 4406 5941 4414 5910 4410 5850 1045 5841 1045 5902"/>
+                        </Shape>
+                        <String CONTENT="ural piece of chalcedony of cone shape, and five fantastically chipped points of glassy basalt,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l49" HPOS="1045" VPOS="5936" WIDTH="3369" HEIGHT="109" BASELINE="1049 5993 4414 6010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1049 5993 1045 6027 4406 6045 4414 6010 4410 5954 1049 5936 1049 5993"/>
+                        </Shape>
+                        <String CONTENT="were also in the grave. Among the stones above the grave was found a celt of green nephrite."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l50" HPOS="1045" VPOS="6049" WIDTH="728" HEIGHT="91" BASELINE="1045 6105 1773 6105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1045 6105 1045 6140 1773 6140 1773 6105 1773 6049 1045 6049 1045 6105"/>
+                        </Shape>
+                        <String CONTENT="(See Fig. 334, b-e.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-043_l51" HPOS="876" VPOS="6183" WIDTH="3551" HEIGHT="113" BASELINE="880 6266 1470 6248 4427 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="876 6201 880 6266 880 6296 4423 6279 4427 6240 4414 6183 876 6196 876 6201"/>
+                        </Shape>
+                        <String CONTENT="99/2608. Grave 7. — The skeleton rested on the surface of the soil, under eighteen inches of rock-slide"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

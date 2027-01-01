@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-125.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-125.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-125" HPOS="680" VPOS="1754" WIDTH="3562" HEIGHT="5118"><TextLine ID="mz_4-125_l1" HPOS="1763" VPOS="1754" WIDTH="1366" HEIGHT="152" BASELINE="1768 1850 3129 1858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3116 1780 2825 1754 2821 1754 2517 1780 2452 1754 2448 1754 2444 1754 2439 1754 2435 1754 2413 1776 2353 1754 2348 1754 2344 1754 1768 1772 1768 1850 1763 1884 1789 1902 1794 1902 1798 1902 1802 1902 2418 1884 2452 1906 2457 1906 2461 1906 2465 1906 3124 1884 3129 1858 3124 1789 3116 1780"/>
+                        </Shape>
+                        <String CONTENT="IX. — SIGN LANGUAGE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l2" HPOS="879" VPOS="1997" WIDTH="3355" HEIGHT="130" BASELINE="884 2097 4234 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4216 2040 4173 2036 4130 2036 4086 2032 4043 2032 4000 2027 3956 2023 3913 2023 3709 2023 3662 2006 3653 2006 3610 2001 3592 2019 3532 1997 3523 1997 3519 1997 3428 2019 3376 1997 3371 1997 3367 1997 3363 1997 3358 1997 3332 2019 3025 2001 3020 2001 3016 2001 3012 2001 2981 2023 2908 2001 2903 2001 2899 2001 2895 2001 2890 2001 2860 2027 2574 2027 2400 2001 2396 2001 2392 2001 2387 2001 2361 2023 2262 2001 2257 2001 2253 2001 2201 2023 2088 2001 2084 2001 2080 2001 2075 2001 2045 2023 1742 2006 1737 2006 1733 2006 1729 2006 1694 2032 1473 2032 927 2006 923 2006 918 2006 914 2006 879 2027 884 2097 884 2127 4229 2114 4234 2084 4225 2040 4216 2040"/>
+                        </Shape>
+                        <String CONTENT="Gesticulation was thought by the Thompson Indians to be indispensable to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l3" HPOS="680" VPOS="2123" WIDTH="3554" HEIGHT="130" BASELINE="684 2218 4234 2201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 2162 684 2218 684 2253 4229 2231 4234 2201 4225 2140 2587 2123 2582 2123 2448 2145 879 2132 875 2132 684 2153 680 2162"/>
+                        </Shape>
+                        <String CONTENT="good speaking or story-telling. Some people, while narrating an incident, accom-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l4" HPOS="684" VPOS="2244" WIDTH="3550" HEIGHT="135" BASELINE="689 2335 4234 2322" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2335 689 2379 4229 2348 4234 2322 4225 2262 1867 2244 1863 2244 1859 2244 1854 2244 1815 2266 853 2249 849 2249 684 2270 689 2335"/>
+                        </Shape>
+                        <String CONTENT="panied their words with descriptive signs. Many of these gestures were also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l5" HPOS="684" VPOS="2379" WIDTH="3545" HEIGHT="104" BASELINE="689 2448 4229 2435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2448 689 2483 4225 2470 4229 2435 4216 2379 684 2387 689 2448"/>
+                        </Shape>
+                        <String CONTENT="used as signs between persons a distance apart, or when it was inadvisable to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l6" HPOS="684" VPOS="2478" WIDTH="3550" HEIGHT="122" BASELINE="689 2569 4234 2561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2569 689 2600 4229 2591 4234 2561 4225 2500 2461 2478 2457 2478 2452 2478 2383 2500 884 2483 879 2483 684 2504 689 2569"/>
+                        </Shape>
+                        <String CONTENT="speak or make a noise for fear of disturbing or frightening game. Signs of this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l7" HPOS="684" VPOS="2617" WIDTH="3554" HEIGHT="104" BASELINE="684 2682 4238 2682" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2682 684 2721 4238 2721 4238 2682 4238 2621 684 2617 684 2682"/>
+                        </Shape>
+                        <String CONTENT="kind, therefore, were often made use of by hunters and warriors. Following are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l8" HPOS="684" VPOS="2738" WIDTH="798" HEIGHT="91" BASELINE="689 2803 1482 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2803 689 2829 1482 2821 1482 2795 1469 2738 684 2743 689 2803"/>
+                        </Shape>
+                        <String CONTENT="some of them: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l9" HPOS="897" VPOS="2825" WIDTH="3341" HEIGHT="130" BASELINE="901 2925 4238 2912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 2925 901 2955 4234 2942 4238 2912 4234 2851 4143 2825 4138 2825 4134 2825 4130 2825 4082 2847 3935 2825 3930 2825 3805 2847 3761 2825 3757 2825 3753 2825 3748 2825 3688 2847 3636 2825 3631 2825 3627 2825 3623 2825 3618 2825 3588 2851 3254 2851 3129 2825 3124 2825 3120 2825 3116 2825 3116 2829 3090 2851 2535 2829 2530 2829 2340 2851 2236 2829 2231 2829 2227 2829 2162 2851 2023 2829 2019 2829 2015 2829 1928 2855 1902 2834 1898 2834 1893 2834 1889 2834 1265 2855 1061 2834 1057 2834 897 2860 901 2925"/>
+                        </Shape>
+                        <String CONTENT="1. Bear. — Both fists held in front of breast, knuckles upward, the thumbs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l10" HPOS="689" VPOS="2951" WIDTH="3536" HEIGHT="130" BASELINE="693 3037 4225 3029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 3037 693 3081 4221 3081 4225 3029 4216 2972 2500 2951 2496 2951 2491 2951 2435 2972 879 2955 875 2955 689 2977 693 3037"/>
+                        </Shape>
+                        <String CONTENT="touching the bent forefingers; fists pushed forward alternately in circular motions,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l11" HPOS="693" VPOS="3094" WIDTH="1551" HEIGHT="99" BASELINE="693 3154 2244 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 3154 693 3193 2244 3193 2244 3154 2244 3098 693 3094 693 3154"/>
+                        </Shape>
+                        <String CONTENT="imitating the movements of a bear."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l12" HPOS="892" VPOS="3185" WIDTH="3346" HEIGHT="125" BASELINE="897 3276 4238 3267" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="897 3276 897 3310 4234 3302 4238 3267 4229 3211 4091 3185 4086 3185 4082 3185 4021 3206 3618 3185 3614 3185 3610 3185 3519 3206 3246 3185 3241 3185 3094 3206 3033 3185 3029 3185 3025 3185 2912 3206 2791 3185 2786 3185 2643 3206 2578 3185 2574 3185 2569 3185 2565 3185 2478 3211 2413 3189 2409 3189 2405 3189 2305 3211 2279 3189 2275 3189 2270 3189 2266 3189 2262 3189 2205 3211 1638 3189 1633 3189 1629 3189 1555 3211 1421 3189 1417 3189 1265 3211 1061 3189 1057 3189 892 3215 897 3276"/>
+                        </Shape>
+                        <String CONTENT="2. Deer. — Hands held up on both sides of head, at height of ears; palms"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l13" HPOS="689" VPOS="3336" WIDTH="667" HEIGHT="95" BASELINE="689 3397 1356 3397" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 3397 689 3431 1356 3431 1356 3397 1356 3336 689 3336 689 3397"/>
+                        </Shape>
+                        <String CONTENT="forward, open."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l14" HPOS="901" VPOS="3414" WIDTH="3333" HEIGHT="143" BASELINE="905 3527 2140 3505 4234 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 3527 905 3557 4229 3535 4234 3509 4229 3440 3969 3414 3965 3414 3761 3440 3614 3418 3610 3418 3605 3418 3545 3440 3137 3418 3133 3418 3129 3418 3038 3440 2860 3418 2856 3418 2851 3418 2760 3440 2669 3418 2665 3418 2660 3418 2656 3418 2613 3440 2218 3423 2214 3423 1967 3444 1915 3423 1911 3423 1906 3423 1703 3444 1594 3423 1590 3423 1586 3423 1542 3444 1369 3423 1365 3423 1178 3444 1066 3423 1061 3423 901 3449 905 3527"/>
+                        </Shape>
+                        <String CONTENT="3. Doe. — The first and second fingers of each hand held up above each ear."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l15" HPOS="897" VPOS="3535" WIDTH="3337" HEIGHT="135" BASELINE="901 3639 4234 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 3639 901 3670 4229 3657 4234 3622 4229 3553 4203 3535 4199 3535 4195 3535 4190 3535 4186 3535 4182 3535 4151 3561 3969 3561 3930 3535 3926 3535 3922 3535 3917 3535 3783 3557 3722 3535 3718 3535 3714 3535 3709 3535 3653 3557 3610 3535 3605 3535 3601 3535 3597 3535 3592 3535 3558 3557 3462 3540 3458 3540 3337 3561 3302 3540 3298 3540 3293 3540 3289 3540 3285 3540 3280 3540 3241 3566 2994 3566 2938 3540 2934 3540 2929 3540 2817 3561 2765 3540 2760 3540 2756 3540 2752 3540 2747 3540 2713 3561 2439 3544 2435 3544 2283 3566 2231 3544 2227 3544 2223 3544 2110 3566 2032 3544 2028 3544 2023 3544 2019 3544 1950 3566 1880 3544 1876 3544 1872 3544 1867 3544 1794 3566 1443 3548 1438 3548 1304 3570 1274 3548 1269 3548 1265 3548 1061 3548 1057 3548 897 3574 901 3639"/>
+                        </Shape>
+                        <String CONTENT="4. Bush. — Open hands placed against each other so that both thumbs and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l16" HPOS="697" VPOS="3661" WIDTH="1079" HEIGHT="126" BASELINE="697 3748 1776 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 3748 697 3787 1776 3787 1776 3748 1776 3683 1711 3661 1707 3661 1703 3661 1698 3661 1642 3687 1278 3687 1230 3661 1226 3661 1222 3661 1217 3661 1161 3683 1100 3661 1096 3661 1092 3661 697 3674 697 3748"/>
+                        </Shape>
+                        <String CONTENT="both little fingers touch."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l17" HPOS="901" VPOS="3769" WIDTH="3337" HEIGHT="143" BASELINE="905 3878 4238 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 3878 905 3912 3566 3912 3566 3908 4017 3886 4208 3904 4212 3904 4216 3904 4221 3904 4221 3899 4238 3882 4238 3856 4229 3795 4082 3769 4078 3769 3865 3791 3813 3769 3809 3769 3805 3769 3800 3769 3796 3769 3770 3791 3692 3769 3688 3769 3683 3769 3679 3769 3627 3791 3575 3769 3571 3769 3566 3769 3562 3769 3558 3769 3519 3795 3059 3774 3055 3774 3051 3774 3046 3774 3020 3795 2968 3774 2964 3774 2960 3774 2955 3774 2886 3800 2856 3778 2851 3778 2847 3778 2843 3778 2465 3800 2314 3778 2309 3778 2305 3778 2227 3804 1659 3782 1655 3782 1651 3782 1551 3808 1048 3787 1044 3787 901 3813 905 3878"/>
+                        </Shape>
+                        <String CONTENT="5. Very dense; dense bushes. — Fingers of both hands interlocked, so that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l18" HPOS="693" VPOS="3917" WIDTH="2869" HEIGHT="104" BASELINE="697 3986 3562 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 3986 697 4021 3558 4012 3562 3977 3549 3917 693 3921 697 3986"/>
+                        </Shape>
+                        <String CONTENT="finger-tips of one hand are between the fingers of the other hand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l19" HPOS="888" VPOS="4008" WIDTH="3346" HEIGHT="130" BASELINE="892 4108 4234 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="892 4108 892 4138 4229 4125 4234 4094 4229 4034 4151 4008 4147 4008 4143 4008 3826 4029 3705 4008 3701 4008 3571 4029 3506 4008 3501 4008 3497 4008 3493 4008 3488 4008 3462 4034 3259 4034 3185 4008 3181 4008 3176 4008 3172 4008 3107 4034 2851 4012 2847 4012 2730 4034 2673 4012 2669 4012 2665 4012 2660 4012 2600 4034 2565 4012 2561 4012 2556 4012 2552 4012 2452 4034 2392 4012 2387 4012 2383 4012 2049 4034 2015 4012 2010 4012 2006 4012 2002 4012 1997 4012 1937 4038 1915 4016 1911 4016 1906 4016 1902 4016 1269 4038 1070 4016 1066 4016 1061 4016 992 4038 940 4016 936 4016 931 4016 927 4016 923 4016 888 4034 892 4108"/>
+                        </Shape>
+                        <String CONTENT="6. Lake. — Hands held close together before breast, fingers describing a wide"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l20" HPOS="684" VPOS="4129" WIDTH="1491" HEIGHT="126" BASELINE="689 4229 2175 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 4229 689 4255 2171 4246 2175 4216 2162 4151 1924 4151 1880 4129 1876 4129 1872 4129 1724 4151 1668 4129 1664 4129 1659 4129 1655 4129 1651 4129 1620 4155 1265 4134 1261 4134 1256 4134 1200 4155 754 4138 749 4138 745 4138 684 4155 689 4229"/>
+                        </Shape>
+                        <String CONTENT="circle forward and back to breast."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l21" HPOS="901" VPOS="4242" WIDTH="3337" HEIGHT="152" BASELINE="905 4346 4238 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 4346 905 4381 1646 4372 1963 4394 1967 4394 1971 4394 2045 4368 2292 4389 2296 4389 2981 4368 3116 4389 3120 4389 3124 4389 3129 4389 3129 4385 3155 4363 3254 4385 3259 4385 3519 4363 3748 4385 3753 4385 3757 4385 3761 4385 3783 4363 3870 4385 3874 4385 3878 4385 3883 4385 3974 4363 4190 4385 4195 4385 4199 4385 4203 4385 4238 4359 4238 4333 4229 4272 4091 4242 4086 4242 4082 4242 4078 4242 4030 4272 3896 4272 3857 4242 3852 4242 3848 4242 3844 4242 3839 4242 3783 4272 3601 4272 3553 4242 3549 4242 3545 4242 3540 4242 3536 4242 3532 4242 3493 4268 3441 4242 3436 4242 3220 4242 3215 4242 3211 4242 3116 4277 2981 4277 2947 4246 2942 4246 2938 4246 2934 4246 2929 4246 2821 4272 2691 4246 2686 4246 2682 4246 2595 4272 2509 4246 2504 4246 2500 4246 2496 4246 2491 4246 2461 4272 2392 4246 2387 4246 2383 4246 2236 4268 2179 4246 2175 4246 2171 4246 2166 4246 2110 4277 1911 4277 1846 4251 1841 4251 1837 4251 1438 4277 1074 4251 1070 4251 1066 4251 1061 4251 1031 4281 901 4281 905 4346"/>
+                        </Shape>
+                        <String CONTENT="7. Old man. — Forefinger of right hand held up, slightly bent, the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l22" HPOS="693" VPOS="4372" WIDTH="1755" HEIGHT="126" BASELINE="697 4467 2448 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 4467 697 4498 2444 4485 2448 4454 2439 4389 1274 4372 1269 4372 1265 4372 1261 4372 1235 4394 723 4376 719 4376 715 4376 710 4376 693 4385 697 4467"/>
+                        </Shape>
+                        <String CONTENT="fingers closed, indicating the bent back."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l23" HPOS="897" VPOS="4506" WIDTH="3341" HEIGHT="104" BASELINE="897 4576 4238 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="897 4576 897 4610 4238 4610 4238 4576 4234 4506 897 4506 897 4576"/>
+                        </Shape>
+                        <String CONTENT="8. Rider. — First and second fingers of right hand straddling the first and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l24" HPOS="693" VPOS="4597" WIDTH="3545" HEIGHT="139" BASELINE="697 4697 4238 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 4697 697 4736 4234 4736 4238 4684 4234 4623 4160 4597 4156 4597 4151 4597 4147 4597 4143 4597 4112 4619 3961 4597 3956 4597 3952 4597 3948 4597 3917 4623 3527 4623 3493 4597 3488 4597 3484 4597 3276 4597 3272 4597 3116 4619 3072 4597 3068 4597 3064 4597 3059 4597 3055 4597 3029 4619 3003 4602 2999 4602 2994 4602 2990 4602 2465 4623 2413 4602 2409 4602 2405 4602 2400 4602 2331 4623 2218 4602 2214 4602 2210 4602 2136 4623 2032 4602 2028 4602 2023 4602 2019 4602 1984 4623 1932 4602 1928 4602 1924 4602 1798 4628 1768 4606 1763 4606 1759 4606 1755 4606 1486 4628 1339 4606 1334 4606 1330 4606 1326 4606 1295 4628 1105 4606 1100 4606 1096 4606 1040 4628 983 4606 979 4606 975 4606 970 4606 966 4606 936 4632 693 4632 697 4697"/>
+                        </Shape>
+                        <String CONTENT="second of the left, which is held with thumb and third and little fingers closed;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l25" HPOS="697" VPOS="4749" WIDTH="3437" HEIGHT="104" BASELINE="697 4814 4134 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 4814 697 4853 4130 4853 4134 4814 4130 4749 697 4749 697 4814"/>
+                        </Shape>
+                        <String CONTENT="first and second extended horizontally, parallel to breast, touching each other."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l26" HPOS="897" VPOS="4836" WIDTH="1820" HEIGHT="156" BASELINE="901 4944 2717 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 4944 901 4970 1235 4992 1239 4992 1243 4992 1352 4966 1668 4987 1672 4987 1932 4961 2058 4983 2062 4983 2301 4957 2387 4979 2392 4979 2396 4979 2713 4961 2717 4927 2708 4866 2543 4840 2539 4840 2309 4862 2270 4836 2266 4836 2262 4836 2257 4836 2253 4836 2249 4836 2249 4840 2244 4840 2223 4866 2002 4840 1997 4840 1993 4840 1928 4866 1802 4840 1798 4840 1794 4840 1729 4870 1438 4844 1434 4844 1430 4844 1425 4844 1425 4849 1399 4870 1061 4849 1057 4849 1053 4849 1048 4849 1048 4853 1022 4879 897 4879 901 4944"/>
+                        </Shape>
+                        <String CONTENT="9. Trap. — Both palms clapped together."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l27" HPOS="901" VPOS="4953" WIDTH="3337" HEIGHT="134" BASELINE="905 5052 4238 5039" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 5052 905 5087 4234 5074 4238 5039 4229 4974 3241 4953 3237 4953 3233 4953 3228 4953 3198 4974 3159 4953 3155 4953 3150 4953 3146 4953 3142 4953 3111 4979 2509 4957 2504 4957 2236 4979 2153 4957 2149 4957 2145 4957 2140 4957 2067 4979 2019 4957 2015 4957 2010 4957 2006 4957 2002 4957 1967 4979 1833 4961 1828 4961 1824 4961 1820 4961 1789 4987 1347 4987 1113 4961 1109 4961 901 4987 905 5052"/>
+                        </Shape>
+                        <String CONTENT="10. Spoon or cup. — All the fingers of the right hand slightly bent and placed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l28" HPOS="697" VPOS="5083" WIDTH="3537" HEIGHT="130" BASELINE="702 5169 4234 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 5169 702 5204 4225 5213 4234 5161 4225 5100 754 5083 749 5083 745 5083 697 5100 702 5169"/>
+                        </Shape>
+                        <String CONTENT="close together, back of hand down, palm forming a slight hollow, thumb resting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l29" HPOS="697" VPOS="5204" WIDTH="793" HEIGHT="113" BASELINE="702 5286 1490 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 5286 702 5317 1490 5312 1490 5278 1482 5221 715 5204 710 5204 706 5204 702 5204 702 5208 697 5208 702 5286"/>
+                        </Shape>
+                        <String CONTENT="in centre of palm."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l30" HPOS="897" VPOS="5308" WIDTH="3337" HEIGHT="130" BASELINE="901 5408 4234 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 5408 901 5438 4229 5434 4234 5395 4225 5334 3631 5308 3627 5308 3462 5330 3328 5308 3324 5308 3319 5308 3315 5308 3280 5330 3016 5312 3012 5312 3007 5312 2921 5334 2860 5312 2856 5312 2851 5312 2847 5312 2799 5334 2747 5312 2743 5312 2739 5312 2617 5334 2561 5312 2556 5312 2552 5312 2548 5312 2504 5334 2331 5312 2327 5312 2322 5312 2236 5334 2127 5312 2123 5312 2002 5338 1950 5317 1945 5317 1941 5317 1464 5338 1438 5317 1434 5317 1430 5317 1109 5317 1105 5317 897 5343 901 5408"/>
+                        </Shape>
+                        <String CONTENT="11. Drinking. — Drawing the right hand, in the position of No. 10, up"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l31" HPOS="693" VPOS="5434" WIDTH="871" HEIGHT="121" BASELINE="697 5525 1564 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5525 697 5555 1564 5546 1564 5516 1555 5451 1109 5434 1105 5434 1100 5434 1096 5434 1066 5460 693 5460 697 5525"/>
+                        </Shape>
+                        <String CONTENT="towards the mouth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l32" HPOS="905" VPOS="5542" WIDTH="3333" HEIGHT="134" BASELINE="910 5646 4238 5629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="910 5646 910 5676 4234 5663 4238 5629 4225 5559 4047 5564 4008 5542 4004 5542 4000 5542 3995 5542 3991 5542 3948 5564 3896 5542 3891 5542 3887 5542 3883 5542 3878 5542 3852 5568 3592 5568 3536 5542 3532 5542 3527 5542 3523 5542 3519 5542 3497 5564 3441 5542 3436 5542 3432 5542 3038 5568 2955 5546 2951 5546 2947 5546 2942 5546 2851 5568 2782 5546 2778 5546 2773 5546 2769 5546 2678 5568 2604 5546 2600 5546 2595 5546 2591 5546 2509 5572 2249 5551 2244 5551 2240 5551 2175 5572 1945 5551 1941 5551 1937 5551 1867 5572 1763 5551 1759 5551 1330 5577 1109 5555 1105 5555 905 5581 910 5646"/>
+                        </Shape>
+                        <String CONTENT="12. Noon. — Right hand closed excepting forefinger, which is extended and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l33" HPOS="697" VPOS="5694" WIDTH="1066" HEIGHT="99" BASELINE="697 5759 1763 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5759 697 5793 1763 5793 1763 5759 1763 5694 697 5694 697 5759"/>
+                        </Shape>
+                        <String CONTENT="held up in front of face."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l34" HPOS="905" VPOS="5780" WIDTH="3333" HEIGHT="130" BASELINE="910 5880 4238 5871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="910 5880 910 5910 4234 5902 4238 5871 4234 5806 4186 5780 4182 5780 4177 5780 4173 5780 4117 5802 3571 5780 3566 5780 3562 5780 3558 5780 3527 5802 3488 5780 3484 5780 3480 5780 3475 5780 3432 5802 3376 5780 3371 5780 3367 5780 2947 5802 2864 5780 2860 5780 2856 5780 2752 5802 2695 5780 2691 5780 2686 5780 2682 5780 2639 5802 2595 5780 2591 5780 2587 5780 2582 5780 2578 5780 2548 5806 1586 5785 1581 5785 1391 5806 1347 5785 1343 5785 1339 5785 1213 5806 1122 5785 1118 5785 1113 5785 905 5811 910 5880"/>
+                        </Shape>
+                        <String CONTENT="13. Sunrise. — Right hand half opened, forefinger extended slightly upward,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l35" HPOS="693" VPOS="5906" WIDTH="1803" HEIGHT="126" BASELINE="697 5997 2496 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5997 697 6032 2491 6027 2496 5988 2487 5928 1633 5906 1629 5906 1625 5906 1581 5928 810 5910 806 5910 693 5932 697 5997"/>
+                        </Shape>
+                        <String CONTENT="palm towards body, then moved upward."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l36" HPOS="901" VPOS="6014" WIDTH="3341" HEIGHT="135" BASELINE="905 6118 4242 6101" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 6118 905 6149 4238 6136 4242 6101 4234 6036 3796 6014 3792 6014 3480 6036 3428 6014 3423 6014 3419 6014 3298 6040 2834 6019 2830 6019 2825 6019 2769 6040 2457 6023 2452 6023 2322 6045 2262 6023 2257 6023 2253 6023 2249 6023 2201 6045 2136 6023 2132 6023 2127 6023 1854 6045 1759 6023 1755 6023 1750 6023 1746 6023 1742 6023 1703 6045 1118 6027 1113 6027 901 6053 905 6118"/>
+                        </Shape>
+                        <String CONTENT="14. Sunset. — Forefinger pointing downward in front of breast and moved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l37" HPOS="697" VPOS="6157" WIDTH="503" HEIGHT="104" BASELINE="702 6222 1200 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 6222 697 6253 1191 6261 1200 6231 1200 6166 702 6157 702 6222"/>
+                        </Shape>
+                        <String CONTENT="downward."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l38" HPOS="914" VPOS="6248" WIDTH="3328" HEIGHT="143" BASELINE="918 6352 4242 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="918 6352 918 6383 4195 6391 4199 6391 4203 6391 4208 6391 4242 6365 4242 6335 4234 6274 3631 6248 3627 6248 3623 6248 3536 6270 3488 6248 3484 6248 3480 6248 3475 6248 3402 6274 3185 6253 3181 6253 2968 6274 2916 6253 2912 6253 2908 6253 2747 6274 2678 6253 2673 6253 2669 6253 2665 6253 2621 6274 2587 6253 2582 6253 2578 6253 2574 6253 2569 6253 2565 6253 2526 6279 1802 6257 1798 6257 1794 6257 1737 6283 1659 6261 1655 6261 1651 6261 1360 6283 1330 6261 1326 6261 1321 6261 1122 6261 1118 6261 914 6287 918 6352"/>
+                        </Shape>
+                        <String CONTENT="15. Buck sighted. — Both hands placed close above the head, with the fingers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l39" HPOS="702" VPOS="6404" WIDTH="3146" HEIGHT="96" BASELINE="702 6465 3848 6465" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 6465 702 6500 3848 6500 3848 6465 3848 6404 702 6404 702 6465"/>
+                        </Shape>
+                        <String CONTENT="spread out, and moved two or three times up and down above the head."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l40" HPOS="914" VPOS="6491" WIDTH="3324" HEIGHT="134" BASELINE="918 6586 4238 6569" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="918 6586 918 6625 4234 6612 4238 6569 4229 6500 3341 6491 3337 6491 3220 6513 3172 6491 3168 6491 3163 6491 3064 6513 3020 6491 3016 6491 3012 6491 3007 6491 2960 6517 2660 6517 2613 6491 2608 6491 2604 6491 2600 6491 2535 6517 2266 6495 2262 6495 2257 6495 2175 6517 1841 6495 1837 6495 1629 6521 1594 6500 1590 6500 1586 6500 1135 6500 1131 6500 1126 6500 1061 6521 1005 6500 1001 6500 996 6500 992 6500 914 6526 918 6586"/>
+                        </Shape>
+                        <String CONTENT="16. Buck trotting. — Both hands closed except the forefinger, and one hand"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l41" HPOS="697" VPOS="6617" WIDTH="1599" HEIGHT="125" BASELINE="702 6707 2296 6694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 6707 702 6742 2292 6733 2296 6694 2288 6634 1230 6617 1226 6617 697 6643 702 6707"/>
+                        </Shape>
+                        <String CONTENT="moved rapidly in front of the other."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-125_l42" HPOS="2353" VPOS="6733" WIDTH="255" HEIGHT="139" BASELINE="2357 6820 2608 6811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2357 6820 2357 6850 2569 6872 2574 6872 2578 6872 2582 6872 2608 6846 2608 6811 2595 6733 2353 6738 2357 6820"/>
+                        </Shape>
+                        <String CONTENT="[283]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

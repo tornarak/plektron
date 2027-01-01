@@ -1,0 +1,197 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "78"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "children of the young man had also entered into the salmon-trap. He put"
+    },
+    "3": {
+      "text": "some leaves on the ground, placed red and white cedar-bark over them, and"
+    },
+    "4": {
+      "text": "covered them with eagle-down, and he told his mother to place the Salmon"
+    },
+    "5": {
+      "text": "upon these.¹ As soon as he had given these instructions, the Salmon began"
+    },
+    "6": {
+      "text": "to come up the river. They crossed the weir and entered the traps. They"
+    },
+    "7": {
+      "text": "went up the river as far as Stūˊîx˙, and the people dried the Salmon",
+      "native": "Stūˊîx˙",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | î = i+U+0302 | ˙ = U+02D9",
+      "as_printed": {
+        "Stūˊîx˙": "heavy curled comma ʼ after ū (round head, curved tail); 2-041 prints the same mark"
+      },
+      "second": {
+        "46": {
+          "read": "Stūˊîx˙,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "Stūˊîx˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "according to his instructions. They threw the bones into the water, and the"
+    },
+    "9": {
+      "text": "Salmon returned to life, and went back to their own country, leaving their"
+    },
+    "10": {
+      "text": "meat behind. The Cohoes Salmon had the slowest canoe, and therefore he"
+    },
+    "11": {
+      "text": "was the last to reach the villages. He gave many presents to the Indians."
+    },
+    "12": {
+      "text": "He gave them many-colored leaves, and thus caused the leaves of the trees"
+    },
+    "13": {
+      "text": "to change color in the autumn."
+    },
+    "14": {
+      "text": "Now all the Salmon had returned. The Salmon-berry Bird and her"
+    },
+    "15": {
+      "text": "children had returned with them. Then the young man made up his mind"
+    },
+    "16": {
+      "text": "to build a small hut, from which he intended to catch eagles. He used a"
+    },
+    "17": {
+      "text": "long pole, to which a noose was attached. The eagles were baited by means"
+    },
+    "18": {
+      "text": "of Salmon. He spread a mat in his little house, and when he had caught"
+    },
+    "19": {
+      "text": "an eagle he pulled out its down. He accumulated a vast amount of down."
+    },
+    "20": {
+      "text": "Then he went back to his house and asked his younger brother to accom-"
+    },
+    "21": {
+      "text": "pany him. When they came to the hut which he had used for catching"
+    },
+    "22": {
+      "text": "eagles, he gave the boy a small staff. Then he said to him, “Do not be"
+    },
+    "23": {
+      "text": "sorry when I leave you. I am going to visit the Sun. I am not going to"
+    },
+    "24": {
+      "text": "stay away a long time. I staid long in the country of the Salmon, but I"
+    },
+    "25": {
+      "text": "shall not stay long in heaven. I am going to lie down on this mat. Cover"
+    },
+    "26": {
+      "text": "me with this down, and then begin to beat time with your staff. You will"
+    },
+    "27": {
+      "text": "see a large feather flying upward, then stop.” The boy obeyed, and every",
+      "broken": "everything"
+    },
+    "28": {
+      "text": "thing happened as he had said. The boy saw the feather flying in wide"
+    },
+    "29": {
+      "text": "circles. When it reached a great height, it began to soar in large circles,"
+    },
+    "30": {
+      "text": "and finally disappeared in the sky. Then the boy cried, and went back to"
+    },
+    "31": {
+      "text": "his mother."
+    },
+    "32": {
+      "text": "The young man who had ascended to heaven found there a large house."
+    },
+    "33": {
+      "text": "It was the House of Myths. There he resumed his human shape, and"
+    },
+    "34": {
+      "text": "peeped in at the door. Inside he saw a number of people who were turning"
+    },
+    "35": {
+      "text": "their faces toward the wall. They were sitting on a low platform in the"
+    },
+    "36": {
+      "text": "rear of the house. In the right-hand corner of the house he saw a large"
+    },
+    "37": {
+      "text": "fire, and women sitting around it. He leaned forward and looked into the"
+    },
+    "38": {
+      "text": "¹ This custom prevails up to this day. When the first salmon are caught, a stick wound with red cedar-bark"
+    },
+    "39": {
+      "text": "is stuck into the ground at the bank of a river. (A specimen of this stick is in the Museum, Cat. No. 16/1530.) A",
+      "second": {
+        "94": {
+          "read": "16/1530.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "line is attached to it, and the salmon, after they have been caught, are strung on this line, which lies in the water."
+    },
+    "41": {
+      "text": "Then the Indians spread leaves of skunk cabbage on the ground, which are covered with a large coarse mat made of"
+    },
+    "42": {
+      "text": "cedar-bark. On this mat red and white cedar-bark is placed as a pillow for the salmon. The people say “hâqulôˊi”",
+      "native": "hâqulôˊi",
+      "resolved": "â = a+U+0302 | ô = o+U+0302 | ˊ = U+02CA",
+      "doubt": {
+        "hâqulôˊi": "mark after ô may be stress ˊ (thin stroke) rather than curled ʼ"
+      },
+      "second": {
+        "95": {
+          "read": "say “hâqulôˊi”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "(meaning unknown, said to be an archaic expression). Then they take small strips of cedar-bark and offer them to the"
+    },
+    "44": {
+      "text": "salmon, saying, “Ēpʼax ōʟtʼaiˊx˙ qāmxamēlauˊ” (“Take this, salmon;” qāmxamēlauˊ is an archaic name for the salmon).",
+      "native": "Ēpʼax ōʟtʼaiˊx˙ qāmxamēlauˊ qāmxamēlauˊ",
+      "resolved": "Ē = E+U+0304 | ʼ = U+02BC | ō = o+U+0304 | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ā = a+U+0304 | ē = e+U+0304",
+      "meaning": {
+        "qāmxamēlauˊ": "archaic name for the salmon"
+      },
+      "second": {
+        "26": {
+          "read": "“Ēpʼax ōʟtʼaiˊx˙ qāmxamēlauˊ”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "60": {
+          "read": "salmon;” qāmxamēlau",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "45": {
+      "text": "Next they strew eagle-down over the salmon, which is placed with its head on the cedar-bark. All the salmon that"
+    },
+    "46": {
+      "text": "have been caught are laid side by side on the cedar-bark. Then they are carried up to the house and roasted."
+    }
+  }
+}

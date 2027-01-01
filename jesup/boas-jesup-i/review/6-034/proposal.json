@@ -1,0 +1,161 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "430 SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+   "resolved": "Æ = U+00C6",
+   "as_printed": {
+    "ARCHÆOLOGY": "the scan prints the Æ ligature; pairs image confirms ARCHÆOLOGY"
+   }
+  },
+  "1": {
+   "text": "Art. — The graphic and plastic arts of the early people of this region are"
+  },
+  "2": {
+   "text": "illustrated by engravings and carvings in bone and stone, antler, and on dentalium"
+  },
+  "3": {
+   "text": "shells. Many of the objects found in the graves are colored by red ochre."
+  },
+  "4": {
+   "text": "The engravings closely resemble the painted designs of the present Indians,"
+  },
+  "5": {
+   "text": "who are able to interpret them by analogy with their own designs.¹ The digging-"
+  },
+  "6": {
+   "text": "stick handles made of antler are ornamented by incised lines.² Long lines with"
+  },
+  "7": {
+   "text": "short marks at right angles to them are often found. Sometimes the short marks"
+  },
+  "8": {
+   "text": "are wide and deep at the base, and taper to a point, forming minute triangular"
+  },
+  "9": {
+   "text": "pyramids resting on the long line. These markings probably represent the mani-"
+  },
+  "10": {
+   "text": "tous of the owners of the objects. There are numerous pieces of bone and antler"
+  },
+  "11": {
+   "text": "with incised cross-lines and notches on the sides."
+  },
+  "12": {
+   "text": "Awls are frequently marked with notches along the"
+  },
+  "13": {
+   "text": "sides. The engravings on the pipe mentioned above"
+  },
+  "14": {
+   "text": "(Fig. 374, bˊ) also consist of lines.",
+   "resolved": "ˊ = U+02CA",
+   "doubt": {
+    "bˊ": "mark could be ˊ (straight acute/prime) rather than ʼ"
+   },
+   "second": {
+    "32": {
+     "read": "bˊ)",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "33": {
+     "read": "bˊ)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "In two specimens of the penis-bone of the bear,"
+  },
+  "16": {
+   "text": "which had been decorated by incised lines and"
+  },
+  "17": {
+   "text": "notches, there is an eye, similar to the eyes in the"
+  },
+  "18": {
+   "text": "bone needles, cut longitudinally from both sides"
+  },
+  "19": {
+   "text": "through the lower portion of the bone (Fig. 375, a, b)."
+  },
+  "20": {
+   "text": "Fig. 375 c shows a piece of antler of conoid"
+  },
+  "21": {
+   "text": "shape, with the tip cut squarely across. It is colored"
+  },
+  "22": {
+   "text": "by red ochre found with it, and is slightly worn."
+  },
+  "23": {
+   "text": "From base to tip extend three rows of incised lines,"
+  },
+  "24": {
+   "text": "each like an inverted letter V, placed one over the"
+  },
+  "25": {
+   "text": "other at a distance of about one-eighth of an inch."
+  },
+  "26": {
+   "text": "According to information secured from the Indians"
+  },
+  "27": {
+   "text": "by Mr. Teit, these may represent wood-worm"
+  },
+  "28": {
+   "text": "borings."
+  },
+  "29": {
+   "text": "The bone object shown in Fig. 376 has the form"
+  },
+  "30": {
+   "text": "of an ellipse with broken ends, and bent to a cres-"
+  },
+  "31": {
+   "text": "cent shape. The edges are rounded and smooth."
+  },
+  "32": {
+   "text": "In the middle of its outer surface, extending length-"
+  },
+  "33": {
+   "text": "wise of the specimen, is an incised design similar"
+  },
+  "34": {
+   "text": "to a ladder. Seven cross-lines show, some having"
+  },
+  "35": {
+   "text": "been broken away with the ends of the specimen,"
+  },
+  "36": {
+   "text": "which are lacking. A specimen similar in shape"
+  },
+  "37": {
+   "text": "has been found in a shell-heap at North Saanich."
+  },
+  "38": {
+   "text": "Fig. 377 represents a delicate bone sap-scraper with a perforation at the top"
+  },
+  "39": {
+   "text": "for suspension. It is decorated by drilled pits artistically arranged. There are"
+  },
+  "40": {
+   "text": "also a few notches along one edge."
+  },
+  "41": {
+   "text": "The dagger described on p. 423 is ornamented with circles, circular pits, and"
+  },
+  "42": {
+   "text": "incised lines. Most of the lines extend over the edge of the dagger to the other"
+  },
+  "43": {
+   "text": "¹ See Part III, p. 156; Part IV, p. 378."
+  },
+  "44": {
+   "text": "² See Part III, Fig. 21."
+  }
+ }
+}

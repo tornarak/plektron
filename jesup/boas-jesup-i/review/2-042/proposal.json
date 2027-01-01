@@ -1,0 +1,315 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "62"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "them to leave the country, and to seek a new home. Kunkunᴇˊm went to",
+      "native": "Kunkunᴇˊm",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "as_typed": "them to leave the country, and to seek a new home. {Kunkune_'m} went to",
+      "second": {
+        "82": {
+          "read": "Kunkunᴇˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Sātsq, where he built a house near a lake. There he caught beavers and",
+      "native": "Sātsq",
+      "resolved": "ā = a+U+0304",
+      "second": {
+        "4": {
+          "read": "Sātsq,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "other animals; but he desired to find people, and descended towards the"
+    },
+    "5": {
+      "text": "sea. When he reached the fiord, he met an eagle with human face, whose"
+    },
+    "6": {
+      "text": "name was Qoaˊsta. He asked him, “How long have you been here?” And",
+      "native": "Qoaˊsta",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "19": {
+          "read": "Qoaˊsta.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "he replied, “I have been here a long time. I am older than you.” He"
+    },
+    "8": {
+      "text": "proceeded down Deans Inlet. He met a bird named Aʟmᴇnāˊm, and he",
+      "native": "Aʟmᴇnāˊm",
+      "resolved": "ʟ = U+029F | ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "82": {
+          "read": "Aʟmᴇnāˊm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "asked, “How long have you been here?” He also replied, “I have been"
+    },
+    "10": {
+      "text": "here a long time, I am older than you.” His people, the Sūtsʟᴇˊmx˙, were",
+      "native": "Sūtsʟᴇˊmx˙",
+      "resolved": "ū = u+U+0304 | ʟ = U+029F | ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "85": {
+          "read": "Sūtsʟᴇˊmx˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "the saw-bill ducks. Kunkunᴇˊm asked the bird for a canoe, that he might",
+      "native": "Kunkunᴇˊm",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "as_typed": "the saw-bill ducks. {Kunkune_'m} asked the bird for a canoe, that he might",
+      "second": {
+        "34": {
+          "read": "Kunkunᴇˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "proceed down the fiord. Then the bird made a canoe for him, burning out"
+    },
+    "13": {
+      "text": "a cedar-tree. He gave him a double-bladed paddle. Finally he reached"
+    },
+    "14": {
+      "text": "Nusēˊêx, on the south side of Bella Coola River, near its mouth. Here he",
+      "native": "Nusēˊêx",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ê = e+U+0302",
+      "second": {
+        "6": {
+          "read": "Nusēˊêx,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "built a house. Then a woman named Aʟᴇxmaˊna came down to this place.",
+      "native": "Aʟᴇxmaˊna",
+      "resolved": "ʟ = U+029F | ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "57": {
+          "read": "Aʟᴇxmaˊna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Her blanket was set with small coppers, which made a noise whenever she"
+    },
+    "17": {
+      "text": "moved. She told him to place a copper in front of his house. He met"
+    },
+    "18": {
+      "text": "two women named Xēmlaix˙ʼaˊna and Xēˊmtsiwa in Stsk˙ēˊiʟ. He called all",
+      "native": "Xēmlaix˙ʼaˊna Xēˊmtsiwa Stsk˙ēˊiʟ",
+      "resolved": "ē = e+U+0304 | ˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "two women named Xēmlaix˙ʼaˊna and Xēˊmtsiwa in {Stsk*e='il_}. He called all",
+      "second": {
+        "31": {
+          "read": "Xēmlaix˙ʼaˊna",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "54": {
+          "read": "Xēˊmtsiwa",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "in Stsk˙ēˊiʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "these women his sisters. Kunkunᴇˊm’s brother and sister settled in Sātsq.",
+      "native": "Kunkunᴇˊm’s Sātsq",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ā = a+U+0304",
+      "as_typed": "these women his sisters. {Kunkune_'m}’s brother and sister settled in Sātsq.",
+      "second": {
+        "42": {
+          "read": "Kunkunᴇˊm’s",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "Sātsq.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "TRADITION OF SENXL.",
+      "native": "SENXL",
+      "as_printed": {
+        "SENXL": "heading in small capitals, no diacritics"
+      },
+      "second": {
+        "81": {
+          "read": "of Sᴇnxʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Yuyōˊlkumai and Qoaˊx were sent down by the Sun to the top of the",
+      "native": "Yuyōˊlkumai Qoaˊx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Yuyōˊlkumai": "stress stroke ˊ after ō, not curled ʼ"
+      },
+      "second": {
+        "8": {
+          "read": "Yuyōˊlkumai",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "28": {
+          "read": "Qoaˊx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "mountain Sqtsʟ. The Sun said to Yuyōˊlkumai, “You shall give to the",
+      "native": "Sqtsʟ Yuyōˊlkumai",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA",
+      "as_typed": "mountain {Sqtsl_}. The Sun said to Yuyōˊlkumai, “You shall give to the",
+      "second": {
+        "56": {
+          "read": "Yuyōˊlkumai,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "tribes their languages, and you shall live in Sᴇnxʟ.” When Yuyōˊlkumai",
+      "native": "Sᴇnxʟ Yuyōˊlkumai",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Sᴇnxʟ": "small-capital ᴇ, n, x, small-capital ʟ; final letter is ʟ not lowercase l"
+      },
+      "second": {
+        "69": {
+          "read": "in Sᴇnxʟ.”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "in Sᴇnxʟ.”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Yuyōˊlkumai",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "came down with his sister, Nusk˙îˊmnaʟ, the Sun gave him the names",
+      "native": "Nusk˙îˊmnaʟ",
+      "resolved": "˙ = U+02D9 | î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "50": {
+          "read": "Nusk˙îˊmnaʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Anuxēˊmlaix˙ and Sᴇnxalōˊoʟla.¹ Qoaˊx was very sad, and was sitting quite",
+      "native": "Anuxēˊmlaix˙ Sᴇnxalōˊoʟla Qoaˊx",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F",
+      "note": "round speck between S and ᴇ in Sᴇnxalōˊoʟla",
+      "class": "artifact",
+      "second": {
+        "8": {
+          "read": "Anuxēˊmlaix˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "37": {
+          "read": "Sᴇnxalōˊoʟla.¹ Qoaˊx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "still on the top of the mountain Sqtsʟ. He did not like the earth, and",
+      "native": "Sqtsʟ",
+      "resolved": "ʟ = U+029F",
+      "as_typed": "still on the top of the mountain {Sqtsl_}. He did not like the earth, and"
+    },
+    "27": {
+      "text": "wished to return to the sky. He had lost his fire-drill. Then he assumed"
+    },
+    "28": {
+      "text": "the shape of a deer, and ran up the mountain, and while there he found the"
+    },
+    "29": {
+      "text": "fire-drill and took it back. At that time there were no trees on the ground,"
+    },
+    "30": {
+      "text": "only small herbs. Yuyōˊlkumai took leaves and made a small hut just large",
+      "native": "Yuyōˊlkumai",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "32": {
+          "read": "Yuyōˊlkumai",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "enough to sit in. He lay down to sleep. Very early the next morning he"
+    },
+    "32": {
+      "text": "arose and looked outside. Then he saw a large salmon-weir in front of his"
+    },
+    "33": {
+      "text": "hut. The Sun said to Yuyōˊlkumai, “Lie down on the top beam of the",
+      "native": "Yuyōˊlkumai",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA"
+    },
+    "34": {
+      "text": "salmon-weir, and look into the water. I am going to place a stick in the"
+    },
+    "35": {
+      "text": "water as long as a cubit. I shall put on it four abelone shells. If you"
+    },
+    "36": {
+      "text": "should not find it in the water to-morrow morning, you may conclude that"
+    },
+    "37": {
+      "text": "there are no people like yourself in the world.” He did not see the stick"
+    },
+    "38": {
+      "text": "on the following morning, and concluded that there were no people living"
+    },
+    "39": {
+      "text": "higher up the river."
+    },
+    "40": {
+      "text": "¹ Another time I understood that these were three men and one woman."
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "I. — INTRODUCTION, HISTORICAL AND GEOGRAPHICAL."
+    },
+    "1": {
+      "text": "NAME OF THE TRIBE. — The Indians to be described in the following pages"
+    },
+    "2": {
+      "text": "were called “Couteau” or “Knife” Indians by the employees of the Hudson Bay"
+    },
+    "3": {
+      "text": "Company; but at the present day this name has been entirely superseded by that"
+    },
+    "4": {
+      "text": "of “Thompson” Indians, taken from the name of the river in the neighborhood"
+    },
+    "5": {
+      "text": "of which they have their homes. They call their entire tribe Nʟak˙aˊpamux.",
+      "native": "Nʟak˙aˊpamux",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "91": {
+          "read": "Nʟak˙aˊpamux.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "They are also so designated by all the neighboring tribes of the interior, although"
+    },
+    "7": {
+      "text": "they are sometimes called Lükatimüˊx and Saˊlic by the Okanagon, and Nkoˊata-",
+      "native": "Lükatimüˊx Saˊlic Nkoˊata-",
+      "resolved": "ü = u+U+0308 | ˊ = U+02CA",
+      "as_printed": {
+        "Saˊlic": "a without macron"
+      },
+      "second": {
+        "57": {
+          "read": "Saˊlic",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "40": {
+          "read": "Lükatimüˊx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "Nkoˊata-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "mux by the Shuswap. The Lillooet occasionally call them Cêˊqtamux, which",
+      "native": "mux Cêˊqtamux",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA",
+      "second": {
+        "4": {
+          "read": "ɪmux by",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "Cêˊqtamux,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "name is derived from that of Thompson River. In all these words the ending"
+    },
+    "10": {
+      "text": "“-mux” means “people.” The Indians of the Fraser Delta, whose territory ad-",
+      "native": "-mux",
+      "meaning": {
+        "-mux": "people"
+      },
+      "second": {
+        "4": {
+          "read": "“-mux”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "joins theirs on the southwest, call them Sᴇmāˊmila (said to mean “inland people,”",
+      "native": "Sᴇmāˊmila",
+      "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Sᴇmāˊmila": "inland people, inland hunters, or people up the river"
+      },
+      "second": {
+        "56": {
+          "read": "Sᴇmāˊmila",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "“inland hunters,” or “people up the river”). Their language belongs to the"
+    },
+    "13": {
+      "text": "Salishan stock."
+    },
+    "14": {
+      "text": "HABITAT. — Their habitat is the southern interior of British Columbia,"
+    },
+    "15": {
+      "text": "mostly east of the Coast Range, but it extends far into the heart of that"
+    },
+    "16": {
+      "text": "range (see opposite map). It is about a hundred miles in length, by ninety in"
+    },
+    "17": {
+      "text": "breadth. Through this territory flow three rivers, — Fraser River; its principal"
+    },
+    "18": {
+      "text": "tributary, Thompson River; and a smaller tributary of the latter, Nicola River."
+    },
+    "19": {
+      "text": "In the valleys of these rivers, or in close proximity thereto, are found the princi-"
+    },
+    "20": {
+      "text": "pal villages of the tribe, while the country on either side is their hunting-ground."
+    },
+    "21": {
+      "text": "Their neighbors to the north and east are the Shuswap, to whom they are"
+    },
+    "22": {
+      "text": "nearest akin. To the northwest of their territory live the Lillooet, to the south"
+    },
+    "23": {
+      "text": "and east the Okanagon, while at the mouth of the cañon of Fraser River they",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "68": {
+          "read": "cañon",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "border on the Coast Salish. In former times a small tribe of Athapascan affinity"
+    },
+    "25": {
+      "text": "inhabited the upper portion of Nicola Valley. They have become merged in the"
+    },
+    "26": {
+      "text": "Thompson Indians."
+    },
+    "27": {
+      "text": "The tribes with whom they are familiar, and their names, will be found on"
+    },
+    "28": {
+      "text": "the map. The Upper Thompson Indians had no knowledge of any Coast tribes"
+    },
+    "29": {
+      "text": "except those of Lower Fraser River. Some of the tribal names, such as"
+    },
+    "30": {
+      "text": "Smîlêˊqamux (“the people of Similkameen”), signify the location which the",
+      "native": "Smîlêˊqamux",
+      "resolved": "î = i+U+0302 | ê = e+U+0302 | ˊ = U+02CA",
+      "meaning": {
+        "Smîlêˊqamux": "the people of Similkameen"
+      },
+      "second": {
+        "8": {
+          "read": "Smîlêˊqamux",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "people inhabit, regardless of their tribal affiliations. A number of more distant"
+    },
+    "32": {
+      "text": "tribes, the location of which is not given on our map, were known to them by"
+    },
+    "33": {
+      "text": "name. These were most of the Salish tribes of Montana, Idaho, and the in-"
+    },
+    "34": {
+      "text": "terior of Washington; the Sahaptin; the Kootenay; and the most northern"
+    },
+    "35": {
+      "text": "Shoshone tribes, who were called “tail people” because they wore attached to"
+    },
+    "36": {
+      "text": "their head-dresses a long string of feathers reaching down to the feet. A tribe"
+    },
+    "37": {
+      "text": "to the southeast called Stiltx˙, ten days’ journey from Spences Bridge, neither",
+      "second": {
+        "35": {
+          "read": "Stiltx˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "resolved": "˙ = U+02D9"
+    },
+    "38": {
+      "text": "Salish nor Sahaptin, came sometimes to trade fish near the mouth of Nicola"
+    },
+    "39": {
+      "text": "River. The Crees were also known by name. Before the advent of the whites"
+    },
+    "40": {
+      "text": "no other tribes were known. The Hudson Bay Company’s employees are called"
+    },
+    "41": {
+      "text": "[167]"
+    }
+  }
+}

@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-010.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-010.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-010" HPOS="1010" VPOS="398" WIDTH="3569" HEIGHT="5283"><TextLine ID="mz_6-010_l2" HPOS="1014" VPOS="398" WIDTH="282" HEIGHT="135" BASELINE="1019 480 1296 489" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 398 1019 420 1019 480 1014 520 1019 524 1023 524 1023 528 1027 528 1032 528 1036 533 1170 533 1170 528 1292 498 1296 489 1292 433 1149 398 1144 398"/>
+                        </Shape>
+                        <String CONTENT="406"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l1" HPOS="1370" VPOS="411" WIDTH="2819" HEIGHT="113" BASELINE="1374 489 4189 476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4145 416 4102 416 4059 416 4015 416 3972 416 3929 416 3885 416 3842 416 3798 416 3755 416 3712 416 3668 416 3625 416 3582 416 3564 411 1370 420 1374 489 1374 524 4184 511 4189 476 4176 411 4145 411 4145 416"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l3" HPOS="1014" VPOS="628" WIDTH="3548" HEIGHT="139" BASELINE="1019 736 4562 719" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4527 654 4484 650 4440 650 4397 645 4393 645 4388 650 4380 645 4354 645 4319 641 4310 650 4258 637 4223 637 4202 632 4171 650 4137 632 4106 628 4076 650 3573 632 3569 632 3564 632 3560 632 3530 654 3157 632 3152 632 2983 654 2918 632 2914 632 2909 632 2671 658 2185 637 2181 637 2177 637 2172 637 2142 663 1882 663 1808 641 1804 641 1799 641 1591 663 1530 641 1526 641 1522 641 1517 641 1478 663 1435 641 1431 641 1058 641 1053 641 1049 641 1045 641 1014 658 1019 736 1019 767 4557 758 4562 719 4553 654 4527 654"/>
+                        </Shape>
+                        <String CONTENT="(Qwîltcaˊna). There are three main talus slopes between this knoll and the lake,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l4" HPOS="1014" VPOS="749" WIDTH="3552" HEIGHT="130" BASELINE="1019 849 4566 836" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 849 1019 879 4562 866 4566 836 4540 771 4453 749 4449 749 4445 749 4401 771 3894 749 3890 749 3885 749 3881 749 3855 771 3768 749 3764 749 3759 749 3755 749 3677 771 3569 749 3564 749 3560 749 3556 749 3525 771 3308 754 3304 754 3300 754 3256 775 3165 754 3161 754 3157 754 3152 754 3105 775 2831 754 2827 754 2823 754 2732 775 2558 754 2554 754 2550 754 2493 775 2437 754 2432 754 2428 754 2424 754 2419 754 2389 780 1014 780 1019 849"/>
+                        </Shape>
+                        <String CONTENT="in all of which were graves marked by sticks and twigs. Charlie Tcilaxitca, who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l5" HPOS="1019" VPOS="870" WIDTH="3551" HEIGHT="126" BASELINE="1023 961 4570 953" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 961 1023 996 4566 987 4570 953 4562 892 2883 870 2879 870 2775 896 1019 896 1023 961"/>
+                        </Shape>
+                        <String CONTENT="is about sixty years of age and a brother of the chief of this reserve, related that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l6" HPOS="1019" VPOS="992" WIDTH="3551" HEIGHT="121" BASELINE="1023 1079 4570 1070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 1079 1023 1113 4566 1105 4570 1070 4562 1009 1105 992 1101 992 1097 992 1019 1013 1023 1079"/>
+                        </Shape>
+                        <String CONTENT="when he first saw the place, it resembled a patch of small dead trees, so numerous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l7" HPOS="1019" VPOS="1105" WIDTH="3556" HEIGHT="125" BASELINE="1023 1196 4575 1183" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 1196 1023 1230 4570 1217 4575 1183 4549 1122 3404 1105 3400 1105 3395 1105 3391 1105 3360 1126 1288 1113 1283 1113 1019 1135 1023 1196"/>
+                        </Shape>
+                        <String CONTENT="were the twigs marking graves on the slope. The rocks were piled up over the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l8" HPOS="1014" VPOS="1222" WIDTH="3552" HEIGHT="134" BASELINE="1019 1317 4566 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 1317 1019 1356 4562 1330 4566 1300 4544 1235 2827 1222 2823 1222 2818 1222 2814 1222 2775 1243 1379 1230 1374 1230 1014 1252 1019 1317"/>
+                        </Shape>
+                        <String CONTENT="graves, but the piles were so low that they were difficult to find, except when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l9" HPOS="1019" VPOS="1330" WIDTH="1721" HEIGHT="152" BASELINE="1023 1417 2740 1425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 1417 1019 1447 1127 1477 1131 1477 1136 1477 1370 1456 1392 1473 1392 1477 1396 1477 1400 1477 1405 1477 1509 1456 1717 1477 1721 1477 1726 1477 1778 1456 1795 1473 1795 1477 1799 1477 1804 1477 1808 1477 2463 1460 2545 1482 2550 1482 2554 1482 2558 1482 2615 1460 2680 1482 2684 1482 2688 1482 2693 1482 2736 1456 2740 1425 2740 1360 2693 1334 2688 1334 2684 1334 2680 1334 2675 1334 2563 1360 2406 1334 2402 1334 2398 1334 2393 1334 2372 1356 2350 1339 2350 1334 2346 1334 2341 1334 2098 1334 2094 1334 2090 1334 2085 1334 2085 1339 2059 1365 1968 1365 1886 1330 1882 1330 1877 1330 1873 1330 1786 1356 1656 1330 1652 1330 1526 1356 1413 1334 1409 1334 1023 1352 1023 1417"/>
+                        </Shape>
+                        <String CONTENT="marked by twigs (Plate XXV, Fig. 2)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l10" HPOS="1205" VPOS="1456" WIDTH="3370" HEIGHT="121" BASELINE="1209 1542 4575 1534" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1542 1209 1577 4575 1568 4575 1534 4566 1477 3625 1456 3621 1456 1205 1477 1209 1542"/>
+                        </Shape>
+                        <String CONTENT="Ululaˊmqēn, or Iron-Head, a man about seventy years of age, who was born at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l11" HPOS="1010" VPOS="1564" WIDTH="3556" HEIGHT="134" BASELINE="1014 1664 4566 1646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1014 1664 1014 1698 4562 1685 4566 1646 4540 1586 3846 1564 3842 1564 3838 1564 3751 1586 3703 1564 3699 1564 3694 1564 3690 1564 3686 1564 3642 1594 3031 1594 2909 1568 2905 1568 2636 1594 2580 1573 2576 1573 2571 1573 2298 1594 2072 1573 2068 1573 2064 1573 2059 1573 2033 1594 1964 1573 1960 1573 1955 1573 1465 1599 1066 1577 1062 1577 1058 1577 1010 1594 1014 1664"/>
+                        </Shape>
+                        <String CONTENT="the lower end of Nicola Lake, and lived on this reserve, gave the following history"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l12" HPOS="1014" VPOS="1694" WIDTH="3556" HEIGHT="117" BASELINE="1019 1780 4570 1767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 1780 1019 1811 4566 1798 4570 1767 4562 1711 2203 1694 2198 1694 2033 1715 1088 1698 1084 1698 1079 1698 1014 1720 1019 1780"/>
+                        </Shape>
+                        <String CONTENT="of these graves. One spring, when his father was a young man, and before he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l13" HPOS="1019" VPOS="1819" WIDTH="3551" HEIGHT="113" BASELINE="1023 1897 4570 1884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 1897 1023 1932 4566 1919 4570 1884 4557 1819 1019 1824 1023 1897"/>
+                        </Shape>
+                        <String CONTENT="himself was born, about fifty Nicola Athapascans were living in an underground"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l14" HPOS="1014" VPOS="1945" WIDTH="3552" HEIGHT="100" BASELINE="1019 2010 4566 2001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2010 1019 2045 4562 2045 4566 2001 4544 1945 1014 1945 1019 2010"/>
+                        </Shape>
+                        <String CONTENT="house where the church is now.¹ From there on to the flat close to the lake,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l15" HPOS="1014" VPOS="2032" WIDTH="3556" HEIGHT="134" BASELINE="1019 2132 4570 2114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2132 1019 2166 4566 2149 4570 2114 4562 2058 3681 2032 3677 2032 3673 2032 3668 2032 3629 2058 3556 2036 3551 2036 3547 2036 3543 2036 3495 2058 3343 2036 3339 2036 3334 2036 3330 2036 3300 2062 3061 2062 2896 2036 2892 2036 2654 2062 2307 2040 2302 2040 2155 2062 2111 2040 2107 2040 2103 2040 2098 2040 2033 2062 1014 2062 1019 2132"/>
+                        </Shape>
+                        <String CONTENT="between it and the rock-slides, a party of about a hundred Thompson Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l16" HPOS="1019" VPOS="2162" WIDTH="3551" HEIGHT="121" BASELINE="1023 2249 4570 2231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 2249 1023 2283 4566 2266 4570 2231 4562 2175 1908 2162 1903 2162 1019 2188 1023 2249"/>
+                        </Shape>
+                        <String CONTENT="were camping in lodges among the bushes which skirt the shore, and give the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l17" HPOS="1019" VPOS="2270" WIDTH="3551" HEIGHT="139" BASELINE="1023 2366 4570 2353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 2366 1023 2409 4566 2383 4570 2353 4562 2292 3400 2270 3395 2270 3391 2270 3386 2270 3360 2292 2233 2275 2229 2275 2081 2296 1079 2279 1075 2279 1071 2279 1019 2296 1023 2366"/>
+                        </Shape>
+                        <String CONTENT="place its name. A few of them had come from near Spences Bridge, and many"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l18" HPOS="1014" VPOS="2387" WIDTH="3556" HEIGHT="117" BASELINE="1019 2478 4570 2470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2478 1019 2504 4566 2500 4570 2470 4566 2413 4497 2387 4492 2387 4488 2387 4484 2387 4427 2409 4380 2387 4375 2387 4371 2387 4232 2409 4007 2387 4002 2387 3599 2409 3521 2387 3517 2387 3512 2387 3230 2409 3152 2387 3148 2387 3144 2387 3139 2387 3048 2409 2966 2387 2961 2387 2957 2387 2792 2413 2762 2392 2758 2392 2753 2392 2749 2392 2576 2413 2506 2392 2502 2392 2497 2392 2493 2392 2428 2413 2385 2392 2380 2392 2376 2392 2207 2413 2133 2392 2129 2392 2125 2392 2120 2392 2042 2413 1908 2392 1903 2392 1899 2392 1895 2392 1860 2418 1617 2418 1318 2392 1314 2392 1162 2413 1049 2392 1045 2392 1040 2392 1036 2392 1014 2405 1019 2478"/>
+                        </Shape>
+                        <String CONTENT="from Lytton, to fish in Nicola Lake. In the evening one of the Nicola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l19" HPOS="1019" VPOS="2509" WIDTH="3547" HEIGHT="121" BASELINE="1023 2595 4566 2587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 2595 1023 2630 4562 2621 4566 2587 4544 2522 1062 2509 1058 2509 1053 2509 1049 2509 1019 2522 1023 2595"/>
+                        </Shape>
+                        <String CONTENT="Athapascans noticed some people without horses walking along the hillsides on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l20" HPOS="1014" VPOS="2626" WIDTH="3561" HEIGHT="117" BASELINE="1019 2712 4575 2704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2712 1019 2743 4570 2734 4575 2704 4566 2643 1058 2626 1053 2626 1049 2626 1045 2626 1014 2639 1019 2712"/>
+                        </Shape>
+                        <String CONTENT="the northern border of the lake. He reported what he had seen, but the people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l21" HPOS="1014" VPOS="2747" WIDTH="3561" HEIGHT="117" BASELINE="1019 2829 4575 2816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2829 1019 2864 4570 2851 4575 2816 4566 2751 1053 2747 1049 2747 1045 2747 1040 2747 1014 2760 1019 2829"/>
+                        </Shape>
+                        <String CONTENT="thought they were only hunters or some persons out for a stroll. All went well"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l22" HPOS="1014" VPOS="2851" WIDTH="3561" HEIGHT="130" BASELINE="1019 2946 4575 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 2946 1019 2981 4570 2968 4575 2933 4566 2873 3408 2851 3404 2851 3400 2851 3395 2851 3365 2873 2276 2855 2272 2855 2268 2855 2194 2877 1179 2860 1175 2860 1014 2881 1019 2946"/>
+                        </Shape>
+                        <String CONTENT="until some time after dark, when they heard a cry like that of an owl from the hill-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l23" HPOS="1014" VPOS="2977" WIDTH="3561" HEIGHT="117" BASELINE="1019 3063 4575 3055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 3063 1019 3094 4570 3085 4575 3055 4566 2994 1071 2977 1066 2977 1062 2977 1014 2994 1019 3063"/>
+                        </Shape>
+                        <String CONTENT="side to the eastward. Then a coyote-cry answered, and so on, along the hillside"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l24" HPOS="1019" VPOS="3094" WIDTH="3556" HEIGHT="121" BASELINE="1023 3180 4575 3172" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 3180 1023 3215 4570 3206 4575 3172 4549 3111 2935 3094 2931 3094 2784 3115 1383 3098 1379 3098 1019 3120 1023 3180"/>
+                        </Shape>
+                        <String CONTENT="surrounding the camp on the eastward, until the cries of two owls, one fox, two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l25" HPOS="1019" VPOS="3224" WIDTH="3551" HEIGHT="108" BASELINE="1023 3289 4570 3297" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 3289 1019 3315 4562 3332 4570 3297 4566 3232 1023 3224 1023 3289"/>
+                        </Shape>
+                        <String CONTENT="coyotes, and a bald-headed eagle, had been heard. The fires were burning"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l26" HPOS="1019" VPOS="3336" WIDTH="3551" HEIGHT="108" BASELINE="1023 3414 4570 3405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 3414 1023 3444 4566 3436 4570 3405 4557 3336 1019 3340 1023 3414"/>
+                        </Shape>
+                        <String CONTENT="brightly in the dark night, and the people were all eating. When they noticed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l27" HPOS="1019" VPOS="3457" WIDTH="3556" HEIGHT="122" BASELINE="1023 3518 4575 3527" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 3518 1019 3548 2857 3579 2862 3579 4570 3557 4575 3527 4553 3462 1023 3457 1023 3518"/>
+                        </Shape>
+                        <String CONTENT="these cries, they grew suspicious, especially when later they heard the note of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l28" HPOS="1019" VPOS="3583" WIDTH="3560" HEIGHT="95" BASELINE="1019 3644 4579 3644" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4575 3644 4549 3583 1019 3583 1019 3644 1019 3678 4579 3678 4579 3644 4579 3583 4575 3583 4575 3644"/>
+                        </Shape>
+                        <String CONTENT="robin nearer the camp than that bird would naturally come. A boy was sent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l29" HPOS="1014" VPOS="3678" WIDTH="3561" HEIGHT="113" BASELINE="1019 3761 4575 3752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 3761 1019 3791 4570 3782 4575 3752 4566 3696 1153 3678 1149 3678 1014 3700 1019 3761"/>
+                        </Shape>
+                        <String CONTENT="out to see who uttered the cr?e objected; but the people made him go, never"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l30" HPOS="1019" VPOS="3787" WIDTH="3556" HEIGHT="125" BASELINE="1023 3878 4575 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 3878 1023 3912 4570 3904 4575 3869 4549 3804 2814 3787 2810 3787 2658 3808 1071 3791 1066 3791 1062 3791 1019 3808 1023 3878"/>
+                        </Shape>
+                        <String CONTENT="thinking it might be an enemy’s cry. Being afraid, the boy stuck a lighted piece"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l31" HPOS="1023" VPOS="3930" WIDTH="3552" HEIGHT="99" BASELINE="1023 3990 4575 3990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 3990 1023 4029 4575 4029 4575 3990 4553 3930 1023 3930 1023 3990"/>
+                        </Shape>
+                        <String CONTENT="of pitch-wood in his head-dress. When he had gone a little distance, a Shuswap"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l32" HPOS="1023" VPOS="4021" WIDTH="3543" HEIGHT="139" BASELINE="1027 4103 4566 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 4103 1023 4129 1075 4155 1079 4155 1084 4155 2489 4138 2823 4160 2827 4160 4562 4138 4566 4112 4549 4047 4449 4025 4445 4025 2797 4042 2749 4021 2745 4021 2740 4021 1027 4038 1027 4103"/>
+                        </Shape>
+                        <String CONTENT="warrior, one of a party from near Kamloops, who had probably made the noise,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l33" HPOS="1014" VPOS="4147" WIDTH="3561" HEIGHT="130" BASELINE="1019 4229 4575 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1019 4229 1019 4277 4570 4251 4575 4216 4562 4147 1014 4160 1019 4229"/>
+                        </Shape>
+                        <String CONTENT="jumped up and struck him on the head, killing him. Immediately, while most of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l34" HPOS="1019" VPOS="4259" WIDTH="3556" HEIGHT="117" BASELINE="1023 4346 4575 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 4346 1023 4376 4570 4368 4575 4337 4549 4272 1062 4259 1058 4259 1053 4259 1049 4259 1019 4272 1023 4346"/>
+                        </Shape>
+                        <String CONTENT="the people were still eating, not having had time to learn of this murder, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l35" HPOS="1023" VPOS="4372" WIDTH="3552" HEIGHT="121" BASELINE="1027 4459 4575 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 4459 1027 4493 4570 4485 4575 4450 4553 4389 2896 4372 2892 4372 2758 4394 1301 4376 1296 4376 1023 4398 1027 4459"/>
+                        </Shape>
+                        <String CONTENT="war-cries of the entire attacking party were heard. The enemy consisted of about"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l36" HPOS="1023" VPOS="4515" WIDTH="3552" HEIGHT="95" BASELINE="1023 4576 4575 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 4576 1023 4610 4575 4610 4575 4576 4553 4515 1023 4515 1023 4576"/>
+                        </Shape>
+                        <String CONTENT="two hundred young warriors. They killed the whole fishing-party except a few"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l37" HPOS="1019" VPOS="4610" WIDTH="3560" HEIGHT="130" BASELINE="1023 4701 4579 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 4701 1023 4740 4575 4719 4579 4688 4570 4628 2337 4610 2333 4610 2190 4632 1756 4615 1752 4615 1019 4636 1023 4701"/>
+                        </Shape>
+                        <String CONTENT="young women, whom they made their slaves. Two Thompsons, one man and one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l38" HPOS="1027" VPOS="4749" WIDTH="3548" HEIGHT="100" BASELINE="1027 4810 4575 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 4810 1027 4849 4575 4849 4575 4810 4553 4749 1027 4749 1027 4810"/>
+                        </Shape>
+                        <String CONTENT="woman, escaped by swimming across the lake. All the people in the underground"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l39" HPOS="1027" VPOS="4853" WIDTH="3548" HEIGHT="113" BASELINE="1027 4927 4575 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 4927 1027 4953 4570 4966 4575 4927 4553 4862 1027 4853 1027 4927"/>
+                        </Shape>
+                        <String CONTENT="house were killed. The narrator did not know of any noted Indians being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l40" HPOS="1027" VPOS="4983" WIDTH="3548" HEIGHT="108" BASELINE="1027 5044 4575 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 5044 1027 5091 4575 5074 4575 5044 4553 4983 1027 4983 1027 5044"/>
+                        </Shape>
+                        <String CONTENT="present among the victims. The Shuswap left most of the property of the slain"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l41" HPOS="1027" VPOS="5087" WIDTH="3366" HEIGHT="108" BASELINE="1027 5156 4393 5156" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 5156 1027 5195 4388 5195 4393 5156 4388 5096 1027 5087 1027 5156"/>
+                        </Shape>
+                        <String CONTENT="behind, in their haste to return before an avenging party could be organized."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l42" HPOS="1227" VPOS="5187" WIDTH="3348" HEIGHT="125" BASELINE="1227 5273 4575 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4553 5208 4384 5187 4380 5187 4375 5187 4284 5213 4063 5213 4024 5187 4020 5187 4015 5187 4011 5187 4007 5187 4002 5187 3972 5213 3577 5213 3439 5187 3434 5187 3430 5187 3352 5208 3304 5187 3300 5187 3295 5187 3291 5187 3230 5208 3100 5187 3096 5187 2988 5208 2944 5187 2940 5187 2935 5187 2931 5187 2927 5187 2896 5208 2849 5187 2844 5187 2840 5187 2836 5187 2766 5208 2576 5187 2571 5187 2419 5208 2298 5187 2294 5187 2177 5208 2051 5187 2046 5187 2042 5187 1964 5208 1860 5187 1856 5187 1717 5208 1660 5187 1656 5187 1652 5187 1543 5208 1491 5187 1487 5187 1483 5187 1357 5208 1270 5187 1266 5187 1261 5187 1257 5187 1253 5187 1227 5204 1227 5273 1227 5312 4575 5312 4575 5273 4566 5273 4553 5208"/>
+                        </Shape>
+                        <String CONTENT="Shortly after this, Nkwalaˊ, a chief of the Nicola Athapascans, but partly of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l43" HPOS="1019" VPOS="5304" WIDTH="3556" HEIGHT="121" BASELINE="1023 5390 4575 5382" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 5390 1023 5425 4575 5416 4575 5382 4549 5321 2814 5304 2810 5304 2805 5304 2762 5325 1053 5308 1049 5308 1045 5308 1040 5308 1019 5321 1023 5390"/>
+                        </Shape>
+                        <String CONTENT="Okanagon blood, arrived with a party of friends from his home on the eastern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l44" HPOS="1019" VPOS="5416" WIDTH="3551" HEIGHT="130" BASELINE="1023 5512 4570 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1023 5512 1023 5546 4570 5546 4570 5503 4562 5442 4410 5416 4406 5416 4401 5416 4397 5416 4367 5438 4150 5416 4145 5416 4141 5416 4098 5438 4050 5416 4046 5416 4041 5416 3890 5438 3846 5416 3842 5416 3838 5416 3833 5416 3785 5438 3742 5416 3738 5416 3733 5416 3629 5438 3434 5416 3430 5416 3426 5416 3421 5416 3391 5442 2944 5442 2797 5416 2792 5416 2788 5416 2727 5442 1314 5421 1309 5421 1205 5442 1079 5421 1075 5421 1071 5421 1019 5442 1023 5512"/>
+                        </Shape>
+                        <String CONTENT="side of Douglas Lake. He was one of the greatest chiefs of the whole region,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-010_l45" HPOS="1383" VPOS="5581" WIDTH="2823" HEIGHT="100" BASELINE="1383 5633 4206 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 5633 1383 5681 4206 5681 4206 5633 4206 5581 1383 5581 1383 5633"/>
+                        </Shape>
+                        <String CONTENT="¹ Remains of underground houses were found where he said, and were probably known to him."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

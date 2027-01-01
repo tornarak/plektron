@@ -1,0 +1,312 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "86"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "would happen. He told his boy to beat time on a board, and at once the"
+    },
+    "3": {
+      "text": "eagle-down began to ascend to the sky like smoke. He jumped into the"
+    },
+    "4": {
+      "text": "down and was wafted upward. The people noticed a strong wind blowing"
+    },
+    "5": {
+      "text": "upward, and the young man had disappeared."
+    },
+    "6": {
+      "text": "THE SNĒNĒˊÎQ.¹",
+      "native": "SNĒNĒˊÎQ",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | Î = I+U+0302 | E = U+0045 | I = U+0049",
+      "second": {
+        "64": {
+          "read": "Snēnēˊîq.¹",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Once upon a time the people of Qʼōˊmqūtîs found that the bodies from",
+      "native": "Qʼōˊmqūtîs",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ū = u+U+0304 | î = i+U+0302",
+      "second": {
+        "53": {
+          "read": "Qʼōˊmqūtîs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "their burial-ground were being carried away. They accused one another of"
+    },
+    "9": {
+      "text": "robbing the graves. In one of their disputes a man by the name of Kxuaˊnaʟ",
+      "native": "Kxuaˊnaʟ",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "94": {
+          "read": "Kxuaˊnaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "arose and said, “I do not think that any human being is robbing our grave-"
+    },
+    "11": {
+      "text": "yards. Our ancestors told us that the Snēnēˊîq (Plate VII, Fig. 7) carries",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "57": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "away the bodies. I will pretend to be dead, and you shall bury me. Then"
+    },
+    "13": {
+      "text": "I shall discover who is carrying away the bodies.” His sister begged him not"
+    },
+    "14": {
+      "text": "to do so, but he persisted. Then the tribe agreed to it. They placed him in"
+    },
+    "15": {
+      "text": "a box, and carried him to the graveyard. Then his sister and all the women"
+    },
+    "16": {
+      "text": "began to wail, as is customary, “Ananaiˊ qamatsaiˊ!” (“Ananaiˊ, my dear!”)",
+      "native": "Ananaiˊ qamatsaiˊ",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Ananaiˊ": "my dear"
+      },
+      "second": {
+        "64": {
+          "read": "“Ananaiˊ qamatsaiˊ!” (“Ananaiˊ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "In the evening one of Kxuaˊnaʟ’s friends hid near the grave. After a while",
+      "native": "",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "36": {
+          "read": "Kxuaˊnaʟ’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "he saw a large black being approaching the grave. It was the Snēnēˊîq, who",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "88": {
+          "read": "Snēnēˊîq,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "broke the box, took out the man, threw him into the basket that he carried"
+    },
+    "20": {
+      "text": "on his shoulders, and started to go up the river. Then Kxuaˊnaʟ’s friend",
+      "native": "",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "83": {
+          "read": "Kxuaˊnaʟ’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "shouted, “Hold on to the branches of the trees! We will try to rescue"
+    },
+    "22": {
+      "text": "you.” Then he ran back to the village and aroused the people. They took"
+    },
+    "23": {
+      "text": "up their torches, and started in search of the tracks of the Snēnēˊîq.",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "93": {
+          "read": "Snēnēˊîq.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Kxuaˊnaʟ watched his opportunity, and when he saw the branch of a",
+      "native": "Kxuaˊnaʟ",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "6": {
+          "read": "Kxuaˊnaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "tree overhanging the trail, he held on to it; but the Snēnēˊîq pulled with all",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "74": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "his strength, thus compelling Kxuaˊnaʟ to let go his hold. Then the Snēnēˊîq",
+      "native": "Kxuaˊnaʟ Snēnēˊîq",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F | ē = e+U+0304 | î = i+U+0302",
+      "second": {
+        "44": {
+          "read": "Kxuaˊnaʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "fell down forward, his basket tumbled over his head, and the man dropped"
+    },
+    "28": {
+      "text": "to the ground. Then the Snēnēˊîq broke wind and the man began to smile.",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "39": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "The Snēnēˊîq observed that he was moving, and said, “Is this a dead",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "11": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "salmon?” (qamxamilauˊ nuquawaxaˊ; he called the man a salmon.) The",
+      "native": "qamxamilauˊ nuquawaxaˊ",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "31": {
+          "read": "(qamxamilauˊ nuquawaxaˊ;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "Snēnēˊîq put his hand on the man’s chest, in order to feel if the latter were",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "5": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "breathing. Then Kxuaˊnaʟ kept perfectly quiet, and as soon as the Snēnēˊîq",
+      "native": "Kxuaˊnaʟ Snēnēˊîq",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F | ē = e+U+0304 | î = i+U+0302",
+      "second": {
+        "27": {
+          "read": "Kxuaˊnaʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "felt re-assured that the man was dead, he threw him into his basket and"
+    },
+    "34": {
+      "text": "went off again."
+    },
+    "35": {
+      "text": "When the day dawned, the Snēnēˊîq arrived at his house. There he",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "45": {
+          "read": "Snēnēˊîq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "placed the man on the floor. Kxuaˊnaʟ blinked with his eyes, and saw the",
+      "native": "Kxuaˊnaʟ",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "46": {
+          "read": "Kxuaˊnaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "old Snēnēˊîq, his wife, and his two young ones, sitting round the fire. On",
+      "native": "Snēnēˊîq",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "11": {
+          "read": "Snēnēˊîq,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "the left-hand side of the door there was a harpoon. He resolved to try to"
+    },
+    "39": {
+      "text": "take this harpoon if he should succeed in making his escape. Then the"
+    },
+    "40": {
+      "text": "¹ I published another version of this legend in Verhandlungen der Berliner Gesellschaft für Anthropologie",
+      "resolved": "ü = u+U+0308",
+      "second": {
+        "85": {
+          "read": "für",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "Ethnologie und Urgeschichte, 1894, pp. 290, 291."
+    }
+  }
+}

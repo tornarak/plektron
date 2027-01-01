@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-059.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-059.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-059" HPOS="697" VPOS="1222" WIDTH="3563" HEIGHT="5273"><TextLine ID="mz_4-059_l2" HPOS="1144" VPOS="1230" WIDTH="2669" HEIGHT="104" BASELINE="1144 1300 3813 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1243 1144 1300 1144 1334 3813 1334 3813 1300 3813 1230 1161 1230 1144 1243"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l1" HPOS="4039" VPOS="1222" WIDTH="186" HEIGHT="117" BASELINE="4043 1300 4225 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4043 1300 4043 1317 4199 1339 4203 1339 4208 1339 4212 1339 4212 1334 4216 1334 4225 1321 4225 1291 4212 1222 4039 1230 4043 1300"/>
+                        </Shape>
+                        <String CONTENT="217"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l3" HPOS="697" VPOS="1456" WIDTH="3545" HEIGHT="117" BASELINE="702 1542 4242 1529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="914 1460 871 1464 827 1469 784 1473 741 1482 697 1486 702 1542 702 1573 4238 1564 4242 1529 4234 1469 949 1456 914 1460"/>
+                        </Shape>
+                        <String CONTENT="the sides. They wore either broad head-bands or caps. Fig. 188 shows a head-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l4" HPOS="702" VPOS="1590" WIDTH="3532" HEIGHT="104" BASELINE="706 1664 4234 1651" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 1664 706 1694 4229 1685 4234 1651 4225 1590 702 1590 706 1664"/>
+                        </Shape>
+                        <String CONTENT="band of deerskin, pinked along the upper edge, and painted with red designs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l5" HPOS="702" VPOS="1681" WIDTH="3536" HEIGHT="138" BASELINE="706 1785 4238 1763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 1785 706 1819 4238 1802 4238 1763 4229 1707 4000 1681 3995 1681 3991 1681 3987 1681 3956 1707 3501 1707 3454 1685 3449 1685 3445 1685 3441 1685 3350 1707 3220 1685 3215 1685 3085 1707 3033 1685 3029 1685 3025 1685 2912 1707 2847 1685 2843 1685 2838 1685 2834 1685 2830 1685 2786 1711 2331 1689 2327 1689 2205 1711 2127 1689 2123 1689 2119 1689 1945 1715 1911 1694 1906 1694 1902 1694 1898 1694 1724 1715 702 1715 706 1785"/>
+                        </Shape>
+                        <String CONTENT="It is set with rosettes of deerskin, which are painted red in the centre. Some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l6" HPOS="702" VPOS="1806" WIDTH="3020" HEIGHT="126" BASELINE="706 1897 3722 1884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 1884 706 1897 706 1932 3722 1928 3722 1884 3714 1828 2717 1806 2713 1806 2708 1806 2704 1806 2665 1828 1876 1811 1872 1811 1698 1832 732 1815 702 1884"/>
+                        </Shape>
+                        <String CONTENT="forms of women’s caps made of deerskin are shown in Figs. 189-191."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l7" HPOS="918" VPOS="5624" WIDTH="3337" HEIGHT="135" BASELINE="923 5728 4255 5711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4169 5629 4134 5629 3974 5646 3926 5629 3909 5629 3891 5629 3865 5646 3679 5624 3675 5624 3670 5624 3666 5624 3631 5646 3532 5624 3527 5624 3315 5650 3094 5629 3090 5629 3085 5629 3020 5650 2817 5633 2812 5633 2569 5655 2509 5633 2504 5633 2500 5633 2361 5655 2309 5633 2305 5633 2301 5633 2296 5633 2227 5655 2184 5633 2179 5633 2175 5633 2171 5633 2166 5633 2136 5655 2067 5633 2062 5633 2058 5633 2054 5633 2006 5659 918 5659 923 5728 923 5759 4251 5741 4255 5711 4216 5637 4195 5629 4169 5629"/>
+                        </Shape>
+                        <String CONTENT="Many of the poorer people had to be content with only the breech-cloth,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l8" HPOS="715" VPOS="5759" WIDTH="2661" HEIGHT="121" BASELINE="719 5845 3376 5832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 5845 719 5880 3371 5867 3376 5832 3367 5776 1850 5759 1846 5759 715 5785 719 5845"/>
+                        </Shape>
+                        <String CONTENT="moccasins, and a deer or dog skin blanket to cover the body."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l9" HPOS="923" VPOS="5863" WIDTH="3337" HEIGHT="130" BASELINE="927 5958 4260 5941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="927 5958 927 5993 4260 5975 4260 5941 4251 5884 3519 5863 3514 5863 3397 5884 2808 5867 2804 5867 2582 5889 1885 5871 1880 5871 1733 5897 923 5897 927 5958"/>
+                        </Shape>
+                        <String CONTENT="Maidens wore a breech-cloth like the men, but of a tighter fit and of thicker"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l10" HPOS="710" VPOS="5975" WIDTH="3541" HEIGHT="143" BASELINE="715 6084 4251 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 6084 715 6118 4247 6092 4251 6058 4242 5997 3701 5975 3696 5975 3692 5975 3649 5997 3085 5980 3081 5980 3077 5980 3072 5980 3046 6001 2595 5984 2591 5984 2470 6006 2123 5988 2119 5988 710 6014 715 6084"/>
+                        </Shape>
+                        <String CONTENT="buckskin (Fig. 192). The specimen here figured is of buckskin, and sewed with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l11" HPOS="710" VPOS="6097" WIDTH="3541" HEIGHT="134" BASELINE="715 6201 4251 6179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 6201 715 6231 4247 6209 4251 6179 4242 6123 4004 6097 4000 6097 3995 6097 3991 6097 3961 6123 3649 6123 3545 6097 3540 6097 3536 6097 3532 6097 3488 6123 3090 6101 3085 6101 2882 6123 2838 6101 2834 6101 2830 6101 2825 6101 2821 6101 2782 6127 2752 6105 2747 6105 2743 6105 2739 6105 2244 6127 2192 6105 2188 6105 2184 6105 2028 6131 1971 6110 1967 6110 1963 6110 1776 6131 1421 6110 1417 6110 1412 6110 1334 6136 992 6114 988 6114 983 6114 940 6136 879 6114 875 6114 871 6114 866 6114 862 6114 832 6136 741 6114 736 6114 732 6114 728 6114 723 6114 723 6118 710 6127 715 6201"/>
+                        </Shape>
+                        <String CONTENT="bark thread. Th lower end of the sides and the waist can be let out or drawn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l12" HPOS="710" VPOS="6227" WIDTH="3541" HEIGHT="125" BASELINE="715 6326 4251 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 6326 715 6352 4247 6335 4251 6296 4242 6227 2387 6227 2383 6227 2149 6248 1945 6231 1941 6231 1707 6253 1295 6235 1291 6235 710 6261 715 6326"/>
+                        </Shape>
+                        <String CONTENT="up. Some girls wore a small narrow breech-cloth underneath, made of softened"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-059_l13" HPOS="719" VPOS="6357" WIDTH="3528" HEIGHT="138" BASELINE="723 6435 4247 6413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 6435 723 6495 4242 6452 4247 6413 4234 6357 719 6374 723 6435"/>
+                        </Shape>
+                        <String CONTENT="sagebrush-bark, so as to prevent any chafing. It was renewed from time to"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

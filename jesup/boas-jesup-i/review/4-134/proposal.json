@@ -1,0 +1,205 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "292"
+    },
+    "1": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "2": {
+      "text": "names of plants: “Yellow-lily,” “Nuts,” “Mushroom,” “Soapberry,” “Bramble-"
+    },
+    "3": {
+      "text": "berry,” “Choke-cherry.” It is said that some of these are also nicknames. For",
+      "second": {
+        "20": {
+          "read": "“Choke-cherry.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "instance, the name Oōˊza originated about three or four generations ago among",
+      "native": "Oōˊza",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "28": {
+          "read": "Oōˊza",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "the Spences Bridge band. A chief who had lost one eye was eating roots of the"
+    },
+    "6": {
+      "text": "lavender lily (makᴇōˊza), which are round and about the size of a human eye.",
+      "native": "makᴇōˊza",
+      "resolved": "ᴇ = U+1D07 | ō = o+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "makᴇōˊza": "lavender lily"
+      },
+      "second": {
+        "25": {
+          "read": "(makᴇōˊza),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "He said: “I ought to take the name of the root. I have one eye, like a laven-"
+    },
+    "8": {
+      "text": "der-lily root.” So he took the name of Oōˊza, a shortened form of makᴇōˊza.",
+      "native": "Oōˊza makᴇōˊza",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "breakdown": {
+        "Oōˊza": "a shortened form of makᴇōʼza"
+      },
+      "second": {
+        "56": {
+          "read": "Oōˊza,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "of makᴇōˊza.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Women also have names taken from animals and plants, or from certain attributes"
+    },
+    "10": {
+      "text": "of men, animals, or inanimate objects, as “Female-mountain-sheep,” “Owl,”"
+    },
+    "11": {
+      "text": "“Dark-clothing,” “Falling-at-intervals,” “Shallow,” “Dumb.”"
+    },
+    "12": {
+      "text": "Most of the names are pronounced differently from the ordinary word that"
+    },
+    "13": {
+      "text": "has the same meaning as the name. They are either contracted or amplified."
+    },
+    "14": {
+      "text": "As the Indian names are hard for the white people to pronounce, and Indians will"
+    },
+    "15": {
+      "text": "not or can not translate them, those working for white people, or who are well"
+    },
+    "16": {
+      "text": "known to them, either adopt white men’s names, or are given names by which"
+    },
+    "17": {
+      "text": "they are known to whites. These names are often given in joke, the Indians not"
+    },
+    "18": {
+      "text": "understanding their meaning; but oftener they are familiar English or French"
+    },
+    "19": {
+      "text": "names, such as “Jimmy,” “Billy,” “George,” “Louis,” etc. Those Indians who"
+    },
+    "20": {
+      "text": "belong to the Roman Catholic or English churches have also baptismal names."
+    },
+    "21": {
+      "text": "The former obtain French names, and the latter English. A few Indians are"
+    },
+    "22": {
+      "text": "known to the whites under corrupted forms of their Indian names, while others"
+    },
+    "23": {
+      "text": "are named after the places they live in."
+    },
+    "24": {
+      "text": "Dogs were generally named from some peculiarity in their markings or color;"
+    },
+    "25": {
+      "text": "but some were called after animals and birds noted for swiftness, ferocity, or hunt-"
+    },
+    "26": {
+      "text": "ing capabilities, or which they were thought to resemble. Here are a few"
+    },
+    "27": {
+      "text": "examples: “Wolf-face,” “Chicken-hawk,” “Hawk-eye,” “Little-grisly.” Horses",
+      "second": {
+        "60": {
+          "read": "“Hawk-eye,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "were named in the same way as dogs, but more often they were given names like"
+    },
+    "29": {
+      "text": "people. In the names for both horses and dogs, -êˊlst is used for males, and",
+      "native": "",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA",
+      "second": {
+        "65": {
+          "read": "dogs, -êˊlst is",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "-īˊnêk for females. The following are examples of names for horses: “To-tell-a-",
+      "native": "",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ê = e+U+0302",
+      "second": {
+        "4": {
+          "read": "-īˊnêk for",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "lie,” “White-feet,” “Bark-of-tree,” “Bay-color,” “Bridle,” “Far-foot.” At the"
+    },
+    "32": {
+      "text": "present day some Indian horses and dogs have been given English names similar"
+    },
+    "33": {
+      "text": "to those obtaining among the whites, as “Tiger,” “Bull,” etc., for dogs, and"
+    },
+    "34": {
+      "text": "“Charley,” “Nelly,” “Pete,” etc., for horses."
+    },
+    "35": {
+      "text": "In domestic affairs each male member of age had a right to express his"
+    },
+    "36": {
+      "text": "opinion or give his advice, although in most cases the father’s or eldest son’s ad-"
+    },
+    "37": {
+      "text": "vice was taken. The father and eldest son seem to have been looked upon as the"
+    },
+    "38": {
+      "text": "highest authorities, although custom required that they should not do anything"
+    },
+    "39": {
+      "text": "of importance to the family without first consulting its other male members."
+    },
+    "40": {
+      "text": "From the detailed descriptions of marriage customs, which will be found in"
+    },
+    "41": {
+      "text": "the next chapter, it will be seen that on the whole the wife followed the husband"
+    },
+    "42": {
+      "text": "to live with his family, although a curious compromise has developed which com-"
+    },
+    "43": {
+      "text": "pels the young couple to return temporarily to the woman’s relatives. Levirate"
+    },
+    "44": {
+      "text": "prevailed. It will also be described in the next chapter. The property of a"
+    }
+  }
+}

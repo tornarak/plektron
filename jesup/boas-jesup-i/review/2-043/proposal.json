@@ -1,0 +1,334 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "Note 1 (line 39, ¹) has no call mark printed on this page; it refers to Kowāʼmstaˊ on line 4. Note 2 (line 40, ²) is called by the ² after “Nunuk˙auʼtsnᴇm” on line 29."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+  },
+  "1": {
+   "text": "63"
+  },
+  "2": {
+   "text": "At that time the Sun did not shine very brightly, and the Raven thought,"
+  },
+  "3": {
+   "text": "“I will ascend the river to find a better Sun.” He did so, and after"
+  },
+  "4": {
+   "text": "travelling a long time he came to a house called Kowāˊmstaˊ. He entered,",
+   "native": "Kowāˊmstaˊ",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "76": {
+     "read": "Kowāˊmstaˈ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "and saw the sun-box hanging from the roof of the house. He cut the rope"
+  },
+  "6": {
+   "text": "by which the sun-box was suspended, and carried the box away. As soon"
+  },
+  "7": {
+   "text": "as he touched the box, the present Sun came out of it. Then the Raven"
+  },
+  "8": {
+   "text": "returned, and he sang a sisauˊk˙ song, telling how he liberated the Sun. He",
+   "native": "sisauˊk˙",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+   "second": {
+    "37": {
+     "read": "a sisauˊk˙",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "took the name Kunkunᴇˊm. He travelled on, and came to the house of",
+   "native": "Kunkunᴇˊm",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+   "as_printed": {
+    "Kunkunᴇˊm": "curled heavy comma ʼ after ᴇ, as printed"
+   },
+   "second": {
+    "28": {
+     "read": "Kunkunᴇˊm.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "29": {
+     "read": "Kunkunᴇˊm.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "Yuyōˊlkumai, to whom he gave his new name and his sisauˊk˙ song. Then",
+   "native": "Yuyōˊlkumai sisauˊk˙",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+   "as_printed": {
+    "Yuyōˊlkumai": "curled heavy comma ʼ after ō, as printed"
+   },
+   "second": {
+    "8": {
+     "read": "Yuyōˊlkumai,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "9": {
+     "read": "Yuyōˊlkumai,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "his sisauˊk˙",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "the people were very glad that they had a good Sun."
+  },
+  "12": {
+   "text": "Yuyōˊlkumai was very sad because he had no house. The Sun knew",
+   "native": "Yuyōˊlkumai",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+   "second": {
+    "9": {
+     "read": "Yuyōˊlkumai",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "his thoughts. One evening he lay down to sleep. Early the next morning"
+  },
+  "14": {
+   "text": "he arose and stood near his salmon-weir. When he looked at the middle"
+  },
+  "15": {
+   "text": "of the river, he saw a bright light. It was the Sun, who had come down"
+  },
+  "16": {
+   "text": "the river. He beckoned to Yuyōˊlkumai, who went to meet him. Then the",
+   "native": "Yuyōˊlkumai",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+   "second": {
+    "46": {
+     "read": "Yuyōˊlkumai,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "Sun asked, “Why are you sad? To-morrow morning you shall see a house"
+  },
+  "18": {
+   "text": "like the one you desire to have. Do not think you are poor. I am going"
+  },
+  "19": {
+   "text": "to give you everything you desire. To-morrow morning you shall see a new"
+  },
+  "20": {
+   "text": "house standing right here. It will be your property.”",
+   "second": {
+    "90": {
+     "read": "property.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "When Yuyōˊlkumai awoke next morning, he looked around, and saw the",
+   "native": "Yuyōˊlkumai",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+   "second": {
+    "16": {
+     "read": "Yuyōˊlkumai",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "house standing there. It was close to the salmon-weir. The front was painted"
+  },
+  "23": {
+   "text": "with the design of the Sun. He entered the house and sat down, and thought,"
+  },
+  "24": {
+   "text": "“What shall I eat in my new house?” The Sun heard his thoughts. When"
+  },
+  "25": {
+   "text": "it grew dark, and no food had come to him, he lay down and was very sad."
+  },
+  "26": {
+   "text": "On the next morning, when he awoke, he heard people singing near his"
+  },
+  "27": {
+   "text": "salmon-weir; and when the Sun arose, he saw a large canoe tied up at the"
+  },
+  "28": {
+   "text": "post of the weir. It was filled with provisions. There were fish of all kinds,"
+  },
+  "29": {
+   "text": "and berries. It was the canoe “Nōˊak˙nᴇm” or “Nunuk˙auˊtsnᴇm”²",
+   "native": "Nōˊak˙nᴇm Nunuk˙auˊtsnᴇm",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+   "meaning": {
+    "Nōˊak˙nᴇm": "bringing food",
+    "Nunuk˙auˊtsnᴇm": "bringing food"
+   },
+   "as_printed": {
+    "Nōˊak˙nᴇm": "curled heavy comma ʼ after ō, as printed",
+    "Nunuk˙auˊtsnᴇm": "the scan prints it so; looked at beside the near word by the coordinator"
+   },
+   "second": {
+    "57": {
+     "read": "“Nōˊak˙nᴇm”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "86": {
+     "read": "“Nunuk˙auˊtsnᴇm”²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "(“bringing food”), and the occupants of the boat gave him the song and"
+  },
+  "31": {
+   "text": "dance sqoaˊlxoalᴇm, and they gave him the name Xēˊmtsioa.",
+   "native": "sqoaˊlxoalᴇm Xēˊmtsioa",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ē = e+U+0304",
+   "as_printed": {
+    "sqoaˊlxoalᴇm": "curled heavy comma ʼ after a, as printed",
+    "Xēˊmtsioa": "curled heavy comma ʼ after ē, and ending -oa as printed"
+   },
+   "second": {
+    "21": {
+     "read": "sqoaˊlxoalᴇm,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "Xēˊmtsioa.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "22": {
+     "read": "sqoaˊlxoalᴇm,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "Xēˊmtsioa.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "TRADITION OF NUK˙ĪˊTS.",
+   "native": "NUK˙ĪˊTS",
+   "resolved": "˙ = U+02D9 | Ī = I+U+0304 | ˊ = U+02CA | I = U+0049",
+   "as_printed": {
+    "NUK˙ĪˊTS": "curled heavy comma ʼ after ī, as printed"
+   },
+   "second": {
+    "77": {
+     "read": "NUK˙ĪˊTS.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "79": {
+     "read": "NUK˙ĪˊTS.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "ʟxumtᴇnēˊm was sent down by the Sun to Snukōsikōˊoʟ. He became",
+   "native": "ʟxumtᴇnēˊm Snukōsikōˊoʟ",
+   "resolved": "ʟ = U+029F | ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA | ō = o+U+0304",
+   "second": {
+    "8": {
+     "read": "ʟxumtᴇnēˊm",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "73": {
+     "read": "Snukōsikōˊoʟ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "the ancestor of the Nuk˙īˊts. He acquired the giant Qoātiwaˊla as his super-",
+   "native": "Nuk˙īˊts Qoātiwaˊla",
+   "resolved": "˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA | ā = a+U+0304",
+   "second": {
+    "32": {
+     "read": "Nuk˙īˊts.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "75": {
+     "read": "Qoātiwaˊla",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "natural helper. The house of the giant was full of copper plates, which"
+  },
+  "36": {
+   "text": "sounded every morning. He left his house every morning and travelled all"
+  },
+  "37": {
+   "text": "over the world, carrying away to his house women from all the villages."
+  },
+  "38": {
+   "text": "Then he married them. He gave his copper plates to ʟxumtᴇnēˊm, who then",
+   "native": "ʟxumtᴇnēˊm",
+   "resolved": "ʟ = U+029F | ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA",
+   "second": {
+    "79": {
+     "read": "ʟxumtᴇnēˊm,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "¹ Compare K˙awaˊumsta (“open mouth of sky;” literally, “mouth kept open by means of a wedge”), p. 36.",
+   "native": "K˙awaˊumsta",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "K˙awaˊumsta": "“open mouth of sky;” literally, “mouth kept open by means of a wedge”"
+   },
+   "misprint": {
+    "sky;": "sky:"
+   },
+   "as_printed": {
+    "K˙awaˊumsta": "curled heavy comma ʼ after a, as printed"
+   },
+   "second": {
+    "40": {
+     "read": "mouth of sky;”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "15": {
+     "read": "pare K˙awaˊumsta (‘",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "² The canoe that brings the kūˊsiut (see p. 40).",
+   "native": "kūˊsiut",
+   "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+   "second": {
+    "65": {
+     "read": "kūˊsiut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

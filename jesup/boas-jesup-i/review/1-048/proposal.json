@@ -1,0 +1,363 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE III."
+    },
+    "1": {
+      "text": "Fig. 1. — Feet of mountain-goat; black. Used by the ʟqēnōʟlāˊnas of Qʼuˊna or Skidans.",
+      "native": "ʟqēnōʟlāˊnas Qʼuˊna",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ō = o+U+0304 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "as_typed": "Fig. 1. — Feet of mountain-goat; black. Used by the {l_qe=no=l_la='nas} of {Qa_1u'na} or Skidans.",
+      "second": {
+        "67": {
+          "read": "the ʟqēnōʟlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "83": {
+          "read": "of Qʼuˊna or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "(Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "({Qa_1oa='la}.)",
+      "second": {
+        "50": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Fig. 2. — Tail of the monster Wasx; red. Used by the G˙itʼîˊns of ʟqāˊgîlt or Skidegate.",
+      "native": "G˙itʼîˊns ʟqāˊgîlt",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304",
+      "as_typed": "Fig. 2. — Tail of the monster Wasx; red. Used by the {?G*ita_1i+'ns} of {l_qa='gi+lt} or Skidegate.",
+      "as_printed": {
+        "G˙itʼîˊns": "scan prints ʼ after t and î with circumflex"
+      },
+      "second": {
+        "65": {
+          "read": "G˙itʼîˊns",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "ʟqāˊgîlt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "as_typed": "({G*ita_1ina'}.)",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Fig. 3. — Tail of wolf; red and black. Used by the Qadasqēˊowai of Tʼanoˊ or Tlo.",
+      "native": "Qadasqēˊowai Tʼanoˊ",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "as_typed": "Fig. 3. — Tail of wolf; red and black. Used by the {?Qadasqe='owai} of {Ta_1ano'} or Tlo.",
+      "as_printed": {
+        "Qadasqēˊowai": "scan prints no ʼ after Q"
+      },
+      "second": {
+        "70": {
+          "read": "Qadasqēˊowai",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "(Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "({Qa_1oa='la}.)"
+    },
+    "7": {
+      "text": "Fig. 4. — Tail of hawk; red and black. Used by the Sʟêngalāˊnas of Iaˊan. (Qʼoāˊla.)",
+      "native": "Sʟêngalāˊnas Iaˊan Qʼoāˊla",
+      "resolved": "ʟ = U+029F | ê = e+U+0302 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "as_typed": "Fig. 4. — Tail of hawk; red and black. Used by the {?Sl_e+ngala='nas} of {?Ia'an}. ({Qa_1oa='la}.)",
+      "as_printed": {
+        "Sʟêngalāˊnas": "scan prints ʟ after S, ê and ā",
+        "Iaˊan": "scan prints ˊ after a"
+      },
+      "second": {
+        "67": {
+          "read": "the Sʟêngalāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "of Iaˊan.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Fig. 5. — Tail of woodpecker; red and black. Used by the Taslāˊnas of Dāˊdᴇns.",
+      "native": "Taslāˊnas Dāˊdᴇns",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "Fig. 5. — Tail of woodpecker; red and black. Used by the {Tasla='nas} of {Da='de_ns}.",
+      "second": {
+        "79": {
+          "read": "the Taslāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "of Dāˊdᴇns.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "(Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "({Qa_1oa='la}.)",
+      "second": {
+        "50": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Fig. 6. — On forehead: tail of raven; red and black. On neck: throat of raven; red."
+    },
+    "11": {
+      "text": "Used by the G˙itʼinaˊ.",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "as_typed": "Used by the {G*ita_1ina'}.",
+      "second": {
+        "77": {
+          "read": "G˙itʼinaˊ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "Fig. 7. — Tail of raven; red and black. Used by the Yakᵘlāˊnas of Iāˊkʼō, and the",
+      "native": "Yakᵘlāˊnas Iāˊkʼō",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "70": {
+          "read": "the Yakᵘlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "of Iāˊkʼō, and",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "Yēʟnasxāˊedra of Kaigani. (G˙itʼinaˊ.)",
+      "native": "Yēʟnasxāˊedra G˙itʼinaˊ",
+      "resolved": "ē = e+U+0304 | ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC",
+      "as_typed": "{?Ye=l_nasxa='edra} of Kaigani. ({G*ita_1ina'}.)",
+      "second": {
+        "17": {
+          "read": "Yēʟnasxāˊedra",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "51": {
+          "read": "of Kaigani.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Fig. 8. — Raven wings; copper tips glued on to skin, bases green paint. Used by the"
+    },
+    "15": {
+      "text": "G˙itkʼamᵷaˊn (G˙itsēˊes) of the Tsimshian. (Qanhaˊda.)",
+      "native": "G˙itkʼamᵷaˊn G˙itsēˊes Qanhaˊda",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ᵷ = U+1D77 | ˊ = U+02CA | ē = e+U+0304",
+      "as_printed": {
+        "Qanhaˊda": "scan prints ˊ after a"
+      },
+      "second": {
+        "89": {
+          "read": "(Qanhaˊda.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "22": {
+          "read": "G˙itkʼamᵷaˊn (G˙itsēˊes)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "the Tsimshian.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Fig. 9. — On face: raven’s wing; black. On neck: raven’s throat; red. Used by the"
+    },
+    "17": {
+      "text": "G˙itʼinaˊ.",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "as_typed": "{G*ita_1ina'}.",
+      "second": {
+        "50": {
+          "read": "G˙itʼinaˊ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "Fig. 10. — Feathers of the bird Tsʼāˊgul; red. Painting used by Nenk˙îlsʟasʟîngaiˊ.",
+      "native": "Tsʼāˊgul Nenk˙îlsʟasʟîngaiˊ",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | î = i+U+0302 | ʟ = U+029F",
+      "as_typed": "Fig. 10. — Feathers of the bird {?Tsa_1a='gul}; red. Painting used by {?Nenk*i+lsl_asl_i+ngai'}.",
+      "as_printed": {
+        "Tsʼāˊgul": "scan prints ʼ after s, ā, ˊ",
+        "Nenk˙îlsʟasʟîngaiˊ": "the scan prints it so; looked at beside the near word by the coordinator"
+      },
+      "second": {
+        "43": {
+          "read": "bird Tsʼāˊgul; red.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "44": {
+          "read": "Tsʼāˊgul; red.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Nenk˙îlsʟasʟîngaiˊ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "Fig. 11. — Tuft of puffin; red and black. Used by the Qʼoāˊla of the Kaigani.",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "Fig. 11. — Tuft of puffin; red and black. Used by the {Qa_1oa='la} of the Kaigani.",
+      "second": {
+        "75": {
+          "read": "the Qʼoāˊla of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "Fig. 12. — Tuft of puffin; red and black. Used by the Qʼoāˊla of the Kaigani.",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "Fig. 12. — Tuft of puffin; red and black. Used by the {Qa_1oa='la} of the Kaigani."
+    },
+    "21": {
+      "text": "Fig. 13. — Arm of devil-fish; red and black. Used by the Skʼag˙nas xāˊedra of the Kaigani.",
+      "native": "Skʼag˙nas xāˊedra",
+      "resolved": "ʼ = U+02BC | ˙ = U+02D9 | ā = a+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Skʼag˙nas": "scan prints no ˊ after a",
+        "xāˊedra": "scan prints macron over a (ā)"
+      },
+      "second": {
+        "68": {
+          "read": "the Skʼag˙nas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "xāˊedra",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "13": {
+          "read": "—Arm",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "Skʼag˙nas xāˊedra",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "as_typed": "({G*ita_1ina'}.)",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "Fig. 14. — Back of whale; red. Used by the Qʼoāˊla.",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "92": {
+          "read": "by the Qʼoāˊla.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Fig. 15. — Dorsal fin of killer whale; black. Used by the Qʼoāˊla.",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "Fig. 15. — Dorsal fin of killer whale; black. Used by the {Qa_1oa='la}.",
+      "second": {
+        "93": {
+          "read": "by the Qʼoāˊla.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Fig. 16. — Back and fin of dog-fish; red. Used by the Qʼōnaqʼēˊowai of Tʼanoˊ or Tlo.",
+      "native": "Qʼōnaqʼēˊowai Tʼanoˊ",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ē = e+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Qʼōnaqʼēˊowai": "scan prints ō with macron over o"
+      },
+      "second": {
+        "71": {
+          "read": "Qʼōnaqʼēˊowai",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "as_typed": "({G*ita_1ina'}.)",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

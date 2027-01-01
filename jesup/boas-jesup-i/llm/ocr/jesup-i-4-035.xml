@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-035.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-035.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-035" HPOS="628" VPOS="1265" WIDTH="3575" HEIGHT="5278"><TextLine ID="mz_4-035_l1" HPOS="1092" VPOS="1265" WIDTH="2669" HEIGHT="126" BASELINE="1096 1334 3761 1352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 1282 1096 1334 1092 1365 1122 1386 1126 1386 1131 1386 1135 1386 1642 1369 1759 1391 1763 1391 3757 1378 3761 1352 3757 1282 1118 1265 1096 1282"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-035_l2" HPOS="4021" VPOS="1278" WIDTH="174" HEIGHT="108" BASELINE="4021 1365 4195 1365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4021 1365 4021 1386 4195 1386 4195 1365 4195 1278 4021 1278 4021 1365"/>
+                        </Shape>
+                        <String CONTENT="193"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-035_l3" HPOS="641" VPOS="1512" WIDTH="3562" HEIGHT="104" BASELINE="645 1577 4203 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4195 1538 4190 1516 645 1512 645 1577 641 1607 4195 1616 4203 1586 4199 1521 4195 1516 4195 1538"/>
+                        </Shape>
+                        <String CONTENT="two feet deep in the ground, one at each of the four points marked when the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-035_l4" HPOS="650" VPOS="1638" WIDTH="3540" HEIGHT="103" BASELINE="650 1698 4190 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 1681 650 1698 650 1741 4190 1741 4190 1698 4190 1638 667 1638 650 1681"/>
+                        </Shape>
+                        <String CONTENT="circle was laid out. The braces and rafters were securely connected with willow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-035_l5" HPOS="632" VPOS="6166" WIDTH="3554" HEIGHT="143" BASELINE="637 6253 4186 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 6253 632 6279 1200 6305 1204 6305 2292 6287 2413 6309 2418 6309 4182 6287 4186 6261 4182 6196 3623 6170 3618 6170 3484 6192 3389 6170 3384 6170 3380 6170 3263 6192 3142 6170 3137 6170 3012 6192 2882 6170 2877 6170 2873 6170 2869 6170 2838 6196 2431 6196 2366 6166 2361 6166 2357 6166 2353 6166 2292 6188 2205 6166 2201 6166 2197 6166 2192 6166 2140 6188 1711 6166 1707 6166 1551 6188 1386 6166 1382 6166 1378 6166 1300 6188 1157 6166 1152 6166 637 6183 637 6253"/>
+                        </Shape>
+                        <String CONTENT="withes. The rafters did not meet in the centre. The side-rafters (c) rested on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-035_l6" HPOS="628" VPOS="6305" WIDTH="3549" HEIGHT="104" BASELINE="632 6365 4177 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="632 6365 628 6396 4169 6409 4177 6378 4173 6318 632 6305 632 6365"/>
+                        </Shape>
+                        <String CONTENT="the ground and on the outside of the main rafters, at the place where these were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-035_l7" HPOS="637" VPOS="6413" WIDTH="3540" HEIGHT="130" BASELINE="641 6478 4177 6491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 6478 637 6517 715 6543 719 6543 723 6543 4173 6530 4177 6491 4169 6413 641 6413 641 6478"/>
+                        </Shape>
+                        <String CONTENT="supported by the uprights. The rafters were either notched for the reception of"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

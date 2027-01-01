@@ -1,0 +1,163 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "102"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "so loud as before, because its rim had been drilled. Nevertheless the Stump"
+    },
+    "3": {
+      "text": "heard the voice. He came home, and pursued his wife. When he ap-"
+    },
+    "4": {
+      "text": "proached her, she threw the bladder filled with urine over her shoulder and ran"
+    },
+    "5": {
+      "text": "away. The urine was transformed into a lake, which detained the pursuer,"
+    },
+    "6": {
+      "text": "who had to go around it. But soon he began to catch up with her again."
+    },
+    "7": {
+      "text": "Then she threw the comb over her shoulder, which was transformed into a"
+    },
+    "8": {
+      "text": "thicket. The pursuer was unable to pass it, and had to go around it. But",
+      "second": {
+        "39": {
+          "read": "unable",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "after a while he began to approach her again. Then she threw the grind-"
+    },
+    "10": {
+      "text": "stone over her shoulder, which was transformed into a large mountain,"
+    },
+    "11": {
+      "text": "which carried her up to heaven."
+    },
+    "12": {
+      "text": "When she reached heaven, she found a trail, which she followed. Soon"
+    },
+    "13": {
+      "text": "she saw the house of the Sun, and on looking through a chink in the walls"
+    },
+    "14": {
+      "text": "she saw a man (the Sun) sitting inside, who said, “Come in.” The woman",
+      "second": {
+        "75": {
+          "read": "“Come",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "opened the door, but the doorway was blazing with fire, so that she did not"
+    },
+    "16": {
+      "text": "dare to enter. The man told her to jump through the fire. She did so, and"
+    },
+    "17": {
+      "text": "entered the house safely. After a short time the Stump reached the house."
+    },
+    "18": {
+      "text": "He looked in through a chink, and the Sun told him to enter. The Stump"
+    },
+    "19": {
+      "text": "walked in, but he was consumed by the fire in the doorway."
+    },
+    "20": {
+      "text": "The woman was invited to live in a room in one corner of the house."
+    },
+    "21": {
+      "text": "There she staid, and after some time she had a boy, the son of the Sun."
+    },
+    "22": {
+      "text": "He was called Tʼōtqoaˊya. He was very ugly, and his face was covered",
+      "native": "Tʼōtqoaˊya",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Tʼōtqoaˊya": "curled comma ʼ after T and after a (heavy head, curved tail), not straight ˊ"
+      },
+      "second": {
+        "28": {
+          "read": "T’ōtqoaˊya.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "with sores. After she had staid for some time, the owner of the house said to"
+    },
+    "24": {
+      "text": "her, “Do you feel homesick?” and she replied that she longed to return to"
+    },
+    "25": {
+      "text": "her father. Then the Sun bade her to look down, and he showed her the"
+    },
+    "26": {
+      "text": "village from which she had come. She asked, “How can I return?” Then"
+    },
+    "27": {
+      "text": "he told her to walk down along his eyelashes (the sunbeams). She took the"
+    },
+    "28": {
+      "text": "boy on her back, and descended along the Sun’s eyelashes. She reached her"
+    },
+    "29": {
+      "text": "father’s house in the evening. Her parents and friends were very glad to"
+    },
+    "30": {
+      "text": "see her."
+    },
+    "31": {
+      "text": "The next morning the boy went out of the house, and began to play"
+    },
+    "32": {
+      "text": "with the other children, who made fun of him. Then he told them that his"
+    },
+    "33": {
+      "text": "father was the Sun; but they merely laughed at him, until he grew very"
+    },
+    "34": {
+      "text": "angry. Then he told his mother that he intended to return to his father in"
+    },
+    "35": {
+      "text": "heaven. He made a great many arrows and a bow, went outside, and began"
+    },
+    "36": {
+      "text": "to shoot his arrows upward. The first one struck the sky. The second one"
+    },
+    "37": {
+      "text": "struck the notch of the first one. And thus he continued until a chain of"
+    },
+    "38": {
+      "text": "arrows was formed which reached the ground. Then he climbed up; and,"
+    },
+    "39": {
+      "text": "after reaching heaven, he went into the Sun’s house. There he said, “Father,"
+    },
+    "40": {
+      "text": "I wish to take your place to-morrow.” The Sun consented, but said, “Take"
+    },
+    "41": {
+      "text": "care that you do not burn the people. I use only one torch in the morning,"
+    },
+    "42": {
+      "text": "and increase the number of torches until noon. In the afternoon I extinguish"
+    },
+    "43": {
+      "text": "the torches one by one.” On the following morning the boy took his father’s"
+    }
+  }
+}
