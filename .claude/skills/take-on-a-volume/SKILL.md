@@ -29,7 +29,7 @@ takes for granted is the table in `docs/pipeline.md`, and the numbers are its.
 | 2 | Leaves: what each is; pictures and captions | `/read-leaves` | `leaf edit` | lines and zones read a raster with the pictures painted out |
 | 3 | Apparatus: the Contents, the list of illustrations, the works cited, the letters | `/read-apparatus` | its files in `edition/` | headings, page references and the notation rest on it; **no page is read before the letters are ruled** |
 | 4, 5 | Lines and zones, put right together | `/review-zones` | `zones edit` | a line's zone tells the reader what it is, and zone labels are the page's paragraphs |
-| 6 | Reading | the book's own reader: `/rebuild-groundtruth` or `/read-materials-page` | `reading edit` | |
+| 6 | Reading | the book's reader: `/rebuild-groundtruth` or `/read-materials-page` | `reading edit` | |
 | 7 | The text | by rule: `text show`, `text check` | | built from the lines each time it is read |
 | 8 | Rulings: words, bands, page turns, tables, what a picture shows | `/rule-pages` | `ruling edit` | they judge what the text says |
 | 9 | Entries: the people, places and things it names | `/curate-entities` | `ruling edit`, an entry's card | an entry links every page that prints its name |
@@ -40,8 +40,9 @@ takes for granted is the table in `docs/pipeline.md`, and the numbers are its.
 **6, 7 and 8 go round.** Beside the steps are the trained models, `/train-zones`, `/train-ocr` and
 `/train-figures`: retrain one when a book's pages have been put right and the next would gain.
 
-In step 6 each reader is written for one book, and none yet for any. A third book waits for one, or for a trial showing that one
-of the two fits it (`docs/superpowers/specs/2026-12-30-step-skills-design.md`).
+In step 6 *The Chukchee* and the *Materials* have a reader each of their own; `page-reader` is the one for
+any other book, named in its manifest (`reader`) and told what is odd about it by the book's
+`config/reading.md`.
 
 ## Where a book stands
 

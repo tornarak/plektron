@@ -31,14 +31,71 @@ My aim is to dignify the primary sources in a world of increasingly mediated and
 
 Targets: Web, EPUB. Print is a reach.
 
+Read them at **[plectrum.press](https://plectrum.press)**.
+
+## The Books
+
+Two are published and four are on the way.
+All but the *Materials* come from the
+[Jesup North Pacific Expedition](https://en.wikipedia.org/wiki/Jesup_North_Pacific_Expedition),
+which the American Museum of Natural History sent to both sides of the North Pacific in 1897-1902.
+
+| book | | where it stands |
+|---|---|---|
+| [*The Chukchee*](jesup/bogoras-chukchee/) | Waldemar Bogoras, 1904-1909 (Jesup VII) | **Published.** Text at [`#gt`](#the-principle) |
+| [«Матеріалы по изученію чукотскаго языка и фольклора»](jesup/bogoras-materials/) (*Materials for the Study of the Chukchee Language and Folklore*) | Bogoras, 1900 | **Published**, in Russian with an English translation. Text at `#gt`, English at `#llm` |
+| [*The Eskimo of Siberia*](jesup/bogoras-eskimo/) | Bogoras, 1913 (Jesup VIII, part 3) | Built, not yet published. Text at `#llm` |
+| [*The Koryak*](jesup/jochelson-koryak/) | Waldemar Jochelson, 1905-1908 (Jesup VI) | Built, not yet published. Text at `#llm` |
+| [*Chukchee Mythology*](jesup/bogoras-mythology/) | Bogoras, 1910 (Jesup VIII, part 1) | Read, not yet built. Text at `#llm` |
+| [*The Jesup North Pacific Expedition*, Volume I](jesup/boas-jesup-i/) | Franz Boas, Harlan I. Smith, James Teit and Livingston Farrand, 1898-1900 | Read, not yet built. Text at `#llm` |
+
+The rest of Jesup,
+[Boas](https://digitallibrary.amnh.org/items/188e9ba1-f563-44be-8737-53a00d654d50) and
+[Swanton](https://digitallibrary.amnh.org/items/e9f6bc84-6d1e-4129-a30c-f2112d8c0b54)
+at the very least, should follow in short order.
+
+### Why Bogoras First
+
+[*The Chukchee*](https://digitallibrary.amnh.org/items/91a87fd0-5989-4f79-b2ff-a939ef5533aa)
+needs no translation layer,
+and is otherwise a brutal stress-test of every stage of the pipeline:
+~730 pages of dense, idiosyncratic phonetic transcription of eight languages -
+Chukchi, Koryak, Yupik, Lamut (Even), Itelmen, Chuvan, Yukaghir, Inupiat -
+several extinct or thinly attested in modern databases;
+obsolete binomials;
+toponyms absent from modern maps;
+and a subject region straddling the antimeridian at subpolar latitudes,
+where most map projections and bounding-boxes malfunction.
+
+A pipeline that survives Bogoras can survive anything.
+
+The *Materials* came second: the tales Bogoras took down on the Kolyma,
+in Russian, with the Chukchee forms in his Cyrillic transcription.
+*The Chukchee* cites it throughout, and it is the first book with a translation layer.
+
 ## Getting Started
 
-Everything is driven by one console script, `harness`, run from the repo root:
+You need [`uv`](https://docs.astral.sh/uv/) and [Dolt](https://github.com/dolthub/dolt),
+which holds the rulings: every judgement about the books, kept in this repository
+beside the branches, where a clone does not fetch them by itself.
+
+Everything is driven by one console script, `harness`:
 
 ```
 uv sync
-uv run harness corpus state
+cd jesup/bogoras-eskimo                  # the shortest book
+uv run harness ruling create --commit    # fetch the rulings, once for all the books
+uv run harness tei generate --all        # build its pages
+uv run harness edition serve             # read it in the browser
 ```
+
+A command works on the book whose folder you are in, or the one `--root` names.
+
+The scans are not in the repository, so a clone can build and read the books
+but shows no page images, and cannot read a page afresh.
+They are cut from the source PDFs ([`docs/rasters.md`](docs/rasters.md)).
+
+With the scans, `uv run harness corpus state --all --tally` says how far the book has got.
 
 ### AI-First
 
@@ -63,7 +120,7 @@ explain to you the tools at your disposal,
 carry out rote tasks,
 and modify the pipeline to fit the demands of your current project.
 
-The first editions produced by this `harness` were [selected for difficulty](#the-first-title),
+The first editions produced by this `harness` were [selected for difficulty](#why-bogoras-first),
 and the resulting pipeline & precedents are
 the product of a lot of careful thought, iteration, and optimization on my part;
 but if you find them a Procrustean bed then by all means change things up.
@@ -82,52 +139,61 @@ There are four provenance levels:
 
 ## The Pipeline
 
-1. Create project. Insert source document[s] into `pdfs/`
-2. Extract images from PDF[s] into `scans/`. This is the base of everything else so it's worth carefully inspecting and migrating with the `harness scans` tool; ask your agent for a more thorough analysis. DJVU, PS TBD. A PDF that carries a usable OCR text layer skips recognition: `harness lines import` reads it into `mz/ocr/` (see `docs/multitext.md`).
-3. Ask your agent to parse important metadata pages from the front matter, such as the table of contents, list of figures, bibliography, notes, et al.; these are often specific to the document so the format is quite permissive.
-4. Configure your project's zone types and start annotating the pages in `harness zones edit`. The editor is designed to be fast and frictionless to use; please modify it if it becomes a burden! After ~100 representative pages are labelled you'll have enough data to [train a small neural network](.claude/skills/train-zones/SKILL.md) to classify the remainder. The resulting `#mz` drafts can be approved at a glance, with the push of a button. Figures are annotated and [recognized](.claude/skills/train-figures/SKILL.md) by an identical track.
-5. Generate `#mz` OCR, patch segmenter lacunae with `harness lines add`, then [deploy swarms](.claude/skills/rebuild-groundtruth/SKILL.md) of [groundtruth-reader](.claude/agents/groundtruth-reader.md) agents to read it into the text, line by line. What two readers saw differently is brought to you (`harness reading doubts`), and a line is yours, `#ed`, once you answer for it; or read a page yourself, whole, with `harness reading edit`. As the swarms progress through the document they will build up an internal lexicon and base of domain-knowledge that allow them to make fewer and fewer mistakes as the pass progresses. This is the most stressful, tedious, token- and attention-demanding stage of the pipeline, but if done up to a high standard gets you ~80% of the edition for free.
-6. Generate the TEI. `harness tei generate` builds every page by rule, joining the ground truth with every ruling store below, and `harness tei validate` gates it. Nobody edits a page in `tei/`; it is rebuilt on every run. You will probably want document-specific code to exploit the full structure of your meticulously-worked OCR from the last step (e.g. setting footnotes and figures, auto-linking sources or intra-document citations).
-7. Rule what no rule can decide. The generator marks what it can't settle: what language a form is, whether a line-end hyphen belongs to the word, which note a markerless footnote is, whether a paragraph runs across a page turn, what an odd band of text is. Each answer is one row in `rulings/`, keyed by what it judges (the form, the word, the line), so it survives every regeneration. Agents write the rows at `#llm` ([layout-agent](.claude/agents/layout-agent.md) for bands and page turns, [word-agent](.claude/agents/word-agent.md) for words; [rule-pages](.claude/skills/rule-pages/SKILL.md) sends them out); you make one yours with `harness ruling answer`. Tables, verse and lists are set by [structure-patcher](.claude/agents/structure-patcher.md) agents as patches the generator lays its own text into. Misprints are corrected beside the print (`harness ruling answer misprint`), never over it. `harness ruling open` lists what is still to be ruled, and `harness ruling check` the rows that no longer reach anything.
-8. Populate the encyclopedia. Read the pages in `harness edition serve`, taking note of the most frequent references to things that require context or explanation, like obscure places or peoples or recondite historical events. Ask your agent to produce entities from the names the text uses most. We're not writing XML schemas here - outside of basic top-level coherence checks (unique names, non-circular parent-child relations) the encyclopedia is quite liberal in what it can represent. Perhaps its most important function is its table of aliases that are auto-linked in the text. See [curate-entities](.claude/skills/curate-entities/SKILL.md).
-9. Gloss the native forms. The same [word-agent](.claude/agents/word-agent.md) writes what each form means, from what the page itself says; the reading view shows it on hover. `harness ruling open --kind word` is the worklist.
-10. Translate, if the text isn't in English. [translator](.claude/agents/translator.md) agents put each tale into English at `#llm`, native forms verbatim, beside the source the reader can toggle back to; [english-editor](.claude/agents/english-editor.md) agents then edit it as an English text, and what they changed is read beside the old wording ([translate](.claude/skills/translate/SKILL.md) sends both out). `harness translation open` lists what is left.
-11. Publish. `harness edition build` writes the reading view as a static site; `harness site build` writes the landing page and every published text; `harness edition epub` makes the EPUB, which the site offers beside the TEI.
+Twelve steps take a book from its scans to an edition.
+Each can be done whole by agents or whole by hand, and either can take any page from the other;
+your word stands over an agent's.
+[`/take-on-a-volume`](.claude/skills/take-on-a-volume/SKILL.md) is where an agent starts,
+and [`docs/pipeline.md`](docs/pipeline.md) says what each step needs, makes, and takes for granted.
+
+|      | step       | what happens | agents | by hand |
+|------|------------|--------------|--------|---------|
+| 1    | Scans      | The page images are cut out of the PDF's own layers, never rendered. Everything else rests on these, so look at them carefully. | by rule: `scans extract` | |
+| 2    | Leaves     | What each leaf is (text, plate, map, blank, cover), where its pictures and captions are, and what the captions say. | [`/read-leaves`](.claude/skills/read-leaves/SKILL.md) | `leaf edit` |
+| 3    | Apparatus  | What the book prints about itself: its contents, list of illustrations, works cited, and the key to its letters. You rule on every letter before any page is read. | [`/read-apparatus`](.claude/skills/read-apparatus/SKILL.md) | the files in `edition/` |
+| 4, 5 | Lines and zones | Small neural networks find the lines and the paragraphs, headings, notes and tables. Agents or you put them right. | [`/review-zones`](.claude/skills/review-zones/SKILL.md) | `zones edit` |
+| 6    | Reading    | Each page is read off the scan, line by line, exactly as printed. What two readers saw differently is brought to you. | [`/rebuild-groundtruth`](.claude/skills/rebuild-groundtruth/SKILL.md) | `reading edit` |
+| 7    | The text   | The lines are joined into one running text, and every printed character is accounted for. | by rule: `text check` | |
+| 8    | Rulings    | What no rule can decide: a word's language and meaning, whether a hyphen belongs to it, whether a paragraph runs on over the page, what a table's cells are, what a picture shows. | [`/rule-pages`](.claude/skills/rule-pages/SKILL.md) | `ruling edit` |
+| 9    | Entries    | The encyclopedia: the people, places, species and things the book names, and the spellings that link to them. | [`/curate-entities`](.claude/skills/curate-entities/SKILL.md) | `ruling edit`, or an entry's card in `edition serve` |
+| 10   | The page   | The TEI is built from everything above. Nobody edits a page; it is rebuilt on every run. | by rule: `tei generate` | |
+| 11   | English    | A book in another language is translated, then edited as an English text. | [`/translate`](.claude/skills/translate/SKILL.md) | `translation edit` |
+| 12   | The edition | Proofreading, then the reading view, the website and the EPUB. | [`/proofread-edition`](.claude/skills/proofread-edition/SKILL.md) | `edition serve`, `issue edit` |
+
+Step 6 is the most stressful, tedious, token- and attention-demanding,
+but done to a high standard it gets you ~80% of the edition for free.
+Steps 6 to 8 go round: what is settled on one page is shown to the next page's reader,
+so the readers make fewer mistakes as they go.
+
+An answer given in step 8 is one row in a database, keyed by what it judges, and survives every rebuild.
+A misprint is corrected beside the print, never over it.
+
+The networks are trained on finished pages, and can be trained again as more are finished:
+[zones](.claude/skills/train-zones/SKILL.md),
+[letters](.claude/skills/train-ocr/SKILL.md),
+[figures](.claude/skills/train-figures/SKILL.md).
+
+To publish, `harness edition build` writes one book as a static site,
+`harness site build` writes the landing page and every published book,
+and `harness edition epub` makes the EPUB.
 
 ### Stages
 
-As given by `harness corpus state`. The stages are a **ladder** — each rung's input is
-the one below it — so a page's `stage` is the furthest rung it has reached, and
-`skipped` names any rung below that it never passed through.
+`harness corpus state` says how far each page has got, and its `next` column what to run.
+The stages are a ladder: a page's `stage` is the furthest rung it has reached,
+and `skipped` names any rung below that it never passed through.
 
-| state          | meaning                                                                             |
-|----------------|-------------------------------------------------------------------------------------|
-| `absent`       | lacuna in page list                                                                 |
-| `scanned`      | page extracted from source document into its own image                              |
-| `zoned-exempt` | page ruled a special case by the editor, or by two agents: "exempt" from the zone track and all downstreams |
-| `zoned-mz`     | scan zoned by NN                                                                    |
-| `zoned-gt`     | human has been through the zones                                                    |
-| `ocr-mz`       | lines detected and recognized off the scan                                          |
-| `proposed`     | agent has read the page off the raster into a line-keyed reading proposal           |
-| `decided`      | the editor has answered for a line of it                                            |
-| `ocr-gt`       | the page's text has been checked whole                                              |
-| `generated`    | the edition's TEI page, built by rule from that ground truth and every ruling store |
-
-#### Stage Transitions
-
-| `harness` verb                                                        | from        | to          |
-|-----------------------------------------------------------------------|-------------|-------------|
-| `zones predict`                                                       | `scanned`   | `zoned-mz`  |
-| `zones edit`                                                          | `scanned`   | `zoned-gt`  |
-| `zones edit`                                                          | `zoned-mz`  | `zoned-gt`  |
-| `lines predict`                                                         | `scanned`   | `ocr-mz`    |
-| [`/rebuild-groundtruth`](.claude/skills/rebuild-groundtruth/SKILL.md) | `ocr-mz`    | `proposed`  |
-| `reading accept --commit`, then `tei generate`                        | `proposed`  | `generated` |
-
-One rung is worked by an agent swarm rather than by a single verb; the skill that
-dispatches it is linked above. `harness lines add` advances nothing: it gives a box to a line the
-segmenter missed *within* `ocr-mz`, and the recovered lines are read like
-any other.
+| stage          | meaning                                                              |
+|----------------|----------------------------------------------------------------------|
+| `absent`       | missing from the scans                                               |
+| `scanned`      | cut from the source document into its own image                      |
+| `zoned-exempt` | not a page of text, by the editor's word or two agents'; goes no further |
+| `zoned-mz`     | zoned by a neural network                                            |
+| `zoned-gt`     | its zones checked by a human                                         |
+| `ocr-mz`       | its lines found and recognized by a neural network                   |
+| `proposed`     | read off the scan by an agent                                        |
+| `decided`      | the editor has answered for a line of it                             |
+| `ocr-gt`       | its text checked whole                                               |
+| `generated`    | built into the edition                                               |
 
 ### Web Interfaces
 
@@ -135,61 +201,39 @@ All interfaces are keyboard-driven
 with heavily configurable bindings & behaviors -
 ask your agent about the relevant config files.
 
-| `harness` verb       | stages                              | what it is                                 | port |
-|----------------------|-------------------------------------|--------------------------------------------|------|
-| `leaf edit`          | `scanned`                           | what each leaf is, its pictures, captions  | 8733 |
-| `zones edit`         | `scanned`, `zoned-mz` -> `zoned-gt` | segmentation editor                        | 8732 |
-| `reading edit`       | any, from `ocr-mz` -> `ocr-gt`      | what is asked of a reading; a page by hand | 8731 |
-| `ruling edit`        | `ocr-gt`                            | what the text leaves to rule on, by hand   | 8735 |
-| `translation edit`   | `generated`                         | a book's English, by hand                  | 8736 |
-| `edition serve`      | reads `generated`                   | the reading view                           | 8734 |
+| `harness` verb     | what it is                                                     | port |
+|--------------------|----------------------------------------------------------------|------|
+| `leaf edit`        | what each leaf is, its pictures and captions                   | 8733 |
+| `zones edit`       | zones and lines                                                | 8732 |
+| `reading edit`     | the questions a reading left open, or a whole page by hand     | 8731 |
+| `ruling edit`      | what the text leaves to rule on                                | 8735 |
+| `translation edit` | a book's English                                               | 8736 |
+| `edition serve`    | the reading view, its encyclopedia and atlas                   | 8734 |
+| `issue edit`       | the faults proofreading found, each with its fix, to accept or refuse | 8734 |
 
 They share one server, one door apiece; `--port` moves a door.
 
 ## Documentation
 
-[`CLAUDE.md`](CLAUDE.md) is the authoritative, agent-facing statement of the project's
-invariants and the router to every other document — each fact has exactly one
-home, and a test holds the routing table to that. Start there.
+| read | for |
+|---|---|
+| [`docs/pipeline.md`](docs/pipeline.md) | the twelve steps, one by one |
+| [`docs/edition.md`](docs/edition.md) | the encyclopedia, the reading view, the site and the EPUB |
+| [`docs/multitext.md`](docs/multitext.md) | adding a book, and what its `project.json` declares |
+| [`docs/decisions.md`](docs/decisions.md) | why the rules are what they are |
+| [`keying_spec.md`](keying_spec.md) | how each printed letter is typed |
+| [`harness/VERBS.md`](harness/VERBS.md) | every command: what it reads, what it writes, its flags |
+| [`harness/README.md`](harness/README.md) | the code, module by module |
+| [`CLAUDE.md`](CLAUDE.md) | the project's invariants, and the index of every other document. Agents start here |
 
-## Status
-
-A working proof of concept, in motion. Both texts are read to ground truth and
-generated end to end. The active front is the rulings, the encyclopedia, the
-glosses and the *Materials*' English. For counts, run `harness corpus state`,
-which stays current.
-
-## The First Title
-
-Waldemar Bogoras, **_The Chukchee_** —
-Memoirs of the American Museum of Natural History XI / Jesup North Pacific Expedition VII,
-Parts 1–3 (Brill, 1904/1907/1909),
-~730 pages.
-[Public domain](https://digitallibrary.amnh.org/items/91a87fd0-5989-4f79-b2ff-a939ef5533aa).
-
-Bogoras first, because it needs no translation layer,
-and is otherwise a brutal stress-test of every stage of the pipeline:
-dense, idiosyncratic phonetic transcription of eight languages -
-Chukchi, Koryak, Yupik, Lamut (Even), Itelmen, Chuvan, Yukaghir, Inupiat -
-several extinct or thinly attested in modern databases;
-obsolete binomials;
-toponyms absent from modern maps;
-and a subject region straddling the antimeridian at subpolar latitudes,
-where most map projections and bounding-boxes malfunction.
-
-A pipeline that survives Bogoras can survive anything.
-
-The rest of Jesup (or at the very least
-[Jochelson](https://digitallibrary.amnh.org/items/adc6d4e0-f978-4e88-80b4-00e1cb98aced),
-[Boas](https://digitallibrary.amnh.org/items/188e9ba1-f563-44be-8737-53a00d654d50), and
-[Swanton](https://digitallibrary.amnh.org/items/e9f6bc84-6d1e-4129-a30c-f2112d8c0b54))
-should follow in short order.
-
-### The Second Title
-
-Waldemar Bogoras, «Матеріалы по изученію чукотскаго языка и фольклора» (*Materials for the Study of the Chukchee Language and Folklore*), St Petersburg, 1900: the tales Bogoras took down on the Kolyma, in Russian, with the Chukchee forms in his Cyrillic transcription. *The Chukchee* cites it throughout. It is the first text with a translation layer. The English is a model's, at `#llm`, and is labelled as such.
+Each book's `volume.md` says what is odd about it, what has been done to it, and what waits on the editor.
 
 ### Rights
 
-The source text is in the public domain. The scans derive from the AMNH's own
-digitization of the Memoirs.
+The books are in the public domain, and the transcriptions are released under
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+What the edition adds - the encyclopedia, lexicon, notices, links and mark-up - is
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The maps and the encyclopedia's pictures come from elsewhere, each on its own terms,
+which are listed at the foot of [plectrum.press](https://plectrum.press)
+and in each book's `tei/corpus-header.xml`.
