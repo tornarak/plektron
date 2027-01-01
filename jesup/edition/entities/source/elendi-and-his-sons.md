@@ -1,6 +1,6 @@
 # source:elendi-and-his-sons — Elendi and his Sons
 
-- by: unrecorded
+- by: model:claude-opus-5-6
 - review: ed
 - part-of: source:bogoras-1900
 - link: text:bogoras-materials/n134
@@ -16,9 +16,9 @@
 |---|---|---|---|---|---|
 | Elendi and his Sons | | yes | | | |
 | {Ele'ndi} and His Sons | | yes | | | |
-| Elendi and his sons | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
-| {Ele'ndi} and his sons | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
-| {Ele'ndi} and his Sons | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Elendi and his sons | en | yes | | model:claude-opus-5-6/reads | ed |
+| {Ele'ndi} and his sons | en | yes | | model:claude-opus-5-6/reads | ed |
+| {Ele'ndi} and his Sons | en | yes | | model:claude-opus-5-6/reads | ed |
 
 ## aliases: chukchi-materials
 
@@ -28,4 +28,4 @@
 
 ## gloss
 
-(unwritten)
+A tale of the time of the wars, in four parts. {Ele'ndi} wins back his sister from the {Ta'n*n~i_t}, then carries an {Ai'wan} strong man home from across the sea to herd for him, and his sons grow up to fight in their turn.

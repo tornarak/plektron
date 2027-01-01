@@ -52,6 +52,10 @@ word for word; Sections II and III are told more freely.
   spelling of «таньга», `та́ньга` with its stress among them, is set as *The Chukchee*
   prints the people, `{chukchi:Ta'n*n~i_n}` for one of them or as an adjective,
   `{chukchi:Ta'n*n~i_t}` for the people or more than one. Never "Tang" or "Tangi".
+- **Transformed shamans** (the editor, 2026-12-31), those who live as the other sex, are never
+  "men" in our words: "a transformed shaman", "the shaman", a name. Their pronoun is the
+  singular *they*, and where that could be taken for several, say who is meant. Where a person
+  in the tale, or a writer quoted, calls one a man or "he", that is theirs and stays.
 - **Peoples and places** take their usual English names: Chukchi, Lamut, Kolyma, Anadyr.
 - **A tale he names in *The Chukchee* keeps his English name**, in its title and wherever it
   is spoken of: 78 The Scabby Shaman, 81 The Contest of Two Shamans, 82 The Shaman with

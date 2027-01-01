@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "20@100", "images": 1, "reason": "check whether line 20 ends in comma per draft mismatch - verify final punctuation before 'they'"}
 {"action": "zoom", "zoom": 4, "only": "20@85,21@0", "images": 1, "reason": "confirm trailing mark after 'they' on L20 is a genuine comma vs a blot/artifact, and check L21 opening word for continuity"}
 {"action": "zoom", "zoom": 4, "only": "25@62", "images": 1, "reason": "dot below the g in Tumganenti: present or not"}
+{"action": "zoom", "zoom": 2, "only": "22@30", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[22, 556, 2106, 1836, 2203]], "reason": "how the same word is set elsewhere, beside 3-134"}

@@ -8,3 +8,5 @@
 {"action": "zoom", "zoom": 2, "only": "36@40", "images": 1, "reason": "maked or marked"}
 {"action": "blind", "images": 1, "boxes": [["3-143", 36, 1163, 2616, 1358, 2706, 4]], "labels": ["36@52"]}
 {"action": "blind", "images": 1, "boxes": [["3-143", 12, 1516, 1178, 1702, 1266, 4], ["3-143", 42, 1491, 3019, 2158, 3112, 2]], "labels": ["12@69", "42@97"]}
+{"action": "zoom", "zoom": 2, "only": "41", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 386, 2976, 814, 3055]], "reason": "p. 112 is on dog-whips: is the number so printed"}
+{"action": "zoom", "zoom": 2, "only": "41@0", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 390, 2980, 811, 3047]], "reason": "the page number in the note"}

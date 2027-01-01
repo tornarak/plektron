@@ -9,3 +9,5 @@
 {"action": "zoom", "zoom": 4, "only": "13@50-75", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[13, 1435, 1234, 2045, 1319]], "reason": "comma or speck after family-group, one line lower"}
 {"action": "blind", "images": 1, "boxes": [["3-144", 13, 1622, 1234, 1920, 1319, 4]], "labels": ["13@69"]}
 {"action": "zoom", "zoom": 2, "only": "13@54-82", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[13, 1435, 1234, 2390, 1319]], "reason": "issue 506: what the print has there"}
+{"action": "zoom", "zoom": 2, "only": "43", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1243, 3056, 1644, 3133]], "reason": "the saying is on p. 417: is the number so printed"}
+{"action": "zoom", "zoom": 2, "only": "43@0", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1244, 3054, 1644, 3133]], "reason": "the page number in the note"}
