@@ -75,6 +75,8 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   - 1-005 and 1-141 follow two rulings of the editor: the key to the letters is one band, and a song's English set as verse is
     `MainZone-Other`. `config/zoning.md` has both, and a line for each mistake.
   - All twenty are in `llm/zones/`. The editor has approved sending the rest (2027-01-01).
+- **Reading: by Claude, not by DeepSeek** (the editor, 2027-01-01): the book is too dense for it. `page-reader` is the agent, and
+  `config/reading.md` is written. DeepSeek does the zone review only.
 
 ## Waiting on the editor
 
