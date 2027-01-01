@@ -80,8 +80,10 @@ as above: **look at every page a review changed**, and `--by model:deepseek-v4p1
 - **On a new book, twenty unlike pages first**, and look at all of them, the unchanged ones too.
 - **What it says it saw is no evidence.** It "confirmed in zoom" indents that are not there. `zones indents`
   tests every page by the lines' boxes: run it before `zones accept`, and look at what it lists.
+- **Nor is what it calls no type.** It called the last row of a table of letters a smudge. `zones check`
+  lists under `called_dirt` each `omit` that holds marks the size of letters: look at every one.
 - **A page left over is on the queue still**: send Claude reviewers for those, with the prompt `zones queue`
-  printed. So too when the account or the book's limit runs out (`config/deepseek.json`): do not wait.
+  printed. So too when the account runs out, which stops the batch: do not wait.
 - A dense page, a table of letters or a long list, can reach the limit of calls twice. Give it to Claude.
 - Two books may be out at once, each in its own copy; one book sends one batch of a pass at a time.
 

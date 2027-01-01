@@ -3301,11 +3301,11 @@ transcripts, and DeepSeek Harness's logs of the agents run there, and writes not
 
 ### agents batch PASS
 **Does** sends a queue of pages to DeepSeek, a page an agent (`harness/agent_batch.py`): the queue `zones queue` or `reading queue` wrote, by the agent file and under the guard a Claude agent has. Without `--commit`, what it should cost: the pages times the mean of such pages before, failed tries counted, with the middle one and the middle eight tenths. No such page before, no figure.
-**Reads** `review/_queue.txt` or the zoning queue, `config/deepseek.json` (the model and tier of each pass, how many at once, `limit_usd`), `data/agent_runs.jsonl`.
+**Reads** `review/_queue.txt` or the zoning queue, `config/deepseek.json` (the model and tier of each pass, how many at once, and a `limit_usd` if one is set), `data/agent_runs.jsonl`.
 **Writes** under `--commit`: `review/PP-NNN/zones.json`, or `proposal.json` with the numbers and records beside it; `data/agent_runs.jsonl`, a line a session; and while it runs a copy of the book under `scratch/`.
 **Exit** 0 every page home, or an estimate; 1 a page left, nothing queued, or a guard that did not hold; 2 usage.
 **Note** **nothing is sent until a live agent has been refused a page of `gt/ocr/`.** DSH starts without a plugin that fails to load, and the guards are one.
-**Note** **a page comes home as its session ends, if the agent stopped by itself and the work is whole**: every line read, or a verdict `zones check` passes. It is tried twice. What is left is on the queue still, unclaimed, for Claude's agents, and so is everything not sent when the money or `limit_usd` ran out: do not wait for more.
+**Note** **a page comes home as its session ends, if the agent stopped by itself and the work is whole**: every line read, or a verdict `zones check` passes. It is tried twice. What is left is on the queue still, unclaimed, for Claude's agents, and so is everything not sent when the account, or a `limit_usd`, ran out: do not wait for more.
 **Note** `reading check` and `reading accept` are still to be run, as after any batch.
 ```
 WHAT      zones, reading

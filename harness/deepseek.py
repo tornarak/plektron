@@ -52,8 +52,9 @@ def settings(root: Path) -> dict:
     if not isinstance(cfg.get("profile"), str):
         bad.append("profile is the name of a DSH profile")
     limit = cfg.get("limit_usd")
-    if isinstance(limit, bool) or not isinstance(limit, (int, float)) or limit <= 0:
-        bad.append("limit_usd is the dollars a book may cost")
+    if limit is not None and (isinstance(limit, bool) or not isinstance(limit, (int, float))
+                              or limit <= 0):
+        bad.append("limit_usd is the dollars a book may cost, or is absent for no limit")
     passes = cfg.get("passes") or {}
     for name in PASSES:
         one = passes.get(name) or {}
@@ -63,7 +64,7 @@ def settings(root: Path) -> dict:
         bad += [f"passes.{name} names {k}, which nothing reads" for k in one if k not in FIELDS]
         if isinstance(one.get("model"), str) and short(one["model"]) not in PRICES:
             bad.append(f"passes.{name}.model {short(one['model'])} has no price in usage.PRICES, "
-                       "so nothing could hold it to the limit")
+                       "so nothing could say what it costs")
     if bad:
         raise DeepSeekError(f"{p}: " + "; ".join(bad))
     return cfg

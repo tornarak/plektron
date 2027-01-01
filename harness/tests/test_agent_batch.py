@@ -129,6 +129,13 @@ def test_no_page_is_sent_to_an_account_with_nothing_left(book, monkeypatch):
     assert not (book / "review/1-003/zones.json").exists()
 
 
+def test_with_no_limit_set_every_page_is_sent(book, monkeypatch):
+    """The account is prepaid, and stops by itself (`test_no_page_is_sent_to_an_account…`)."""
+    limit(book, None)
+    send(book, monkeypatch)
+    assert B.estimate("zones", 1, book)["limit"] is None and waiting(book) == []
+
+
 def test_the_limit_is_not_gone_over(book, monkeypatch):
     send(book, monkeypatch)                                 # so that a page's cost is known
     for r in REFS:

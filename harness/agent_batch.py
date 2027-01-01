@@ -306,7 +306,7 @@ def estimate(name: str, n: int, root: Path) -> dict:
     good = sorted(r["usd"] for r in rows if _page_home(r))
     out = {"pass": name, "pages": n, "model": model, "by": len(good),
            "a_page": None, "middle": None, "from": None, "to": None, "usd": None,
-           "spent": round(spent(root), 2), "limit": D.settings(root)["limit_usd"]}
+           "spent": round(spent(root), 2), "limit": D.settings(root).get("limit_usd")}
     if good:
         mean = sum(r["usd"] for r in rows) / len(good)
         out |= {"a_page": round(mean, 4), "middle": round(statistics.median(good), 4),
@@ -355,7 +355,7 @@ class Batch:
                  say: Callable[[str], None] = lambda s: None, send=None, ahead: float = 10):
         self.p, self.root = PASS[name], Path(root).resolve()
         cfg = D.settings(self.root)
-        self.cfg, self.limit, self.profile = cfg["passes"][name], cfg["limit_usd"], cfg["profile"]
+        self.cfg, self.limit, self.profile = cfg["passes"][name], cfg.get("limit_usd"), cfg["profile"]
         self.jobs, self.say, self.ahead = jobs or self.cfg["jobs"], say, ahead
         self.send = send or D.session
         self.track = self.p.track(self.root)
@@ -408,7 +408,8 @@ class Batch:
         with self.lock:
             while self.running and not self.todo and not self.stopped:
                 self.lock.wait(1)
-            if not self.stopped and self.cost + (self.running + 1) * self.mean > self.limit:
+            if (not self.stopped and self.limit is not None
+                    and self.cost + (self.running + 1) * self.mean > self.limit):
                 self.stopped = f"${self.cost:.2f} of ${self.limit} spent"
             if not self.stopped and self.ends["failed"] >= HOPELESS and not self.ends["home"]:
                 self.stopped = f"{self.ends['failed']} failed and none came home"

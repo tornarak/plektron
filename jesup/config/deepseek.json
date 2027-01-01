@@ -2,8 +2,7 @@
   "_about": "How `harness agents batch` sends a queue to DeepSeek: read by harness/deepseek.py, checked at load. A text's own config/deepseek.json replaces this whole. The key is in DeepSeek Harness's own profile and never here.",
   "profile": "plektron-reader",
   "_profile": "the folder of that name under ~/.dsh/profiles/, which says which provider and holds its key",
-  "limit_usd": 25,
-  "_limit_usd": "a book's, over all its passes and failed tries (data/agent_runs.jsonl). At it no new page is sent (the editor, 2027-01-01)",
+  "_limit_usd": "`limit_usd`, a book's dollars over all its passes and failed tries, at which no new page is sent. None is set: the account is prepaid and suspends itself, and a batch then stops and leaves the rest on the queue (the editor, 2027-01-01)",
   "passes": {
     "zones": {"model": "accounts/fireworks/models/deepseek-v4p1-flash-1214", "effort": "high", "jobs": 48, "minutes": 20, "calls": 100},
     "reading": {"model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex", "effort": "high", "jobs": 48, "minutes": 25, "calls": 160}

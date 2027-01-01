@@ -91,8 +91,18 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
     and before `zones queue`.
   - Left to the reviewers: the first band of a page called a new paragraph where it runs on (4-035); the hung entries of a
     plate's explanation cut anyhow (1-040); a list of numbered signs taken for paragraphs (4-125).
-- **Lines** are being made with *The Koryak*'s recognizer (`lines predict --itinerary`). Then: `zones heads --all --commit`,
-  `zones queue --all`, `/review-zones`.
+- **Lines** with *The Koryak*'s recognizer (`lines predict --itinerary`), three workers to the graphics card at most, and one
+  while another session has it. Then `zones heads --all --commit`, `zones queue --all`, `agents batch zones --commit`.
+- **Zones reviewed by DeepSeek**, 2027-01-01, half a cent to a cent a page, in batches as the lines came. **Every page a review
+  changed was looked at**, and every page tested for indents (`zones indents`), for running heads against the book's list,
+  and for paragraphs cut with no picture between. Of the first 254, nine were put right by hand. Column windows of 1-017,
+  1-021, 1-023 and 1-029 are set by their own lines, since the black edge of the scan was taken for type.
+- **Read by DeepSeek and settled** (the editor, 2027-01-01), after a pilot of 16 pages; Claude read six of them as well, and the two
+  came out the same once settled. `reading settle`, blind readers, `--take`, then a look at the scan at each place left
+  (`--seen`). `ꞁ` and `x̣` were on no page of the pilot: look at the first pages that have them.
+  - **On one page, 2-041, it wrote `ʼ` for nearly every `ˊ`**, and doubted none. Settling asks about each, as the draft has them right.
+  - **The museum's numbers can be read off this scan**, and are keyed with their digits (the editor).
+  - In the captions they still stand as `(??/????)`, since a leaf reader's digits are not kept: to be read by themselves.
 
 ## Waiting on the editor
 
