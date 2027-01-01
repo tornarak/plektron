@@ -26,17 +26,17 @@ but where they say so.
 - **`ᴀ`, `ᴇ`, `ʟ`** are small capitals, inside a word or at its end.
 - **`g̣` and `ʟ̣`**: the dot stands under the letter, and the draft sometimes drops it. The scan has specks of
   its own: one that sits off the letter's middle, or under a letter that takes no dot, is not type.
-- **`˙` is a raised dot after its letter**, and part of the word: `ᴇn˙qaˊm`, `ñeˊus˙qät`.
+- **`˙` is a raised dot after its letter**, and part of the word: `ᴇn˙qaˊm`, `ñeˊus˙qät`.
 - **`ˊ` is a straight stroke leaning right**, and marks stress. A curled comma inside a Chukchee word is a
   slip of the printer's for it: key `ˊ`, and say so in a `doubt`. `Ya’nɵt` on 1-101 is the one known (the editor).
-- **The pause between two vowels is `'`**, the plain apostrophe, whatever its curl on the scan (the editor): `yiñe'a`,
+- **The pause between two vowels is `'`**, the plain apostrophe, whatever its curl on the scan (the editor): `yiñe'a`,
   in the key on 1-006. It is rare; a mark that leans straight is the stress.
 - **`ᵋ`** is small and raised, and may stand before the stress: `luᵋˊnin`.
-- **A roof, `ê`, or a bowl, `ŭ` `ĭ`**, over the letter. A bowl stands on `e` and `ᴇ` too (`aaˊlomkᴇlên`
+- **A roof, `ê`, or a bowl, `ŭ` `ĭ`**, over the letter. A bowl stands on `e` and `ᴇ` too (`aaˊlomkᴇlên`
   on 1-085), and waits for the editor: key the letter bare, and give the word
-  the `doubt` `aaˊlomkᴇlên => a bowl over the ᴇ`, every time. No letter here has the accent of `é`.
-- **`š`** is in the speech of women, in some songs.
-- A name keeps its stress before an English ending: `Uˊmqäqäi’s`.
+  the `doubt` `aaˊlomkᴇlên => a bowl over the ᴇ`, every time. No letter here has the accent of `é`.
+- **`š`** is in the speech of women, in some songs.
+- A name keeps its stress before an English ending: `Uˊmqäqäi’s`.
 - **Any letter keyed because it is the usual one gets a `doubt`**, with no exception.
 - Some songs are partly in Eskimo. Give a word's `language` only where the page says it.
 
@@ -50,3 +50,10 @@ but where they say so.
 - **Small capitals in English are keyed as capitals.***
 - A printer's sheet signature is keyed as printed: `9—JESUP NORTH PACIFIC EXPED., VOL. VIII.`
 - Words in parentheses and in square brackets are the translator's, and are keyed with them: `[themselves]`.
+
+**Writing it down**
+
+- **`resolved` with several letters**: `ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA`, each letter once.
+- **`doubt`, `as_printed` and `misprint`** are set with `reading set PP-NNN LINE --field doubt --value 'form => what else it may be'`,
+  which writes them as the file wants them. In the file each is an object, `{"form": "what else it may be"}`.
+- A letter cited on its own as a sound, `š` or `č`, goes in `resolved` and not in `native`.
