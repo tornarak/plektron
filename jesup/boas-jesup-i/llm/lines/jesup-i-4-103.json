@@ -1,0 +1,6 @@
+{"page": [5400, 7800], "fixes": [
+  {"op": "split", "line": [468, 3371, 2604, 3462], "at": 2035, "id": "corr_4-103-3371-2035", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "split", "line": [481, 6474, 3046, 6573], "at": 2075, "id": "corr_4-103-6474-2075", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [2035, 3371, 2604, 3462], "after": [619, 3466, 1001, 3557], "note": "line 37 ('woman's).') continues the left cell of line 36, so the right half 'For 1 canoe:' belongs after the whole left cell, as the right cell against a brace does in the 2-029 table.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [2075, 6474, 3046, 6573], "after": [624, 6573, 1200, 6673], "note": "line 100 ('coat with hood.') continues the left cell of line 99, so the right half 'For 1 slave of less value:' belongs after the whole left cell, before its own item at line 101.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

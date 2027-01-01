@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-005.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-6-005.xml; in.bands_sha256: 1f03d694349dcf455dd4c9601bb6a6053a8ff550d04a2aa357568d12b0d68817; in.bands_by: harness zones heads; in.verdict: review/6-005/zones.json; in.verdict_sha256: 7256443fad0a4c5f61a337605761f527b743f18c2a0581392d8cb38270cfb6f1; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+    <OtherTag ID="BT2" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+    <OtherTag ID="BT3" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
+    <OtherTag ID="BT4" LABEL="QuireMarksZone" DESCRIPTION="block type QuireMarksZone"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="877" VPOS="788" WIDTH="3548" HEIGHT="173" ID="head_6-005_009" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="877 788 4425 788 4425 961 877 961"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="877" VPOS="961" WIDTH="3548" HEIGHT="252" ID="dp_6-005_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="877 961 4425 961 4425 1213 877 1213"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="877" VPOS="1283" WIDTH="3548" HEIGHT="188" ID="dp_6-005_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="877 1283 4425 1283 4425 1471 877 1471"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="877" VPOS="1471" WIDTH="3548" HEIGHT="158" ID="llm6-005_010" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="877 1471 4425 1471 4425 1629 877 1629"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="877" VPOS="1681" WIDTH="3548" HEIGHT="104" ID="dp_6-005_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="877 1681 4425 1681 4425 1785 877 1785"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="877" VPOS="1837" WIDTH="3548" HEIGHT="731" ID="dp_6-005_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="877 1837 4425 1837 4425 2568 877 2568"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="877" VPOS="2568" WIDTH="3548" HEIGHT="1051" ID="dp_6-005_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="877 2568 4425 2568 4425 3619 877 3619"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="877" VPOS="3619" WIDTH="3548" HEIGHT="1876" ID="dp_6-005_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="877 3619 4425 3619 4425 5495 877 5495"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="877" VPOS="5512" WIDTH="3548" HEIGHT="119" ID="dp_6-005_007" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="877 5512 4425 5512 4425 5631 877 5631"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="877" VPOS="5631" WIDTH="3548" HEIGHT="141" ID="llm6-005_011" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="877 5631 4425 5631 4425 5772 877 5772"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

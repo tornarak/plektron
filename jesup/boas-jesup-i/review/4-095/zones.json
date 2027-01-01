@@ -1,0 +1,19 @@
+{
+  "ref": "4-095",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-095.xml",
+    "bands_sha256": "5dc645bf70f184569cb1b36ff2ef830d52bca2a618039f001c7feba8fb6354eb",
+    "lines_sha256": "394bf4d1748b7b59cbbe62f63084ba2d218ac98ef59dd25f584b0cfe56ead0cf"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 ('fished with hook and line...') has hpos 541, flush with line 3 (hpos 541) and all the following lines; it is the middle of a sentence carried over from the previous page, so the band starts mid-paragraph and is MainZone-Continued, not MainZone-P. Lines 4-16 beside the figure stay flush (hpos 546-554) with no paragraph opening; line 4 ('Others, again, speared...') is flush, so per the measured-indent rule it opens no paragraph and stays in this band."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

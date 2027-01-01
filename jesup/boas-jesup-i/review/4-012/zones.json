@@ -1,0 +1,11 @@
+{"ref": "4-012",
+ "reviewed": {"file": "mz/zones/jesup-i-4-012.xml", "bands_sha256": "9ddafad6528dec610892c5f531379ebfcb43bdf21ae4c14de572cc60956dc788",
+              "lines_sha256": "b287e9c69ad67fffbfaf03b4853eaf80c694ca2592f538dc75262d9121bc396d"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush with line 3 (hpos 1087 vs 1096), so the paragraph opened on an earlier page and this band is a continuation, not MainZone-P"},
+   {"op": "split", "line": 19, "label": "MainZone-P", "why": "line 19 ('3. The Nkamtci...') is indented (hpos 1282 vs 1079 on line 20): it opens a new numbered paragraph inside the band"},
+   {"op": "split", "line": 38, "label": "MainZone-P", "why": "line 38 ('The Spences Bridge band...') is indented (hpos 1278 vs 1061 on line 39): it opens a new paragraph inside the band"}
+ ],
+ "notes": [],
+ "questions": []}

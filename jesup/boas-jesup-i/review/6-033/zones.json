@@ -1,0 +1,11 @@
+{"ref": "6-033",
+ "reviewed": {"file": "mz/zones/jesup-i-6-033.xml",
+              "bands_sha256": "85eca9fad04eedcd7ead7d674e54f88805d65cf8875ee55dbe8b91c4f7008274",
+              "lines_sha256": "cc04fe9114ecaa94507b2a5c92f26d6a366a74ff5de3bd0c2a03cdce44dd7fd0"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 is flush with the lines below (hpos 819 against 823) and opens mid-sentence ('as of windings.'): a paragraph carried over from the previous page, MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

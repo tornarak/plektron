@@ -1,0 +1,10 @@
+{"ref": "1-024",
+ "reviewed": {"file": "mz/zones/jesup-i-1-024.xml", "bands_sha256": "519a2a175a94e3128813ab2577be80c9bca5236af123e1e930b99954012fb60f",
+              "lines_sha256": "6316d74173e7293b95a193bbc362ccc93d3fea109e02c9485ad63289ddfb77d1"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens flush at hpos 779, the same as lines 3-26 (768-779), and its text ('mous gap, ...') continues a paragraph from the previous page: no opening indent, so MainZone-Continued per the type's description, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

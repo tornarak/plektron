@@ -1,0 +1,30 @@
+{
+  "ref": "4-203",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-203.xml",
+    "bands_sha256": "9bec13da1d5e6e74fc65436c98f47a9aa564764ed2a5757dae33d4495f6b3850",
+    "lines_sha256": "f1e932a081310012c4f069f2df48779f20672d5cbeec9a23dfe5f13a1696965e"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins lower-case mid-sentence ('toward the sun.') and is flush at hpos 485, not indented: it continues the paragraph opened on the previous page, so the band is MainZone-Continued, not MainZone-P."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "band 4 opens at line 14 in the middle of the hyphenated word 'head-/band' with line 14 flush at hpos 489: no paragraph starts there, and the paragraph opened at line 6 runs through line 18."
+    },
+    {
+      "op": "split",
+      "line": 19,
+      "label": "MainZone-P",
+      "why": "line 19 ('Sometimes shamans...') is indented to hpos 689 against the 485-494 margin: it opens a new paragraph, so the band splits there as MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

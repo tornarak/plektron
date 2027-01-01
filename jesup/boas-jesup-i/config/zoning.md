@@ -22,7 +22,13 @@ this book sets and *The Chukchee* does not; what is proposed and not yet the edi
   no paragraph, whatever the sense.
 - **A heading in small capitals that runs into its paragraph**, closed by a stop and a dash (`MUSIC. — The
   Thompson Indians`), is the paragraph's own first line, in its `MainZone-P`.
-- **The running head and its page number may be one line or two**: leave them as the machine has them.
+- **The running head and its page number may be one line or two**: leave them as the machine has them. The book has
+  only these: an author and a title (`BOAS, THE MYTHOLOGY OF …`, `TEIT, THE THOMPSON INDIANS …`), `OF NORTHERN BRITISH
+  COLUMBIA.`, `INTRODUCTION.`, `OPERATIONS OF THE EXPEDITION IN 1897.`, `CONTENTS.` and `APPENDIX.`, each with the page's number.
+- **A chapter's title at the top of its first page is no running head** (`VI.—TRAVEL AND TRANSPORTATION; TRADE.`): it is
+  `MainZone-Other`. Such a page has its number at the foot, in brackets.
+- **The notes on figures in Part VI's Appendix II** (6-044 to 6-046, `Fig. 50. Baptiste considered …`) are paragraphs, each set in:
+  `MainZone-P`. Only the explanation of a plate has its entries as `MainZone-Other`.
 - **A paper's first page has no running head**: its number stands at the foot in brackets, a `QuireMarksZone`, and
   a printer's signature beside it is another.
 - Two columns of notes at the foot stay as the machine numbered them, a line each or one.

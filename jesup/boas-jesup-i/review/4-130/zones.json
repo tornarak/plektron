@@ -1,0 +1,9 @@
+{"ref": "4-130",
+ "reviewed": {"file": "mz/zones/jesup-i-4-130.xml", "bands_sha256": "16764930849c47066283750eac3d240639fefa422e064b3fd3cdfbb56f0261db",
+              "lines_sha256": "63f56f7519aa95166e112ce26ecf64c8021cbdb2a56cc8b98301fe0f934458e3"},
+ "bands": 2,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 opens 'near the sticks to enable the next party…', mid-sentence continuing from the previous page, and its hpos is 1187 against 1178-1191 for the flush lines below, so there is no opening indent; the band is a paragraph continuation, not a paragraph start. All lines 1-15 sit flush at ~1180 px with no later indent either."}
+ ],
+ "notes": [],
+ "questions": []}

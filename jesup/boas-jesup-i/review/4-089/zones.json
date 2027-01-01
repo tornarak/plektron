@@ -1,0 +1,9 @@
+{"ref": "4-089",
+ "reviewed": {"file": "mz/zones/jesup-i-4-089.xml", "bands_sha256": "a0dcd357be8db7abd697a7d28560e974033fa2aad038eb7e1bb14d3827f69c5d",
+              "lines_sha256": "132b84c7c86c495e4c8328ffef22d714e7f6fe06cb055dbb7d6a1d9d8896784b"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins 'of every eighty...' flush at hpos 628, same as line 3 (628) and all lines to 13: no opening indent and mid-sentence continuation from the previous page, so MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

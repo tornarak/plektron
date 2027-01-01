@@ -1,0 +1,19 @@
+{
+  "ref": "6-017",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-017.xml",
+    "bands_sha256": "1f97514a7e4cb57c1860efb474e74e39ceb69412fa3db8b741aef612353ad974",
+    "lines_sha256": "033a3245c286182e6320d36ef3a173b3da466a4628490d02886f68f13ae9ed65"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 opens mid-sentence ('animal head') flush at hpos 863; its apparent indent at line 4 (hpos 1565) is the column shifting beside the figure, which the convention says does not cut a paragraph. The band therefore continues a paragraph begun on the previous page, so MainZone-P contradicts MainZone-Continued's description."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,12 @@
+{"ref": "4-206",
+ "reviewed": {"file": "mz/zones/jesup-i-4-206.xml", "bands_sha256": "80e76a47feff27810dd0772a2c59035322e992e085171f9214080bd0ef3075a9",
+              "lines_sha256": "fae16f1ef79c9edf7ac40f836a53e0c4f94d7f52c4c265784b36a1b310d33d9c"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "band starts the page mid-sentence ('within two days, else the latter…'); line 2 has hpos 1391, flush with the measure (lines 3,5,6 hpos 1386-1391), so it opens no paragraph: MainZone-Continued, not MainZone-P."},
+   {"op": "split", "line": 42, "label": "MainZone-P",
+    "why": "line 42 ('Sometimes, when game could not be found…') has hpos 1603, indented ~210 px from the flush measure 1391-1399: it opens a new paragraph inside band 6, which must split there; the part above (lines 38-41) keeps MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,10 @@
+{"ref": "4-110",
+ "reviewed": {"file": "mz/zones/jesup-i-4-110.xml", "bands_sha256": "9cb34253e32d19c153f05fb22dad580f16583b9f8e3990ef3d600853b28d8bb8",
+              "lines_sha256": "dc131f52812b97ebad17b9d51ffaa584832dd371395b5bbccc8db31401d27274"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 has hpos 1139, flush with the left margin (indented paragraphs here are at hpos ~1343-1352): it continues the paragraph from the preceding page, so MainZone-Continued, not MainZone-P."},
+   {"op": "split", "line": 34, "label": "MainZone-P", "why": "line 34 has hpos 1352, indented ~210 px from the margin, opening a new paragraph ('The tribes with which the Thompson Indians made war...') inside band 5."}
+ ],
+ "notes": [],
+ "questions": []}

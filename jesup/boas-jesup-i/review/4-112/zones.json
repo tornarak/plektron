@@ -1,0 +1,19 @@
+{
+  "ref": "4-112",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-112.xml",
+    "bands_sha256": "51d618e76661c3ec049698e906281157fc384cbdb6cae341d2a3629185ea49dc",
+    "lines_sha256": "6204ff08e5bfbfb1a62fd79afda9e0aa2fe94635324cc7b0e0c6baa92a14c479"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins mid-sentence ('are looked down upon...') and is flush at hpos 1135, not indented; it continues a paragraph opened on the previous page, so the band is MainZone-Continued, not MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

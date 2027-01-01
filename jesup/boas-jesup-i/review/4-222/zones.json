@@ -1,0 +1,19 @@
+{
+  "ref": "4-222",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-222.xml",
+    "bands_sha256": "3fd3662237fb9b0452d3de315014c95dcce49293163c40c945485b8b0c792401",
+    "lines_sha256": "66e5d39298ff2b6517adf31e6e19ace4e56bfc89adf03e3b57aefe288f7c1574"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "split",
+      "line": 42,
+      "label": "MainZone-P",
+      "why": "line 42 is indented ~200 px (hpos 1690 against 1490 on line 41) and opens a new paragraph, so it starts its own MainZone-P band."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

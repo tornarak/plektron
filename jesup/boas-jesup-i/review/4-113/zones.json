@@ -1,0 +1,9 @@
+{"ref": "4-113",
+ "reviewed": {"file": "mz/zones/jesup-i-4-113.xml", "bands_sha256": "4ddbd90d090e655c67c18697370fcf9c62751cd3e9a3e46e50f6ede5027166b3",
+              "lines_sha256": "d258d2943529de0fb8a1466fb86119097f17a6a7e2688d2e195b822a19b02123"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush left at hpos 732 (matching the body measure, no opening indent) and begins mid-sentence 'dangerous to proceed farther', continuing a paragraph opened on the preceding page: MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

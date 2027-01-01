@@ -1,0 +1,19 @@
+{
+  "ref": "1-036",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-036.xml",
+    "bands_sha256": "4cbcde23f3a499efb0c6d664481d48bb8919a938a8c758d2ecc83334cb219e32",
+    "lines_sha256": "11d7f84c3d4281c254c2130a61a15b30577a4b0c9a7b72c7306cc8961c8d493f"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 is flush at hpos 681, matching line 3 at 678, and begins mid-sentence ('represents the throat...'); the band is the continuation of a paragraph opened on the previous page, not a paragraph start. Lines 2-22 all stay at the left margin."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

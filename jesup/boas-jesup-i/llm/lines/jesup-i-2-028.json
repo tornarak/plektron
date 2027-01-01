@@ -1,0 +1,7 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "split", "line": [2752, 5594, 4721, 5685], "at": 4270, "id": "corr_2-028-5594-4270", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [4252, 5707, 5154, 5819], "after": [2739, 5789, 3689, 5906], "note": "Line 38 is the ancestor value against the brace for row 3, read before that row's village and location (lines 39-40); it belongs after line 40 so the row reads village, location, ancestors.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [2817, 6101, 4213, 6205], "after": [2748, 6019, 4248, 6123], "note": "Line 46 is the second location line of row 4 and belongs with line 44, before the ancestor value line 45.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [2817, 6170, 3294, 6274], "before": [4283, 6040, 5158, 6162], "note": "Line 48 is the third location line of row 4 and belongs after line 46 and before the ancestor entry at line 45.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [2826, 6413, 4066, 6517], "after": [2744, 6335, 4244, 6426], "note": "Line 52 is the second location line of row 5 and belongs after line 50, before the ancestor entry at line 51.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

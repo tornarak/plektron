@@ -1,0 +1,24 @@
+{
+  "ref": "1-016",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-016.xml",
+    "bands_sha256": "c021a8c798b98f2a4db138a04adc9ca704f0c85193ad3d4701e1b86c4c8987c4",
+    "lines_sha256": "e6b40758ae7f04a835e569a50e96c592bf49855dfcf1f590ba2a3f85954e6c04"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "line 3 ('proceeds.') is flush at hpos 1191, the same as lines 1-2 above, and completes their sentence, so it is the continuation of the paragraph opened earlier and not a MainZone-P start; it joins band 2, MainZone-Continued"
+    },
+    {
+      "op": "split",
+      "line": 32,
+      "label": "MainZone-P",
+      "why": "line 32 is indented at hpos 1391 against the flush body margin (~1191): it opens the paragraph 'The peculiar interest...' inside band 5"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

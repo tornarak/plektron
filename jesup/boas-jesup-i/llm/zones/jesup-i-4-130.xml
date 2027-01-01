@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-130.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-4-130.xml; in.bands_sha256: 16764930849c47066283750eac3d240639fefa422e064b3fd3cdfbb56f0261db; in.bands_by: harness zones heads; in.verdict: review/4-130/zones.json; in.verdict_sha256: fb67017595a58521e22cdac69095d757d34da4e0750c4a407d3585719a4a566b; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1190" VPOS="1473" WIDTH="3548" HEIGHT="191" ID="head_4-130_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1190 1473 4738 1473 4738 1664 1190 1664"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1190" VPOS="1733" WIDTH="3548" HEIGHT="1803" ID="dp_4-130_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1190 1733 4738 1733 4738 3536 1190 3536"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

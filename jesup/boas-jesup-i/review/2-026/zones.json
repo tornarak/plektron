@@ -1,0 +1,19 @@
+{"ref": "2-026",
+ "reviewed": {"file": "mz/zones/jesup-i-2-026.xml",
+              "bands_sha256": "895f75dde5d64165c3af48948c0e34bdd2158d85d418fe4e62211777a7fea4d5",
+              "lines_sha256": "e584e88ec248a17bf62869f47aaad4a999ba91cfff28358a53ae73de144b2ffd"},
+ "bands": 13,
+ "edits": [
+   {"op": "merge", "band": 3,  "why": "line 13 continues the paragraph of band 2 (hpos 1513, flush); one-line band splits the continuation"},
+   {"op": "merge", "band": 4,  "why": "line 14 continues the paragraph (hpos 1513, flush); no paragraph break"},
+   {"op": "merge", "band": 5,  "why": "line 15 continues the paragraph (hpos 1513, flush); no paragraph break"},
+   {"op": "merge", "band": 6,  "why": "line 16 continues the paragraph (hpos 1508, flush); no paragraph break"},
+   {"op": "merge", "band": 7,  "why": "line 17 continues the paragraph (hpos 1513, flush); no paragraph break"},
+   {"op": "merge", "band": 8,  "why": "line 18 continues the paragraph (hpos 1508, flush); no paragraph break"},
+   {"op": "merge", "band": 9,  "why": "line 19 continues the paragraph (hpos 1513, flush); no paragraph break"},
+   {"op": "merge", "band": 10, "why": "line 20 continues the paragraph (hpos 1517, flush); no paragraph break"},
+   {"op": "merge", "band": 11, "why": "line 21 continues the paragraph (hpos 1517, flush); no paragraph break"},
+   {"op": "merge", "band": 12, "why": "lines 22-24 end the same paragraph (hpos 1508-1513, flush); the break is at line 25, which is already band 13"}
+ ],
+ "notes": [],
+ "questions": []}

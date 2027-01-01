@@ -1,0 +1,19 @@
+{
+  "ref": "4-088",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-088.xml",
+    "bands_sha256": "ec76c020e1dd89901f1d1d94e23ffc51294e11b2efa4ca9c3480f7deab581902",
+    "lines_sha256": "7a1ace7f046140579522917c1f002cfaf7b941a0b7b82d9138c70b493de00440"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins at hpos 1213, flush with the following lines (1213-1217), not indented like the paragraph starts at line 5 (1417), 28 (1421), 32 (1434) and 41 (1430); it continues the paragraph from the preceding page, so MainZone-Continued."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

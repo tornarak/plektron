@@ -1,0 +1,11 @@
+{"ref": "4-125",
+ "reviewed": {"file": "mz/zones/jesup-i-4-125.xml", "bands_sha256": "a8056ee2823b73e6d28758c86a966f720056c7f324988e7ddbc1ce1c604ca6fb",
+              "lines_sha256": "52de5977a2bf556e027163b23f6af088a4eb6daef9b1d5adf9ec86c904f23d9a"},
+ "bands": 18,
+ "edits": [
+   {"op": "split", "line": 14, "label": "MainZone-P", "why": "line 14 ('4. Bush.') is indented, hpos 897 against 901 for line 13 and 697 for line 15: it opens a new numbered paragraph, MainZone-P"},
+   {"op": "split", "line": 20, "label": "MainZone-P", "why": "line 20 ('7. Old man.') is indented, hpos 901 against 693 for line 21: it opens a new numbered paragraph inside band 7, MainZone-P"},
+   {"op": "merge", "band": 9, "why": "line 24 is flush at hpos 697, continuation of item 8 begun on indented line 22 (hpos 897), mid-sentence 'first and second extended horizontally...': the band starts in the middle of a paragraph and joins the band above"}
+ ],
+ "notes": [],
+ "questions": []}

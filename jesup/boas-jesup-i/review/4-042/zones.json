@@ -1,0 +1,13 @@
+{"ref": "4-042",
+ "reviewed": {"file": "mz/zones/jesup-i-4-042.xml",
+              "bands_sha256": "d0c1eb2f71331d222a9312b20be42a2ecbb579300eb9f9a953bf985ca17154c9",
+              "lines_sha256": "da787b80c4d340d78b30405c80c39e22bb111888291b5f06e27d590ce5b54b6a"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 1 is flush at hpos 1174 and opens lowercase mid-sentence ('most common kind...'), continuing a paragraph opened on the previous page: no opening indent, so MainZone-Continued, not MainZone-P"},
+   {"op": "merge", "band": 3,
+    "why": "line 4 ('kets served as kettles...', hpos 3389) completes 'open bas-' at the end of line 3 and the text runs on through lines 22-26 flush at hpos ~1174 with no indent; the figure is beside the column, and a paragraph is not cut where the column narrows or widens, so lines 4-26 are the same continuing paragraph as lines 1-3"}
+ ],
+ "notes": [],
+ "questions": []}

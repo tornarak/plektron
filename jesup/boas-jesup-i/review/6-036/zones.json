@@ -1,0 +1,9 @@
+{"ref": "6-036",
+ "reviewed": {"file": "mz/zones/jesup-i-6-036.xml", "bands_sha256": "cdbde4a385b41c940608398bcfa05f2cfea47062e98a47e5b2035ff4090fd722",
+              "lines_sha256": "180db0c77a46c4f7d4f15e5060317a07d0c0355a6bd9c80607f0e1aee3867471"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 ('body. In these pouches…') is flush at hpos 1023 with the lines below, continuing a paragraph from the previous page; no opening indent, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

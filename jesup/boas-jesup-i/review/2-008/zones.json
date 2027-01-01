@@ -1,0 +1,10 @@
+{"ref": "2-008",
+ "reviewed": {"file": "mz/zones/jesup-i-2-008.xml", "bands_sha256": "809970f3e92af1081d7f7b5d77991e08218ea785aed4edecfb399978ae2640b5",
+              "lines_sha256": "6b813c73ef11cda765a8ab323a3c5eeeca67a0e6c62db177e0b93327aa894f05"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 38, "label": "MainZone-P", "why": "line 38 is indented (hpos 1760 vs ~1565 for lines 39-42): it opens a new paragraph, MainZone-P, so band 5 splits there."},
+   {"op": "add-line", "x0": 1596, "y0": 6319, "x1": 5105, "y1": 6405, "why": "the unlined row is a printed text line ('house to which people go”). In front of the house stands a post called') between lines 41 and 42; it has no line number."}
+ ],
+ "notes": [],
+ "questions": []}

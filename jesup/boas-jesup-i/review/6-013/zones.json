@@ -1,0 +1,12 @@
+{"ref": "6-013",
+ "reviewed": {"file": "mz/zones/jesup-i-6-013.xml",
+              "bands_sha256": "10ceb34e548f50248479c14041c7ddb010e2623a619b0c82c3c3e8e71a4d935d",
+              "lines_sha256": "5b1e1142f455a2b99efb02eaba19afc60ce42c9759ec19b1b6d807735d656539"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 starts 'of these is specialized...' mid-sentence from the previous page and its hpos is 845, flush with lines 2-4: no opening indent, so a continuing paragraph, not MainZone-P"},
+   {"op": "merge", "band": 6, "why": "line 16 'These, like the sea-shells...' continues the paragraph opened by line 15; hpos is 3074 vs 3066 below (8 px, no indent), and the convention says beside a figure a paragraph is not cut where the column narrows or widens"},
+   {"op": "merge", "band": 7, "why": "line 22 'the coast.' is the tail of the same sentence and paragraph as lines 15-21; a band starting mid-paragraph merges into the one above"}
+ ],
+ "notes": []
+}

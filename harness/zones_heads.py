@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 from difflib import SequenceMatcher
 from pathlib import Path
+from statistics import median
 
 from . import provenance
 from . import zones as zmod
@@ -27,6 +28,8 @@ OCR_STORE = "mz/ocr"
 LIKE = 0.85
 #: A head of fewer letters is also a heading (`APPENDIX`), and wants its page number beside it.
 LONG = 16
+#: A title is set larger than the text, and a running head smaller: in heights of the page's lines.
+TALL = 1.25
 #: How many rows from the top one may be: a speck may be boxed above it.
 ROWS = 3
 
@@ -51,13 +54,18 @@ def rows_of(lines: list[dict]) -> list[list[dict]]:
 def head_row(lines: list[dict], heads: list[str]) -> tuple[int, int, float, float] | None:
     """The top and bottom of the page's running head, the bottom of the row over it and the top of
     the row under it, or None where it has none."""
-    rows = rows_of(lines)
+    rows, usual = rows_of(lines), median(r["height"] for r in lines if r.get("height")) \
+        if any(r.get("height") for r in lines) else 0
     for i, row in enumerate(rows[:ROWS]):
         said = " ".join(r.get("text") or "" for r in sorted(row, key=lambda r: r["hpos"]))
         got = _letters(said)
-        for h in map(_letters, heads):
+        tall = max(r["height"] for r in row) > TALL * usual
+        for head, h in zip(heads, map(_letters, heads), strict=True):
+            numbered = len(re.findall(r"\d", said)) > len(re.findall(r"\d", head))
+            # With no number beside it, a short one or a large one is the chapter's own title
+            # (Jesup Volume I, 1-021: OPERATIONS OF THE EXPEDITION IN 1897).
             if (SequenceMatcher(None, got, h, autojunk=False).ratio() >= LIKE
-                    and (len(h) >= LONG or re.search(r"\d", said))):
+                    and (numbered or (len(h) >= LONG and not tall))):
                 return (min(r["vpos"] for r in row),
                         max(r["vpos"] + r["height"] for r in row),
                         max((r["vpos"] + r["height"] for r in rows[i - 1]), default=0)

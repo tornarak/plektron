@@ -1,0 +1,10 @@
+{"ref": "1-038",
+ "reviewed": {"file": "mz/zones/jesup-i-1-038.xml", "bands_sha256": "17101ad3fafede3a0f0343e2287184f92912019083d913946d63880c39160b38",
+              "lines_sha256": "50ecc2a3bd90623aa813291d318b62e4ab1d4b2dc0db453ea44bb921ca7df24f"},
+ "bands": 4,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "band 2 is an empty sliver (893-952) holding no line between the running head and line 2; merging band 3 into it gives the body one band with band 2's label MainZone-Continued, which is right: line 2 opens mid-sentence ('of the sun, are identical') flush at hpos 674, the same as lines 3-12 (674-678), so it continues a paragraph opened on the previous page, not MainZone-P."},
+   {"op": "merge", "band": 4, "why": "line 13 'coast.' completes the sentence 'the North Pacific / coast.' at hpos 685, flush with lines 2-12 (674; the 11 px is the left bearing of a round 'c', not an indent), so it continues the paragraph and joins the band above instead of opening a new MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,10 @@
+{"ref": "4-133",
+ "reviewed": {"file": "mz/zones/jesup-i-4-133.xml", "bands_sha256": "ce73563296572613e0ad94271a09a64eaf3ebc1fc006e7683332a184a3356638",
+              "lines_sha256": "8e0aae9cac67d804741d51ea74c526021c8bd98cddfb1f4a1657c0a14f4f133c"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts flush at hpos 814, the same as line 3 (814), and its text 'from either its father's or mother's ancestors' continues a sentence opened on the previous page: no opening indent, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

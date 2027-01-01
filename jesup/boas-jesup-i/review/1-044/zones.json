@@ -1,0 +1,42 @@
+{
+  "ref": "1-044",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-044.xml",
+    "bands_sha256": "583c5bca3739d57083e3368bff09380825b4b01ca6ffcd8c4e3ae83e6cc015d9",
+    "lines_sha256": "9b8b42c7309dcd6aaab4943cc955c9d76dd5ffd3b26b8dc5e12f4d730d1f4130"
+  },
+  "bands": 21,
+  "edits": [
+    {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "The only line at the head is the plate-explanation heading EXPLANATION OF PLATE II. (line 0); there is no running head on this page, and the convention makes the explanation's heading one MainZone-Other band."},
+    {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "Each Fig. entry of a plate explanation is a MainZone-Other band; band 3 heads the Fig. 1-5 entries (lines 1-15), which the machine cut into MainZone-P lines."},
+    {"op": "relabel", "band": 15, "label": "MainZone-Other", "why": "Line 19 continues the Fig. 7 entry, which the convention makes a MainZone-Other band; band 15 is the top of the Fig. 7-12 run."},
+    {"op": "relabel", "band": 17, "label": "MainZone-Other", "why": "Line 30 opens the Fig. 13 entry of the plate explanation, a MainZone-Other band by convention."},
+    {"op": "merge", "band": 2, "why": "Line 0 is the heading EXPLANATION OF PLATE II.; band 1 is an empty RunningTitleZone over the top of that same heading line (line 0 centre falls in band 2), so the heading should be one MainZone-Other band."},
+    {"op": "merge", "band": 4, "why": "Band 4 mixes the end of Fig. 1 (line 2) with the start of Fig. 2 (line 3); join it to the Fig. 1-5 run so splits can cut at the Fig. starts."},
+    {"op": "merge", "band": 5, "why": "Line 4 is the second line of the Fig. 2 entry; join into the Fig. 1-5 run to be split at Fig. starts."},
+    {"op": "merge", "band": 6, "why": "Band 6 mixes the end of Fig. 2 (line 5) with the start of Fig. 3 (line 6); join into the Fig. 1-5 run."},
+    {"op": "merge", "band": 7, "why": "Line 7 is the second line of the Fig. 3 entry; join into the Fig. 1-5 run."},
+    {"op": "merge", "band": 8, "why": "Band 8 mixes the end of Fig. 3 (line 8) with the start of Fig. 4 (line 9); join into the Fig. 1-5 run."},
+    {"op": "merge", "band": 9, "why": "Line 10 is the second line of the Fig. 4 entry; join into the Fig. 1-5 run."},
+    {"op": "merge", "band": 10, "why": "Band 10 mixes the end of Fig. 4 (line 11) with the start of Fig. 5 (line 12); join into the Fig. 1-5 run."},
+    {"op": "merge", "band": 11, "why": "Line 13 is the second line of the Fig. 5 entry; join into the Fig. 1-5 run."},
+    {"op": "merge", "band": 12, "why": "Line 14 is the third line of the Fig. 5 entry; join into the Fig. 1-5 run."},
+    {"op": "merge", "band": 13, "why": "Line 15 is the last line of the Fig. 5 entry; join into the Fig. 1-5 run so splits can cut at lines 3, 6, 9, 12."},
+    {"op": "merge", "band": 16, "why": "Band 16 starts with line 20, the tail of the Fig. 7 entry, then runs over the separate Fig. 8-12 entries; join to the Fig. 7 run so splits can cut at lines 21, 22, 23, 25, 28."},
+    {"op": "merge", "band": 18, "why": "Line 31 is the second line of the Fig. 13 entry; join to band 17 with line 32."},
+    {"op": "merge", "band": 19, "why": "Line 32 is the last line of the Fig. 13 entry; join so lines 30-32 form one MainZone-Other band."},
+    {"op": "split", "line": 3, "label": "MainZone-Other", "why": "Line 3, at hpos 975, opens the Fig. 2 entry; convention makes each Fig. entry a MainZone-Other band of its own."},
+    {"op": "split", "line": 6, "label": "MainZone-Other", "why": "Line 6, at hpos 975, opens the Fig. 3 entry; each Fig. entry is a MainZone-Other band."},
+    {"op": "split", "line": 9, "label": "MainZone-Other", "why": "Line 9, at hpos 968, opens the Fig. 4 entry; each Fig. entry is a MainZone-Other band."},
+    {"op": "split", "line": 12, "label": "MainZone-Other", "why": "Line 12, at hpos 968, opens the Fig. 5 entry; each Fig. entry is a MainZone-Other band."},
+    {"op": "split", "line": 21, "label": "MainZone-Other", "why": "Line 21, at hpos 968, opens the Fig. 8 entry; each Fig. entry is a MainZone-Other band."},
+    {"op": "split", "line": 22, "label": "MainZone-Other", "why": "Line 22, at hpos 968, opens the Fig. 9 entry; each Fig. entry is a MainZone-Other band."},
+    {"op": "split", "line": 23, "label": "MainZone-Other", "why": "Line 23, at hpos 964, opens the Fig. 10 entry; each Fig. entry is a MainZone-Other band."},
+    {"op": "split", "line": 25, "label": "MainZone-Other", "why": "Line 25, at hpos 960, opens the Fig. 11 entry; each Fig. entry is a MainZone-Other band."},
+    {"op": "split", "line": 28, "label": "MainZone-Other", "why": "Line 28, at hpos 968, opens the Fig. 12 entry; each Fig. entry is a MainZone-Other band."},
+    {"op": "split", "line": 35, "label": "MainZone-Other", "why": "Line 35, at hpos 960, opens the Fig. 15 entry; each Fig. entry is a MainZone-Other band of its own."},
+    {"op": "absorb", "line": 18, "into": "below", "why": "Line 18 is the first line of the Fig. 7 entry (hpos 968, same hang as the Fig. starts) but fell outside every band; it belongs with lines 19-20 in the Fig. 7 MainZone-Other band."}
+  ],
+  "notes": [],
+  "questions": []
+}

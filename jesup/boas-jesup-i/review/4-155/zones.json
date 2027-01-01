@@ -1,0 +1,16 @@
+{"ref": "4-155",
+ "reviewed": {"file": "mz/zones/jesup-i-4-155.xml", "bands_sha256": "7dae892642dd3534be8daf7a3d2dd8360bea41ad30acd455ca5efb64c5b4b0f7",
+              "lines_sha256": "563948b5a35c92eb0e1d5ab78e5558cfca67c34d0c4822c0c3f5919640c4e52a"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 is flush at hpos 927 with 'digging and other hard work.', a sentence carried over from the previous page; it opens no paragraph, so MainZone-Continued, not MainZone-P."},
+   {"op": "merge", "band": 3,
+    "why": "band 3 continues the same paragraph from band 2 (line 10 'or she placed...' runs on from line 9) and the cut at line 10 is only where the figure narrows the column; the convention says a paragraph is not cut where the column narrows or widens beside a figure."},
+   {"op": "split", "line": 27, "label": "MainZone-P",
+    "why": "line 27 'The first four days...' is indented to hpos 1144 against the 931-940 margin (~210 px): a paragraph start, MainZone-P."},
+   {"op": "split", "line": 38, "label": "MainZone-P",
+    "why": "line 38 'During the first four days...' is indented to hpos 1144 against the 931-940 margin: a new paragraph opening inside the body band, MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

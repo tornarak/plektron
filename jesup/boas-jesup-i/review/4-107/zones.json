@@ -1,0 +1,35 @@
+{
+ "ref": "4-107",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-107.xml",
+  "bands_sha256": "04c3eb714d24e1d8b1d7fb80e3ebd53acf382c23102b11d50a4733c5193136ea",
+  "lines_sha256": "1f816aa3914edcbf8187149ce7ea8abc5d0e76e73660d85a3063d7c9babb6bd5"
+ },
+ "bands": 6,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-Continued",
+   "why": "line 3 is flush with line 2 and line 4 (hpos 680, 680, 684) and continues the sentence begun 'Lower Thompsons. Pipe tomahawks, and other steel or iron tomahawks and'; an indent is measured (hpos) and a flush line opens no paragraph, so the band is continuation, not MainZone-P"
+  },
+  {
+   "op": "merge",
+   "band": 3,
+   "why": "band 3 holds line 4 'Hudson Bay Company and the Okanagon.', the continuation of the same paragraph as line 3; with band 2 not a paragraph start, lines 3-4 are one MainZone-Continued band"
+  },
+  {
+   "op": "absorb",
+   "line": 2,
+   "into": "below",
+   "why": "line 2 'Lower Thompsons. Pipe tomahawks, and other steel or iron tomahawks and' is flush at the body margin (hpos 680, same as lines 3-4) and is body text continuing the paragraph from the previous page; it belongs with the band below, not outside every band"
+  },
+  {
+   "op": "merge",
+   "band": 5,
+   "why": "band 5 (lines 7-36) continues the paragraph 'A coat of mail was sometimes made...' that opens indented at line 5 (hpos 875, band 4); the lines sit in a narrowed column beside the figure, and beside a figure a paragraph is not cut where the column narrows or widens"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

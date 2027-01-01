@@ -1,0 +1,29 @@
+{
+  "ref": "6-021",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-021.xml",
+    "bands_sha256": "718461fe0af2f5316a680b05053bfa84d2cf1c46f552cea673008beee744c323",
+    "lines_sha256": "28c71bdff6a67c7bc56afbed258bc8f9f85c8c1fb27368a3d67dc822cb9966a3"
+  },
+  "bands": 9,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 is flush at hpos 858, the same as the following lines, so the paragraph was opened on the previous page; a top-of-page band with no opening indent is MainZone-Continued, not MainZone-P."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Line 9 continues the same sentence and paragraph from line 8 at the same flush hpos 858; the split at 2123 cuts through one paragraph, so band 3 joins band 2."
+    },
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "Line 32 is flush in the narrow column beside the figures (hpos 3452) and continues line 31's sentence and paragraph; by the convention that a paragraph is not cut where a column narrows beside a figure, band 7 joins band 6."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

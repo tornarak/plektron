@@ -1,0 +1,21 @@
+{
+ "ref": "4-197",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-197.xml",
+  "bands_sha256": "871ce4de2adddd96f49625714c393da81dccff9e47bdb6e659faf56d81f89c7e",
+  "lines_sha256": "f211513474d457974e392032562325ad5bf1a266cb22650f6f310684e94b9d93"
+ },
+ "bands": 6,
+ "edits": [
+  {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+   "why": "line 2 has hpos 715, flush with the following lines (hpos ~706-715), so it carries no opening indent; this is body text continuing a paragraph from the previous page, not a paragraph start."},
+  {"op": "split", "line": 12, "label": "MainZone-P",
+   "why": "line 12 has hpos 901 against the margin at ~700, an indent of about 200 px: it opens a new paragraph, 'Guardian spirits of fishermen were'."},
+  {"op": "split", "line": 16, "label": "MainZone-P",
+   "why": "line 16 has hpos 905 against the margin at ~700, an indent of about 200 px: it opens a new paragraph, 'Gamblers, runners, etc.'."},
+  {"op": "split", "line": 28, "label": "MainZone-P",
+   "why": "line 28 has hpos 897 against the margin at ~700, an indent of about 200 px: it opens a new paragraph, 'Animals that had no mysterious power'."}
+ ],
+ "notes": [],
+ "questions": []
+}

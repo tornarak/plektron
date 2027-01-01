@@ -1,0 +1,22 @@
+{"ref": "4-077",
+ "reviewed": {"file": "mz/zones/jesup-i-4-077.xml", "bands_sha256": "f1fe7456fbcd0807ccab042654c2cecbc30010a5639d0659574edcf7d043a22c",
+              "lines_sha256": "48af5f9df5c0b6867c5ee17083e0a5b8f3a9771fc5563c0e86ad7be8e07c952d"},
+ "bands": 10,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 is flush at hpos 611, level with lines 3-8 (612-628), so the paragraph opened on an earlier page and only continues here: MainZone-Continued."},
+   {"op": "merge", "band": 3,
+    "why": "line 4 is flush (hpos 624) and continues the same sentence as lines 2-3 ('dry grass or / bark, and buried...'): the band begins mid-paragraph."},
+   {"op": "merge", "band": 4,
+    "why": "line 5 is flush (hpos 619) and continues line 4 ('taken out / and roasted or boiled'): mid-paragraph."},
+   {"op": "merge", "band": 5,
+    "why": "band 5 holds no line at all, a bare slice of y 2132-2193 inside the paragraph running from line 2 to line 8; it joins the band above."},
+   {"op": "merge", "band": 6,
+    "why": "line 6 is flush (hpos 615) and continues line 5 ('prepared in / and roasted or boiled'): mid-paragraph."},
+   {"op": "merge", "band": 7,
+    "why": "line 7 is flush (hpos 619) and continues line 6 ('division of the / tribe'): mid-paragraph."},
+   {"op": "merge", "band": 8,
+    "why": "line 8 ('tribe.', hpos 619) closes the sentence and the paragraph begun before the page; it is not an indent, so it stays in the paragraph's band."}
+ ],
+ "notes": [],
+ "questions": []}

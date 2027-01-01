@@ -1,0 +1,9 @@
+{"ref": "4-115",
+ "reviewed": {"file": "mz/zones/jesup-i-4-115.xml", "bands_sha256": "94f2b1bf9fe95a93672d1a92b3bebb5ce2d47faa0fc6a920a2b4d02a1d83d137",
+              "lines_sha256": "30933e0a38cae5fbf373fb953cad71abb18ebda0c756b5569a817333e0173175"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins mid-sentence (\"thread or with a painted ring\") at hpos 663, flush with the following body lines, and lines 2-42 have no indented paragraph start; so this band is a continuation, not a paragraph start (MainZone-P requires an indented first line)."}
+ ],
+ "notes": [],
+ "questions": []}

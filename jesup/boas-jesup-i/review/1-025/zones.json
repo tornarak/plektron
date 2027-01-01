@@ -1,0 +1,44 @@
+{
+  "ref": "1-025",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-025.xml",
+    "bands_sha256": "64e640fd5b9af71b3eebc7e95aa2d03048ff8659f6a38fa0015050d99852972a",
+    "lines_sha256": "63d5ec889b0912e7fbe1243484f5be6e04db92d6b8f761347683fce7afc3caec"
+  },
+  "bands": 8,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush with the body margin (hpos 160, against 188-207 for flush lines and 391 for the indented line 4) and continues the sentence from the previous page ('Indians. This plan was carried out...'); it opens no paragraph, so MainZone-P is wrong."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "line 3 ('nearly the same time.') is flush (hpos 199) and completes the sentence begun at line 2; the two lines are one continuation paragraph, so band 3 joins band 2."
+    },
+    {
+      "op": "split",
+      "line": 17,
+      "label": "MainZone-P",
+      "why": "line 17 ('Mr. Smith, after his return...') is indented (hpos 391, against 188-207 for the flush lines 5-16), opening a new paragraph in the middle of band 4."
+    },
+    {
+      "op": "relabel",
+      "band": 8,
+      "label": "MainZone-Other",
+      "why": "line 42 'F. B.' is the author's initials/attribution at the foot, not the bracketed page number or the printer's sheet signature at the left for which QuireMarksZone is defined; an attribution is a band of its own, MainZone-Other."
+    },
+    {
+      "op": "omit",
+      "x0": 150,
+      "y0": 639,
+      "x1": 520,
+      "y1": 749,
+      "why": "this is the small ink blot/smudge at the top-left margin, not printed type."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

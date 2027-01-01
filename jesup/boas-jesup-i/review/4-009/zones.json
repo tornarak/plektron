@@ -1,0 +1,10 @@
+{"ref": "4-009",
+ "reviewed": {"file": "mz/zones/jesup-i-4-009.xml", "bands_sha256": "b42c1322c57332c2048eb8c6181442f6853c4b37a1892db968ad934ebecda579",
+              "lines_sha256": "7f07cecb03456bee602e2d07053ffc4edc0ab18240d534b4c535ec2b34de6bf8"},
+ "bands": 6,
+ "edits": [
+   {"op": "add-line", "x0": 885, "y0": 5381, "x1": 4389, "y1": 5471,
+    "why": "unlined row is a printed text line between line 30 and line 31 ('people inhabit, regardless of their tribal affiliations. A number of more distant'); it lies in band 5, so no band change is needed"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,11 @@
+{"ref": "4-059",
+ "reviewed": {"file": "mz/zones/jesup-i-4-059.xml",
+              "bands_sha256": "a3ce7ecdad9547dea7bb6cb1228a6d3062c88963edeca8ae69084ebe4498bb98",
+              "lines_sha256": "97026c70c2d75f5f3c79982f2b866ccfc448bff6e95e0a4f70520ce4816b70c5"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts flush (hpos 697, level with line 3's 702 and the measure of lines 3-5) and reads 'the sides. They wore…', mid-sentence from the previous page; it carries no opening indent, so it is a paragraph continuation, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,10 @@
+{"ref": "1-028",
+ "reviewed": {"file": "mz/zones/jesup-i-1-028.xml", "bands_sha256": "c5876b3a7d109fad1c23998edbaaf0eb8daab232c34650b0988acf59a61e279e",
+              "lines_sha256": "f8345dc66ad9ceca79846f351c507a45f8d58f2a1ebcdef320c0835115f0ec09"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 ('and to adapt to animal forms, than the human face.') has hpos 787, flush with lines 3 and 4 (791) and with the body margin, so it continues the paragraph opened on the previous page: no opening indent, MainZone-Continued by its description, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

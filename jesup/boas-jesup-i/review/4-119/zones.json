@@ -1,0 +1,41 @@
+{
+  "ref": "4-119",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-119.xml",
+    "bands_sha256": "cde32450230ccdd41e884f83a4d95c869d4b38e4fc6af64b1d9d25dec6d9a394",
+    "lines_sha256": "e83f44f29f9113243619ce68dd546311405c6f9613547a7d357e28088b3373da"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 begins mid-sentence at the top of the page (\"face up, alongside the other two\") and is flush with line 3 (hpos 702 both): a paragraph continued from the previous page, not a MainZone-P start."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "Line 26 (\"a short straight stick about four inches wide,\") is flush with line 25 (hpos 1629 vs 1638) and continues the sentence into line 27 (\"at one end\"); the column widening at line 27 is beside a figure, where a paragraph is not cut."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Line 12 (\"counts five counters each. Every article\") is flush with line 13 (hpos 1616 vs 1620) and completes the sentence from line 11 (\"which\"); the narrowing of the measure is caused by figures beside the text, where a paragraph is not cut."
+    },
+    {
+      "op": "split",
+      "line": 17,
+      "label": "MainZone-P",
+      "why": "Line 17 is indented (hpos 1828 against 1616) and opens a new paragraph, \"Formerly a favorite pastime was playing\"."
+    },
+    {
+      "op": "split",
+      "line": 24,
+      "label": "MainZone-P",
+      "why": "Line 24 is indented (hpos 1824 against 1633) and opens a new paragraph, \"One way was quite similar to that of\"."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

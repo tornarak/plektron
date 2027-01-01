@@ -1,0 +1,25 @@
+{
+ "ref": "1-017",
+ "reviewed": {"file": "mz/zones/jesup-i-1-017.xml",
+              "bands_sha256": "afe80f03340b7888db53e5a06b837dd3657d3c7a93fd5171bbe59888ade426c1",
+              "lines_sha256": "3dd5f97e886f8d20b8647ad2b310320e12d7cdc18640f63043554a564aa3e1d6"},
+ "bands": 4,
+ "edits": [
+  {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+   "why": "Line 1 has hpos 129, flush with the body margin (lines 2-11 run hpos 117-137): no opening indent, so it continues the paragraph opened on the previous page — MainZone-Continued, not MainZone-P."},
+  {"op": "split", "line": 12, "label": "MainZone-P",
+   "why": "Line 12 (\"The problem of the investigation…\") has hpos 321, indented ~195 px from the flush measure: a paragraph begins here, so band 2 splits at line 12 and the new band is MainZone-P."},
+  {"op": "drop-line", "line": 37,
+   "why": "Line 37 is an empty-text box (x 58-113, y 5816-6023) at the left margin: a speckled blot beside \"tr\" of line 36, not a printed line."},
+  {"op": "omit", "x0": 58, "y0": 5816, "x1": 113, "y1": 6023,
+   "why": "The ink of dropped line 37 is a speckled smudge at the left margin, no type."},
+  {"op": "omit", "x0": 63, "y0": 618, "x1": 117, "y1": 1570,
+   "why": "Unlined ink at the left margin beside the running title and lines 1-5: the dark guard-blot of the scan's gutter, no type. The omit stops at x 117, left of every line box in this span (hpos 121-137); the blot's own box (to x 589) cannot be omitted whole because it lies over the boxes of lines 1-5."},
+  {"op": "omit", "x0": 63, "y0": 2406, "x1": 265, "y1": 2549,
+   "why": "Unlined ink at the left margin beside line 12: a small blot/smudge, no type."}
+ ],
+ "notes": [
+  {"text": "The unlined row [63,618,589,1570] beside lines 1-5 is the left-margin guard-blot of the scan (speckled gutter shadow), no type; only its part left of x 117 (clear of the line boxes) could be omitted, and the rest overlaps the boxes of lines 1-5, which are lines still."}
+ ],
+ "questions": []
+}

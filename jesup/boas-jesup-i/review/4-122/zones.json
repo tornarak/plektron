@@ -1,0 +1,11 @@
+{"ref": "4-122",
+ "reviewed": {"file": "mz/zones/jesup-i-4-122.xml", "bands_sha256": "73e0e3b833869786baa5b6458701b5e6c91a1c804b8e8b7b8d1152fb3535d595",
+              "lines_sha256": "bd607fa021cec6e922d5d77e1b956598cdd2968f1862a09283cfe954351d8746"},
+ "bands": 9,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush with the margin (hpos 1174, like line 3 at 1178), continuing the paragraph from the previous page: no paragraph start"},
+   {"op": "split", "line": 8, "label": "MainZone-P", "why": "line 8 'The Indians used to gather' is indented to hpos 1395 against the margin 1183: a new paragraph opening inside the band"},
+   {"op": "split", "line": 12, "label": "MainZone-P", "why": "line 12 'Shooting-games are no longer' is indented to hpos 1391 against the margin 1183: a new paragraph opening inside the band"}
+ ],
+ "notes": [],
+ "questions": []}

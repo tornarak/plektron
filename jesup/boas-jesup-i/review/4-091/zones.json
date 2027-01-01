@@ -1,0 +1,19 @@
+{
+  "ref": "4-091",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-091.xml",
+    "bands_sha256": "b5592113fc5483333ed45b63510dafc7a950f741460dbac6a8e641cf960322ec",
+    "lines_sha256": "fed780339103274c58d81b54a4c4291a357f62b0975b0e61d21dedcd8d7e48ab"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "split",
+      "line": 5,
+      "label": "MainZone-P",
+      "why": "line 5 ('Hares, squirrels, and') is indented to hpos 706 against 511-520 for lines 2-4 and 6-20, so it opens a new paragraph beside the figure; a paragraph start inside the band splits there."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

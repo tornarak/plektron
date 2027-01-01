@@ -1,0 +1,9 @@
+{"ref": "6-016",
+ "reviewed": {"file": "mz/zones/jesup-i-6-016.xml", "bands_sha256": "b818a94dededf3d02817714d68839d0a5ebd7d5805f949cb9368edfb07715694",
+              "lines_sha256": "cd1453c68f4a219aca26f22b2fc6f30e5a7b9320929342997a7998d6598c0036"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 32, "label": "MainZone-P", "why": "line 32 begins 'Preparation of Food. — Stone pestles served for crush-' at hpos 2081 against 1877 in the lines above: an indent of ~204 px opening a new paragraph, and the small-caps heading run into it is that paragraph's own first line in its MainZone-P (convention), not a continuation of the paragraph begun at line 24."}
+ ],
+ "notes": [],
+ "questions": []}

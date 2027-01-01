@@ -1,0 +1,9 @@
+{"ref": "4-080",
+ "reviewed": {"file": "mz/zones/jesup-i-4-080.xml", "bands_sha256": "65caaaeacfb2ad811aadba09c3972b86cb13b6f521bb86ccc5036bd78aea33c3",
+              "lines_sha256": "9fc9083bf285955941389c37524aaa2734a6a932a7bf190dc703c02ff0cbd4ad"},
+ "bands": 19,
+ "edits": [
+   {"op": "split", "line": 6, "label": "MainZone-P", "why": "line 6 'Third Moon. — Bucks shed their antlers...' has hpos 1347 against the flush continuation lines 4-5 at 1148; an indent opens a new paragraph, so 'Third Moon' is a MainZone-P of its own, not part of the band with lines 3-5"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,10 @@
+{"ref": "4-132",
+ "reviewed": {"file": "mz/zones/jesup-i-4-132.xml", "bands_sha256": "b0433aef5655e14974047dd43bbca926e48627a76227c5e953926249c27380e9",
+              "lines_sha256": "872af870397b2b12a343f8aad63034d09eec8311a4ef79b50b6839d5f63a22a6"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts flush at hpos 1183, level with lines 3-9, and opens mid-sentence ('expected to furnish food for the people assembled'), so the band continues a paragraph from the previous page; MainZone-P requires an opening indent (~200 px, hpos ~1390 as on lines 10, 15, 27, 34, 43)."}
+ ],
+ "notes": [],
+ "questions": []}

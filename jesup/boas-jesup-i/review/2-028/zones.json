@@ -1,0 +1,58 @@
+{
+  "ref": "2-028",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-028.xml",
+    "bands_sha256": "01e7eb1287e8e897e488b53b3bcf02053212b6c012386e0fa9e78a808a7573d7",
+    "lines_sha256": "70836eb3d4f480555d2f4c637cc65bcf21099f300218a3e9496a3fd377f11002"
+  },
+  "bands": 8,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Line 3 is flush with line 2 (hpos 1786 vs 1781), so it opens no paragraph; it continues the same MainZone-Continued band."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "Band 4 holds no line; it is an empty split between lines 3 and 4 of the same paragraph."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "Lines 4-8 are flush (hpos 1773-1781) and continue the paragraph begun above; they belong in the same MainZone-Continued band."
+    },
+    {
+      "op": "split-line",
+      "line": 37,
+      "at": 4270,
+      "why": "Line 37 spans two table columns, location 'At the entrance of South Bentinck Arm.' and ancestor 'Tōtosō'nx.'; one number over two columns is two lines misread as one. The cut at 4270 lies on bare paper between them."
+    },
+    {
+      "op": "move-line",
+      "line": 38,
+      "after": 40,
+      "why": "Line 38 is the ancestor value against the brace for row 3, read before that row's village and location (lines 39-40); it belongs after line 40 so the row reads village, location, ancestors."
+    },
+    {
+      "op": "move-line",
+      "line": 46,
+      "after": 44,
+      "why": "Line 46 is the second location line of row 4 and belongs with line 44, before the ancestor value line 45."
+    },
+    {
+      "op": "move-line",
+      "line": 48,
+      "before": 45,
+      "why": "Line 48 is the third location line of row 4 and belongs after line 46 and before the ancestor entry at line 45."
+    },
+    {
+      "op": "move-line",
+      "line": 52,
+      "after": 50,
+      "why": "Line 52 is the second location line of row 5 and belongs after line 50, before the ancestor entry at line 51."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

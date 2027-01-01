@@ -1,0 +1,11 @@
+{"ref": "6-011",
+ "reviewed": {"file": "mz/zones/jesup-i-6-011.xml",
+              "bands_sha256": "686f26d722005fa0fc63addf37958533099ac8438295b6ebd1a316f97dff9f8b",
+              "lines_sha256": "004ea12bcb1e884e1acb7f107b480b9e33e9bd2df9045810043519a23bd1e05e"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts mid-sentence ('and for him Nicola Valley is named.') and is flush at hpos 802 with the lines below (806-823), no opening indent: a paragraph carried over from the previous page, MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

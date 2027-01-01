@@ -1,0 +1,91 @@
+{
+  "ref": "6-039",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-039.xml",
+    "bands_sha256": "eb3e969823854bf76d6a884bc36610dffa40c184fa23ed9a0aeb6dd39ed2ee61",
+    "lines_sha256": "3334c3d5468e440d56a84847d915b316f813a01a5b43cd59cdfe0f957eb0ea81"
+  },
+  "bands": 2,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Lines 2-5 continue a paragraph opened on the previous page: line 2 begins in lower case ('knees drawn up to the chest') and is flush with the continuation lines (hpos 1045, line 3 hpos 1045), so it is MainZone-Continued, not MainZone-Other."
+    },
+    {
+      "op": "split",
+      "line": 6,
+      "label": "MainZone-P",
+      "why": "Line 6 opens the Grave 1 paragraph after line 5's full stop and paragraph spacing; the catalogue-number tag hangs to the left, but the run-in 'Grave 1' paragraph text is set in from the body margin, so it starts a new MainZone-P band."
+    },
+    {
+      "op": "split",
+      "line": 11,
+      "label": "MainZone-P",
+      "why": "Line 11 opens the separate Grave 2 paragraph after line 10 ends '(See Figs. 336 d, f-h, 376.)'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 14,
+      "label": "MainZone-P",
+      "why": "Line 14 opens the Grave 3 paragraph after line 13 ends '(See Figs. 335 a, 351 a, 374 b.)'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 17,
+      "label": "MainZone-P",
+      "why": "Line 17 opens the Grave 4 paragraph after line 16 ends 'Figs. 333 a, 374 a.)'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 20,
+      "label": "MainZone-P",
+      "why": "Line 20 opens the Grave 5 paragraph after line 19 ends 'Figs. 358 d, 375 a, b.)'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 23,
+      "label": "MainZone-P",
+      "why": "Line 23 opens the Grave 6 paragraph after line 22 ends 'implement. (See Fig. 341 b.)'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 26,
+      "label": "MainZone-P",
+      "why": "Line 26 opens the Grave 7 paragraph after line 25 ends 'glassy basalt.'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 28,
+      "label": "MainZone-P",
+      "why": "Line 28 opens the Grave 8 paragraph after line 27's 'beads.'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 31,
+      "label": "MainZone-P",
+      "why": "Line 31 opens the Grave 9 paragraph after line 30 ends 'Fig. 362.)'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 37,
+      "label": "MainZone-P",
+      "why": "Line 37 opens the Grave 10 paragraph after line 36 ends '353.)'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 40,
+      "label": "MainZone-P",
+      "why": "Line 40 opens the Grave 11 paragraph after line 39 ends 'i,j, 379.)'; it is a new paragraph on this page, so MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 44,
+      "label": "MainZone-P",
+      "why": "Line 44 opens the Grave 12 paragraph after line 43 ends '(See Figs. 340 a, 364.)'; it is a new paragraph on this page, so MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

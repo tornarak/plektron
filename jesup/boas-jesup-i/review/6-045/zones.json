@@ -1,0 +1,115 @@
+{
+ "ref": "6-045",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-6-045.xml",
+  "bands_sha256": "ad585ad4dad63fc5f75f614e6ff72f0b906e3e2b98692b56fa23e38cc923c907",
+  "lines_sha256": "b28e573ab9369a2e14d2f1ee1714eac22ec5098a5526936a2e69fd510706e267"
+ },
+ "bands": 3,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-Continued",
+   "why": "runs on from the page before; the list is of paragraphs, as on 6-044 and 6-046"
+  },
+  {
+   "op": "relabel",
+   "band": 3,
+   "label": "MainZone-P",
+   "why": "another of the list's paragraphs"
+  },
+  {
+   "op": "split",
+   "line": 4,
+   "label": "MainZone-P",
+   "why": "line 4 hpos 1062 vs 854: 'Fig. 50.' opens a hung entry; the explanation-of-a-plate convention makes each Fig. entry a band of its own (lines 2-3 are the flush tail of the previous page's entry)"
+  },
+  {
+   "op": "split",
+   "line": 7,
+   "label": "MainZone-P",
+   "why": "line 7 hpos 1053: 'Fig. 51.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 13,
+   "label": "MainZone-P",
+   "why": "line 13 hpos 1058: 'Fig. 52.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 14,
+   "label": "MainZone-P",
+   "why": "line 14 hpos 1058: 'Fig. 53.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 15,
+   "label": "MainZone-P",
+   "why": "line 15 hpos 1058: 'Fig. 54.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 18,
+   "label": "MainZone-P",
+   "why": "line 18 hpos 1062: 'Fig. 55.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 20,
+   "label": "MainZone-P",
+   "why": "line 20 hpos 1058: 'Fig. 56.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 23,
+   "label": "MainZone-P",
+   "why": "line 23 hpos 1058: 'Fig. 59.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 26,
+   "label": "MainZone-P",
+   "why": "line 26 hpos 1053: 'Fig. 65.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 28,
+   "label": "MainZone-P",
+   "why": "line 28 hpos 1053: 'Fig. 84.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 30,
+   "label": "MainZone-P",
+   "why": "line 30 hpos 1058: 'Fig. 87.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 32,
+   "label": "MainZone-P",
+   "why": "line 32 hpos 1062: 'Fig. 95.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 36,
+   "label": "MainZone-P",
+   "why": "line 36 hpos 1049: 'Figs. 96-98.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 38,
+   "label": "MainZone-P",
+   "why": "line 38 hpos 1053: 'Fig. 99.' opens its own Fig. entry, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 43,
+   "label": "MainZone-P",
+   "why": "line 43 hpos 1049: 'Fig. 102.' opens its own Fig. entry, a band of its own"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

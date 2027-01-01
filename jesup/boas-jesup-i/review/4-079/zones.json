@@ -1,0 +1,9 @@
+{"ref": "4-079",
+ "reviewed": {"file": "mz/zones/jesup-i-4-079.xml", "bands_sha256": "169b755d8b1c0435006d1c1a18a9b6d688020d70e54258897eab20e170c9fecb",
+              "lines_sha256": "3912ebb180fc04816973134d7e9c16ef116c861bb121bfa0666b64ba1cb1407b"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 'lily was strung and dried' has hpos 624, flush with lines 3-4 (628, 632) and the measure's left edge: it continues a paragraph opened on the previous page, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

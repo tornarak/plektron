@@ -1,0 +1,13 @@
+{"ref": "4-192",
+ "reviewed": {"file": "mz/zones/jesup-i-4-192.xml",
+              "bands_sha256": "3756d019ca2660ad1eaa184bafdc75a1fd9597d594e25a9812241d72faf2562d",
+              "lines_sha256": "5bcf0addf03dac78d7d6cad0c3be706c12e6ad07bc53678436cc641d9d67247e"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 1 is flush with the body margin (hpos 1178 against 1174-1170 for lines 2-7), so it carries on a paragraph opened on the previous page: no opening indent, MainZone-Continued; the running title above it and the indent of line 8 ('While these prayers…', hpos 1386) confirm line 1 is mid-paragraph."},
+   {"op": "split", "line": 17, "label": "MainZone-P",
+    "why": "line 17 ('In the winter the people danced…') is indented ~186 px (hpos 1356 against 1148-1165 for lines 14-16 and 18-20): it opens a new paragraph inside band 4, which must split there. Band 4's first line 13 ('FESTIVALS. — …', hpos 1356) stays MainZone-P: the small-capitals heading running into its paragraph is the paragraph's own first line."}
+ ],
+ "notes": [],
+ "questions": []}

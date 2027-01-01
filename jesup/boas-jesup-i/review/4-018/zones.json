@@ -1,0 +1,31 @@
+{
+  "ref": "4-018",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-018.xml",
+    "bands_sha256": "9dc0dff1322e9f687144e48902db975e36e1a93176f0b564357c41c5bcfffacc",
+    "lines_sha256": "9041e2fac73b525705aa828108a7f6535fa1e8fee1a956c4189375fb7fbcda88"
+  },
+  "bands": 8,
+  "edits": [
+    {"op": "split", "line": 25, "label": "MainZone-P",
+     "why": "line 25 is indented (hpos 1412 against 1209 flush) and opens 'Many suppose...', a new paragraph inside band 3; MainZone-P"},
+    {"op": "merge", "band": 7,
+     "why": "band 7 is not a footnote: it holds no lines and covers the rule and figure under the Births rows; a table with its heads and braces is one MainZone-Other band"},
+    {"op": "merge", "band": 8,
+     "why": "band 8 is not a footnote: it holds no lines and covers the rule below the Immigration row; the table is one MainZone-Other band whole"},
+    {"op": "absorb", "line": 40, "into": "above", "why": "line 40 (Births) is the first label of the table and loose between bands 6 and 7; it belongs to the table's MainZone-Other band"},
+    {"op": "absorb", "line": 42, "into": "above", "why": "line 42 ('39') is the figure of the Full-bloods row, loose inside the table"},
+    {"op": "absorb", "line": 43, "into": "above", "why": "line 43 (Half-breeds) is a row label of the table, loose inside it"},
+    {"op": "absorb", "line": 44, "into": "above", "why": "line 44 ('4') is the figure of the Half-breeds row, loose inside the table"},
+    {"op": "absorb", "line": 45, "into": "above", "why": "line 45 (Immigration of Indians from other villages) is a row of the table, loose inside it"},
+    {"op": "absorb", "line": 46, "into": "above", "why": "line 46 is the dot leader continuing line 45 across the table, loose inside it"},
+    {"op": "absorb", "line": 47, "into": "above", "why": "line 47 ('10') is the figure of the Immigration row, loose inside the table"},
+    {"op": "absorb", "line": 48, "into": "above", "why": "line 48 (Total increase) is the last row of the table, loose below band 8"},
+    {"op": "absorb", "line": 49, "into": "above", "why": "line 49 is the dot leader continuing line 48, loose below band 8"},
+    {"op": "absorb", "line": 50, "into": "above", "why": "line 50 ('53') is the total figure of the table, loose below band 8"},
+    {"op": "add-line", "x0": 4640, "y0": 6145, "x1": 4770, "y1": 6228,
+     "why": "the subtotal '43' is printed in the table's right column between the Half-breeds row and the Immigration row, and has no line number; band 7 covered its ink but no line held it"}
+  ],
+  "notes": [],
+  "questions": []
+}

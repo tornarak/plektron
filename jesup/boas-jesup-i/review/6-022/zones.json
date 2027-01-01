@@ -1,0 +1,11 @@
+{"ref": "6-022",
+ "reviewed": {"file": "mz/zones/jesup-i-6-022.xml",
+              "bands_sha256": "e0f39f1d193802b7bfcfa9041a03989b8bbb706428c56b29fb2643048afdf49a",
+              "lines_sha256": "9fd5b66a30939a0ab41a97c94c294202ddbf1cbc643810d806a13f5dff792940"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "lines 1-3 are flush at hpos 1006, the same margin as each other, and open no paragraph: line 1 'they were used...' continues a sentence from the previous page, so the band is a continuation, not a paragraph start (MainZone-P)."}
+ ],
+ "notes": [],
+ "questions": []}

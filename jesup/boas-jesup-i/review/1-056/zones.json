@@ -1,0 +1,149 @@
+{
+ "ref": "1-056",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-1-056.xml",
+  "bands_sha256": "7b4284ec3050861d879626589b54200a537f8d5ba718c0b8238a74756d13ac05",
+  "lines_sha256": "94b73b1e594a0ccbbc184815db5576841b7687579a65ecd8221e506d0c8c8847"
+ },
+ "bands": 16,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 3,
+   "label": "MainZone-Other",
+   "why": "lines 1-2 are the hung Fig. 1 entry of an explanation of a plate, a caption on a text page (MainZone-Other), not a paragraph start (MainZone-P): line 1 opens 'Fig. 1. —' flush at 1175 px and line 2 is hung at 1579 px"
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "line 2 ('by the Skoāˊʟ'adas of ʟBaˊit or Gold Harbor. (Q'oaˊla.)', hpos 1579) is the hung continuation of the Fig. 1 entry on line 1, and each Fig. entry is one MainZone-Other band"
+  },
+  {
+   "op": "relabel",
+   "band": 5,
+   "label": "MainZone-Other",
+   "why": "line 3 opens the hung Fig. 2 entry ('Fig. 2. — Tail of the sea-monster...', hpos 1175), a caption in MainZone-Other, not a MainZone-P paragraph"
+  },
+  {
+   "op": "merge",
+   "band": 6,
+   "why": "line 4 ('of Iaˊk'ō and the Nanaaˊri...', hpos 1571) is the hung continuation of the Fig. 2 entry on line 3"
+  },
+  {
+   "op": "relabel",
+   "band": 7,
+   "label": "MainZone-Other",
+   "why": "line 5 opens the hung Fig. 3 entry ('Fig. 3. — Eyebrows of the sea-monster...', hpos 1179), a caption in MainZone-Other, not a MainZone-P paragraph"
+  },
+  {
+   "op": "merge",
+   "band": 8,
+   "why": "line 6 ('Yakvlaˊnas of Iaˊk'ō...', hpos 1579) is the second, hung line of the Fig. 3 entry"
+  },
+  {
+   "op": "merge",
+   "band": 9,
+   "why": "line 7 ('(Q'oa'la.)', hpos 1571) is the third, hung line of the Fig. 3 entry, which runs lines 5-7"
+  },
+  {
+   "op": "split",
+   "line": 10,
+   "label": "MainZone-Other",
+   "why": "line 10 begins the hung Fig. 4 entry ('Fig. 5. — Bear's ribs...'); band 10 holds Figs. 4-10 (lines 8-17) as one, but each Fig. entry is a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 11,
+   "label": "MainZone-Other",
+   "why": "line 11 begins the Fig. 5 entry ('Fig. 6. — Head of white-headed eagle...'), a caption band of its own"
+  },
+  {
+   "op": "split",
+   "line": 12,
+   "label": "MainZone-Other",
+   "why": "line 12 begins the Fig. 6 entry ('Fig. 7. — Red wing-feathers...', lines 12-13, line 13 hung)"
+  },
+  {
+   "op": "split",
+   "line": 14,
+   "label": "MainZone-Other",
+   "why": "line 14 begins the Fig. 7 entry ('Fig. 8. — Throat of the killer whale...')"
+  },
+  {
+   "op": "split",
+   "line": 15,
+   "label": "MainZone-Other",
+   "why": "line 15 begins the Fig. 8 entry ('Fig. 9. — Throat of the sea-monster...', lines 15-16, line 16 hung)"
+  },
+  {
+   "op": "split",
+   "line": 17,
+   "label": "MainZone-Other",
+   "why": "line 17 begins the Fig. 9 entry ('Fig. 10.— Nest of eagle...')"
+  },
+  {
+   "op": "relabel",
+   "band": 14,
+   "label": "MainZone-Other",
+   "why": "band 14 holds no line but sits over the Fig. 13 entry (its bottom half) and is the band line 23 and then line 22 belong to; the Fig. 13 entry is a hung caption in MainZone-Other, not a MainZone-P paragraph start"
+  },
+  {
+   "op": "relabel",
+   "band": 11,
+   "label": "MainZone-Other",
+   "why": "lines 18-20 are the hung Fig. 11 entry ('Fig. 11. — Halibut...', line 18 at hpos 1187, lines 19-20 hung at 1591), a caption in MainZone-Other, not a MainZone-P paragraph"
+  },
+  {
+   "op": "merge",
+   "band": 12,
+   "why": "line 19 ('side of the fish...', hpos 1591) is the hung continuation of the Fig. 11 entry"
+  },
+  {
+   "op": "merge",
+   "band": 13,
+   "why": "line 20 ('fish. Used by the Ts'aʟlänas...', hpos 1591) is the last hung line of the Fig. 11 entry; line 21 in the same band opens Fig. 12"
+  },
+  {
+   "op": "merge",
+   "band": 15,
+   "why": "band 14 (MainZone-Other) holds no line; band 15 holds lines 23-25, beginning with line 23, the hung continuation of the Fig. 13 entry over unbanded line 22"
+  },
+  {
+   "op": "split",
+   "line": 21,
+   "label": "MainZone-Other",
+   "why": "line 21 opens the Fig. 12 entry ('Fig. 12. — Mosquito bites; red...'), a caption band of its own"
+  },
+  {
+   "op": "split",
+   "line": 24,
+   "label": "MainZone-Other",
+   "why": "line 24 opens the Fig. 14 entry ('Fig. 14.—Vertical bar of copper...'), a caption band of its own"
+  },
+  {
+   "op": "split",
+   "line": 25,
+   "label": "MainZone-Other",
+   "why": "line 25 opens the Fig. 15 entry ('Fig. 15. — Vertical bar of copper...'), a caption band of its own"
+  },
+  {
+   "op": "absorb",
+   "line": 22,
+   "into": "below",
+   "why": "line 22 ('Fig. 13. — Tree with holes pecked by the woodpecker...', top 4747) is printed text in no band; it joins the band holding line 23, its hung continuation, completing the Fig. 13 entry"
+  },
+  {
+   "op": "absorb",
+   "line": 26,
+   "into": "below",
+   "why": "line 26 ('Fig. 16. — Trees carried down by a rock-slide...', top 5389) is printed text in no band; it joins the band holding line 27 ('or Skidans. (Q'oa'la.)'), its hung continuation, completing the Fig. 16 entry"
+  },
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "a printed rule with no type, kept with the heading over it"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

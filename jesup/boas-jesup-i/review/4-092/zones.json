@@ -1,0 +1,24 @@
+{
+ "ref": "4-092",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-092.xml",
+  "bands_sha256": "6ee342c87687e817421ac0ab683cdb1d1e3760ec22598ed061ae057eab63dc4d",
+  "lines_sha256": "89348ded6f9e626e9bf793cabf3f561dbd3d69aad2144161b8a49bdc30c64a7c"
+ },
+ "bands": 5,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-Continued",
+   "why": "line 2 (hpos 1105) is flush with line 3 (hpos 1109) and opens mid-sentence 'made of bark twine woven in large meshes', so this body band at the top of the page continues a paragraph from the previous page; MainZone-P requires an indented first line."
+  },
+  {
+   "op": "merge",
+   "band": 3,
+   "why": "line 4 continues the same paragraph mid-sentence ('touching / each other. This bag is fas-'); beside a figure a paragraph is not cut where the column narrows, so this band begins in the middle of the paragraph above and joins it."
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

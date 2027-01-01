@@ -1,0 +1,10 @@
+{"ref": "2-017",
+ "reviewed": {"file": "mz/zones/jesup-i-2-017.xml", "bands_sha256": "4a5da25c1863fb0fa60ccca995b454570a6c97acfd4b9cb9337cbc76374058b6",
+              "lines_sha256": "636c37feec3839691d23557b023a9006752ddce4fb5615e0abc23fc89e449f0a"},
+ "bands": 7,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "band 3 holds no lines and y 1829-1889 is blank paper between line 5 and the song at line 6; an empty MainZone-P band contradicts the scan and the type's requirement of a first line, so it joins band 2 above"},
+   {"op": "split", "line": 23, "label": "MainZone-P", "why": "line 23 'In the ocean lives...' has hpos 1504 against 1304-1317 of lines 24-27: a ~200 px indent opening a new paragraph, so band 6 splits here"}
+ ],
+ "notes": [],
+ "questions": []}

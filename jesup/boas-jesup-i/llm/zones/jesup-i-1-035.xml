@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-1-035.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-1-035.xml; in.bands_sha256: 5594f7de7307fc7edef932bd5b3c66192742e70acbb409d2d3a7404a29931e7f; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-035/zones.json; in.verdict_sha256: b97a618ccfeb6acaef36b12b47deab911b07c5e3a3a9c96cb76d058437daf4a8; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+    <OtherTag ID="BT3" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+        <TextBlock HPOS="104" VPOS="627" WIDTH="3548" HEIGHT="188" ID="dp_1-035_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="104 627 3652 627 3652 815 104 815"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="104" VPOS="877" WIDTH="3548" HEIGHT="956" ID="dp_1-035_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="104 877 3652 877 3652 1833 104 1833"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="104" VPOS="1833" WIDTH="3548" HEIGHT="3392" ID="dp_1-035_004" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="104 1833 3652 1833 3652 5225 104 5225"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="104" VPOS="5225" WIDTH="3548" HEIGHT="728" ID="dp_1-035_005" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="104 5225 3652 5225 3652 5953 104 5953"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

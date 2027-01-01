@@ -1,0 +1,20 @@
+{
+ "ref": "4-097",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-097.xml",
+  "bands_sha256": "a7acee71c251f2e17618038d004b0f0e6001c7801be579affa9de80ed75b83d0",
+  "lines_sha256": "eee60be980b564746a8b98cc490041f4c30d19aef647ca09a63a1b7ce91631f7"
+ },
+ "bands": 3,
+ "edits": [
+  {
+   "op": "add",
+   "y0": 6733,
+   "y1": 6850,
+   "label": "QuireMarksZone",
+   "why": "line 32 '[255]' (hpos 2435, width 234, centred at the foot below the body) is the bracketed page number, a publisher mark printed alone at the very foot, so it is a QuireMarksZone band; it is currently in no band at all"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

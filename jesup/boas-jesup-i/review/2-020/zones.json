@@ -1,0 +1,11 @@
+{"ref": "2-020",
+ "reviewed": {"file": "mz/zones/jesup-i-2-020.xml",
+              "bands_sha256": "1f54c52c2a9eb6fbbd4637c1375a85f066ce47f1c907c1d211b6aaa2b1f8e964",
+              "lines_sha256": "d7cb6e3b1c81239473383620cb41579b3a6eea7fb0ea12a8e3a05d5c80348a6c"},
+ "bands": 5,
+ "edits": [
+   {"op": "split-line", "line": 13, "at": 2660,
+    "why": "line 13 is one number over two table columns: the head ENGLISH. over column 1 and ORDINARY NAME. over column 2 (hpos 2106, width 1297), while MYTHICAL NAME. is already its own line 14; the rows below are numbered cell by cell, so the two heads are two printed lines side by side, cut on the bare paper between them."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,10 @@
+{"ref": "4-116",
+ "reviewed": {"file": "mz/zones/jesup-i-4-116.xml", "bands_sha256": "d71aa50af82750f42d78b7dcfe53072c0713307fd60d09d01807f19208d39631",
+              "lines_sha256": "4320fa347a6b8f532d294d8ef2ef555e09a24c2b6f82d5917b54a1c713a9006c"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 'men.' is flush at the margin (hpos 1204, same as lines 3-26) and begins mid-sentence continuing the paragraph from the previous page: MainZone-Continued, not a paragraph start"}
+ ],
+ "notes": [],
+ "questions": []}

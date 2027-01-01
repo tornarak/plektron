@@ -1,0 +1,10 @@
+{"ref": "6-018",
+ "reviewed": {"file": "mz/zones/jesup-i-6-018.xml", "bands_sha256": "cd2d23bafa6928349ce0464a4b7f7509fd23a5663c36f684d334984ee9ccf685",
+              "lines_sha256": "ee439b30c6f7587f7073c77c5d14ce1572ee5cc5675da6aac7824158d7345c63"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 has hpos 1010, flush with line 2 (1014) and with the margin: it is the tail of a paragraph opened on the previous page, so it opens no paragraph and is MainZone-Continued, not MainZone-P."},
+   {"op": "merge", "band": 4, "why": "line 6 (hpos 2107) is set in beside the figure but continues the sentence and paragraph of line 5 ('...the fact that / dried fish was...'); the convention that a paragraph beside a figure is not cut where the column narrows or widens means band 4 is no paragraph start (MainZone-P) and joins band 3."}
+ ],
+ "notes": [],
+ "questions": []}

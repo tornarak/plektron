@@ -1,0 +1,3 @@
+{"page": [4950, 7050], "fixes": [
+  {"op": "drop", "line": [58, 5816, 113, 6023], "note": "Line 37 is an empty-text box (x 58-113, y 5816-6023) at the left margin: a speckled blot beside \"tr\" of line 36, not a printed line.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

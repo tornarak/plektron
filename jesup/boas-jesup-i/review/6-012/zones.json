@@ -1,0 +1,19 @@
+{
+  "ref": "6-012",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-012.xml",
+    "bands_sha256": "f44cc32ff0fbac9fa45f18997fef7a4aa70cd0f1bbb973bdfa4d612819a32d54",
+    "lines_sha256": "f4ae3340e57b33acd54e7252c8bee615c6c39e72b6cd11c21a410d750ebe358e"
+  },
+  "bands": 9,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 opens 'found.' flush at the margin (hpos 1010, same as line 3), no opening indent, so it continues the paragraph from the previous page; MainZone-Continued, not a paragraph start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

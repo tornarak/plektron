@@ -1,0 +1,10 @@
+{"ref": "4-136",
+ "reviewed": {"file": "mz/zones/jesup-i-4-136.xml", "bands_sha256": "036f5c03c1c9902a5f60e813cacecdddae252cc12e549c0f0b43e9c786bf2fa8",
+              "lines_sha256": "3a66d6fc13c83c7704c3a64462cc339679582bea1956112359046cf6f2dc568f"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 begins flush at hpos 1170, the same as lines 3-6 and the margin (1178-1187), not indented like the paragraph starts at lines 7 (1378), 14 (1378), 21 (1382) and 38 (1382); it continues the sentence 'for fishing and trapping purposes' from the previous page, so no opening indent = MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

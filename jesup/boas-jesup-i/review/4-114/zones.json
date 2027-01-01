@@ -1,0 +1,12 @@
+{"ref": "4-114",
+ "reviewed": {"file": "mz/zones/jesup-i-4-114.xml", "bands_sha256": "da6fb38ef0567952c76ec22370b842f8b31e1b0b4e668ea9232eb330a141f09a",
+              "lines_sha256": "b32e5ca518f54c34cf91aa5d1286425d35205b49bd86225b8c6f80919266e35a"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "line 12 is flush (hpos 2405, same as lines 11 and 13) and continues the sentence 'blank sides or if all the faces came up' from line 11; it opens no paragraph, so the band is not a MainZone-P and joins band 2"},
+   {"op": "merge", "band": 4, "why": "line 13 is flush (hpos 2400) and continues 'counted two points for the thrower' from line 12; no indent, no paragraph start, so it joins the band above"},
+   {"op": "merge", "band": 5, "why": "lines 14-27 are flush (hpos ~2400) in the right-hand column continuing the same paragraph from line 13; the band opens mid-paragraph. Beside the blotted figures a paragraph is not cut where the column narrows. Line 28 opens the next paragraph, which is split off here"},
+   {"op": "split", "line": 28, "label": "MainZone-P", "why": "line 28 is indented ~190 px (hpos 2591 against 2400 flush): 'Another game...' opens a new paragraph; lines 1-27 stay the first paragraph's MainZone-P band"}
+ ],
+ "notes": [],
+ "questions": []}

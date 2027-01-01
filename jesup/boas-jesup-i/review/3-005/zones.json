@@ -1,0 +1,26 @@
+{
+  "ref": "3-005",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-005.xml",
+    "bands_sha256": "58f84093537fe45e38adca8084f753f72e2138c58ebc47358618856e10d050a8",
+    "lines_sha256": "0b324241358d7e549beb43e436465a9e6cad87f7c9eb57b40b0caf0389df84aa"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 1,
+      "label": "MainZone-Other",
+      "why": "This is the paper's first page: its folio [129] stands at the foot in brackets and there is no folio in the head, so by the convention the head line is no running head but the paper's title 'III.—ARCHEOLOGY OF LYTTON, BRITISH COLUMBIA.', which the convention makes a MainZone-Other band."
+    },
+    {
+      "op": "add",
+      "y0": 6000,
+      "y1": 6078,
+      "label": "QuireMarksZone",
+      "why": "Line 37 '[129]' is the bracketed page number alone at the foot of a page with no running head: the convention makes it a QuireMarksZone."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

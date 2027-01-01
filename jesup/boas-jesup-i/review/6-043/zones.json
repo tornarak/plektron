@@ -1,0 +1,12 @@
+{"ref": "6-043",
+ "reviewed": {"file": "mz/zones/jesup-i-6-043.xml", "bands_sha256": "dd156e77a4a008b30d731239f846a96a565a66814c655ac1dda77ff3070fe3b3",
+              "lines_sha256": "4956e1b716e02651441adb2cf96d57245afb4cc23f3745895847d06735ef3d94"},
+ "bands": 2,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-P", "why": "lines 2-50 are body text, consecutive grave paragraphs in the page's single measure, not a heading, table or other; the catch-all MainZone-Other contradicts the type description"},
+   {"op": "split", "line": 15, "label": "MainZone-P", "why": "line 15 hpos 858 vs 1036 for the lines above: indented, so 'Grave 4.—' opens a new paragraph"},
+   {"op": "split", "line": 28, "label": "MainZone-P", "why": "line 28 hpos 867 vs 1036 for the lines above: indented, so 'Grave 5.' opens a new paragraph"},
+   {"op": "split", "line": 45, "label": "MainZone-P", "why": "line 45 hpos 880 vs 1040 for the lines above: indented, so 'Grave 6' opens a new paragraph"},
+   {"op": "split", "line": 50, "label": "MainZone-P", "why": "line 50 hpos 876 vs 1045 for the lines above: indented, so 'Grave 7.—' opens a new paragraph"}],
+ "notes": [],
+ "questions": []}

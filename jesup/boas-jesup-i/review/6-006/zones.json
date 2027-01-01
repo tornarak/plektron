@@ -1,0 +1,9 @@
+{"ref": "6-006",
+ "reviewed": {"file": "mz/zones/jesup-i-6-006.xml", "bands_sha256": "4e6a5b8bd83ddb1cc1d5ddfb3024bef649c0bf386cc741728b62220adc1fce81",
+              "lines_sha256": "29d7a59d73754658141450127383197b9e5c03ef4e68486e9fc975bf475d59e0"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 has hpos 1014, flush with the left margin (lines 5, 6, 15 etc. all 1014), and reads 'mouth of Tranquille River…' in mid-sentence: a paragraph continued from the previous page, no opening indent"}
+ ],
+ "notes": [],
+ "questions": []}

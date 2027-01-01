@@ -1,0 +1,10 @@
+{"ref": "4-007",
+ "reviewed": {"file": "mz/zones/jesup-i-4-007.xml", "bands_sha256": "c78072e4b34f629b52d0b7b33f8cb0b02d539a1cbe53d5074b90b6a3ebcce0dd",
+              "lines_sha256": "0a1d354ef46e4edd0d00186d2aee75ce6b8717b4c85a1428a6f76b5db931b315"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 6, "label": "MainZone-Other", "why": "lines 40-41 are the closing dateline 'New York, February, 1900.' and the author's signature 'FRANZ BOAS' on one row — text, not a mark printed alone at the very foot; QuireMarksZone is the bracketed page number and the printer's sheet signature (e.g. '25—JESUP NORTH PACIFIC EXPED., VOL. VII.')"},
+   {"op": "split", "line": 42, "label": "QuireMarksZone", "why": "line 42 '[165]' is the page number centred in square brackets at the foot of a page with no running head: a QuireMarksZone band of its own, per the convention on marks at the foot"}
+ ],
+ "notes": [],
+ "questions": []}

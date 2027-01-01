@@ -1,0 +1,42 @@
+{
+  "ref": "4-102",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-102.xml",
+    "bands_sha256": "47249558c99e8dc3c41b60ce3475d74d208e31268087f5409e59d322f6801547",
+    "lines_sha256": "47b2ddd19f9e4569775bdbd82ebc3187f1153b4c245d5c198652e8ab4b97a38f"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush with the left margin (hpos 1148, the same as lines 3-6 at 1148-1157): no opening indent, so it continues the paragraph opened on the previous page, per MainZone-Continued."
+    },
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "lines 45-48 are the two columns of the same trade list begun at lines 39-40 ('For ... stick dried salmon :'), not a footnote apparatus: a list in columns is one MainZone-Other band whole."
+    },
+    {
+      "op": "absorb",
+      "line": 43,
+      "into": "above",
+      "why": "unbanded line 43 ('1 red or yellow stone pipe ...') is an entry in the left column of the trade list, between bands 6 and 7."
+    },
+    {
+      "op": "absorb",
+      "line": 44,
+      "into": "above",
+      "why": "unbanded line 44 ('fringe.') belongs to the right-column entry '1 painted buffalo-skin bag trimmed with' at line 42, between bands 6 and 7."
+    },
+    {
+      "op": "absorb",
+      "line": 49,
+      "into": "above",
+      "why": "unbanded line 49 ('1 pipe.') is the final entry of the left column of the trade list, below band 7."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

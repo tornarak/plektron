@@ -1,0 +1,23 @@
+{
+  "ref": "1-018",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-018.xml",
+    "bands_sha256": "b360985aea9d324d62889ce24b32d9b60fca63e873e3dfd3b2bd6d71ca0fb917",
+    "lines_sha256": "e84eba0a3d81b7c2d7718c3f6f4888fe9830d2410e4c04aa26d2ef51d132bbd7"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "bands 2 and 3 are both MainZone-Continued and hold one continuous paragraph (lines 1-8, 'archaeology alone ... cultural achievement.'); line 6 is flush (hpos 791) and no interruption or indent occurs between lines 5 and 6, so the split is arbitrary"
+    },
+    {
+      "op": "relabel",
+      "band": 7,
+      "label": "MainZone-Other",
+      "why": "line 35 'F. B.' is the author's initials closing the Introduction, right-aligned, not the bracketed page number or the printer's sheet signature at the left that QuireMarksZone describes; as an attribution it is MainZone-Other"
+    }
+  ],
+  "notes": []
+}

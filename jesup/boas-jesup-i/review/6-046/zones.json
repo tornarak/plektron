@@ -1,0 +1,31 @@
+{
+  "ref": "6-046",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-046.xml",
+    "bands_sha256": "0ed6a70ef85657a9b41124ee56bd21966989ea1e5ff204b31d4a3a5a243dfe8a",
+    "lines_sha256": "444c99d49e9f3840bf06e5bef61afc735286e141fff4024e8fbd3aaef8b68efd"
+  },
+  "bands": 2,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Band 2 is body prose, not a heading or caption: line 1 starts lowercase and is flush at hpos 1001, continuing a sentence from the preceding page, so its opening portion is MainZone-Continued."
+    },
+    {
+      "op": "split",
+      "line": 3,
+      "label": "MainZone-P",
+      "why": "Line 3 is indented to hpos 1214 against the 1001 px margin (~213 px), opening the paragraph 'Fig. 114 was submitted...'; it is a paragraph start (MainZone-P), not a continuation. Lines 4-7 run flush on from it."
+    },
+    {
+      "op": "split",
+      "line": 8,
+      "label": "MainZone-P",
+      "why": "Line 8 is indented to hpos 1218 against the 1001 px margin (~217 px), opening the new paragraph 'Fig. 116. Mr. Teit said...'; it is a paragraph start (MainZone-P), with lines 9-10 continuing flush."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

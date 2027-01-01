@@ -1,0 +1,10 @@
+{"ref": "6-008",
+ "reviewed": {"file": "mz/zones/jesup-i-6-008.xml", "bands_sha256": "722fee1a0758b8f4a8037827d30c5dca4a3f8732835e4d1013aa30c14cadd6af",
+              "lines_sha256": "0257fc083f66c05e39cb89f4a530376634c4b891db7c6976822500b241af1e0d"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "lines 2-3 are flush (hpos 1006, 1014) and continue the paragraph from the previous page; they are not indented"},
+   {"op": "split", "line": 4, "label": "MainZone-P", "why": "line 4 is indented (hpos 1209 vs 1006 for the flush measure): a paragraph start at 'At intervals along the river-bank'"}
+ ],
+ "notes": [],
+ "questions": []}

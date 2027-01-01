@@ -1,0 +1,13 @@
+{"ref": "6-037",
+ "reviewed": {"file": "mz/zones/jesup-i-6-037.xml",
+              "bands_sha256": "d878f4aaf727a96540e2b8470e182642a6c1108565737a0baec7b5fabb4527e0",
+              "lines_sha256": "a3d53c75af173089bc77bc22c1d0e1f8b5637bd888eadb94b8ba19a3cfd0eef2"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 hpos 815, flush with lines 3-5 (hpos 806-819) and with the rest of the sentence on the page: the paragraph opens on the previous page, so the band is MainZone-Continued, not MainZone-P"},
+   {"op": "merge", "band": 3,
+    "why": "line 6 (hpos 810, flush) continues the sentence from line 5 '...the tribes of the' / 'Plains than with those...' with no indent or break: the two bands are one continuing paragraph, band 2"}
+ ],
+ "notes": [],
+ "questions": []}

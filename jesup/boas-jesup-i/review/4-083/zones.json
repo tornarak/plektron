@@ -1,0 +1,10 @@
+{"ref": "4-083",
+ "reviewed": {"file": "mz/zones/jesup-i-4-083.xml", "bands_sha256": "64b5be2cf1548a33904d71c822b201b2a4984ea4e75eb1d7632f7e9a18b420ea",
+              "lines_sha256": "cea1c75cf6f14c8aed832056442b578960e5f9308ffbccad2501bc8f65c72496"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at hpos 684 (first line of the band), so it continues the paragraph from the previous page: MainZone-Continued."},
+   {"op": "split", "line": 26, "label": "MainZone-P", "why": "line 26 'Arrows were made...' is indented (hpos 884 vs margin 684): it opens a new paragraph, MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

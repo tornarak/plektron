@@ -1,0 +1,9 @@
+{"ref": "4-134",
+ "reviewed": {"file": "mz/zones/jesup-i-4-134.xml", "bands_sha256": "b5dc7ad2db7d49d6aee5f92f31ceb3c6896524f99a17ec31ba20befb7774a2f0",
+              "lines_sha256": "c619fc28b9d0773105640db0bc4d474ae366a0d02b6a7a2b5caea1fd584027ac"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins flush at hpos 1187 (its continuation lines are 1187-1213) and starts mid-sentence lowercase 'names of plants': it continues the paragraph from the previous page, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,29 @@
+{
+  "ref": "4-087",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-087.xml",
+    "bands_sha256": "0c87d4d2983b003d546629e43b69836c61ff45c868cebf906d37dea9c1e8116b",
+    "lines_sha256": "0fb0c19be16fd66052a107b38acda16ce70bda2238f7e9b5c5712339e140f119"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 opens with lower-case 'noose from closing tightly.' at hpos 615, flush at the margin (lines 15 and 20 are indented at 806 and 814): it continues a paragraph from the previous page, so the band is MainZone-Continued, not MainZone-P."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "line 10 ('When overtaken, he was caught...', hpos 624) is the same paragraph as lines 2-9, with no opening indent; band 3 is an artificial split of the continuation."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "line 11 ('crook at the end.', hpos 611) is flush with line 10 and continues the same sentence and paragraph, so band 4's MainZone-P label is contradicted by the absence of an indent and it joins the continuation above."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

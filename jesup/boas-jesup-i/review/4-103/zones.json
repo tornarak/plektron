@@ -1,0 +1,17 @@
+{"ref": "4-103",
+ "reviewed": {"file": "mz/zones/jesup-i-4-103.xml",
+              "bands_sha256": "7d542f9ab214f5aa4c21f49d05fc29399452c5a09443c049884de93394b6d30f",
+              "lines_sha256": "aea9fd9c5c2e635941c0f915e300a7808d615953126ae9a2d2d3ff05e323a392"},
+ "bands": 2,
+ "edits": [
+   {"op": "split-line", "line": 36, "at": 2035,
+    "why": "line 36 is one number over two printed lines side by side: left '1 second-hand buckskin shirt (man's or' and right 'For 1 canoe:', cut on the bare paper between the columns."},
+   {"op": "move-line", "line": "36b", "after": 37,
+    "why": "line 37 ('woman's).') continues the left cell of line 36, so the right half 'For 1 canoe:' belongs after the whole left cell, as the right cell against a brace does in the 2-029 table."},
+   {"op": "split-line", "line": 99, "at": 2075,
+    "why": "line 99 is one number over two printed lines side by side: left '1 Hudson Bay blanket and 1 Hudson Bay.' and right 'For 1 slave of less value:', cut on the bare paper between the columns."},
+   {"op": "move-line", "line": "99b", "after": 100,
+    "why": "line 100 ('coat with hood.') continues the left cell of line 99, so the right half 'For 1 slave of less value:' belongs after the whole left cell, before its own item at line 101."}
+ ],
+ "notes": [],
+ "questions": []}

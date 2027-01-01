@@ -1,0 +1,15 @@
+{
+  "ref": "1-015",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-015.xml",
+    "bands_sha256": "a46aeb0bf2818dc40cacfebd5f4e8234671ab5620b15d0d58af306770b5f22b3",
+    "lines_sha256": "0a16165c55face886640816ed81580c6e248d0a658aa236787f8338bab210cee"
+  },
+  "bands": 8,
+  "edits": [
+    {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "line 0 'MEMOIRS' is the head of the title block on a paper's first page, which has no running head and no folio (conventions: 'A paper's first page has no running head'; a title is a MainZone-Other heading), not a RunningTitleZone head line with folio"},
+    {"op": "merge", "band": 2, "why": "band 2 holds no lines and is a 58 px slice under band 1 that overlaps the lower part of line 0's own extent (line 0 vpos 1096, height 129, ends 1225, below band 1's y1 1191): one heading line, one MainZone-Other band"}
+  ],
+  "notes": [],
+  "questions": []
+}

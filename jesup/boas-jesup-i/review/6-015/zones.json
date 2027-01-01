@@ -1,0 +1,19 @@
+{
+  "ref": "6-015",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-015.xml",
+    "bands_sha256": "753f455ff9324865fdf32957b448c8b0af46a1cfaaccd94010c5495dfe01317d",
+    "lines_sha256": "89f1086a7ae9e772dc93434e7292e3fa1bb2e898a8b4881aa3e839fef9f8c8be"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Band 2 opens at the top of the body with line 2 ('Bridge. Two of the specimens...') at hpos 919, flush with line 3 (hpos 915) and with the left margin: it finishes a sentence and paragraph begun on the previous page, so it is a continuation, not a paragraph start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

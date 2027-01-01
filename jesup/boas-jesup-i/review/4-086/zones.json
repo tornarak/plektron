@@ -1,0 +1,9 @@
+{"ref": "4-086",
+ "reviewed": {"file": "mz/zones/jesup-i-4-086.xml", "bands_sha256": "46174c29c34f66320165f2d520dbe5190268bf9e5640d829cdee63c621456159",
+              "lines_sha256": "3663979bb12c82bcb9ebcdc02df4ca770f21373489deb663f10f83d544b75421"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 starts lowercase 'to buckskin strings' and its hpos 1269 is flush with lines 2-3 (1274, 1278): no opening indent, so this is a paragraph opened on the previous page (MainZone-Continued), not a paragraph start on this page (MainZone-P requires an indented first line)."}
+ ],
+ "notes": [],
+ "questions": []}

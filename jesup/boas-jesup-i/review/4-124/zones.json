@@ -1,0 +1,9 @@
+{"ref": "4-124",
+ "reviewed": {"file": "mz/zones/jesup-i-4-124.xml", "bands_sha256": "826c8774a0425b4d1753f800439fd56bf328baad6ae671b251b64dabdd0d60c1",
+              "lines_sha256": "2edc111b0bb8e72690849144b3f15554a93baad681541aefc9f7edd5ae64e063"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 starts 'on the ground with pebbles...' mid-sentence and is flush left (hpos 1152, same as line 2's 1152, not indented like line 3 at 1373): the top of the page continues a paragraph opened on the previous page"}
+ ],
+ "notes": [],
+ "questions": []}

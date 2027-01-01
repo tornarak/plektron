@@ -1,0 +1,12 @@
+{"ref": "4-218",
+ "reviewed": {"file": "mz/zones/jesup-i-4-218.xml", "bands_sha256": "91a7074a2b3aea109f17aa5ed1e6913682ff8556caeaaf2bccee561902cb3ce1",
+              "lines_sha256": "86c378b969e933d75563400ef9865513a659ffee288fe0346189da45606ea338"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "band 1 is empty (1283-1343) and sits over the chapter head 'XIV. - ART.' (line 0, vpos 1282-1412); this page has its number [376] at the foot (band 8), so by the convention a paper's first page has no running head: line 0 is a chapter title, a heading, MainZone-Other, not RunningTitleZone"},
+   {"op": "merge", "band": 2, "why": "band 2 holds line 0 ('XIV. - ART.') and abuts band 1 at 1343; merging it into band 1 (relabelled MainZone-Other) gives one MainZone-Other band over the whole chapter-title line, as headings are one band each line"},
+   {"op": "merge", "band": 4, "why": "band 4 holds line 1 ('By FRANZ BOAS.') but is labelled RunningTitleZone; an attribution line is a heading band of its own, MainZone-Other, and band 3 above it is the empty MainZone-Other band abutting it at 1560, so merging band 4 into band 3 gives one MainZone-Other band over the attribution"},
+   {"op": "merge", "band": 6, "why": "band 6 starts at line 6 ('fish-hooks, harpoon-points, canoes, repre-'), which continues the sentence of line 5 ('... lances, clubs,'); the paragraph only narrows beside the blotted figure, and the convention says a paragraph is not cut where the column narrows or widens beside a figure; a band starting mid-paragraph merges into the one above, so band 5 stays MainZone-P over lines 2-25"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,8 @@
+{"ref": "4-121",
+ "reviewed": {"file": "mz/zones/jesup-i-4-121.xml", "bands_sha256": "bc914b15be7a28a8ce4e8bb639521f0930a31eeb0023e71824b5c85c4eab2161", "lines_sha256": "624e415fea8ab229558dd7c78fb0bd59fdb3a95a22370b72c5e56fae03e4760b"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 ('of the pin. This was done as often as possible.') has hpos 650, flush with line 3 (654) and the left margin 650-658, with no indent; it continues a sentence opened on the previous page, so this band is a paragraph continuation, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

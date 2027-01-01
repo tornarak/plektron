@@ -1,0 +1,224 @@
+{
+ "ref": "1-026",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-1-026.xml",
+  "bands_sha256": "104e2b6762b99181f531eb5c9260d5c1356da934e85de8d30c66832f818b3f0e",
+  "lines_sha256": "89f66a0eb117a2e03b556813ec653344323d9c8695dca4c581f74101b6e4889e"
+ },
+ "bands": 17,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 1,
+   "label": "MainZone-P",
+   "why": "the page has no running head: the band holds no print, and is joined to the paragraph under it"
+  },
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "with the empty band over it"
+  },
+  {
+   "op": "merge",
+   "band": 3,
+   "why": "line 1 is flush at the left margin (hpos 893 vs line 0's indented 1089) and completes the hyphenated sentence begun on line 0; the band starts mid-paragraph and joins band 2, MainZone-P."
+  },
+  {
+   "op": "merge",
+   "band": 5,
+   "why": "lines 7-8 are more rows of the transcription key table (symbols, dot leaders, descriptions), which the convention keeps as one MainZone-Other band whole, not a MainZone-P."
+  },
+  {
+   "op": "merge",
+   "band": 6,
+   "why": "lines 9-19 continue the same table/list in columns; merge into band 4 MainZone-Other, carrying the loose lines between."
+  },
+  {
+   "op": "merge",
+   "band": 7,
+   "why": "lines 20-21 are the next table row, not a paragraph; merge into the table's MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 8,
+   "why": "lines 22-23 are the continuation row of the same table; merge into MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 9,
+   "why": "line 24 is a continuation line of the table row, not a paragraph; merge into MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 10,
+   "why": "empty fragment of the same table between its rows; merge into MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 11,
+   "why": "lines 27-36 are further rows of the same table with braces and symbols; merge into MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 12,
+   "why": "lines 37-40 are rows of the same transcription table; merge into MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 13,
+   "why": "line 41 is the continuation line of the table row; merge into MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 14,
+   "why": "lines 42-43 continue the same table/list; merge into MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 15,
+   "why": "lines 44-45 are the braced rows of the same key; merge into MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 16,
+   "why": "lines 46-49 continue the same list in columns with a brace; merge into MainZone-Other, carrying loose line 50."
+  },
+  {
+   "op": "merge",
+   "band": 17,
+   "why": "line 51 is the last row of the same transcription key table; merge into MainZone-Other."
+  },
+  {
+   "op": "box-line",
+   "line": 4,
+   "x0": 950,
+   "y0": 1586,
+   "x1": 1800,
+   "y1": 1703,
+   "why": "line 4 is only part ('ö, u,') of the symbol cell 'ā, ē, ī, ō, ū,'; the unlined row 1144-1426 and line 3's comma are the rest of the same printed line."
+  },
+  {
+   "op": "drop-line",
+   "line": 3,
+   "why": "line 3 is a tiny second box ('5', actually the comma between ē and ī) on the same printed symbol line now boxed by line 4."
+  },
+  {
+   "op": "box-line",
+   "line": 6,
+   "x0": 950,
+   "y0": 1695,
+   "x1": 2495,
+   "y1": 1797,
+   "why": "line 6 starts at E and leaves the initial A of 'A, E, I, O, U,' in the unlined row 1149-1210; extend the box over the whole printed line."
+  },
+  {
+   "op": "box-line",
+   "line": 8,
+   "x0": 950,
+   "y0": 1883,
+   "x1": 2510,
+   "y1": 1985,
+   "why": "line 8 misses the symbol 'ä,' in the unlined row 1140-1350 of the same printed row; box the whole line."
+  },
+  {
+   "op": "box-line",
+   "line": 12,
+   "x0": 950,
+   "y0": 2205,
+   "x1": 2232,
+   "y1": 2291,
+   "why": "line 12 ('e in bell.') leaves the symbol 'ē,' of the same printed line in the unlined row 1138-1249; box the whole line, including the leader-dot fragment line 11."
+  },
+  {
+   "op": "drop-line",
+   "line": 11,
+   "why": "line 11 is an empty box over a leader dot on the same printed line now boxed whole by line 12."
+  },
+  {
+   "op": "box-line",
+   "line": 15,
+   "x0": 950,
+   "y0": 2275,
+   "x1": 2220,
+   "y1": 2389,
+   "why": "line 15 ('i in hill.') leaves the symbol 'ī,' in the unlined row 1138-1249 of its printed line; box the whole line."
+  },
+  {
+   "op": "drop-line",
+   "line": 13,
+   "why": "line 13 is an empty second box (leader dots) on the printed line boxed whole by line 15."
+  },
+  {
+   "op": "drop-line",
+   "line": 14,
+   "why": "line 14 is an empty second box (a leader dot) on the printed line boxed whole by line 15."
+  },
+  {
+   "op": "box-line",
+   "line": 19,
+   "x0": 950,
+   "y0": 2682,
+   "x1": 2443,
+   "y1": 2800,
+   "why": "line 19 ('as in English.') leaves the symbol 'l,' in the unlined row 1138-1354 of the same printed line; box the whole line."
+  },
+  {
+   "op": "box-line",
+   "line": 21,
+   "x0": 950,
+   "y0": 2780,
+   "x1": 4195,
+   "y1": 2902,
+   "why": "line 21 is the description column of the printed row whose symbol 'll,' is boxed separately as line 20; the two boxes are over one printed line, so one is boxed whole and the other dropped."
+  },
+  {
+   "op": "drop-line",
+   "line": 20,
+   "why": "line 20 ('ll,') is a second box on the printed line boxed whole by line 21."
+  },
+  {
+   "op": "box-line",
+   "line": 34,
+   "x0": 950,
+   "y0": 3748,
+   "x1": 2175,
+   "y1": 3826,
+   "why": "line 34 ('velar g.') leaves the symbol 'ǧ,' in the unlined row 1131-1450 of its printed line; box the whole line."
+  },
+  {
+   "op": "drop-line",
+   "line": 31,
+   "why": "line 31 is an empty box over a leader dot on the printed line boxed whole by line 34."
+  },
+  {
+   "op": "drop-line",
+   "line": 32,
+   "why": "line 32 is a second empty box over a leader dot on the same printed line."
+  },
+  {
+   "op": "drop-line",
+   "line": 33,
+   "why": "line 33 is a third empty box over a leader dot on the same printed line."
+  },
+  {
+   "op": "box-line",
+   "line": 45,
+   "x0": 950,
+   "y0": 4699,
+   "x1": 1390,
+   "y1": 4938,
+   "why": "the unlined region 1014-1345 x 4699-4936 is the braced symbol block (d, t / b, p / g, k) of the printed line, of which line 45's box holds only a narrow part; box the whole block."
+  },
+  {
+   "op": "box-line",
+   "line": 48,
+   "x0": 950,
+   "y0": 5048,
+   "x1": 2310,
+   "y1": 5138,
+   "why": "line 48 ('as in year.') leaves the symbol 'y,' in the unlined row 1052-1353 of the same printed line; box the whole line."
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

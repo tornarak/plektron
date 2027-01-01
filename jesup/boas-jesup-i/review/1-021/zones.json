@@ -1,0 +1,40 @@
+{
+ "ref": "1-021",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-1-021.xml",
+  "bands_sha256": "e5071bd8bb4c720017f22659041071fd40d7141d63913f4dbce114c0a2e2dd19",
+  "lines_sha256": "002042e5a192556727de51fa4622ea154a7b3c6a25fa5f4426b46171964b1bc4"
+ },
+ "bands": 5,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 1,
+   "label": "MainZone-Other",
+   "why": "the chapter's own title, set larger than the text, with no page number beside it; the number stands at the foot in brackets"
+  },
+  {
+   "op": "drop-line",
+   "line": 35,
+   "why": "line 35 is an ink blot in the left margin (zoom2-35 shows an irregular smudge, not type); its number must go"
+  },
+  {
+   "op": "omit",
+   "x0": 309,
+   "y0": 6004,
+   "x1": 472,
+   "y1": 6180,
+   "why": "smudge: an irregular ink blot with fly-specks at the left of the foot; no printed type"
+  },
+  {
+   "op": "omit",
+   "x0": 309,
+   "y0": 1230,
+   "x1": 493,
+   "y1": 1306,
+   "why": "smudge: unlined ink blot at the top left, left of the running title; no printed type"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

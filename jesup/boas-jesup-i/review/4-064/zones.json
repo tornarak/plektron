@@ -1,0 +1,29 @@
+{
+  "ref": "4-064",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-064.xml",
+    "bands_sha256": "63da9c825df0227431924d0db52ff4d82e1d1d2106265fa169169a71991df139",
+    "lines_sha256": "4bbf92a04a1e841f0408f8c7fb2171983e05d8e9d5314d191ea161854e85e34e"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 is flush with the body margin (hpos 1135, vs 1139-1152 through the rest of the band), so this paragraph began on the previous page; MainZone-P requires an opening indent."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "Line 23 is not indented: its hpos 1659 equals line 24's 1659. The shift from line 22's hpos 1148 is only the left column narrowing beside the figure, and the convention says a paragraph is not cut where the column narrows or widens."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "Line 37 is flush with line 36 (hpos 1659 both) and continues its sentence ('...passed through the septum...'), so the split does not open a MainZone-P; it is also only the column widening beside the figure."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,13 @@
+{"ref": "4-160",
+ "reviewed": {"file": "mz/zones/jesup-i-4-160.xml",
+              "bands_sha256": "ce7892343b7f022ee0a0fe994f371cc48fd2b1132cc6ba139a744a556d614829",
+              "lines_sha256": "2c9b25ae5c0f7d4e01fefdef1ab13e9ae85ee329b71f67c05e475a3c754365b7"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 'develop into an extraordinary man...' is flush at hpos 1187, level with lines 3 and 4 (1187): the band opens mid-paragraph continuing from the previous page, not a paragraph start"},
+   {"op": "split", "line": 42, "label": "MainZone-P",
+    "why": "line 42 'When at home, they ate sparingly...' is indented ~212 px (hpos 1399 against 1187 in lines 43-44): it opens a new paragraph inside band 3 and the band splits there; lines 28-41 stay MainZone-P (line 28 indented ~195 px, hpos 3285 against 3090 in the narrow column)"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,18 @@
+{
+  "ref": "2-038",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-038.xml",
+    "bands_sha256": "7009db51dcdbc61591d84fa2cd88b16c100fe8a83bd67aa1e8b3c74020128bad",
+    "lines_sha256": "3ac4fa4a79d1a83c492cc333ad7bcdcfcf36cec68a85cf065e9f3ec3c4079f98"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "line 3 continues the paragraph begun on line 2 (both flush: hpos 1530 and 1526, same measure), so band 3 starts in mid-paragraph and joins the band above."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

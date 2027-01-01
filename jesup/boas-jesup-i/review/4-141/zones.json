@@ -1,0 +1,10 @@
+{"ref": "4-141",
+ "reviewed": {"file": "mz/zones/jesup-i-4-141.xml",
+              "bands_sha256": "3ef455a189096fbc5e446b14921d2fb29befada32aa0e851e8c1eb75360c1198",
+              "lines_sha256": "2283c77d22b86c6353f49a129e80c454208896cdcdd0427effaf18c627abfce3"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins 'and song.' with hpos 858, flush with the margin (lines 3-4 at 862-866): it continues a paragraph opened on the previous page, no opening indent, so MainZone-Continued not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

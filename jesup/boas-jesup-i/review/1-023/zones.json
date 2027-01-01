@@ -1,0 +1,15 @@
+{"ref": "1-023",
+ "reviewed": {"file": "mz/zones/jesup-i-1-023.xml",
+              "bands_sha256": "cfa56142d690771c47c7c64abb8b6952f8bf45e9673a4548b7dcfc65b60793de",
+              "lines_sha256": "86baa410169d34ecb86c0390b96e10602dfff01a78c465e222b2799b54a8c36f"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3,
+    "why": "line 2 starts mid-sentence, mid-paragraph: 'Fraser River north of Lytton.' carries on from line 1 ('investigate the physical characteristics ... banks of'); hpos 168 equal to line 3's 168, flush, so it opens no paragraph (indent measured: a real paragraph start, line 28, is hpos 372). The band starts in the middle of a paragraph and merges into band 2 above, MainZone-Continued, which is what line 1 already is."},
+   {"op": "drop-line", "line": 44,
+    "why": "line 44 is a 109x51 px blot fragment at the left below the signature, no type at all (zoom 44: speckled smear only)."},
+   {"op": "omit", "x0": 141, "y0": 6188, "x1": 250, "y1": 6239,
+    "why": "ink that is no type: the tail of the blot/stain that lies over the foot of the page below the printer's signature line 43."}
+ ],
+ "notes": [],
+ "questions": []}

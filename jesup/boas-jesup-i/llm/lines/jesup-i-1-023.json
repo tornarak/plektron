@@ -1,0 +1,3 @@
+{"page": [4950, 7050], "fixes": [
+  {"op": "drop", "line": [141, 6188, 250, 6239], "note": "line 44 is a 109x51 px blot fragment at the left below the signature, no type at all (zoom 44: speckled smear only).", "by": "model:deepseek-v4p1-flash-1214"}
+]}

@@ -1,0 +1,9 @@
+{"ref": "4-214",
+ "reviewed": {"file": "mz/zones/jesup-i-4-214.xml", "bands_sha256": "b4dc96dbfa0d2ffa92edc3130f521ad4cdf680c87c5e41a881da09ae5e3ddf46",
+              "lines_sha256": "9746687a9452efdda22825a9a818d0f45cb3fb6e2193e2eb7593d3446e551699"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 ('sexes. ...') begins mid-sentence at hpos 1343, flush with the body measure (lines 3-6 at 1343-1352) and with no indent: it continues the paragraph opened on the previous page, not a MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

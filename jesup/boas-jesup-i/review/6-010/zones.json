@@ -1,0 +1,10 @@
+{"ref": "6-010",
+ "reviewed": {"file": "mz/zones/jesup-i-6-010.xml", "bands_sha256": "9fcdb096862d9fb0eaa066e8fa7b91a4f6e72599ea7a10f38204c80ef2197137",
+              "lines_sha256": "ea226d3eff4b107f163f2e2fa5832d1106671a75132d10f1f5ba4d7a0e163cbe"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens flush at hpos 1014, level with line 3 (1014) and with the body margin, while the genuine paragraph starts on this page measure ~200 px further in (line 9 hpos 1205, line 41 hpos 1227); it continues a paragraph carried over from the previous page, so it is MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

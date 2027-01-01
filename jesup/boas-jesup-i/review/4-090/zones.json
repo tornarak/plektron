@@ -1,0 +1,19 @@
+{
+  "ref": "4-090",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-090.xml",
+    "bands_sha256": "c3ac58b10eefdf0c1bbcab5f28a1c45acfb2b2c7c7230b8f5d20eedc211c1713",
+    "lines_sha256": "75d2fa81008e5e6de5026e4bc6ecbed8ff5182e0cf59e09839d315c22e145261"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins flush at hpos 1100, continuing the paragraph from the previous page; the type description for MainZone-P requires an indented first line, while MainZone-Continued is the no-indent continuation."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

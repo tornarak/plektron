@@ -1,0 +1,10 @@
+{"ref": "6-020",
+ "reviewed": {"file": "mz/zones/jesup-i-6-020.xml", "bands_sha256": "c5a28f55cfa59614b898744ce35fafa59b8e9d8905ef42bc3f87cf07f79cf812",
+              "lines_sha256": "64c67baacb662b936811d8c6e46f81717d9831a6132cab406fbe4f9fcc1b96a8"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 1 reads 'same purpose at Lytton. Those figured were identified as nephrite by Mr.' and is flush at the left margin (hpos 988, same as line 2 at 997), continuing the paragraph from the previous page with no opening indent; line 3 (hpos 1201) is the next indented start, so band 2 is a paragraph continuation, MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

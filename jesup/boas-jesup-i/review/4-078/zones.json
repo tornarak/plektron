@@ -1,0 +1,10 @@
+{"ref": "4-078",
+ "reviewed": {"file": "mz/zones/jesup-i-4-078.xml",
+              "bands_sha256": "66f75d925fa6713029aa46590db2f8997515aeeaff34e9948932a54cc3b19e24",
+              "lines_sha256": "4df8ffdc7dc0f6b73f7f47608b61a30a172aa0b7eea56d10297e04541b0792d7"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins mid-sentence ('however, if not drunk, was thrown away') and is flush with the margin (hpos 1161 vs 1148-1161 for flush lines, against 1356-1365 for the indented lines 4, 6 and 25): a paragraph opened on the previous page, so MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

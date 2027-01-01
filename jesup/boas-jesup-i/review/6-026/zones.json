@@ -1,0 +1,9 @@
+{"ref": "6-026",
+ "reviewed": {"file": "mz/zones/jesup-i-6-026.xml", "bands_sha256": "a43314ae25d3bd4df9249a79f0e8acd088e9540ec8e3916544381dafa66c340b",
+              "lines_sha256": "623aebdaa11906a7ae98bf7e2075c012ada40d526a9ee9a1b4ffb3cbd3c086a5"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush with line 5 (both hpos 1040; real indents on this page are ~200-240 px: line 4 hpos 1257, line 38 hpos 2445), and the convention holds that a line flush opens no paragraph whatever the sense; so this band continues a paragraph from the previous page rather than starting one."}
+ ],
+ "notes": [],
+ "questions": []}

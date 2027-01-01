@@ -1,0 +1,19 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "split", "line": [1322, 1495, 3598, 1612], "at": 2050, "id": "corr_2-029-1495-2050", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "split", "line": [2093, 2301, 3927, 2448], "at": 3640, "id": "corr_2-029-2301-3640", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "split", "line": [2093, 2513, 4495, 2665], "at": 3640, "id": "corr_2-029-2513-3640", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "split", "line": [2093, 3739, 4261, 3899], "at": 3650, "id": "corr_2-029-3739-3650", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "split", "line": [2089, 4463, 4101, 4615], "at": 3640, "id": "corr_2-029-4463-3640", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "split", "line": [2085, 5122, 4491, 5217], "at": 3660, "id": "corr_2-029-5122-3660", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3640, 2301, 3927, 2448], "after": [2167, 2400, 2414, 2500], "note": "the ancestor value against the brace belongs after the whole location cell; line 18 continues 'South side...' with 'River.'", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3640, 2513, 4495, 2665], "after": [2167, 2639, 2926, 2738], "note": "the ancestor value against the brace belongs after the whole location cell; line 21 continues 'South side...' with 'River, above No. 10.'", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3602, 2864, 4504, 3003], "after": [2098, 2998, 3290, 3094], "note": "the first ancestor line of entry 12 stands above the village line; read row-wise it follows the village and location of entry 12", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3615, 3219, 4500, 3345], "after": [2093, 3319, 3433, 3418], "note": "the first ancestor line of entry 13 stands above the village line; read row-wise it follows the village and location of entry 13", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3650, 3739, 4261, 3899], "after": [2176, 3834, 2458, 3934], "note": "the ancestor value against the brace belongs after the whole location cell; line 44 continues the location with 'Rivers.'", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3624, 4086, 4504, 4194], "after": [2093, 4186, 3433, 4281], "note": "the first ancestor line of entry 18 stands above the village line; read row-wise it follows the village and location of entry 18", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3640, 4463, 4101, 4615], "after": [2171, 4563, 3108, 4667], "note": "the ancestor value against the brace belongs after the whole location cell; line 57 continues the location with 'Nusq'!'", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3619, 4662, 4504, 4775], "after": [2089, 4766, 3437, 4862], "note": "the first ancestor line of entry 21 stands above the village line; read row-wise it follows the village and location of entry 21", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3602, 4957, 4504, 5061], "after": [2171, 5191, 2930, 5299], "note": "the first ancestor line of entry 22 stands above the village line; read row-wise it follows the village and location of entry 22", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3667, 5039, 4495, 5135], "after": [3602, 4957, 4504, 5061], "note": "second ancestor line of entry 22 follows the first ancestor line and comes after the location of entry 22", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3660, 5122, 4491, 5217], "after": [3667, 5039, 4495, 5135], "note": "the ancestor value against the brace is the third ancestor line of entry 22, after lines 63 and 64 and the location lines 66 and 67", "by": "model:deepseek-v4p1-flash-1214"}
+]}

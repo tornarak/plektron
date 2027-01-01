@@ -1,0 +1,10 @@
+{"ref": "4-118",
+ "reviewed": {"file": "mz/zones/jesup-i-4-118.xml", "bands_sha256": "2ce7ec305f723e8e9318ec4f16b6e5939e329e14f3aa662585209d14807d645d",
+              "lines_sha256": "7f59e066c6a1f6eb8ac4bd2977d2e4643c36946d89354b9168fa4d15d24338f0"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "band 2's first line (line 2) is flush at hpos 1222, same as line 1, and its text 'pieces of weasel or other skin...' continues the sentence from line 1: no opening indent, so paragraph continuation, not MainZone-P"},
+   {"op": "absorb", "line": 1, "into": "below", "why": "line 1 ('were used, but they simply sang...') is body text at the top margin, flush hpos 1222, directly above band 2 and part of the same continuing paragraph"}
+ ],
+ "notes": [],
+ "questions": []}

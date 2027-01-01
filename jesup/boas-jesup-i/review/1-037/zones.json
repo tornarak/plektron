@@ -1,0 +1,10 @@
+{"ref": "1-037",
+ "reviewed": {"file": "mz/zones/jesup-i-1-037.xml", "bands_sha256": "669229f64ea9ff02b5004cf478a7d69d5c8bde229d415ffd6b432f7c164ba458",
+              "lines_sha256": "206270c91dbe9abef1d88016f9cd2d541d5829b4e60221b892e3bf465fb278f3"},
+ "bands": 7,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "band 2 holds no lines at all; its 893-952 strip is empty paper above line 2, and line 2 (hpos 329, flush with line 3 at 321) continues a paragraph from the previous page, so it belongs with band 2's MainZone-Continued, not a MainZone-P band of its own"},
+   {"op": "merge", "band": 4, "why": "line 4 is flush at hpos 317 (line 3 at 321): no paragraph opens there, and lines 2-18 are one continuous paragraph ending 'after-image of the sun.'; the boundary at y=1159 splits nothing, so band 4 joins the MainZone-Continued band above"}
+ ],
+ "notes": [],
+ "questions": []}

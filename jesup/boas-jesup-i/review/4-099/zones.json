@@ -1,0 +1,11 @@
+{"ref": "4-099",
+ "reviewed": {"file": "mz/zones/jesup-i-4-099.xml",
+              "bands_sha256": "6a1a97950675627c7375036c83c6b2e0cae57d6a6eb893c7548a4f464196ac27",
+              "lines_sha256": "e1228ef7d66b88e3410e5c7ceab3743755729fe205cb99b13f84704522660c2a"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens at hpos 515, flush with lines 3-9 (hpos 511-524, margin ~520), and continues a sentence from the previous page: no opening indent, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

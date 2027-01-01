@@ -1,0 +1,15 @@
+{"ref": "4-163",
+ "reviewed": {"file": "mz/zones/jesup-i-4-163.xml",
+              "bands_sha256": "28f860346455e8fb9114c879f71484e0ed2e7f4e24eb36f5cfa966a5709607a1",
+              "lines_sha256": "7a5578aca11bf99c8ae7e9b737cb96cd5b814218f4cf7f11326d8102508b6a39"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 is flush (hpos 715, like lines 3, 5-10) and begins mid-sentence (\"person, especially tied to their hair.\"), continuing the paragraph from the previous page: MainZone-Continued, not MainZone-P"},
+   {"op": "split", "line": 4, "label": "MainZone-P",
+    "why": "line 4 \"Boys at the period...\" is indented (hpos 918 vs ~720 measure), opening a new paragraph inside band 2"},
+   {"op": "split", "line": 33, "label": "MainZone-P",
+    "why": "line 33 \"The custom of a man or a woman...\" is indented (hpos 940 vs ~725), opening a new paragraph after line 32 \"maintained.\""}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,10 @@
+{"ref": "6-023",
+ "reviewed": {"file": "mz/zones/jesup-i-6-023.xml", "bands_sha256": "dacc887d453ad164f840d418f76a9fe1e1cfd5d8713fc1f9e039ae9b28f95bc2",
+              "lines_sha256": "e9a827e1f7a71a5b9684319e7c47c9987e6f0cdaa284cb10955a20d20c056694"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 starts at hpos 902, flush with the margin and flush with line 3 (hpos 902), and begins mid-sentence ('for drills or perforators found in this region'), so this band continues the paragraph from the previous page; no opening indent -> MainZone-Continued."},
+   {"op": "split", "line": 16, "label": "MainZone-P", "why": "line 16 'The charred bone object shown' starts at hpos 1916 while the narrow-column lines above it start at 1717-1730, an indent of ~200 px inside the column beside the figure: a new paragraph opening, so MainZone-P from line 16 to the end of band 4. It is not cut at line 35 where the column widens back under the figure (beside a figure a paragraph is not cut where the column narrows or widens), nor at line 38, which starts at hpos 928 flush with lines 36-37 and 39-40 (a line flush with the next opens no paragraph, whatever the sense)."}
+ ],
+ "notes": [],
+ "questions": []}

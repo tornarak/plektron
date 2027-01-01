@@ -1,0 +1,9 @@
+{"ref": "4-204",
+ "reviewed": {"file": "mz/zones/jesup-i-4-204.xml", "bands_sha256": "35557e6eb421102c2feb590349251e167535bc4447e68566c5f136cb889d14c1",
+              "lines_sha256": "9e1d7842135157a688c779b526d966204982feca5c8a6812d9947f551d73ddac"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 starts flush at the body margin (hpos 1304, same as lines 3-27) and the sentence runs on from the previous page, so it continues a paragraph opened earlier: MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

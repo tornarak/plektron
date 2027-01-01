@@ -1,0 +1,13 @@
+{"ref": "6-029",
+ "reviewed": {"file": "mz/zones/jesup-i-6-029.xml",
+              "bands_sha256": "e2283935c56310bb858c58acf941245059054914577ed2595cd2d733aefa12bc",
+              "lines_sha256": "0432745ecbc9361185f7316957e7e5c983e683a3ec8fc808df021920da4dd76e"},
+ "bands": 5,
+ "edits": [
+   {"op": "drop-line", "line": 6,
+    "why": "line 6 is a 61x78 px irregular ink blot at x 971-1032, with no character in its ALTO text; it is not a printed line of type, so its number stands on no printed line"},
+   {"op": "omit", "x0": 965, "y0": 1748, "x1": 1038, "y1": 1838,
+    "why": "smudge: the small irregular blot left of 'With' on line 7 is ink and no type"}
+ ],
+ "notes": [],
+ "questions": []}

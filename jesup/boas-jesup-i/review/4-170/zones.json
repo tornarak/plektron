@@ -1,0 +1,11 @@
+{"ref": "4-170",
+ "reviewed": {"file": "mz/zones/jesup-i-4-170.xml",
+              "bands_sha256": "92dafa79284f7f0f76b18b33b37a1e36bf28c8375f4e7c14c81bd4c136e4feb1",
+              "lines_sha256": "04d6eda27f1bfa296fa2dd3f2c1afed2daa2fe72050c90226d4a2be612e151a9"},
+ "bands": 4,
+ "edits": [
+   {"op": "split", "line": 41, "label": "MainZone-P",
+    "why": "line 41 ('If a woman died…') has hpos 1369 against the measure's 1170-1178: an indent of ~200 px opening a new paragraph, so band 4 (21-44) splits here; band 4's head (line 21, hpos 1378) also opens a paragraph and stays MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

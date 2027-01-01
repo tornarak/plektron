@@ -1,0 +1,19 @@
+{
+  "ref": "4-098",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-098.xml",
+    "bands_sha256": "74e95404bb09dc4826c084e118b0381d4f8250328e186fc6af04bdc49d1bc481",
+    "lines_sha256": "06ba577bfeb095313ac456ded35902e232cc646ed8d3f66c831b37d9aa3ff961"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins flush at hpos 1178, the same left edge as lines 3-12, and its text starts lower-case ('neighbors'), so it continues a paragraph opened on the previous page; MainZone-P requires an opening indent."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

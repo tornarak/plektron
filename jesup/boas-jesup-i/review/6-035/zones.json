@@ -1,0 +1,11 @@
+{"ref": "6-035",
+ "reviewed": {"file": "mz/zones/jesup-i-6-035.xml", "bands_sha256": "1252009f5479198e4c97499908976cd38c1a074314f921c863c71ec453d2c420",
+              "lines_sha256": "accd9378a59a229760f1a97da42ae9a313acd669ad3ba8e3d3d8d1eb0357d931"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush (hpos 858, as body margin lines 30/33) and opens mid-sentence 'side, connecting some of the circles and pits.': a paragraph continuing from the previous page, no indent"},
+   {"op": "merge", "band": 4, "why": "band 4 starts at line 12 'tic carvings found in', mid-word, continuing the paragraph opened at line 11 inside band 3; a band starting in the middle of a paragraph merges into the one above"},
+   {"op": "split", "line": 11, "label": "MainZone-P", "why": "line 11 'The most artis-' has hpos 2810 against 2593-2606 for lines 5-10 in the narrow column beside the figure: an indent of ~205 px opening a new paragraph"}
+ ],
+ "notes": [],
+ "questions": []}

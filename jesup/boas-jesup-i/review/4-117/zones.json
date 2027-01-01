@@ -1,0 +1,13 @@
+{"ref": "4-117",
+ "reviewed": {"file": "mz/zones/jesup-i-4-117.xml",
+              "bands_sha256": "eaf3b49ac48d04a58f123e161d03786ee9620089adc323540b4bce953d021203",
+              "lines_sha256": "fc0b89e30a1631681791b27719aa6e9220a83429174ad45391f01a166983bd9a"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 is flush at hpos 680, same as line 3 (689), and opens mid-sentence ('circle, around which...'): a paragraph continued from the previous page, not an indented MainZone-P."},
+   {"op": "split", "line": 14, "label": "MainZone-P",
+    "why": "line 14 'A peculiar custom...' starts at hpos 879, ~200 px right of the 680 body margin (same indent as lines 25 and 34): an indented paragraph start, so the band splits there."}
+ ],
+ "notes": [],
+ "questions": []}

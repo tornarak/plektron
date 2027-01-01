@@ -1,0 +1,18 @@
+{
+  "ref": "2-037",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-037.xml",
+    "bands_sha256": "24db4a6f0a23c308931172f252afb9f7b92c3315e3676ab19984f5fd347616ef",
+    "lines_sha256": "b789b3e9e57db264e85530f7bd13fc470f1b0419995554c293b68a6395c2c56d"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Band 3 is labelled MainZone-P but holds no line at all and covers only the blank gap between the end of the paragraph at line 31 and the indented paragraph start at line 32; it is not a paragraph, so it joins the band above and leaves lines 32-42 in band 4 as the single MainZone-P start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

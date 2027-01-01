@@ -1,0 +1,97 @@
+{
+  "ref": "5-024",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-5-024.xml",
+    "bands_sha256": "6453cb16a6247a9782f9d837fdd3f35070f22bbba30bf6a1cc67d8e70013eecf",
+    "lines_sha256": "4e709a24bdcdbebde1b27171854fc02bac2b7112401a7ee9ccac5a24f0a869c9"
+  },
+  "bands": 13,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 2,
+      "why": "Band 2 holds no line and covers only the short rule under the heading; a heading and the rule under it are one MainZone-Other block, so it joins the heading band 1."
+    },
+    {
+      "op": "relabel",
+      "band": 3,
+      "label": "MainZone-Other",
+      "why": "Lines 1-3 are the hung Fig. 1 entry of the plate explanation (line 1 hpos 1125; lines 2-3 hpos 1608), not a paragraph; the plate convention makes each Fig. entry a MainZone-Other band."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "Line 2 is the continuation of the Fig. 1 entry in band 3 (hpos 1608); each Fig. entry is one band."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "Line 3 is the last line of the Fig. 1 entry (hpos 1608); each Fig. entry is one band."
+    },
+    {
+      "op": "split",
+      "line": 5,
+      "label": "MainZone-Other",
+      "why": "Line 5 opens the Fig. 3 entry (hpos 1128); each Fig. entry is a band of its own, MainZone-Other."
+    },
+    {
+      "op": "split",
+      "line": 7,
+      "label": "MainZone-Other",
+      "why": "Line 7 opens the Fig. 4 entry (hpos 1121); each Fig. entry is a band of its own, MainZone-Other."
+    },
+    {
+      "op": "split",
+      "line": 8,
+      "label": "MainZone-Other",
+      "why": "Line 8 opens the Fig. 5 entry (hpos 1128); each Fig. entry is a band of its own, MainZone-Other."
+    },
+    {
+      "op": "split",
+      "line": 10,
+      "label": "MainZone-Other",
+      "why": "Line 10 opens the Fig. 6 entry (hpos 1121); each Fig. entry is a band of its own, MainZone-Other."
+    },
+    {
+      "op": "relabel",
+      "band": 7,
+      "label": "MainZone-Other",
+      "why": "Lines 12-14 are the hung Fig. 7 entry (line 12 hpos 1125; lines 13-14 hpos 1616), not a paragraph; each Fig. entry is MainZone-Other."
+    },
+    {
+      "op": "merge",
+      "band": 8,
+      "why": "Line 13 is the continuation of the Fig. 7 entry in band 7 (hpos 1616)."
+    },
+    {
+      "op": "merge",
+      "band": 9,
+      "why": "Line 14 (No. 348r., hpos 1616) is the last line of the Fig. 7 entry."
+    },
+    {
+      "op": "split",
+      "line": 17,
+      "label": "MainZone-Other",
+      "why": "Line 17 opens the Fig. 9 entry (hpos 1125); each Fig. entry is a band of its own, MainZone-Other."
+    },
+    {
+      "op": "split",
+      "line": 19,
+      "label": "MainZone-Other",
+      "why": "Line 19 opens the Fig. 10 entry (hpos 1125); each Fig. entry is a band of its own, MainZone-Other."
+    },
+    {
+      "op": "merge",
+      "band": 12,
+      "why": "Line 22 is the continuation of the Fig. 11 entry begun in band 11 (hpos 1616); each Fig. entry is one MainZone-Other band."
+    },
+    {
+      "op": "relabel",
+      "band": 13,
+      "label": "MainZone-Other",
+      "why": "Lines 23-24 are the hung Fig. 12 entry (line 23 hpos 1125, line 24 hpos 1608), not a paragraph; each Fig. entry is MainZone-Other."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,16 @@
+{"ref": "2-014",
+ "reviewed": {"file": "mz/zones/jesup-i-2-014.xml",
+              "bands_sha256": "f826545f12c2515a114d3262ea1ae3c643fefc2d8f67ae8fa7ac8b9d2a1918cf",
+              "lines_sha256": "100bd957568e4e6df98b5f1c7e85e49e2b51aa53d5f4d7a22b389cf4283e9ada"},
+ "bands": 12,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "band 3 holds only line 3, flush (hpos 1569, same as line 2) and mid-sentence 'and Lˊetsaˊaplelāna is painted…': a band that begins in the middle of a paragraph merges into the one above (MainZone-Continued)."},
+   {"op": "merge", "band": 4, "why": "band 4 holds only line 4, flush (hpos 1582) and mid-sentence 'with grease. She wears…': continues the paragraph opened before this page, merges into the band above."},
+   {"op": "merge", "band": 5, "why": "band 5 holds only line 5, flush (hpos 1578) and mid-sentence 'representing the kingfisher…': continues the paragraph, merges into the band above."},
+   {"op": "merge", "band": 6, "why": "band 6 holds only line 6, flush (hpos 1578) and mid-sentence 'while the tail rises…': continues the paragraph, merges into the band above."},
+   {"op": "merge", "band": 7, "why": "band 7 holds only line 7, flush (hpos 1578) and mid-sentence 'woman in his arms…': continues the paragraph, merges into the band above."},
+   {"op": "merge", "band": 8, "why": "band 8 holds only line 8, flush (hpos 1573) and mid-sentence 'sister threaten…': continues the paragraph, merges into the band above."},
+   {"op": "merge", "band": 9, "why": "band 9 holds only line 9, flush (hpos 1578) and mid-sentence 'traditions these deities are described…' ending the paragraph; no paragraph opens there, so it merges into the band above."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,16 @@
+{
+  "ref": "4-180",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-180.xml",
+    "bands_sha256": "6453ac414b102b9b0424a8ea8b639ca009f02b647a74d68bbe09a3ae9c0c4593",
+    "lines_sha256": "854b6a0cbf12ea7c9f606e102e8797145a7d03f8985aea67caba487ee76dbd0d"
+  },
+  "bands": 9,
+  "edits": [
+    {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 starts flush at hpos 1131, continuing the paragraph from the previous page ('daughter of the chief...'); no opening indent, so MainZone-Continued"},
+    {"op": "merge", "band": 8, "why": "band 8 opens at line 30 mid-sentence ('cascades live \"water mysteries.\"'), flush at hpos 1126, continuing the paragraph that opened at line 28; a band must not start in the middle of a paragraph"},
+    {"op": "split", "line": 28, "label": "MainZone-P", "why": "line 28 is indented (hpos 1339 vs flush 1126-1139), opening a new paragraph 'The Indians believe...' inside the merged band, so the band splits there"}
+  ],
+  "notes": [],
+  "questions": []
+}

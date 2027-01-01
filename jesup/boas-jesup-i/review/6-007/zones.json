@@ -1,0 +1,9 @@
+{"ref": "6-007",
+ "reviewed": {"file": "mz/zones/jesup-i-6-007.xml", "bands_sha256": "41e08909b95079710e18d7b952cc0d3b64ead3624d802313c5723b586e4f80fa",
+              "lines_sha256": "9a2ee74c39cbfc3d1e79da8afa3f40814c76f8c32d68ac696cdc44a748b16584"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush (hpos 867, same as lines 3 and 6) and begins 'evidence pointing to great antiquity', continuing a sentence opened on the previous page: no opening indent, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

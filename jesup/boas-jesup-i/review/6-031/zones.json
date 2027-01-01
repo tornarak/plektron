@@ -1,0 +1,10 @@
+{"ref": "6-031",
+ "reviewed": {"file": "mz/zones/jesup-i-6-031.xml", "bands_sha256": "9f54b21b2032045cf0be078f9fa81dc397ec73005be04f012ebfe4d2d35bce3b",
+              "lines_sha256": "97aa40ee993986d537437132622067ac0af970a215e0d33551bd3b76fabceccf"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 ('may have served as nose-ornaments...') is flush-left body text (hpos 854, the full margin) starting in lower case mid-sentence from the previous page: a paragraph continuation, not a head as MainZone-Other implies"},
+   {"op": "merge", "band": 3, "why": "line 3 ('the nasal septum.', hpos 854) is the second and last line of the same sentence and paragraph as line 2; no indent or head falls between them, so the two bands are one continuation band"}
+ ],
+ "notes": [],
+ "questions": []}

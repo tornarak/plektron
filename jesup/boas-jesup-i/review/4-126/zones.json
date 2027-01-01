@@ -1,0 +1,10 @@
+{"ref": "4-126",
+ "reviewed": {"file": "mz/zones/jesup-i-4-126.xml", "bands_sha256": "a5037373772897c5d35d80feb00abf91907c6d67fee5c6fdb875b068b7f5923c",
+              "lines_sha256": "552508b5e6f6d8db01c49f16a1af902413505fd2bd0e6587f031e224a7127511"},
+ "bands": 21,
+ "edits": [
+   {"op": "split", "line": 14, "label": "MainZone-P", "why": "line 14 opens paragraph 22: hpos 1391 against the 1187 of continuation lines 12-13, so band 6 splits here"},
+   {"op": "split", "line": 15, "label": "MainZone-P", "why": "line 15 opens paragraph 23: hpos 1395, indented against the flush continuation lines, so a further split"}
+ ],
+ "notes": [],
+ "questions": []}

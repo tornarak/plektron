@@ -1,0 +1,12 @@
+{"ref": "4-085",
+ "reviewed": {"file": "mz/zones/jesup-i-4-085.xml", "bands_sha256": "af17c2b98f6f0a46ac49460abf6f9b8497081271021aed90359ab8a1310e7777",
+              "lines_sha256": "9cc7bacaf61929aad5eeaf7a21737e3b58e3d9c47f8ca8066b60365a2e8ec8dc"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3,
+    "why": "lines 4-21 are the narrow column beside the figure, continuing the sentence of lines 2-3 ('poisoned with the / juice of flowers of Ranun-'); line 4 is flush with the column (hpos 3064), so it opens no paragraph, and the convention says a paragraph is not cut where the column narrows beside a figure. Merging leaves the whole in band 2's MainZone-Continued."},
+   {"op": "merge", "band": 4,
+    "why": "lines 22-27 continue the same paragraph (line 22 'ed end of the arrow was' is flush at hpos 3068, and the full-width lines 23-27 follow without indent); a band cut here splits one paragraph at the width change, against the convention. Merging into the band above keeps MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

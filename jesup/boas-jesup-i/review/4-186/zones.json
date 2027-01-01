@@ -1,0 +1,10 @@
+{"ref": "4-186",
+ "reviewed": {"file": "mz/zones/jesup-i-4-186.xml", "bands_sha256": "716c894d5d4caf9dddb79b957288c22963c5eab7cf897c2fd9ecef624d2a8e0c",
+              "lines_sha256": "dd5e9434a3855984dbcbd47b79905ca683c70992724bb9a68df0e200621758a0"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 'souls of animals, except those of horses…' has hpos 1174, flush with the measure (lines 3-5 hpos 1178-1183), so it opens no paragraph and continues one from the previous page: MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

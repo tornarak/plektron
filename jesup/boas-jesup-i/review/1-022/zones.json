@@ -1,0 +1,14 @@
+{"ref": "1-022",
+ "reviewed": {"file": "mz/zones/jesup-i-1-022.xml", "bands_sha256": "16469ed0cb3fc6a4618a7b82ce18b5ba0c603c25013d0ebafd11defb01d534a7",
+              "lines_sha256": "e6dee405ed423a7010ab99c980b365e92604f760394e3c67d21c6a42ab0e656e"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 1 hpos 846 is flush with lines 2 and 3 (850, 854) and continues the sentence '...tribes of southern British Columbia' from the previous page: no opening indent, so MainZone-Continued"},
+   {"op": "merge", "band": 3,
+    "why": "band 3 holds no lines (y 1210-1269, the gap between line 3 and line 4) and its MainZone-Continued label is a fragment of the same continuation paragraph; it joins band 2"},
+   {"op": "split", "line": 40, "label": "MainZone-P",
+    "why": "line 40 is indented (hpos 1081 against 870 for line 41): it opens a new paragraph 'While Mr. Smith was conducting...', so the band splits there with MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

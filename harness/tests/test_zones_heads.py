@@ -67,5 +67,14 @@ def test_a_short_head_wants_its_number():
     assert head_row([line("4 INTRODUCTION.", 800), *BODY], HEADS)[:2] == (800, 900)
 
 
+def test_a_chapters_title_in_the_words_of_its_running_head_is_a_title():
+    """1-021: the title is set larger and has no page number beside it; its own figures are none."""
+    heads = ["OPERATIONS OF THE EXPEDITION IN 1897."]
+    said = "OPERATIONS OF THE EXPEDITION IN 1897."
+    assert head_row([line(said, 800, h=153), *BODY], heads) is None
+    assert head_row([line(said, 800), *BODY], heads)[:2] == (800, 900)
+    assert head_row([line("8 " + said, 800, h=140), *BODY], heads)[:2] == (800, 940)
+
+
 def test_words_lower_on_the_page_are_no_head():
     assert head_row([*BODY, line(TITLE["text"], 3000)], HEADS) is None

@@ -1,0 +1,19 @@
+{
+  "ref": "2-030",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-030.xml",
+    "bands_sha256": "df41ee9bdc92c77c386da77f07d5fb28aaba74edd2870143730b4a1a32d2846a",
+    "lines_sha256": "d2d87f1e4d74ba408f3a6c997c812a82c7d1437070c86c1e96546bdf7083da61"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "split-line",
+      "line": 10,
+      "at": 3100,
+      "why": "the VILLAGE/ANCESTORS table has two side-by-side columns at this row; line 10 is one number over both the left entry 'Nusqa'pts (Skeena River)' and the right entry 'Tegoq'mnōi, A'ustē, Sxo'ya, and their', with bare paper between them"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

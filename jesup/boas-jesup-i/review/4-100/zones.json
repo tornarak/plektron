@@ -1,0 +1,10 @@
+{"ref": "4-100",
+ "reviewed": {"file": "mz/zones/jesup-i-4-100.xml", "bands_sha256": "5dc2da83bd0b1218ecd768de3025abf2e733ceb6574b0dbaf2047ba260ad3160",
+              "lines_sha256": "4360451b7d21f330ccb27b029717a07a5755b2df8fe8c24bbe06e7e78f02e7a1"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts at hpos 888, flush with lines 3-4 (hpos 897): no opening indent, so the band continues a paragraph from the previous page (MainZone-Continued); the new paragraph opens only at line 5 (hpos 1785, indented ~195 px against the 1590 margin of lines 6-22)."}
+ ],
+ "notes": [],
+ "questions": []}

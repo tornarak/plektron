@@ -1,0 +1,18 @@
+{
+  "ref": "4-053",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-053.xml",
+    "bands_sha256": "56451397a895a48b3804651044e199ec7d8d8319fb91166e64cf6a9e9ddcbb38",
+    "lines_sha256": "3a581c6fdaea966138e656ecb4f65034c232cb92237ce840622955c1e047253f"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Lines 2 and 3 are consecutive flush lines (hpos 680) of the same paragraph continued from the preceding page; band 3 starts in the middle of that paragraph, so it merges into band 2 (MainZone-Continued)."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

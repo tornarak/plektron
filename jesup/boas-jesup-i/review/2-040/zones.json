@@ -1,0 +1,12 @@
+{"ref": "2-040",
+ "reviewed": {"file": "mz/zones/jesup-i-2-040.xml",
+              "bands_sha256": "f4d2abe780a7394c5a5d6bdedc866dbf8e8dfeaadee0853d6b63ea49ca20b432",
+              "lines_sha256": "4951b91ae1d623a8bb52f2a7993b8d80ed6a6d8ceaba226494eaf7b15804f3b7"},
+ "bands": 8,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "line 4 is flush (hpos 1426, same as line 3's 1426 and line 2's 1421): it starts in the middle of the paragraph continued from the previous page, so it merges into the continuation band above (MainZone-Continued)."},
+   {"op": "merge", "band": 4, "why": "line 3 is flush (hpos 1426): it starts in the middle of the same continuation paragraph, no paragraph opening, so it merges into the band above."},
+   {"op": "merge", "band": 3, "why": "band 3 is empty and labelled MainZone-P, contradicting MainZone-P's description ('a paragraph that begins on this page — its first line is indented'): it holds no line, and lines 2-4 are a single flush continuation paragraph with no indent (hpos 1421-1426). Merging it into band 2 removes the false P band and keeps the continuation on MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

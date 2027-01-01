@@ -1,0 +1,59 @@
+{
+ "ref": "4-013",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-013.xml",
+  "bands_sha256": "c0cd2fc958f9f55e924351aea6daf64de5acf2e0b5eba4f53b891c429df7b068",
+  "lines_sha256": "dc828d59f4aa361d03ddc5d499fe800b8373b16bfa8c2f3c266c3f006c1aaf0b"
+ },
+ "bands": 10,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-Continued",
+   "why": "band 2 holds no line; it sits at lines 2-3, which are flush with the body margin (line 2 hpos 494) and begin lowercase 'the Spences Bridge band, ...' — the continuation, from the previous page, of a paragraph: MainZone-Continued."
+  },
+  {
+   "op": "merge",
+   "band": 9,
+   "why": "band 9 holds line 40 'Fraser.', the second line of item 4's Location cell, not a footnote; the villages list with its heads and rows is one MainZone-Other band whole (convention on tables in columns)."
+  },
+  {
+   "op": "merge",
+   "band": 10,
+   "why": "band 10 holds lines 41-45, items of the same villages list; it joins the table's one MainZone-Other band."
+  },
+  {
+   "op": "absorb",
+   "line": 2,
+   "into": "below",
+   "why": "line 2 is the first line of the carry-over continuation paragraph and joins the MainZone-Continued band at band 2."
+  },
+  {
+   "op": "absorb",
+   "line": 39,
+   "into": "above",
+   "why": "line 39 is item 4 of the villages table (end of the name cell and the Location cell 'South side of Thompson River, at its junction with the'), part of the table's MainZone-Other band."
+  },
+  {
+   "op": "absorb",
+   "line": 46,
+   "into": "above",
+   "why": "line 46 'Lytton.' is the second line of item 5's Location cell, part of the villages table's MainZone-Other band."
+  },
+  {
+   "op": "add",
+   "y0": 1612,
+   "y1": 1681,
+   "label": "MainZone-Continued",
+   "why": "`River.`, the last word of the paragraph above, in no band; the band above cannot reach it without running into the next paragraph"
+  }
+ ],
+ "notes": [
+  {
+   "line": 3,
+   "text": "line 3 'River.' completes the carry-over paragraph at the top of the page, but it is left open: absorbing it into the MainZone-Continued band (band 2) makes that band y=1447-1707, which overlaps the machine's MainZone-P band 3 (y=1681) by 26 px, over the 16 px maximum; line 3's own box runs to 1707, 18 px into line 4's box (top 1689), so the overflow is in the line box, not in the zoning."
+  }
+ ],
+ "questions": []
+}

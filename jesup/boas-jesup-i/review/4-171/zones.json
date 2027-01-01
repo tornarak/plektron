@@ -1,0 +1,11 @@
+{"ref": "4-171",
+ "reviewed": {"file": "mz/zones/jesup-i-4-171.xml",
+              "bands_sha256": "118520947680cc280bd823bd7caa0f186cbc52ce68e206adbf61bd3ab6faa686",
+              "lines_sha256": "803fdf8bf6ecf08089e7c475ae2786bf34090d42f0cd51175cbaea38dd1818a9"},
+ "bands": 4,
+ "edits": [
+   {"op": "split", "line": 14, "label": "MainZone-P",
+    "why": "line 14 ('A small heap of bowlders...') has hpos 931 against 736 on the flush lines beside it, a ~195 px indent: it opens a new paragraph, so MainZone-P begins there (the column narrows beside the figure at this line, and a paragraph is not cut for that reason but for the indent)."}
+ ],
+ "notes": [],
+ "questions": []}

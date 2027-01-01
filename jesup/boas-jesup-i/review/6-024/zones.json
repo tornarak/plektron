@@ -1,0 +1,9 @@
+{"ref": "6-024",
+ "reviewed": {"file": "mz/zones/jesup-i-6-024.xml", "bands_sha256": "bbf1e063fb2ac905d980010c650071df51a638196362ff5222f493cd2d38b5ec",
+              "lines_sha256": "ef7693107df754b4ebe89d5f6742308607475f44cb33b0d11dddf33de6877bf7"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 starts flush at hpos 1001, level with line 2 at 1006, and the sentence continues from the previous page ('argillite, granite...'), so this band is paragraph continuation, not MainZone-P; line 7 at hpos 1214 is the next indented paragraph start."}
+ ],
+ "notes": [],
+ "questions": []}

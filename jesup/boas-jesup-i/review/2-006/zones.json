@@ -1,0 +1,19 @@
+{
+  "ref": "2-006",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-006.xml",
+    "bands_sha256": "8a1bd69d76ca5cd96ef1d9c3be310ac77a71200bdafcd9fff14b89e87590aad4",
+    "lines_sha256": "8ed255939cb20297d7df45777aa4c2b7adba1b035f276416adae5b053920f41a"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "split",
+      "line": 33,
+      "label": "MainZone-P",
+      "why": "line 33 is indented (hpos 1721 against 1521 for the flush lines before it) and opens a new paragraph, 'In the present paper...', so the MainZone-P band must split there; line 34 continues that paragraph."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

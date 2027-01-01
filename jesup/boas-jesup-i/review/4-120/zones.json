@@ -1,0 +1,25 @@
+{
+  "ref": "4-120",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-120.xml",
+    "bands_sha256": "2194826cc24fb1fea9004b2a32cf6d0fa63cb9a26028bcc2053e233daa9ee319",
+    "lines_sha256": "ad2a289f6de4a067389368375256deb97c697ca7da26cb27a4fcfb7bd215dc9f"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins mid-sentence ('and throwing it with the toe...') and is flush at hpos 1157 with lines 3-14 (hpos 1148-1157): no opening indent, so the paragraph was opened on the previous page; MainZone-Continued, not MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 22,
+      "label": "MainZone-P",
+      "why": "line 22 ('A boys' game was played as follows:...') is indented at hpos 1347 against 1139 on the line before: a new paragraph inside the band, so the band splits here into its own MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

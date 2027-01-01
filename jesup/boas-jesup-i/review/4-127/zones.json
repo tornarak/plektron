@@ -1,0 +1,9 @@
+{"ref": "4-127",
+ "reviewed": {"file": "mz/zones/jesup-i-4-127.xml", "bands_sha256": "523b933271909fb4e8e58530bf7370f2a5bd24cb03f3d80c1e4d68b07eaa9f9e",
+              "lines_sha256": "b48ebc032db8772a5b78398cd8f9ecf020c05b8f3e688105737613f3395d4a80"},
+ "bands": 21,
+ "edits": [
+   {"op": "split", "line": 18, "label": "MainZone-P", "why": "line 18 ('46. Good-by...') starts at hpos 684 while its continuation lines 19-20 start at 485-489: an indented paragraph start, so band 8 holds two paragraphs (items 45 and 46) and splits here"}
+ ],
+ "notes": [],
+ "questions": []}

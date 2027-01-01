@@ -1,0 +1,24 @@
+{
+  "ref": "3-021",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-021.xml",
+    "bands_sha256": "e8011ca9397a6a0edae5ee4c8b805d14bdbeb021a527388f36bd6e9f1dc3277b",
+    "lines_sha256": "fde0bdc6401fc9334cb22b9c8563da748f68cb79166ef2fc59df69d72bd993d6"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush at hpos 240 with lines 3-5 (hpos 243) and the sentence continues from the previous page: a paragraph continuation, not a MainZone-P start."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "line 7 continues line 6's sentence ('by the side / of one of the skeletons'); its hpos 791 matches lines 8-10 (795-798) and is an inset beside the figure, not an indent. Beside a figure a paragraph is not cut where the column narrows."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

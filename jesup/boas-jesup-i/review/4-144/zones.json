@@ -1,0 +1,18 @@
+{
+  "ref": "4-144",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-144.xml",
+    "bands_sha256": "530cbb315802e9c5f983a0a0faf06c3bf29aa6f25de8d8d5ce361dc2067120c6",
+    "lines_sha256": "57b3628624f0f51875959560a4c8108dc497c99bd5b53117261f4468e4ed1338"
+  },
+  "bands": 2,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 1 opens mid-sentence ('practised to some extent.') and is flush at hpos 1165, like lines 2-12 (hpos 1165-1178): a paragraph continuing from the previous page, no opening indent, so MainZone-Continued, not MainZone-P."
+    }
+  ],
+  "notes": []
+}

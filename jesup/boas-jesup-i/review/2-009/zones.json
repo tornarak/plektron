@@ -1,0 +1,72 @@
+{
+  "ref": "2-009",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-009.xml",
+    "bands_sha256": "08c6f215f9d552a2a54449efe6b78b0f6100af73ea625a2cc94dcbe284ae7b7a",
+    "lines_sha256": "2ee952ea53caef5673ebf882bf9ebd28bf21f3d6faffcd76a174dc5d153e3c83"
+  },
+  "bands": 8,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 4,
+      "label": "MainZone-P",
+      "why": "Line 22 is regular body type indented ~200 px (hpos 1248 vs the body margin near 1040), opening the English sentence 'A sick person prays: —'; it is a paragraph start, not the inset prayer that begins at line 23."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "Line 26 is flush at the body margin (hpos 1044) and completes the sentence begun at the indented line 25 ('The successful hunter... of berries, prays: —'); band 6 wrongly groups that continuation with the inset prayer lines 27-29, so it joins band 5's paragraph before the prayer is split off at line 27."
+    },
+    {
+      "op": "split",
+      "line": 13,
+      "label": "MainZone-P",
+      "why": "Line 13 is indented ~200 px (hpos 1244) and set in body type, opening the English paragraph 'After a long-continued rain, they pray: —'; it is MainZone-P, while the inset smaller-type prayer lines 9-12 above remain MainZone-Other."
+    },
+    {
+      "op": "split",
+      "line": 14,
+      "label": "MainZone-Other",
+      "why": "Line 14 begins the inset smaller-type prayer (hpos 1369, height 99 vs body ~130), a separate MainZone-Other band under the prayer convention; line 13 above stays MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 16,
+      "label": "MainZone-P",
+      "why": "Line 16 is indented ~200 px (hpos 1248) in body type, opening the English paragraph 'The mountain-goat hunter prays:—' (MainZone-P); the inset prayer lines 14-15 above remain MainZone-Other."
+    },
+    {
+      "op": "split",
+      "line": 17,
+      "label": "MainZone-Other",
+      "why": "Line 17 begins the inset smaller-type prayer (hpos 1361, height 99), a separate MainZone-Other band under the prayer convention; line 16 above stays MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 19,
+      "label": "MainZone-P",
+      "why": "Line 19 is indented ~200 px (hpos 1248) in body type, opening the English paragraph 'A person pursued by misfortune prays :—' (MainZone-P); the inset prayer lines 17-18 above remain MainZone-Other."
+    },
+    {
+      "op": "split",
+      "line": 20,
+      "label": "MainZone-Other",
+      "why": "Line 20 begins the inset smaller-type prayer (hpos 1356, height 104), a separate MainZone-Other band under the prayer convention; line 19 above stays MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 23,
+      "label": "MainZone-Other",
+      "why": "Line 23 begins the inset smaller-type prayer (hpos 1369, height 95), a separate MainZone-Other band under the prayer convention; line 22 above remains MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 27,
+      "label": "MainZone-Other",
+      "why": "Line 27 begins the inset smaller-type prayer (hpos 1365, height 99), a separate MainZone-Other band under the prayer convention; lines 25-26 above remain the MainZone-P paragraph."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

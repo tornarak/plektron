@@ -1,0 +1,10 @@
+{"ref": "2-033",
+ "reviewed": {"file": "mz/zones/jesup-i-2-033.xml",
+              "bands_sha256": "af555e9f130e37f8eef3cd461ba2585ff6117a07ec0cdaf032e7fcccb4f457ed",
+              "lines_sha256": "f19fa7f1c8400391470d03e4bf74830927461e6c787a5e5fc1e3a04c0ae41b30"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "band 3 (y 5417-5477) holds no line: it is blank paper between line 34 'mother-of-pearl.' (bottom 5447) and line 35 (top 5616); an empty MainZone-P band is no zone, so it is absorbed into the band above (2, MainZone-Continued), which ends the continuing paragraph."}
+ ],
+ "notes": [],
+ "questions": []}

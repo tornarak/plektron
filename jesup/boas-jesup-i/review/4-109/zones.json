@@ -1,0 +1,10 @@
+{"ref": "4-109",
+ "reviewed": {"file": "mz/zones/jesup-i-4-109.xml", "bands_sha256": "38da3028302021d6f97e54264ca4420e021f09e9cf37ea0f2cfdd1abdd054434",
+              "lines_sha256": "997b3b5f86d8849af6191cbf1c5acbbb64f241a8951cdc455bd2d021910d6231"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush with line 3 (hpos 606), opening mid-sentence ('not far from the main rivers...'): a continuation of the paragraph from the previous page, not MainZone-P"},
+   {"op": "split", "line": 21, "label": "MainZone-P", "why": "line 21 is indented to hpos 810 while lines 20 and 22 stand at 611/606: 'Many are the stories...' opens a new paragraph inside band 3"}
+ ],
+ "notes": [],
+ "questions": []}

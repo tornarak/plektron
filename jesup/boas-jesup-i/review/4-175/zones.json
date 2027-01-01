@@ -1,0 +1,9 @@
+{"ref": "4-175",
+ "reviewed": {"file": "mz/zones/jesup-i-4-175.xml", "bands_sha256": "b0a3cb1df9c8798e711a1914a4d523a95085586b1402907e691b834b744eca56",
+              "lines_sha256": "7010a2f769d8cb5ba2bb31b1048ef4d438d6860df5e91357a01b314d20d248c4"},
+ "bands": 9,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 opens the band flush at the left margin (hpos 559, the same as lines 3-6) and continues a sentence begun on the previous page ('rosebush-sticks were also spread...'): no opening indent, so paragraph continuation, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

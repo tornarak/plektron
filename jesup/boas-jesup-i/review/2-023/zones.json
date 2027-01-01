@@ -1,0 +1,11 @@
+{"ref": "2-023",
+ "reviewed": {"file": "mz/zones/jesup-i-2-023.xml",
+              "bands_sha256": "38357c1214d5e680bbd2e4a9be23ec6aed8ead72864373b3070bbdd64406b8d9",
+              "lines_sha256": "0259c4e8c856e28ee40eefb5f86722232456f6e42fc99e75e829f2b2b2a0d7b2"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 3,
+    "why": "line 3 is flush (hpos 1296, the same as line 2's 1296) and continues the sentence from line 2 ('the Skaia / [Sxai'êxoax], which is believed to live in rivers...'); no paragraph opens there, so band 3 starts mid-paragraph and joins band 2's MainZone-Continued"}
+ ],
+ "notes": [],
+ "questions": []}

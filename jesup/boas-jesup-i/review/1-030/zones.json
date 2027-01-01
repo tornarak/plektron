@@ -1,0 +1,19 @@
+{
+  "ref": "1-030",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-030.xml",
+    "bands_sha256": "ef541f05afe8b899a26dbc4542b635c2713b527a0077d33df8fd4200d0dfb682",
+    "lines_sha256": "addbd07f14cd637d9eab2464ed3a7f80bd71827385996b91198d40cdd6f72516"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 begins flush at hpos 1097, continuing the sentence from the previous page (the body flush measure is ~1101-1113, while paragraph indents are ~1301-1305), so band 2 is a paragraph continuation, not a MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

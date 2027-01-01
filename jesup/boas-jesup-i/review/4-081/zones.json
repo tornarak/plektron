@@ -1,0 +1,13 @@
+{"ref": "4-081",
+ "reviewed": {"file": "mz/zones/jesup-i-4-081.xml",
+              "bands_sha256": "8aaf610c0e50c0ca0661ee389a38cda83a5fa542f56ed11c065f88b9d2428a02",
+              "lines_sha256": "086c7c5431d9babffde3fc60ebf34b3f49ff81fd9fc312a75af3be176d047f11"},
+ "bands": 12,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-P",
+    "why": "line 2 starts at hpos 983, ~190 px in from the 793 margin, the same indent as the month entries in bands 3-6 (hpos 988-996): a paragraph start, not MainZone-Other; the italic 'Seventh Moon. —' runs into its sentence like a head-and-dash paragraph."},
+   {"op": "add", "y0": 1907, "y1": 1988, "label": "MainZone-P",
+    "why": "line 3 ('Eighth Moon. — People pick berries.') is a printed line in no band; like lines 2 and 4 it starts at hpos 988, an indented paragraph, so it is a MainZone-P band of its own."}
+ ],
+ "notes": [],
+ "questions": []}

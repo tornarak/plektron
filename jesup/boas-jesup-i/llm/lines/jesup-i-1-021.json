@@ -1,0 +1,3 @@
+{"page": [4950, 7050], "fixes": [
+  {"op": "drop", "line": [321, 6004, 340, 6180], "note": "line 35 is an ink blot in the left margin (zoom2-35 shows an irregular smudge, not type); its number must go", "by": "model:deepseek-v4p1-flash-1214"}
+]}

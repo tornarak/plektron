@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-125.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-4-125.xml; in.bands_sha256: a8056ee2823b73e6d28758c86a966f720056c7f324988e7ddbc1ce1c604ca6fb; in.bands_by: harness zones predict --decode dp; in.verdict: review/4-125/zones.json; in.verdict_sha256: 2e4f2e0b682c0696792feacfe9ff4457f6c102adffab4b4c4f768f35de4c2461; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+    <OtherTag ID="BT2" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+    <OtherTag ID="BT3" LABEL="QuireMarksZone" DESCRIPTION="block type QuireMarksZone"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="691" VPOS="1751" WIDTH="3548" HEIGHT="190" ID="dp_4-125_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="691 1751 4239 1751 4239 1941 691 1941"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="2011" WIDTH="3548" HEIGHT="852" ID="dp_4-125_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 2011 4239 2011 4239 2863 691 2863"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="2863" WIDTH="3548" HEIGHT="354" ID="dp_4-125_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 2863 4239 2863 4239 3217 691 3217"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="3217" WIDTH="3548" HEIGHT="237" ID="dp_4-125_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 3217 4239 3217 4239 3454 691 3454"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="3454" WIDTH="3548" HEIGHT="92" ID="dp_4-125_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 3454 4239 3454 4239 3546 691 3546"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="3546" WIDTH="3548" HEIGHT="259" ID="llm4-125_019" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 3546 4239 3546 4239 3805 691 3805"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="3805" WIDTH="3548" HEIGHT="241" ID="dp_4-125_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 3805 4239 3805 4239 4046 691 4046"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="4046" WIDTH="3548" HEIGHT="202" ID="dp_4-125_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 4046 4239 4046 4239 4248 691 4248"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="4248" WIDTH="3548" HEIGHT="267" ID="llm4-125_020" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 4248 4239 4248 4239 4515 691 4515"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="4515" WIDTH="3548" HEIGHT="359" ID="dp_4-125_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 4515 4239 4515 4239 4874 691 4874"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="4874" WIDTH="3548" HEIGHT="115" ID="dp_4-125_010" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 4874 4239 4874 4239 4989 691 4989"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="4989" WIDTH="3548" HEIGHT="355" ID="dp_4-125_011" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 4989 4239 4989 4239 5344 691 5344"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="5344" WIDTH="3548" HEIGHT="235" ID="dp_4-125_012" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 5344 4239 5344 4239 5579 691 5579"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="5579" WIDTH="3548" HEIGHT="236" ID="dp_4-125_013" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 5579 4239 5579 4239 5815 691 5815"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="5815" WIDTH="3548" HEIGHT="231" ID="dp_4-125_014" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 5815 4239 5815 4239 6046 691 6046"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="6046" WIDTH="3548" HEIGHT="241" ID="dp_4-125_015" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 6046 4239 6046 4239 6287 691 6287"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="6287" WIDTH="3548" HEIGHT="238" ID="dp_4-125_016" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 6287 4239 6287 4239 6525 691 6525"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="6525" WIDTH="3548" HEIGHT="218" ID="dp_4-125_017" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="691 6525 4239 6525 4239 6743 691 6743"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="691" VPOS="6743" WIDTH="3548" HEIGHT="138" ID="dp_4-125_018" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="691 6743 4239 6743 4239 6881 691 6881"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

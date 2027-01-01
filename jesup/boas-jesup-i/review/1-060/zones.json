@@ -1,0 +1,27 @@
+{
+  "ref": "1-060",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-060.xml",
+    "bands_sha256": "d4fbad2f09691817be9d91084f5ad76df2a14da94749d19e80c55bd1e411eb0d",
+    "lines_sha256": "c961190e18860c1231db3bdb10d144b6ed5ee383bf6c814a3cf46648f2b4bd03"
+  },
+  "bands": 15,
+  "edits": [
+    {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "line 2 begins the hung entry 'Fig. 2.', not a body paragraph start; the plate-explanation convention makes each Fig. entry MainZone-Other."},
+    {"op": "relabel", "band": 7, "label": "MainZone-Other", "why": "line 13 begins the hung entry 'Fig. 8.', not a body paragraph start; the plate-explanation convention makes each Fig. entry MainZone-Other."},
+    {"op": "relabel", "band": 9, "label": "MainZone-Other", "why": "line 15 begins the hung entry 'Fig. 9.', not a body paragraph start; the plate-explanation convention makes each Fig. entry MainZone-Other."},
+    {"op": "relabel", "band": 12, "label": "MainZone-Other", "why": "line 20 begins the hung entry 'Fig. 12.', not a body paragraph start; the plate-explanation convention makes each Fig. entry MainZone-Other."},
+    {"op": "merge", "band": 4, "why": "lines 3-5 contain the continuation of Fig. 2 (line 3) together with Fig. 3 (lines 4-5); after merging, split separates the two Fig. entries."},
+    {"op": "merge", "band": 6, "why": "lines 7-12 contain the continuation of Fig. 4 and the entries for Figs. 5 and 6 and Fig. 7; after merging with line 6, splits give each Fig. entry its own band."},
+    {"op": "merge", "band": 8, "why": "line 14 is the continuation of the Fig. 8 entry beginning on line 13, so it belongs in the same MainZone-Other band."},
+    {"op": "merge", "band": 10, "why": "line 16 is the continuation of the Fig. 9 entry beginning on line 15, so it belongs in the same MainZone-Other band."},
+    {"op": "merge", "band": 13, "why": "line 21 continues the Fig. 12 entry beginning on line 20."},
+    {"op": "merge", "band": 14, "why": "line 22 continues the Fig. 12 entry beginning on line 20."},
+    {"op": "split", "line": 12, "label": "MainZone-Other", "why": "line 12 begins the separate hung entry 'Fig. 7.'; the plate-explanation convention gives each Fig. entry its own band."},
+    {"op": "split", "line": 8, "label": "MainZone-Other", "why": "line 8 begins the separate hung entry 'Figs. 5 and 6.'; the plate-explanation convention gives each Fig. entry its own band."},
+    {"op": "split", "line": 4, "label": "MainZone-Other", "why": "line 4 begins the separate hung entry 'Fig. 3.'; the plate-explanation convention gives each Fig. entry its own band."},
+    {"op": "split", "line": 19, "label": "MainZone-Other", "why": "line 19 begins the separate hung entry 'Fig. 11.'; the plate-explanation convention gives each Fig. entry its own band."}
+  ],
+  "notes": [],
+  "questions": []
+}

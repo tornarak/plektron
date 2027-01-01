@@ -1,0 +1,9 @@
+{"ref": "1-032",
+ "reviewed": {"file": "mz/zones/jesup-i-1-032.xml", "bands_sha256": "67e63270f9c9ecf1831b829841824df2e55ef8523dd6eba3e702a8fa16a267d1",
+              "lines_sha256": "1efaf397c0c902ed9a8df26f4c964ab637e1e2a3460dcd2b0da2c13232058083"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 starts at hpos 924, flush with the following lines (hpos 924-936), and the sentence opens mid-paragraph ('perforated at its base'), so the band is a continuation of a paragraph from the previous page, not a paragraph start."}
+ ],
+ "notes": [],
+ "questions": []}

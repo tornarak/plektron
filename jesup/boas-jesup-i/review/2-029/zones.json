@@ -1,0 +1,115 @@
+{
+  "ref": "2-029",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-029.xml",
+    "bands_sha256": "dae9e1b4796d58e60a5b35d1439fe637d87b0a1a5ac9d5d7526a5c5ca1b70c43",
+    "lines_sha256": "8bafc04b5794d9ed3aa63adb00a7d261271ebedfd0f2e4ca213638664d3c87cf"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "split-line",
+      "line": 5,
+      "at": 2050,
+      "why": "one box spans the village and location columns: '6. Ōsmax mik'ē'ᴌp' and 'North side, at mouth of Bella Coola' are two printed lines side by side"
+    },
+    {
+      "op": "split-line",
+      "line": 17,
+      "at": 3640,
+      "why": "one box spans the location and ancestors columns: 'South side, near mouth of Bella Coola' and 'Q'ē'ēt.' are two printed lines side by side"
+    },
+    {
+      "op": "split-line",
+      "line": 20,
+      "at": 3640,
+      "why": "one box spans the location and ancestors columns: 'South side, near mouth of Bella Coola' and 'Xē̂'mlaix, Ō'mq'ōmki-' are two printed lines side by side"
+    },
+    {
+      "op": "split-line",
+      "line": 43,
+      "at": 3650,
+      "why": "one box spans the location and ancestors columns: 'At junction of Nusa'tsem and Bella Coola' and 'Qxōxunk'ma'nē.' are two printed lines side by side"
+    },
+    {
+      "op": "split-line",
+      "line": 56,
+      "at": 3640,
+      "why": "one box spans the location and ancestors columns: 'On Bella Coola River, at foot of Mount' and 'Toto'sk'ma.' are two printed lines side by side"
+    },
+    {
+      "op": "split-line",
+      "line": 66,
+      "at": 3660,
+      "why": "one box spans the location and ancestors columns: '28 miles above mouth of Bella Coola' and 'tsioa Anuxē'm, Kēs-' are two printed lines side by side"
+    },
+    {
+      "op": "move-line",
+      "line": "17b",
+      "after": 18,
+      "why": "the ancestor value against the brace belongs after the whole location cell; line 18 continues 'South side...' with 'River.'"
+    },
+    {
+      "op": "move-line",
+      "line": "20b",
+      "after": 21,
+      "why": "the ancestor value against the brace belongs after the whole location cell; line 21 continues 'South side...' with 'River, above No. 10.'"
+    },
+    {
+      "op": "move-line",
+      "line": 25,
+      "after": 27,
+      "why": "the first ancestor line of entry 12 stands above the village line; read row-wise it follows the village and location of entry 12"
+    },
+    {
+      "op": "move-line",
+      "line": 31,
+      "after": 33,
+      "why": "the first ancestor line of entry 13 stands above the village line; read row-wise it follows the village and location of entry 13"
+    },
+    {
+      "op": "move-line",
+      "line": "43b",
+      "after": 44,
+      "why": "the ancestor value against the brace belongs after the whole location cell; line 44 continues the location with 'Rivers.'"
+    },
+    {
+      "op": "move-line",
+      "line": 48,
+      "after": 50,
+      "why": "the first ancestor line of entry 18 stands above the village line; read row-wise it follows the village and location of entry 18"
+    },
+    {
+      "op": "move-line",
+      "line": "56b",
+      "after": 57,
+      "why": "the ancestor value against the brace belongs after the whole location cell; line 57 continues the location with 'Nusq'!'"
+    },
+    {
+      "op": "move-line",
+      "line": 58,
+      "after": 60,
+      "why": "the first ancestor line of entry 21 stands above the village line; read row-wise it follows the village and location of entry 21"
+    },
+    {
+      "op": "move-line",
+      "line": 63,
+      "after": 67,
+      "why": "the first ancestor line of entry 22 stands above the village line; read row-wise it follows the village and location of entry 22"
+    },
+    {
+      "op": "move-line",
+      "line": 64,
+      "after": 63,
+      "why": "second ancestor line of entry 22 follows the first ancestor line and comes after the location of entry 22"
+    },
+    {
+      "op": "move-line",
+      "line": "66b",
+      "after": 64,
+      "why": "the ancestor value against the brace is the third ancestor line of entry 22, after lines 63 and 64 and the location lines 66 and 67"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,32 @@
+{
+  "ref": "1-040",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-040.xml",
+    "bands_sha256": "04cfccf4f2690ca1f3562856b84ddc6dfcf5c5a0336d5376080bd81477b31dcd",
+    "lines_sha256": "d396ce0e22449d37e2531d2faef254f23b7791f54f0d692c96528f8576f8ce19"
+  },
+  "bands": 12,
+  "edits": [
+    {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "line 0 is the heading 'EXPLANATION OF PLATE I.', not a running title: the plate explanation's heading is a MainZone-Other band"},
+    {"op": "merge", "band": 2, "why": "band 2 holds no line and covers the lower part of the same heading line 0 (band 2 y877-956 overlaps line 0's box y799-940); the heading is one MainZone-Other band"},
+    {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "line 1 begins 'Fig. 1. — Left eyebrow…': each Fig. entry of the plate explanation is a MainZone-Other band, not a paragraph continuation"},
+    {"op": "merge", "band": 4, "why": "line 2 is the second line of the same hung Fig. 1 entry (hpos 1371, set in from line 1's 979); the entry is one band"},
+    {"op": "merge", "band": 5, "why": "line 3 '(G̣it’inaˊ.)' completes the same Fig. 1 entry; the entry is one band"},
+    {"op": "split", "line": 6, "label": "MainZone-Other", "why": "line 6 'Fig. 3.' starts a new hung entry (hpos 975 against line 5's 1375), so Fig. 2 (lines 4-5) and Fig. 3 end one band"},
+    {"op": "split", "line": 8, "label": "MainZone-Other", "why": "line 8 'Fig. 4.' starts a new hung entry (hpos 975 against line 7's 1383): each Fig. entry is a band of its own"},
+    {"op": "split", "line": 12, "label": "MainZone-Other", "why": "line 12 'Fig. 6.' begins a new hung entry (hpos 971 against line 11's 1371); Fig. 5 (lines 10-11) is its own band"},
+    {"op": "split", "line": 14, "label": "MainZone-Other", "why": "line 14 'Fig. 7.' is a one-line entry of its own (hpos 975); each Fig. entry is a MainZone-Other band"},
+    {"op": "split", "line": 15, "label": "MainZone-Other", "why": "line 15 'Fig. 8.' begins a new hung entry (hpos 975 against line 14's single line); each Fig. entry is a band of its own"},
+    {"op": "relabel", "band": 8, "label": "MainZone-Other", "why": "line 17 'Fig. 9. — Rainbow…' opens a Fig. entry, a MainZone-Other band, not a paragraph start"},
+    {"op": "merge", "band": 9, "why": "line 18 is the hung continuation of Fig. 9 (hpos 1367 against line 17's 968); the entry is one band"},
+    {"op": "relabel", "band": 10, "label": "MainZone-Other", "why": "line 19 'Fig. 10. — Moon…' opens a Fig. entry, a MainZone-Other band, not a paragraph start"},
+    {"op": "merge", "band": 11, "why": "lines 20-21 are the hung continuation of the same Fig. 10 entry (hpos 1367, 1375 against line 19's 975); the entry is one band"},
+    {"op": "split", "line": 24, "label": "MainZone-Other", "why": "line 24 'Fig. 12.' begins a new hung entry (hpos 975 against line 23's 1371); Fig. 11 (lines 22-23) is its own band"},
+    {"op": "split", "line": 26, "label": "MainZone-Other", "why": "line 26 'Fig. 13.' begins a new hung entry (hpos 971 against line 25's 1379); each Fig. entry is a band of its own"},
+    {"op": "split", "line": 28, "label": "MainZone-Other", "why": "line 28 'Fig. 14.' is a one-line entry of its own (hpos 971); each Fig. entry is a MainZone-Other band"},
+    {"op": "split", "line": 29, "label": "MainZone-Other", "why": "line 29 'Fig. 15.' begins a new hung entry (hpos 971 against line 28's single line); each Fig. entry is a band of its own"},
+    {"op": "add", "y0": 5444, "y1": 5557, "label": "MainZone-Other", "why": "line 31 'Fig. 16. — Wolf…' is a whole Fig. entry left in no band; each Fig. entry is a MainZone-Other band"}
+  ],
+  "notes": [],
+  "questions": []
+}

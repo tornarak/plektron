@@ -1,0 +1,55 @@
+{
+  "ref": "6-041",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-041.xml",
+    "bands_sha256": "25aca41b1cdce570b1d4f58a00b9f62d5cab188d02a86c46e2f5b2c46e04244d",
+    "lines_sha256": "af16b1a8336a5ac9ea6302795323ea29621f36fa9f94f77f51239369c4b8ad26"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 opens mid-sentence ('down to the surface') at the left margin, flush with line 3 (hpos 1010 vs 1001), so lines 2-22 are the continuation of a paragraph opened on the previous page, not MainZone-Other."
+    },
+    {
+      "op": "split",
+      "line": 23,
+      "label": "MainZone-P",
+      "why": "line 23 opens a new Grave entry with a hanging catalogue number at the left and its text indented; paragraph start on this page."
+    },
+    {
+      "op": "split",
+      "line": 41,
+      "label": "MainZone-P",
+      "why": "line 41 opens the separate Cache 1 entry with hanging catalogue number and indented text; new paragraph after line 40 closes the Grave paragraph."
+    },
+    {
+      "op": "split",
+      "line": 44,
+      "label": "MainZone-P",
+      "why": "line 44 opens the separate Cache 2 entry with hanging catalogue number and indented text; new paragraph after line 43."
+    },
+    {
+      "op": "split",
+      "line": 45,
+      "label": "MainZone-P",
+      "why": "line 45 opens the separate Surface finds near Kamloops entry with hanging catalogue number and indented text; new paragraph after line 44."
+    },
+    {
+      "op": "split",
+      "line": 47,
+      "label": "MainZone-P",
+      "why": "line 46 is the centred heading NICOLA VALLEY., a heading band of its own; line 47 opens the following Surface finds entry with hanging catalogue number and indented text."
+    },
+    {
+      "op": "split",
+      "line": 48,
+      "label": "MainZone-P",
+      "why": "line 48 opens the Grave 1 entry with hanging catalogue number and indented text; new paragraph after line 47's one-line Surface finds entry."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

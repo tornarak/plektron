@@ -1,0 +1,12 @@
+{"ref": "4-128",
+ "reviewed": {"file": "mz/zones/jesup-i-4-128.xml", "bands_sha256": "829bbef861958fe3b88b3e4c05b54bbfecd8cdd7029e600b592800c5165e7c6a",
+              "lines_sha256": "ae97852c8ee3d308a4ea24dfff8be14040255c4be4e344680b77777642d5c7cd"},
+ "bands": 16,
+ "edits": [
+   {"op": "split", "line": 11, "label": "MainZone-P", "why": "line 11 opens at hpos 1378 against the continuation's 1187: a new indented entry (64. Pulling), so it starts a paragraph of its own; band 5 wrongly runs 63 and 64 together."},
+   {"op": "split", "line": 15, "label": "MainZone-P", "why": "line 15 opens at hpos 1378 against the continuation's 1183: a new indented entry (66. Falling forwards), so it starts a paragraph of its own; band 6 wrongly runs 65 and 66 together."},
+   {"op": "split", "line": 41, "label": "MainZone-P", "why": "line 41 opens at hpos 1386 against the continuation's 1178: a new indented entry (76. Appearing), so it starts a paragraph of its own; band 15 wrongly runs 75 and 76 together."},
+   {"op": "split", "line": 43, "label": "MainZone-P", "why": "line 43 opens at hpos 1395 against the continuation's 1187: a new indented entry (77. Sudden appearance), so it starts a paragraph of its own and is not part of the 76 band."}
+ ],
+ "notes": [],
+ "questions": []}

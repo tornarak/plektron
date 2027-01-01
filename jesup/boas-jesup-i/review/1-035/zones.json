@@ -1,0 +1,18 @@
+{
+  "ref": "1-035",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-035.xml",
+    "bands_sha256": "5594f7de7307fc7edef932bd5b3c66192742e70acbb409d2d3a7404a29931e7f",
+    "lines_sha256": "aaf79647a9783cb813064e3520f6b1fd3cb99f11e00539cd7e5ed25a4da06692"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "band 3 begins at line 3, which is flush with line 2 above (hpos 113 vs 109) and continues the same sentence and paragraph; a band that starts mid-paragraph merges into the band above."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

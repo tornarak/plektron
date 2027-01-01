@@ -1,0 +1,24 @@
+{
+  "ref": "6-028",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-028.xml",
+    "bands_sha256": "2fd3f80aa0f26465510138448fcf2c86d2dce3603a7b8728b77d86c27c3fc66f",
+    "lines_sha256": "b7c400cee01f797831115faaa65f1964ecb7e0f0bc06cc7d367b6a42099a64a1"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 1 is flush at hpos 1023, the same margin as lines 2-14 (1023-1036), and opens mid-sentence ('inch in diameter, made of fibre resembling cedar-bark...'), continuing a paragraph from the previous page; MainZone-P requires an opening indent, MainZone-Continued a continuation."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Lines 19-20 ('attached to the arrow-shaft shown / in Fig. 338 b.') complete the sentence begun at line 18 ('Fragments of such bark are still'); the band was cut where the column narrows beside the figure (hpos 1934 -> 3131), and a paragraph beside a figure is not cut where the column narrows or widens."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

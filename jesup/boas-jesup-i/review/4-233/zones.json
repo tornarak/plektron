@@ -1,0 +1,67 @@
+{
+ "ref": "4-233",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-233.xml",
+  "bands_sha256": "8fdea6733b818c31adb79d89380e38fdd76a192957b4def552538c5d6f8e9aa0",
+  "lines_sha256": "7e349c2e14ee5ff211a8ce45c9656de266c1d13be6204734c28bc1214383df33"
+ },
+ "bands": 11,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 1,
+   "label": "MainZone-Other",
+   "why": "the Appendix's own title: its page number stands at the foot in brackets"
+  },
+  {
+   "op": "relabel",
+   "band": 3,
+   "label": "MainZone-P",
+   "why": "line 2 is indented ~165 px (hpos 641 against the 476 margin) and is the opening sentence of a paragraph, not table matter; MainZone-P holds the paragraph start."
+  },
+  {
+   "op": "split",
+   "line": 3,
+   "label": "MainZone-Other",
+   "why": "line 3 begins the BIRTHS/DEATHS table; the table with its heads and rows is one MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 23,
+   "label": "MainZone-Other",
+   "why": "line 23 is the heading DEATHS CLASSIFIED ACCORDING TO AGE, over a separate table/list; it and its list form a distinct MainZone-Other band."
+  },
+  {
+   "op": "relabel",
+   "band": 5,
+   "label": "MainZone-P",
+   "why": "lines 31 and 33 are indented ~152 px (hpos 628, 33 against the 476 margin) and open prose paragraphs, not other matter; body text is MainZone-P."
+  },
+  {
+   "op": "split",
+   "line": 33,
+   "label": "MainZone-P",
+   "why": "line 33 is indented ~152 px (hpos 628) and opens a new paragraph after the last line of the first (line 32); the band splits at the paragraph start."
+  },
+  {
+   "op": "merge",
+   "band": 7,
+   "why": "band 7 holds no lines and no ink of its own, covering only the blank gap between the NOTE 3 heading and the paragraph below; it is a spurious fragment joining the heading band above."
+  },
+  {
+   "op": "merge",
+   "band": 9,
+   "why": "lines 46-47 are flush continuation lines (hpos 472, 476) of the paragraph opened at indented line 42; the band cannot be MainZone-Other and joins the MainZone-P band above."
+  },
+  {
+   "op": "add-line",
+   "x0": 1783,
+   "y0": 2966,
+   "x1": 2069,
+   "y1": 3016,
+   "why": "unlined printed row: the Births table's totals 13 and 7 standing side by side between the rule and the Total increase line; the machine gave it no number."
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

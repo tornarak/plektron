@@ -1,0 +1,9 @@
+{"ref": "4-093",
+ "reviewed": {"file": "mz/zones/jesup-i-4-093.xml", "bands_sha256": "82470a4c2114bea7567ea959b03c9ec62adf8c260742806a359fa386039a44c0",
+              "lines_sha256": "426f94cea0d8d7bf14220303526d8483b228ef7713e35df6111571790d679aff"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at hpos 528 and begins mid-sentence ('to which they moor their canoes'), continuing a paragraph opened on the previous page: MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,19 @@
+{
+  "ref": "4-096",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-096.xml",
+    "bands_sha256": "d791855af8dd877af5144e51fa5ba0493f97314a806a62ec0113d8f7a2c9dabd",
+    "lines_sha256": "160b57333465441db5e3003b9ae8edece38cef8f90414610616c2f596ac19d5d"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 1 has hpos 1183 against line 2's 1174 (~9 px), flush, not the ~210 px indent seen on lines 4 and 13: it continues the paragraph opened on the previous page, so MainZone-Continued."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

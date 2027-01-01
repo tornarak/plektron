@@ -1,0 +1,24 @@
+{
+  "ref": "4-152",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-152.xml",
+    "bands_sha256": "af6df189a80e74bb006c29a65aeb74bc5fbec016f62289c9ea05974c995e5919",
+    "lines_sha256": "24b95b68db3aa77c481c94e97f88afe28f7b16f7a67686870fe59e2b26de0880"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 has hpos 1178, flush with line 3 at 1178: the band begins mid-paragraph with no opening indent, so it is MainZone-Continued, not MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 38,
+      "label": "MainZone-P",
+      "why": "line 38 has hpos 1373 against line 39 at 1161, an indent of ~212 px: it opens a new paragraph under the run-in small-capital head 'TWINS. —', which by convention is the paragraph's own first line in its MainZone-P."
+    }
+  ],
+  "notes": []
+}

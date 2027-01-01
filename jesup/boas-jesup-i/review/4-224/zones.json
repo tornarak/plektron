@@ -1,0 +1,9 @@
+{"ref": "4-224",
+ "reviewed": {"file": "mz/zones/jesup-i-4-224.xml", "bands_sha256": "42fa4ad571f64d1156c68d5836845bdb34d6869cdb2a189712f7e62d7d235ef7",
+              "lines_sha256": "f12003e0a0ee107fcad0270dcde571f133c2816bcba039fcf0578df44952ed25"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 begins flush at the full-measure margin (hpos 1555 vs line 2's 1547) and the sentence runs on from the previous page; MainZone-P requires an opening indent"}
+ ],
+ "notes": [],
+ "questions": []}

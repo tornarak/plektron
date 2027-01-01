@@ -1,0 +1,35 @@
+{
+ "ref": "6-030",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-6-030.xml",
+  "bands_sha256": "eb2ff3e43cb148adba93fd2a706eeb3679ecb8bb72794d1afe3a8eb3330a431b",
+  "lines_sha256": "b792075cc04c29ea90f3deee2f49d548a3dcdd147c96a39a560a7a84c244953e"
+ },
+ "bands": 8,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-Continued",
+   "why": "line 1 is flush at hpos 993 (body margin ~1010, cf. indents of 1209 at line 3) and continues the sentence from the previous page: not a paragraph start"
+  },
+  {
+   "op": "split",
+   "line": 33,
+   "label": "MainZone-P",
+   "why": "line 33 'Beads for necklaces...' is indented at hpos 1222 (flush lines at 1014-1023): it opens a new paragraph inside band 7, which began with the indented paragraph at line 29"
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "the paragraph runs on beside the picture; only the column narrows"
+  },
+  {
+   "op": "merge",
+   "band": 5,
+   "why": "the paragraph runs on beside the picture; only the column narrows"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

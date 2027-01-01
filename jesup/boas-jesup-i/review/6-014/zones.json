@@ -1,0 +1,15 @@
+{"ref": "6-014",
+ "reviewed": {"file": "mz/zones/jesup-i-6-014.xml",
+              "bands_sha256": "d9aa6e051ccd66a87ccc793fb412d23f3e958884a7c858f21f0317d634aa4d0a",
+              "lines_sha256": "d9844d7669dc1ecf15fa4fa8e2a6f6d56c4ca6738d5c27dd5efdac7a33186c11"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 1 sits at hpos 988, flush with line 2 at hpos 997, and opens mid-sentence ('the specimen shown…'): a continuation of the paragraph from the previous page, not a paragraph start — MainZone-P requires an indented first line."},
+   {"op": "merge", "band": 3,
+    "why": "bands 2 and 3 are split where the column narrows beside the figure at left (lines 3–23 at hpos ~2502); one paragraph runs through, and beside a figure a paragraph is not cut where the column narrows or widens."},
+   {"op": "merge", "band": 4,
+    "why": "bands 3 and 4 are split where the column widens at lines 24–25 (hpos ~1006) and narrows again at lines 26–29 (hpos ~1704) beside the next left-hand figure; the sentence runs on unbroken, so it is not cut where the column narrows or widens."}
+ ],
+ "notes": [],
+ "questions": []}

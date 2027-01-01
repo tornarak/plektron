@@ -1,0 +1,41 @@
+{
+  "ref": "6-040",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-040.xml",
+    "bands_sha256": "bb897cb3177854085709c58c52e73fb96a0a04e8c2ef0f608a3c82bb497533fc",
+    "lines_sha256": "2d299dba4c60daa404e5bc299fc07012670f884c4266478dab8d7398f91ac0f0"
+  },
+  "bands": 2,
+  "edits": [
+    {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+     "why": "lines 2-3 are ordinary body text began on the previous page: 'a rubbed bone point...' runs flush at hpos 1162/1144 and opens no paragraph; the machine's catch-all Other contradicts a paragraph continuation"},
+    {"op": "split", "line": 4, "label": "MainZone-P",
+     "why": "line 4 opens a new entry 'Grave 13 (a child)' with the native word set outdented (hpos 993 against the text margin 1144 of line 3): a paragraph start"},
+    {"op": "split", "line": 5, "label": "MainZone-P",
+     "why": "line 5 opens a new entry 'Cache about 6 inches deep' (hpos 997, outdented from the continuation line 6 at 1157): a paragraph start"},
+    {"op": "split", "line": 7, "label": "MainZone-Other",
+     "why": "line 7 is a centred heading 'GOVERNMENT SITE, NEAR KAMLOOPS.' (hpos 2042), a heading over body text and so a band of its own"},
+    {"op": "split", "line": 8, "label": "MainZone-P",
+     "why": "line 8 is indented to hpos 1279, ~126 px right of the text margin 1153 of lines 9-10: 'All of the human bones...' opens a paragraph"},
+    {"op": "split", "line": 11, "label": "MainZone-P",
+     "why": "line 11 opens the entry 'Surface finds.' with the native word outdented (hpos 993): a paragraph start"},
+    {"op": "split", "line": 12, "label": "MainZone-P",
+     "why": "line 12 opens the entry 'Cache near following cremated remains' (hpos 1001, outdented from continuation line 13 at 1153): a paragraph start"},
+    {"op": "split", "line": 16, "label": "MainZone-P",
+     "why": "line 16 opens the entry 'Charred human bones No. 1' (hpos 997, outdented from continuation line 17 at 1153): a paragraph start"},
+    {"op": "split", "line": 21, "label": "MainZone-P",
+     "why": "line 21 opens the entry 'Charred human bones No. 2' (hpos 993, outdented from continuation line 22 at 1153): a paragraph start"},
+    {"op": "split", "line": 26, "label": "MainZone-P",
+     "why": "line 26 opens the entry 'Charred human bones No. 3' (hpos 993, outdented from continuation line 27 at 1149): a paragraph start"},
+    {"op": "split", "line": 29, "label": "MainZone-P",
+     "why": "line 29 opens the entry 'Charred human bones No. 4' (hpos 993, outdented from continuation line 30 at 1153): a paragraph start"},
+    {"op": "split", "line": 38, "label": "MainZone-Other",
+     "why": "line 38 is a centred heading 'GOVERNMENT HILL, NEAR KAMLOOPS.' (hpos 1951), a heading over body text and so a band of its own"},
+    {"op": "split", "line": 39, "label": "MainZone-P",
+     "why": "line 39 opens the entry 'Surface finds.' with the native words outdented (hpos 984, against the body margin 1153 of line 41): a paragraph start"},
+    {"op": "split", "line": 40, "label": "MainZone-P",
+     "why": "line 40 opens the entry 'Grave 1 (Plate XXVI)' (hpos 984, outdented from continuation line 41 at 1153): a paragraph start"}
+  ],
+  "notes": [],
+  "questions": []
+}

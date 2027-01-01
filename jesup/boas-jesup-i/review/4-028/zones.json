@@ -1,0 +1,9 @@
+{"ref": "4-028",
+ "reviewed": {"file": "mz/zones/jesup-i-4-028.xml", "bands_sha256": "4219fc05a12b3d4b0ffa6d85b65f2cf983a2400e113515f9286f8a4bb61bba5f",
+              "lines_sha256": "62e59f00c64869920f06f6937fed35b9aca0c89f0b9476153e0cb495784eaabe"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at hpos 1165, same as the lines below it (1152-1165), so it opens no paragraph; the sentence runs on from the previous page, and MainZone-P requires an indented first line"}
+ ],
+ "notes": [],
+ "questions": []}

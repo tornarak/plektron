@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-1-029.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-1-029.xml; in.bands_sha256: 02e6b8dab6739a7fa016408f03f6af4917bf84f367a3cce0a40dcfeb83bb9903; in.bands_by: harness zones heads; in.verdict: review/1-029/zones.json; in.verdict_sha256: 8bdda34e490ac4cebf8f0cdb0641146441b5b6387d5530e4b8b26918762ac7ba; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+        <TextBlock HPOS="293" VPOS="674" WIDTH="3548" HEIGHT="172" ID="head_1-029_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="293 674 3841 674 3841 846 293 846"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="293" VPOS="940" WIDTH="3548" HEIGHT="2861" ID="dp_1-029_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="293 940 3841 940 3841 3801 293 3801"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="293" VPOS="3801" WIDTH="3548" HEIGHT="2184" ID="llm1-029_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="293 3801 3841 3801 3841 5985 293 5985"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

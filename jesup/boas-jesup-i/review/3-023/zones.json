@@ -1,0 +1,30 @@
+{
+  "ref": "3-023",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-023.xml",
+    "bands_sha256": "4d92908d1c01ac6af63c1013b364203a15649244d899aee0b77e0a86075a3785",
+    "lines_sha256": "23be47cfb79a52b5c414ac87d8c0851a75f8ff660b5c75fc821095482dc57a99"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins mid-sentence ('numbers in the gravel...') and is flush at the text margin (hpos 236, no ~200 px indent), so the band is a continuation of a paragraph opened on the previous page: MainZone-Continued, not MainZone-P."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "band 3 opens at line 13 ('simply one of these almond-shaped'), mid-sentence after line 12 ('was'); lines 13-15 continue the same paragraph (line 13 flush at hpos 2208 with the column, lines 14-15 flush at 1518-1522 after the column widens beside the figure, which by convention does not cut a paragraph), so band 3 must not start a new band."
+    },
+    {
+      "op": "split",
+      "line": 16,
+      "label": "MainZone-P",
+      "why": "line 16 ('Many scrapers of this sort, and') is indented ~200 px (hpos 1725 against 1518-1522 for lines 14-15 and 17), opening a new paragraph, so a MainZone-P band starts there and runs to the end of the merged band."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

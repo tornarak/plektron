@@ -1,0 +1,18 @@
+{"ref": "1-029",
+ "reviewed": {"file": "mz/zones/jesup-i-1-029.xml",
+              "bands_sha256": "02e6b8dab6739a7fa016408f03f6af4917bf84f367a3cce0a40dcfeb83bb9903",
+              "lines_sha256": "0352414ff2f9216abee3ce559a2811216f4c9bb8baed624a3215d80826b39156"},
+ "bands": 3,
+ "edits": [
+   {"op": "merge", "band": 3,
+    "why": "line 43 is flush at hpos 286 (measure left margin ~290) and continues the sentence of line 42 ('...represent the / faint light...'), so no paragraph opens there; the band is not MainZone-P and joins band 2."},
+   {"op": "split", "line": 26, "label": "MainZone-P",
+    "why": "line 26 'Figs. 2 and 3, Plate I...' starts at hpos 533 against the ~290 measure margin, an indent of ~240 px: a paragraph start, MainZone-P."},
+   {"op": "omit", "x0": 261, "y0": 666, "x1": 767, "y1": 878,
+    "why": "scanner blot/smudge in the left margin above the text block; no printed type."},
+   {"op": "omit", "x0": 261, "y0": 1006, "x1": 409, "y1": 1029,
+    "why": "scanner blot/smudge above the top of line 3's box; no printed type."},
+   {"op": "omit", "x0": 261, "y0": 1030, "x1": 289, "y1": 1095,
+    "why": "scanner blot/smudge in the left margin just left of line 3's box (hpos 290); no printed type."}],
+ "notes": [],
+ "questions": []}

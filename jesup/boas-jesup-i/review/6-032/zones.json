@@ -1,0 +1,11 @@
+{"ref": "6-032",
+ "reviewed": {"file": "mz/zones/jesup-i-6-032.xml",
+              "bands_sha256": "a371e177bfc3075b7c6a0ca3bb03409911f76dae517206b892e4467e24e0dea1",
+              "lines_sha256": "d27189465aa02a50b0ccd9d54989e6fa50c3d88ab603a80017502daa3065ea36"},
+ "bands": 9,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts flush at the left margin (hpos 971, against 988-997 for the other full-measure lines) and opens mid-sentence ('this object ...'), continuing the paragraph from the previous page: MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-1-038.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-1-038.xml; in.bands_sha256: 17101ad3fafede3a0f0343e2287184f92912019083d913946d63880c39160b38; in.bands_by: harness zones heads; in.verdict: review/1-038/zones.json; in.verdict_sha256: 06e53cb6a9e1ad3dcc9efa2cbd30a8a2b91f6ebf67141889236f54eda8e55462; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
+        <TextBlock HPOS="680" VPOS="658" WIDTH="3548" HEIGHT="157" ID="head_1-038_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="680 658 4228 658 4228 815 680 815"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="680" VPOS="893" WIDTH="3548" HEIGHT="1441" ID="dp_1-038_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="680 893 4228 893 4228 2334 680 2334"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

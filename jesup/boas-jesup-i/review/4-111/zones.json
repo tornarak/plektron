@@ -1,0 +1,31 @@
+{
+  "ref": "4-111",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-111.xml",
+    "bands_sha256": "80dfb5c1c788c9cf3f899778cd06d97679b780bf6af471e0bcdf60c717b573f1",
+    "lines_sha256": "84eb942f0fe6dd4c97de66218c85ac6cf5c7d2c7f14a980ee7528280936faabd"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush (hpos 697, level with lines 3-4 at 702-706) and opens mid-sentence from the previous page; a MainZone-P must have an indented first line."
+    },
+    {
+      "op": "split",
+      "line": 5,
+      "label": "MainZone-P",
+      "why": "line 5 'The Shuswap were more warlike' is indented (hpos 914 against 706 flush), so it opens a new paragraph."
+    },
+    {
+      "op": "split",
+      "line": 40,
+      "label": "MainZone-P",
+      "why": "line 40 'In former times the Lytton' is indented (hpos 923 against 719 flush), so it opens a new paragraph inside band 4."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

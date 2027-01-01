@@ -1,0 +1,38 @@
+{
+  "ref": "1-048",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-1-048.xml",
+    "bands_sha256": "ee4f4564814d8064a85616f9f6bc0a81423c8a5ae39bdcd3fc958b7ade159fa5",
+    "lines_sha256": "0d191487c9993b45e76dfd7e8a90b632e1382c4274bada2d58158bf95d8338a3"
+  },
+  "bands": 14,
+  "edits": [
+    {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "line 5 is the opening line of the Fig. 3 entry, not a paragraph start: the explanation of a plate gives each Fig. entry as MainZone-Other."},
+    {"op": "relabel", "band": 7, "label": "MainZone-Other", "why": "line 10 is the opening line of the Fig. 6 entry: each Fig. entry of a plate explanation is MainZone-Other."},
+    {"op": "relabel", "band": 9, "label": "MainZone-Other", "why": "line 12 is the opening line of the Fig. 7 entry: each Fig. entry of a plate explanation is MainZone-Other."},
+    {"op": "relabel", "band": 11, "label": "MainZone-Other", "why": "line 14 is the opening line of the Fig. 8 entry: each Fig. entry of a plate explanation is MainZone-Other."},
+    {"op": "relabel", "band": 13, "label": "MainZone-Other", "why": "line 25 is the opening line of the Fig. 16 entry: each Fig. entry of a plate explanation is MainZone-Other."},
+
+    {"op": "merge", "band": 4, "why": "line 4 is the hung continuation of the Fig. 2 entry begun at line 3, which sits loose between bands 3 and 4; merge them so the Fig. 2 entry can be split off from Fig. 1 as its own band."},
+    {"op": "merge", "band": 6, "why": "line 6 is the hung continuation of the Fig. 3 entry begun at line 5; the entry must be one band, then split after line 6."},
+    {"op": "merge", "band": 8, "why": "line 11 is the hung continuation of the Fig. 6 entry begun at line 10; the entry is one MainZone-Other band."},
+    {"op": "merge", "band": 10, "why": "line 13 is the hung continuation of the Fig. 7 entry begun at line 12; the entry is one MainZone-Other band."},
+    {"op": "merge", "band": 12, "why": "line 15 is the hung continuation of the Fig. 8 entry begun at line 14, and lines 16-24 are further Fig. entries; merge to reassemble the entries, then split each one out."},
+    {"op": "merge", "band": 14, "why": "line 26 is the hung continuation of the Fig. 16 entry begun at line 25; the entry is one MainZone-Other band."},
+
+    {"op": "split", "line": 3, "label": "MainZone-Other", "why": "line 3 opens the Fig. 2 entry; after the merge it begins a band of its own, so Fig. 1 (lines 1-2) and Fig. 2 (lines 3-4) are separate MainZone-Other bands."},
+    {"op": "split", "line": 7, "label": "MainZone-Other", "why": "line 7 opens the Fig. 4 entry; each Fig. entry is a band of its own in MainZone-Other."},
+    {"op": "split", "line": 8, "label": "MainZone-Other", "why": "line 8 opens the Fig. 5 entry; each Fig. entry is a band of its own in MainZone-Other."},
+    {"op": "split", "line": 16, "label": "MainZone-Other", "why": "line 16 opens the Fig. 9 entry; each Fig. entry is a band of its own in MainZone-Other."},
+    {"op": "split", "line": 18, "label": "MainZone-Other", "why": "line 18 opens the Fig. 10 entry; each Fig. entry is a band of its own in MainZone-Other."},
+    {"op": "split", "line": 19, "label": "MainZone-Other", "why": "line 19 opens the Fig. 11 entry; each Fig. entry is a band of its own in MainZone-Other."},
+    {"op": "split", "line": 20, "label": "MainZone-Other", "why": "line 20 opens the Fig. 12 entry; each Fig. entry is a band of its own in MainZone-Other."},
+    {"op": "split", "line": 21, "label": "MainZone-Other", "why": "line 21 opens the Fig. 13 entry; each Fig. entry is a band of its own in MainZone-Other."},
+    {"op": "split", "line": 23, "label": "MainZone-Other", "why": "line 23 opens the Fig. 14 entry; each Fig. entry is a band of its own in MainZone-Other."},
+    {"op": "split", "line": 24, "label": "MainZone-Other", "why": "line 24 opens the Fig. 15 entry; each Fig. entry is a band of its own in MainZone-Other."},
+
+    {"op": "absorb", "line": 3, "into": "above", "why": "line 3 is the opening line of the Fig. 2 entry whose continuation line 4 is held by band 4; loose between bands 3 and 4, it comes with the merge of band 4 into band 3 and must be in the band."}
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,103 @@
+{
+ "_about": "Bands of ink that a human has ruled are not a dropped line, in a zone or beside one. Three dispositions: without `covered_by` the ruling says the ink is not type — a printed rule, a footnote separator, a smudge the zoning covers. With `covered_by: N` it says the ink IS type and IS keyed, in line N, whose box strangled it; a clipped folio is the standing case. With `untranscribed` it says the ink IS type and is deliberately NOT keyed, and `x0`/`x1` name its column: the Chukchi column of a parallel text (`1-203`). Each carries the reason it was ruled so, and each is scoped to its own band: exempting a whole page would hide the next dropped line on it. A matched band still reports, flagged `exempted` and carrying its note. This is the *line* layer; a ruling made during zoning lives in gt/zones/_ink_exempt.json. Keyed PP-NNN. On a page in no text yet a line is named by its box, `line`, not its number.",
+ "1-017": [
+  {
+   "x0": 63,
+   "y0": 618,
+   "x1": 117,
+   "y1": 1570,
+   "note": "Unlined ink at the left margin beside the running title and lines 1-5: the dark guard-blot of the scan's gutter, no type. The omit stops at x 117, left of every line box in this span (hpos 121-137); the blot's own box (to x 589) cannot be omitted whole because it lies over the boxes of lines 1-5.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 63,
+   "y0": 2406,
+   "x1": 265,
+   "y1": 2549,
+   "note": "Unlined ink at the left margin beside line 12: a small blot/smudge, no type.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 58,
+   "y0": 5816,
+   "x1": 113,
+   "y1": 6023,
+   "note": "The ink of dropped line 37 is a speckled smudge at the left margin, no type.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-021": [
+  {
+   "x0": 309,
+   "y0": 1230,
+   "x1": 493,
+   "y1": 1306,
+   "note": "smudge: unlined ink blot at the top left, left of the running title; no printed type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 309,
+   "y0": 6004,
+   "x1": 472,
+   "y1": 6180,
+   "note": "smudge: an irregular ink blot with fly-specks at the left of the foot; no printed type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-023": [
+  {
+   "x0": 141,
+   "y0": 6188,
+   "x1": 250,
+   "y1": 6239,
+   "note": "ink that is no type: the tail of the blot/stain that lies over the foot of the page below the printer's signature line 43.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-025": [
+  {
+   "x0": 150,
+   "y0": 639,
+   "x1": 520,
+   "y1": 749,
+   "note": "this is the small ink blot/smudge at the top-left margin, not printed type.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-029": [
+  {
+   "x0": 261,
+   "y0": 666,
+   "x1": 767,
+   "y1": 878,
+   "note": "scanner blot/smudge in the left margin above the text block; no printed type.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 261,
+   "y0": 1006,
+   "x1": 409,
+   "y1": 1029,
+   "note": "scanner blot/smudge above the top of line 3's box; no printed type.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 261,
+   "y0": 1030,
+   "x1": 289,
+   "y1": 1095,
+   "note": "scanner blot/smudge in the left margin just left of line 3's box (hpos 290); no printed type.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "6-029": [
+  {
+   "x0": 965,
+   "y0": 1748,
+   "x1": 1038,
+   "y1": 1838,
+   "note": "smudge: the small irregular blot left of 'With' on line 7 is ink and no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{"ref": "6-005",
+ "reviewed": {"file": "mz/zones/jesup-i-6-005.xml", "bands_sha256": "1f03d694349dcf455dd4c9601bb6a6053a8ff550d04a2aa357568d12b0d68817",
+              "lines_sha256": "06595dcbf54144cd1f401d1d49cac6b5384ddf18e38de91ae1454590a63c4756"},
+ "bands": 9,
+ "edits": [
+   {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "line 0 is the paper's own title line (VI.—ARCHAEOLOGY OF THE THOMPSON RIVER REGION,), not a running head: a paper's first page has no running head and its number stands at the foot (line 36, [401]); a paper's title is a MainZone-Other band."},
+   {"op": "split", "line": 3, "label": "MainZone-Other", "why": "line 3 (PLATES XXIV-XXVI.) is a heading line of its own, separate from the author line 2; the convention makes the title, its author, PLATES and the rule one MainZone-Other band each line or block."},
+   {"op": "merge", "band": 9, "why": "band 9 is an empty QuireMarksZone (y 5685–5772) over no ink, taking in only the lower half of line 36 [401] which band 8 holds; joining it to band 8 so the foot can be split at line 36."},
+   {"op": "split", "line": 36, "label": "QuireMarksZone", "why": "line 36 [401] is the page number, a QuireMarksZone: a paper's first page has no running head, its number stands at the foot in square brackets; band 8's footnote apparatus is line 35 (¹ See map, p. 166, Part IV.) only."}
+ ],
+ "notes": [],
+ "questions": []}

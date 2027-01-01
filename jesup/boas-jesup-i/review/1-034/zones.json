@@ -1,0 +1,12 @@
+{"ref": "1-034",
+ "reviewed": {"file": "mz/zones/jesup-i-1-034.xml", "bands_sha256": "65e4e54cd6a235f6b5de0c2f826fa6d22268e71fad3f0920da419211ab7e8945",
+              "lines_sha256": "a31ba3845a67d5613fc9ec4b989e13cc6d279cc662fc7f9edd864a0b5d826115"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 begins mid-sentence ('by the black color...') and is flush with every line below it (hpos 803, no indent): a paragraph continued from the previous page, so MainZone-Continued, not MainZone-P."},
+   {"op": "split", "line": 24, "label": "MainZone-P",
+    "why": "line 24 ('Fig. 12 represents another sea-monster...') is indented ~200 px (hpos 1007 vs 803): it opens a new paragraph inside band 3, which splits there with MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

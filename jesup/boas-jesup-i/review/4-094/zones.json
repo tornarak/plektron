@@ -1,0 +1,29 @@
+{
+  "ref": "4-094",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-094.xml",
+    "bands_sha256": "46acfec41f70d99db68b0f0f5b5c9d8b7bfb2aa4b423e6a78513c146bbec6a9d",
+    "lines_sha256": "a0072d932948c6fa7c2f0a112c008a4ab6e0039d71a411df77639917a1f46a9d"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush with the margin (hpos 1148, like lines 3-7 at 1148-1152, vs the ~200 px indent at line 17 hpos 1356): it continues the paragraph opened on the previous page ('mouth of Nicola River...'), so it is not a MainZone-P paragraph start."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "line 19 is set at hpos 2660 and is flush with line 20 (hpos 2656) and lines 21-32 (2656-2665); no line inside band 5 is indented, so it continues the paragraph opened at line 17 (hpos 1356, main margin 1152). The band break at line 19 is only where the column narrows beside the figure; beside a figure a paragraph is not cut where the column narrows or widens."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "line 33 ('from being seen.') begins at hpos 2656, flush with lines 19-32 in the narrowed column beside the figure; it completes the sentence '...which prevents the fish from being seen.' and opens no paragraph (no indent), so it is part of the same MainZone-P paragraph as lines 17-32."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

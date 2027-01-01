@@ -1,0 +1,9 @@
+{"ref": "4-035",
+ "reviewed": {"file": "mz/zones/jesup-i-4-035.xml", "bands_sha256": "d0ea24a8e9194d9acbbecc0db324cde912b947eb8a893ec0293e5933d0452f2b",
+              "lines_sha256": "75720d0eaf6897b12d11d45c9ca861d20bf62596b30c7c1a11b632deff871d6a"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "Line 2 begins mid-sentence ('two feet deep in the ground…') and its hpos 641 is flush with line 3 (650), not indented; MainZone-P requires an opening indent, so this is continuation of the paragraph from the previous page."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,9 @@
+{"ref": "3-034",
+ "reviewed": {"file": "mz/zones/jesup-i-3-034.xml", "bands_sha256": "8c411f17272594c1f5110c2163d89b026b6da637dd0e5becf5edea7c9858007c",
+              "lines_sha256": "87e7b511e5a1c59fb1950df3803f143acf17f0a0aa5d76e50a530b865bc9ec28"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 starts at hpos 1218, flush with lines 3 and 4 (1222, 1226; an indent is ~180 px as line 12 at 1410 shows): the paragraph continues from the previous page, so it is no MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

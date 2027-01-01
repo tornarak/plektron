@@ -1,0 +1,9 @@
+{"ref": "6-025",
+ "reviewed": {"file": "mz/zones/jesup-i-6-025.xml", "bands_sha256": "1a6b0ac9e8928df6f05d278530e95011527eca68960bd7ef1fc67b3aa0557fad",
+              "lines_sha256": "42c07e1df4871e117feff4444de7fa15f89dd8d883b1cdaafa3464ad350b6e83"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins flush at the left margin (hpos 893, same as lines 3-5) and its sentence 'described, except...' carries on from the previous page: no opening indent, so this is the continuation of a paragraph opened earlier (MainZone-Continued), not a paragraph start."}
+ ],
+ "notes": [],
+ "questions": []}

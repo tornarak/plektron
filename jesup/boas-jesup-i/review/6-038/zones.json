@@ -1,0 +1,25 @@
+{
+  "ref": "6-038",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-6-038.xml",
+    "bands_sha256": "37bccd2c4b5e59d73fd9cf869adb5504a761905c4c6c4c60c5e6b8b9b84c9fc3",
+    "lines_sha256": "77765da622e2f31974ae2d6de45d7c32e90c31dc90b20540fc2be308faf067f6"
+  },
+  "bands": 4,
+  "edits": [
+    {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "line 0 'APPENDIX I.' is the appendix's opening heading, not a running head: the page's folio stands at the foot in brackets as [434] (a QuireMarksZone), which the conventions give a paper's first page with no running head, while the ordinary next page carries the running title 'SMITH, ARCHAOLOGY OF THE THOMPSON RIVER REGION.' with its folio 435."},
+    {"op": "merge", "band": 4, "why": "band 4 (QuireMarksZone, empty) and band 3 (MarginTextZone-Notes, line 42) are separated by loose line 43 '[434]' whose centre (6274) lies between them; merge them so the loose folio comes with the merged band and can be split off again at line 43."},
+    {"op": "split", "line": 43, "label": "QuireMarksZone", "why": "line 43 '[434]' is the bracketed folio at the foot, a mark of its own below the footnote, so it becomes a QuireMarksZone band from line 43 to the band's end, while the footnote line 42 keeps MarginTextZone-Notes above."},
+    {"op": "split", "line": 40, "label": "MainZone-P", "why": "line 40 is indented (hpos 1309) against continuation line 41 (hpos 1179): 'The remains of skeletons...' opens a paragraph."},
+    {"op": "split", "line": 38, "label": "MainZone-P", "why": "line 38 is not flush with line 39 (hpos 1027 vs 1188): a new catalogue entry/paragraph begins with its hanging catalogue number."},
+    {"op": "split", "line": 36, "label": "MainZone-P", "why": "line 36 is not flush with line 37 (hpos 1023 vs 1192): 'Surface finds.' opens a new paragraph under the Kamloops heading."},
+    {"op": "split", "line": 35, "label": "MainZone-Other", "why": "line 35 is the centred heading 'LARGE BURIAL-PLACE AT KAMLOOPS.', a heading band of its own."},
+    {"op": "split", "line": 22, "label": "MainZone-P", "why": "line 22 is indented (hpos 1301) against continuation line 23 (hpos 1183): 'A pair of grooved arrowshaft-smoothers...' opens a paragraph."},
+    {"op": "split", "line": 14, "label": "MainZone-P", "why": "line 14 is indented (hpos 1305) against continuation line 15 (hpos 1179): 'The body was that of a man...' opens a paragraph."},
+    {"op": "split", "line": 7, "label": "MainZone-P", "why": "line 7 is not flush with line 8 (hpos 1010 vs 1175): 'Grave 22 inches below the surface' opens a new paragraph with its hanging catalogue number."},
+    {"op": "split", "line": 5, "label": "MainZone-P", "why": "line 5 is not flush with line 6 (hpos 1010 vs 1170): the first catalogue entry, 'Surface finds.', opens a paragraph on this page."},
+    {"op": "split", "line": 4, "label": "MainZone-Other", "why": "line 4 'SPENCES BRIDGE.' is a centred place heading over the entries, a heading band of its own."}
+  ],
+  "notes": [],
+  "questions": []
+}

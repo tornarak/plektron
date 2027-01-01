@@ -1,0 +1,21 @@
+{"ref": "4-108",
+ "reviewed": {"file": "mz/zones/jesup-i-4-108.xml",
+              "bands_sha256": "9dfbe541a9c5a831a1d2c1b49e160da913badf53ed2f71c0db81ca70b313b0f2",
+              "lines_sha256": "f5b59ecb54fe8bd226b4f86c559b71671cb67882d6d83792063af488328a3cec"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 1 begins mid-sentence ('shields. Another kind of shield...') and is flush at the margin (hpos 1170, same as line 2): a paragraph opened on the previous page, so MainZone-Continued, not MainZone-P."},
+   {"op": "merge", "band": 3,
+    "why": "lines 3-14 continue the paragraph of lines 1-2 in the column beside the figures (line 3 hpos 3571 is the column edge, no indent); the convention that beside a figure a paragraph is not cut where the column narrows or widens keeps them in that paragraph's band."},
+   {"op": "merge", "band": 4,
+    "why": "lines 15-17 continue the same sentence ('...the decora-/tion of the shield figured here represents two suns. Shields were not used by the Lower Thompsons.'); line 15 hpos 3588 is still the narrow-column edge with no indent, so the band starts mid-paragraph; the sentence only ends at line 17."},
+   {"op": "merge", "band": 6,
+    "why": "band 6 starts mid-paragraph: line 27 ('while hunting, is aban-') follows line 26 ('rying of weapons, except') with hpos 3592, the column edge, no indent; lines 18-32 are one paragraph opened at line 18 (hpos 3783, indented ~200 px)."},
+   {"op": "merge", "band": 7,
+    "why": "lines 39-43 continue the paragraph opened at line 33 ('No stockades seem...'); line 39 hpos 3601 is the narrow-column edge (jitter only; the real indents on this page are +200 px at lines 18 and 33), and line 40's return to the full measure (hpos 1178) is the column widening, not a paragraph cut."},
+   {"op": "split", "line": 33, "label": "MainZone-P",
+    "why": "line 33 ('No stockades seem') hpos 3787 is indented ~200 px off the column edge (3584): a paragraph start, and the rest of the band through line 43 is that paragraph."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,25 @@
+{
+ "ref": "5-008",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-5-008.xml",
+  "bands_sha256": "94ccf6cfe19c4f2ef8a16803b0f436ae19df8d18bb3b0d3aa8af8ab36d226477",
+  "lines_sha256": "bcc61132cc79f68760f464326980f3ecd1fb549dc95c1da8ec6013ddada2beaf"
+ },
+ "bands": 4,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-Continued",
+   "why": "line 2 starts lowercase 'explained as depicting flying birds' and is flush at hpos 952 (line 3 at 956), continuing a sentence from the previous page with no opening indent; it is not a paragraph start."
+  },
+  {
+   "op": "split",
+   "line": 28,
+   "label": "MainZone-P",
+   "why": "line 28 'Another variant is in the form shown' is indented to hpos 1983 against the body margin 1777 (~205 px indent), opening a new paragraph."
+  }
+ ],
+ "notes": [],
+ "questions": []
+}
