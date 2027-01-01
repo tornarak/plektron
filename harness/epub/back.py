@@ -15,7 +15,7 @@ from lxml import etree
 
 from .. import addresses, langs
 from ..ns import TEI_NS, XML_ID, XML_LANG
-from ..tei_text import is_translation, unmarked_phrases
+from ..tei_text import is_translation, mark_phrases, unmarked_phrases
 from .xhtml import Known, Part, Unknown, name_of, plain
 
 _T = f"{{{TEI_NS}}}"
@@ -75,6 +75,49 @@ def place_annotations(part: Part, doc) -> None:
             home.insert(i, note)
 
 
+# ------------------------------------------------------------- one link where two would stand
+
+
+def _phrases(doc) -> dict[str, str]:
+    """`{a phrase with an entry: its id}`."""
+    return {form: e.get(XML_ID) for e in doc.iter(f"{_T}entry")
+            if " " in (form := " ".join(plain(e.find(f".//{_T}orth")).split()))}
+
+
+def join_links(doc) -> None:
+    """One link for a phrase of a caption or an interlinear gloss, where the TEI can mark
+    none, and for a name the page turn cut, with the page's mark inside it."""
+    phrases = _phrases(doc)
+    for home in doc.iter(_T + "figDesc", _T + "lg") if phrases else ():
+        if name_of(home) == "figDesc" or home.get("type") == "interlinear":
+            for el in list(home.iter(etree.Element)):
+                if name_of(el) not in ("phr", "sic", "foreign"):
+                    mark_phrases(el, phrases, "#mz")
+    for pb in list(doc.iter(_T + "pb")):
+        inside = pb.getparent() if pb.getparent().get("ref") else None     # `Rein-`, `deer X`
+        a = pb.getprevious() if inside is None else inside
+        b = (pb if inside is None else a).getnext()
+        if a is None or b is None or not a.get("ref") or a.get("ref") != b.get("ref") \
+                or {name_of(a), name_of(b)} - {"rs", "name"} or (a.tail or "").strip() \
+                or (inside is None and (pb.tail or "").strip()):
+            continue
+        _add(a, a.tail or "")
+        if inside is None:
+            a.append(pb)
+        a.tail, b.tail = b.tail, None
+        _add(a, b.text or "")
+        a.extend(list(b))
+        b.getparent().remove(b)
+
+
+def _add(el, text: str) -> None:
+    """`text` at the end of `el`."""
+    if len(el):
+        el[-1].tail = (el[-1].tail or "") + text
+    else:
+        el.text = (el.text or "") + text
+
+
 # ------------------------------------------------------------------------ where it is said
 
 
@@ -86,8 +129,7 @@ def mentions(doc) -> dict[str, list[str]]:
     the book naming anything."""
     out: dict[str, set[str]] = {}
     leaf = ""
-    phrases = {form: e.get(XML_ID) for e in doc.iter(f"{_T}entry")
-               if " " in (form := " ".join(plain(e.find(f".//{_T}orth")).split()))}
+    phrases = _phrases(doc)
 
     def walk(el, on: str = "") -> None:
         nonlocal leaf
@@ -221,6 +263,11 @@ MARKS = ("A reading marked #llm was made by a language model, and no person has 
 #: A language with this many words is divided by letter.
 _BY_LETTER = 60
 
+#: The heading of such a language's prefixes and suffixes, after its last letter.
+AFFIXES = "Prefixes and suffixes"
+#: What a description opens with that says the form is one: "a superlative prefix".
+_AFFIX = re.compile(r"(?:an?|the|two)(?: \w+)? (?:pre|suf)fix(?:es)?\b")
+
 
 def _gram(el) -> str:
     return " ".join(plain(g) for g in el.iter(_T + "gram"))
@@ -278,7 +325,8 @@ def _worded(entries: dict, ident: str, others: list[tuple[str, str]], said: dict
     el = entries[ident]
     means = el.find(_T + "sense") is not None
     for k in list(el):
-        if name_of(k) == "xr" and (means or k.get("type") not in ("names", "in-phrase")):
+        if name_of(k) == "xr" and k.get("type") != "has-word" and (
+                means or k.get("type") not in ("names", "in-phrase")):
             el.remove(k)
     for gloss in el.iterfind(f"{_T}sense/{_T}gloss"):
         gloss.text = _unstopped(gloss.text or "")
@@ -300,6 +348,13 @@ def _worded(entries: dict, ident: str, others: list[tuple[str, str]], said: dict
     return el
 
 
+def _is_affix(el) -> bool:
+    """A prefix or a suffix: printed with the hyphen it joins a word by, or said to be one."""
+    name, told = _named(el[0]), el.find(f"{_T}sense/{_T}def")
+    return name[:1] == "-" or name[-1:] == "-" or (
+        told is not None and bool(_AFFIX.match(plain(told))))
+
+
 def _tongue(el) -> str:
     """The language a word is filed under, by its code; of several, `mul`."""
     has = {o.get(XML_LANG) or "und" for o in el.iter(_T + "orth")}
@@ -309,8 +364,9 @@ def _tongue(el) -> str:
 def lexicon_parts(doc, said: dict[str, list[str]], names: dict[str, str],
                   limit: int = LIMIT) -> list[Part]:
     """The lexicon as the site has it: a language each, a letter where one has many words, a
-    word with its spellings and forms under it. A new file at a letter once one has grown to
-    `limit`, and after the book's main language."""
+    word with its spellings and forms under it. The prefixes and suffixes of such a language
+    stand together after its letters, which the site's do not. A new file at a letter once
+    one has grown to `limit`, and after the book's main language."""
     lexicon = next((d for d in doc.iterfind(f"{_T}text/{_T}back/{_T}div")
                     if d.get("type") == "lexicon"), None)
     if lexicon is None:
@@ -327,9 +383,11 @@ def lexicon_parts(doc, said: dict[str, list[str]], names: dict[str, str],
     size = 0
     for lang in sorted(tongues, key=lambda c: order.index(c) if c in order else -1):
         letters: dict[str, list] = {}
-        for ident in tongues[lang]:
-            first = _key(_named(entries[ident][0]))[0][:1].upper() or "–"
-            letters.setdefault(first if len(tongues[lang]) >= _BY_LETTER else "", []).append(
+        long = len(tongues[lang]) >= _BY_LETTER
+        for ident in sorted(tongues[lang], key=lambda i: long and _is_affix(entries[i])):
+            first = "" if not long else AFFIXES if _is_affix(entries[ident]) else (
+                _key(_named(entries[ident][0]))[0][:1].upper() or "–")
+            letters.setdefault(first, []).append(
                 _worded(entries, ident, filed[ident], said, names))
         for letter, els in letters.items():
             more = sum(len(etree.tostring(e)) for e in els)
@@ -345,7 +403,10 @@ def lexicon_parts(doc, said: dict[str, list[str]], names: dict[str, str],
     for n, blocks in enumerate(files, 1):
         title = name
         if one := len(files) > 1 and blocks[0][1] and blocks[0][0] == files[0][0][0]:
-            span = "–".join(dict.fromkeys((blocks[0][1], blocks[-1][1])))
+            has = [letter for _, letter, _ in blocks if letter != AFFIXES]
+            span = ", ".join(filter(None, (
+                "–".join(dict.fromkeys((has[0], has[-1]))) if has else "",
+                AFFIXES.lower() if blocks[-1][1] == AFFIXES else "")))
             title += f": {langs.name(blocks[0][0])}, {span}"
         elif len(files) > 1:
             title += ": other languages" if n > 1 else ""

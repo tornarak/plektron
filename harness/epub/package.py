@@ -440,6 +440,7 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
     thing (`back.mentions`), which its English need not. `doc` is left as it was."""
     doc = copy.deepcopy(doc)
     book = about(doc, text)
+    back.join_links(doc)
     parts = xhtml.split(doc)
     for part in parts:
         back.place_annotations(part, doc)

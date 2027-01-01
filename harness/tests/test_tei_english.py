@@ -107,6 +107,24 @@ def test_a_native_form_in_the_english_points_at_its_entry(russian):
     assert _said(note.find("t:label", NS).find(SEG)) == "2 (line 6)."
 
 
+def test_a_phrase_in_the_english_is_marked_as_in_the_books_own_words(russian):
+    """The English holds the words alone, and no page says they are a phrase there."""
+    from harness.targets import word_id
+    from harness.tests.test_tei_book import ruled
+    two = unicodedata.normalize("NFD", "ыннэ́н тумгын")
+    a, b = (f'<foreign xml:lang="ckt" resp="#llm">{w}</foreign>' for w in two.split())
+    ruled(russian, "dictionary", f"{two} | | “one comrade” |")
+    _file(russian, "1-022", f'<pb n="2"/><p part="F">домой.</p>'
+                            f'<p>Вотъ <phr resp="#llm">{a} {b}</phr>.</p>')
+    said = russian / "review" / "1-022" / "proposal.json"
+    said.parent.mkdir(parents=True)
+    said.write_text(json.dumps({"lines": {"l": {"native": two}}}))
+    _translate(russian, "1-022", ["home.", f"Here is {two}, he said."])
+    own, english = _build(russian).doc.xpath("//t:body//t:phr", namespaces=NS)
+    assert own.get("corresp") == english.get("corresp") == f"#{word_id(two)}"
+    assert (english.get("resp"), _said(english), english.tail) == ("#mz", two, ", he said.")
+
+
 def test_a_paragraph_the_page_turn_cut_is_one_in_both_languages(russian):
     p = next(p for p in _blocks(_build(russian).doc) if _said(p).startswith("Онъ"))
     first, second = p.findall(SEG)

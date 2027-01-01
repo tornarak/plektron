@@ -606,6 +606,15 @@ def test_a_phrase_has_an_entry_and_the_entries_of_its_words_point_at_it(native):
             (f"#{word_id(_nfd(phrase))}", _nfd(phrase))]
 
 
+def test_a_phrases_entry_points_at_its_words(native):
+    from harness.targets import word_id
+    phrase = f"{OWNER} {CHIEF}"
+    ruled(native, "dictionary", f"{phrase} | | “master chief” |")
+    _page(native, f'<p><phr resp="#llm">{_ckt(OWNER)} {_ckt(CHIEF)}</phr></p>')
+    assert _refs(_entry(native, phrase), "has-word") == [
+        (f"#{word_id(_nfd(w))}", _nfd(w)) for w in (OWNER, CHIEF)]
+
+
 @pytest.mark.parametrize("body", [
     "<figure><figDesc>Fig. 1. {} {} (“master chief”).</figDesc></figure>",
     "<figure><figDesc>Fig. 1.<list><item>{} {} (“master chief”)</item></list></figDesc></figure>",

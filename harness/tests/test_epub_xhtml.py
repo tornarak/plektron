@@ -87,6 +87,23 @@ def test_a_native_word_opens_its_entry():
         "word", "lexicon.xhtml#word-x", "ckt")
 
 
+TWO = '<foreign xml:lang="ckt">Y</foreign> <foreign corresp="#word-y" xml:lang="ckt">Z{}</foreign>'
+
+
+def test_a_phrase_is_one_link_to_its_own_entry():
+    page = _page(f'<p><phr corresp="#word-x">{TWO.format("")}</phr></p>')
+    a, = _all(page, "//h:p//h:a")
+    assert (a.get("class"), a.get("href"), _said(a)) == ("word", "lexicon.xhtml#word-x", "Y Z")
+    assert [s.get("lang") for s in a] == ["ckt", "ckt"]
+
+
+def test_a_phrase_with_a_misprint_in_it_is_one_link_and_the_mark_stands_after():
+    page = _page('<p><phr corresp="#word-x"><foreign>Y</foreign> <choice><sic>Q</sic><corr>'
+                 '<foreign corresp="#word-x">Z</foreign></corr></choice></phr></p>')
+    a, mark = _all(page, "//h:p[not(ancestor::h:aside)]//h:a")
+    assert _said(a) == "Y Z" and mark.get("href") == "#misprint-a"
+
+
 def test_a_footnote_mark_inside_a_name_keeps_its_link_and_the_name_gives_way():
     page = _page('<p><rs ref="person:pavlutsky">Pavlutsky<ref type="note" n="1" '
                  'target="#note-1-044-1">¹</ref></rs></p>'

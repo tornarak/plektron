@@ -59,7 +59,7 @@ from .ns import TEI_NS
 from .refs import norm_ref
 from .seam import NOT_FLOW, UNITS
 from .state import MILESTONE_UNITS, load_toc
-from .tei_text import TRANSLATION, is_translation, reads, unmarked_phrases
+from .tei_text import TRANSLATION, is_translation, mark_phrases, reads, unmarked_phrases
 from .validate import CORPUS_HEADER
 
 _T = f"{{{TEI_NS}}}"
@@ -1193,6 +1193,9 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
                               said["word"], said["word_means"]))
         for phrase in sorted(words[form].phrases & words.keys()):
             el.append(pointer("in-phrase", "#mz", phrase))
+        for word, to in word_cards.words_of(form, words.keys()) if " " in form else ():
+            if to:
+                el.append(pointer("has-word", "#mz", word))
         hit = next((h for h in entities.match(form, index)
                     if h["start"] == 0 and h["end"] == len(form)), None)
         for ident in (i for i in (hit["ids"] if hit else ()) if i in held):
@@ -1292,11 +1295,18 @@ def annotations_div(doc, root: Path, notes: dict[str, dict], store: dict, held: 
 
 
 def _point_words(doc) -> None:
-    """A native word in the edition's own prose, pointed at its entry where there is one."""
+    """A native word in the edition's own prose, pointed at its entry where there is one; and
+    a phrase there or in a translation, which no page marks, marked and pointed at its own."""
     ids = set(doc.xpath("//t:entry/@xml:id", namespaces={"t": TEI_NS}))
     for el in doc.iter(_T + "foreign"):
         if not el.get("corresp") and (word := targets.word_id(_reads(el))) in ids:
             el.set("corresp", f"#{word}")
+    phrases = {form: e.get(_ID) for e in doc.iter(_T + "entry")
+               if " " in (form := _reads(e.find(f".//{_T}orth")))}
+    set_apart = {_T + n for n in ("phr", "figDesc", "lg", "sic", "entry")}
+    for el in {f.getparent(): None for f in doc.iter(_T + "foreign")} if phrases else ():
+        if el.tag not in set_apart and next(el.iterancestors(*set_apart), None) is None:
+            mark_phrases(el, phrases, "#mz")
 
 
 # ----------------------------------------------------------------------- the book

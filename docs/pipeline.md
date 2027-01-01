@@ -438,6 +438,8 @@ What the join does (`harness/tei_book.py`):
   too, each division opening on its first.
 - **Each native word points at its lexicon entry** in `<back>` (`@corresp`): what the site's
   card says of it, each part at its own rank (`harness/word_cards.py`).
+  **So does a phrase**, whose entry names its words; in a translation or the editor's prose,
+  where no page marks one, it is found by its words standing together (`#mz`).
 - **The editor's notices and supplements stand in `<back>`**, each once and whole; the
   division, page or record one attaches to points at it (`@ana`). Ratified ones only, as on
   the site.
@@ -468,12 +470,16 @@ What the EPUB does with it (`harness/epub/`); a site offers the file where the t
   files are keyed with straight ones.
 - **Nothing is lost in silence.** An element with no rule is refused by name, and so are a
   link that would not land and a picture that is not there.
+- **A phrase with an entry is one link**, to that, and the entry links its words; in a caption
+  or an interlinear gloss too, where the TEI marks none. So is a name the page turn cut
+  (`back.join_links`).
 - **A file a chapter**, its footnotes at its end with a way back to each mark, its printed
   page numbers where they fall and in the page list, and a line where a notice or a supplement
   attaches, which opens it. Then each notice and supplement whole, on a page of its own; the
   encyclopedia, an entry with its picture and its map, but for a map that would show no land or
   paint land as sea (`tei_book.map_shows`); the lexicon, a word with its spellings and forms
-  under it as on the site; an index of places.
+  under it as on the site, and a long language's prefixes and suffixes together after its
+  letters (`back._is_affix`); an index of places.
 - **It carries the bytes**, being read with no network. A picture the site takes from
   Wikimedia Commons is a copy in `jesup/cache/commons/`, which git ignores:
   `tools/entity_images.py --keep` fetches those not there yet. The maps are painted as the

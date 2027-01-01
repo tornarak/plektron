@@ -234,16 +234,18 @@ def level(n: dict, opposite: list[tuple[str, float | None]]) -> None:
             k["y"] = y
 
 
-def _spelled(n: dict, more: dict[str, str]) -> None:
-    """With each word's other spelling after it, where it first stands."""
+def _spelled(n: dict, more: dict[str, str], phrase: bool = False) -> None:
+    """With each word's other spelling after it, where it first stands: in a `phrase`, which
+    is one link, after the word of it."""
     kids = []
     for k in n["k"]:
         kids.append(k)
         if isinstance(k, dict):
-            if "word" in k["c"] and (said := more.pop(own._said(k), "")):
+            word = "word" in k["c"]
+            if (word or phrase) and (said := more.pop(own._said(k), "")):
                 kids += [" ", {"t": "span", "c": ["cp"], "k": [said]}]
-            elif "word" not in k["c"]:
-                _spelled(k, more)
+            elif not word or " " in own._said(k):
+                _spelled(k, more, word)
     n["k"] = kids
 
 

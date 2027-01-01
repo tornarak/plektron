@@ -187,7 +187,7 @@ class Text:
             if not look.href:
                 look = replace(look, href=f"#{targets.entity_id(ref)}",
                                cls=ref.partition(":")[0])
-        elif name == "foreign" and el.get("corresp") and not look.href:
+        elif name in ("foreign", "phr") and el.get("corresp") and not look.href:
             look = replace(look, href=el.get("corresp"), cls="word")
         return look
 

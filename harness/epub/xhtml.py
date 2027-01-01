@@ -447,6 +447,15 @@ def _foreign(page: Page, el) -> str:
     return page.link(el, word, "word")
 
 
+def _phrase(page: Page, el) -> str:
+    """A phrase with an entry is one link, to that; its entry links its words. It gives way
+    to a footnote's mark, and a misprint's stands after it."""
+    to = el.get("corresp")
+    if not to or page.flat or page.in_head or any(r.get("target") for r in el.iter(_T + "ref")):
+        return page.inline(el)
+    return page.link(el, to, "word")
+
+
 def names_a_scan(ref) -> bool:
     """Is this reference's text the scan it points at, which no reader can look up? A
     range of pages, `1-103`, may be written as one, and points elsewhere."""
@@ -929,20 +938,24 @@ def _entry(page: Page, el) -> str:
             after = f'<div class="editor">{page.inline(k)}{tag(k)}</div>'
         else:
             raise Unknown(f"no rule for <{name_of(k)}> of the type {kind} in an entry", k)
-    line[:0] = [f'<span class="{kind}">{made(_POINTS[kind])}{", ".join(to)}</span>'
-                 for kind, to in pointed.items()]
+    said = {kind: f'<span class="{kind}">{made(_POINTS[kind])}{", ".join(to)}</span>'
+            for kind, to in pointed.items()}
+    if words := said.pop("has-word", ""):       # after what the phrase means
+        line.insert(next((i for i, s in enumerate(line) if 'class="pages"' in s), len(line)),
+                    words)
+    line[:0] = said.values()
     return f'<div{attrs(el, "entry word")}><p>{head}{"; ".join(line)}</p>{after}</div>'
 
 
-#: What a word with no meaning of its own points at, and what is said before it.
-_POINTS = {"names": "names ", "in-phrase": "in "}
+#: What a word with no meaning of its own points at, or a phrase, and what is said before it.
+_POINTS = {"names": "names ", "in-phrase": "in ", "has-word": "its words: "}
 
 #: Element name to its rule: the whole of what this converter knows.
 RULES: dict[str, Callable[[Page, etree._Element], str]] = {
-    **dict.fromkeys(("phr", "sic", "corr", "term", "num", "measure", "measureGrp", "title",
+    **dict.fromkeys(("sic", "corr", "term", "num", "measure", "measureGrp", "title",
                      "author", "date"), _through),
     **dict.fromkeys(("rs", "name"), _named),
-    "foreign": _foreign, "ref": _ref, "hi": _hi, "choice": _choice, "seg": _seg,
+    "foreign": _foreign, "phr": _phrase, "ref": _ref, "hi": _hi, "choice": _choice, "seg": _seg,
     "pb": _pb, "label": _label, "bibl": _bibl, "gap": _gap,
     "lb": _lb, "q": lambda page, el: f"“{page.inline(el)}”",
     "emph": lambda page, el: f"<em>{page.inline(el)}</em>",

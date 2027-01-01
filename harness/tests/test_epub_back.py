@@ -38,7 +38,7 @@ def _entry(name: str, form: str, more: str = "") -> str:
 
 
 def _xr(kind: str, name: str, form: str, more: str = "") -> str:
-    resp = "#mz" if kind == "in-phrase" else "#llm"
+    resp = "#mz" if kind in ("in-phrase", "has-word") else "#llm"
     return (f'<xr type="{kind}" resp="{resp}"><ref target="#word-{name}">{form}</ref>'
             f"{more}</xr>")
 
@@ -50,7 +50,8 @@ LEXICON = ('<div type="lexicon" xml:id="lexicon"><head>Lexicon</head>'
            + _entry("anqat-2", "aˊñqᴀt", '<gramGrp><gram resp="#llm">plural</gram></gramGrp>'
                     + _xr("form-of", "anqa-1", "aˊñqᴀ", "<gloss>“sea”</gloss>"))
            + _entry("anka-3", "aˊnkᴀ", _xr("spelling-of", "anqa-1", "aˊñqᴀ"))
-           + _entry("anqa-vai-4", "aˊñqᴀ vai", '<sense resp="#llm"><def>a sea</def></sense>')
+           + _entry("anqa-vai-4", "aˊñqᴀ vai", '<sense resp="#llm"><def>a sea</def></sense>'
+                    + _xr("has-word", "anqa-1", "aˊñqᴀ"))
            + "</div>")
 NOTES = "".join(
     f'<div type="{kind}" xml:id="{kind}.{name}" resp="#ed"><head>{name.capitalize()}</head>'
@@ -134,6 +135,66 @@ def test_each_annotation_is_a_page_of_its_own():
     page = pages["supplement.war.xhtml"]
     assert _said(_all(page, "//h:h1")[0]) == "War"
     assert "At length." in _said(page) and "Souls" not in _said(page)
+
+
+WORDS = '<foreign corresp="#word-anqa-1">aˊñqᴀ</foreign>{}<foreign>vai</foreign>'
+
+
+@pytest.mark.parametrize("body", [
+    "<figure><figDesc>Fig. 1. {}.</figDesc></figure>",
+    "<figure><figDesc>Fig. 1.<list><item>{} (“a sea”)</item></list></figDesc></figure>",
+    '<lg type="interlinear"><l>{}</l><l>a sea</l></lg>'])
+def test_a_phrase_of_a_caption_or_a_gloss_is_one_link(body):
+    doc = _doc(body.format(WORDS.format(" ")))
+    back.join_links(doc)
+    a, = _all(_set(doc)["ch-i.xhtml"], "//h:a[@class='word']")
+    assert (_said(a), a.get("href")) == ("aˊñqᴀ vai", "lexicon-1.xhtml#word-anqa-vai-4")
+
+
+def test_a_phrase_of_a_gloss_leaves_the_marks_beside_it_outside():
+    doc = _doc('<lg type="interlinear"><l><seg>“<foreign>aˊñqᴀ</foreign></seg> '
+               '<seg><foreign>vai</foreign>;”</seg> <seg><foreign>vai</foreign></seg></l></lg>')
+    back.join_links(doc)
+    phr, = doc.iter(T + "phr")
+    assert (_said(phr), phr.tail) == ("aˊñqᴀ vai", ";” ")
+    assert _said(phr.getparent()) == "“aˊñqᴀ vai;” vai"
+
+
+def test_a_phrase_with_a_name_in_it_is_one_link():
+    doc = _doc('<figure><figDesc><rs ref="place:markovo"><foreign>aˊñqᴀ</foreign></rs> '
+               '<foreign>vai</foreign></figDesc></figure>')
+    back.join_links(doc)
+    a, = _all(_set(doc)["ch-i.xhtml"], "//h:figure//h:a")
+    assert _said(a) == "aˊñqᴀ vai"
+
+
+def test_words_something_parts_are_two_links():
+    doc = _doc(f'<figure><figDesc>{WORDS.format(" or ")}</figDesc></figure>')
+    back.join_links(doc)
+    assert not list(doc.iter(T + "phr"))
+
+
+def test_a_name_the_page_turn_cut_is_one_link_with_the_mark_in_it():
+    half = '<rs ref="place:{}">{}</rs>'
+    turn = '\n<pb n="17" xml:id="leaf-1-045"/>'
+    doc = _doc(f'<p>At {half.format("markovo", "Mariinsky")}{turn}'
+               f'{half.format("markovo", "Post")} now, {half.format("markovo", "Markovo")}'
+               f'{turn.replace("045", "046")}{half.format("unnamed", "Unnamed")}.</p>')
+    back.join_links(doc)
+    page = _set(doc)["ch-i.xhtml"]
+    assert [_said(a) for a in _all(page, "//h:p//h:a[contains(@class,'place')]")] == [
+        "Mariinsky Post", "Markovo", "Unnamed"]
+    assert _said(_all(page, "//h:section/h:p|//h:p[h:a]")[0]) == (
+        "At Mariinsky Post now, Markovo Unnamed.")
+    assert _all(page, "//h:a/h:span[@id='leaf-1-045']")
+
+
+def test_a_name_the_page_turn_cut_inside_a_word_is_one_link():
+    doc = _doc('<p><rs ref="place:markovo">Mari<pb n="17" xml:id="leaf-1-045"/>insky</rs>\n'
+               '<rs ref="place:markovo">Post</rs>, so.</p>')
+    back.join_links(doc)
+    rs, = doc.iterfind(f".//{T}body//{T}rs")
+    assert (" ".join(_said(rs).split()), rs.tail) == ("Mariinsky Post", ", so.")
 
 
 def _pictured() -> dict[str, etree._Element]:
@@ -267,7 +328,7 @@ def test_a_word_has_its_spellings_and_forms_under_it_and_what_the_pages_say(book
     assert _said(note) == "As he says."
     assert _said(_by_id(page, "word-anka-3")) == "aˊnkᴀ"            # a link to it lands here
     assert len(_all(page, "//h:div[@class='entry word']")) == 2
-    assert _said(_by_id(page, "word-anqa-vai-4")) == "aˊñqᴀ vai a sea"
+    assert _said(_by_id(page, "word-anqa-vai-4")) == "aˊñqᴀ vai a sea; its words: aˊñqᴀ"
     assert "#llm" not in _said(page) and back.READINGS in _said(page)
 
 
@@ -333,6 +394,28 @@ def test_a_long_language_is_cut_at_its_letters_and_the_short_ones_follow():
                                         "Lexicon: Chukchi, K", "Lexicon: other languages"]
     assert [p.name for p in parts[:2]] == ["lexicon-1.xhtml", "lexicon-2.xhtml"]
     assert sum(len(list(p.el.iter(T + "entry"))) for p in parts) == 76
+
+
+def test_prefixes_and_suffixes_stand_together_after_the_letters():
+    """A suffix has its hyphen in print; `čiq` has none, and what is said of it tells."""
+    says = '<sense resp="#llm"><def>{}</def></sense>'
+    many = [_entry(f"{c}{n:02}-1", f"{c}{chr(97 + n)}") for c in "bdk" for n in range(25)]
+    parts = _lexicon(
+        *many, _entry("ciq-1", "čiq", says.format("a superlative prefix")),
+        _entry("den-1", "dena", says.format("two prefixes, as in dena-ba")),
+        _entry("kac-1", "kača", says.format("a spear; the suffix is a plural’s")),
+        _entry("ret-1", "-ret"),
+        _entry("rat-1", "-rat", _xr("spelling-of", "ret-1", "-ret")), limit=9000)
+    heads = [h.text for p in parts for h in p.el.iterfind(f".//{T}div[@type='letter']/{T}head")]
+    assert heads == ["B", "D", "K", "Prefixes and suffixes"]
+    last = parts[-1].el.findall(f".//{T}div[@type='letter']")[-1]
+    assert [e.find(f".//{T}orth").text for e in last.iter(T + "entry")] == ["čiq", "dena", "-ret"]
+    assert parts[-1].title == "Lexicon: Chukchi, K, prefixes and suffixes"
+
+
+def test_a_short_language_keeps_its_suffixes_among_its_words():
+    part, = _lexicon(_entry("a-1", "aa"), _entry("ret-1", "-ret"), _entry("z-1", "zz"))
+    assert list(_filed(part)) == ["aa", "-ret", "zz"]
 
 
 def test_the_place_index_files_every_spelling(book):
