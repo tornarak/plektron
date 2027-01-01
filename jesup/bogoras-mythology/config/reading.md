@@ -34,7 +34,8 @@ but where they say so.
 - **`ᵋ`** is small and raised, and may stand before the stress: `luᵋˊnin`.
 - **A roof, `ê`, or a bowl, `ŭ` `ĭ`**, over the letter. A bowl stands on `e` and `ᴇ` too (`aaˊlomkᴇlên`
   on 1-085), and waits for the editor: key the letter bare, and give the word
-  the `doubt` `aaˊlomkᴇlên => a bowl over the ᴇ`, every time. No letter here has the accent of `é`.
+  the `doubt` `aaˊlomkᴇlên => a bowl over the ᴇ`, every time. **Over an `i`
+  of either shape it is `ĭ`**, never `ɪ` with a bowl, and wants no `doubt`: `ñĭroˊq`, `kĭmeˊk` (the editor). No letter here has the accent of `é`.
 - **`š`** is in the speech of women, in some songs.
 - A name keeps its stress before an English ending: `Uˊmqäqäi’s`.
 - **Any letter keyed because it is the usual one gets a `doubt`**, with no exception.
