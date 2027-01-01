@@ -1,0 +1,261 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "127"
+  },
+  "2": {
+   "text": "for the last performance he was taken out of it). Before entering there,"
+  },
+  "3": {
+   "text": "his whole body must be smeared over with ochre. After that he recovers"
+  },
+  "4": {
+   "text": "completely. The end."
+  },
+  "5": {
+   "text": "nênavêrɪpaˊtqên, niˊuqin, “G̣oq, aññokeˊg̣tu-waˊlɪt eviˊrɪt tɪnyɪpɪñaˊtɪnat g̣ɪˊnɪkä!”",
+   "native": "nênavêrɪpaˊtqên niˊuqin G̣oq aññokeˊg̣tu-waˊlɪt eviˊrɪt tɪnyɪpɪñaˊtɪnat g̣ɪˊnɪkä",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "6": {
+   "text": "he puts the clothes he says, “Oh, not attackable being clothes I am putting them on thee!”"
+  },
+  "7": {
+   "text": "(on the man),"
+  },
+  "8": {
+   "text": "ᴇn˙qaˊm nênanraˊg̣tatqên čaˊma yorouˊtɪ. Ras˙qeuˊñok, raˊtvŭñok, čêˊwkwa",
+   "native": "ᴇn˙qaˊm nênanraˊg̣tatqên čaˊma yorouˊtɪ Ras˙qeuˊñok raˊtvŭñok čêˊwkwa",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "9": {
+   "text": "Then he brings him home also to the sleep- In the entering, in the bringing with ochre"
+  },
+  "10": {
+   "text": "ing-room. him in,"
+  },
+  "11": {
+   "text": "nênand˙irrauˊqên ɪmɪloˊ uwiˊk. G̣ɪk, qoˊñpŭ ninenmeleweˊtqin. Erreˊt-teˊg̣ɪn.",
+   "native": "nênand˙irrauˊqên ɪmɪloˊ uwiˊk G̣ɪk qoˊñpŭ ninenmeleweˊtqin Erreˊt-teˊg̣ɪn",
+   "note": "small speck above the second e of ninenmeleweˊtqin, not type",
+   "class": "artifact",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "12": {
+   "text": "he smears over the whole body. Oh, quite he betters him. End-limit.",
+   "as_printed": {
+    "End-limit.": "a full stop printed after it"
+   },
+   "second": {
+    "92": {
+     "read": "End-limit.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "Told by Qoˊtirg̣ɪn, a Maritime Chukchee man, in the village of Mɪˊs˙qᴀn, November, 1900.",
+   "native": "Qoˊtirg̣ɪn Mɪˊs˙qᴀn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | g̣ = g+U+0323 | ᴀ = U+1D00"
+  },
+  "14": {
+   "text": "2. Pintail-Duck Incantation (Valoˊk-êˊwg̣an, Yelkeˊkin êˊwg̣an).¹",
+   "native": "Valoˊk-êˊwg̣an Yelkeˊkin êˊwg̣an",
+   "meaning": {
+    "Valoˊk-êˊwg̣an": "Pintail-Duck Incantation"
+   },
+   "note": "the k of Yelkeˊkin has a broken ascender, leaving a loose mark above it",
+   "class": "print",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "15": {
+   "text": "(A Middle-Anadyr Incantation.)"
+  },
+  "16": {
+   "text": "This is to call game. I call every"
+  },
+  "17": {
+   "text": "game, every living thing, from the very"
+  },
+  "18": {
+   "text": "first limit of creation. A young pintail-"
+  },
+  "19": {
+   "text": "duck I use for my leader, it is (so"
+  },
+  "20": {
+   "text": "clever) [in hiding] in hiding from every-"
+  },
+  "21": {
+   "text": "body, not to be seen."
+  },
+  "22": {
+   "text": "Gɪnnêkêˊtɪ eiñeutkuˊkin. ɪˊmɪ-gɪnniˊk",
+   "native": "Gɪnnêkêˊtɪ eiñeutkuˊkin ɪˊmɪ-gɪnniˊk",
+   "as_printed": {
+    "Gɪnnêkêˊtɪ": "no dot under the G at 4x",
+    "ɪˊmɪ-gɪnniˊk": "no dot under the g at 4x"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303",
+   "second": {
+    "14": {
+     "read": "Gɪnnêkêˊtɪ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "83": {
+     "read": "ɪˊmɪ-gɪnniˊk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "teiñeˊurkɪn, ɪˊmɪ-keɪrreˊčɪn ɪnaˊn-tot-",
+   "native": "teiñeˊurkɪn ɪˊmɪ-keɪrreˊčɪn ɪnaˊn-tot-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C"
+  },
+  "24": {
+   "text": "tɵˊmñɪ-taˊg̣nɪkên. Qäi-veluˊk tɪyaˊarkɪn,",
+   "native": "tɵˊmñɪ-taˊg̣nɪkên Qäi-veluˊk tɪyaˊarkɪn",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "25": {
+   "text": "ᴇʟoˊn ŭm naˊqam naˊtčɪqên, êˊmɪ-raqêˊtɪ",
+   "native": "ᴇʟoˊn ŭm naˊqam naˊtčɪqên êˊmɪ-raqêˊtɪ",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | č = c+U+030C | ᴇ = U+1D07"
+  },
+  "26": {
+   "text": "naˊtčɪqên, euˊrrɪkälɪqäi. 5",
+   "native": "naˊtčɪqên euˊrrɪkälɪqäi",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | č = c+U+030C"
+  },
+  "27": {
+   "text": "I call an old pintail-duck to be my"
+  },
+  "28": {
+   "text": "leader. The lone reindeer-buck I make"
+  },
+  "29": {
+   "text": "to wade into the water. Oh, let us"
+  },
+  "30": {
+   "text": "try to adopt it (for the leader)! Let"
+  },
+  "31": {
+   "text": "the leader give his call (before the"
+  },
+  "32": {
+   "text": "reindeer)!² This is finished."
+  },
+  "33": {
+   "text": "ɪˊnpŭ-weluˊk teiñeˊurkɪn mraˊlɵ, kuw-",
+   "native": "ɪˊnpŭ-weluˊk teiñeˊurkɪn mraˊlɵ kuw-",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306"
+  },
+  "34": {
+   "text": "čiˊqičin tɪnɪpyuˊun. G̣ɪk, attauˊ mɪntên˙-",
+   "native": "čiˊqičin tɪnɪpyuˊun G̣ɪk attauˊ mɪntên˙-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "35": {
+   "text": "mauˊmɪk, mraˊtkɵlɪn nɪqolêntoˊaᵋn, ᴇn-",
+   "native": "mauˊmɪk mraˊtkɵlɪn nɪqolêntoˊaᵋn ᴇn-",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "36": {
+   "text": "qaˊn ŭm erreˊt-teˊg̣ɪn.",
+   "native": "qaˊn ŭm erreˊt-teˊg̣ɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "37": {
+   "text": "Now, again I sing, “Just so, just so,"
+  },
+  "38": {
+   "text": "oh, who are you?” I use the distance"
+  },
+  "39": {
+   "text": "(of game) of yesterday, (I use) the"
+  },
+  "40": {
+   "text": "distance of to-day. I make them ap-"
+  },
+  "41": {
+   "text": "pear before me. I cover my face with"
+  },
+  "42": {
+   "text": "soot. To every species, to every kind"
+  },
+  "43": {
+   "text": "of game, I become unknown; to every"
+  },
+  "44": {
+   "text": "species (of animal) I become unrecog-"
+  },
+  "45": {
+   "text": "nizable. Only the soot on my face"
+  },
+  "46": {
+   "text": "appears (to their eyes)."
+  },
+  "47": {
+   "text": "ᴇnqaˊn ŭm iˊg̣ɪt nɪtɪpeiˊñeqin, “Qaˊtin, 10",
+   "native": "ᴇnqaˊn ŭm iˊg̣ɪt nɪtɪpeiˊñeqin Qaˊtin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "48": {
+   "text": "qaˊtin, o miˊki-or?” Aiˊvêkên uˊtir",
+   "native": "qaˊtin o miˊki-or Aiˊvêkên uˊtir",
+   "note": "small dot above the m of miˊki-or, smaller than the i's dot: taken as a speck",
+   "class": "artifact",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302"
+  },
+  "49": {
+   "text": "tɪyaˊarkɪn, iˊg̣ɪtkin uˊtir, tɪnpɪntɪqeˊurkɪn,",
+   "native": "tɪyaˊarkɪn iˊg̣ɪtkin uˊtir tɪnpɪntɪqeˊurkɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "50": {
+   "text": "tɪpuekeliˊrkɪn luᵋˊlqäl, g̣aˊmg̣a-varatêˊtɪ,",
+   "native": "tɪpuekeliˊrkɪn luᵋˊlqäl g̣aˊmg̣a-varatêˊtɪ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "51": {
+   "text": "g̣aˊmg̣a-g̣ɪnnêkêˊtɪ tɪtčɪˊrkɪn g̣êwêˊtɪ,",
+   "native": "g̣aˊmg̣a-g̣ɪnnêkêˊtɪ tɪtčɪˊrkɪn g̣êwêˊtɪ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "52": {
+   "text": "g̣aˊmg̣a-varatêˊtɪ g̣êut˙hêuˊkɪ tɪneˊlɪrkɪn, 15",
+   "native": "g̣aˊmg̣a-varatêˊtɪ g̣êut˙hêuˊkɪ tɪneˊlɪrkɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "53": {
+   "text": "liˊen˙ luᵋˊlqäl poaˊ-kalêpêraˊrkɪn.",
+   "native": "liˊen˙ luᵋˊlqäl poaˊ-kalêpêraˊrkɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "54": {
+   "text": "Taking off my breeches, I stand on"
+  },
+  "55": {
+   "text": "Notas˙qaˊtkɪnɪk ɪˊmɪ quiˊme-viˊrik",
+   "native": "Notas˙qaˊtkɪnɪk ɪˊmɪ quiˊme-viˊrik",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9"
+  },
+  "56": {
+   "text": "¹ Compare Vol. VII of this series, p. 497, No. 2."
+  },
+  "57": {
+   "text": "² The Chukchee of the Middle Anadyr live chiefly by hunting wild reindeer on the river. So this"
+  },
+  "58": {
+   "text": "incantation refers to the hunting of wild reindeer."
+  }
+ }
+}

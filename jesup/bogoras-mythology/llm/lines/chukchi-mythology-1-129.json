@@ -8,5 +8,6 @@
   {"op": "box", "line": [638, 1543, 1700, 1633], "to": [630, 1535, 4100, 1641], "note": "lines 6, 7 and 8 are three boxes over one printed row of gloss; the conventions make each printed row one line, however wide its gaps: one box round the whole row", "by": "model:deepseek-v4p1-flash-1214"},
   {"op": "box", "line": [697, 1821, 2040, 1915], "to": [690, 1817, 4115, 1915], "note": "lines 11 and 12 are two boxes over one printed row of gloss; one printed row is one line: one box round the whole row", "by": "model:deepseek-v4p1-flash-1214"},
   {"op": "box", "line": [2154, 1883, 2483, 1981], "to": [2145, 1880, 3720, 1985], "note": "lines 13 and 14 are two boxes over the second row of gloss of that Chukchee row; a second row of gloss is a line of its own, so one box round the whole of it", "by": "model:deepseek-v4p1-flash-1214"},
-  {"op": "box", "line": [748, 2095, 2553, 2189], "to": [740, 2095, 3925, 2189], "note": "lines 16, 17 and 18 are three boxes over one printed row of gloss; one printed row is one line: one box round the whole row", "by": "model:deepseek-v4p1-flash-1214"}
+  {"op": "box", "line": [748, 2095, 2553, 2189], "to": [740, 2095, 3925, 2189], "note": "lines 16, 17 and 18 are three boxes over one printed row of gloss; one printed row is one line: one box round the whole row", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [2405, 3337, 3443, 3466], "to": [2405, 3337, 4305, 3466], "note": "the 5 in the margin", "by": "model:claude-opus-5-6"}
 ]}

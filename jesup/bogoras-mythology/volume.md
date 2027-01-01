@@ -77,6 +77,11 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   - All twenty are in `llm/zones/`. The editor has approved sending the rest (2027-01-01).
 - **Reading: by Claude, not by DeepSeek** (the editor, 2027-01-01): the book is too dense for it. `page-reader` is the agent, and
   `config/reading.md` is written. DeepSeek does the zone review only.
+- **Reading, the first six pages** (2027-01-01; 1-009, 1-067, 1-104, 1-129, 1-141, 1-177), by `page-reader`. The coordinator set each
+  line holding Chukchee letters beside the scan on the first five and found no misreading; blind readers agreed on all 13 words asked.
+  The recognizer's drafts scored against them: Chukchee 99.80% of characters, English 99.86%, gloss 99.19%; *The Koryak*'s got the
+  Chukchee 99.35%. Its mistakes are mostly the dot under a letter.
+- **A number in the margin beside a short row** can fall outside the line's box: 1-035, 1-053, 1-129. `lines box` widens it.
 
 ## Waiting on the editor
 

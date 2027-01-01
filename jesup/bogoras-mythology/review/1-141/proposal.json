@@ -1,0 +1,186 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 139"
+  },
+  "1": {
+   "text": "3.",
+   "as_printed": {
+    "3.": "a point is printed after the figure, set above the baseline"
+   },
+   "second": {
+    "50": {
+     "read": "3.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "Whence comes this little traveller,"
+  },
+  "3": {
+   "text": "This little traveller from the leeward side?"
+  },
+  "4": {
+   "text": "Oh, but it is Keweuteˊg̣ɪn!",
+   "native": "Keweuteˊg̣ɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "5": {
+   "text": "(His sledge is) loaded with wild reindeer-skins."
+  },
+  "6": {
+   "text": "Who is coming there from the leeward side?"
+  },
+  "7": {
+   "text": "Oh, but it is Peñeuteˊg̣ɪn!",
+   "native": "Peñeuteˊg̣ɪn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "8": {
+   "text": "His sledge is loaded with piebald skins."
+  },
+  "9": {
+   "text": "A mêñkoˊkên mag̣laˊlɪqai,",
+   "native": "A mêñkoˊkên mag̣laˊlɪqai",
+   "resolved": "ê = e+U+0302 | ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "10": {
+   "text": "Ah, from where being traveller little,"
+  },
+  "11": {
+   "text": "aivaˊlhŭpŭ mag̣laˊlɪqai,",
+   "native": "aivaˊlhŭpŭ mag̣laˊlɪqai",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "12": {
+   "text": "from the leeward traveller little,"
+  },
+  "13": {
+   "text": "side"
+  },
+  "14": {
+   "text": "qäʟiˊi qun Keweuteˊg̣ɪn",
+   "native": "qäʟiˊi qun Keweuteˊg̣ɪn",
+   "resolved": "ä = a+U+0308 | ʟ = U+029F | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A",
+   "note": "a speck under the e of Keweuteˊg̣ɪn, off its middle, not keyed",
+   "class": "artifact"
+  },
+  "15": {
+   "text": "however Keweuteˊg̣ɪn",
+   "native": "Keweuteˊg̣ɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "16": {
+   "text": "ɪlveˊ-neˊlhä g̣ineˊñelin.",
+   "native": "ɪlveˊ-neˊlhä g̣ineˊñelin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "17": {
+   "text": "with wild rein- loaded."
+  },
+  "18": {
+   "text": "deer skins"
+  },
+  "19": {
+   "text": "A mêñkoˊkên aivaˊlhŭpŭ,",
+   "native": "A mêñkoˊkên aivaˊlhŭpŭ",
+   "resolved": "ê = e+U+0302 | ñ = n+U+0303 | ˊ = U+02CA | ŭ = u+U+0306"
+  },
+  "20": {
+   "text": "Ah, from where being from the lee-"
+  },
+  "21": {
+   "text": "ward side,"
+  },
+  "22": {
+   "text": "qäʟiˊi qun Peñeuteˊg̣ɪn",
+   "native": "qäʟiˊi qun Peñeuteˊg̣ɪn",
+   "resolved": "ä = a+U+0308 | ʟ = U+029F | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "23": {
+   "text": "however Peñeuteˊg̣ɪn",
+   "native": "Peñeuteˊg̣ɪn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "24": {
+   "text": "qeˊñu-neˊlhä g̣ineˊñelin.",
+   "native": "qeˊñu-neˊlhä g̣ineˊñelin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "25": {
+   "text": "with piebald-skins loaded.¹"
+  },
+  "26": {
+   "text": "From Qoˊtirg̣ɪn, at Indian Point, May, 1901.",
+   "native": "Qoˊtirg̣ɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "27": {
+   "text": "4."
+  },
+  "28": {
+   "text": "Where shall I go? To the country of Euˊnmun. With what shall I come back?",
+   "native": "Euˊnmun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "With an (American whaling) steamer. What people rejoiced? Those from"
+  },
+  "30": {
+   "text": "Uweˊlen rejoiced.",
+   "native": "Uweˊlen",
+   "resolved": "ˊ = U+02CA"
+  },
+  "31": {
+   "text": "Miˊñkri liˊi meˊlqätok? Aoˊnmo-notaˊg̣tɪ. Raˊqa-ñot mraˊg̣tok?",
+   "native": "Miˊñkri liˊi meˊlqätok Aoˊnmo-notaˊg̣tɪ Raˊqa-ñot mraˊg̣tok",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A",
+   "doubt": {
+    "Aoˊnmo-notaˊg̣tɪ": "Euˊnmo-notaˊg̣tɪ"
+   },
+   "second": {
+    "52": {
+     "read": "Aoˊnmo-notaˊg̣tɪ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "Where shall I go? To Euˊnmun land. With what there shall I come",
+   "native": "Euˊnmun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "home?"
+  },
+  "34": {
+   "text": "Leluᵋˊtvä mraˊg̣tok. Reˊqälɪt korg̣aˊwkaᵋt? Uweˊlelɪt korg̣aˊwkaᵋt.",
+   "native": "Leluᵋˊtvä mraˊg̣tok Reˊqälɪt korg̣aˊwkaᵋt Uweˊlelɪt korg̣aˊwkaᵋt",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "35": {
+   "text": "With a I shall come Which ones rejoiced? Those of rejoiced."
+  },
+  "36": {
+   "text": "whiskered boat home. Uweˊlen",
+   "native": "Uweˊlen",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "From Qoˊtirg̣ɪn at Indian Point, May, 1901.",
+   "native": "Qoˊtirg̣ɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "38": {
+   "text": "¹ This song, as well as the preceding one, is more or less rhythmical."
+  },
+  "39": {
+   "text": "18—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}
