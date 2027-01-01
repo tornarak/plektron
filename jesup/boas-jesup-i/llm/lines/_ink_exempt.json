@@ -164,12 +164,38 @@
  ],
  "4-022": [
   {
+   "y0": 1878,
+   "y1": 2200,
+   "note": "the table's printed rules; every word and figure between them has its line (the coordinator, off the scan)",
+   "x0": 1204,
+   "x1": 4713,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "y0": 2478,
+   "y1": 2518,
+   "note": "the table's printed rules; every word and figure between them has its line (the coordinator, off the scan)",
+   "x0": 1437,
+   "x1": 4305,
+   "by": "model:claude-opus-5-6"
+  },
+  {
    "x0": 1331,
    "y0": 3661,
    "x1": 4097,
    "y1": 3705,
    "note": "a printed horizontal rule (2766 px wide, 44 px tall) under the table-2 header; no type",
    "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "4-071": [
+  {
+   "x0": 3000,
+   "y0": 4243,
+   "x1": 3400,
+   "y1": 4286,
+   "note": "The printed rule under the table. (The coordinator, off the scan.)",
+   "by": "model:claude-opus-5-6"
   }
  ],
  "4-158": [
@@ -179,6 +205,56 @@
    "x1": 1282,
    "y1": 2106,
    "note": "line 4 is a short irregular ink mark in the left margin (not a printed character, rule or punctuation): a smudge, no type.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "4-169": [
+  {
+   "x0": 749,
+   "y0": 2201,
+   "x1": 780,
+   "y1": 2275,
+   "note": "the smudge the machine numbered 8 (31x74 px), ink that is no type.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "4-205": [
+  {
+   "x0": 628,
+   "y0": 2964,
+   "x1": 689,
+   "y1": 3042,
+   "note": "the ink in this box is a small irregular smudge beside line 15, not a printed glyph.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "4-226": [
+  {
+   "x0": 3722,
+   "y0": 1603,
+   "x1": 3779,
+   "y1": 1694,
+   "note": "irregular smudge/ink blot above the figure, read as '8' by OCR; it is not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "5-006": [
+  {
+   "x0": 1140,
+   "y0": 2875,
+   "x1": 1260,
+   "y1": 2980,
+   "note": "the isolated irregular ink speck at line 16 is a smudge, not printed type.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "5-020": [
+  {
+   "x0": 2790,
+   "y0": 1640,
+   "x1": 2980,
+   "y1": 1720,
+   "note": "the short horizontal printed rule under 'EXPLANATION OF PLATE XXII.' — decoration, no type; band 2 remains the MainZone-Other band the convention gives the rule under a heading",
    "by": "model:deepseek-v4p1-flash-1214"
   }
  ],

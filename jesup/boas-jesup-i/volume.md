@@ -115,6 +115,20 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   - **The museum's numbers can be read off this scan**, and are keyed with their digits (the editor).
   - In the captions they still stand as `(??/????)`, since a leaf reader's digits are not kept: to be read by themselves.
 
+## Where it stopped, 2027-01-01, about 05:00
+
+380 pages are in the text, and all 451 are zoned. Left of the reading, in order:
+
+1. **The third round**: the 64 pages in `scratch/jesup-i/h3home.lst` are read and marked, and seven blind readers were sent
+   (the prompts are in `scratch/jesup-i/settle3.err` and `settle3.out`). When all have answered: `reading settle REFS --take --commit`, look at
+   what is left, `--seen`, the sweep for the shared habits, `reading accept`.
+2. **To be read again**: 4-022 (its rules are now ruled out as ink), 4-212 (came back with 41 of 47 lines empty), 4-071 (queued, never sent), and
+   5-006 and 5-007 if the last batch did not bring them home. Then settled like the rest.
+3. **The second readings**: 22 pages drawn, all sent to Claude readers. `reading twice --commit` brings them home, and says what they differ on.
+4. Then the plates (bd `plektron-xyr`), `/rule-pages`, entries, `tei generate`.
+
+The disk had under 2 GB free: DeepSeek's copies of the pictures it is shown (`~/.dsh/attachments`, 4 GB) are what grows.
+
 ## Waiting on the editor
 
 - **Languages**: `blc`, `thp`, `lil`, `hai` and `tsi` are in (the editor, 2027-01-01). Another goes in when a
