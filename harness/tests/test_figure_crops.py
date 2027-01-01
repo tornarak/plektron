@@ -74,6 +74,16 @@ def test_a_shared_caption_makes_one_figure_over_several_boxes(tmp_path):
     assert by_n["138"]["zone_ids"] == ["fig_1-276_001"]
 
 
+def test_a_figures_pictures_go_left_to_right_and_then_down(tmp_path):
+    """`2-198`'s fig. 292: *a* stands left of *b* and a little lower, *c* under *a*."""
+    from harness.figures import as_read, page_zones
+    _fig_alto(tmp_path, "2-198", [
+        ("b", "GraphicZone", 1164, 588, 926, 870),
+        ("a", "GraphicZone", 326, 646, 838, 812),
+        ("c", "GraphicZone", 340, 1516, 764, 1287)])
+    assert [b["id"] for b in as_read(page_zones("2-198", tmp_path))] == ["a", "b", "c"]
+
+
 def test_the_group_box_is_the_union_of_pictures_and_excludes_the_caption(tmp_path):
     """A plate's caption is set rotated beside the picture and would widen the box."""
     from harness.figures import figure_boxes

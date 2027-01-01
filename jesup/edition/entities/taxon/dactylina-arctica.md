@@ -2,7 +2,7 @@
 
 - by: unrecorded
 - review: ed
-- part-of: taxon:cetraria
+- part-of: taxon:lichenes
 - link: wikidata:Q5207786
 - link: wikipedia:Dactylina_arctica
 

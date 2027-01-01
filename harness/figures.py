@@ -1737,6 +1737,20 @@ def paired(ref: str, root: Path = Path("."),
     }
 
 
+def as_read(boxes: list[dict]) -> list[dict]:
+    """Picture boxes as a reader takes them: rows from the top, each left to right. A box is
+    in a row if it shares half its height, or half the row's first, with that first."""
+    rows: list[list[dict]] = []
+    for b in sorted(boxes, key=lambda b: b["vpos"]):
+        top = rows[-1][0] if rows else None
+        shared = top and (min(top["vpos"] + top["height"], b["vpos"] + b["height"]) - b["vpos"])
+        if top and shared >= min(top["height"], b["height"]) / 2:
+            rows[-1].append(b)
+        else:
+            rows.append([b])
+    return [b for row in rows for b in sorted(row, key=lambda b: b["hpos"])]
+
+
 def figure_boxes(ref: str, root: Path = Path("."),
                  all_readings: dict | None = None) -> list[dict]:
     """One record per **printed** figure on a page, top first.
@@ -1747,7 +1761,7 @@ def figure_boxes(ref: str, root: Path = Path("."),
 
         {"key": "001",                    # the topmost picture zone's suffix
          "n": "87" | None,                # a patch's, else refs.figure_number(caption)
-         "zone_ids": ["fig_1-207_001",…], # every picture box under this caption
+         "zone_ids": ["fig_1-207_001",…], # every picture box under this caption, `as_read`
          "caption_zone": "fig_1-207_004", # full id, as `paired` gives it; "" if none
          "caption": "Fig. 87, a …",
          "box": (x0, y0, x1, y1),         # union of the pictures; caption excluded
@@ -1760,7 +1774,8 @@ def figure_boxes(ref: str, root: Path = Path("."),
     **Captionless artwork is never folded**: an empty caption is not evidence that two
     pictures are one figure, so each keys on its own zone id.
 
-    `key` is the topmost picture's zone suffix, the foreign key `save_figs` preserves.
+    `key` is the topmost picture's zone suffix, the foreign key `save_figs` preserves: not
+    always the first of `zone_ids`, since a picture *b* may be set higher than *a*.
     Never the figure number: plate figures restart at 1 on every plate, some figures
     print none, and a number is a *reading* of the caption. Nor a page-local ordinal: see
     `docs/apparatus.md`.
@@ -1793,7 +1808,8 @@ def figure_boxes(ref: str, root: Path = Path("."),
         rec = {
             "key": zone_suffix(first["zone_id"]),
             "n": mine.pop() if len(mine) == 1 else figure_number(first["caption"]),
-            "zone_ids": [m["zone_id"] for m in members],
+            "zone_ids": [b["id"] for b in as_read(pics)]
+            + [m["zone_id"] for m in members if m["zone_id"] not in boxes],
             "caption_zone": first["caption_zone"],
             "caption": first["caption"],
             "printed": first["printed"],
@@ -1944,8 +1960,11 @@ def by_number(root: Path = Path(".")) -> dict[str, list[dict]]:
     for p in number_patches(root):
         if p["ref"] in plates:
             continue                    # numbered on its own plate (`plate_numbers`)
+        # A ruling lists the boxes as they were keyed; they are shown, and so pointed at, as read.
+        order = {zone_suffix(b["id"]): i for i, b in enumerate(as_read(
+            [b for b in page_zones(p["ref"], root) if zone_suffix(b["id"]) in p["keys"]]))}
         out[str(p["n"])] = [{"ref": p["ref"], "key": p["keys"][0],
-                             "keys": list(p["keys"])}]
+                             "keys": sorted(p["keys"], key=lambda k: order.get(k, len(order)))}]
     return out
 
 

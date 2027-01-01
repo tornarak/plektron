@@ -181,7 +181,11 @@ class English:
             label = _only_label(el) if _name(el) == "p" else None
             (el if label is None else label).extend(segs)
         for el, notes in self.on.items():
-            el.extend(notes)
+            if (table := _table_of(el)) is None:
+                el.extend(notes)
+                continue
+            for note in reversed(notes):
+                table.addnext(note)
         if self.kept:
             _headings(text, self.root, toc, lang)
 
@@ -192,6 +196,20 @@ class English:
             for p in turn(words):
                 _say(note, p.text)
                 note.extend(list(p))
+
+
+def _table_of(el):
+    """The table an editor's note on this block goes under: the one it is a cell of, or the
+    one its last words bring in (`in the following manner: —`)."""
+    if _name(el) == "cell":
+        return next(el.iterancestors(_T + "table"), None)
+    after = el.getnext()
+    while after is not None and _name(after) in ("", "pb"):
+        after = after.getnext()
+    if after is not None and _name(after) == "table" \
+            and re.search(r":\s*[—–-]?\s*$", "".join(el.itertext())):
+        return after
+    return None
 
 
 # ----------------------------------------------------------------------- the headings

@@ -2,7 +2,7 @@
 
 - by: unrecorded
 - review: ed
-- part-of: taxon:salmonidae
+- part-of: taxon:oncorhynchus
 - link: wikidata:Q934874
 - link: wikipedia:Coho_salmon
 

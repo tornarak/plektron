@@ -246,8 +246,20 @@ def test_the_layout_that_needs_patching_is_really_this_bad(tmp_path):
     caption, so 239 holds 240's too and 240 has none."""
     from harness import figures as F
     _two_o_six_eight(tmp_path)
-    got = {f["n"]: F.crop_keys(f) for f in F.figure_boxes("2-068", tmp_path)}
-    assert got == {"238": ["001"], "239": ["002", "004"]}
+    figs = F.figure_boxes("2-068", tmp_path)
+    got = {f["n"]: F.crop_keys(f) for f in figs}
+    assert got == {"238": ["001"], "239": ["004", "002"]}
+    assert [f["key"] for f in figs] == ["001", "002"]   # the topmost picture's still
+
+
+def test_a_figure_numbered_by_a_ruling_is_pointed_at_by_the_picture_shown_first(tmp_path):
+    """Else a reference names a box the figure's id does not, as fig. 117's did."""
+    from harness import figures as F
+    _two_o_six_eight(tmp_path)
+    _patches(tmp_path, "2-068 | 002 | 239", "2-068 | 004 | 239")
+    hit, = F.by_number(tmp_path)["239"]
+    fig, = [f for f in F.figure_boxes("2-068", tmp_path) if f["n"] == "239"]
+    assert hit["keys"] == F.crop_keys(fig) == ["004", "002"]
 
 
 def test_a_patch_replaces_its_numbers_derived_answer(tmp_path):

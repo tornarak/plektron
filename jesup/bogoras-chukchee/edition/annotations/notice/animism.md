@@ -21,11 +21,11 @@
 [[person:bogoras]] opens his chapter on religion with a theory in five stages,
 and he offers it modestly: "Its value for me is the help it was to me in
 arranging the material in a systematic way" (2-003). The theory puts a layer of
-thought beneath Tylor's animism, as R. R. Marett had done in 1900
-([[marett-1909]]), but it starts from perception where Marett started from awe.
-Its Creator, to whom "there is no need to sacrifice" (2-040), is the fact Andrew
-Lang had used against Tylor in 1898 ([[lang-1898]]), and Bogoras draws nothing
-from it. The series that printed the theory was edited by [[person:boas]], who in
+thought beneath Tylor's animism, as R. R. Marett had done in 1900 in
+"Pre-Animistic Religion" (reprinted in [[marett-1909]]), but it starts from
+perception where Marett started from awe. Its Creator receives no sacrifice
+(2-040), a point Andrew Lang had used against Tylor in 1898 ([[lang-1898]]), and
+Bogoras draws nothing from it. The series that printed the theory was edited by [[person:boas]], who in
 1896 had chosen the dream origin of the soul, Bogoras's fourth stage, as his
 example of a kind of reasoning he rejected ([[boas-1896]]).
 
@@ -124,7 +124,7 @@ ethnologist, built that suggestion into a theory of primitive monotheism, first
 in French ([[schmidt-1910]]) and then in the many volumes of *Der Ursprung der
 Gottesidee*.
 
-Bogoras records the fact, and the Chukchee's own reason for it, and goes on.
+Bogoras records the fact, and the Chukchi's own reason for it, and goes on.
 Both men had the datum. Only Lang made an argument of it.
 
 The same page shows the newest god joining the vaguest ones rather than
@@ -147,11 +147,11 @@ become extinct, while the later stages develop more fully, down to the last,
 which, in the present period, prevails among the most primitive tribes" (2-006).
 The ranking here is of ideas within a people, not of peoples against each
 other, and nothing in the chapter calls a later stage better. The ranking of
-peoples comes in the chapter on shamanism, where Chukchee shamanism "has not
+peoples comes in the chapter on shamanism, where Chukchi shamanism "has not
 reached a stage of development high enough to have drums or clothing of
 peculiar form" (2-187).
 
-### The editor's objection
+### Boas's objection
 
 Boas's paper of 1896 was written against exactly this kind of reasoning. Its
 target was the belief "that there is one grand system according to which

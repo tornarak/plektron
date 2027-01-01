@@ -300,6 +300,15 @@ def test_a_heading_on_a_line_of_its_own_is_the_head():
     assert [_said(p) for p in body[0].findall("t:p", NS)] == ["b"]
 
 
+def test_a_chapters_heading_kept_for_its_note_is_worded_as_the_others_are():
+    """The pages drop `II. — TRADE.`, which the Contents say; chapter XXIII's has a footnote."""
+    _, body = _divided('<milestone unit="chapter" n="chII"/><p><label>II. — TRADE.</label>'
+                       '<ref type="note" n="1">¹</ref></p><p>b</p>')
+    head, = body[0].findall("t:head", NS)
+    assert _said(head) == "II. Trade¹" and head.get("type") == tei_book.SUPPLIED
+    assert head.find("t:ref", NS) is not None
+
+
 def test_a_texts_number_and_title_lines_are_its_heads():
     toc = [{"id": "n1", "level": 1, "number": "1", "title": "Tale"}]
     _, body = _divided('<milestone unit="section" n="n1"/><p>1.</p>'
@@ -361,9 +370,15 @@ def test_no_word_of_any_page_is_lost_or_said_twice(built):
     from harness.layout import page_files
     root, got = built
     pages: Counter = Counter()
+    # A chapter's heading kept for its note, which the book words as the Contents do.
+    reworded = {tei_book._letters(_said(h)) for h in got.doc.xpath(
+        "//t:head[@type='supplied'][t:ref]", namespaces=NS)}
     for p in page_files(root / "tei", ".xml", root):
         body = etree.parse(str(p)).find(f".//{{{TEI_NS}}}body")
         etree.strip_tags(body, etree.Comment)
+        for el in body.findall("t:p[t:label]", NS):
+            if tei_book._letters(_said(el)) in reworded:
+                tei_book.remove(el)
         pages.update("".join(tei_book.spaced(body)).split())
     text = copy.deepcopy(tei_english.one(got.doc, "ru").find(f"{{{TEI_NS}}}text"))
     for el in text.xpath("//t:note[@type='editorial']", namespaces=NS):
@@ -1023,6 +1038,18 @@ def test_an_authority_is_what_the_page_prints_in_its_language(listed):
         ("ru", "entry", _nfd("Г. Сарычевъ. Путешествіе.")),
         ("en", "translation", "[G. SARYTCHEFF. Journey.]")]
     assert _said(div.find("t:p", NS)) == "For other authorities see references in the text."
+
+
+def test_a_work_under_a_rule_has_the_rule(listed):
+    """Without it a second work of the author above reads as nobody's."""
+    p = listed / "edition" / "authorities.json"
+    store = json.loads(p.read_text(encoding="utf-8"))
+    store["authorities"][0]["author_printed"] = "rule"
+    store["authorities"][0]["printed"][1]["text"] = "[Journey.]"
+    p.write_text(json.dumps(store, ensure_ascii=False), encoding="utf-8")
+    item = _list_div(_whole(listed).doc, "authorities").find("t:list/t:item", NS)
+    assert [_said(b) for b in item] == [_nfd("——— Г. Сарычевъ. Путешествіе."),
+                                        "[——— Journey.]"]
 
 
 def test_a_misprint_in_a_printed_work_has_its_correction(listed):

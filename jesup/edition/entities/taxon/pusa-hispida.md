@@ -2,7 +2,7 @@
 
 - by: unrecorded
 - review: ed
-- part-of: taxon:phoca
+- part-of: taxon:phocidae
 - link: wikidata:Q203208
 - link: wikipedia:Ringed_seal
 

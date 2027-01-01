@@ -40,6 +40,7 @@ from . import (
     addresses,
     annotations,
     apparatus,
+    authorities,
     chapters,
     entities,
     figrefs,
@@ -374,6 +375,16 @@ def _title(entry: dict, lang: str) -> str:
     return chapters.title(chapters.shown(entry, lang))
 
 
+def _as_contents(heads: list, title: str) -> None:
+    """A chapter's heading that its page keeps only for the note on it (`tei generate` drops
+    the rest, which the Contents say): worded as every other chapter's is, its mark kept."""
+    if len(heads) == 1 and all(_name(k) == "ref" for k in heads[0]) \
+            and _letters(heads[0].text or "") == _letters(title):
+        heads[0].text = title
+        heads[0].set("resp", "#mz")
+        heads[0].set("type", SUPPLIED)
+
+
 def divide(items: list, toc: list[dict], level: int, lang: str = "en",
            opens: dict[str, dict] | None = None) -> tuple:
     """`(front, body)`: the stream under the divisions its milestones open.
@@ -456,6 +467,8 @@ def divide(items: list, toc: list[dict], level: int, lang: str = "en",
         stack.append((ident, here))
         for p in lines:
             _to_head(p)
+        if (by_id.get(ident) or {}).get("level") == 1:
+            _as_contents(lines, _title(by_id[ident], lang))
         if mark is not None:
             stack[keep][1].insert(0, mark)
     if not len(body):
@@ -936,7 +949,8 @@ def _record(rec: dict, store: dict, held: set[str], own: str, cite: page_names.C
         kind, _, rest = link.partition(":")
         if fmt := LINK_KINDS.get(kind, ("",))[0]:
             note = _make("note", type="see")
-            note.append(_make("ref", kind, target=fmt.format(rest).replace(" ", "_")))
+            note.append(_make("ref", "online" if kind == "url" else kind,
+                              target=fmt.format(rest).replace(" ", "_")))
             el.append(note)
     el.extend(shown(rec, rank))
     if tag == "place":
@@ -1386,7 +1400,7 @@ def _authority(e: dict, entry: str):
                  corresp=f"#{targets.entity_id(entry)}" if entry else "")
     for b in e["printed"]:
         bibl = _make("bibl", type=b["kind"], lang=b["lang"])
-        rest = _nfd(b["text"])
+        rest = _nfd(authorities.as_printed(e, b["text"]))
         for sic, corr in b.get("misprints", ()):          # in the order they stand
             before, found, rest = rest.partition(_nfd(sic))
             if not found:

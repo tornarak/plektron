@@ -419,7 +419,8 @@ What the join does (`harness/tei_book.py`):
   stood between the halves, a plate's leaf or a figure, stands there. Halves that do not
   meet are left as the pages have them and listed.
 - **The Contents nests the divisions**, and a heading is said once: the page's own lines,
-  else the run-in `<label>`, else the Contents' title at `type="supplied"`.
+  else the run-in `<label>`, else the Contents' title at `type="supplied"`. A chapter's that
+  its page keeps only for the footnote on it is worded as the Contents have it.
 - **Everything a reference can point at has an id, and the reference names it.** The page
   files keep only what the print says (`docs/edition.md`, "What is in the page is the
   scan; what is not is the resolution"); `harness/targets.py` resolves it, for the reading
@@ -431,9 +432,10 @@ What the join does (`harness/tei_book.py`):
   site, with what is owed for it, and the map drawn of it, each at its own rank.
 - **The printed lists stand on their own leaves**, set out of their stores: each illustration
   pointing at its picture and its page, each work of Authorities Quoted as the page prints
-  it and pointing at its entry, which has its title in full, and page 10's alphabet key, with
-  the edition's two IPA values beside each sign (`harness/ipa.py`, `#mz`). The leaves' own
-  marks stand in the lists, the Contents' too, each division opening on its first.
+  it, the rule for an author just named as `———`, and pointing at its entry, which has its
+  title in full, and page 10's alphabet key, with the edition's two IPA values beside each
+  sign (`harness/ipa.py`, `#mz`). The leaves' own marks stand in the lists, the Contents'
+  too, each division opening on its first.
 - **Each native word points at its lexicon entry** in `<back>` (`@corresp`): what the site's
   card says of it, each part at its own rank (`harness/word_cards.py`).
 - **The editor's notices and supplements stand in `<back>`**, each once and whole; the
@@ -462,6 +464,8 @@ What the EPUB does with it (`harness/epub/`); a site offers the file where the t
   native word, since the English was made from the correction.
 - **EPUBCheck is the gate.** A file it faults is not written, and none is where it is not
   installed: `$EPUBCHECK` names its jar, which needs Java, or `epubcheck` is on the path.
+- **The editor's essays have the book's curly quotation marks** (`xhtml.curl`), though their
+  files are keyed with straight ones.
 - **Nothing is lost in silence.** An element with no rule is refused by name, and so are a
   link that would not land and a picture that is not there.
 - **A file a chapter**, its footnotes at its end with a way back to each mark, its printed

@@ -112,6 +112,8 @@ def split(doc) -> list[Part]:
                     raise Unknown(f"<{name_of(stray[0])}> outside every annotation", stray[0])
                 if name_of(head) != "head":
                     raise Unknown(f"<{name_of(head)}> where the annotations' heading is", head)
+                for note in notes:
+                    curl(note)
                 parts += map(_part, notes)
             elif box.get("type") != "lexicon":        # `back.lexicon_parts` cuts that
                 raise Unknown(f"no rule for back matter of the type {box.get('type')}", box)
@@ -123,6 +125,46 @@ def split(doc) -> list[Part]:
     if twice := {n for n in names if names.count(n) > 1}:
         raise ValueError(f"two parts of the book would be {', '.join(sorted(twice))}")
     return parts
+
+
+#: What a quotation opens after, besides a space or nothing.
+_BEFORE_QUOTE = "([{—–/“‘"
+#: What stands inside a line; anything else begins one.
+_IN_LINE = {"hi", "ref", "rs", "name", "persName", "placeName", "title", "q", "emph", "foreign",
+            "seg", "term", "lb", "date", "num"}
+
+
+def curl(el) -> None:
+    """The editor's essays are keyed with straight quotation marks, and the book is printed
+    with curly ones: theirs are set as the book's. A word in another language is left as it
+    is, since an apostrophe may be a letter there."""
+    last = ""
+
+    def turned(text: str | None, ours: bool) -> str | None:
+        nonlocal last
+        out = []
+        for c in text or "":
+            if ours and c in "\"'":
+                opens = not last or last.isspace() or last in _BEFORE_QUOTE
+                c = ("“" if opens else "”") if c == '"' else ("‘" if opens else "’")
+            out.append(c)
+            last = c
+        return "".join(out) or text
+
+    def walk(e, ours: bool) -> None:
+        nonlocal last
+        if name_of(e) not in _IN_LINE:
+            last = ""
+        mine = ours and name_of(e) != "foreign" and (e.get(XML_LANG) or "en") == "en"
+        e.text = turned(e.text, mine)
+        for k in e:
+            if isinstance(k.tag, str):
+                walk(k, mine)
+                if name_of(k) not in _IN_LINE:
+                    last = ""
+            k.tail = turned(k.tail, mine)
+
+    walk(el, True)
 
 
 def file_name(ident: str) -> str:

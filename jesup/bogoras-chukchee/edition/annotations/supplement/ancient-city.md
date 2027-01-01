@@ -46,7 +46,7 @@ Fustel, on renewing the Roman household fire: "Especially must they avoid using
 flint and steel for this purpose. The only processes allowed were to concentrate
 the solar rays into a focus, or to rub together rapidly two pieces of wood of a
 given sort" (Book I, ch. 3). Fustel also writes that "an extinguished hearth, an
-extinguished family, were synonymous expressions". Among the Reindeer Chukchee,
+extinguished family, were synonymous expressions". Among the Reindeer Chukchi,
 "if a house is left without a male heir, nobody will touch it, and it is left to
 rot on the spot where it stands" (2-086).
 
@@ -126,7 +126,7 @@ ch. 3). Here the hearth's name is applied to the grave itself.
 - **No soil.** Fustel derives private property from a hearth fixed to the ground
   and a tomb that cannot be moved: "The tent covers the Arab, the wagon the
   Tartar; but a family that has a domestic hearth has need of a permanent
-  dwelling" (Book II, ch. 6). The Reindeer Chukchee live in tents and keep the
+  dwelling" (Book II, ch. 6). The Reindeer Chukchi live in tents and keep the
   hearth-law in full, and graves are visited only "as often as time and
   occasion permit" (2-265). The property that follows the rites is the herd and
   its brands.
@@ -147,7 +147,7 @@ ch. 3). Here the hearth's name is applied to the grave itself.
   harpoons and lances before the people "run away in a most hurried manner"
   (2-268).
 
-### Two Chukchee peoples, one cult
+### Two Chukchi peoples, one cult
 
 Bogoras files the hearth under "Family Charms of the Reindeer Chukchee" and says
 the charms of the [[people:maritime-chukchi]] differ "largely due to differences
@@ -171,7 +171,7 @@ fixed field.
 He does not cite Fustel, and the silence is telling. In a note on 2-006 he takes
 up the theory that ancestor-worship is the source of religion, in Herbert
 Spencer's version. Fustel's book is that theory's best-known statement for the
-classical world. Elsewhere he readily compares the Chukchee with antiquity: the
+classical world. Elsewhere he readily compares the Chukchi with antiquity: the
 [{ke'let}](#lang-ckt) with "nymphs, dryads, and other genii of the Greeks and Romans" (2-016),
 the Furies (2-197), and the names compounded with "Dawn" and "Light" with "the
 ancient names of Aryan peoples" (2-245). His theoretical company is Tylor (2-003)

@@ -243,6 +243,13 @@ def sigla(works: list[dict], name: str | None = None) -> list[dict]:
     return out
 
 
+def as_printed(work: dict, text: str) -> str:
+    """One of `printed`'s texts with the rule the list sets for an author it has just named.
+    The store says that the rule was there and leaves it out of the words."""
+    rule = "——— " if work.get("author_printed") == "rule" else ""
+    return re.sub(r"^(\[?)", rf"\g<1>{rule}", text)
+
+
 def record(works: list[dict], key: str) -> dict:
     """One work in full, `printed` blocks included — `printed` is the record and
     the parsed fields lose to it on disagreement."""

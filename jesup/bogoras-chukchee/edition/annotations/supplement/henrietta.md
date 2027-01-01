@@ -33,8 +33,8 @@ one day: Russia's Old Style calendar then ran twelve days behind. A commission
 aboard condemned her under the order forbidding trade on the Russian Pacific
 coast without the governor-general's licence. Five of her crew reached Nagasaki
 from Vladivostok that October. On paper she belonged to James Sennett of San
-Francisco, with Benjamin Dexter as master ([[frus-dexter]]). Of these records,
-only Bogoras says what {Kuva'r} paid for her: two whales' baleen, walrus tusks,
+Francisco, with Benjamin Dexter as master ([[frus-dexter]]). Only
+Bogoras says what {Kuva'r} paid for her: two whales' baleen, walrus tusks,
 white-fox and polar-bear skins.
 
 ### The *Kreiserok*

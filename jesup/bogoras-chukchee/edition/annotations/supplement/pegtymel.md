@@ -20,8 +20,8 @@
 Bogoras describes the shamanic séance in the inner room at length and could film
 none of it. [[film]] — Andrei Golovnev's 32-minute documentary on
 [[people:reindeer-chukchi]] herders of the Pegtymel River — includes a séance,
-and is perhaps the only good footage of one there is. The séance alone is
-[[seance]].
+and is perhaps the only good footage of one there is. The séance
+can be seen by itself in the clip [[seance]].
 
 ## full
 

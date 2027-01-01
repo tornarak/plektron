@@ -20,11 +20,11 @@
 ## summary
 
 [[person:bogoras]] calls this book "chiefly the results of my own observations"
-(1-021). The fieldwork of 1900–01 was a party's. His wife, Sofia Bogoras,
+(1-021). The fieldwork of 1900–01 was the work of a party. His wife, Sofia Bogoras,
 collected and packed much of what reached New York, and made the recordings of
 Russian folklore at Markovo that long went under his name
 ([[shentalinskaia-2012]]). The book does not name her. [[person:axelrod]] took
-most of the body measurements and at least 300 of the photographs
+at least 300 of the photographs and probably much of the body measurements
 ([[krupnik-2018]]); the book thanks him for photographs, in one line. Igor
 Krupnik calls them the "invisible partners" of the work.
 

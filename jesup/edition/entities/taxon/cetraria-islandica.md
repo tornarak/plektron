@@ -1,4 +1,4 @@
-# taxon:cetraria-islandica — Cetraria Islandica
+# taxon:cetraria-islandica — Cetraria islandica
 
 - by: unrecorded
 - review: ed

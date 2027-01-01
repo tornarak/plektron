@@ -25,6 +25,7 @@ from pathlib import Path
 from . import folios
 from . import twice as T
 from .atomic import write_atomic
+from .authorities import as_printed
 from .langs import is_known
 from .layout import px, repo_root, workspace_root
 from .paths import review_dir, scan_for
@@ -389,9 +390,7 @@ def _stored(name: str, root: Path) -> list[dict]:
                 for e in (*(d.get("figures") or ()), *(d.get("plates") or ()))]
     if name == "works":
         def said(e, kind):
-            # The store says of a rule that it was there, and leaves it out of the words.
-            rule = "——— " if e.get("author_printed") == "rule" else ""
-            return " ".join(re.sub(r"^(\[?)", rf"\1{rule}", p["text"]) for p in e["printed"]
+            return " ".join(as_printed(e, p["text"]) for p in e["printed"]
                             if p["kind"] == kind) or None
         return [{"ref": e.get("ref"), "text": said(e, "entry"),
                  "translation": said(e, "translation"), "lang": e.get("lang"), "author": e.get("author"), "title": e.get("title"),

@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+- image: none
 - link: wikidata:Q47805
 - link: wikipedia:Cossacks
 

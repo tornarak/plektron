@@ -15,7 +15,7 @@
 
 The section Bogoras heads "Sexual Perversion and Transformed Shamans" describes
 people whom the spirits commanded to take up the dress, work, speech and
-marriages of the other sex. The Chukchee called a man so changed "soft man"
+marriages of the other sex. The Chukchi called a man so changed "soft man"
 ([{yi_rka'e_1-la'ul}](#lang-ckt)) or "similar to a woman" ([{n~e'uc^hic^a:}](#lang-ckt)),
 and a woman so changed "similar to a man" ([{qa'c^i_ki_c^he+c^a}](#lang-ckt)) (2-177). [[person:bogoras]]'s English for
 them is the vocabulary of the medicine of his day. "Perversion" and "vice" are
@@ -23,7 +23,7 @@ the pair Krafft-Ebing used to divide a disease from a sin
 ([[krafft-ebing-1893]]), and Bogoras uses both. What he actually observed
 often contradicts that frame. This notice sets the two apart, follows the
 material into Czaplicka's "third class" of 1914 ([[czaplicka-1914]]), and says
-why the edition uses the Chukchee words.
+why the edition uses the Chukchi words.
 
 ## full
 
@@ -66,7 +66,7 @@ The observations do not fit the frame, and Bogoras records them anyway.
 - **It has degrees.** There is the woman's way of braiding the hair, then
   woman's dress, then the work and the manners: the transformed man "takes to
   the needle and the skin-scraper", and "even his pronunciation changes from the
-  male to the female mode" (2-178, 2-179). Chukchee women spoke by "the rules of
+  male to the female mode" (2-178, 2-179). Chukchi women spoke by "the rules of
   female pronunciation" (3-004), so the change was marked in the language
   itself.
 - **Dress and desire are separate.** {Ki_'mi_qa:i} wore woman's dress at a spirit's
@@ -86,7 +86,7 @@ The observations do not fit the frame, and Bogoras records them anyway.
   comes home with their herds (2-180).
 - **Women change too.** A widow with three children was told by the spirits to
   become a man. She cut her hair, took up the spear and the rifle, and married a
-  young girl. Through the Chukchee institution of mutual marriage, two sons were
+  young girl. Through the Chukchi institution of mutual marriage, two sons were
   born to the household, and "they were considered her own lawful children"
   (2-185).
 
@@ -154,9 +154,9 @@ For the comparable roles in North America, anthropologists long used the word
 offensive. In 1990, at an intertribal gathering near Winnipeg, Indigenous North
 Americans coined *two-spirit* to replace it ([[two-spirit]]). That word was made
 for North American communities. Its coiners did not mean it to replace the
-names peoples have in their own languages, and it is not a Chukchee word.
+names peoples have in their own languages, and it is not a Chukchi word.
 
-The Chukchee had their own, and Bogoras wrote them down:
+The Chukchi had their own, and Bogoras wrote them down:
 [{yi_rka'e_1-la'ul}](#lang-ckt), "soft man"; [{yi_rka'e_1-la'ul-va'i_rg.i_n}](#lang-ckt),
 "soft man being", for the transformation itself; [{n~e'uc^hic^a:}](#lang-ckt),
 "similar to a woman"; and [{qa'c^i_ki_c^he+c^a}](#lang-ckt), "similar to a man"

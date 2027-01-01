@@ -22,6 +22,6 @@ herders speak of the reindeer-mother who protects the camp.
 
 ## full
 
-[[tundra]] is the longer witness and the one a reader without Russian can
+[[tundra]] is the longer film and the one a reader without Russian can
 follow, since it carries English subtitles over Russian and Chukchi speech.
 [[reindeer-people]] runs under half an hour.

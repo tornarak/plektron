@@ -69,7 +69,7 @@ Bogoras transcribes songs and describes drumming. He had a way to record them
 graphophone), but the book can give a reader only the words. Nor was he the only
 one recording. His host at Indian Point in 1901, [[person:kuvar]], "has
 everything," his field notes say, "even a phonograph, which his daughter uses to
-record Aiwan, Chukchi, and other songs" (as [[yupik-transitions]] quotes them). The book gives "The
+record Aiwan, Chukchi, and other songs" (quoted in [[yupik-transitions]]). The book gives "The
 Song of the Fox" (1-350), a dialogue between the fox and the bear sung in two voices —
 "the fox speaks in a thin treble voice; the bear" in another — and 2-166 reports
 that in imitative song "the walrus and the bear roar, the reindeer snorts". A
@@ -79,7 +79,7 @@ Two published collections can. [[melodiya-1974]] is field recording from both
 peoples of the book's own coast. [[kolyma]] is Henri Lecomte's **Sibérie 3**,
 made in November 1992 in four [[river:kolyma]] villages, and its middle stretch is the
 closest thing on record to what 2-166 describes: [[t27]] and [[t28]] are grebe,
-crane and barnacle goose, [[t29]] a partridge, [[t30]] a gull. The long text
+crane and barnacle goose, and after them come [[t29]] and [[t30]]. The long text
 below is the record's apparatus, singer by singer.
 
 ## full
@@ -119,16 +119,16 @@ from shamanic ceremony.
 ### {=Čukč}
 
 **Anna Alexandrovna Kaulgina** (*Kerginan*, "light"), born August 1943 in the
-tundra, reindeer breeder. Kolymskoe, 11 November 1992. — [[t01]], [[t02]] (a
-wordless song), [[t03]]. The first is a song by {=Dečkov}, who was recorded the next
+tundra, reindeer breeder. Kolymskoe, 11 November 1992. — [[t01]], [[t02]],
+[[t03]]. The first is a song by {=Dečkov}, who was recorded the next
 day.
 
 **Nikolaï {=Andreevič} {=Dečkov}** (*Peneteun*), born late summer 1929 in the {=Khalerča}
 tundra, reindeer breeder. Kolymskoe, 12 November 1992. — [[t04]], [[t05]],
 [[t06]]. In the last he knows Chukchi from far off by their walk: "They are pigeon
-toed." The book has older remarks of the kind. The Lamut describe Chukchee women
+toed." The book has older remarks of the kind. The Lamut describe Chukchi women
 "as walking with legs spread apart", and are answered in kind (1-314); and a
-Chukchee war party, in a legend of the local Russians, is given away by the
+Chukchi war party, in a legend of the local Russians, is given away by the
 square-shaped insoles it had thrown into the river, since the neighboring tribes
 wear their boots pointed (1-307).
 
@@ -184,7 +184,7 @@ where she uses the Chukchi *{pic^} eynen* technique; then **the animal sequence*
 
 ### Jukaghir
 
-Songs of the **Oduls**, the Yukaghir of the High Kolyma, gathered in the village
+Songs of the **Oduls**, the Yukaghir of the Upper Kolyma, gathered in the village
 of {=Andrjuškino} — a people once of twelve tribes, and 400 souls at the 1979
 census. The booklet describes the voice as natural and close to the Even manner.
 
@@ -213,7 +213,7 @@ Nugundannoe, seamstress. Nelemnoe, 19 November 1992. — [[t43]].
 
 ### What it is worth to this book
 
-The animal imitations are the direct match. 2-166 says the walrus and the bear
+The animal imitations are the direct match. On 2-166 the walrus and the bear
 roar and the reindeer snorts; Bogoras describes imitative singing repeatedly. The
 one recording the book describes is of something close to it: the "separate
 voices" of Scratching-Woman's spirits, one of them a wild-reindeer fawn that
@@ -221,7 +221,7 @@ announced itself "by characteristic short snorts" (2-164). The book prints a
 description of that record, not the sound. [[t27]] to [[t31]] are that genre,
 from the same tundra, ninety years later.
 
-The drum is the second. 1-350 has the two-voice fox-and-bear dialogue, and the
+The drum is the second. The two-voice fox-and-bear dialogue is on 1-350, and the
 chapter on games and songs describes drumming throughout; [[t11]] is a wordless
 song over the *jarakh*, and Kemlil's three-part improvisation is said outright to
 recreate the atmosphere of the shamanic *kamlanye* that part 2 is largely about.

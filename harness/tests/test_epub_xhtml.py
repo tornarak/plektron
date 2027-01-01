@@ -118,6 +118,17 @@ def test_a_scan_an_essay_names_is_shown_by_its_printed_page():
         "ch-i.xhtml#leaf-1-044", "ch-i.xhtml#leaf-1-045", "ch-i.xhtml#leaf-1-044"]
 
 
+def test_an_essays_quotation_marks_are_set_as_the_books():
+    said = ('<p>"Each family\'s <hi>"fire"</hi>", ("so") of \'soul\' or \'spirit,\' and '
+            '<foreign xml:lang="ckt">e\'un</foreign>" x</p><p>"Two"</p>')
+    essay = ('<div type="annotations" xml:id="annotations"><head>Notices</head>'
+             f'<div type="notice" xml:id="notice.a"><head>A</head>{said}</div></div>')
+    pages = _pages(_doc(_chapter('<p>"x"</p>'), annotations=essay))
+    assert [_said(p) for p in _all(pages["notice.a.xhtml"], "//h:p")] == [
+        "“Each family’s “fire””, (“so”) of ‘soul’ or ‘spirit,’ and e'un” x", "“Two”"]
+    assert '"x"' in _said(pages["ch-i.xhtml"])
+
+
 @pytest.mark.parametrize("extra", ['<div type="glossary" xml:id="g"><p>x</p></div>',
                                    '<div type="annotations"><p>loose</p></div>'])
 def test_back_matter_nothing_here_sets_is_refused(extra):

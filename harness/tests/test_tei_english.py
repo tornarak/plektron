@@ -192,6 +192,23 @@ def test_the_editors_note_goes_with_its_words_and_a_draft_does_not(russian):
         assert len(kept.xpath("//t:note[@type='editorial']", namespaces=NS)) == 2
 
 
+@pytest.mark.parametrize("xml, at, under", [
+    ("<p>as follows: —</p>TABLE", "t:p", True),
+    ("<p>It is so.</p>TABLE", "t:p", False),
+    ("TABLE", "t:table/t:row/t:cell", True)])
+def test_a_note_does_not_part_a_table_from_its_words_or_crowd_a_cell(xml, at, under):
+    table = "<table><row><cell>x</cell><cell>y</cell></row></table>"
+    body = etree.fromstring(f'<body xmlns="{TEI_NS}">{xml.replace("TABLE", table)}</body>')
+    said = tei_english.English.__new__(tei_english.English)
+    said.of, said.words, said.kept = {}, [], False
+    said.on = {body.find(at, NS): [said._note("editorial", "", "one"),
+                                   said._note("editorial", "", "two")]}
+    said.fill(lambda words: [tei_english._make("p", words)])
+    said.lay(body, [], "en")
+    notes = body.find("t:table", NS).xpath("following-sibling::t:note", namespaces=NS)
+    assert [n.text for n in notes] == ["one", "two"] * under
+
+
 def test_a_heading_takes_the_contents_english(russian):
     (russian / "edition" / "toc.json").write_text(json.dumps([
         {"id": "s1", "level": 1, "number": "1", "title": "Сказка", "title_en": "A Tale",
