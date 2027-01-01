@@ -130,14 +130,21 @@
    "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9"
   },
   "25": {
-   "text": "qäkin mɪmɪˊg̣lɪñɪn.” — “E tam, mɪˊg̣-",
-   "native": "qäkin mɪmɪˊg̣lɪñɪn E tam mɪˊg̣-",
-   "resolved": "ä = a+U+0308 | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303"
+   "text": "qäkin mɪmɪˊg̣lɪñɪn.” — “E tam, mɪˊg-",
+   "native": "qäkin mɪmɪˊg̣lɪñɪn E tam mɪˊg-",
+   "resolved": "ä = a+U+0308 | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323",
+   "as_printed": {
+    "mɪˊg-": "the dot under the g as the scan has it; the editor looked, 2027-01-01",
+    "mɪˊgtɪäᵋn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "26": {
-   "text": "tɪäᵋn.” ᴇnřaˊq g̣ɪtokalêˊqai reˊnnin.",
-   "native": "tɪäᵋn ᴇnřaˊq g̣ɪtokalêˊqai reˊnnin",
-   "resolved": "ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302"
+   "text": "tɪäᵋn.” ᴇnřaˊq gɪtokalêˊqai reˊnnin.",
+   "native": "tɪäᵋn ᴇnřaˊq gɪtokalêˊqai reˊnnin",
+   "resolved": "ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ê = e+U+0302",
+   "as_printed": {
+    "gɪtokalêˊqai": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "27": {
    "text": "“Eˊʟe muˊri ᴇn˙ñiˊn˙-vaˊla aqamɪˊtva- 10",
@@ -161,7 +168,10 @@
   "29": {
    "text": "nuˊäᵋn.” — “E tam elveˊlin mɪnaˊg̣-",
    "native": "nuˊäᵋn E tam elveˊlin mɪnaˊg̣-",
-   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ɪ = U+026A | g̣ = g+U+0323"
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ɪ = U+026A | g̣ = g+U+0323",
+   "as_printed": {
+    "mɪnaˊg̣tatyaᵋn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "30": {
    "text": "tatyaᵋn.”",
@@ -266,7 +276,10 @@
   "55": {
    "text": "“E, niˊrkeñut qäteiˊkɪg̣ɪn. Keˊli-yeˊg̣ɪt 20",
    "native": "E niˊrkeñut qäteiˊkɪg̣ɪn Keˊli-yeˊg̣ɪt",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323"
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323",
+   "as_printed": {
+    "niˊrkeñut": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "56": {
    "text": "qäteiˊkɪg̣ɪnet. ᴇn˙qaˊm mêˊñko reˊ-",

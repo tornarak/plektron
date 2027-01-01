@@ -1,211 +1,223 @@
 {
-  "contamination": {
-    "blind": true
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 43"
   },
-  "by": "model:claude-sonnet-5-6",
-  "lines": {
-    "0": {
-      "text": "BOGORAS, CHUKCHEE TEXTS. 43"
-    },
-    "1": {
-      "text": "who was on an island. “Here, come hither!” — “I will.” He came. While"
-    },
-    "2": {
-      "text": "he was travelling, he had caught a small seal."
-    },
-    "3": {
-      "text": "“Oh, let us play, let us have some fun!” — “Yes!” Oh, then the little"
-    },
-    "4": {
-      "text": "man hid in a boot. The other one was searching for him. He was no-"
-    },
-    "5": {
-      "text": "where. Then he fell out (of the boot). “Oh, here I am! Now it is your turn.”"
-    },
-    "6": {
-      "text": "The other one became a house. “Where is he, the source of trouble?” —"
-    },
-    "7": {
-      "text": "“Oh, here I am!” He found him."
-    },
-    "8": {
-      "text": "“Now let us eat some liver!” — “Oh, all right! but I will go and bring"
-    },
-    "9": {
-      "text": "my knife from the boat.” He brought the knife, and at the same time he"
-    },
-    "10": {
-      "text": "put into his bosom the little seal lately killed by him. He put it into his"
-    },
-    "11": {
-      "text": "bosom, together with some blood. “Oh, I will be first!” He pretended to"
-    },
-    "12": {
-      "text": "rip open his abdomen with the knife and to eat (his own) liver. He cut the"
-    },
-    "13": {
-      "text": "seal’s liver and ate it. “Now it is your turn.” All at once the other one"
-    },
-    "14": {
-      "text": "ripped open his abdomen, and so died, perished, killed himself."
-    },
-    "15": {
-      "text": "The man set off, and saw another jaw-bone house. There an old keˊlᴇ-",
-      "native": "keˊlᴇ",
-      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
-    },
-    "16": {
-      "text": "tɪlaˊnvuk iliˊrig̣ nɪtvaˊqên, qlaˊul luᵋˊnin. “G̣oq, ñaˊnko, woˊtko qatāˊêᵋ!” — 1",
-      "native": "tɪlaˊnvuk iliˊrig̣ nɪtvaˊqên qlaˊul luᵋˊnin G̣oq ñaˊnko woˊtko qatāˊêᵋ",
-      "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B | G̣ = G+U+0323 | ñ = n+U+0303 | ā = a+U+0304",
-      "as_printed": {
-        "nɪtvaˊqên": "stress stroke after the a, none after the ɪ"
-      },
-      "second": {
-        "28": {
-          "read": "nɪtvaˊqên,",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
-    "17": {
-      "text": "on his trav- on the he was, a man he saw him. “Oh, here, hither move on!” —"
-    },
-    "18": {
-      "text": "elling island"
-    },
-    "19": {
-      "text": "“Egeiˊ!” Eˊnmen qätɪˊ. Eˊnmen ŭm tɪlaˊnvu g̣amêmᴇlɵˊlên.",
-      "native": "Egeiˊ Eˊnmen qätɪˊ Eˊnmen ŭm tɪlaˊnvu g̣amêmᴇlɵˊlên",
-      "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302 | ᴇ = U+1D07 | ɵ = U+0275"
-    },
-    "20": {
-      "text": "“I will!” Then he went. Then on his he caught a seal."
-    },
-    "21": {
-      "text": "travelling"
-    },
-    "22": {
-      "text": "“G̣uq, aˊmᴇn ŭm mɪnuučveˊnmŭk, mɪnačɪčêˊnmŭk!” — “Egeiˊ!” G̣uq,",
-      "native": "G̣uq aˊmᴇn ŭm mɪnuučveˊnmŭk mɪnačɪčêˊnmŭk Egeiˊ G̣uq",
-      "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ɪ = U+026A | č = c+U+030C | ê = e+U+0302 | g̣ = g+U+0323"
-    },
-    "23": {
-      "text": "“Oh, now then let us play, let us have fun!” — “Yes!” Oh,"
-    },
-    "24": {
-      "text": "aˊmᴇn ŭm qlaˊulqai aˊtčɪêᵋ, pleˊkɪčɪku aˊtčɪêᵋ; eˊnmen ŭm ênaˊrêʟ̣aᵋn, miˊñkri",
-      "native": "aˊmᴇn ŭm qlaˊulqai aˊtčɪêᵋ pleˊkɪčɪku aˊtčɪêᵋ eˊnmen ŭm ênaˊrêʟ̣aᵋn miˊñkri",
-      "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | č = c+U+030C | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ñ = n+U+0303"
-    },
-    "25": {
-      "text": "then the man small hid, in a boot he hid; then the searching where"
-    },
-    "26": {
-      "text": "one,"
-    },
-    "27": {
-      "text": "uiˊñä, qän˙veˊr eˊnmen ereˊtyiᵋ. “G̣o, wotqanaiˊ-g̣ŭm. G̣uq, g̣ɪnřaˊq.” Yaraˊnɵ 5",
-      "native": "uiˊñä qän˙veˊr eˊnmen ereˊtyiᵋ G̣o wotqanaiˊ-g̣ŭm G̣uq g̣ɪnřaˊq Yaraˊnɵ",
-      "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ˙ = U+02D9 | ᵋ = U+1D4B | G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306 | ɪ = U+026A | ř = r+U+030C | ɵ = U+0275"
-    },
+  "1": {
+   "text": "who was on an island. “Here, come hither!” — “I will.” He came. While"
+  },
+  "2": {
+   "text": "he was travelling, he had caught a small seal."
+  },
+  "3": {
+   "text": "“Oh, let us play, let us have some fun!” — “Yes!” Oh, then the little"
+  },
+  "4": {
+   "text": "man hid in a boot. The other one was searching for him. He was no-"
+  },
+  "5": {
+   "text": "where. Then he fell out (of the boot). “Oh, here I am! Now it is your turn.”"
+  },
+  "6": {
+   "text": "The other one became a house. “Where is he, the source of trouble?” —"
+  },
+  "7": {
+   "text": "“Oh, here I am!” He found him."
+  },
+  "8": {
+   "text": "“Now let us eat some liver!” — “Oh, all right! but I will go and bring"
+  },
+  "9": {
+   "text": "my knife from the boat.” He brought the knife, and at the same time he"
+  },
+  "10": {
+   "text": "put into his bosom the little seal lately killed by him. He put it into his"
+  },
+  "11": {
+   "text": "bosom, together with some blood. “Oh, I will be first!” He pretended to"
+  },
+  "12": {
+   "text": "rip open his abdomen with the knife and to eat (his own) liver. He cut the"
+  },
+  "13": {
+   "text": "seal’s liver and ate it. “Now it is your turn.” All at once the other one"
+  },
+  "14": {
+   "text": "ripped open his abdomen, and so died, perished, killed himself."
+  },
+  "15": {
+   "text": "The man set off, and saw another jaw-bone house. There an old keˊlᴇ-",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "16": {
+   "text": "tɪlaˊnvuk iliˊrig̣ nɪtvaˊqên, qlaˊul luᵋˊnin. “G̣oq, ñaˊnko, woˊtko qatāˊêᵋ!” — 1",
+   "native": "tɪlaˊnvuk iliˊrig̣ nɪtvaˊqên qlaˊul luᵋˊnin G̣oq ñaˊnko woˊtko qatāˊêᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B | G̣ = G+U+0323 | ñ = n+U+0303 | ā = a+U+0304",
+   "as_printed": {
+    "nɪtvaˊqên": "stress stroke after the a, none after the ɪ",
+    "woˊtko": "the scan, looked at again, prints it so, letter for letter"
+   },
+   "second": {
     "28": {
-      "text": "no (thing), after that he fell (out). “Oh, this am I. Oh, thou now.” To a house"
-    },
-    "29": {
-      "text": "liˊen˙ neˊlyiᵋ. “Emiʟonaiˊñɪn, añaˊčɪrg̣ɪn?” — “G̣o, wotqanaiˊ-g̣ŭm.” Luᵋˊnin.",
-      "native": "liˊen˙ neˊlyiᵋ Emiʟonaiˊñɪn añaˊčɪrg̣ɪn G̣o wotqanaiˊ-g̣ŭm Luᵋˊnin",
-      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ᵋ = U+1D4B | ʟ = U+029F | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ŭ = u+U+0306"
-    },
-    "30": {
-      "text": "only he became. “Where is he, source of — “Oh, this am I.” He found"
-    },
-    "31": {
-      "text": "trouble?” him."
-    },
-    "32": {
-      "text": "“ᴇnřaˊq mɪnpoˊntočêta.” — “G̣uq, aˊmᴇn ŭm vaˊlᴇ mɪˊg̣tɪäᵋn aᵋˊttwukin.”",
-      "native": "ᴇnřaˊq mɪnpoˊntočêta G̣uq aˊmᴇn ŭm vaˊlᴇ mɪˊg̣tɪäᵋn aᵋˊttwukin",
-      "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ê = e+U+0302 | G̣ = G+U+0323 | ŭ = u+U+0306 | g̣ = g+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B"
-    },
-    "33": {
-      "text": "“Now let us eat some liver.” — “Oh, but a knife I will fetch the one from the"
-    },
-    "34": {
-      "text": "boat.”"
-    },
-    "35": {
-      "text": "Vaˊlᴇ yɪˊnnin; meˊmᴇlqai g̣ɪˊnmilkin ᴇniˊn tɪmyoˊ yarroˊnên, g̣amɵˊʟɪma yarroˊnên.",
-      "native": "Vaˊlᴇ yɪˊnnin meˊmᴇlqai g̣ɪˊnmilkin ᴇniˊn tɪmyoˊ yarroˊnên g̣amɵˊʟɪma yarroˊnên",
-      "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ɵ = U+0275 | ʟ = U+029F",
-      "doubt": {
-        "g̣amɵˊʟɪma": "g̣a˙mɵˊʟɪma: a round dot at the top of the x-height between a and m; keyed as a speck, it sits higher than the raised dot elsewhere on the page"
-      },
-      "as_printed": {
-        "yɪˊnnin": "two n after the stress stroke, no l"
-      },
-      "second": {
-        "12": {
-          "read": "yɪˊnnin;",
-          "by": "model:claude-sonnet-5-6"
-        },
-        "81": {
-          "read": "g̣a˙mɵˊʟɪma",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
-    "36": {
-      "text": "The he fetched; seal small lately his killed he put into his with blood to- he put it into"
-    },
-    "37": {
-      "text": "knife bosom, gether his bosom."
-    },
-    "38": {
-      "text": "“G̣o, g̣ŭm ŭm yaˊnɵt.” Valaˊta naˊnqan rɪraˊnnên, nɪpoˊntoqên, meˊmᴇl-poˊn-",
-      "native": "G̣o g̣ŭm ŭm yaˊnɵt Valaˊta naˊnqan rɪraˊnnên nɪpoˊntoqên meˊmᴇl-poˊn-",
-      "resolved": "G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ɵ = U+0275 | ɪ = U+026A | ê = e+U+0302 | ᴇ = U+1D07"
-    },
-    "39": {
-      "text": "“Oh, I first.” With the the belly he ripped, he ate liver, seal-liver"
-    },
-    "40": {
-      "text": "knife"
-    },
-    "41": {
-      "text": "taqag̣tê nineˊčviqin, nineˊnuqin. G̣oq, eˊnmen plɪˊtkuiᵋ. “G̣ɪnřaˊq.” Čiq-etuwäˊk 10",
-      "native": "taqag̣tê nineˊčviqin nineˊnuqin G̣oq eˊnmen plɪˊtkuiᵋ G̣ɪnřaˊq Čiq-etuwäˊk",
-      "resolved": "g̣ = g+U+0323 | ê = e+U+0302 | ˊ = U+02CA | č = c+U+030C | G̣ = G+U+0323 | ɪ = U+026A | ᵋ = U+1D4B | ř = r+U+030C | Č = C+U+030C | ä = a+U+0308"
-    },
-    "42": {
-      "text": "small he cut, he consumed. Oh, then he finished. “Thou now.” All at once"
-    },
-    "43": {
-      "text": "naˊnqan rɪraˊnnên. O, viᵋˊiᵋ, vêᵋčhaˊtyêᵋ, uwiˊk tɪmnêˊn.",
-      "native": "naˊnqan rɪraˊnnên O viᵋˊiᵋ vêᵋčhaˊtyêᵋ uwiˊk tɪmnêˊn",
-      "resolved": "ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | č = c+U+030C"
-    },
-    "44": {
-      "text": "the belly ripped. Oh, he died, he perished, (his own) he murdered."
-    },
-    "45": {
-      "text": "body"
-    },
-    "46": {
-      "text": "ᴇˊlqɪiᵋ, ᴇnřaˊq walqaraiˊñɪn luᵋˊnin. Eˊnmen ᴇˊn˙kɪ kalanpɪñawɪˊyñɪn nɪlautɪ-",
-      "native": "ᴇˊlqɪiᵋ ᴇnřaˊq walqaraiˊñɪn luᵋˊnin Eˊnmen ᴇˊn˙kɪ kalanpɪñawɪˊyñɪn nɪlautɪ-",
-      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ř = r+U+030C | ñ = n+U+0303 | ˙ = U+02D9"
-    },
-    "47": {
-      "text": "He set this time jaw-bone house he saw. Then there keˊlᴇ old woman big was",
-      "native": "keˊlᴇ",
-      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
-    },
-    "48": {
-      "text": "off, big cooking"
-    },
-    "49": {
-      "text": "6—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+     "read": "nɪtvaˊqên,",
+     "by": "model:claude-sonnet-5-6"
     }
+   }
+  },
+  "17": {
+   "text": "on his trav- on the he was, a man he saw him. “Oh, here, hither move on!” —"
+  },
+  "18": {
+   "text": "elling island"
+  },
+  "19": {
+   "text": "“Eg̣eiˊ!” Eˊnmen qätɪˊ. Eˊnmen ŭm tɪlaˊnvu g̣amêmᴇlɵˊlên.",
+   "native": "Eg̣eiˊ Eˊnmen qätɪˊ Eˊnmen ŭm tɪlaˊnvu g̣amêmᴇlɵˊlên",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302 | ᴇ = U+1D07 | ɵ = U+0275 | g̣ = g+U+0323",
+   "as_printed": {
+    "Eg̣eiˊ": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
+  },
+  "20": {
+   "text": "“I will!” Then he went. Then on his he caught a seal."
+  },
+  "21": {
+   "text": "travelling"
+  },
+  "22": {
+   "text": "“G̣uq, aˊmᴇn ŭm mɪnuučveˊnmŭk, mɪnačɪčêˊnmŭk!” — “Eg̣eiˊ!” G̣uq,",
+   "native": "G̣uq aˊmᴇn ŭm mɪnuučveˊnmŭk mɪnačɪčêˊnmŭk Eg̣eiˊ G̣uq",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ɪ = U+026A | č = c+U+030C | ê = e+U+0302 | g̣ = g+U+0323",
+   "as_printed": {
+    "Eg̣eiˊ": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
+  },
+  "23": {
+   "text": "“Oh, now then let us play, let us have fun!” — “Yes!” Oh,"
+  },
+  "24": {
+   "text": "aˊmᴇn ŭm qlaˊulqai aˊtčɪêᵋ, pleˊkɪčɪku aˊtčɪêᵋ; eˊnmen ŭm ênaˊrêʟ̣aᵋn, miˊñkri",
+   "native": "aˊmᴇn ŭm qlaˊulqai aˊtčɪêᵋ pleˊkɪčɪku aˊtčɪêᵋ eˊnmen ŭm ênaˊrêʟ̣aᵋn miˊñkri",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | č = c+U+030C | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ñ = n+U+0303"
+  },
+  "25": {
+   "text": "then the man small hid, in a boot he hid; then the searching where"
+  },
+  "26": {
+   "text": "one,"
+  },
+  "27": {
+   "text": "uiˊñä, qän˙veˊr eˊnmen ereˊtyiᵋ. “G̣o, wotqanaiˊ-g̣ŭm. G̣uq, g̣ɪnřaˊq.” Yaraˊnɵ 5",
+   "native": "uiˊñä qän˙veˊr eˊnmen ereˊtyiᵋ G̣o wotqanaiˊ-g̣ŭm G̣uq g̣ɪnřaˊq Yaraˊnɵ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ˙ = U+02D9 | ᵋ = U+1D4B | G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306 | ɪ = U+026A | ř = r+U+030C | ɵ = U+0275"
+  },
+  "28": {
+   "text": "no (thing), after that he fell (out). “Oh, this am I. Oh, thou now.” To a house"
+  },
+  "29": {
+   "text": "liˊen˙ neˊlyiᵋ. “Emiʟonaiˊñɪn, añaˊčɪrg̣ɪn?” — “G̣o, wotqanaiˊ-g̣ŭm.” Luᵋˊnin.",
+   "native": "liˊen˙ neˊlyiᵋ Emiʟonaiˊñɪn añaˊčɪrg̣ɪn G̣o wotqanaiˊ-g̣ŭm Luᵋˊnin",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ᵋ = U+1D4B | ʟ = U+029F | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ŭ = u+U+0306"
+  },
+  "30": {
+   "text": "only he became. “Where is he, source of — “Oh, this am I.” He found"
+  },
+  "31": {
+   "text": "trouble?” him."
+  },
+  "32": {
+   "text": "“ᴇnřaˊq mɪnpoˊntočêta.” — “G̣uq, aˊmᴇn ŭm vaˊlᴇ mɪˊg̣tɪäᵋn aᵋˊttwukin.”",
+   "native": "ᴇnřaˊq mɪnpoˊntočêta G̣uq aˊmᴇn ŭm vaˊlᴇ mɪˊg̣tɪäᵋn aᵋˊttwukin",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ê = e+U+0302 | G̣ = G+U+0323 | ŭ = u+U+0306 | g̣ = g+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "33": {
+   "text": "“Now let us eat some liver.” — “Oh, but a knife I will fetch the one from the"
+  },
+  "34": {
+   "text": "boat.”"
+  },
+  "35": {
+   "text": "Vaˊlᴇ yɪˊnnin; meˊmᴇlqai g̣ɪˊnmilkin ᴇniˊn tɪmyoˊ yarroˊnên, g̣amɵˊʟɪma yarroˊnên.",
+   "native": "Vaˊlᴇ yɪˊnnin meˊmᴇlqai g̣ɪˊnmilkin ᴇniˊn tɪmyoˊ yarroˊnên g̣amɵˊʟɪma yarroˊnên",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ɵ = U+0275 | ʟ = U+029F",
+   "doubt": {
+    "g̣amɵˊʟɪma": "g̣a˙mɵˊʟɪma: a round dot at the top of the x-height between a and m; keyed as a speck, it sits higher than the raised dot elsewhere on the page"
+   },
+   "as_printed": {
+    "yɪˊnnin": "two n after the stress stroke, no l",
+    "g̣ɪˊnmilkin": "the scan, looked at again, prints it so, letter for letter"
+   },
+   "second": {
+    "12": {
+     "read": "yɪˊnnin;",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "81": {
+     "read": "g̣a˙mɵˊʟɪma",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "The he fetched; seal small lately his killed he put into his with blood to- he put it into"
+  },
+  "37": {
+   "text": "knife bosom, gether his bosom."
+  },
+  "38": {
+   "text": "“G̣o, g̣ŭm ŭm yaˊnɵt.” Valaˊta naˊnqan rɪraˊnnên, nɪpoˊntoqên, meˊmᴇl-poˊn-",
+   "native": "G̣o g̣ŭm ŭm yaˊnɵt Valaˊta naˊnqan rɪraˊnnên nɪpoˊntoqên meˊmᴇl-poˊn-",
+   "resolved": "G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ɵ = U+0275 | ɪ = U+026A | ê = e+U+0302 | ᴇ = U+1D07"
+  },
+  "39": {
+   "text": "“Oh, I first.” With the the belly he ripped, he ate liver, seal-liver"
+  },
+  "40": {
+   "text": "knife"
+  },
+  "41": {
+   "text": "taqag̣tê nineˊčviqin, nineˊnuqin. G̣oq, eˊnmen plɪˊtkuiᵋ. “G̣ɪnřaˊq.” Čiq-etuwäˊk 10",
+   "native": "taqag̣tê nineˊčviqin nineˊnuqin G̣oq eˊnmen plɪˊtkuiᵋ G̣ɪnřaˊq Čiq-etuwäˊk",
+   "resolved": "g̣ = g+U+0323 | ê = e+U+0302 | ˊ = U+02CA | č = c+U+030C | G̣ = G+U+0323 | ɪ = U+026A | ᵋ = U+1D4B | ř = r+U+030C | Č = C+U+030C | ä = a+U+0308",
+   "as_printed": {
+    "nineˊnuqin": "the scan, looked at again, prints it so, letter for letter",
+    "Čiq-etuwäˊk": "the scan, looked at again, prints it so, letter for letter"
+   }
+  },
+  "42": {
+   "text": "small he cut, he consumed. Oh, then he finished. “Thou now.” All at once"
+  },
+  "43": {
+   "text": "naˊnqan rɪraˊnnên. O, viᵋˊiᵋ, vêᵋčhaˊtyêᵋ, uwiˊk tɪmnêˊn.",
+   "native": "naˊnqan rɪraˊnnên O viᵋˊiᵋ vêᵋčhaˊtyêᵋ uwiˊk tɪmnêˊn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | č = c+U+030C"
+  },
+  "44": {
+   "text": "the belly ripped. Oh, he died, he perished, (his own) he murdered."
+  },
+  "45": {
+   "text": "body"
+  },
+  "46": {
+   "text": "ᴇˊlqɪiᵋ, ᴇnřaˊq walqaraiˊñɪn luᵋˊnin. Eˊnmen ᴇˊn˙kɪ kalanpɪñawɪˊyñɪn nɪlautɪ-",
+   "native": "ᴇˊlqɪiᵋ ᴇnřaˊq walqaraiˊñɪn luᵋˊnin Eˊnmen ᴇˊn˙kɪ kalanpɪñawɪˊyñɪn nɪlautɪ-",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ř = r+U+030C | ñ = n+U+0303 | ˙ = U+02D9"
+  },
+  "47": {
+   "text": "He set this time jaw-bone house he saw. Then there keˊlᴇ old woman big was",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "48": {
+   "text": "off, big cooking"
+  },
+  "49": {
+   "text": "6—JESUP NORTH PACIFIC EXPED., VOL. VIII."
   }
+ }
 }

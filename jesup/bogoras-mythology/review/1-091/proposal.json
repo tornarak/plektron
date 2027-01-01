@@ -97,9 +97,12 @@
    }
   },
   "22": {
-   "text": "g̣eˊtčɪg̣ɪt. Opoˊpɵ g̣araiˊ-g̣ɪt, mɪnleˊg̣ɪt.”",
-   "native": "g̣eˊtčɪg̣ɪt Opoˊpɵ g̣araiˊ-g̣ɪt mɪnleˊg̣ɪt",
-   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ɵ = U+0275"
+   "text": "geˊtčɪg̣ɪt. Opoˊpɵ g̣araiˊ-g̣ɪt, mɪnleˊg̣ɪt.”",
+   "native": "geˊtčɪg̣ɪt Opoˊpɵ g̣araiˊ-g̣ɪt mɪnleˊg̣ɪt",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ɵ = U+0275 | g̣ = g+U+0323",
+   "as_printed": {
+    "geˊtčɪg̣ɪt": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "23": {
    "text": "ᴇʟɪˊg̣êtɪ rɪleˊnnin, rɪpkireˊnnin, mataˊlɪn",
@@ -323,7 +326,8 @@
    "native": "vaka vaˊrkɪn Muˊri eˊʟe ᴇñniˊn˙-",
    "resolved": "ˊ = U+02CA | ɪ = U+026A | ʟ = U+029F | ᴇ = U+1D07 | ñ = n+U+0303 | ˙ = U+02D9",
    "as_printed": {
-    "ᴇñniˊn˙vaˊla": "ñ then n, raised dot before the line-end hyphen"
+    "ᴇñniˊn˙vaˊla": "ñ then n, raised dot before the line-end hyphen",
+    "vaka": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "88": {
@@ -394,7 +398,8 @@
    "native": "tɵˊrê Mêˊmɪla E tam mɪnaˊg̣-",
    "resolved": "ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | g̣ = g+U+0323",
    "as_printed": {
-    "Mêˊmɪla": "ends in a"
+    "Mêˊmɪla": "ends in a",
+    "mɪnaˊg̣tatyaᵋn": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "37": {

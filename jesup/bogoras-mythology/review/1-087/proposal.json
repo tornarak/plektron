@@ -136,7 +136,8 @@
    "native": "Êˊwkurg̣a-m-ɪʟoˊn ɪnaaˊlɵ mɪtɪlhɪˊr-",
    "resolved": "Ê = E+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ʟ = U+029F | ɵ = U+0275",
    "as_printed": {
-    "ɪnaaˊlɵ": "ends in a barred o on the scan"
+    "ɪnaaˊlɵ": "ends in a barred o on the scan",
+    "Êˊwkurg̣a-m-ɪʟoˊn": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "60": {
@@ -170,9 +171,12 @@
    "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B | ˙ = U+02D9 | č = c+U+030C | ɪ = U+026A"
   },
   "35": {
-   "text": "qiˊwkwiᵋ. “E, tɪg̣tɪˊg̣ɪt, qênamataˊêᵋ.”",
-   "native": "qiˊwkwiᵋ E tɪg̣tɪˊg̣ɪt qênamataˊêᵋ",
-   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302"
+   "text": "qiˊwkwiᵋ. “E, tɪgtɪˊg̣ɪt, qênamataˊêᵋ.”",
+   "native": "qiˊwkwiᵋ E tɪgtɪˊg̣ɪt qênamataˊêᵋ",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323",
+   "as_printed": {
+    "tɪgtɪˊg̣ɪt": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "36": {
    "text": "Eˊnmen ñɪtoˊê. Rɪraˊg̣tannên. Eˊnmen",
@@ -265,7 +269,10 @@
   "52": {
    "text": "qlaˊulqai yoᵋˊrkɪnên, peˊkul rɪˊnřä.",
    "native": "qlaˊulqai yoᵋˊrkɪnên peˊkul rɪˊnřä",
-   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | ê = e+U+0302 | ř = r+U+030C | ä = a+U+0308"
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | ê = e+U+0302 | ř = r+U+030C | ä = a+U+0308",
+   "as_printed": {
+    "rɪˊnřä": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "53": {
    "text": "She wanted to strike him on the"
@@ -302,12 +309,18 @@
   "63": {
    "text": "Čit leuˊtɪ g̣athaˊpɪrkɪnên, pɪʟaˊ rêti-",
    "native": "Čit leuˊtɪ g̣athaˊpɪrkɪnên pɪʟaˊ rêti-",
-   "resolved": "Č = C+U+030C | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ʟ = U+029F"
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ʟ = U+029F",
+   "as_printed": {
+    "pɪʟaˊ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "64": {
    "text": "laˊêᵋ, eˊnmen nɪˊyqäqin, g̣eg̣iˊnteulin. 25",
    "native": "laˊêᵋ eˊnmen nɪˊyqäqin g̣eg̣iˊnteulin",
-   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ᵋ = U+1D4B | ɪ = U+026A | ä = a+U+0308 | g̣ = g+U+0323"
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ᵋ = U+1D4B | ɪ = U+026A | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "g̣eg̣iˊnteulin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "65": {
    "text": "Ñeˊus˙qät iˊunin: “G̣u, trêtɪlaˊaᵋk. Raq-",

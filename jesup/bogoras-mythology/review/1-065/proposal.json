@@ -55,7 +55,10 @@
   "13": {
    "text": "ᴇn˙qaˊm niˊntoqên, niʟ̣apɪtkoˊññoqên, nreˊs˙qiuqin. “G̣okkoiˊ! aivêˊkênak 1",
    "native": "ᴇn˙qaˊm niˊntoqên niʟ̣apɪtkoˊññoqên nreˊs˙qiuqin G̣okkoiˊ aivêˊkênak",
-   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ê = e+U+0302 | ʟ̣ = U+029F+U+0323 | ɪ = U+026A | ñ = n+U+0303 | G̣ = G+U+0323"
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ê = e+U+0302 | ʟ̣ = U+029F+U+0323 | ɪ = U+026A | ñ = n+U+0303 | G̣ = G+U+0323",
+   "as_printed": {
+    "niˊntoqên": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "14": {
    "text": "Then she goes out, she looks on, she enters. “Oho! (in comparison)"
@@ -132,9 +135,12 @@
    "resolved": "ˊ = U+02CA | ä = a+U+0308"
   },
   "28": {
-   "text": "eˊg̣ripg̣iᵋ, awg̣êntoyaˊnvuka. “G̣e g̣e g̣e!” — “Tɪteˊñet-tuˊri, reˊqä lŭˊmñä",
-   "native": "eˊg̣ripg̣iᵋ awg̣êntoyaˊnvuka G̣e g̣e g̣e Tɪteˊñet-tuˊri reˊqä lŭˊmñä",
-   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | ê = e+U+0302 | G̣ = G+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308 | ŭ = u+U+0306"
+   "text": "eˊg̣ripg̣iᵋ, awgêntoyaˊnvuka. “G̣e g̣e g̣e!” — “Tɪteˊñet-tuˊri, reˊqä lŭˊmñä",
+   "native": "eˊg̣ripg̣iᵋ awgêntoyaˊnvuka G̣e g̣e g̣e Tɪteˊñet-tuˊri reˊqä lŭˊmñä",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302 | G̣ = G+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308 | ŭ = u+U+0306 | g̣ = g+U+0323",
+   "as_printed": {
+    "awgêntoyaˊnvuka": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "29": {
    "text": "she felt sting- could not breathe freely. “Oh, oh, oh!” — “Wonder are you, by what again"

@@ -92,21 +92,14 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   it is still refused, as a stress keyed wrong. One between two vowels passes the gate unasked, so look for it: 1-006 has the only ones.
 - **The raised `ⁱ` of 1-046 line 39 is the printer's error** (the editor, 2027-01-01): `ⁱeᵋˊnnepita`, kept as printed, a misprint for `ᵉiᵋˊnnepita`.
   *Jesup Volume I* has the letter in its key (1-026); this book does not.
+- **A raised `3` for `ᵋ`** is a wrong sort, 1-075 line 14 and 1-109 line 22: typed `ᵋ`, with a note of what is printed (the editor, 2027-01-01).
+  A `³` there is taken for a note's number.
+- **The capital of `ɵ` is `Ɵ`**, U+019F, as in *The Koryak* (the editor, 2027-01-01): 1-149 line 29, `Ɵttɪraˊn`.
 - **`reading queue --order` lists nothing here**: it knows only books zoned by hand. Read in page order.
 
 ## Waiting on the editor
 
 - The header's publication details, a model's reading of the cover and the Contents.
-- **1-075 line 14**, `nɪreᵋˊuqin`, prints what looks like a raised `3` for `ᵋ`, as 1-109 line 22 does. Keyed `ᵋ` with a doubt, since the check
-  takes a `³` for a note's number; 1-109 has the `³`. They should be made alike.
-- **The capital of `ɵ`**, 1-149 line 29, `Ɵttɪraˊn`: the key has only the small letter. Keyed U+019F, as the editor ruled for *The Koryak*.
-- **1-063 line 14**: the text has `Plägiˊ!`, and the scan has a dot under the g, `Pläg̣iˊ!`. The blind reader found it and the coordinator
-  sees it too. The editor's to confirm.
-- **The dot under g, counted** (2027-01-01, 84 pages read): of about 2,100 native `g`s, every one typed bare was looked at on the scan
-  (50), and every one the line draft disputes (172). Five dots were missed: 1-080 and 1-083, put right before they went in; **1-045
-  lines 19 and 22, `Egeiˊ` for `Eg̣eiˊ`, and 1-063 line 14, in the text, for the editor to confirm**. No dot was typed that the scan lacks.
-  The coordinator's comparison pictures cut this dot off the typed line, so the earlier spot checks never covered it. Look at the bare
-  `g`s of each batch before accepting it.
 - **1-085 line 45**: the stroke before `Teiuˊäᵋk` is the broken arm of the T, not a stress.
 - **The sixth batch, 1-086 to 1-101**: one dot missed, 1-101 line 67 `g̣eu`, put right before it went in.
 - **Every mark tested against the scan by its shape** (2027-01-01, the 116 pages read, by a program that knows neither the draft nor the
@@ -114,12 +107,9 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   - Dot under `g`: 21 typed where none is printed, and 4 left out besides the 3 already found. `G̣` and `ʟ̣`: one wrong in 1,103.
   - Every free-standing mark (tilde, caron, bowl, stress, raised letter, raised dot, the dot of `i` against `ɪ`): 32,754, no misreading.
     Not tested: quotation marks, a roof that touches its `e`, about 100 lines too worn to measure, and lines mostly English.
-  - **In the text and wrong, for the editor to confirm.** No dot is printed: 1-024 L18 `ᴇʟɪˊgɪčhä`, 1-025 L26 `qarêmênaiˊ-gŭm`, 1-037 L37
-    `pŭkiˊrgäᵋt`, 1-057 L37 `rɪggeuˊninet` (both), 1-065 L28 `awgêntoyaˊnvuka`, 1-066 L39 `geˊlhɪlinet`, 1-070 L56 `gemñiničuˊlin`, 1-071
-    L78 `geˊlhɪlin`, 1-076 L55 `ᴇʟɪˊgä`, 1-081 L25 `Pŭkiˊrgäᵋt`, 1-087 L35 `tɪgtɪˊg̣ɪt`, 1-091 L22 `geˊtčɪg̣ɪt`, 1-092 L25 `mɪˊg-` and L26
-    `gɪtokalêˊqai`. A dot is printed: 1-045 L19 and L22 `Eg̣eiˊ`, 1-063 L14 `Pläg̣iˊ`.
+  - **Eighteen were in the text and wrong**, on fifteen pages from 1-024 to 1-092: fifteen dots typed where none is printed, three left out.
+    The editor saw each on the scan and they are corrected (2027-01-01).
   - Put right before they went in: 1-059, 1-094, 1-103, 1-107, 1-114, 1-115, 1-118.
-- **1-109 line 22** prints a raised `3` for `ᵋ`, `res˙qiˊwkwi³`: kept, and marked a misprint.
 - **The eighth batch, 1-119 to 1-135**, by the same test: three dots under `g` wrong in 467, put right before it went in (1-120, 1-121, 1-135); none under
   `G` or `ʟ`; no other mark wrong. 1-135's note 4 lacks its own mark in print: supplied, and the file says so.
 - **The ninth batch, 1-136 to 1-151 and 1-153**, is read and passes `reading check`, and the same test finds no dot and no other mark wrong.

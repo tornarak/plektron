@@ -116,7 +116,10 @@
   "31": {
    "text": "“G̣ɪk, añqaˊkên ɪnpɪñeˊwqäi qäg̣tɪˊ-",
    "native": "G̣ɪk añqaˊkên ɪnpɪñeˊwqäi qäg̣tɪˊ-",
-   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323"
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "qäg̣tɪˊg̣ɪtkɪ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "32": {
    "text": "g̣ɪtkɪ putureˊlu.” Eˊnmen naˊg̣tɪaᵋn. 10",
@@ -275,7 +278,10 @@
   "63": {
    "text": "koroˊññoaᵋt nikeˊet, reˊwin weˊlqätti.",
    "native": "koroˊññoaᵋt nikeˊet reˊwin weˊlqätti",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | ä = a+U+0308"
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | ä = a+U+0308",
+   "as_printed": {
+    "reˊwin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "64": {
    "text": "Eˊnmen aˊnɪ wŭˊrg̣ɪrg̣ɪčhɪn. Nukuwlɪˊl-",
@@ -357,9 +363,12 @@
    "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A"
   },
   "78": {
-   "text": "raˊñɪ g̣eˊlhɪlin, g̣enčiˊmeulin, g̣aˊnmɪlên. 35",
-   "native": "raˊñɪ g̣eˊlhɪlin g̣enčiˊmeulin g̣aˊnmɪlên",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ê = e+U+0302"
+   "text": "raˊñɪ geˊlhɪlin, g̣enčiˊmeulin, g̣aˊnmɪlên. 35",
+   "native": "raˊñɪ geˊlhɪlin g̣enčiˊmeulin g̣aˊnmɪlên",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C | ê = e+U+0302 | g̣ = g+U+0323",
+   "as_printed": {
+    "geˊlhɪlin": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   }
  }
 }

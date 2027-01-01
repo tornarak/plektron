@@ -99,7 +99,10 @@
   "22": {
    "text": "Qän˙veˊr eˊur yoročɪkouˊtɪ qol res˙qiˊwkwiᵋ, pêpêˊgg̣ŭpŭ ᴇnqaˊn tᴇˊʟ̣eᵋn",
    "native": "Qän˙veˊr eˊur yoročɪkouˊtɪ qol res˙qiˊwkwiᵋ pêpêˊgg̣ŭpŭ ᴇnqaˊn tᴇˊʟ̣eᵋn",
-   "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ᵋ = U+1D4B | ʟ = U+029F | ê = e+U+0302 | g̣ = g+U+0323 | ŭ = u+U+0306 | ᴇ = U+1D07 | ʟ̣ = ʟ+U+0323"
+   "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ᵋ = U+1D4B | ʟ = U+029F | ê = e+U+0302 | g̣ = g+U+0323 | ŭ = u+U+0306 | ᴇ = U+1D07 | ʟ̣ = ʟ+U+0323",
+   "as_printed": {
+    "pêpêˊgg̣ŭpŭ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "23": {
    "text": "Then into the sleeping- one entered, by the ankle that suffering"
@@ -110,7 +113,10 @@
   "25": {
    "text": "neiˊmityäᵋn, nenneˊäᵋn ᴇnqaˊn pirineˊñu, qänuˊr liˊen˙ neˊntɪäᵋn. “Wg̣p,” peˊʟe",
    "native": "neiˊmityäᵋn nenneˊäᵋn ᴇnqaˊn pirineˊñu qänuˊr liˊen˙ neˊntɪäᵋn Wg̣p peˊʟe",
-   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ñ = n+U+0303 | ˙ = U+02D9 | ɪ = U+026A | g̣ = g+U+0323 | ʟ = U+029F"
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ñ = n+U+0303 | ˙ = U+02D9 | ɪ = U+026A | g̣ = g+U+0323 | ʟ = U+029F",
+   "as_printed": {
+    "neiˊmityäᵋn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "26": {
    "text": "they took him, they carried then to a quick only they put him “Whp,” soon"
@@ -163,9 +169,12 @@
    "text": "out going out"
   },
   "37": {
-   "text": "g̣iteˊninet, org̣êˊtɪ qäˊtɪlɪt. Eˊnmen oˊrg̣uk pŭkiˊrg̣äᵋt. Eˊnmen nateuˊlaaᵋn",
-   "native": "g̣iteˊninet org̣êˊtɪ qäˊtɪlɪt Eˊnmen oˊrg̣uk pŭkiˊrg̣äᵋt Eˊnmen nateuˊlaaᵋn",
-   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | ä = a+U+0308 | ŭ = u+U+0306 | ᵋ = U+1D4B"
+   "text": "g̣iteˊninet, org̣êˊtɪ qäˊtɪlɪt. Eˊnmen oˊrg̣uk pŭkiˊrgäᵋt. Eˊnmen nateuˊlaaᵋn",
+   "native": "g̣iteˊninet org̣êˊtɪ qäˊtɪlɪt Eˊnmen oˊrg̣uk pŭkiˊrgäᵋt Eˊnmen nateuˊlaaᵋn",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | ä = a+U+0308 | ŭ = u+U+0306 | ᵋ = U+1D4B | g̣ = g+U+0323",
+   "as_printed": {
+    "pŭkiˊrgäᵋt": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "38": {
    "text": "she looked to the those going. Then to the they came. Then they shook it"
@@ -176,7 +185,11 @@
   "40": {
    "text": "wutɪˊčhɪn oᵋˊra-yaraˊg̣tɪ. Eˊnmen luˊur g̣ɪˊnmɪlkin roˊo. G̣eneiˊulin tᴇˊʟ̣eᵋn.",
    "native": "wutɪˊčhɪn oᵋˊra-yaraˊg̣tɪ Eˊnmen luˊur g̣ɪˊnmɪlkin roˊo G̣eneiˊulin tᴇˊʟ̣eᵋn",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ᵋ = U+1D4B | ʟ = U+029F | g̣ = g+U+0323 | ᴇ = U+1D07 | ʟ̣ = ʟ+U+0323"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ᵋ = U+1D4B | ʟ = U+029F | g̣ = g+U+0323 | ᴇ = U+1D07 | ʟ̣ = ʟ+U+0323",
+   "as_printed": {
+    "g̣ɪˊnmɪlkin": "the scan, looked at again, prints it so, letter for letter",
+    "roˊo": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "41": {
    "text": "the overcoat directly toward the Then the lately consumed They resuscitated the suffer-"

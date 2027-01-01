@@ -68,7 +68,8 @@
     "Miˊñkɪ": "i with its dot, not e",
     "reˊqu": "no raised open e before the stress",
     "Amtoˊ": "a stress stroke after the o",
-    "Qaiˊvᴇm": "ends in small capital E and m"
+    "Qaiˊvᴇm": "ends in small capital E and m",
+    "loᵋˊnvɵ": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "5": {
@@ -115,6 +116,10 @@
      "read": "rɪkȧlêrouˊnên.",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "meiñeˊlɪn": "the scan, looked at again, prints it so, letter for letter",
+    "Ewiʟoˊn": "the scan, looked at again, prints it so, letter for letter"
    }
   },
   "22": {
@@ -134,11 +139,12 @@
    "text": "art thou. Every-man quite without illness killest thou. We say, ‘What"
   },
   "26": {
-   "text": "tɪteˊñer, reˊqä tɪmɪˊrkɪnên? Qäʟiˊi g̣ɪt!’” — “G̣uˊnä, qarêmênaiˊ-g̣ŭm.” — “G̣uˊnä, 5",
-   "native": "tɪteˊñer reˊqä tɪmɪˊrkɪnên Qäʟiˊi g̣ɪt G̣uˊnä qarêmênaiˊ-g̣ŭm G̣uˊnä",
-   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323",
+   "text": "tɪteˊñer, reˊqä tɪmɪˊrkɪnên? Qäʟiˊi g̣ɪt!’” — “G̣uˊnä, qarêmênaiˊ-gŭm.” — “G̣uˊnä, 5",
+   "native": "tɪteˊñer reˊqä tɪmɪˊrkɪnên Qäʟiˊi g̣ɪt G̣uˊnä qarêmênaiˊ-gŭm G̣uˊnä",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | G̣ = G+U+0323 | g̣ = g+U+0323",
    "as_printed": {
-    "tɪteˊñer": "ends in r"
+    "tɪteˊñer": "ends in r",
+    "qarêmênaiˊ-gŭm": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
    },
    "second": {
     "5": {
@@ -253,7 +259,10 @@
   "45": {
    "text": "ŭm ᴇʟoˊn Notaˊs˙qa-Vaˊɪrg̣a iniˊwkiᵋ.”",
    "native": "ŭm ᴇʟoˊn Notaˊs˙qa-Vaˊɪrg̣a iniˊwkiᵋ",
-   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "iniˊwkiᵋ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "46": {
    "text": "by the Ground-Beings I am told.”"

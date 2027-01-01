@@ -171,9 +171,12 @@
    }
   },
   "39": {
-   "text": "leˊwu g̣eˊlhɪlinet, qolêˊ-notaˊg̣tɪ g̣enle-",
-   "native": "leˊwu g̣eˊlhɪlinet qolêˊ-notaˊg̣tɪ g̣enle-",
-   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302"
+   "text": "leˊwu geˊlhɪlinet, qolêˊ-notaˊg̣tɪ g̣enle-",
+   "native": "leˊwu geˊlhɪlinet qolêˊ-notaˊg̣tɪ g̣enle-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323",
+   "as_printed": {
+    "geˊlhɪlinet": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "40": {
    "text": "teˊʟ̣inet, g̣aiñatŭmñêuˊlênat, nuˊtenut 5",

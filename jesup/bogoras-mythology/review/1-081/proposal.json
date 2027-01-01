@@ -50,7 +50,10 @@
   "13": {
    "text": "yaraiˊñɪn. ᴇn˙qaˊm mɪč-oˊmkäqai keˊ-",
    "native": "yaraiˊñɪn ᴇn˙qaˊm mɪč-oˊmkäqai keˊ-",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | ᴇ = U+1D07"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | ᴇ = U+1D07",
+   "as_printed": {
+    "yaraiˊñɪn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "14": {
    "text": "plunin, eˊun org̣urêˊlčɪñɪn. G̣uq, pɵˊkar-",
@@ -94,14 +97,20 @@
    "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | G̣ = G+U+0323 | ᴇ = U+1D07"
   },
   "25": {
-   "text": "raˊg̣tɪmɪk.” Pŭkiˊrg̣äᵋt. Ñawmataˊla-",
-   "native": "raˊg̣tɪmɪk Pŭkiˊrg̣äᵋt Ñawmataˊla-",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | Ñ = N+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+   "text": "raˊg̣tɪmɪk.” Pŭkiˊrgäᵋt. Ñawmataˊla-",
+   "native": "raˊg̣tɪmɪk Pŭkiˊrgäᵋt Ñawmataˊla-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | Ñ = N+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323",
+   "as_printed": {
+    "Pŭkiˊrgäᵋt": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "26": {
    "text": "qaya iˊunin, “Yɪˊlka qres˙qiˊwkwiᵋ.”",
    "native": "qaya iˊunin Yɪˊlka qres˙qiˊwkwiᵋ",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ᵋ = U+1D4B"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ᵋ = U+1D4B",
+   "as_printed": {
+    "Yɪˊlka": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "27": {
    "text": "Yɪˊlka res˙qiˊwkwiᵋ ñeˊus˙qät. ᴇn˙qaˊm 10",
@@ -301,7 +310,10 @@
   "65": {
    "text": "“Kɪtaˊm mɪčeiˊvutkuäk.”",
    "native": "Kɪtaˊm mɪčeiˊvutkuäk",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C",
+   "as_printed": {
+    "mɪčeiˊvutkuäk": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "66": {
    "text": "He went to an old camping-place,"

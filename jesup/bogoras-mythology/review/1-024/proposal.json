@@ -65,9 +65,12 @@
    "text": "him.” — “Well, bring him here.”"
   },
   "18": {
-   "text": "G̣uq, neˊme ᴇʟɪˊg̣ɪčhä tñiˊunin. “Vêᵋˊɪrg̣ɪn qälqäiˊrg̣ɪn! Reˊqä reˊmkɪn 1",
-   "native": "G̣uq neˊme ᴇʟɪˊg̣ɪčhä tñiˊunin Vêᵋˊɪrg̣ɪn qälqäiˊrg̣ɪn Reˊqä reˊmkɪn",
-   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+   "text": "G̣uq, neˊme ᴇʟɪˊgɪčhä tñiˊunin. “Vêᵋˊɪrg̣ɪn qälqäiˊrg̣ɪn! Reˊqä reˊmkɪn 1",
+   "native": "G̣uq neˊme ᴇʟɪˊgɪčhä tñiˊunin Vêᵋˊɪrg̣ɪn qälqäiˊrg̣ɪn Reˊqä reˊmkɪn",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | ᴇ = U+1D07 | ᵋ = U+1D4B | g̣ = g+U+0323",
+   "as_printed": {
+    "ᴇʟɪˊgɪčhä": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "19": {
    "text": "Oh, again by father the he is sent. “Death look for! By what people"
@@ -77,7 +80,8 @@
    "native": "nɪˊnmuqin Neˊme eˊnmen g̣aˊmg̣a-vaˊɪrg̣êˊpŭ nineˊirqin eˊnmen nɪmeteuˊqin",
    "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | g̣ = g+U+0323",
    "as_printed": {
-    "g̣aˊmg̣a-vaˊɪrg̣êˊpŭ": "a stress stroke stands after va, as well as after g̣a and g̣ê"
+    "g̣aˊmg̣a-vaˊɪrg̣êˊpŭ": "a stress stroke stands after va, as well as after g̣a and g̣ê",
+    "nɪmeteuˊqin": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "45": {
@@ -219,7 +223,9 @@
    "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
    "as_printed": {
     "peg̣čɪˊñu": "small capital i with bars at head and foot, no dot",
-    "Wŭᵋˊtkum": "ends in m"
+    "Wŭᵋˊtkum": "ends in m",
+    "ineˊlhiiᵋ": "the scan, looked at again, prints it so, letter for letter",
+    "loᵋk": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "14": {

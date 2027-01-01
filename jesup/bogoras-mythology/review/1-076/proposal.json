@@ -202,7 +202,10 @@
   "41": {
    "text": "vɪpŭ nɪleiˊwuqin. Nenŭpkireˊtɪnet ooč-",
    "native": "vɪpŭ nɪleiˊwuqin Nenŭpkireˊtɪnet ooč-",
-   "resolved": "ɪ = U+026A | ŭ = u+U+0306 | ˊ = U+02CA | č = c+U+030C"
+   "resolved": "ɪ = U+026A | ŭ = u+U+0306 | ˊ = U+02CA | č = c+U+030C",
+   "as_printed": {
+    "nɪleiˊwuqin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "42": {
    "text": "vɪˊnvɪk ᴇn˙qaˊm peˊninek.",
@@ -254,9 +257,12 @@
    "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ŭ = u+U+0306 | ñ = n+U+0303"
   },
   "55": {
-   "text": "‘ᴇʟɪˊg̣ä yetɪˊyvut neˊntɪtɪk.’” Eˊnmen",
-   "native": "ᴇʟɪˊg̣ä yetɪˊyvut neˊntɪtɪk Eˊnmen",
-   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308"
+   "text": "‘ᴇʟɪˊgä yetɪˊyvut neˊntɪtɪk.’” Eˊnmen",
+   "native": "ᴇʟɪˊgä yetɪˊyvut neˊntɪtɪk Eˊnmen",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308",
+   "as_printed": {
+    "ᴇʟɪˊgä": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "56": {
    "text": "aˊnɪ ninukweč˙uˊuqinet. Eˊnmen iˊ- 25",

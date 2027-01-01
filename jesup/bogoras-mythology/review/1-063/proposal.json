@@ -33,7 +33,9 @@
    "native": "ɪ tuˊn-nikeˊk Räᵋˊnut Tɪl-eimeˊwä iˊtɪ quliˊqul Naaˊlomg̣aᵋn ɪmɪloˊ",
    "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323",
    "as_printed": {
-    "iˊtɪ": "a dotted i before the stress, not an e"
+    "iˊtɪ": "a dotted i before the stress, not an e",
+    "tuˊn-nikeˊk": "the scan, looked at again, prints it so, letter for letter",
+    "Tɪl-eimeˊwä": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "55": {
@@ -81,17 +83,18 @@
    "text": "time on breath"
   },
   "14": {
-   "text": "vɪˊyi-tiuiˊwunin reˊmkɪn, termečɪˊñɪlɪt, timiˊtkɵnênat. Plägiˊ!",
-   "native": "vɪˊyi-tiuiˊwunin reˊmkɪn termečɪˊñɪlɪt timiˊtkɵnênat Plägiˊ",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303 | ɵ = U+0275 | ê = e+U+0302 | ä = a+U+0308",
-   "as_printed": {
-    "Plägiˊ": "dot under g, dotted i and stress stroke all clear"
-   },
+   "text": "vɪˊyi-tiuiˊwunin reˊmkɪn, termečɪˊñɪlɪt, timiˊtkɵnênat. Pläg̣iˊ!",
+   "native": "vɪˊyi-tiuiˊwunin reˊmkɪn termečɪˊñɪlɪt timiˊtkɵnênat Pläg̣iˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303 | ɵ = U+0275 | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323",
    "second": {
     "93": {
      "read": "Pläg̣iˊ!",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "Pläg̣iˊ": "the dot under the g as the scan has it; the editor looked, 2027-01-01",
+    "timiˊtkɵnênat": "the scan, looked at again, prints it so, letter for letter"
    }
   },
   "15": {

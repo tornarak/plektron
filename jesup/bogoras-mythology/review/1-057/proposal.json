@@ -70,7 +70,8 @@
    "native": "ɪnpɪnaˊčhêên ênqaˊn qun-ñeˊekɪk yaˊnřa-ñaw ᴇnqaˊn ŭm ᴇnqaˊn ñačhɪñaundɵˊ-",
    "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ê = e+U+0302 | ñ = n+U+0303 | ř = r+U+030C | ᴇ = U+1D07 | ŭ = u+U+0306 | ɵ = U+0275",
    "as_printed": {
-    "ênqaˊn": "a small e with a roof, beside ᴇnqaˊn twice on the same line"
+    "ênqaˊn": "a small e with a roof, beside ᴇnqaˊn twice on the same line",
+    "ɪnpɪnaˊčhêên": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "20": {
@@ -85,7 +86,10 @@
   "19": {
    "text": "kênat, — ñirenleˊñu, ᴇnqaˊat g̣eiˊlqäʟeet ɪˊmɪñ.",
    "native": "kênat ñirenleˊñu ᴇnqaˊat g̣eiˊlqäʟeet ɪˊmɪñ",
-   "resolved": "ê = e+U+0302 | ñ = n+U+0303 | ˊ = U+02CA | ᴇ = U+1D07 | g̣ = g+U+0323 | ä = a+U+0308 | ʟ = U+029F | ɪ = U+026A"
+   "resolved": "ê = e+U+0302 | ñ = n+U+0303 | ˊ = U+02CA | ᴇ = U+1D07 | g̣ = g+U+0323 | ä = a+U+0308 | ʟ = U+029F | ɪ = U+026A",
+   "as_printed": {
+    "kênat": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "20": {
    "text": "wife serving, — two of them, those have slept also."
@@ -102,6 +106,10 @@
      "read": "Nananaqaˊg̣cɪñɪn",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "Nananaqaˊg̣cɪñɪn": "the scan, looked at again, prints it so, letter for letter",
+    "g̣eg̣g̣euˊlɪn": "the scan, looked at again, prints it so, letter for letter"
    }
   },
   "22": {
@@ -176,7 +184,10 @@
   "31": {
    "text": "neneˊneqäi, quˊtyiᵋ ŭm aˊmên, qoiˊma-rouˊtɪ wêˊqätyiᵋ.",
    "native": "neneˊneqäi quˊtyiᵋ ŭm aˊmên qoiˊma-rouˊtɪ wêˊqätyiᵋ",
-   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ŭ = u+U+0306 | ê = e+U+0302 | ɪ = U+026A"
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ŭ = u+U+0306 | ê = e+U+0302 | ɪ = U+026A",
+   "as_printed": {
+    "quˊtyiᵋ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "32": {
    "text": "infant little, he arose, to the rear-side he strode."
@@ -187,7 +198,10 @@
   "34": {
    "text": "Eˊčhi qoiˊma-ron weˊqännin, qlaˊulqai qoiˊma-roˊkên kɪyeˊwkwiᵋ, qulileˊtyiᵋ.",
    "native": "Eˊčhi qoiˊma-ron weˊqännin qlaˊulqai qoiˊma-roˊkên kɪyeˊwkwiᵋ qulileˊtyiᵋ",
-   "resolved": "ˊ = U+02CA | č = c+U+030C | ä = a+U+0308 | ê = e+U+0302 | ɪ = U+026A | ᵋ = U+1D4B"
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ä = a+U+0308 | ê = e+U+0302 | ɪ = U+026A | ᵋ = U+1D4B",
+   "as_printed": {
+    "qoiˊma-ron": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "35": {
    "text": "Before rear-side sleep- he strode over, man little of the rear-side he awoke, gave voice."
@@ -196,9 +210,12 @@
    "text": "ing-room sleeping-room"
   },
   "37": {
-   "text": "ᴇn˙qaˊm pêkag̣taˊtyêᵋ têrg̣aˊtɪlɪn. ᴇn˙qaˊm rɪg̣g̣euˊninet ɪmɪloˊ. “Vai, vai,",
-   "native": "ᴇn˙qaˊm pêkag̣taˊtyêᵋ têrg̣aˊtɪlɪn ᴇn˙qaˊm rɪg̣g̣euˊninet ɪmɪloˊ Vai vai",
-   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ᵋ = U+1D4B | ɪ = U+026A"
+   "text": "ᴇn˙qaˊm pêkag̣taˊtyêᵋ têrg̣aˊtɪlɪn. ᴇn˙qaˊm rɪggeuˊninet ɪmɪloˊ. “Vai, vai,",
+   "native": "ᴇn˙qaˊm pêkag̣taˊtyêᵋ têrg̣aˊtɪlɪn ᴇn˙qaˊm rɪggeuˊninet ɪmɪloˊ Vai vai",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ê = e+U+0302 | ᵋ = U+1D4B | ɪ = U+026A | g̣ = g+U+0323",
+   "as_printed": {
+    "rɪggeuˊninet": "the dot under the g as the scan has it; the editor looked, 2027-01-01"
+   }
   },
   "38": {
    "text": "Then fell down the crying one. Then they awoke all. “There, there,"
@@ -206,7 +223,10 @@
   "39": {
    "text": "neneˊneqäi pɪˊntɪqätyêᵋ.” Liˊen˙ čot-yêˊñkɪ, “Añaˊ, añaˊ, añaˊ!” 10",
    "native": "neneˊneqäi pɪˊntɪqätyêᵋ Liˊen˙ čot-yêˊñkɪ Añaˊ añaˊ añaˊ",
-   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | ˙ = U+02D9 | č = c+U+030C | ñ = n+U+0303"
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | ˙ = U+02D9 | č = c+U+030C | ñ = n+U+0303",
+   "as_printed": {
+    "pɪˊntɪqätyêᵋ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "40": {
    "text": "infant little appeared through.” And still pillow on the “Añaˊ, añaˊ, añaˊ!”",

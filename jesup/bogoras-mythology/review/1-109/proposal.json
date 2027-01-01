@@ -36,7 +36,10 @@
   "8": {
    "text": "g̣epɪˊntɪqäʟin, aˊnɪ ñan, pɪlvɪˊntɪn reˊen,",
    "native": "g̣epɪˊntɪqäʟin aˊnɪ ñan pɪlvɪˊntɪn reˊen",
-   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ʟ = U+029F | ñ = n+U+0303"
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ʟ = U+029F | ñ = n+U+0303",
+   "as_printed": {
+    "pɪlvɪˊntɪn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "9": {
    "text": "veˊñɪtkun reˊen, vaˊlɪ, iˊme-räᵋˊnut quˊn-",
@@ -100,15 +103,12 @@
    "resolved": "G̣ = G+U+0323 | ˙ = U+02D9 | ˊ = U+02CA | ᵋ = U+1D4B | ä = a+U+0308 | č = c+U+030C | ᴇ = U+1D07"
   },
   "22": {
-   "text": "ñeˊwän˙ res˙qiˊwkwi³, ᴇn˙qaˊm ñiˊnqäi",
-   "native": "ñeˊwän˙ res˙qiˊwkwi³ ᴇn˙qaˊm ñiˊnqäi",
-   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ˙ = U+02D9 | ³ = U+00B3 | ᴇ = U+1D07",
-   "misprint": {
-    "res˙qiˊwkwi³": "res˙qiˊwkwiᵋ"
-   },
+   "text": "ñeˊwän˙ res˙qiˊwkwiᵋ, ᴇn˙qaˊm ñiˊnqäi",
+   "native": "ñeˊwän˙ res˙qiˊwkwiᵋ ᴇn˙qaˊm ñiˊnqäi",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ˙ = U+02D9 | ᴇ = U+1D07 | ᵋ = U+1D4B",
    "as_printed": {
     "ñeˊwän˙": "raised dot printed after the n",
-    "res˙qiˊwkwi": "a raised figure 3 follows the i"
+    "res˙qiˊwkwiᵋ": "a raised figure 3 stands for ᵋ on the scan, a wrong sort; typed ᵋ, the editor, 2027-01-01"
    },
    "second": {
     "9": {
@@ -209,7 +209,10 @@
   "40": {
    "text": "yaraˊnɵ nineˊlqin g̣ɪˊnmɪlkin wuˊkwu neˊ- 15",
    "native": "yaraˊnɵ nineˊlqin g̣ɪˊnmɪlkin wuˊkwu neˊ-",
-   "resolved": "ˊ = U+02CA | ɵ = U+0275 | g̣ = g+U+0323 | ɪ = U+026A"
+   "resolved": "ˊ = U+02CA | ɵ = U+0275 | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "g̣ɪˊnmɪlkin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "41": {
    "text": "ʟ̣eᵋn. Eˊnɪkɪt g̣aiˊmɪčɪn nɪg̣iteˊäᵋn, eˊun",
