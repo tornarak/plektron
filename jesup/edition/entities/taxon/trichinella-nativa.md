@@ -19,11 +19,4 @@
 
 ## gloss
 
-The freeze-resistant arctic *Trichinella*, carried by walrus, seal, bear and dog
-and taken by people from their meat.
-
-**The book never names it; it is one candidate for [[being:iteyun]]** — the
-nervous disease of chukchi-1-064 that Bogoras calls “akin to epilepsy”, an
-identification left unresolved there. Described as a species in 1972, long
-after Bogoras.
-
+An Arctic species of *Trichinella* that survives freezing. It infects walrus, seals, bears and dogs, and people catch it from their meat. The book does not mention it. It is a possible cause of [[being:iteyun]], the nervous disease that Bogoras compares to epilepsy (chukchi-1-064). The species was first described in 1972.

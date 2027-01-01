@@ -19,5 +19,4 @@
 
 ## gloss
 
-Grasshoppers. The English word names the suborder, and the book identifies no
-species.
+Grasshoppers. The English word refers to the whole suborder, and the book does not identify a species.

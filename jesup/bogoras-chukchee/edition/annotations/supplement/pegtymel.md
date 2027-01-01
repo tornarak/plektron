@@ -17,17 +17,17 @@
 
 ## summary
 
-Bogoras describes the shamanic séance in the inner room at length and could film
-none of it. [[film]] — Andrei Golovnev's 32-minute documentary on
-[[people:reindeer-chukchi]] herders of the Pegtymel River — includes a séance,
-and is perhaps the only good footage of one there is. The séance
+Bogoras describes the shamanic séance in the inner room at length. [[film]], a
+32-minute documentary by Andrei Golovnev about [[people:reindeer-chukchi]] herders
+of the Pegtymel River, includes a séance. It is perhaps the only good film of one.
+The séance
 can be seen by itself in the clip [[seance]].
 
 ## full
 
-The film puts a camp's daily round beside an autumn ritual, fly-agaric stories
-told by the elder Natalko, and the rock paintings on the river cliffs, roughly a
-thousand years old. Each has a place in the book: the séance in
+The film shows daily life in a camp, an autumn ritual, and the rock paintings on
+the river cliffs, roughly a thousand years old. The elder Natalko also tells
+stories about fly agaric. Bogoras describes several of these subjects: the séance in
 "Shamanistic Performance in the Inner Room", the autumn rite in "Fall
 Ceremonial", and the fly agaric in "Intoxicants".
 

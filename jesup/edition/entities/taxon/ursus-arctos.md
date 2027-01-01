@@ -28,4 +28,4 @@
 
 ## gloss
 
-The book calls it both brown bear and black bear, and they are one species; the Chukchee have one word for it. Nor is there a second bear it could be: neither *U. americanus*, which is North American, nor *U. thibetanus*, whose range stops far south of the Kolyma, reaches the country described. Dark-coated brown bears do.
+The book uses both “brown bear” and “black bear” for this species, and the Chukchi use one word for it. Other black bears do not live in the region. *U. americanus* is North American, and the range of *U. thibetanus* ends far south of the Kolyma. Some brown bears have dark coats.

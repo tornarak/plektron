@@ -20,4 +20,4 @@
 
 ## gloss
 
-The racial type, and not the peoples of the Caucasus: Bogoras means Europeans in general. See [[people:physical-anthropology]].
+A racial type in the anthropometry of 1904. Bogoras uses the word for Europeans in general, not for the peoples of the Caucasus. See [[people:physical-anthropology]].

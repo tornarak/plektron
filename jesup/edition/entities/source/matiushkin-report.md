@@ -18,7 +18,4 @@
 
 ## gloss
 
-The report of Fyodor Matiushkin, a midshipman of Wrangell's Kolyma expedition of 1820 to
-1824, on the Omoki and their use of iron (chukchi-1-077). The book cites it in the
-German edition of Wrangell's narrative, I, p. 282 (chukchi-3-172);
-[[source:wrangell-1840]] is the English one. Not in Authorities Quoted.
+Fyodor Matiushkin was a midshipman on Wrangell's Kolyma expedition of 1820 to 1824. His report describes the Omoki and their use of iron (chukchi-1-077). The book cites it from the German edition of Wrangell's narrative, I, p. 282 (chukchi-3-172). [[source:wrangell-1840]] is the English edition. Authorities Quoted does not list the report.

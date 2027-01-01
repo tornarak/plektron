@@ -28,4 +28,4 @@
 
 ## gloss
 
-The Raven of the tales and the incantations. Not the Creator, and not the Koryak Big-Raven (chukchi-2-041).
+The Raven of the tales and the incantations. He is a different figure from the Creator and from the Koryak Big-Raven (chukchi-2-041).

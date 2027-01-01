@@ -17,4 +17,4 @@
 
 ## gloss
 
-The people, and not the racial type [[people:mongoloids]], which the book also calls Mongolian.
+The Mongol people. The book also uses “Mongolian” for the racial type [[people:mongoloids]].

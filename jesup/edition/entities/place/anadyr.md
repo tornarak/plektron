@@ -24,4 +24,4 @@
 
 ## gloss
 
-The book's Mariinsky Post, at the mouth of the [[river:anadyr]], and now the capital of [[land:chukotka]]. Not the old fortress of [[place:anadyrsk]], on the middle river.
+The book calls this town Mariinsky Post. It stands at the mouth of the [[river:anadyr]] and is now the capital of [[land:chukotka]]. The old fortress of [[place:anadyrsk]] was on the middle river.

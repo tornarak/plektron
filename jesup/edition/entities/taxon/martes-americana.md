@@ -20,4 +20,4 @@
 
 ## gloss
 
-A fur that crossed the strait, traded from America (chukchi-1-078), and not an animal of the country. The sable, [[taxon:martes-zibellina]], is the Asian animal. A Cossack report lists “sables and martens” in America (chukchi-3-156), which is hearsay: no sable lives there, and the pair is Russian trade vocabulary.
+The American marten does not live in Siberia. Its fur was traded across the strait from America (chukchi-1-078). The Asian species is the sable, [[taxon:martes-zibellina]]. A Cossack report lists “sables and martens” in America (chukchi-3-156). This is hearsay, because sables do not live there, and Russian traders usually named the two furs together.

@@ -34,4 +34,4 @@
 
 ## gloss
 
-Bogoras uses the bare name for the region and the bay as freely as for the river.
+Bogoras uses the name alone for the river, the region or the bay.

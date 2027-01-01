@@ -26,15 +26,4 @@
 
 ## gloss
 
-An Asiatic Eskimo of [[place:chaplino]] (Indian Point, Yupik Ungaziq), “the
-richest trader of Indian Point” (chukchi-1-088), and known well beyond it.
-Krupnik and Chlenov's [*Yupik Transitions*](https://muse.jhu.edu/book/110968)
-(2013) name him Quwaaren, of the
-Sanighmelnguut clan to which all of Ungaziq's “strong men” belonged, and gather
-the whalers' spellings of him: Kuwar, Kuwaren, Kohar, Goharren, Quorry. To them
-he was “the richest man on the coast”, with three wooden storehouses of
-American goods; Bogoras stayed in his house in 1901. After his death his
-clansman Sunbrown became the richest trader of Ungaziq. The AMNH holds a
-photograph of
-[one of his storehouses at Cape Chaplino](https://digitalcollections.amnh.org/asset-management/2URM1THQVO61).
-See [[people:siberian-yupik]].
+An Asiatic Eskimo trader of [[place:chaplino]] (Indian Point, Ungaziq in Yupik). Bogoras calls him “the richest trader of Indian Point” (chukchi-1-088) and stayed in his house in 1901. Krupnik and Chlenov call him Quwaaren in [*Yupik Transitions*](https://muse.jhu.edu/book/110968) (2013). He belonged to the Sanighmelnguut clan, like all of Ungaziq's “strong men”. Whalers spelled his name Kuwar, Kuwaren, Kohar, Goharren or Quorry. They considered him “the richest man on the coast”, and he had three wooden storehouses of American goods. After his death his clansman Sunbrown became the richest trader of Ungaziq. The AMNH has a photograph of [one of his storehouses at Cape Chaplino](https://digitalcollections.amnh.org/asset-management/2URM1THQVO61). See [[people:siberian-yupik]].

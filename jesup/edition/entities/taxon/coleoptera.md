@@ -33,6 +33,4 @@
 
 ## gloss
 
-Beetles. Bogoras gives the Chukchee name on chukchi-materials-1-041 to a small black
-beetle; Kjellman, whom he cites there, applies it to all of them (*Alla coloeoptera*,
-Swedish for “all beetles”).
+Beetles. Bogoras gives the Chukchi name for a small black beetle (chukchi-materials-1-041). Kjellman, whom he cites there, uses the name for all beetles (*Alla coloeoptera* in Swedish).

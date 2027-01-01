@@ -24,4 +24,4 @@
 
 ## gloss
 
-The village and Cape Ulakhpen beside it share one native name, and Bogoras uses the cape's for both.
+The village and the neighbouring Cape Ulakhpen have the same native name. Bogoras uses the cape's name for both.

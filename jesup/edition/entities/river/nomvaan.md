@@ -23,5 +23,4 @@
 
 ## gloss
 
-A river the book names in connection with a hero of the war tales, and does not place
-(chukchi-materials-1-045, chukchi-materials-1-387).
+A river connected with a hero of the war tales. The book does not give its position (chukchi-materials-1-045, chukchi-materials-1-387).

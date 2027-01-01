@@ -21,5 +21,4 @@
 
 ## gloss
 
-The common tern. The identification is Kjellman's, whom Bogoras cites for it; his
-own note calls the bird a kind of small sea gull.
+The common tern. Bogoras cites Kjellman for this identification. His own note calls the bird a kind of small sea gull.

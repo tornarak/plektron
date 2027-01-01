@@ -21,4 +21,4 @@
 
 ## gloss
 
-The Chukchee make a constellation of its stars Altair and Tarazed, whose first rising, at the winter solstice, brings the new year (chukchi-2-033).
+The Chukchi treat its stars Altair and Tarazed as a constellation. The first rising of these stars, at the winter solstice, brings the new year (chukchi-2-033).

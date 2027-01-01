@@ -187,6 +187,27 @@ Leave out what is a spelling of something else that only mentions it.
   species a word means today. It may never be what the description claims the book says. Where
   only your memory says it and you are not certain, that is a doubt.
 
+# How a description is worded
+
+These rules (the editor, 2027-01-01) also hold for the editor's notices, supplements and
+short notes. Write plain sentences: subject, verb, object. Put a person, a people, a thing or
+a disease in the subject, with a verb that it can literally do. Use *and*, *but*, *because*
+and *so* to say how two clauses are connected. Then reread every sentence for these faults:
+
+| fault | example | instead |
+|---|---|---|
+| a question word that heads a noun phrase, above all in a heading | *What it was is unresolved.* | *The identification is uncertain.* |
+| a noun with a relative clause where the pronoun is left out, as the subject or object of another one | *The theory Bogoras offers is one Marett had.* | *Bogoras's theory resembles Marett's.* |
+| a chain of relative clauses | *spirits whose names people who fear them avoid* | two sentences |
+| a claim made by denying another, often with *never*, *cannot*, *nobody* or *no* | *It is a feeling that kills no one.* | *The feeling is harmless.* |
+| a hypothetical where a statement would do | *A reader who looked would find…* | *The book has…* |
+| a numeral for emphasis or as a label | *Four candidates, one account.* | *Several diseases match part of the account.* |
+| an action given to something that cannot act: a word, an entry, a page, an idea that *names*, *knows*, *keeps*, *wants*, *earns* or *carries* | *The name covers two illnesses.* | *Bogoras uses the name for two illnesses.* |
+| a list with no connecting word, or short phrases strung on semicolons | *at night, breathless, flushed* | *at night, with short breath and a flushed face* |
+| parallel clauses for effect | *A is a feeling, B is an inference.* | say the difference once |
+| clauses joined by *, and* that have little to do with each other | *It is rare, and Bogoras met five cases.* | two sentences |
+| a verb split from its particle | *given the classification up* | *given up the classification* |
+
 # Which entry, on this line
 
 Answer from the line's `text`, or its page. The id where it is one of them; `none`

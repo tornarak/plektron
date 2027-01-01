@@ -19,4 +19,4 @@
 
 ## gloss
 
-The river the village {Ki'c^hi_n}, now Старая Кичига, is named for.
+The village {Ki'c^hi_n}, now Старая Кичига, is named after this river.

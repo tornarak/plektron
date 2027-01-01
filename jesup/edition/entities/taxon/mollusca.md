@@ -36,4 +36,4 @@
 
 ## gloss
 
-None is named to a species. Oysters on chukchi-1-249 is probably a loose word for some other shellfish: the native oyster of the Asian Pacific coast is not known north of Sakhalin.
+The book does not identify any species. “Oysters” on chukchi-1-249 probably means other shellfish, because oysters are not known on the Asian Pacific coast north of Sakhalin.

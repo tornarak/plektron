@@ -17,8 +17,4 @@
 
 ## gloss
 
-A chart of the Chukchee country, of 1765 by chukchi-3-027, whose Latin inscription
-the book quotes: "Tjutzchi natio ferocissima et bellicosa, Russorum inimica…"
-(chukchi-1-066). *Lotteri* reads as the Latin genitive of Lotter, and the chart is
-probably one of the Augsburg cartographer Tobias Conrad Lotter's; the book does
-not say. Not in Authorities Quoted.
+A chart of the Chukchi country, dated 1765 on chukchi-3-027. The book quotes its Latin inscription: "Tjutzchi natio ferocissima et bellicosa, Russorum inimica…" (chukchi-1-066). *Lotteri* is probably the Latin genitive of Lotter, so the chart is probably the work of the Augsburg cartographer Tobias Conrad Lotter. The book does not confirm this, and Authorities Quoted does not list the chart.

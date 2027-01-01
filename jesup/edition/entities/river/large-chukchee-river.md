@@ -24,4 +24,4 @@
 
 ## gloss
 
-It flows into the East Siberian Sea on its own, and not into the Kolyma.
+It flows directly into the East Siberian Sea, not into the Kolyma.

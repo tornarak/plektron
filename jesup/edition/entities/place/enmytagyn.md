@@ -18,4 +18,4 @@
 
 ## gloss
 
-On the Arctic shore west of Uelen. Not [[place:dezhnyovo]] on the Pacific side, whose Chukchee name means the same.
+On the Arctic shore west of Uelen. The Chukchi name of [[place:dezhnyovo]], on the Pacific side, has the same meaning.

@@ -20,4 +20,4 @@
 
 ## gloss
 
-The outside link is to the lagoon of the same name.
+The external link describes the lagoon of the same name.

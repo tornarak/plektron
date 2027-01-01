@@ -18,4 +18,4 @@
 
 ## gloss
 
-Deserted after the famine of 1880 (chukchi-1-051). Its place on the map is a guess, about halfway between [[place:achchen]] and [[place:sirenik]].
+The village was deserted after the famine of 1880 (chukchi-1-051). Its position on the map is a guess, about halfway between [[place:achchen]] and [[place:sirenik]].

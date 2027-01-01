@@ -17,9 +17,4 @@
 
 ## gloss
 
-J. A. Allen's "The Hair Seals (Family {=Phocidæ}) of the North Pacific Ocean and
-Bering Sea", *Bulletin of the American Museum of Natural History* XVI (1902),
-article XXXIV, from p. 459, written on seals Bogoras collected for the Jesup
-expedition. It names the spotted seal a new sub-species of *Phoca ochotensis*,
-[[taxon:phoca-largha]] — the identification chukchi-1-151 reports.
-The book names no work.
+J. A. Allen's "The Hair Seals (Family {=Phocidæ}) of the North Pacific Ocean and Bering Sea", *Bulletin of the American Museum of Natural History* XVI (1902), article XXXIV, from p. 459. Allen described seals that Bogoras had collected for the Jesup expedition. He classed the spotted seal as a new sub-species of *Phoca ochotensis*, [[taxon:phoca-largha]], and Bogoras reports this identification on chukchi-1-151. The book does not give the title of the work.

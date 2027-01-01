@@ -19,6 +19,4 @@
 
 ## gloss
 
-The lichen the book's *Cetraria arctica* names today. The Latin and the description sit
-badly together: *Dactylina arctica* grows as hollow fingers, and chukchi-1-102 has
-“large flaps” on burnt ground.
+The modern name of the book's *Cetraria arctica*. Bogoras's description does not match this lichen well. *Dactylina arctica* grows as hollow fingers, but he describes “large flaps” on burnt ground (chukchi-1-102).

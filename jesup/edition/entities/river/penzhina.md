@@ -24,4 +24,4 @@
 
 ## gloss
 
-The river that falls into [[water:penzhina-bay]] at the head of the Sea of Okhotsk.
+The river flows into [[water:penzhina-bay]] at the head of the Sea of Okhotsk.

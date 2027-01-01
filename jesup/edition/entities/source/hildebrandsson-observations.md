@@ -20,7 +20,4 @@
 
 ## gloss
 
-The meteorological observations of the *Vega*'s wintering, reduced by
-the Swedish meteorologist Hugo Hildebrand Hildebrandsson and printed in
-[[source:vega-1882]], I, pp. 598 to 649; the book's average temperatures at
-[[place:pitlekai]] come from it (chukchi-1-045).
+The Swedish meteorologist Hugo Hildebrand Hildebrandsson analysed the meteorological observations from the *Vega*'s wintering. They were printed in [[source:vega-1882]], I, pp. 598 to 649. Bogoras took the average temperatures at [[place:pitlekai]] from them (chukchi-1-045).

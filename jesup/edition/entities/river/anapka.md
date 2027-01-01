@@ -21,4 +21,4 @@
 
 ## gloss
 
-Koryak and Chukchee reindeer-breeders met at a fair on it before the Russians came (chukchi-1-076).
+Koryak and Chukchi reindeer-breeders met at a fair on it before the Russians came (chukchi-1-076).

@@ -19,6 +19,4 @@
 
 ## gloss
 
-Alpine knotweed. The book's *Polygonum polymorphum* took in several northern
-knotweeds that are now often kept apart, so the plant dug in Chukotka may be one
-of its near relatives.
+Alpine knotweed. The book's *Polygonum polymorphum* included several northern knotweeds that are now often separated. The plant dug in Chukotka may therefore be a closely related species.

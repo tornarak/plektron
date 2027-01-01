@@ -19,5 +19,4 @@
 
 ## gloss
 
-A place on the Arctic coast in the country of the maritime Chukchee, the home of one of
-two rival shamans in a tale (chukchi-materials-1-276).
+A place on the Arctic coast in the country of the Maritime Chukchi. One of two rival shamans in a tale lives there (chukchi-materials-1-276).

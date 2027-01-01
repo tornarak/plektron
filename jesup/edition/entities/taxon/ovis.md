@@ -21,7 +21,4 @@
 
 ## gloss
 
-The book's *sheep* is almost always the snow sheep, [[taxon:ovis-nivicola]], the one
-wild sheep of the region. Twice it does not say which: the sheep's or ox's blood pressed
-into brick tea (chukchi-1-256), and the sheep-skin coat Middendorff recommends for
-travel (chukchi-1-298). Either may be the domestic animal.
+In most passages *sheep* means the snow sheep, [[taxon:ovis-nivicola]], the only wild sheep of the region. Two passages may refer to domestic sheep. One mentions sheep's or ox's blood pressed into brick tea (chukchi-1-256). In the other, Middendorff recommends a sheep-skin coat for travel (chukchi-1-298).

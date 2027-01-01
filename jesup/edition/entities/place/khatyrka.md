@@ -21,4 +21,4 @@
 
 ## gloss
 
-Also the name of a river, and of the whole country of that division of the [[people:kerek]]. The river properly called [[river:khatyrka]] is farther east.
+The name also refers to a river and to the whole country of that division of the [[people:kerek]]. The river now called [[river:khatyrka]] is farther east.

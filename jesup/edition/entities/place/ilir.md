@@ -1,7 +1,7 @@
 # place:ilir — {I'lir}
 
 - by: unrecorded
-- review: model:claude-opus-5-6-coordinator
+- review: ed
 - within: land:kamchatka
 
 ## aliases
@@ -18,4 +18,4 @@
 
 ## gloss
 
-In northern [[land:kamchatka]]. Where it stood is uncertain. Modern Kultushino (Култушино) is in the right district, a few kilometres from [[place:tilliran]] and [[place:alut]], which Bogoras's list puts on either side of it; but the two names differ by more than a change of spelling.
+In northern [[land:kamchatka]]. Its exact position is uncertain. Modern Kultushino (Култушино) is in the right district, a few kilometres from [[place:tilliran]] and [[place:alut]]. Bogoras's list places Ilir between these two. However, the two names differ by more than spelling.

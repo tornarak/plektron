@@ -25,5 +25,4 @@
 
 ## gloss
 
-The long-tailed duck, *Clangula hyemalis*. The binomial the book sets is the
-one in use in 1904 and the genus has moved since; the bird is the same.
+The long-tailed duck. The book uses the scientific name of 1904, and the species has since been moved to the genus *Clangula*.

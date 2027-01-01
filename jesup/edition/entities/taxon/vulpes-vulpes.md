@@ -33,4 +33,4 @@
 
 ## gloss
 
-The red fox. Black fox, cross fox and gray fox are this animal as well: colour morphs the fur trade graded and priced apart, not species. The modern English gray fox is *Urocyon cinereoargenteus*, which is North American and does not occur here.
+The red fox. The black fox, the cross fox and the gray fox of the fur trade are colour forms of this species. Traders graded and priced them separately. In modern English the gray fox is *Urocyon cinereoargenteus*, a North American species.

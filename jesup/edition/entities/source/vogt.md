@@ -18,7 +18,4 @@
 
 ## gloss
 
-The naturalist Karl Vogt, cited only through [[source:mortillet-prehistorique]] for
-the claim that reindeer-breeding is impossible without the watch-dog; Bogoras
-answers that "Vogt knew only about the European Reindeer tribes" (chukchi-1-097).
-The book names no work.
+Bogoras cites the naturalist Karl Vogt only from [[source:mortillet-prehistorique]], for the claim that reindeer-breeding is impossible without the watch-dog. He answers that "Vogt knew only about the European Reindeer tribes" (chukchi-1-097). The book does not name a work by Vogt.

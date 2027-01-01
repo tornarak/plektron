@@ -19,4 +19,4 @@
 
 ## gloss
 
-In Providence Bay; Bogoras does not say where on it.
+The village was in Providence Bay. Bogoras does not give its exact position.

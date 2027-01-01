@@ -18,7 +18,4 @@
 
 ## gloss
 
-An урочище (a named tract) where Bogoras wrote down tales in 1896 and the spring of
-1897, from Aivan, Nyron and others. Where it lay is not known; probably in the Kolyma
-country, since the tellers and the seasons are those of his other recordings there,
-among them the ones made at [[place:sukharnoye]] on the Lower Kolyma.
+Bogoras recorded tales from Aivan, Nyron and others at this урочище (a named tract) in 1896 and the spring of 1897. Its location is unknown. It was probably in the Kolyma country, because Bogoras worked with the same tellers there in the same seasons, for example at [[place:sukharnoye]] on the Lower Kolyma.

@@ -15,8 +15,8 @@
 
 ## summary
 
-Two documentaries show the sea hunting of the Bering Strait coast that
-[[people:maritime-chukchi]] villages still live by. [[book-of-the-sea]] is set
+Two documentaries show sea hunting in [[people:maritime-chukchi]] villages on the
+Bering Strait. [[book-of-the-sea]] is set
 in Lorino, among Chukchi and Yupik whale and walrus hunters. [[hunters]] follows
 a Chukchi hunting community from winter to summer through fish, seal and whale.
 

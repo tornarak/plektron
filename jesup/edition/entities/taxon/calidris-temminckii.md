@@ -19,5 +19,4 @@
 
 ## gloss
 
-Bogoras calls this a “tern”, but the species is not classified among them: it is
-a small sandpiper, Temminck's stint.
+Bogoras calls this bird a “tern”, but it is Temminck's stint, a small sandpiper.

@@ -19,5 +19,4 @@
 
 ## gloss
 
-The ruff, *Calidris pugnax*. The genus has moved twice since the book set it —
-*Totanus*, then *Philomachus*, now *Calidris*.
+The ruff. Since the book was printed, the species has moved from the genus *Totanus* to *Philomachus* and then to *Calidris*.

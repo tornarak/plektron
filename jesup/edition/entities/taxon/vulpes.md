@@ -36,4 +36,4 @@
 
 ## gloss
 
-Where the book says only “fox” it may be the white fox, [[taxon:vulpes-lagopus]], or the red, [[taxon:vulpes-vulpes]].
+The word “fox” alone may mean the white fox, [[taxon:vulpes-lagopus]], or the red fox, [[taxon:vulpes-vulpes]].

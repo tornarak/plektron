@@ -22,4 +22,4 @@
 
 ## gloss
 
-Modern charts call it Мыс Олюторский, and so did the maps of Bogoras's day. He gives that name to another cape, [[place:cape-olutorsky]], on [[water:korf-bay]] (chukchi-1-032).
+Modern charts and the maps of Bogoras's time call this cape Мыс Олюторский. Bogoras uses that name for a different cape, [[place:cape-olutorsky]], on [[water:korf-bay]] (chukchi-1-032).

@@ -17,6 +17,4 @@
 
 ## gloss
 
-"Not far from [[place:markovo]], on the Middle Anadyr" — where
-[[person:pavlutsky]] was defeated and killed, March 21, 1747 (chukchi-1-035). The
-book's "Mayor" is the rank, Pavlutsky's own.
+The lake is near [[place:markovo]], on the Middle Anadyr. [[person:pavlutsky]] was defeated and killed there on March 21, 1747 (chukchi-1-035). “Mayor” is the Russian word for his rank, major.

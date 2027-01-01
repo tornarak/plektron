@@ -18,4 +18,4 @@
 
 ## gloss
 
-Krause confuses it with the larger {Lu'e_1ren}, so a village of this name with 20 houses is the other (chukchi-1-048).
+Krause confuses this village with the larger {Lu'e_1ren}. His village of this name with 20 houses is {Lu'e_1ren} (chukchi-1-048).

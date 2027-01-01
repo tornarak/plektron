@@ -19,4 +19,4 @@
 
 ## gloss
 
-The salmon family. Modern taxonomy puts [[taxon:coregonus]] inside it, as a subfamily; the book keeps the two apart.
+The salmon family. Modern taxonomy includes the whitefishes, [[taxon:coregonus]], in this family, but the book treats them separately.

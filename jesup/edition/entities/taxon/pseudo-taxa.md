@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+
 ## aliases
 
 | form | lang | auto | note |
@@ -14,6 +15,4 @@
 
 ## gloss
 
-Groupings the book's words make and no modern classification holds: [[taxon:algae]],
-three lineages with no common ancestor of their own, and [[taxon:lichenes]], a symbiosis
-the book calls moss.
+These groups in the book do not match any modern classification. [[taxon:algae]] includes three separate lineages. [[taxon:lichenes]] are symbiotic organisms, although the book calls them moss.

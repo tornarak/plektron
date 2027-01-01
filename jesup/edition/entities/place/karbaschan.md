@@ -19,4 +19,4 @@
 
 ## gloss
 
-A Yukaghir village with an [[people:even]] name. The point is read off Bogoras's map.
+A Yukaghir village with an [[people:even]] name. Its position comes from Bogoras's map.

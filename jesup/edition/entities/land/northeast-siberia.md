@@ -31,4 +31,4 @@
 
 ## gloss
 
-Bogoras never draws its bounds. The map shows the country from the [[river:yana]] to [[place:cape-prince-of-wales]], and from [[land:wrangel-island]] to the southern tip of [[land:kamchatka]].
+Bogoras does not define the boundaries of this region. The map shows the country from the [[river:yana]] to [[place:cape-prince-of-wales]], and from [[land:wrangel-island]] to the southern tip of [[land:kamchatka]].

@@ -19,4 +19,4 @@
 
 ## gloss
 
-On the left bank of the [[river:bolshoy-anyuy]], near its mouth. The point is a reading of Bogoras's map, and uncertain.
+On the left bank of the [[river:bolshoy-anyuy]], near its mouth. The position is estimated from Bogoras's map and is uncertain.

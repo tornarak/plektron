@@ -27,54 +27,50 @@
 
 Bogoras describes the people of this book in the vocabulary of nineteenth-century
 physical anthropology — cephalic indices, faces "strongly Mongolian in outline",
-bodies measured against those of "Caucasians". **That framework is not a
-superseded answer so much as a superseded question.** The traits it measured do
-not partition human populations into types, and where northeast Siberians came
-from is now read from genomes and from linguistic reconstruction instead: see
-[[sikora-2019]] and [[flegontov-2019]].
+bodies measured against those of "Caucasians". **This framework is
+obsolete.** The measured traits do not divide human populations into types.
+Researchers now study the origins of northeast Siberians through genomes and
+linguistic reconstruction ([[sikora-2019]]; [[flegontov-2019]]).
 
-**Chapter II is not its author's racial theory.** The [[event:jesup-expedition]] was designed and directed by
-[[person:boas]], whose programme set historical contact against race as the
-explanation of why peoples resemble each other, and Bogoras's comparisons here
-run consistently in one direction — narrowing the distance between the Chukchi
-and Europeans rather than widening it.
+**Chapter II does not present a racial theory.** [[person:boas]] designed and
+directed the [[event:jesup-expedition]]. He explained resemblances between peoples
+by historical contact rather than race. Bogoras's comparisons consistently place
+the Chukchi closer to Europeans.
 
 ## full
 
-### What the book is doing
+### The book's measurements and terms
 
 Chapter II opens on the physical type of the Chukchi, and 1-055 gives the method
 outright: "As ascertained from anthropological measurements", followed by a
 cephalic index. The measurements were part of the [[event:jesup-expedition]]'s
-brief, and 2-073 records what taking them was actually like in the field.
+programme. On 2-073 Bogoras describes the difficulty of taking them in the field.
 
-The categories Bogoras reaches for are [[people:mongoloids]] and
-[[people:caucasoids]], and the entries for both, with
-[[people:physical-anthropology]], explain what these words mean here.
+Bogoras uses the categories [[people:mongoloids]] and [[people:caucasoids]]. The
+entries for both, and the entry [[people:physical-anthropology]], explain the
+terms.
 
-A passage on 3-060 reads like degeneration theory and is not. Explaining why most
-marriages between the Chukchi and the Kolyma's Russians are childless, it notes that
-"even in the veins of the so-called Russian, blood really Russian and Caucasian
-is very scarce", and ties the sterility to "the exhaustion of vital force among
-the Russianized natives of the whole Kolyma region". The point is who those
-Russians are: Russianized natives, the [[people:yukaghir]] above all, whose
-decline 1-058 describes — clans dying out, the unmarried disproportionately
-many, the old pursuits given up, famine every spring, a people "considering
-their tribe doomed to destruction". The vital force is the will to live and to
-raise a family, lost to that collapse, and not a property of blood.
+On 3-060 Bogoras uses language that resembles degeneration theory. He explains
+there why most marriages between the Chukchi and the Kolyma's Russians are
+childless. He notes that "even in the veins of the so-called Russian, blood really
+Russian and Caucasian is very scarce", and he connects the sterility with "the
+exhaustion of vital force among the Russianized natives of the whole Kolyma
+region". These "Russians" are Russianized natives, mainly [[people:yukaghir]].
+Bogoras describes their decline on 1-058. Clans were dying out, many people stayed
+unmarried, and the old pursuits had been abandoned. Famine came every spring, and
+the people were "considering their tribe doomed to destruction". By "vital force"
+he means the will to live and to raise a family. He attributes its loss to this
+decline rather than to heredity.
 
 ### Modern Follow-Up
 
 [[sikora-2019]] sequenced ancient genomes from northeastern Siberia and
 described the deep population history of the region, and [[flegontov-2019]]
-traced Palaeo-Eskimo ancestry into Chukotka and North America — including into
-speakers of the Chukotko-Kamchatkan languages, which is where the genetic and
-the linguistic questions meet. [[glottolog-ckt]] is the current classification
+traced Palaeo-Eskimo ancestry in Chukotka and North America, including among
+speakers of the Chukotko-Kamchatkan languages. [[glottolog-ckt]] is the current classification
 of that family, to which Chukchi belongs.
 
-Two things are worth holding onto from the contrast. The modern account is about
-**populations and their histories of movement and contact**, not about types a
-face can be sorted into; and it reaches conclusions Bogoras's own framework had
-no way to state, while confirming the thing his fieldwork was actually organised
-around — that the peoples on the two sides of the Bering Strait are connected by
-history.
+Modern research describes **populations and their histories of movement and
+contact** rather than physical types. It also confirms the main premise of
+Bogoras's fieldwork, that the peoples on the two sides of the Bering Strait are
+connected by history.

@@ -19,5 +19,4 @@
 
 ## gloss
 
-The polar cod, the Arctic one of the three fishes the book calls *wachna*. The
-others are [[taxon:eleginus-gracilis]] and [[taxon:microgadus-proximus]].
+The polar cod. The book uses *wachna* for three fishes, and this is the Arctic one. The others are [[taxon:eleginus-gracilis]] and [[taxon:microgadus-proximus]].

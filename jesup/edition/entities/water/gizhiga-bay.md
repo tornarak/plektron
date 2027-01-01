@@ -25,4 +25,4 @@
 
 ## gloss
 
-It and [[water:penzhina-bay]] are both arms of Shelikhov Gulf, the northeastern reach of the [[water:okhotsk-sea]], with the Taygonos peninsula between them.
+Gizhiga Bay and [[water:penzhina-bay]] are the two arms of Shelikhov Gulf, in the northeast of the [[water:okhotsk-sea]]. The Taygonos peninsula separates them.

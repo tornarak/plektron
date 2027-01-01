@@ -19,5 +19,4 @@
 
 ## gloss
 
-At the mouth of the "Pantelerika" — "Panmeleryka" on modern maps — a tributary of the
-lower [[river:kolyma]]. The site appears to be that of the modern town of Cherskiy.
+At the mouth of the "Pantelerika", a tributary of the lower [[river:kolyma]]. Modern maps call this river "Panmeleryka". The site is probably that of the modern town of Cherskiy.

@@ -20,14 +20,16 @@
 
 [[person:bogoras]] opens his chapter on religion with a theory in five stages,
 and he offers it modestly: "Its value for me is the help it was to me in
-arranging the material in a systematic way" (2-003). The theory puts a layer of
-thought beneath Tylor's animism, as R. R. Marett had done in 1900 in
-"Pre-Animistic Religion" (reprinted in [[marett-1909]]), but it starts from
-perception where Marett started from awe. Its Creator receives no sacrifice
-(2-040), a point Andrew Lang had used against Tylor in 1898 ([[lang-1898]]), and
-Bogoras draws nothing from it. The series that printed the theory was edited by [[person:boas]], who in
-1896 had chosen the dream origin of the soul, Bogoras's fourth stage, as his
-example of a kind of reasoning he rejected ([[boas-1896]]).
+arranging the material in a systematic way" (2-003). Bogoras assumes a stage
+of thought before Tylor's animism. R. R. Marett had proposed a similar stage in
+1900 in "Pre-Animistic Religion" (reprinted in [[marett-1909]]). However, Bogoras
+derives it from perception and Marett derives it from awe. Bogoras also reports
+that the Creator receives no sacrifices (2-040). Andrew Lang had used similar
+reports against Tylor in 1898 ([[lang-1898]]), but Bogoras does not discuss this
+argument. [[person:boas]] edited the series in which the theory appeared. In 1896
+he had criticized this kind of reasoning ([[boas-1896]]). One of his examples was
+the claim that belief in the soul came from dreams, which is Bogoras's fourth
+stage.
 
 ## full
 
@@ -57,7 +59,7 @@ deities", "belong to the last stage of development". The whole plan is "an
 attempt to outline the way in which primitive man (Chukchee) reached the stage
 of animism" (2-003; [[tylor-1871]], ch. XI).
 
-### Beneath Tylor
+### Before animism
 
 He names his allies in a footnote on 2-004. He quotes Daniel G. Brinton's savage,
 to whom "the brute, the plant, the stone, the wandering orbs of night, the
@@ -67,22 +69,22 @@ abstract for the lowest stage of primitive religious thought". Andrew Lang, in
 *Myth, Ritual, and Religion*, "says still more definitely" that "the savage
 draws no hard line between himself and the things in the world".
 
-The closest parallel is one he does not cite. Marett read "Pre-Animistic
-Religion" to the British Association in 1899, and *Folk-Lore* printed it the
-next year. In it he named the same layer. A village shouting at an approaching
+Marett's theory is the closest parallel, but Bogoras does not cite it. Marett read
+"Pre-Animistic Religion" to the British Association in 1899, and *Folk-Lore*
+printed it the next year. In it he described the same stage. A village shouting at an approaching
 thunderstorm is "a simple straightforward act of personification. It is animism
 in the loose sense of some writers, or, as I propose to call it, animatism: but
 it is not animism in the strict scientific sense that implies the attribution,
 not merely of personality and will, but of 'soul' or 'spirit,' to the storm"
-([[marett-1909]], p. 14). The distinction is the one in Bogoras's footnote.
+([[marett-1909]], p. 14). Bogoras makes the same distinction in his footnote.
 
-They part over what lies at the root. For Marett it is a feeling: "Of all
-English words awe is, I think, the one that expresses the fundamental religious
-feeling most nearly" (p. 13). What that feeling meets he calls "a power", and
-he grants that the word "cannot but fail to preserve the vagueness of the
-original notion". For Bogoras the root is an inference from activity: "An
-object moves, and is alive" (2-004). The impersonal power he refused to
-Brinton is close to the power Marett put at the threshold.
+Marett and Bogoras disagree about the origin of religion. Marett finds it in a
+feeling: "Of all English words awe is, I think, the one that expresses the
+fundamental religious feeling most nearly" (p. 13). He calls the object of this
+feeling "a power", and he admits that the word "cannot but fail to preserve the
+vagueness of the original notion". Bogoras finds the origin in an inference from
+activity: "An object moves, and is alive" (2-004). He rejected Brinton's
+impersonal power, which resembles Marett's.
 
 ### Darwin's dog
 
@@ -91,7 +93,7 @@ umbrella occasionally moved by a breeze, represents evidently the same state of
 mind" (2-004). In Darwin it is a parasol, and Darwin draws the conclusion
 himself. The dog "must, I think, have reasoned to himself in a rapid and
 unconscious manner, that movement without any apparent cause indicated the
-presence of some strange living agent". His next sentence goes straight to
+presence of some strange living agent". In the next sentence he turns to
 religion: "The belief in spiritual agencies would easily pass into the belief
 in the existence of one or more gods" ([[darwin-1871]], ch. III).
 
@@ -103,7 +105,7 @@ cognitive science of religion, built on a disposition to detect agents
 ([[barrett-2000]]). Bogoras's first stage, with Darwin's dog as its emblem, is
 an early statement of that idea.
 
-### A Creator nobody feeds
+### The Creator receives no sacrifices
 
 The benevolent "Beings", the Creator among them, "are but little more than
 names". They "represent a very loose and indefinite personification of the
@@ -112,42 +114,44 @@ of the Indians". And "the Chukchee, however, point out that the Creator does not
 belong to those sacrificed to. They say there is no need to sacrifice to the
 Creator" (2-040).
 
-That was the fact on which Lang had built *The Making of Religion*, against
-Tylor. The high gods of the "lowest savages", he argued, are not ghosts grown
-great. "Not being ghosts, they crave no food from men, and receive no
+Lang had based *The Making of Religion* on similar reports and used them against
+Tylor. He argued that the high gods of the "lowest savages" did not develop from
+ghosts. "Not being ghosts, they crave no food from men, and receive no
 sacrifice, as do ghosts, or gods developed out of ghosts" ([[lang-1898]],
 p. 207). If such a being had come last, out of the cult of ghosts, "he ought to
 be the most fashionable object of worship, the latest developed, the most
-powerful, and most to be propitiated. He is the reverse" (p. 230). So he may
-have come first, and been neglected since. Wilhelm Schmidt, a priest and
+powerful, and most to be propitiated. He is the reverse" (p. 230). Lang
+concluded that belief in the high god may be older and may have been neglected
+later. Wilhelm Schmidt, a priest and
 ethnologist, built that suggestion into a theory of primitive monotheism, first
 in French ([[schmidt-1910]]) and then in the many volumes of *Der Ursprung der
 Gottesidee*.
 
-Bogoras records the fact, and the Chukchi's own reason for it, and goes on.
-Both men had the datum. Only Lang made an argument of it.
+Bogoras records the fact and the explanation that the Chukchi gave, but he draws
+no conclusion about the origin of religion.
 
 The same page shows the newest god joining the vaguest ones rather than
 replacing them: "With those who have been baptized, the Christian God, under
 the name of [{E'n~en~}](#lang-ckt), has taken a place side by side with these vague superior
 beings" (2-040).
 
-### A ladder that slips
+### The order of the stages
 
-The evolutionism of the period ran three claims together, and Bogoras holds
-them unequally. A sequence can be *unilinear*, one order for all peoples. It
-can be *monotonic*, so that no stage returns once it has passed. And it can be
-*meliorist*, each stage an improvement on the last.
+Evolutionists of the period combined three claims, and Bogoras accepts them to
+different degrees. A *unilinear* sequence has the same order for all peoples. In a
+*monotonic* sequence, a stage does not return after it has passed. In a
+*meliorist* sequence, each stage improves on the last.
 
 His five stages are one order, offered for "the religious concepts of primitive
-man in general" (2-003). But they are not a staircase. "In reality, all five
+man in general" (2-003). However, Bogoras does not separate the
+stages strictly in time. "In reality, all five
 stages, being very elementary, spring up almost simultaneously, and co-exist
 side by side." What changes is their balance: "the earlier stages gradually
 become extinct, while the later stages develop more fully, down to the last,
 which, in the present period, prevails among the most primitive tribes" (2-006).
-The ranking here is of ideas within a people, not of peoples against each
-other, and nothing in the chapter calls a later stage better. The ranking of
-peoples comes in the chapter on shamanism, where Chukchi shamanism "has not
+In this chapter Bogoras ranks ideas within one people and does not call the later
+stages better. He ranks peoples in the chapter on shamanism, where he says that
+Chukchi shamanism "has not
 reached a stage of development high enough to have drums or clothing of
 peculiar form" (2-187).
 
@@ -163,13 +167,14 @@ mankind has developed everywhere", and its second example was the soul:
 > lead to the same ideas. ([[boas-1896]], pp. 904–905)
 
 "Until this is done, the presumption is always in favor of a variety of courses
-which historical growth may have taken." Bogoras's fourth stage is the inference
-Boas named: the soul belongs to the stage of the genius, and "in the more
-primitive stages, man, probably, was unable to analyze his dreams" (2-005).
+which historical growth may have taken." Bogoras derives the soul from
+dreams in the same way. He places the idea of the soul in his fourth stage, the
+stage of the genius, and writes that "in the more primitive stages, man, probably, was unable to
+analyze his dreams" (2-005).
 
-Bogoras's own framing leaves room for both. He offers the theory not as a law
-but as a way of filing the evidence, whose value "is the help it was to me in
-arranging the material" (2-003). The chapter is in fact ordered by it: material
-objects considered as alive, animals as men, owners or masters, and so on to
-the spirits. A scheme that sorts the evidence does not have to be true of
-history, and Boas's argument does not forbid that use.
+The two positions are compatible. Bogoras offers the theory as a way to arrange
+his evidence and not as a law. Its value "is the help it was to me in arranging
+the material" (2-003). The chapter follows this arrangement: material objects
+considered as alive, animals as men, owners or masters, and so on to the spirits.
+Boas objected to such schemes as history, and his argument does not apply to a
+scheme used only to arrange evidence.

@@ -13,4 +13,4 @@
 
 ## gloss
 
-Two rivers, told apart by the country the sentence is in. In the Anadyr country and along the Koryak border it is the [[river:velikaya]], a river running into the Anadyr's estuary, which the Russians call Большая рѣка, "the big river" (chukchi-1-046, chukchi-1-158, chukchi-1-205). On the Arctic shore it is the [[river:rauchua]], which chukchi-3-192 glosses "Large Baranikha River".
+The name refers to two rivers. In the Anadyr country and along the Koryak border it is the [[river:velikaya]], which flows into the Anadyr's estuary. The Russians call this river Большая рѣка, "the big river" (chukchi-1-046, chukchi-1-158, chukchi-1-205). On the Arctic shore it is the [[river:rauchua]]. Its name is translated as "Large Baranikha River" on chukchi-3-192.

@@ -16,4 +16,4 @@
 
 ## gloss
 
-A Reindeer Chukchee herd-owner of the Omolon, whom the Russian administration made “principal chief” of the Chukchee (chukchi-1-099).
+A Reindeer Chukchi herd-owner of the Omolon, whom the Russian administration made “principal chief” of the Chukchi (chukchi-1-099).

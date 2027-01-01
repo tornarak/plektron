@@ -22,4 +22,4 @@
 
 ## gloss
 
-“Konyam Bay” is Nordenskiöld's own rendering, given to the bay during the *Vega*'s passage and carried into English from there, which is why it appears on no Russian map.
+Nordenskiöld gave the bay the name “Konyam Bay” during the *Vega*'s passage. English maps adopted this name, but Russian maps do not use it.

@@ -14,4 +14,4 @@
 
 ## gloss
 
-“Rich in reindeer” (chukchi-1-031): what the [[people:reindeer-chukchi]] call themselves. It is the Reindeer [[people:koryak]]'s name for themselves too (chukchi-3-057).
+The word means “rich in reindeer” (chukchi-1-031). The [[people:reindeer-chukchi]] and the Reindeer [[people:koryak]] both use it as a name for themselves (chukchi-3-057).

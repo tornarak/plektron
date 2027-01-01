@@ -19,5 +19,4 @@
 
 ## gloss
 
-The fourhorn sculpin, *Myoxocephalus quadricornis*. The fish has left the genus the book
-gives it since 1904.
+The fourhorn sculpin. Since 1904 the species has been moved from the genus in the book to *Myoxocephalus*.

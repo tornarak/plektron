@@ -18,7 +18,4 @@
 
 ## gloss
 
-Wild and domesticated reindeer are one species; the book treats them as two conditions
-of it. The binomial is never printed — the book says *reindeer* and no more; *tarandus*
-appears only inside the names of the flies that live on it ([[taxon:hypoderma-tarandi]],
-[[taxon:cephenemyia-trompe]]).
+Wild and domesticated reindeer belong to the same species, and the book treats them as two forms of it. It does not print the Latin name. The word *tarandus* appears only in the names of two reindeer flies ([[taxon:hypoderma-tarandi]], [[taxon:cephenemyia-trompe]]).

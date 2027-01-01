@@ -23,4 +23,4 @@
 
 ## gloss
 
-The expedition financed by the Siberian gold magnate Innokentiy Mikhailovich Sibiryakoff, under which Bogoras worked in the Kolyma district in 1895–98. The Materials call it the Yakut Expedition.
+The Siberian gold magnate Innokentiy Mikhailovich Sibiryakoff financed this expedition. Bogoras worked for it in the Kolyma district in 1895–98. The Materials call it the Yakut Expedition.

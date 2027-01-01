@@ -19,5 +19,4 @@
 
 ## gloss
 
-Horseflies. The English word names the family, and the book identifies no
-species.
+Horseflies. The English word refers to the whole family, and the book does not identify a species.

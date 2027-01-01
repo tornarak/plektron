@@ -19,4 +19,4 @@
 
 ## gloss
 
-The reindeer throat bot, whose maggots live in the nostrils and throat (chukchi-1-108). *Œdemagena tarandi*, the name the book gives it, is a misnomer: it is an old name of the warble fly, [[taxon:hypoderma-tarandi]], the one of the back. The habits described leave no doubt which fly is meant.
+The reindeer throat bot. Its maggots live in the nostrils and throat of the reindeer (chukchi-1-108). The book calls it *Œdemagena tarandi*, but this is an old name of the warble fly, [[taxon:hypoderma-tarandi]], whose maggots live in the back. Bogoras's description clearly refers to the throat bot.

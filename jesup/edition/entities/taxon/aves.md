@@ -39,4 +39,4 @@
 
 ## gloss
 
-The birds. Birds of prey (chukchi-1-252) takes in hawks, eagles and falcons, which are not each other's closest relatives, and owls, which are further still. Eagle (chukchi-1-253) may be the white-tailed eagle or the golden eagle: both occur in the country, and the page does not say which.
+The birds. “Birds of prey” (chukchi-1-252) includes hawks, eagles, falcons and owls, although these groups are not closely related. “Eagle” (chukchi-1-253) may mean the white-tailed eagle or the golden eagle. Both live in the region, and the page does not specify the species.

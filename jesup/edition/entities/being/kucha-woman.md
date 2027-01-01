@@ -24,6 +24,4 @@
 
 ## gloss
 
-One of the two very old women of the healing incantations, owners of all kinds of charms
-and on the whole benevolent sorceresses (chukchi-materials-1-188,
-chukchi-materials-1-190).
+One of two very old women in the healing incantations. They own all kinds of charms and are mostly benevolent sorceresses (chukchi-materials-1-188, chukchi-materials-1-190).

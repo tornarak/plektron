@@ -20,8 +20,4 @@
 
 ## gloss
 
-John Ross's *Narrative of a Second Voyage in Search of a North-West Passage*
-(1835). The book cites it at chukchi-1-158 as "J. Ross", by way of
-[[source:boas-1888]], and titles it "for the Discovery of a North West Passage",
-which is the wording of [[source:parry-second-voyage]]'s title rather than this
-one's. Not in Authorities Quoted.
+John Ross's *Narrative of a Second Voyage in Search of a North-West Passage* (1835). Bogoras cites it as "J. Ross" on chukchi-1-158, from [[source:boas-1888]]. He gives its title as "for the Discovery of a North West Passage", but these words belong to the title of [[source:parry-second-voyage]]. Authorities Quoted does not list it.

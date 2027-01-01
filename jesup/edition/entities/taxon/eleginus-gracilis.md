@@ -26,7 +26,4 @@
 
 ## gloss
 
-The saffron cod. *Eleginus navaga*, the name the book sets, is a misnomer: it
-belongs to the navaga, a relative in the White Sea and the seas east of it. The
-book means the Pacific fish: it places it there, and gives Pallas's *Gadus
-wachna* as its other name.
+The saffron cod. The book calls it *Eleginus navaga*, but that name belongs to the navaga, a related fish of the White Sea and the seas east of it. Bogoras means the Pacific fish, because he describes it in the Pacific and gives Pallas's *Gadus wachna* as its other name.

@@ -21,6 +21,4 @@
 
 ## gloss
 
-The upland between the [[river:anadyr]] and the Pacific watersheds, the range being the
-divide itself. On Bogoras's map it runs east-southeast from about
-[[place:chukchee-fair]] to the head of the [[river:opuka]].
+The upland between the [[river:anadyr]] and the Pacific watersheds. The range itself forms the divide. On Bogoras's map it runs east-southeast from about [[place:chukchee-fair]] to the head of the [[river:opuka]].

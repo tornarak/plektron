@@ -41,4 +41,4 @@
 
 ## gloss
 
-The arctic fox, the book's white fox. Blue fox is the same species, its blue morph. Much of the older literature calls this animal *Alopex lagopus*.
+The arctic fox, which the book calls the white fox. The blue fox is a colour form of the same species. Older works often call this animal *Alopex lagopus*.

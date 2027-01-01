@@ -17,5 +17,4 @@
 
 ## gloss
 
-Vol. VIII, No. 1 of the Jesup Expedition's series, published in 1910. The book cites it as
-*Chukchee Texts* (eskimo-1-018, eskimo-1-050).
+Vol. VIII, No. 1 of the Jesup Expedition's series, published in 1910. *The Eskimo of Siberia* cites it as *Chukchee Texts* (eskimo-1-018, eskimo-1-050).

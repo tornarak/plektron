@@ -23,4 +23,4 @@
 
 ## gloss
 
-Not to be confused with [[land:st-lawrence-island]].
+This bay is on the Chukotka coast. [[land:st-lawrence-island]] is a different place.

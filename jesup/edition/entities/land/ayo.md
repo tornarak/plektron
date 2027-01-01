@@ -21,4 +21,4 @@
 
 ## gloss
 
-Probably Ayon Island, at the mouth of [[water:chaunskaya-bay]], about 270 km east of the Kolyma's mouth, with Cape Shelagsky beyond it: the distance, the direction, the Shelag setting and the name all agree, though nothing in the book says so.
+Probably Ayon Island, at the mouth of [[water:chaunskaya-bay]], about 270 km east of the Kolyma's mouth. Cape Shelagsky lies beyond it. The distance, the direction, the Shelag setting and the name all support this identification, but the book does not confirm it.

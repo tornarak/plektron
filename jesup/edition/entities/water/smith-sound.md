@@ -19,4 +19,4 @@
 
 ## gloss
 
-In Greenland.
+Between Greenland and Ellesmere Island.

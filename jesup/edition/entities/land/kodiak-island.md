@@ -21,4 +21,4 @@
 
 ## gloss
 
-The island off the Gulf of Alaska, not the Bering Strait shore the rest of [[land:alaska]] in this book is.
+The island is in the Gulf of Alaska. Most other Alaskan places in the book are on Bering Strait.

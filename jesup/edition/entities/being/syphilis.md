@@ -20,4 +20,4 @@
 
 ## gloss
 
-Its Chukchee name means “Chuvan Being”. The Chukchee probably had the disease by way of the [[people:chuvans]], who traded between them and the [[people:russians]] (chukchi-1-063).
+The Chukchi name means “Chuvan Being”. The disease probably reached the Chukchi through the [[people:chuvans]], who traded between them and the [[people:russians]] (chukchi-1-063).

@@ -1,7 +1,7 @@
 # person:korawhe — {Kora'whe+}
 
 - by: model:opus-5-6
-- review: model:claude-opus-5-6-coordinator
+- review: ed
 
 ## aliases
 
@@ -23,6 +23,4 @@
 
 ## gloss
 
-A shaman of the Anui country, healed by spirits when young, who gave up all but harmless
-tricks when his illness came back (chukchi-2-156, chukchi-2-157). He told the vision in
-the *Materials* (chukchi-materials-1-441).
+A shaman of the Anui country. Spirits healed him when he was young. He gave up all but harmless tricks when his illness returned (chukchi-2-156, chukchi-2-157). He told the vision in the *Materials* (chukchi-materials-1-441).

@@ -20,4 +20,4 @@
 
 ## gloss
 
-The whitefish family. Modern taxonomy has folded it into Salmonidae as the subfamily Coregoninae.
+The whitefish family. Modern taxonomy treats it as the subfamily Coregoninae of the Salmonidae.

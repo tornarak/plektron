@@ -1,7 +1,7 @@
 # person:sibiryakoff — Innokentiy Mikhailovich Sibiryakoff
 
 - by: model:sonnet-5-6
-- review: model:opus-5-6
+- review: ed
 
 ## aliases
 
@@ -10,12 +10,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Инокентіемъ Михайловичемъ Сибиряковымъ | ru | yes | |
-| Иннокентіемъ Михайловичемъ Сибиряковымъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Инокентіемъ Михайловичемъ Сибиряковымъ | ru | yes | | model:sonnet-5-6 | model:opus-5-6 |
+| Иннокентіемъ Михайловичемъ Сибиряковымъ | ru | yes | | model:sonnet-5-6 | model:opus-5-6 |
 
 ## gloss
 
-The patron whose gift paid for the [[event:sibiryakoff-expedition]]
-(chukchi-materials-1-015, chukchi-materials-1-021).
+He paid for the [[event:sibiryakoff-expedition]] (chukchi-materials-1-015, chukchi-materials-1-021).

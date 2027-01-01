@@ -29,4 +29,4 @@
 
 ## gloss
 
-The Eskimo of the American side of the strait, including the Diomede Islanders. Their Chukchee name {Yi_ki_rg.a'uli_t}, “large-mouthed”, is for the labrets they wore (chukchi-1-041). Labret-wearing is the Bering Strait {=Iñupiat}'s, and tells them from the Eskimo of the Asian shore.
+The Eskimo of the American side of the strait, including the Diomede Islanders. Their Chukchi name {Yi_ki_rg.a'uli_t}, “large-mouthed”, refers to the labrets they wore (chukchi-1-041). The {=Iñupiat} of Bering Strait wore labrets, but the Eskimo of the Asian shore did not.

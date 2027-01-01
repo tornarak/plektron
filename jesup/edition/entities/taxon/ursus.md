@@ -36,4 +36,4 @@
 
 ## gloss
 
-Where the book says only “bear” it is often the polar bear, carried on from an earlier mention (chukchi-1-183, chukchi-1-184, chukchi-2-135).
+The word “bear” alone often means the polar bear when the book has just mentioned polar bears (chukchi-1-183, chukchi-1-184, chukchi-2-135).

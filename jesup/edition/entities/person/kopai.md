@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+
 ## aliases
 
 | form | lang | auto | note |
@@ -15,5 +16,4 @@
 
 ## gloss
 
-A man "who claimed to belong to the Shelag tribe" (chukchi-1-038), and one of the last
-witnesses Bogoras has for that people. See [[people:shelag]].
+A man "who claimed to belong to the Shelag tribe" (chukchi-1-038). He was one of Bogoras's last witnesses for that people. See [[people:shelag]].

@@ -23,4 +23,4 @@
 
 ## gloss
 
-“Bear River”, in Chukchee and in Russian. A tiny stream on Bogoras's map, very close to the coast, which does not seem to exist any more.
+The name means “Bear River” in both Chukchi and Russian. Bogoras's map shows a tiny stream very close to the coast, but it does not seem to exist any more.

@@ -37,4 +37,4 @@
 
 ## gloss
 
-Which hare is meant is not certain, since the book gives no Latin name.
+The species is uncertain, because the book gives no Latin name.

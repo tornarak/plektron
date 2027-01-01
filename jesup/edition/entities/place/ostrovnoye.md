@@ -36,4 +36,4 @@
 
 ## gloss
 
-Where the Anui fair settled, after being held at several places on the two Anui rivers (chukchi-1-078).
+The Anui fair was held at several places on the two Anui rivers and finally settled here (chukchi-1-078).

@@ -24,4 +24,4 @@
 
 ## gloss
 
-East of the village of [[place:khatyrka]], which has the same name in Russian.
+The river is east of the village of [[place:khatyrka]], which has the same Russian name.

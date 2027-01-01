@@ -22,4 +22,4 @@
 
 ## gloss
 
-Memoirs AMNH Vol. X, and Vol. VI of the Jesup series. Parts 2 and 3 cite it as “Vol. VI”. It is not in Authorities Quoted, which went to press in 1904, before the work existed.
+Volume X of the Memoirs of the AMNH and Volume VI of the Jesup series. Parts 2 and 3 cite it as “Vol. VI”. Authorities Quoted does not list it, because the list was printed in 1904, before the work appeared.

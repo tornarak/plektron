@@ -23,5 +23,4 @@
 
 ## gloss
 
-The spotted or largha seal. The book prints the name J. A. Allen had just given
-it; the species had been described long before, and keeps the older name.
+The spotted or largha seal. The book uses the name that J. A. Allen had recently given it. The species had been described much earlier, and the older name is now used.

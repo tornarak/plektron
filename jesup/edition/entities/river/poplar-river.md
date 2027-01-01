@@ -1,7 +1,7 @@
 # river:poplar-river — Poplar River
 
 - by: unrecorded
-- review: model:claude-opus-5-6-coordinator
+- review: ed
 - within: river:maliy-anyuy
 
 ## aliases
@@ -17,6 +17,4 @@
 
 ## gloss
 
-"An affluent of the Small Anui" (chukchi-1-067), named once. An English translation of a
-native name, like [[river:keperveyem]] and [[river:belaya]]; the native form is not
-printed, and the river has not been identified.
+"An affluent of the Small Anui" (chukchi-1-067). The English name is a translation of a native name, as with [[river:keperveyem]] and [[river:belaya]]. The book does not print the native name, and the river has not been identified.

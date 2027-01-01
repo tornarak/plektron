@@ -32,4 +32,4 @@
 
 ## gloss
 
-Hunters, fishers and herders to the west of the Chukchee, who lost much of their land to them after the Cossacks withdrew. The [[people:chuvans]] are a part of them.
+Hunters, fishers and herders to the west of the Chukchi. They lost much of their land to the Chukchi after the Cossacks withdrew. The [[people:chuvans]] are a part of this people.

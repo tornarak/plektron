@@ -18,4 +18,4 @@
 
 ## gloss
 
-Probably the fair on the [[river:opuka]] (chukchi-1-080). The point is read off Bogoras's map. “The Chukchee fair” on chukchi-1-078 is the Anui fair, at [[place:ostrovnoye]].
+Probably the fair on the [[river:opuka]] (chukchi-1-080). Its position comes from Bogoras's map. “The Chukchee fair” on chukchi-1-078 is the Anui fair, at [[place:ostrovnoye]].

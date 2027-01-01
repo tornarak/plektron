@@ -6,7 +6,8 @@ description: Give the names a book prints their entries — send entry-agents ov
 # Curate entities
 
 **What earns an entry, its class, its spellings and their modes, and what its description
-says are `.claude/agents/entry-agent.md`'s, whole**, and hold for whoever writes one. This
+says and how it is worded are `.claude/agents/entry-agent.md`'s, whole**, and hold for whoever
+writes one. Its rules on wording hold for the editor's notices and supplements too. This
 says how to send that agent, and what only the editor or you do.
 
     uv run harness ruling open --all --kind no_entry --root ROOT

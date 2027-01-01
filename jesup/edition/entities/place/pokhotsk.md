@@ -27,4 +27,4 @@
 
 ## gloss
 
-Modern Pokhodsk, on the left bank of the Pokhodskaya channel, the western arm of the Kolyma delta, about 40 km north-west of Chersky. A settlement since the 1640s, so the book's village and the modern one are taken to be the same site.
+Modern Pokhodsk, on the left bank of the Pokhodskaya channel, the western arm of the Kolyma delta, about 40 km north-west of Chersky. The settlement has existed since the 1640s, so the book's village was probably at the same site.

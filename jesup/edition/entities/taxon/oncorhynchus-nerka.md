@@ -22,5 +22,4 @@
 
 ## gloss
 
-The sockeye. **chukchi-1-190 sets two names for it and says they are one**: "red salmon
-(O. lycaodon or niarka)". Neither is current.
+The sockeye. The book gives two Latin names for the same species, "red salmon (O. lycaodon or niarka)" (chukchi-1-190). Neither name is current.

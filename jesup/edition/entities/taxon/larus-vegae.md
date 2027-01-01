@@ -19,5 +19,4 @@
 
 ## gloss
 
-The Vega gull, the herring gull of northeast Asia. The book's *Larus argentatus* then
-took in every herring gull, and is now kept for the European one.
+The Vega gull, the herring gull of northeast Asia. In Bogoras's time *Larus argentatus* included all herring gulls, but the name now refers only to the European one.

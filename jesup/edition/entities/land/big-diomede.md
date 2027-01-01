@@ -25,5 +25,4 @@
 
 ## gloss
 
-The island the book places opposite Naukan (chukchi-materials-1-282); its Chukchee name is
-that of the larger, western one of [[land:diomede-islands]].
+The book places this island opposite Naukan (chukchi-materials-1-282). It has the same Chukchi name as the larger, western island of [[land:diomede-islands]].

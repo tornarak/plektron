@@ -18,4 +18,4 @@
 
 ## gloss
 
-In the basin of the [[river:krasnaya]], and not on the [[river:tumanskaya]], whose name it has. The point is read off Bogoras's map.
+The fair was held near the mountain {I'rg.u-n~ei}, chiefly for the {Telqa:'p} Chukchi (chukchi-1-080). The Russians called this group “Tumanskiye Chukchee” (chukchi-1-046). Its position is approximate and comes from a blurred dot on Bogoras's map, near the watershed between the [[river:krasnaya]] and the [[river:velikaya]].

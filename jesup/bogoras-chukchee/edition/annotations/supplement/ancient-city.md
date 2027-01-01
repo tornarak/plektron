@@ -17,19 +17,19 @@
 
 ## summary
 
-The hearth, the marriage-rite and the cult of the dead that [[person:bogoras]]
-describes among the [[people:reindeer-chukchi]] follow, article by article, the
-argument of Fustel de Coulanges's *La {=Cité} antique* ([[fustel-1864]];
-[[small-1874]]). Fustel's argument was that the family of early Greece and Rome
-was made by a religion of the hearth and the dead, and not by birth. Each
-family keeps a fire that may not mingle with another's. Kinship means a share
-in that fire. A bride renounces her father's hearth for her husband's. Property
-goes with the rites. The dead live where they lie and must be fed there.
+[[person:bogoras]]'s account of the hearth, the marriage-rite and the cult of the
+dead among the [[people:reindeer-chukchi]] closely matches the argument of Fustel
+de Coulanges's *La {=Cité} antique* ([[fustel-1864]];
+[[small-1874]]). Fustel argued that a religion of the hearth and the dead,
+rather than birth, created the family in early Greece and Rome. Each family kept
+its own fire and did not mix it with another's. People were kin because they shared
+a fire. A bride left her father's hearth for her husband's. Heirs received the
+property together with the rites. The dead lived in their graves, and their
+families fed them there.
 
-Bogoras never makes the comparison, although he argues with the theory of
-religion it belongs to (2-006) and draws classical parallels elsewhere for far
-less. The long text sets the two books side by side, and then says where the
-tundra departs from Fustel's city, which matters as much.
+Bogoras does not mention Fustel, although he discusses a related theory of religion
+(2-006) and often compares the Chukchi with the ancient world. The full text
+compares the two books and then describes their differences.
 
 ## full
 
@@ -91,9 +91,9 @@ quotes Cicero: "Religion prescribes that the property and the worship of a
 family shall be inseparable, and that the care of the sacrifices shall always
 devolve upon the one who receives the inheritance."
 
-A house with no son has a remedy in both books. Fustel's is a daughter given in
-marriage on the condition that her son counts as her father's (Manu, and
-Athenian law). Bogoras's is a daughter made principal heir, whose husband
+Both books describe a solution for a family with no son. In Fustel, a daughter
+marries on the condition that her son counts as her father's (Manu, and Athenian
+law). In Bogoras, a daughter becomes the principal heir, and her husband
 "renounces his own hearth and house, and is adopted into her family" (2-087).
 
 ### The dead
@@ -107,35 +107,36 @@ and eat!", and he receives his share. Helped in this way, he protects: in the
 tales the "principal inhabitant" wards off attacks, and "presumably it is an
 ancestor or near relative of the campers, who helps his own people" (2-249).
 
-This is Fustel's first book almost whole: "man lived in the tomb", "on certain
+Fustel's first book has close parallels: "man lived in the tomb", "on certain
 days of the year a meal was carried to every tomb", and the {=Platæans} "pronounced
 a formula by which they called the dead to come and partake of this repast".
 "If a deceased person on being neglected became a malignant spirit, one who was
 honored became on the other hand a tutelary deity" (Book I, ch. 1–2).
 
-One detail goes further than Fustel could. Each family's place of sacrifice to
+One detail supports Fustel's theory better than his own evidence. Each family's place of sacrifice to
 the dead, in the cemetery, "is called 'hearth enclosure' ([{pe+nu'kwun}](#lang-ckt))" (2-268).
 Fustel's central claim is that the hearth and the dead are one religion. For
-Rome he could only infer it, from a Greek place of sacrifice before the tomb,
+Rome he inferred it from a Greek place of sacrifice before the tomb,
 the Roman tomb's *culina*, and a note in Servius that the dead were once buried
 in the house. "This is merely a conjecture, and we have no proof of it" (Book I,
-ch. 3). Here the hearth's name is applied to the grave itself.
+ch. 3). The Chukchi used the word "hearth" for the place of sacrifice in
+the cemetery.
 
-### Where the tundra departs from the city
+### Differences
 
-- **No soil.** Fustel derives private property from a hearth fixed to the ground
+- **Land.** Fustel derives private property from a hearth fixed to the ground
   and a tomb that cannot be moved: "The tent covers the Arab, the wagon the
   Tartar; but a family that has a domestic hearth has need of a permanent
-  dwelling" (Book II, ch. 6). The Reindeer Chukchi live in tents and keep the
-  hearth-law in full, and graves are visited only "as often as time and
-  occasion permit" (2-265). The property that follows the rites is the herd and
-  its brands.
+  dwelling" (Book II, ch. 6). The Reindeer Chukchi lived in tents and kept all
+  the rules of the hearth. They visited graves only "as often as time and occasion
+  permit" (2-265). Their heirs received the herd and its brands together with the
+  rites.
 - **Women keep the hearth.** Fustel's father "is the priest … the depositary of
   the mysterious rites of the worship". Here "all sacred objects of the
   household, as well as the house itself, are in the care of the women", the
   woman of the house is "the hearth-keeper", and "the women are more expert than
-  the men in the details of ceremonials" (2-087). A daughter-heir does not just
-  pass the line on, as Fustel's does. She holds the title herself.
+  the men in the details of ceremonials" (2-087). In Fustel a daughter only
+  passes the inheritance to her son, but a Chukchi daughter inherited it herself.
 - **The dead are graded.** Fustel: "no distinction was made among the dead."
   Bogoras: "only the most respected among the dead receive such proofs of
   consideration" (2-265). A man whose herd is growing, "unwilling to unite the
@@ -147,7 +148,7 @@ ch. 3). Here the hearth's name is applied to the grave itself.
   harpoons and lances before the people "run away in a most hurried manner"
   (2-268).
 
-### Two Chukchi peoples, one cult
+### Reindeer and Maritime Chukchi
 
 Bogoras files the hearth under "Family Charms of the Reindeer Chukchee" and says
 the charms of the [[people:maritime-chukchi]] differ "largely due to differences
@@ -157,24 +158,22 @@ years it is neglected to a considerable degree". And "so great is the value of
 skins and timber" that an heirless house is not left to rot: "some distant
 relatives will surely come, tear down the house, and divide the spoils" (2-090).
 
-This edition offers a reading of that contrast, and it is only a reading. Both
-peoples share one language, one cosmology and one cult of the dead (the Maritime
-families keep "hearth enclosures" too, 2-268). The hearth-law is full where the
-family's wealth is a herd that is inherited and divided between heirs, and slack
-where it is not. If that is right, the bond between hearth and property that
-Fustel took to be a peculiarity of one ancient people is something that grows
-wherever there is inherited wealth to attach to the fire. It does not need a
-fixed field.
+Inheritance is one possible explanation of this contrast. Both groups share a
+language, a cosmology and a cult of the dead (the Maritime families also have
+"hearth enclosures", 2-268). The Reindeer Chukchi divided an inherited herd between
+heirs and kept the rules of the hearth strictly. The Maritime Chukchi had no herd
+to inherit and kept the rules less strictly. Fustel believed that the connection
+between hearth and property was peculiar to one ancient people and depended on land.
+The Chukchi evidence suggests that it can develop wherever families inherit wealth.
 
-### Why Bogoras does not say so
+### Bogoras and Fustel
 
-He does not cite Fustel, and the silence is telling. In a note on 2-006 he takes
-up the theory that ancestor-worship is the source of religion, in Herbert
+Bogoras does not cite Fustel. In a note on 2-006 he discusses the theory that ancestor-worship is the source of religion, in Herbert
 Spencer's version. Fustel's book is that theory's best-known statement for the
 classical world. Elsewhere he readily compares the Chukchi with antiquity: the
 [{ke'let}](#lang-ckt) with "nymphs, dryads, and other genii of the Greeks and Romans" (2-016),
 the Furies (2-197), and the names compounded with "Dawn" and "Light" with "the
-ancient names of Aryan peoples" (2-245). His theoretical company is Tylor (2-003)
-and Spencer, and in Part III, Westermarck. The likeliest reading is that he did
-not know the book. If so, his account is worth more as evidence, because it was
-recorded by someone with no stake in the theory it matches.
+ancient names of Aryan peoples" (2-245). The theorists he discusses are Tylor
+(2-003) and Spencer, and in Part III also Westermarck. He probably did not know
+Fustel's book. In that case his account is stronger evidence for the theory,
+because Fustel did not influence it.

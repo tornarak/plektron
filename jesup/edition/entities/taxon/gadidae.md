@@ -18,4 +18,4 @@
 
 ## gloss
 
-The cod family, the book's *Gadi*, which is the plural of [[taxon:gadus]]. Wachna is the Russian name of several of them (chukchi-1-191).
+The cod family. The book's *Gadi* is the plural of [[taxon:gadus]]. Wachna is the Russian name of several species in the family (chukchi-1-191).

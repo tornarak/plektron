@@ -37,4 +37,4 @@
 
 ## gloss
 
-The “mice” that store roots on the tundra (chukchi-1-254) are voles or lemmings, [[taxon:arvicolinae]], rather than mice in any narrow sense.
+The “mice” that store roots on the tundra (chukchi-1-254) are voles or lemmings, [[taxon:arvicolinae]], and not true mice.

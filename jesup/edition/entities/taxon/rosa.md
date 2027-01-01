@@ -19,6 +19,4 @@
 
 ## gloss
 
-*Sweet-brier* names *R. rubiginosa* in British usage, a plant of no Siberian occurrence;
-in accounts of northeastern Asia the word is the ordinary rendering of the prickly rose,
-*R. acicularis*. Which of them Bogoras had in mind the page does not say.
+In British usage *sweet-brier* means *R. rubiginosa*, which does not grow in Siberia. Accounts of northeastern Asia usually use the word for the prickly rose, *R. acicularis*. The page does not show which species Bogoras meant.

@@ -24,4 +24,4 @@
 
 ## gloss
 
-Where it stood is uncertain. Bogoras's register sets it on the Arctic coast after Enurmin (chukchi-1-053); chukchi-3-117 puts the land {Ne'ten} near [[place:east-cape]].
+Its position is uncertain. Bogoras's register places it on the Arctic coast after Enurmin (chukchi-1-053), but chukchi-3-117 places the land {Ne'ten} near [[place:east-cape]].

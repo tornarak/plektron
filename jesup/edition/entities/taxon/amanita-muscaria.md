@@ -29,5 +29,4 @@
 
 ## gloss
 
-The fly-agaric. The book's *Agaricus* is the old genus of nearly every gilled
-mushroom; this one has been *Amanita* since it was divided.
+The fly-agaric. The genus *Agaricus* formerly included nearly all gilled mushrooms. This species has belonged to *Amanita* since the genus was divided.

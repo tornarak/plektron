@@ -18,4 +18,4 @@
 
 ## gloss
 
-Not {Ne'te-ke'n~ic^vun}, on the same page (chukchi-1-053).
+{Ne'te-ke'n~ic^vun}, on the same page, is a different village (chukchi-1-053).

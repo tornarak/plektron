@@ -16,7 +16,4 @@
 
 ## gloss
 
-*Краткій отчетъ объ изслѣдованіи чукочъ Колымскаго края* — "Short report on the study of the
-Chukchee of the Kolyma country" — [[person:bogoras]]'s report, with a map of his routes, in the
-Bulletin of the East Siberian Section of the Imperial Russian Geographical Society, XXX, 1
-(1899), pp. 1–51.
+*Краткій отчетъ объ изслѣдованіи чукочъ Колымскаго края* — "Short report on the study of the Chukchee of the Kolyma country". [[person:bogoras]]'s report includes a map of his routes. It appeared in the Bulletin of the East Siberian Section of the Imperial Russian Geographical Society, XXX, 1 (1899), pp. 1–51.

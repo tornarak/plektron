@@ -25,4 +25,4 @@
 
 ## gloss
 
-Bogoras's name for the whole interior upland of the peninsula, north of the [[river:anadyr]], the run now called the Chukotka Mountains. The modern Пэкульней is less than this: one marginal chain of the same upland, the divide between the [[river:belaya]] and the Tanyurer, about 300 km long against the upland's 450.
+Bogoras uses this name for the whole interior upland of the peninsula north of the [[river:anadyr]], now called the Chukotka Mountains. The modern Пэкульней is only one range at the edge of this upland. It divides the [[river:belaya]] from the Tanyurer. The range is about 300 km long, and the upland is about 450 km long.

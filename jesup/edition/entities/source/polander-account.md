@@ -17,7 +17,4 @@
 
 ## gloss
 
-Lieutenant Louis Palander, who commanded the *Vega*, describing as an eye-witness a
-docile Chukchee herd that came every morning to greet its master (chukchi-1-122),
-as [[source:nordenskiold-1882]] gives it, II, pp. 17, 18. The book spells him
-*Polander*.
+Lieutenant Louis Palander commanded the *Vega*. He saw a docile Chukchi herd that came every morning to greet its master (chukchi-1-122). His account is in [[source:nordenskiold-1882]], II, pp. 17, 18. The book spells his name *Polander*.

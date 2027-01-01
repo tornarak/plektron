@@ -17,6 +17,4 @@
 
 ## gloss
 
-The sea-god of the Maritime Chukchee, who with his wife heads the “Beings of the
-Sea” and owns the sea-game, the walrus above all; the fall ceremonial is held
-for him.
+The sea-god of the Maritime Chukchi. He and his wife are the chief “Beings of the Sea”. He owns the sea-game, especially the walrus, and the Chukchi hold the fall ceremonial for him.

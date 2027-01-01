@@ -19,4 +19,4 @@
 
 ## gloss
 
-The voles and lemmings. Lemming is the name of no one group: it covers several tribes of this subfamily. Chukotka has lemmings of two of them, *Lemmus* and *Dicrostonyx torquatus*, and Bogoras does not say which he means.
+The voles and lemmings. The word “lemming” covers several tribes of this subfamily. Chukotka has lemmings of two tribes, *Lemmus* and *Dicrostonyx torquatus*, and Bogoras does not say which he means.

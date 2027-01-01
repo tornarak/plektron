@@ -17,6 +17,4 @@
 
 ## gloss
 
-L. Radloff's *Ueber die Sprache der Tschuktschen* (1861), in the {=Mémoires} of the
-Imperial Academy of Sciences, VII-e {=série}, III, no. 10. Text 48 of [[source:bogoras-1900]]
-sets the Chukchee phrases it prints, corrected.
+L. Radloff's *Ueber die Sprache der Tschuktschen* (1861), in the {=Mémoires} of the Imperial Academy of Sciences, VII-e {=série}, III, no. 10. Bogoras corrects its Chukchi phrases in text 48 of [[source:bogoras-1900]].

@@ -20,25 +20,25 @@
 ## summary
 
 [[person:bogoras]] calls this book "chiefly the results of my own observations"
-(1-021). The fieldwork of 1900–01 was the work of a party. His wife, Sofia Bogoras,
-collected and packed much of what reached New York, and made the recordings of
-Russian folklore at Markovo that long went under his name
-([[shentalinskaia-2012]]). The book does not name her. [[person:axelrod]] took
+(1-021). Several people did the fieldwork of 1900–01. His wife, Sofia Bogoras,
+collected and packed much of the material for New York. She also recorded Russian
+folklore at Markovo, and these recordings were long attributed to him
+([[shentalinskaia-2012]]). The book does not mention her. [[person:axelrod]] took
 at least 300 of the photographs and probably much of the body measurements
-([[krupnik-2018]]); the book thanks him for photographs, in one line. Igor
+([[krupnik-2018]]). The book credits him only for photographs. Igor
 Krupnik calls them the "invisible partners" of the work.
 
 ## full
 
-### What the book says
+### The book's credits
 
 The credits are three sentences at the end of the Introductory (1-022). Rudolf
 Weber made the illustrations. The field photographs are "by Mr. Alexander
-Axelrod of Switzerland, and by myself". A. E. Döring drew three of the plates
+Axelrod of Switzerland, and by myself". A. E. Döring drew four of the plates
 from photographs. Krupnik writes that Bogoras "never acknowledged Axelrod's
-contribution in *The Chukchee*", and on this point the page corrects him. What
-it leaves out is everything Axelrod did besides photography. Sofia Bogoras is
-left out altogether.
+contribution in *The Chukchee*". That is not quite right, because Bogoras credits
+Axelrod here for photographs. However, he does not mention Axelrod's other work,
+and he does not mention Sofia Bogoras at all.
 
 ### Sofia Bogoras
 
@@ -70,18 +70,18 @@ Bogoras describes measuring people through the winter: the light was poor,
 "the people didn't want to be measured", and in the tents the smoke was "very
 thick". In April he went on with Bogoras to Indian Point.
 
-So where the book gives the heights of 148 men and 49 women (1-055), or says that
-"in taking anthropological measurements, we met with cases in which the people
-measured declared on the next morning that they felt ill" (2-073), much of the
-measuring was probably his. The museum still lists at least 300 of his
+Axelrod therefore probably did much of the measuring in the book, including the
+heights of 148 men and 49 women (1-055). Bogoras writes that "in taking
+anthropological measurements, we met with cases in which the people measured
+declared on the next morning that they felt ill" (2-073). The museum still lists at least 300 of his
 photographs under Bogoras's name.
 
-### The people who were asked
+### Informants and assistants
 
 Bogoras went to Indian Point with Axelrod, five native guides and a Cossack. On
 the voyage back, by skin boat, there were three men of Markovo and "a Chukchee
-boy of 16, who assisted Mr. Axelrod as some kind of translator". The letter, as quoted, names
-none of them, and the book knows such men as "my cossacks and other companions"
+boy of 16, who assisted Mr. Axelrod as some kind of translator". The quoted part of the letter
+does not give their names, and the book calls such men "my cossacks and other companions"
 (1-256).
 
 Krupnik observes that the book seldom says who told Bogoras what, and names few

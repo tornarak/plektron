@@ -31,8 +31,4 @@
 
 ## gloss
 
-The ground squirrels of Siberia. *Spermophilus* once took in all the ground
-squirrels and now covers only a western group. The one that lives in Chukotka is
-the arctic ground squirrel, *Urocitellus parryii*, pictured here. The *Materials*'
-*Spermophylus Eversmanni* is an old name for a more southern species, the
-long-tailed *U. undulatus*.
+The ground squirrels of Siberia. The genus *Spermophilus* formerly included all ground squirrels, but it now includes only a western group. The species in Chukotka is the arctic ground squirrel, *Urocitellus parryii*, shown in the picture. The *Materials* also mention *Spermophylus Eversmanni*, an old name of the long-tailed ground squirrel, *U. undulatus*, which lives farther south.

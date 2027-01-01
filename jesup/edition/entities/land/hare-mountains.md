@@ -20,4 +20,4 @@
 
 ## gloss
 
-A low, broad range east of the middle and upper [[river:kanchalan]]. That “the Kanchalan Hills” (chukchi-1-158) are the same range is the editor's identification.
+A low, broad range east of the middle and upper [[river:kanchalan]]. The editor identifies it with “the Kanchalan Hills” (chukchi-1-158).

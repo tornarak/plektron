@@ -19,7 +19,4 @@
 
 ## gloss
 
-William Edward Parry's *Journal of a Second Voyage for the Discovery of a
-North-West Passage* (1824), his account of the winters among the Iglulik Eskimo.
-Cited directly by its short title at chukchi-3-070, and at chukchi-1-350 by way of
-[[source:boas-1888]]. Not in Authorities Quoted.
+William Edward Parry's *Journal of a Second Voyage for the Discovery of a North-West Passage* (1824) describes his winters among the Iglulik Eskimo. Bogoras cites it by its short title on chukchi-3-070. On chukchi-1-350 he cites it from [[source:boas-1888]]. Authorities Quoted does not list it.

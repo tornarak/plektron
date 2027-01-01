@@ -27,4 +27,4 @@
 
 ## gloss
 
-The American beaver, known here by its skins, traded from America (chukchi-1-078).
+The American beaver. The book mentions only its skins, which were traded from America (chukchi-1-078).

@@ -26,4 +26,4 @@
 
 ## gloss
 
-His name is on the modern map at [[place:dezhnyovo]].
+The modern village of [[place:dezhnyovo]] is named after him.

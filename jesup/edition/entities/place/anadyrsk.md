@@ -26,6 +26,4 @@
 
 ## gloss
 
-The Russian fortress on the middle [[river:anadyr]], given up in the eighteenth
-century. Not the present town of Anadyr, which grew from Mariinsky Post at the
-river's mouth ([[place:anadyr]]).
+The Russian fortress on the middle [[river:anadyr]], abandoned in the eighteenth century. The present town of [[place:anadyr]] developed from Mariinsky Post at the river's mouth.

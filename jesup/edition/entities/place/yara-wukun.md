@@ -17,5 +17,4 @@
 
 ## gloss
 
-A hill on the upper reaches of the river the book calls the Great River; its name is
-rendered as Stone Tent (chukchi-materials-1-439).
+A hill on the upper reaches of the river that the Materials call the Great River. Bogoras translates its name as Stone Tent (chukchi-materials-1-439).

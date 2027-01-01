@@ -22,4 +22,4 @@
 
 ## gloss
 
-A river running into the estuary of the [[river:anadyr]] from the south, Bogoras's Big River. He never uses the name Velikaya, which is Russian for “great”: the identification is the edition's.
+Bogoras's Big River, which flows into the estuary of the [[river:anadyr]] from the south. Velikaya is Russian for “great”. Bogoras does not use this name, and the identification comes from this edition.

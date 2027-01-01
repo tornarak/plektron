@@ -19,5 +19,4 @@
 
 ## gloss
 
-Modern charts name two settlements "Megchigmen": this one, on the bay, as Bogoras says,
-and another on the spit.
+Modern charts use the name "Megchigmen" for two settlements. This one is on the bay, as Bogoras says, and the other is on the spit.

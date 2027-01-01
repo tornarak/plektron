@@ -24,4 +24,4 @@
 
 ## gloss
 
-The epidemic of 1899–1901, brought from Vladivostok, which killed several thousand people (chukchi-1-062, chukchi-1-063). The mortality is a virgin-soil epidemic's.
+An epidemic of measles came from Vladivostok in 1899–1901 and killed several thousand people (chukchi-1-062, chukchi-1-063). Such a high death rate is typical of a population without earlier exposure.

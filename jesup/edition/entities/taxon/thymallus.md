@@ -21,5 +21,4 @@
 
 ## gloss
 
-The graylings. The book's *Thymallus vulgaris* is the European grayling, but several
-kinds live in Siberia and the page does not say which this is.
+The graylings. The book's *Thymallus vulgaris* is the European grayling, but several species live in Siberia. The page does not show which one Bogoras meant.

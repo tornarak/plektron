@@ -20,7 +20,4 @@
 
 ## gloss
 
-The *Hilder* of chukchi-1-048, whom the page names with "Krause, Bogdanovitch, Hooper"
-as a source of its data, is taken to be this man, with an *H* set for the *G*.
-Authorities Quoted lists Gilder and no Hilder, and the name appears nowhere else in the
-book.
+On chukchi-1-048 the book names a “Hilder” with "Krause, Bogdanovitch, Hooper" as a source of its data. This is probably Gilder, and the printer set an *H* instead of a *G*. Authorities Quoted lists Gilder but not Hilder, and the name Hilder does not appear elsewhere in the book.

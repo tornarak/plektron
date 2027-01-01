@@ -29,4 +29,4 @@
 
 ## gloss
 
-The Yupik village on the northwest cape of [[land:st-lawrence-island]], also called Sivuqaq, like the island. The English name is for the missionaries Vene C. Gambell and his wife, there from 1894 to 1898.
+The Yupik village on the northwest cape of [[land:st-lawrence-island]]. The village and the island are both called Sivuqaq. The English name comes from the missionaries Vene C. Gambell and his wife, who worked there from 1894 to 1898.

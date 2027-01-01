@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+
 ## aliases
 
 | form | lang | auto | note |
@@ -15,24 +16,8 @@
 
 ## gloss
 
-“More uncommon is {ta'i_rg.i_n}, a peculiar disease that increases the pigment in the
-skin, so that the afflicted look like mulattoes. They do not complain of any
-pain, but lose in strength and agility; nor can they endure the hardships of
-their former pursuits, though their term of life does not seem to be shortened.
-I met with only five cases of this disease” (chukchi-1-064).
+The disease {ta'i_rg.i_n} darkens the skin. Bogoras met five people with the disease (chukchi-1-064). They felt no pain but lost strength and agility, and the disease did not seem to shorten their lives.
 
-**Identification: unresolved; Addison's disease leads.** Generalised hyperpigmentation
-with weakness and lost stamina, and no pain, is the shape of adrenal insufficiency,
-which tuberculosis caused most of in this period. Against it: untreated Addison's was
-fatal, usually within a few years, and Bogoras says these lives were not shortened; it
-is rare, and five cases met by one traveller is many; and the account names none of its
-other signs, wasting, stomach trouble or a craving for salt. The book records
-consumption on St. Lawrence Island (chukchi-1-234), not in Chukotka itself.
+**Addison's disease is a possible identification.** It is a failure of the adrenal glands, and tuberculosis caused most cases at that time. It darkens the skin and causes weakness without pain. However, untreated patients usually died within a few years, and five cases of such a rare disease would be surprising. Bogoras also does not mention weight loss, stomach trouble or a craving for salt.
 
-The name is not a {va'i_rg.i_n} compound the way [[being:syphilis]]'s is: it shares only
-the nominalising ending. [[being:kaleli-tairgin]], which the book files under this name,
-runs the other way and removes pigment; whether {ta'i_rg.i_n} is one disease or a native
-category for a disturbance of skin colour in either direction the book does not settle.
-Autoimmune Addison's and vitiligo often occur together, which would tie the two
-clinically, but that is a fact about the diseases and says nothing of how the Chukchee
-reckoned them.
+[[being:kaleli-tairgin]], or “spotted {ta'i_rg.i_n}”, makes the skin lighter. Vitiligo and autoimmune Addison's disease often occur together, so the two conditions may be connected. Bogoras does not say whether the Chukchi considered them one disease.

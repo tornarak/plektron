@@ -23,4 +23,4 @@
 
 ## gloss
 
-Modern charts call it Мыс Говена. Their Мыс Олюторский is [[place:cape-anannon]] (chukchi-1-032). Dall's Eskimo colony “at Cape Olutorsky”, on the same page, is at that one.
+Modern charts call this cape Мыс Говена. They use the name Мыс Олюторский for [[place:cape-anannon]] (chukchi-1-032). On the same page, Dall's Eskimo colony “at Cape Olutorsky” is also at Cape Anannon.

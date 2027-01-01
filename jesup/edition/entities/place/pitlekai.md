@@ -20,4 +20,4 @@
 
 ## gloss
 
-The village beside which Nordenskiöld's *Vega* wintered in 1878–79. Its people left it that winter, and it is on no modern map. The point shown is the ship's winter haven, 67° 4' 49" N, 173° 23' 2" W by [[source:nordenskiold-1882]], 1.4 km off the beach.
+Nordenskiöld's *Vega* wintered beside this village in 1878–79. The villagers left during that winter, and modern maps do not show the village. The point on the map is the ship's winter haven, 67° 4' 49" N, 173° 23' 2" W according to [[source:nordenskiold-1882]], 1.4 km off the beach.

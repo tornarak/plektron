@@ -20,4 +20,4 @@
 
 ## gloss
 
-Author of *Ten Months among the Tents of the Tuski* ([[source:hooper-1853]]). Not Calvin L. Hooper, of the Corwin report ([[source:hooper-1881]]).
+Author of *Ten Months among the Tents of the Tuski* ([[source:hooper-1853]]). Calvin L. Hooper, the author of the Corwin report ([[source:hooper-1881]]), is a different person.

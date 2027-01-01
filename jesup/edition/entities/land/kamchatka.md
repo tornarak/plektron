@@ -20,4 +20,4 @@
 
 ## gloss
 
-Bogoras's Kamchatka reaches well north of the peninsula, to {=Tiličiki}, Olyutorka and the Olyutorsky capes. The outline on the map is the peninsula alone.
+Bogoras uses the name for an area larger than the peninsula. It extends north to {=Tiličiki}, Olyutorka and the Olyutorsky capes. The outline on the map shows only the peninsula.

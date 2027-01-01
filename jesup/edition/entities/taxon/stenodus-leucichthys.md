@@ -20,4 +20,4 @@
 
 ## gloss
 
-The nelma or inconnu, the large predatory whitefish of the Siberian rivers. The book sets it in a run of *Coregonus* (chukchi-1-190), and it has since been given a genus of its own.
+The nelma or inconnu, a large predatory whitefish of the Siberian rivers. The book places it in *Coregonus* (chukchi-1-190), but it now belongs to a separate genus.

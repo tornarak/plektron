@@ -19,4 +19,4 @@
 
 ## gloss
 
-Later the Soviet village of Dezhnyovo, on the Pacific side south of East Cape. Not [[place:enmytagyn]] on the Arctic shore, whose Chukchee name means the same.
+It later became the Soviet village of Dezhnyovo, on the Pacific side south of East Cape. The Chukchi name of [[place:enmytagyn]], on the Arctic shore, has the same meaning.

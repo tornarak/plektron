@@ -18,4 +18,4 @@
 
 ## gloss
 
-A Cossack trader, who brought [[person:gilder]] to the Kolyma in 1882 (chukchi-1-080). Vanker is Gilder's name for him. His brother is [[person:kudrin-theodore]].
+A Cossack trader. He brought [[person:gilder]] to the Kolyma in 1882 (chukchi-1-080), and Gilder calls him Vanker. His brother is [[person:kudrin-theodore]].

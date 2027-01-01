@@ -29,5 +29,4 @@
 
 ## gloss
 
-A Russian settlement on the middle [[river:anadyr]], one of the trading points
-[[person:bogoras]] works from.
+A Russian settlement and trading point on the middle [[river:anadyr]]. Bogoras worked there.

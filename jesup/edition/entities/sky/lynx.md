@@ -19,4 +19,4 @@
 
 ## gloss
 
-The Western constellation by which Bogoras explains the Chukchee Elk-Hunter (chukchi-2-035, chukchi-2-036). The animal is [[taxon:lynx-lynx]].
+Bogoras identifies the Chukchi Elk-Hunter with this Western constellation (chukchi-2-035, chukchi-2-036). The animal is [[taxon:lynx-lynx]].

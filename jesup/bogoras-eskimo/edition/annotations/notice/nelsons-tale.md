@@ -11,15 +11,15 @@
 
 ## summary
 
-E. W. Nelson took this tale down at [[place:st-michael]], in Alaska. The language he calls
-Eskimo is there Central Alaskan Yup'ik, in its Unaliq dialect. He printed the tale in
-English, and then in Yup'ik with the English under each word ([[nelson-474]]). What Bogoras
-prints below is that Yup'ik text put into another language, the Siberian Yupik of
-[[place:chaplino]]. He keeps the numbers of Nelson's pages and lines, so that the two
+E. W. Nelson took this tale down at [[place:st-michael]], in Alaska. He calls the language
+Eskimo. It is the Unaliq dialect of Central Alaskan Yup'ik. He printed the tale in
+English, and then in Yup'ik with the English under each word ([[nelson-474]]). Bogoras
+translated that Yup'ik text into the Siberian Yupik of [[place:chaplino]] and prints his
+translation below. He keeps the numbers of Nelson's pages and lines, so that the two
 languages can be compared line by line.
 
-Bogoras gives no running English. Nelson's (pp. 474–475) follows here. The smoke the ravens
-look for is, by his note, that of the man's burial fire.
+Bogoras gives no running English. Nelson's (pp. 474–475) follows here. According to Nelson's
+note, the ravens are looking for the smoke of the man's burial fire.
 
 > Once there was a small, ugly-face young man who could never find anything that he looked
 > for. Whenever he went out with his sled for wood, he returned without any, because he

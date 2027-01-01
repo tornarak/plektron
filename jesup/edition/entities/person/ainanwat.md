@@ -22,4 +22,4 @@
 
 ## gloss
 
-An old Chukchee who worked with Bogoras for two years in the Kolyma country (chukchi-1-068), and one of the tellers of the Materials.
+An old Chukchi who worked with Bogoras for two years in the Kolyma country (chukchi-1-068), and one of the tellers of the Materials.

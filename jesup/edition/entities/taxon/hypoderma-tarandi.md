@@ -20,4 +20,4 @@
 
 ## gloss
 
-The reindeer warble fly, whose maggots live under the skin of the back (chukchi-1-108). The book gives it two names, *Œstrus tarandi* and *Tabanus tarandinus*.
+The reindeer warble fly. Its maggots live under the skin of the back (chukchi-1-108). The book uses two names for it, *Œstrus tarandi* and *Tabanus tarandinus*.

@@ -25,4 +25,4 @@
 
 ## gloss
 
-chukchi-1-359's footnote 5: Shoudon is [[people:yukaghir]] for "stony"; Сухая means "dry river"; {Buks*unda} is the [[people:even]] name, "icy river." Buyunda is a travellers' mispronunciation of the last, and names a different river to the south.
+Footnote 5 on chukchi-1-359 explains three names of this river. Shoudon is [[people:yukaghir]] for "stony", Сухая means "dry river", and {Buks*unda} is the [[people:even]] name, "icy river." Travellers changed the Even name to Buyunda, but the modern Buyunda is a different river to the south.

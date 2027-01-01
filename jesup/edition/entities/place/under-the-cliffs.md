@@ -20,4 +20,4 @@
 
 ## gloss
 
-On the [[river:anadyr]], near the mouth of the [[river:belaya]]. The point, under the steepest cliff there, is a reading of Bogoras's map, and uncertain.
+On the [[river:anadyr]], near the mouth of the [[river:belaya]]. The position, under the steepest cliff there, is estimated from Bogoras's map and is uncertain.

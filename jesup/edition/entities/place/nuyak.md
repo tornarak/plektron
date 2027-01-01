@@ -18,7 +18,4 @@
 
 ## gloss
 
-A village on the American shore of Bering Strait, from which the narrator said one of the
-Asiatic Eskimo tales came (eskimo-1-020). {eskimo:Nui'ak}, the village across the water in
-another tale he told (eskimo-1-015), is probably the same. The book does not say where on that shore
-it lay.
+A village on the American shore of Bering Strait. One of the Asiatic Eskimo tales came from there, according to its narrator (eskimo-1-020). It is probably the same village as {eskimo:Nui'ak}, across the water in another tale by this narrator (eskimo-1-015). The book does not give its position.

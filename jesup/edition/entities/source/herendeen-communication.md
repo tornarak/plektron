@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+
 ## aliases
 
 | form | lang | auto | note |
@@ -16,8 +17,4 @@
 
 ## gloss
 
-Capt. E. P. Herendeen's report that the people of Plover Bay wore a cuirass of
-baleen strips, known to the book only as [[source:hough-1895]] quotes it, p. 634;
-Bogoras notes it is not clear whether he saw the armour or repeats what he was
-told (chukchi-1-204). Herendeen was probably the American whaling captain of that
-name. Not in Authorities Quoted.
+Capt. E. P. Herendeen reported that the people of Plover Bay wore a cuirass of baleen strips. Bogoras cites the report from [[source:hough-1895]], p. 634. He notes that Herendeen may have seen the armour or may only have heard about it (chukchi-1-204). Herendeen was probably the American whaling captain of that name. Authorities Quoted does not list the report.

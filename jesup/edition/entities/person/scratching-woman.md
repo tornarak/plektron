@@ -1,7 +1,7 @@
 # person:scratching-woman — Scratching-Woman
 
 - by: model:opus-5-6
-- review: model:claude-opus-5-6-coordinator
+- review: ed
 
 ## aliases
 
@@ -17,7 +17,4 @@
 
 ## gloss
 
-A young shaman Bogoras knew at Mariinsky Post, who gave a séance before the phonograph
-(chukchi-2-164), told him several incantations (chukchi-2-229) and is the source of the
-Museum's shaman's coat (chukchi-2-188). A man, though his Chukchee name,
-{Ve'hi_tki_-n~ew}, is a woman's (chukchi-2-245).
+A young shaman at Mariinsky Post. He gave a séance before the phonograph (chukchi-2-164), told Bogoras several incantations (chukchi-2-229) and supplied the Museum's shaman's coat (chukchi-2-188). He was a man, but his Chukchi name, {Ve'hi_tki_-n~ew}, is a woman's name (chukchi-2-245).

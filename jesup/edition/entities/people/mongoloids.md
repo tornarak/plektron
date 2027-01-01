@@ -16,4 +16,4 @@
 
 ## gloss
 
-The racial type of the anthropometry of 1904, describing a nose or a profile and never a people. The [[people:mongols]] are a real people; the book spells both Mongolian. See [[people:physical-anthropology]].
+A racial type in the anthropometry of 1904. The book uses the term to describe a nose or a profile, not a people. The [[people:mongols]] are a real people, but the book spells both words “Mongolian”. See [[people:physical-anthropology]].

@@ -17,6 +17,4 @@
 
 ## gloss
 
-A god of the sea in the Asiatic Eskimo tales, prayed to by the hungry and offered human
-victims. The note on eskimo-1-027 gives its Eskimo name, whose second word it glosses
-“(Good) Being”.
+A god of the sea in the Asiatic Eskimo tales. Hungry people pray to him and offer him human victims. The note on eskimo-1-027 gives his Eskimo name and translates its second word as “(Good) Being”.

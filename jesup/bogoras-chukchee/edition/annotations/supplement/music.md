@@ -64,23 +64,22 @@
 
 ## summary
 
-Bogoras transcribes songs and describes drumming. He had a way to record them
-(2-164 has him make "a phonographic record" of a shaman's séance on a
-graphophone), but the book can give a reader only the words. Nor was he the only
-one recording. His host at Indian Point in 1901, [[person:kuvar]], "has
-everything," his field notes say, "even a phonograph, which his daughter uses to
+Bogoras transcribes songs and describes drumming. He also made
+"a phonographic record" of a shaman's séance on a
+graphophone (2-164), but the book prints only words. His host at Indian Point in
+1901, [[person:kuvar]], made recordings too. {Kuva'r} "has everything," Bogoras wrote
+in his field notes, "even a phonograph, which his daughter uses to
 record Aiwan, Chukchi, and other songs" (quoted in [[yupik-transitions]]). The book gives "The
 Song of the Fox" (1-350), a dialogue between the fox and the bear sung in two voices —
 "the fox speaks in a thin treble voice; the bear" in another — and 2-166 reports
-that in imitative song "the walrus and the bear roar, the reindeer snorts". A
-page of text cannot carry either.
+that in imitative song "the walrus and the bear roar, the reindeer snorts".
 
-Two published collections can. [[melodiya-1974]] is field recording from both
+Two published collections contain similar music. [[melodiya-1974]] is field recording from both
 peoples of the book's own coast. [[kolyma]] is Henri Lecomte's **Sibérie 3**,
-made in November 1992 in four [[river:kolyma]] villages, and its middle stretch is the
-closest thing on record to what 2-166 describes: [[t27]] and [[t28]] are grebe,
-crane and barnacle goose, and after them come [[t29]] and [[t30]]. The long text
-below is the record's apparatus, singer by singer.
+made in November 1992 in four [[river:kolyma]] villages. Its bird imitations are the
+closest recordings to the songs on 2-166. [[t27]] and [[t28]] imitate the grebe, the
+crane and the barnacle goose. The next two tracks are [[t29]] and [[t30]]. The full
+text lists the singers and their songs.
 
 ## full
 
@@ -103,12 +102,13 @@ and that the national languages are in difficulty.
 
 ### Genres, as the booklet sets them out
 
-Six, of which three matter here. Everyday, ritual, lyrical and personal songs —
-*ike*, *iken*, *yakhte*. **Imitation of bird and animal cries**, tied to birdcall
-hunting. And throat rasping on the breath drawn in and out, the basis of the Even
-*seedie* and Yukaghir *londol* dances: the Chukchi call it *{pic^} eynen*, the
-Yukaghir *tumun khontol*. Round dances, drum music and heroic epic make up the
-rest.
+The booklet distinguishes six genres, and three of them are relevant here. The
+first consists of everyday, ritual, lyrical and personal songs (*ike*, *iken* and
+*yakhte*). The second is **imitation of bird and animal cries**, which hunters also
+use as birdcalls. In the third, singers rasp the throat while they breathe in and
+out. This rasping is the basis of the Even *seedie* and Yukaghir *londol* dances.
+The Chukchi call it *{pic^} eynen*, and the Yukaghir call it *tumun khontol*. The
+other genres are round dances, drum music and heroic epic.
 
 Chukchi songs are described as slow and lyrical, built on a repeated theme
 ornamented with tremolo or staccato and broken by an almost imperceptible breath
@@ -127,10 +127,10 @@ day.
 tundra, reindeer breeder. Kolymskoe, 12 November 1992. — [[t04]], [[t05]],
 [[t06]]. In the last he knows Chukchi from far off by their walk: "They are pigeon
 toed." The book has older remarks of the kind. The Lamut describe Chukchi women
-"as walking with legs spread apart", and are answered in kind (1-314); and a
-Chukchi war party, in a legend of the local Russians, is given away by the
-square-shaped insoles it had thrown into the river, since the neighboring tribes
-wear their boots pointed (1-307).
+"as walking with legs spread apart", and the Chukchi reply with similar insults
+(1-314). In a legend of the local Russians, a Chukchi war party throws its insoles
+into the river and is discovered. The insoles were square, and the neighboring
+tribes wore pointed boots (1-307).
 
 **Innokenti {=Jakovlevič} Goruline** (*Turkekeu*), born in {=Khalerča}, master breeder.
 Kolymskoe, 12 November 1992. — [[t07]]. He is **Even and sings only in Chukchi**,
@@ -211,24 +211,22 @@ the singer after him sing in *wadul*, the southern Yukaghir dialect.
 **Akulina Vassilevna Slepsova**, born 26 June 1930 in the taiga near the
 Nugundannoe, seamstress. Nelemnoe, 19 November 1992. — [[t43]].
 
-### What it is worth to this book
+### Parallels in the book
 
-The animal imitations are the direct match. On 2-166 the walrus and the bear
-roar and the reindeer snorts; Bogoras describes imitative singing repeatedly. The
-one recording the book describes is of something close to it: the "separate
-voices" of Scratching-Woman's spirits, one of them a wild-reindeer fawn that
-announced itself "by characteristic short snorts" (2-164). The book prints a
-description of that record, not the sound. [[t27]] to [[t31]] are that genre,
-from the same tundra, ninety years later.
+The animal imitations are the closest parallel. On 2-166 the walrus and the bear
+roar and the reindeer snorts. Bogoras describes imitative singing repeatedly. He
+recorded similar sounds himself, the "separate voices" of Scratching-Woman's
+spirits. One of these spirits was a wild-reindeer fawn that announced itself "by
+characteristic short snorts" (2-164). The tracks from [[t27]] to [[t31]] belong to
+the same genre and were recorded in the same region ninety years later.
 
-The drum is the second. The two-voice fox-and-bear dialogue is on 1-350, and the
-chapter on games and songs describes drumming throughout; [[t11]] is a wordless
-song over the *jarakh*, and Kemlil's three-part improvisation is said outright to
-recreate the atmosphere of the shamanic *kamlanye* that part 2 is largely about.
+Drumming is another parallel. Bogoras describes it throughout the chapter on games
+and songs. [[t11]] is a wordless song with the *jarakh*. According to the booklet,
+Kemlil's three-part improvisation recreates the atmosphere of the shamanic
+*kamlanye*, and much of part 2 deals with such séances.
 
-The third is not a match but a measure. [[t14]] remembers herds seized at
-collectivization, thirty years after Bogoras counted them; [[t19]] is an Even
-woman remembering a Chukchi aunt; [[t07]] is an Even man who sings only in
-Chukchi. The book treats these peoples as distinct, and the recordings are what
-the same country sounded like after a century of mixing and Soviet settlement had
-gone through it.
+The recordings also show later changes. In [[t14]] the singer remembers the seizure
+of herds at collectivization, thirty years after Bogoras counted them. In [[t19]]
+an Even woman remembers a Chukchi aunt. The singer of [[t07]] is an Even man who
+sings only in Chukchi. Bogoras treats these peoples as distinct, but they had mixed
+for ninety years and lived under Soviet rule by the time of the recordings.

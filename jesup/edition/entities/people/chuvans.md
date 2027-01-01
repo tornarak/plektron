@@ -39,4 +39,4 @@
 
 ## gloss
 
-[[people:yukaghir]] subgroup living around [[water:chaunskaya-bay]]
+A subgroup of the [[people:yukaghir]]. They formerly lived between the Yukaghir and the Chukchi. In Bogoras's time the last Reindeer Chuvans spoke Koryak, and the fishing Chuvans were Russianized (chukchi-1-038).

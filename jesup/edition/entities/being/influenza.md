@@ -19,4 +19,4 @@
 
 ## gloss
 
-Taken for spirits: in 1896 the Chaun people fled the western Chaun tundra to avoid “the spirits seeking for prey” (chukchi-1-064).
+The Chukchi believed that spirits caused influenza. In 1896 the Chaun people fled the western Chaun tundra to avoid “the spirits seeking for prey” (chukchi-1-064).

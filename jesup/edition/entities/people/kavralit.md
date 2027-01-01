@@ -26,5 +26,4 @@
 
 ## gloss
 
-The itinerant traders of the Chukchee range, {kavra'li_t}, and not a population of any
-one part of it.
+The itinerant traders of the Chukchi. The name {kavra'li_t} does not refer to the population of a particular area.

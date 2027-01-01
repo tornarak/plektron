@@ -1,7 +1,7 @@
 # place:kicetun — {Kic^e'tun}
 
 - by: unrecorded
-- review: model:claude-opus-5-6-coordinator
+- review: ed
 
 ## aliases
 
@@ -23,4 +23,4 @@
 
 ## gloss
 
-A village of a tale, Materials no. 83, where the hero takes one of his three wives. It may be [[place:cheitun]], modern Chegitun, though neither book says so.
+A village in a tale (Materials no. 83). The hero marries one of his three wives there. It may be [[place:chegitun]], but neither book confirms this.

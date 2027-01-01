@@ -16,5 +16,4 @@
 
 ## gloss
 
-A cape where seaweed was gathered, named in a song (eskimo-1-034). The book does not say
-where it is.
+A cape named in a song, where people gathered seaweed (eskimo-1-034). The book does not give its position.

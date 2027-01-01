@@ -13,4 +13,4 @@
 
 ## gloss
 
-A village and the island it stands on, which share the name. Where the book says "island" the island is meant (chukchi-1-160), and otherwise the village (chukchi-1-052, chukchi-2-115).
+A village and its island have the same name. The book means the island where it says "island" (chukchi-1-160) and the village in other passages (chukchi-1-052, chukchi-2-115).

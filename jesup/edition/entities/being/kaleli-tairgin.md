@@ -19,22 +19,8 @@
 
 ## gloss
 
-“Spotted {ta'i_rg.i_n}”: it “covers the skin with large spots of a light, ashen
-color, often over the whole body, including the face and the hair of the head.
-It does not seem to affect the health” (chukchi-1-065). A man named {Tu'rkew} who had it
-was called {Keli'li_-Tu'rkew}, “Spotted {Tu'rkew}”, and was well known in the Anui
-country for his piebald hair; at fifty he was “still active for his time of
-life”.
+This disease causes large pale spots on the skin, often over the whole body, the face and the hair (chukchi-1-065). It does not seem to affect the health. A man called {Keli'li_-Tu'rkew}, “Spotted {Tu'rkew}”, was well known in the Anui country for his piebald hair.
 
-**Identification: vitiligo.** Depigmented macules going confluent over the body,
-health untouched, and white hair in the patches — the piebald head is the tell.
+**The description matches vitiligo.** Vitiligo causes pale patches that spread and merge. Hair in the patches turns white, and the patient is otherwise healthy.
 
-**The modifier is spelled twice and differently — {Kale+'li_}- in the disease
-name, {Keli'li_}- in the man's — and that is vowel harmony, not an
-inconsistency.** Chukchee harmony is dominant–recessive: a dominant morpheme
-lowers every recessive vowel in its word, i to e and e to a. The head noun
-{ta'i_rg.i_n} is dominant, so the stem surfaces lowered when compounded with it;
-{Tu'rkew} is recessive and leaves it alone. One word, harmonising to what it is
-attached to.
-
-The book names it under [[being:tairgin]], though the two are opposite processes.
+{Kale+'li_}- and {Keli'li_}- are forms of the same word. In Chukchi, a dominant vowel in one part of a compound lowers the vowels in the other parts. The word {ta'i_rg.i_n} has a dominant vowel, but {Tu'rkew} does not.

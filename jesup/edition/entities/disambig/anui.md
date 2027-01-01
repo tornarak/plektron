@@ -19,4 +19,4 @@
 
 ## gloss
 
-Two tributaries of the Kolyma: the Large Anui ([[river:bolshoy-anyuy]]) and the Small or Dry Anui ([[river:maliy-anyuy]]). Where the book means one river it says which. The bare word usually means neither river alone but the country they drain together: the Anui Chukchee, the Anui camps, and the Anui fair, which was held sometimes on the Dry Anui and sometimes on the Large (chukchi-1-078).
+The name refers to two tributaries of the Kolyma, the Large Anui ([[river:bolshoy-anyuy]]) and the Small or Dry Anui ([[river:maliy-anyuy]]). The book specifies the river where it means only one of them. The name alone usually refers to the country around both rivers, as in the Anui Chukchi and the Anui camps. The Anui fair was held sometimes on the Dry Anui and sometimes on the Large Anui (chukchi-1-078).

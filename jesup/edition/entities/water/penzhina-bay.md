@@ -22,4 +22,4 @@
 
 ## gloss
 
-The northeast corner of the [[water:okhotsk-sea]]: strictly the eastern arm of Shelikhov Gulf, with [[water:gizhiga-bay]] its western sibling and the Taygonos peninsula between them.
+In the strict sense, the eastern arm of Shelikhov Gulf, in the northeast of the [[water:okhotsk-sea]]. The western arm is [[water:gizhiga-bay]], and the Taygonos peninsula separates the two.
