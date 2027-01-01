@@ -12,3 +12,4 @@
 {"action": "zoom", "zoom": 2, "only": "18@78-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[18, 1475, 1515, 2145, 1614]], "reason": "issue 458: what the print has there"}
 {"action": "zoom", "zoom": 2, "only": "43@11-39", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1281, 3035, 1673, 3116]], "reason": "issue 463: what the print has there"}
 {"action": "zoom", "zoom": 2, "only": "37@14-42", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 531, 2655, 1811, 2740]], "reason": "issue 129: what the print has there"}
+{"action": "blind", "images": 1, "boxes": [["2-180", 37, 805, 2655, 1062, 2740, 4]], "labels": ["37@28"]}

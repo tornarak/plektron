@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 4, "only": "18@40,36@40", "images": 1, "reason": "check g dot-below in Rɪke'wgɪ word itself, lines 18 and 36"}
 {"action": "zoom", "zoom": 4, "only": "21@38,21@45", "images": 1, "reason": "check odd mark after 'I' before 'will intercept' on line 21"}
 {"action": "zoom", "zoom": 4, "only": "18@20", "images": 1, "reason": "unattested name Ri_ke'wg.i_: verify both iota and the dot below g"}
+{"action": "blind", "images": 1, "boxes": [["2-236", 26, 1266, 2124, 1459, 2199, 4]], "labels": ["26@47"]}

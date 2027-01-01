@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Microgadus proximus | la | yes | a Pacific wachna |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Microgadus proximus | la | yes | a Pacific wachna | | |
+| tomcod | | yes | | model:claude-opus-5-6 | mz |
 
 ## gloss
 

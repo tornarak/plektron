@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "15@78", "images": 1, "reason": "confirm dot below small-cap L in Valka'Len"}
 {"action": "zoom", "zoom": 2, "only": "23@0,27@92,33@22,40@60,42@10,43@0,43@92", "images": 2, "reason": "confirm single vs double curly quote marks in nested speech"}
 {"action": "blind", "images": 1, "boxes": [["3-196", 20, 1575, 1653, 1878, 1736, 4]], "labels": ["20@69"]}
+{"action": "blind", "images": 1, "boxes": [["3-196", 20, 1575, 1653, 1878, 1736, 4]], "labels": ["20@67"]}

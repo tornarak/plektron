@@ -15,10 +15,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Cape Erri | | yes | |
-| Cape Shelagskoy | | yes | Bogoras equates them outright, chukchi-1-041 |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Cape Erri | | yes | | | |
+| Cape Shelagskoy | | yes | Bogoras equates them outright, chukchi-1-041 | | |
+| Erri | | yes | | model:claude-opus-5-6 | mz |
 
 ## aliases: koryak
 

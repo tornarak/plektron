@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "7@66", "images": 1, "reason": "loanword mark check"}
 {"action": "blind", "images": 1, "boxes": [["2-124", 4, 742, 679, 1035, 771, 4]], "labels": ["4@32"]}
 {"action": "zoom", "zoom": 2, "only": "4@20-60", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[4, 641, 679, 1921, 766]], "reason": "a spelling no dictionary has"}
+{"action": "blind", "images": 1, "boxes": [["2-124", 4, 742, 679, 1035, 771, 4]], "labels": ["4@32"]}

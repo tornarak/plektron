@@ -9,3 +9,4 @@
 {"action": "zoom", "zoom": 2, "only": "2,9,19,21", "images": 2, "reason": "second witness"}
 {"action": "blind", "images": 1, "boxes": [["2-083", 9, 833, 1000, 1161, 1085, 4]], "labels": ["9@27"]}
 {"action": "zoom", "zoom": 2, "only": "9@14-42", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[9, 628, 1000, 1908, 1085]], "reason": "issue 122: what the print has there"}
+{"action": "blind", "images": 1, "boxes": [["2-083", 9, 833, 1000, 1161, 1085, 4]], "labels": ["9@27"]}

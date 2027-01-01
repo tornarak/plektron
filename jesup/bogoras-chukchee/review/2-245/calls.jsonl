@@ -28,3 +28,4 @@
 {"action": "blind", "images": 1, "boxes": [["2-245", 16, 2008, 1253, 2212, 1339, 4], ["2-245", 16, 616, 1253, 889, 1339, 4]], "labels": ["16@95", "16@17"]}
 {"action": "zoom", "zoom": 2, "only": "16@4-32", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 367, 1253, 1037, 1339]], "reason": "issue 125: what the print has there"}
 {"action": "zoom", "zoom": 2, "only": "16@80-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 1566, 1253, 2243, 1339]], "reason": "issue 123: what the print has there"}
+{"action": "blind", "images": 1, "boxes": [["2-245", 16, 2008, 1253, 2212, 1339, 4], ["2-245", 16, 616, 1253, 889, 1339, 4]], "labels": ["16@95", "16@17"]}

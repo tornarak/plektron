@@ -13,10 +13,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| reindeer-moss | en | once | |
-| moss | en | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| reindeer-moss | en | once | | | |
+| moss | en | once | | | |
+| wolf’s moss | | yes | | model:claude-opus-5-6 | mz |
 
 ## aliases: koryak
 

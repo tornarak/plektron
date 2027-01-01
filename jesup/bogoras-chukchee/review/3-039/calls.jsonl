@@ -7,3 +7,4 @@
 {"action": "blind", "images": 1, "boxes": [["3-039", 22, 915, 1764, 1572, 1849, 2]], "labels": ["22@44"]}
 {"action": "zoom", "zoom": 2, "only": "22@44-72", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[22, 1158, 1764, 2287, 1849]], "reason": "issue 447: what the print has there"}
 {"action": "zoom", "zoom": 4, "only": "22@20-35", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[22, 748, 1764, 1358, 1849]], "reason": "issue 447: what is printed there"}
+{"action": "blind", "images": 1, "boxes": [["3-039", 31, 541, 2298, 705, 2389, 4]], "labels": ["31@5"]}

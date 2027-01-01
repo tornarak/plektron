@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Anser albifrons | la | yes | the white-fronted goose |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Anser albifrons | la | yes | the white-fronted goose | | |
+| white-fronted goose | | yes | | model:claude-opus-5-6 | mz |
 
 ## aliases: eskimo
 

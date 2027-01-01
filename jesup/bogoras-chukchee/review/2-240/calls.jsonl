@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "42@0", "images": 1, "reason": "confirm footnote opener marker is superscript 1"}
 {"action": "sheets", "only": "3-7", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "3@12,3@16", "images": 1, "reason": "check stray mark after 'but' - artifact or apostrophe"}
+{"action": "blind", "images": 1, "boxes": [["2-240", 43, 1757, 3025, 2040, 3098, 4]], "labels": ["43@85"]}

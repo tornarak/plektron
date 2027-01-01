@@ -11,9 +11,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Sternberg, The Giliak | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Sternberg, The Giliak | | yes | | | |
+| L. Sternberg, The Giliak | | yes | | model:claude-opus-5-6 | mz |
 
 ## gloss
 

@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Fuligula glacialis | la | yes | the long-tailed duck |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Fuligula glacialis | la | yes | the long-tailed duck | | |
+| long-tailed duck | | yes | | model:claude-opus-5-6 | mz |
 
 ## aliases: chukchi-materials
 

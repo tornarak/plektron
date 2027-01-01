@@ -18,6 +18,12 @@
 | flounder | | yes | | model:deepseek-v4p1-flash-1214 | mz |
 | {koryak:a'lpi_} | kpy | yes | | model:deepseek-v4p1-flash-1214 | mz |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| flounder | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "4@84,10@97,14@37,15@22", "images": 2, "reason": "confirm footnote superscript markers (lines 4,10,14) and read Cyrillic pre-reform name (line 15)"}
 {"action": "zoom", "zoom": 4, "only": "15@35", "images": 1, "reason": "read Cyrillic pre-reform name printed in small caps, need exact letters and word-final glyph"}
 {"action": "zoom", "zoom": 4, "only": "22@100", "images": 1, "reason": "verify line-final punctuation after 'In some' - comma or none"}
+{"action": "zoom", "zoom": 2, "only": "10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 503, 926, 2051, 1007]], "reason": "chastized against chastised elsewhere"}

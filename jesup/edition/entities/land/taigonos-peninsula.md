@@ -17,6 +17,12 @@
 | Taigonos | | no | also in the name of the Taigonos Koryak |
 | Тайгоносъ | ru | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Taigonos | | no | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -17,6 +17,13 @@
 | sea-lion | | yes | | model:claude-opus-5-6 | mz |
 | sea-lions | | yes | | model:claude-opus-5-6 | mz |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| sea-lion | | yes | | model:claude-opus-5-6 | mz |
+| sea-lions | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

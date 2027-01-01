@@ -11,9 +11,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Holm | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Holm | | yes | | | |
+| Meddelelser om Grønland | | yes | | model:claude-opus-5-6 | mz |
 
 ## gloss
 

@@ -1,2 +1,3 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "4@100,5@8,42@0,42@70", "images": 1, "reason": "footnote marker after fox-meat (line4), FoOD vs FOOD small-caps heading (line5), footnote opener marker and 'sec'/'see' word (line42)"}
+{"action": "blind", "images": 1, "boxes": [["1-253", 28, 1476, 2276, 1654, 2373, 4]], "labels": ["28@63"]}

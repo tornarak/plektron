@@ -12,3 +12,4 @@
 {"action": "blind", "images": 1, "boxes": [["1-134", 5, 787, 886, 989, 975, 4]], "labels": ["5@65"]}
 {"action": "zoom", "zoom": 2, "only": "2@60-100,3,4@20-80,5@0-30,10@0-60", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 1751, 708, 2510, 795], [3, 626, 763, 2510, 858], [4, 1000, 832, 2280, 925], [5, 629, 886, 1022, 975], [10, 624, 1185, 1904, 1280]], "reason": "native forms"}
 {"action": "zoom", "zoom": 2, "only": "5@51-79", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[5, 629, 886, 1022, 975]], "reason": "issue 134: what the print has there"}
+{"action": "blind", "images": 1, "boxes": [["1-134", 5, 787, 886, 989, 975, 4]], "labels": ["5@61"]}

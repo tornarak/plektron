@@ -29,6 +29,12 @@
 | Kutka | | yes | Itelmen name, as Steller writes it |
 | Kutga | | yes | Itelmen name, as Steller writes it |
 
+## aliases: chukchi
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Big-Raven | | yes | |
+
 ## gloss
 
 The Koryak look upon him as the founder of the world and as their first ancestor. The

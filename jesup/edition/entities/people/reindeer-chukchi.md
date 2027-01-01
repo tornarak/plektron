@@ -19,6 +19,7 @@
 | Reindeer tribe | | no | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | Reindeer men | | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | Reindeer man | | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Reindeer-men | | yes | | model:claude-opus-5-6 | mz |
 
 ## aliases: chukchi-materials
 

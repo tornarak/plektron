@@ -15,6 +15,12 @@
 |---|---|---|---|
 | Yukon River | | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Yukon | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

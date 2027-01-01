@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "2@20,2@45,9@75,13@10,25@70,33@85,34@40,35@10,36@10,36@55", "images": 3, "reason": "read Tier-1 native forms and stress/dot marks in prose and footnotes"}
 {"action": "zoom", "zoom": 4, "only": "13@55,25@25,31@75,36@15", "images": 2, "reason": "verify caron/dot marks: nuucve'erkinet i-dot, footnote-3 marker shape, qas'm middle dot vs palatalization mark"}
 {"action": "zoom", "zoom": 4, "only": "13@20,13@35", "images": 1, "reason": "read nuucve'erkinet letterforms precisely - dotted vs dotless i, caron placement"}
+{"action": "blind", "images": 1, "boxes": [["3-128", 25, 1003, 2261, 1144, 2346, 4]], "labels": ["25@32"]}

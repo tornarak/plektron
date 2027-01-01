@@ -15,6 +15,12 @@
 |---|---|---|---|
 | Omoloi | | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Omoloi River | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

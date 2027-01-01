@@ -15,6 +15,12 @@
 |---|---|---|---|
 | Petropavlovsk | | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Petropavlovsk | | yes | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 (unwritten)

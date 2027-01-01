@@ -2,3 +2,4 @@
 {"action": "sheets", "only": "1-5,19-24", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "2@32,5@62", "images": 1, "reason": "small mark above italic figure-part letter (d-g) and (b) - dust speck or diacritic?"}
 {"action": "zoom", "zoom": 2, "only": "12@100,13@100", "images": 1, "reason": "check for stray trailing comma at line end per machine draft (Even parts of, / whole seine,)"}
+{"action": "blind", "images": 1, "boxes": [["1-190", 23, 1329, 3025, 1684, 3109, 4], ["1-190", 23, 1089, 3025, 1330, 3109, 4]], "labels": ["23@65", "23@44"]}

@@ -15,6 +15,13 @@
 |---|---|---|---|
 | alder | | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note |
+|---|---|---|---|
+| alder | | yes | |
+| alders | | yes | |
+
 ## gloss
 
 (unwritten)

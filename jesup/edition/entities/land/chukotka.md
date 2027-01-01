@@ -15,8 +15,9 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Chukchee Land | | yes | | model:claude-opus-5-6 | mz |
 
 ## gloss
 

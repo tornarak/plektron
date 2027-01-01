@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "17@33", "images": 1, "reason": "check for accent mark above 'a' in Lau'ti-liwa'lin, word-initial letter"}
 {"action": "zoom", "zoom": 4, "only": "17@37", "images": 1, "reason": "isolate the diacritic mark directly above the 'a' in La-u'ti, to determine grave vs acute orientation"}
 {"action": "zoom", "zoom": 4, "only": "30@73", "images": 1, "reason": "identify the superscript mark between E and le in E?le'nnut"}
+{"action": "zoom", "zoom": 2, "only": "35", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[35, 329, 2542, 2213, 2630]], "reason": "hyphen missing in little bird"}
