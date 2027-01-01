@@ -1,0 +1,377 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "132"
+  },
+  "1": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "2": {
+   "text": "6. For Hunting Sea-Game.¹"
+  },
+  "3": {
+   "text": "This is an incantation for (hunting)"
+  },
+  "4": {
+   "text": "sea-game. When hunters, having gone"
+  },
+  "5": {
+   "text": "out in a boat, have found a herd of"
+  },
+  "6": {
+   "text": "walrus sleeping on the ice, and the ice"
+  },
+  "7": {
+   "text": "is not solid, (so that) the boat makes"
+  },
+  "8": {
+   "text": "a noise striking against small pieces"
+  },
+  "9": {
+   "text": "of ice floating around, but the walrus"
+  },
+  "10": {
+   "text": "are sleeping; oh, one makes (the fol-"
+  },
+  "11": {
+   "text": "lowing) incantation, and says, —"
+  },
+  "12": {
+   "text": "Aˊñqa-gɪˊnnêkên êˊwg̣an qol. Aᵋˊ-",
+   "native": "Aˊñqa-gɪˊnnêkên êˊwg̣an qol Aᵋˊ-",
+   "as_printed": {
+    "Aˊñqa-gɪˊnnêkên": "no dot under the g at 2x",
+    "Aᵋˊttwɪlɪt": "ends in t, crossbar and hooked foot, at 2x"
+   },
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "second": {
+    "23": {
+     "read": "Aˊñqa-gɪˊnnêkên",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "92": {
+     "read": "qol. Aᵋˊ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "ttwɪlɪt eˊur g̣eˊlkɪlinet, ᴇnqaˊn räᵋˊnut",
+   "native": "ttwɪlɪt eˊur g̣eˊlkɪlinet ᴇnqaˊn räᵋˊnut",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ᴇ = U+1D07 | ä = a+U+0308 | ᵋ = U+1D4B",
+   "as_printed": {
+    "g̣eˊlkɪlinet": "a k, with its arm and leg, at 2x"
+   },
+   "second": {
+    "46": {
+     "read": "g̣eˊlkɪlinet,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "rɪˊrka-g̣êˊnêw nɪyoᵋˊqên g̣ɪˊlhɪlɪk, nuˊt-",
+   "native": "rɪˊrka-g̣êˊnêw nɪyoᵋˊqên g̣ɪˊlhɪlɪk nuˊt-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "15": {
+   "text": "yäqin ŭm g̣ɪˊlhɪl, aᵋˊttwet pŭrg̣ɪrg̣eˊerkɪn",
+   "native": "yäqin ŭm g̣ɪˊlhɪl aᵋˊttwet pŭrg̣ɪrg̣eˊerkɪn",
+   "resolved": "ä = a+U+0308 | ŭ = u+U+0306 | g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "16": {
+   "text": "ŭm, ᴇn˙qaˊm ŭm ñan vai yɪˊlqälɪt ŭm",
+   "native": "ŭm ᴇn˙qaˊm ŭm ñan vai yɪˊlqälɪt ŭm",
+   "resolved": "ŭ = u+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ä = a+U+0308",
+   "as_printed": {
+    "yɪˊlqälɪt": "ends in t at 2x"
+   },
+   "second": {
+    "78": {
+     "read": "yɪˊlqälɪt ŭm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "5"
+  },
+  "18": {
+   "text": "rɪˊrkat; g̣uq, g̣êwg̣anvɪtkɵˊta, g̣iˊwä",
+   "native": "rɪˊrkat g̣uq g̣êwg̣anvɪtkɵˊta g̣iˊwä",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ɵ = U+0275 | ä = a+U+0308",
+   "as_printed": {
+    "rɪˊrkat": "ends at the t, then a semicolon"
+   },
+   "second": {
+    "10": {
+     "read": "rɪˊrkat;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "ᴇn˙ñoˊt.",
+   "native": "ᴇn˙ñoˊt",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "20": {
+   "text": "“O walrus! I put your ears on a"
+  },
+  "21": {
+   "text": "(broad) iron pan, lest you [the walrus]"
+  },
+  "22": {
+   "text": "should be able to hear the rapping-"
+  },
+  "23": {
+   "text": "noise [the sleeping walrus].” Then the"
+  },
+  "24": {
+   "text": "hunters are (able) to approach, and"
+  },
+  "25": {
+   "text": "catch all (of the herd)."
+  },
+  "26": {
+   "text": "“G̣uq, aˊmᴇn ŭm rɪˊrkat, pɪlvɪˊnt-",
+   "native": "G̣uq aˊmᴇn ŭm rɪˊrkat pɪlvɪˊnt-",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ɪ = U+026A"
+  },
+  "27": {
+   "text": "ɵkkamaˊta nɪtɪnempeˊqinet viˊlut, miˊñkri",
+   "native": "ɵkkamaˊta nɪtɪnempeˊqinet viˊlut miˊñkri",
+   "resolved": "ɵ = U+0275 | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "28": {
+   "text": "wŭˊrg̣ɪrg̣ɪn rɪrkaˊta vaˊnêvan aᵋnwaˊlom- 10",
+   "native": "wŭˊrg̣ɪrg̣ɪn rɪrkaˊta vaˊnêvan aᵋnwaˊlom-",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "29": {
+   "text": "gaᵋn, keučiˊčhu rɪrkaˊta.” ᴇn˙ñiˊn ñan",
+   "native": "gaᵋn keučiˊčhu rɪrkaˊta ᴇn˙ñiˊn ñan",
+   "resolved": "ᵋ = U+1D4B | č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303"
+  },
+  "30": {
+   "text": "liˊen˙ g̣eˊpkiʟ̣in, g̣eiˊmiʟinet ŭm ɪmɪloˊ.",
+   "native": "liˊen˙ g̣eˊpkiʟ̣in g̣eiˊmiʟinet ŭm ɪmɪloˊ",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | g̣ = g+U+0323 | ʟ̣ = ʟ+U+0323 | ʟ = U+029F | ŭ = u+U+0306 | ɪ = U+026A"
+  },
+  "31": {
+   "text": "Told by Vɪyêntoˊ the Blind, a Maritime Chukchee man, at Mariinsky Post, October, 1900.",
+   "native": "Vɪyêntoˊ Chukchee",
+   "resolved": "ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA",
+   "as_printed": {
+    "Vɪyêntoˊ": "the stress stands after the o and none after the ê; the dot under ɪ is off centre, a speck",
+    "1900.": "a full stop, set low below the line"
+   },
+   "second": {
+    "14": {
+     "read": "Vɪyêntoˊ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "97": {
+     "read": "1900.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "7. To Cure a Sick Man.²"
+  },
+  "33": {
+   "text": "When a man (suffering from disease)"
+  },
+  "34": {
+   "text": "is about to die, and has become quite"
+  },
+  "35": {
+   "text": "weak, he is carried (out of the house),"
+  },
+  "36": {
+   "text": "though with great effort, and (his body)"
+  },
+  "37": {
+   "text": "is rubbed all over with something; (for"
+  },
+  "38": {
+   "text": "instance,) with a little snow. Then (an-"
+  },
+  "39": {
+   "text": "other man) calls to the Upper Regions,"
+  },
+  "40": {
+   "text": "to the Pebble River,³ and he speaks"
+  },
+  "41": {
+   "text": "thus: “O Pebbly River! come down!"
+  },
+  "42": {
+   "text": "I wish to use you for my assistant.”"
+  },
+  "43": {
+   "text": "Besides this, he calls also the East Wind."
+  },
+  "44": {
+   "text": "Eˊnmen ᴇnřaˊq vai ŭm qol qlaˊul",
+   "native": "Eˊnmen ᴇnřaˊq vai ŭm qol qlaˊul",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ř = r+U+030C | ŭ = u+U+0306"
+  },
+  "45": {
+   "text": "g̣avêˊññolên, g̣eruˊčeulin, eˊnmen ñaˊan-",
+   "native": "g̣avêˊññolên g̣eruˊčeulin eˊnmen ñaˊan-",
+   "resolved": "g̣ = g+U+0323 | ê = e+U+0302 | ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C",
+   "as_printed": {
+    "g̣avêˊññolên": "no raised ᵋ, only the stress after ê",
+    "ñaˊanqan": "one unbroken word over the line end, no capital"
+   },
+   "second": {
+    "14": {
+     "read": "g̣avêˊññolên",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "ñaˊan-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "qan ñoˊonřê met-kiˊit g̣anɪntoñaˊʟên, 15",
+   "native": "qan ñoˊonřê met-kiˊit g̣anɪntoñaˊʟên",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ř = r+U+030C | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A | ʟ = U+029F",
+   "as_printed": {
+    "met-kiˊit": "no raised dot after the t"
+   },
+   "second": {
+    "42": {
+     "read": "met-kiˊit",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "eˊnmen reᵋˊqäiä äᵋˊlelqäiä g̣amaᵋlêtkɵˊta.",
+   "native": "eˊnmen reᵋˊqäiä äᵋˊlelqäiä g̣amaᵋlêtkɵˊta",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ä = a+U+0308 | g̣ = g+U+0323 | ê = e+U+0302 | ɵ = U+0275"
+  },
+  "48": {
+   "text": "ᴇn˙qaˊm G̣ɪrg̣olaˊg̣tɪ, Čêg̣aiˊ-Vaˊamêtɪ",
+   "native": "ᴇn˙qaˊm G̣ɪrg̣olaˊg̣tɪ Čêg̣aiˊ-Vaˊamêtɪ",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | G̣ = G+U+0323 | ɪ = U+026A | g̣ = g+U+0323 | Č = C+U+030C | ê = e+U+0302"
+  },
+  "49": {
+   "text": "liˊen˙ eiñeˊwä, g̣iˊwä ᴇn˙ñoˊt, “Čig̣eiˊ-",
+   "native": "liˊen˙ eiñeˊwä g̣iˊwä ᴇn˙ñoˊt Čig̣eiˊ-",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | Č = C+U+030C"
+  },
+  "50": {
+   "text": "Veˊem, qɪyeˊtyiᵋ, wɪˊyolɵ mɪˊlhɪg̣ɪt.”",
+   "native": "Veˊem qɪyeˊtyiᵋ wɪˊyolɵ mɪˊlhɪg̣ɪt",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ɵ = U+0275 | g̣ = g+U+0323",
+   "as_printed": {
+    "wɪˊyolɵ": "ends in a barred o at 2x"
+   },
+   "second": {
+    "58": {
+     "read": "wɪˊyolɵ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "51": {
+   "text": "Qoˊnɪrɪm Eñeˊneñe eiñeˊwä čaˊma.",
+   "native": "Qoˊnɪrɪm Eñeˊneñe eiñeˊwä čaˊma",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C"
+  },
+  "52": {
+   "text": "20"
+  },
+  "53": {
+   "text": "Then comes a great (fall of) rain."
+  },
+  "54": {
+   "text": "The river is greatly swollen. The"
+  },
+  "55": {
+   "text": "patient becomes the rapids (of the"
+  },
+  "56": {
+   "text": "stream). Everything is swept away,"
+  },
+  "57": {
+   "text": "nothing remains [quite nothing]. They"
+  },
+  "58": {
+   "text": "throw something into the water (as a"
+  },
+  "59": {
+   "text": "sacrifice), and the stream sweeps away"
+  },
+  "60": {
+   "text": "Iˊliil ŭm, qaˊko. Nênanomauˊqên",
+   "native": "Iˊliil ŭm qaˊko Nênanomauˊqên",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302"
+  },
+  "61": {
+   "text": "vaˊamɪčhɪn, oraˊwêʟ̣an ŭm pɪlɪˊlɪnvɵ",
+   "native": "vaˊamɪčhɪn oraˊwêʟ̣an ŭm pɪlɪˊlɪnvɵ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ê = e+U+0302 | ʟ̣ = ʟ+U+0323 | ʟ = U+029F | ŭ = u+U+0306 | ɵ = U+0275"
+  },
+  "62": {
+   "text": "nɪneˊlqin, iˊme-räᵋˊnut nênamaᵋˊlêqên,",
+   "native": "nɪneˊlqin iˊme-räᵋˊnut nênamaᵋˊlêqên",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ê = e+U+0302",
+   "as_printed": {
+    "nɪneˊlqin": "the second letter is ɪ, barred head and foot, no dot"
+   },
+   "second": {
+    "12": {
+     "read": "nɪneˊlqin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "63": {
+   "text": "tɪlv-uiˊñä nɪneˊlqin, naˊqam uiˊña. Räᵋˊ-",
+   "native": "tɪlv-uiˊñä nɪneˊlqin naˊqam uiˊña Räᵋˊ-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "64": {
+   "text": "nutqäiä nineniˊntɪtkuqin mêmlɪˊyñɪn, 25",
+   "native": "nutqäiä nineniˊntɪtkuqin mêmlɪˊyñɪn",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ñ = n+U+0303"
+  },
+  "65": {
+   "text": "iˊme-râᵋˊnut pɪˊlɪla vai nênamaᵋˊlêqên,",
+   "native": "iˊme-râᵋˊnut pɪˊlɪla vai nênamaᵋˊlêqên",
+   "doubt": {
+    "iˊme-râᵋˊnut": "iˊme-räᵋˊnut; a roof is what prints at 2x"
+   },
+   "resolved": "ˊ = U+02CA | â = a+U+0302 | ᵋ = U+1D4B | ɪ = U+026A | ê = e+U+0302",
+   "as_printed": {
+    "iˊme-râᵋˊnut": "a roof over the a, not two dots, at 2x"
+   },
+   "second": {
+    "15": {
+     "read": "iˊme-râᵋˊnut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "66": {
+   "text": "¹ Compare Vol. VII of this series, p. 498, No. 3."
+  },
+  "67": {
+   "text": "² Ibid., p. 506, No. 9, c."
+  },
+  "68": {
+   "text": "³ Milky Way (cf. ibid., p. 309)."
+  }
+ }
+}

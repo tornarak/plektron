@@ -1,0 +1,327 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:claude-sonnet-5-6",
+  "lines": {
+    "0": {
+      "text": "128"
+    },
+    "1": {
+      "text": "BOGORAS, CHUKCHEE TEXTS."
+    },
+    "2": {
+      "text": "the ground without any precautions."
+    },
+    "3": {
+      "text": "My buttocks have three eyes, and they"
+    },
+    "4": {
+      "text": "keep watch for me. They see every"
+    },
+    "5": {
+      "text": "hidden keˊlᴇ, and they make the keˊlᴇ",
+      "native": "keˊlᴇ keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+    },
+    "6": {
+      "text": "close his eyes."
+    },
+    "7": {
+      "text": "elhiˊerkä tɪneˊlɪrkɪn, ɪˊmɪ g̣ŭmniˊn yaaˊlɪn",
+      "native": "elhiˊerkä tɪneˊlɪrkɪn ɪˊmɪ g̣ŭmniˊn yaaˊlɪn",
+      "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323 | ŭ = u+U+0306"
+    },
+    "8": {
+      "text": "ñĭroˊn-lêlaˊlên nɪg̣ɪˊnřɪrkɪn, neˊme aˊtčɪ-",
+      "native": "ñĭroˊn-lêlaˊlên nɪg̣ɪˊnřɪrkɪn neˊme aˊtčɪ-",
+      "resolved": "ñ = n+U+0303 | ĭ = i+U+0306 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | g̣ = g+U+0323 | ř = r+U+030C | č = c+U+030C"
+    },
+    "9": {
+      "text": "kaˊlᴇ nineˊluᵋqin, keˊlin ŭm lêlaˊlhɪn ɪˊmɪ",
+      "native": "kaˊlᴇ nineˊluᵋqin keˊlin ŭm lêlaˊlhɪn ɪˊmɪ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ᵋ = U+1D4B | ŭ = u+U+0306 | ê = e+U+0302 | ɪ = U+026A",
+      "doubt": {
+        "kaˊlᴇ": "keˊlᴇ; the scan shows an a"
+      },
+      "as_printed": {
+        "nineˊluᵋqin": "the scan shows an l with its ascender, not an n"
+      },
+      "second": {
+        "26": {
+          "read": "aˊlᴇ nineˊluᵋqi",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "6": {
+          "read": "kaˊlᴇ nineˊlu",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "nelkɪmyaˊa nineˊntäqin.",
+      "native": "nelkɪmyaˊa nineˊntäqin",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308"
+    },
+    "11": {
+      "text": "The foremost reindeer I make very"
+    },
+    "12": {
+      "text": "slow, using the two legs of the small"
+    },
+    "13": {
+      "text": "pintail-duck, forked in two (from its"
+    },
+    "14": {
+      "text": "buttocks). Everything difficult to scent"
+    },
+    "15": {
+      "text": "(I am using) all the time. Without"
+    },
+    "16": {
+      "text": "any precaution I enter (the confines of)"
+    },
+    "17": {
+      "text": "every place. I may sleep without care."
+    },
+    "18": {
+      "text": "All kinds of game have a liking for"
+    },
+    "19": {
+      "text": "me, every kind of game has a great"
+    },
+    "20": {
+      "text": "love for me."
+    },
+    "21": {
+      "text": "Aᵋttoolɪnaˊta ɪmpêwaˊta nineˊnt-ɪ-ŭm. 5",
+      "native": "Aᵋttoolɪnaˊta ɪmpêwaˊta nineˊnt-ɪ-ŭm",
+      "resolved": "ᵋ = U+1D4B | ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306",
+      "as_printed": {
+        "nineˊnt-ɪ-ŭm": "the scan shows a hyphen on both sides of the ɪ"
+      },
+      "second": {
+        "77": {
+          "read": "nineˊnt-ɪ-ŭm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Qäi-veluˊkin varêˊɪrg̣ɪn tɪyaˊarkɪn, ñuˊnku",
+      "native": "Qäi-veluˊkin varêˊɪrg̣ɪn tɪyaˊarkɪn ñuˊnku",
+      "resolved": "ä = a+U+0308 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | g̣ = g+U+0323 | ñ = n+U+0303",
+      "as_printed": {
+        "varêˊɪrg̣ɪn": "the scan shows no hyphen before the ɪ"
+      },
+      "second": {
+        "42": {
+          "read": "varêˊɪrg̣ɪn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "ɪˊmɪ, aᵋqañoˊm-vaˊlɪn ɪˊmɪ. Alhɪaˊrg̣ɪ-",
+      "native": "ɪˊmɪ aᵋqañoˊm-vaˊlɪn ɪˊmɪ Alhɪaˊrg̣ɪ-",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | ñ = n+U+0303 | g̣ = g+U+0323"
+    },
+    "24": {
+      "text": "rɪñkɪ ɪˊmɪ treres˙qiˊurkɪn elvulaˊq, trelŭm-",
+      "native": "rɪñkɪ ɪˊmɪ treres˙qiˊurkɪn elvulaˊq trelŭm-",
+      "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ˙ = U+02D9 | ŭ = u+U+0306"
+    },
+    "25": {
+      "text": "keˊerkɪn. Iˊmu-g̣ɪnniˊkä eˊlhu neˊlhɪrkɪn-",
+      "native": "keˊerkɪn Iˊmu-g̣ɪnniˊkä eˊlhu neˊlhɪrkɪn-",
+      "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ä = a+U+0308"
+    },
+    "26": {
+      "text": "i-ŭm, g̣eˊmg̣e-g̣ɪnniˊkä meiñ-eˊlhu neˊlhɪr- 10",
+      "native": "i-ŭm g̣eˊmg̣e-g̣ɪnniˊkä meiñ-eˊlhu neˊlhɪr-",
+      "resolved": "ŭ = u+U+0306 | g̣ = g+U+0323 | ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308 | ñ = n+U+0303",
+      "as_printed": {
+        "neˊlhɪr": "the scan shows an r before the line-end hyphen; the word runs on into the next line"
+      },
+      "second": {
+        "83": {
+          "read": "eˊlhu neˊlhɪr-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "kɪn-i-ŭm.",
+      "native": "kɪn-i-ŭm",
+      "resolved": "ɪ = U+026A | ŭ = u+U+0306"
+    },
+    "28": {
+      "text": "Thus I have almost acquired a good"
+    },
+    "29": {
+      "text": "careless sleep. The thing lying under"
+    },
+    "30": {
+      "text": "my pillow I have for my leader. Blow-"
+    },
+    "31": {
+      "text": "ing over it, I make it rebound (back-"
+    },
+    "32": {
+      "text": "wards), I make it scatter (backwards)."
+    },
+    "33": {
+      "text": "That is all."
+    },
+    "34": {
+      "text": "ɪˊmɪ lŭmkêˊpŭ meˊčᴇn˙kɪ kĭmeˊk",
+      "native": "ɪˊmɪ lŭmkêˊpŭ meˊčᴇn˙kɪ kĭmeˊk",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302 | č = c+U+030C | ᴇ = U+1D07 | ˙ = U+02D9 | ĭ = i+U+0306"
+    },
+    "35": {
+      "text": "g̣eneˊl-i-ŭm, êˊwkurg̣a-m čotolêuˊ oˊčɵ",
+      "native": "g̣eneˊl-i-ŭm êˊwkurg̣a-m čotolêuˊ oˊčɵ",
+      "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302 | č = c+U+030C | ɵ = U+0275"
+    },
+    "36": {
+      "text": "nineˊlh-i-ŭm. Tɪttuˊäᵋn, ɪˊmɪ ñêčhêtaˊwa",
+      "native": "nineˊlh-i-ŭm Tɪttuˊäᵋn ɪˊmɪ ñêčhêtaˊwa",
+      "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303 | ê = e+U+0302 | č = c+U+030C"
+    },
+    "37": {
+      "text": "tɪˊntɪäᵋn, neˊme nêpêraˊwa. Erreˊč. 15",
+      "native": "tɪˊntɪäᵋn neˊme nêpêraˊwa Erreˊč",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ê = e+U+0302 | č = c+U+030C"
+    },
+    "38": {
+      "text": "Told by Nikon Tag̣raˊtɪrg̣ɪn, a Middle Anadyr Chukchee man, in the village of",
+      "native": "Tag̣raˊtɪrg̣ɪn",
+      "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ɪ = U+026A"
+    },
+    "39": {
+      "text": "Chikayeva, November, 1900."
+    },
+    "40": {
+      "text": "3. Incantation for taming Wild Reindeer (Qaalvaˊt-êˊwg̣an).¹",
+      "native": "Qaalvaˊt-êˊwg̣an",
+      "resolved": "ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323",
+      "meaning": {
+        "Qaalvaˊt-êˊwg̣an": "Incantation for taming Wild Reindeer"
+      }
+    },
+    "41": {
+      "text": "When a wild reindeer-buck that has"
+    },
+    "42": {
+      "text": "just shed his hair joins a domesticated"
+    },
+    "43": {
+      "text": "herd, [the man] the owner [of the herd]"
+    },
+    "44": {
+      "text": "says, “Let us try and make of him a"
+    },
+    "45": {
+      "text": "tame reindeer! Let him create off-"
+    },
+    "46": {
+      "text": "spring for us!”"
+    },
+    "47": {
+      "text": "ɪlvɪluˊ tɵrɪg̣rɪˊg̣ nreˊelqin ñeˊlvŭlɪk,",
+      "native": "ɪlvɪluˊ tɵrɪg̣rɪˊg̣ nreˊelqin ñeˊlvŭlɪk",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ɵ = U+0275 | g̣ = g+U+0323 | ñ = n+U+0303 | ŭ = u+U+0306"
+    },
+    "48": {
+      "text": "qlaˊul êˊtɪn ñeˊlvŭlkin niˊuqin, “Aˊmᴇn",
+      "native": "qlaˊul êˊtɪn ñeˊlvŭlkin niˊuqin Aˊmᴇn",
+      "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | ᴇ = U+1D07"
+    },
+    "49": {
+      "text": "ŭm ᴇʟoˊn mɪntaqaalvauˊmɪk. ᴇn˙qaˊm",
+      "native": "ŭm ᴇʟoˊn mɪntaqaalvauˊmɪk ᴇn˙qaˊm",
+      "resolved": "ŭ = u+U+0306 | ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9"
+    },
+    "50": {
+      "text": "rɪteqaˊut nɪteiˊkɪninet!”",
+      "native": "rɪteqaˊut nɪteiˊkɪninet",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA"
+    },
+    "51": {
+      "text": "He goes to the herd and utters"
+    },
+    "52": {
+      "text": "[there among the herd] an incantation."
+    },
+    "53": {
+      "text": "(He talks) to the Being of Zenith: “Oh,"
+    },
+    "54": {
+      "text": "you, there above! I am in great need."
+    },
+    "55": {
+      "text": "This one wants to go away, and he"
+    },
+    "56": {
+      "text": "is the first of his kind that I have"
+    },
+    "57": {
+      "text": "seen here."
+    },
+    "58": {
+      "text": "Ñalvŭleˊtɪ nɪˊlqätqin, ᴇˊn˙kɪ ñelvŭleˊ- 20",
+      "native": "Ñalvŭleˊtɪ nɪˊlqätqin ᴇˊn˙kɪ ñelvŭleˊ-",
+      "resolved": "Ñ = N+U+0303 | ŭ = u+U+0306 | ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308 | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303"
+    },
+    "59": {
+      "text": "kɪ nɪwg̣aˊnvɪtkɵqên G̣ɪnoˊn-Vaˊɪrg̣êtɪ;",
+      "native": "kɪ nɪwg̣aˊnvɪtkɵqên G̣ɪnoˊn-Vaˊɪrg̣êtɪ",
+      "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ɵ = U+0275 | ê = e+U+0302 | G̣ = G+U+0323"
+    },
+    "60": {
+      "text": "“Aˊmᴇn ŭm ᴇʟoˊn g̣ɪrg̣olênaiˊ-g̣ɪt, tuwen˙-",
+      "native": "Aˊmᴇn ŭm ᴇʟoˊn g̣ɪrg̣olênaiˊ-g̣ɪt tuwen˙-",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ʟ = U+029F | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302 | ˙ = U+02D9"
+    },
+    "61": {
+      "text": "ñeˊerkɪn. Woˊtqan ŭm êčoiˊpŭrkɪn,",
+      "native": "ñeˊerkɪn Woˊtqan ŭm êčoiˊpŭrkɪn",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302 | č = c+U+030C",
+      "note": "a round speck above the t of Woˊtqan, higher than a raised dot sits; not keyed",
+      "class": "artifact"
+    },
+    "62": {
+      "text": "neˊme wŭˊtku-ᴇˊn˙ku ᴇn˙ñiˊn-vaˊlɪn",
+      "native": "neˊme wŭˊtku-ᴇˊn˙ku ᴇn˙ñiˊn-vaˊlɪn",
+      "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+    },
+    "63": {
+      "text": "tɪluᵋˊaᵋn.",
+      "native": "tɪluᵋˊaᵋn",
+      "resolved": "ɪ = U+026A | ᵋ = U+1D4B | ˊ = U+02CA"
+    },
+    "64": {
+      "text": "25"
+    },
+    "65": {
+      "text": "“Give me your wooden stake! I"
+    },
+    "66": {
+      "text": "“G̣ɪniˊn uˊttuut qineˊilhiᵋ, woˊtqo yaɪs˙-",
+      "native": "G̣ɪniˊn uˊttuut qineˊilhiᵋ woˊtqo yaɪs˙-",
+      "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | ˙ = U+02D9",
+      "as_printed": {
+        "woˊtqo": "the scan shows a q with a straight descender, not a k"
+      },
+      "second": {
+        "75": {
+          "read": "woˊtqo",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "67": {
+      "text": "¹ Compare Vol. VII of this series, p. 497, No. 1, b."
+    }
+  }
+}

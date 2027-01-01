@@ -1,0 +1,260 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "III. — INCANTATIONS."
+  },
+  "1": {
+   "text": "1. (Incantation on Behalf of a Sick Person.¹)"
+  },
+  "2": {
+   "text": "When a man is suffering, they call the Man from the Upper Region,"
+  },
+  "3": {
+   "text": "and they speak thus: “Well, then, come down! I want to use you for my"
+  },
+  "4": {
+   "text": "assistant. Indeed, what shall I do? Shall I find him myself? I am ignorant."
+  },
+  "5": {
+   "text": "With your permission, I will take you for my assistant. Search for me. It"
+  },
+  "6": {
+   "text": "is too bad. Here I am, without any help at all.”"
+  },
+  "7": {
+   "text": "Then the man uttering the incantation picks up any small thing, — for"
+  },
+  "8": {
+   "text": "instance, a splinter of wood, — and pretends that this is the Man from the"
+  },
+  "9": {
+   "text": "Upper Region. Then he demands the reindeer from Front-Head (the star"
+  },
+  "10": {
+   "text": "Arcturus), and says, “O Front-Head! give me your reindeer-bucks! This man"
+  },
+  "11": {
+   "text": "wishes to use them for his driving-team.” He demands also from Rulteˊnnin",
+   "native": "Rulteˊnnin",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "(the constellation Orion) his whip. Then the Man from the Upper Region"
+  },
+  "13": {
+   "text": "ᴇnřaˊq eˊnmen qol qlaˊul nɪtᴇˊlqin, g̣ɪrg̣oˊlqên ŭm qlaˊul, räᵋˊnut ŭm eˊur, 1",
+   "native": "ᴇnřaˊq eˊnmen qol qlaˊul nɪtᴇˊlqin g̣ɪrg̣oˊlqên ŭm qlaˊul räᵋˊnut ŭm eˊur",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B",
+   "as_printed": {
+    "g̣ɪrg̣oˊlqên": "q on the scan, dots under both g"
+   },
+   "second": {
+    "54": {
+     "read": "g̣ɪrg̣oˊlqên",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "This time once another man he is suffering, from upward man, what then,"
+  },
+  "15": {
+   "text": "qo!, räᵋˊnut g̣eiñeˊwä, g̣iˊwä ᴇn˙ñoˊt, “Kɪtaˊm, qäyeˊtyiᵋ, wɪˊyolɵ mɪˊlhɪgɪt.",
+   "native": "qo räᵋˊnut g̣eiñeˊwä g̣iˊwä ᴇn˙ñoˊt Kɪtaˊm qäyeˊtyiᵋ wɪˊyolɵ mɪˊlhɪgɪt",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303 | ᴇ = U+1D07 | ˙ = U+02D9 | ɪ = U+026A | ɵ = U+0275",
+   "as_printed": {
+    "mɪˊlhɪgɪt": "no dot under the g, looked at 4x",
+    "g̣eiñeˊwä": "ei on the scan",
+    "wɪˊyolɵ": "ends in barred o"
+   },
+   "second": {
+    "92": {
+     "read": "mɪˊlhɪgɪt.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "22": {
+     "read": "g̣eiñeˊwä,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "81": {
+     "read": "wɪˊyolɵ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "I do not what they call to, they say so, “Well then, come, for assistant I shall have"
+  },
+  "17": {
+   "text": "know, thee."
+  },
+  "18": {
+   "text": "Miˊñkri, eˊmi vai, miˊñkri mɪtɪtvaˊrkɪn, miˊñkri-m-eˊun yäqqäiˊ g̣ŭmnaˊn mɪluᵋˊaᵋn,",
+   "native": "Miˊñkri eˊmi vai miˊñkri mɪtɪtvaˊrkɪn miˊñkri-m-eˊun yäqqäiˊ g̣ŭmnaˊn mɪluᵋˊaᵋn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ä = a+U+0308 | g̣ = g+U+0323 | ŭ = u+U+0306 | ᵋ = U+1D4B",
+   "as_printed": {
+    "mɪluᵋˊaᵋn": "raised open e before the stress, a without dots"
+   },
+   "second": {
+    "93": {
+     "read": "mɪluᵋˊaᵋn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Because, what there, how shall I be, how though, whether I shall find him,"
+  },
+  "20": {
+   "text": "tuwêlvačaˊarkɪn; g̣ɪnɪkas˙qaˊñɪnvok ŭm wiˊyolɵ mɪˊlhɪg̣ɪt. Qênaˊrêrg̣êᵋ. Miˊñkri,",
+   "native": "tuwêlvačaˊarkɪn g̣ɪnɪkas˙qaˊñɪnvok ŭm wiˊyolɵ mɪˊlhɪg̣ɪt Qênaˊrêrg̣êᵋ Miˊñkri",
+   "resolved": "ê = e+U+0302 | č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306 | ɵ = U+0275 | ᵋ = U+1D4B"
+  },
+  "21": {
+   "text": "I am ignorant; by thy leave for assistant I shall have Make a search. How now,"
+  },
+  "22": {
+   "text": "thee."
+  },
+  "23": {
+   "text": "eᵋˊtqi ñot, awg̣oˊlɪka tɪtvaˊrkɪn.” 5",
+   "native": "eᵋˊtqi ñot awg̣oˊlɪka tɪtvaˊrkɪn",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "tɪtvaˊrkɪn": "a on the scan"
+   }
+  },
+  "24": {
+   "text": "bad is it, without an I remain.”"
+  },
+  "25": {
+   "text": "assistant"
+  },
+  "26": {
+   "text": "Räᵋˊnutqäi nineiˊmitqin pɪʟaˊq êwg̣aˊnvɪtkɵla, uˊttäqäi eˊur luˊmñä, attauˊ",
+   "native": "Räᵋˊnutqäi nineiˊmitqin pɪʟaˊq êwg̣aˊnvɪtkɵla uˊttäqäi eˊur luˊmñä attauˊ",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ʟ = U+029F | ê = e+U+0302 | g̣ = g+U+0323 | ɵ = U+0275 | ñ = n+U+0303",
+   "as_printed": {
+    "pɪʟaˊq": "ends in q",
+    "uˊttäqäi": "dots over both a",
+    "luˊmñä": "u with no bowl"
+   },
+   "second": {
+    "36": {
+     "read": "pɪʟaˊq",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "67": {
+     "read": "uˊttäqäi",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "85": {
+     "read": "luˊmñä,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "Whatever small he takes it feigned by the one performing splinter again, feigned"
+  },
+  "28": {
+   "text": "the incantation, small"
+  },
+  "29": {
+   "text": "g̣ɪrg̣oˊl-qlaˊulɵ nineˊlhäqin. ᴇnřaˊq qaˊat Yaˊnɵt-Lautêˊpŭ nênag̣naˊtqên, g̣iˊwä",
+   "native": "g̣ɪrg̣oˊl-qlaˊulɵ nineˊlhäqin ᴇnřaˊq qaˊat Yaˊnɵt-Lautêˊpŭ nênag̣naˊtqên g̣iˊwä",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ɵ = U+0275 | ä = a+U+0308 | ᴇ = U+1D07 | ř = r+U+030C | ê = e+U+0302 | ŭ = u+U+0306 | L = U+004C",
+   "as_printed": {
+    "nênag̣naˊtqên": "stress after the second a"
+   },
+   "second": {
+    "83": {
+     "read": "nênag̣naˊtqên,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "to the (from) man he has it for. This time the from Front-Head he asks for, he says"
+  },
+  "31": {
+   "text": "upward reindeer"
+  },
+  "32": {
+   "text": "ᴇn˙ñoˊt, “Yaˊnɵt-Laˊut, g̣ɪnɪˊn kirñeˊt qineˊilhiᵋ, g̣aqanqaˊanɵ nɪyaˊanat.” Roltan-",
+   "native": "ᴇn˙ñoˊt Yaˊnɵt-Laˊut g̣ɪnɪˊn kirñeˊt qineˊilhiᵋ g̣aqanqaˊanɵ nɪyaˊanat Roltan-",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ˊ = U+02CA | ɵ = U+0275 | g̣ = g+U+0323 | ɪ = U+026A | ᵋ = U+1D4B | L = U+004C",
+   "as_printed": {
+    "g̣ɪnɪˊn": "second vowel a small capital i, no dot"
+   },
+   "second": {
+    "33": {
+     "read": "g̣ɪnɪˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "so, “Front-Head, thy bucks give me, for driving-reindeer let him use them.” From"
+  },
+  "34": {
+   "text": "nênaiˊpŭ liˊen˙ tiˊnᴇ nênag̣naˊtqen. ᴇnřaˊq qlaˊul newkweˊtqin, nênaˊrêrqên,",
+   "native": "nênaiˊpŭ liˊen˙ tiˊnᴇ nênag̣naˊtqen ᴇnřaˊq qlaˊul newkweˊtqin nênaˊrêrqên",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ŭ = u+U+0306 | ˙ = U+02D9 | ᴇ = U+1D07 | g̣ = g+U+0323 | ř = r+U+030C",
+   "as_printed": {
+    "tiˊnᴇ": "n with no tilde",
+    "nênag̣naˊtqen": "last e has no roof"
+   },
+   "second": {
+    "24": {
+     "read": "tiˊnᴇ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "37": {
+     "read": "nênag̣naˊtqen.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Rulteˊnnin simply whip he is asking for. Then the man departs, makes a search,",
+   "native": "Rulteˊnnin",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "yaˊnɵt woˊtqoro Notaˊs˙qɪ-Vaˊɪrg̣ɪn nênayopaˊtqên. Ñeˊnři nŭˊpkirqin, niˊuqin: 10",
+   "native": "yaˊnɵt woˊtqoro Notaˊs˙qɪ-Vaˊɪrg̣ɪn nênayopaˊtqên Ñeˊnři nŭˊpkirqin niˊuqin",
+   "resolved": "ˊ = U+02CA | ɵ = U+0275 | ˙ = U+02D9 | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | Ñ = N+U+0303 | ř = r+U+030C | ŭ = u+U+0306",
+   "as_printed": {
+    "Notaˊs˙qɪ-Vaˊɪrg̣ɪn": "qɪ with a small capital i before the hyphen"
+   },
+   "second": {
+    "31": {
+     "read": "Notaˊs˙qɪ-Vaˊɪrg̣ɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "at first from here Ground-Beings he visits. There he comes, they say:"
+  },
+  "38": {
+   "text": "“ᴇʟoˊn yeˊtyiᵋ?” Qäʟiˊi peˊnin wolvɪtvaˊlɪn. “ɪ, tɪyeˊtyäᵋk?” — “Lŭˊmña ᴇnřaˊq",
+   "native": "ᴇʟoˊn yeˊtyiᵋ Qäʟiˊi peˊnin wolvɪtvaˊlɪn ɪ tɪyeˊtyäᵋk Lŭˊmña ᴇnřaˊq",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA | ᵋ = U+1D4B | ä = a+U+0308 | ɪ = U+026A | ŭ = u+U+0306 | ñ = n+U+0303 | ř = r+U+030C"
+  },
+  "39": {
+   "text": "“There thou camest?” And still the former motionless. “Yes, I came?” — “Again now"
+  },
+  "40": {
+   "text": "¹ Compare Vol. VII of this series, p. 502, No. 8, c."
+  },
+  "41": {
+   "text": "[124]"
+  }
+ }
+}

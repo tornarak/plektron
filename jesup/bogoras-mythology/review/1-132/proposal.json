@@ -1,0 +1,374 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "130"
+  },
+  "1": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "2": {
+   "text": "If some keˊlᴇ should come, and try",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "3": {
+   "text": "to enter, the bears would catch him,"
+  },
+  "4": {
+   "text": "because they are hardly inclined to"
+  },
+  "5": {
+   "text": "allow passage, [bad to begin with.]"
+  },
+  "6": {
+   "text": "Eˊnmen vai räᵋˊnut qol keˊlᴇ neˊme",
+   "native": "Eˊnmen vai räᵋˊnut qol keˊlᴇ neˊme",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07"
+  },
+  "7": {
+   "text": "nɪyeˊtqin, nɪyoᵋˊqên. Miñkri ᴇnqaˊnat",
+   "native": "nɪyeˊtqin nɪyoᵋˊqên Miñkri ᴇnqaˊnat",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302 | ñ = n+U+0303 | ᴇ = U+1D07"
+  },
+  "8": {
+   "text": "nɪmarauˊčêtqênat, miˊñkri ñot aᵋqaras˙-",
+   "native": "nɪmarauˊčêtqênat miˊñkri ñot aᵋqaras˙-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ê = e+U+0302 | ñ = n+U+0303 | ᵋ = U+1D4B | ˙ = U+02D9"
+  },
+  "9": {
+   "text": "qêˊum-vaˊlɪt, aᵋqaññoˊm-vaˊlɪt.",
+   "native": "qêˊum-vaˊlɪt aᵋqaññoˊm-vaˊlɪt",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ñ = n+U+0303"
+  },
+  "10": {
+   "text": "Then there is a little old woman,"
+  },
+  "11": {
+   "text": "quite blind, and eyeless, and armed"
+  },
+  "12": {
+   "text": "with an iron whip. She swings her"
+  },
+  "13": {
+   "text": "whip all night long towards every"
+  },
+  "14": {
+   "text": "direction. She frightens away [the"
+  },
+  "15": {
+   "text": "keˊlet]. She is bad to attack. After",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "that, around the house, from every"
+  },
+  "17": {
+   "text": "side, two big polar owls (made) of iron"
+  },
+  "18": {
+   "text": "(are put on the watch. They have)"
+  },
+  "19": {
+   "text": "iron beaks, iron wings. Their beaks"
+  },
+  "20": {
+   "text": "are very sharp."
+  },
+  "21": {
+   "text": "ᴇn˙qaˊm ᴇnřaˊq ɪnpɪñeuˊqäi lêlaˊpɪlmɪ- 5",
+   "native": "ᴇn˙qaˊm ᴇnřaˊq ɪnpɪñeuˊqäi lêlaˊpɪlmɪ-",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ř = r+U+030C | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308 | ê = e+U+0302"
+  },
+  "22": {
+   "text": "lɪqai, elileˊkälɪqäi, pɪlvɪˊntɪ-qančêqaˊlɪn",
+   "native": "lɪqai elileˊkälɪqäi pɪlvɪˊntɪ-qančêqaˊlɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | ê = e+U+0302"
+  },
+  "23": {
+   "text": "ᴇnqaˊn ŭm vai ŭm-nɪkeˊret nineniluiˊg̣u-",
+   "native": "ᴇnqaˊn ŭm vai ŭm-nɪkeˊret nineniluiˊg̣u-",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "24": {
+   "text": "qin ñalhɪlêˊg̣tɪ, miˊñkri eˊtqi ayɪlhɪˊɪrg̣ɪn,",
+   "native": "qin ñalhɪlêˊg̣tɪ miˊñkri eˊtqi ayɪlhɪˊɪrg̣ɪn",
+   "resolved": "ñ = n+U+0303 | ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "25": {
+   "text": "aᵋqantɪmlaˊlɪm-vaˊlɪn. ᴇnqaˊn ŭm ᴇn-",
+   "native": "aᵋqantɪmlaˊlɪm-vaˊlɪn ᴇnqaˊn ŭm ᴇn-",
+   "resolved": "ᵋ = U+1D4B | ɪ = U+026A | ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306"
+  },
+  "26": {
+   "text": "qaˊn yaraˊñɪ woˊtqan lɪg̣aˊnlɪñqač rag̣roˊl- 10",
+   "native": "qaˊn yaraˊñɪ woˊtqan lɪg̣aˊnlɪñqač rag̣roˊl-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C",
+   "as_printed": {
+    "rag̣roˊl": "one word, no hyphen between a and g; stroke stress and dot under g"
+   },
+   "second": {
+    "83": {
+     "read": "qač rag̣roˊl- 10",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "mɪkên, ñiˊräq pɪlvɪˊntɪ-taᵋlaˊñit, pɪlvɪˊntɪ-",
+   "native": "mɪkên ñiˊräq pɪlvɪˊntɪ-taᵋlaˊñit pɪlvɪˊntɪ-",
+   "resolved": "ɪ = U+026A | ê = e+U+0302 | ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "28": {
+   "text": "yaqaˊlɪt, pɪlvɪˊntɪ-rɪˊʟɪlɪt, niˊrg̣uqinet",
+   "native": "yaqaˊlɪt pɪlvɪˊntɪ-rɪˊʟɪlɪt niˊrg̣uqinet",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ʟ = U+029F | g̣ = g+U+0323"
+  },
+  "29": {
+   "text": "ɪmɪloˊ yaqaˊt.",
+   "native": "ɪmɪloˊ yaqaˊt",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "30": {
+   "text": "When the keˊlᴇ, the Murderer, who",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "31": {
+   "text": "is wont (to make assaults), comes again"
+  },
+  "32": {
+   "text": "to the house from under the wall, and"
+  },
+  "33": {
+   "text": "wants to begin an attack, they strike"
+  },
+  "34": {
+   "text": "at him and wound him severely, and"
+  },
+  "35": {
+   "text": "peck out his eyes. All covered with"
+  },
+  "36": {
+   "text": "blood, he flies away to the wilderness."
+  },
+  "37": {
+   "text": "Then he feels afraid, and leaves off."
+  },
+  "38": {
+   "text": "Neˊme woˊtqan räᵋˊnut pičikeˊulin",
+   "native": "Neˊme woˊtqan räᵋˊnut pičikeˊulin",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C"
+  },
+  "39": {
+   "text": "kalaiˊñɪn, Teiˊn˙ñɪčɪn, neˊme nraˊg̣tɪqên, 15",
+   "native": "kalaiˊñɪn Teiˊn˙ñɪčɪn neˊme nraˊg̣tɪqên",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9 | č = c+U+030C | g̣ = g+U+0323 | ê = e+U+0302",
+   "as_printed": {
+    "Teiˊn˙ñɪčɪn": "ends in n, no ascender of a k or t",
+    "nraˊg̣tɪqên": "begins nr, no vowel between; dot under g"
+   },
+   "second": {
+    "37": {
+     "read": "Teiˊn˙ñɪčɪn,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "79": {
+     "read": "nraˊg̣tɪqên,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "ranmêˊpŭ êpɪˊnmêpŭ nênaˊññoqên nê-",
+   "native": "ranmêˊpŭ êpɪˊnmêpŭ nênaˊññoqên nê-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | ñ = n+U+0303",
+   "as_printed": {
+    "ranmêˊpŭ": "ra, and a bowl over the u"
+   },
+   "second": {
+    "12": {
+     "read": "ranmêˊpŭ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "nantɪmlaˊtqên, nênaˊrkɪpčɪqên, nineˊl-",
+   "native": "nantɪmlaˊtqên nênaˊrkɪpčɪqên nineˊl-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C"
+  },
+  "42": {
+   "text": "piuqin, nɪʟenpɪtkeuˊqin. Tŭmñêˊ-notaˊg̣tɪ",
+   "native": "piuqin nɪʟenpɪtkeuˊqin Tŭmñêˊ-notaˊg̣tɪ",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ŭ = u+U+0306 | ñ = n+U+0303 | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "43": {
+   "text": "ᴇnɪˊg̣-muˊʟɪk qän˙veˊr nalêˊqatqên. Nine-",
+   "native": "ᴇnɪˊg̣-muˊʟɪk qän˙veˊr nalêˊqatqên Nine-",
+   "resolved": "ᴇ = U+1D07 | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ʟ = U+029F | ä = a+U+0308 | ˙ = U+02D9 | ê = e+U+0302"
+  },
+  "44": {
+   "text": "nɪmčeuˊqin, nɪpaaˊqên.",
+   "native": "nɪmčeuˊqin nɪpaaˊqên",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˊ = U+02CA | ê = e+U+0302"
+  },
+  "45": {
+   "text": "20"
+  },
+  "46": {
+   "text": "Told by Veˊlvuñe, a Maritime Chukchee Woman, at the village of Čeˊčin, May, 1901",
+   "native": "Veˊlvuñe Čeˊčin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | Č = C+U+030C | č = c+U+030C"
+  },
+  "47": {
+   "text": "5. Fortifying Incantation against the Coming of Keˊlet",
+   "native": "Keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "48": {
+   "text": "(Tanomñaˊtkên êˊwg̣an).¹",
+   "native": "Tanomñaˊtkên êˊwg̣an",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323",
+   "meaning": {
+    "Tanomñaˊtkên êˊwg̣an": "Fortifying Incantation against the Coming of Keˊlet"
+   }
+  },
+  "49": {
+   "text": "I make the house of human people"
+  },
+  "50": {
+   "text": "into a (closed) iron ball [house]. It"
+  },
+  "51": {
+   "text": "has no entrance and no windows, and"
+  },
+  "52": {
+   "text": "there is only a small vent-hole (on the"
+  },
+  "53": {
+   "text": "top). I put around (this hole) a knife-"
+  },
+  "54": {
+   "text": "blade, a sharp knife-blade. No keˊlᴇ",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "55": {
+   "text": "can enter through it, no source of"
+  },
+  "56": {
+   "text": "death knows (anything about it)."
+  },
+  "57": {
+   "text": "Oraˊwêr-varaˊtkên yaraˊñɪ pɪlvɪˊntɪ",
+   "native": "Oraˊwêr-varaˊtkên yaraˊñɪ pɪlvɪˊntɪ",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ɪ = U+026A",
+   "as_printed": {
+    "pɪlvɪˊntɪ": "ends in small capital i, no n and no comma after it"
+   },
+   "second": {
+    "87": {
+     "read": "pɪlvɪˊntɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "58": {
+   "text": "koˊñkoñ-raˊnɵ tɪteiˊkeäᵋn, teñ-uiˊñä atɪˊʟɪ-",
+   "native": "koˊñkoñ-raˊnɵ tɪteiˊkeäᵋn teñ-uiˊñä atɪˊʟɪ-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɵ = U+0275 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ʟ = U+029F"
+  },
+  "59": {
+   "text": "kälên, akêˊrɪkälên, erreˊč rɪnoˊurg̣ɪqai",
+   "native": "kälên akêˊrɪkälên erreˊč rɪnoˊurg̣ɪqai",
+   "resolved": "ä = a+U+0308 | ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "60": {
+   "text": "nɪčuˊuqineqäi. Kamlêˊlê-m ñan, valaˊ-",
+   "native": "nɪčuˊuqineqäi Kamlêˊlê-m ñan valaˊ-",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˊ = U+02CA | ä = a+U+0308 | ê = e+U+0302 | ñ = n+U+0303"
+  },
+  "61": {
+   "text": "kên nuˊnun, iˊrg̣u-nuˊnulɪn ŭm vai tɪteiˊ- 25",
+   "native": "kên nuˊnun iˊrg̣u-nuˊnulɪn ŭm vai tɪteiˊ-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ŭ = u+U+0306"
+  },
+  "62": {
+   "text": "kɪrkɪn, g̣eˊmg̣e-keleˊtä eres˙qiuˊkälin,",
+   "native": "kɪrkɪn g̣eˊmg̣e-keleˊtä eres˙qiuˊkälin",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ˙ = U+02D9",
+   "as_printed": {
+    "eres˙qiuˊkälin": "raised dot after s, no hyphen; lower-case e; dotted i"
+   },
+   "second": {
+    "79": {
+     "read": "eres˙qiuˊkälin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "63": {
+   "text": "g̣aˊmg̣a-vêˊirg̣a gêwêˊtu-waˊlɪn.",
+   "native": "g̣aˊmg̣a-vêˊirg̣a gêwêˊtu-waˊlɪn",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A",
+   "doubt": {
+    "gêwêˊtu-waˊlɪn": "g̣êwêˊtu-waˊlɪn: the g is printed bare, no dot under it at 4x"
+   },
+   "second": {
+    "73": {
+     "read": "gêwêˊtu-waˊlɪn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "64": {
+   "text": "In the evening, in the time for sleep,"
+  },
+  "65": {
+   "text": "something bad will try to attack the"
+  },
+  "66": {
+   "text": "house. One will say, “Let us enter"
+  },
+  "67": {
+   "text": "this house!” — “Yes, (let us do it!)”"
+  },
+  "68": {
+   "text": "Wulqätvɪˊk, yɪlqäˊtɪk, reᵋqätkuˊtä nê-",
+   "native": "Wulqätvɪˊk yɪlqäˊtɪk reᵋqätkuˊtä nê-",
+   "resolved": "ä = a+U+0308 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302",
+   "as_printed": {
+    "Wulqätvɪˊk": "stress after the small capital i, none after the u"
+   },
+   "second": {
+    "13": {
+     "read": "Wulqätvɪˊk,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "69": {
+   "text": "nantɪmlaˊtqên, niˊuqin ŭm, “G̣u, woˊtqan",
+   "native": "nantɪmlaˊtqên niˊuqin ŭm G̣u woˊtqan",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | G̣ = G+U+0323"
+  },
+  "70": {
+   "text": "yaraˊñɪ, aˊmᴇn ŭm mɪnreˊs˙qiwkwäᵋn.” 30",
+   "native": "yaraˊñɪ aˊmᴇn ŭm mɪnreˊs˙qiwkwäᵋn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ŭ = u+U+0306 | ˙ = U+02D9 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "71": {
+   "text": "— “G̣uˊnä, ɪ.” G̣āˊnqan, nɪkeˊmlilqin",
+   "native": "G̣uˊnä ɪ G̣āˊnqan nɪkeˊmlilqin",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ā = a+U+0304"
+  },
+  "72": {
+   "text": "¹ Compare Vol. VII of this series, p. 499, No. 5, b."
+  }
+ }
+}

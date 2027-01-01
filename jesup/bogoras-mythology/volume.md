@@ -126,3 +126,5 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
     `gɪtokalêˊqai`. A dot is printed: 1-045 L19 and L22 `Eg̣eiˊ`, 1-063 L14 `Pläg̣iˊ`.
   - Put right before they went in: 1-059, 1-094, 1-103, 1-107, 1-114, 1-115, 1-118.
 - **1-109 line 22** prints a raised `3` for `ᵋ`, `res˙qiˊwkwi³`: kept, and marked a misprint. Held for a breve: 1-103 (`ᴇ`), 1-116 (`ᴇ` and `a`).
+- **The eighth batch, 1-119 to 1-135**, by the same test: three dots under `g` wrong in 467, put right before it went in (1-120, 1-121, 1-135); none under
+  `G` or `ʟ`; no other mark wrong. 1-135's note 4 lacks its own mark in print: supplied, and the file says so.

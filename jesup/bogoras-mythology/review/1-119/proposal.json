@@ -1,0 +1,394 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "117"
+  },
+  "2": {
+   "text": "here! See my spear!” He looked at"
+  },
+  "3": {
+   "text": "it. It turned into a needle-case. He"
+  },
+  "4": {
+   "text": "copulated with (this one). (The visitor)"
+  },
+  "5": {
+   "text": "took his wife home [and brought her"
+  },
+  "6": {
+   "text": "there]. His herd was very large. He"
+  },
+  "7": {
+   "text": "took a barren doe and anointed her"
+  },
+  "8": {
+   "text": "[with it], but the blood did not adhere."
+  },
+  "9": {
+   "text": "He took a castrated buck and anointed"
+  },
+  "10": {
+   "text": "her, but the blood was too slippery."
+  },
+  "11": {
+   "text": "He took another reindeer, but its blood"
+  },
+  "12": {
+   "text": "was also bad. (He took) an old doe,"
+  },
+  "13": {
+   "text": "its blood was bad. He took a doe"
+  },
+  "14": {
+   "text": "three years old, its blood was bad."
+  },
+  "15": {
+   "text": "He took a doe two years old, its blood"
+  },
+  "16": {
+   "text": "was bad. He took a buck three years"
+  },
+  "17": {
+   "text": "old, its blood was like water. He took"
+  },
+  "18": {
+   "text": "a buck two years old, its blood was bad."
+  },
+  "19": {
+   "text": "Iˊunin, “Aˊnɪ-qun poiˊg̣ɪn qɪg̣iteˊg̣ɪn.”",
+   "native": "Iˊunin Aˊnɪ-qun poiˊg̣ɪn qɪg̣iteˊg̣ɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "20": {
+   "text": "G̣iteˊnin. Eˊun taioˊlhɵ g̣eneˊʟ̣in. Qui-",
+   "native": "G̣iteˊnin Eˊun taioˊlhɵ g̣eneˊʟ̣in Qui-",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ɵ = U+0275 | g̣ = g+U+0323 | ʟ = U+029F | ʟ̣ = ʟ+U+0323",
+   "as_printed": {
+    "taioˊlhɵ": "the stress stands after the o on the scan"
+   },
+   "second": {
+    "50": {
+     "read": "taioˊlhɵ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "muˊnnin. Ñaunraˊg̣tatyêᵋ. Rɪpkireˊnnin.",
+   "native": "muˊnnin Ñaunraˊg̣tatyêᵋ Rɪpkireˊnnin",
+   "resolved": "ˊ = U+02CA | Ñ = N+U+0303 | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B | ɪ = U+026A",
+   "as_printed": {
+    "Ñaunraˊg̣tatyêᵋ": "opens with a capital Ñ, no q before it"
+   },
+   "second": {
+    "42": {
+     "read": "Ñaunraˊg̣tatyêᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "Nŭˊmkäqin ñeˊlvŭl. Äᵋs˙qeˊku eiˊmin-",
+   "native": "Nŭˊmkäqin ñeˊlvŭl Äᵋs˙qeˊku eiˊmin-",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ä = a+U+0308 | ñ = n+U+0303 | Ä = A+U+0308 | ᵋ = U+1D4B | ˙ = U+02D9"
+  },
+  "23": {
+   "text": "nin, rɪyɪrrauˊnên, muˊʟɪmul luñ-eimiˊs- 5",
+   "native": "nin rɪyɪrrauˊnên muˊʟɪmul luñ-eimiˊs-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ʟ = U+029F | ñ = n+U+0303"
+  },
+  "24": {
+   "text": "qätä iˊtyiᵋ. Qäˊerg̣el eiˊminnin, rɪyɪr-",
+   "native": "qätä iˊtyiᵋ Qäˊerg̣el eiˊminnin rɪyɪr-",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ᵋ = U+1D4B | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "qätä": "both a carry two dots"
+   },
+   "second": {
+    "5": {
+     "read": "qätä iˊtyiᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "rauˊnên, niˊtäqin muˊʟɪmul. Eˊlvelin",
+   "native": "rauˊnên niˊtäqin muˊʟɪmul Eˊlvelin",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ʟ = U+029F | ɪ = U+026A",
+   "as_printed": {
+    "Eˊlvelin": "the stress stands after the E"
+   },
+   "second": {
+    "88": {
+     "read": "Eˊlvelin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "eiˊminnin, äᵋqäˊ-muˊʟɪlɪn. ɪˊnpɪ-reˊwkut,",
+   "native": "eiˊminnin äᵋqäˊ-muˊʟɪlɪn ɪˊnpɪ-reˊwkut",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ʟ = U+029F | ɪ = U+026A"
+  },
+  "27": {
+   "text": "äᵋqäˊ-muˊʟɪlɪn. Kriˊmqor eiˊminnin,",
+   "native": "äᵋqäˊ-muˊʟɪlɪn Kriˊmqor eiˊminnin",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A"
+  },
+  "28": {
+   "text": "äᵋqäˊ-muˊʟɪlɪn. Wañqaˊs˙qor eiˊminnin, 10",
+   "native": "äᵋqäˊ-muˊʟɪlɪn Wañqaˊs˙qor eiˊminnin",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A | ñ = n+U+0303 | ˙ = U+02D9"
+  },
+  "29": {
+   "text": "äᵋqäˊ-muˊʟɪlɪn. Krɪmɪˊntɪ eiˊminnin,",
+   "native": "äᵋqäˊ-muˊʟɪlɪn Krɪmɪˊntɪ eiˊminnin",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A"
+  },
+  "30": {
+   "text": "qänuˊr miˊmɪl muˊʟɪmul. Peˊnvel eiˊmin-",
+   "native": "qänuˊr miˊmɪl muˊʟɪmul Peˊnvel eiˊmin-",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ɪ = U+026A | ʟ = U+029F"
+  },
+  "31": {
+   "text": "nin, äᵋqäˊ-muˊʟɪlɪn.",
+   "native": "nin äᵋqäˊ-muˊʟɪlɪn",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A"
+  },
+  "32": {
+   "text": "He took a small lean fawn, its blood"
+  },
+  "33": {
+   "text": "was good. He anointed her. They"
+  },
+  "34": {
+   "text": "slept again. As soon as she looked"
+  },
+  "35": {
+   "text": "at her husband, on awaking, she saw"
+  },
+  "36": {
+   "text": "that it was a stone pillar.¹ She said,"
+  },
+  "37": {
+   "text": "“Who has made such a laughing-stock"
+  },
+  "38": {
+   "text": "of me? Probably human people (sha-"
+  },
+  "39": {
+   "text": "mans).” Then she cried."
+  },
+  "40": {
+   "text": "Rul-qäiuˊqäi eiˊminnin, naˊqam ŭm",
+   "native": "Rul-qäiuˊqäi eiˊminnin naˊqam ŭm",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ŭ = u+U+0306"
+  },
+  "41": {
+   "text": "tew-muˊʟɪlɪn, yɪrraˊtyêᵋ. Neˊme yɪlqäˊt- 15",
+   "native": "tew-muˊʟɪlɪn yɪrraˊtyêᵋ Neˊme yɪlqäˊt-",
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | ä = a+U+0308"
+  },
+  "42": {
+   "text": "yät. Eˊnɪkɪt uwäᵋˊquč g̣iteˊnin kɪyeuˊkɪ,",
+   "native": "yät Eˊnɪkɪt uwäᵋˊquč g̣iteˊnin kɪyeuˊkɪ",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "43": {
+   "text": "eˊun pêrkaˊlhɪčhɪn. Êuñoˊê “ɪnaˊn˙g̣êt,",
+   "native": "eˊun pêrkaˊlhɪčhɪn Êuñoˊê ɪnaˊn˙g̣êt",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C | Ê = E+U+0302 | ñ = n+U+0303 | ˙ = U+02D9 | g̣ = g+U+0323",
+   "as_printed": {
+    "ɪnaˊn˙g̣êt": "a raised dot after n, a dot under g and a roof on e"
+   },
+   "second": {
+    "85": {
+     "read": "“ɪnaˊn˙g̣êt,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "qaiˊvᴇ oraˊwêʟa, qäʟiˊi wot aˊmᴇn ŭm",
+   "native": "qaiˊvᴇ oraˊwêʟa qäʟiˊi wot aˊmᴇn ŭm",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ê = e+U+0302 | ʟ = U+029F | ä = a+U+0308 | ŭ = u+U+0306",
+   "as_printed": {
+    "oraˊwêʟa": "no dot under the ʟ"
+   },
+   "second": {
+    "30": {
+     "read": "oraˊwêʟa,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "reˊqä leuleˊwu g̣eˊlhɪŭm.” Nɪtêrg̣aˊtqên.",
+   "native": "reˊqä leuleˊwu g̣eˊlhɪŭm Nɪtêrg̣aˊtqên",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302"
+  },
+  "46": {
+   "text": "The Zenith visited her. (He asked,)"
+  },
+  "47": {
+   "text": "“Why are you crying?” — “Some"
+  },
+  "48": {
+   "text": "mischievous beings have acted thus"
+  },
+  "49": {
+   "text": "towards me.” — “There, I will take"
+  },
+  "50": {
+   "text": "you to my house!” He took her there,"
+  },
+  "51": {
+   "text": "— a big house. She slept there. The"
+  },
+  "52": {
+   "text": "penis (of this person) began to grow."
+  },
+  "53": {
+   "text": "She said, “It seems, however, that I"
+  },
+  "54": {
+   "text": "am a woman.” Thus she said (to her-"
+  },
+  "55": {
+   "text": "self) in her innermost (thoughts). Just"
+  },
+  "56": {
+   "text": "then the Zenith said, “This happened"
+  },
+  "57": {
+   "text": "to you because you married among"
+  },
+  "58": {
+   "text": "the Polar Bears. Go home!”"
+  },
+  "59": {
+   "text": "Am-G̣ɪnoˊn-Kanoˊta yoᵋˊnên. “Iaˊm 20",
+   "native": "Am-G̣ɪnoˊn-Kanoˊta yoᵋˊnên Iaˊm",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302"
+  },
+  "60": {
+   "text": "nɪtêrg̣aˊt-ê-g̣ɪt?” — “Laulawkwaˊɪrg̣a",
+   "native": "nɪtêrg̣aˊt-ê-g̣ɪt Laulawkwaˊɪrg̣a",
+   "resolved": "ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323 | ˊ = U+02CA"
+  },
+  "61": {
+   "text": "ᴇn˙ñoˊt ineˊtčɪiᵋ.” — “Tam, gŭmokaˊg̣tɪ",
+   "native": "ᴇn˙ñoˊt ineˊtčɪiᵋ Tam gŭmokaˊg̣tɪ",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ᵋ = U+1D4B | ŭ = u+U+0306 | g̣ = g+U+0323",
+   "as_printed": {
+    "gŭmokaˊg̣tɪ": "the first g has no dot under it, the second has one"
+   },
+   "second": {
+    "86": {
+     "read": "gŭmokaˊg̣tɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "62": {
+   "text": "mrag̣taˊt˙-hɪt.” Rɪpkireˊnnin. Eˊnmen",
+   "native": "mrag̣taˊt˙-hɪt Rɪpkireˊnnin Eˊnmen",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ˙ = U+02D9 | ɪ = U+026A"
+  },
+  "63": {
+   "text": "yaraˊčhɪn. Yɪlqäˊtyiᵋ. G̣aloˊloññalên,",
+   "native": "yaraˊčhɪn Yɪlqäˊtyiᵋ G̣aloˊloññalên",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | G̣ = G+U+0323 | ñ = n+U+0303 | ê = e+U+0302"
+  },
+  "64": {
+   "text": "êuñoˊêᵋ, “ɪnaˊn˙get, qaiˊvᴇ ñeˊus˙qät-i- 25",
+   "native": "êuñoˊêᵋ ɪnaˊn˙get qaiˊvᴇ ñeˊus˙qät-i-",
+   "resolved": "ê = e+U+0302 | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | ˙ = U+02D9 | ᴇ = U+1D07 | ä = a+U+0308",
+   "as_printed": {
+    "ɪnaˊn˙get": "no dot under g and no roof on e",
+    "ñeˊus˙qät-i": "one t, then a hyphen and i"
+   },
+   "second": {
+    "34": {
+     "read": "“ɪnaˊn˙get,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "ñeˊus˙qät-i-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "65": {
+   "text": "ŭm.” Em-qäleˊlvinä niˊuqin. Emiteˊt",
+   "native": "ŭm Em-qäleˊlvinä niˊuqin Emiteˊt",
+   "resolved": "ŭ = u+U+0306 | ä = a+U+0308 | ˊ = U+02CA",
+   "as_printed": {
+    "Emiteˊt": "the i has its dot and no bars"
+   },
+   "second": {
+    "90": {
+     "read": "Emiteˊt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "66": {
+   "text": "ŭm G̣ɪnoˊn-Kanoˊn iˊwkwiᵋ, “Oˊmqa-",
+   "native": "ŭm G̣ɪnoˊn-Kanoˊn iˊwkwiᵋ Oˊmqa-",
+   "resolved": "ŭ = u+U+0306 | G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "67": {
+   "text": "ñaˊwtɪnkɪ ᴇn˙ñiˊn˙ g̣eneˊl-i-g̣ɪt. Qraˊg̣tɪêᵋ.”",
+   "native": "ñaˊwtɪnkɪ ᴇn˙ñiˊn˙ g̣eneˊl-i-g̣ɪt Qraˊg̣tɪêᵋ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "68": {
+   "text": "The spear that had become a needle-"
+  },
+  "69": {
+   "text": "case again became a spear. The Zenith"
+  },
+  "70": {
+   "text": "Poiˊg̣ɪn ᴇnqaˊn taiˊolhɵ neˊʟ̣eᵋn, poiˊg̣ɵ",
+   "native": "Poiˊg̣ɪn ᴇnqaˊn taiˊolhɵ neˊʟ̣eᵋn poiˊg̣ɵ",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ᴇ = U+1D07 | ɵ = U+0275 | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "poiˊg̣ɵ": "ends in a barred o"
+   },
+   "second": {
+    "92": {
+     "read": "poiˊg̣ɵ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "71": {
+   "text": "g̣eneˊʟ̣in. ᴇnqaˊn iˊunin, “Quˊrg̣ɪ-ñeˊw- 30",
+   "native": "g̣eneˊʟ̣in ᴇnqaˊn iˊunin Quˊrg̣ɪ-ñeˊw-",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ᴇ = U+1D07 | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "72": {
+   "text": "¹ Pillars of stone, which are often found in the mountains of this country, are considered by the Chukchee"
+  },
+  "73": {
+   "text": "to be petrified men, reindeer, horses, etc. (cf. Vol. VII of this series, p. 285).",
+   "doubt": {
+    "285": "385: the first figure has an extra bulge at the lower right"
+   },
+   "second": {
+    "95": {
+     "read": "285).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

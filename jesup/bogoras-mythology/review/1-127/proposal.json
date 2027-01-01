@@ -1,0 +1,253 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 125"
+  },
+  "1": {
+   "text": "starts on his journey of search. First of all, he visits the Ground-Beings.¹"
+  },
+  "2": {
+   "text": "He comes there, and they say, “You have come?” (but in reality he remains"
+  },
+  "3": {
+   "text": "motionless, as before.) “Yes, I have come!” — “And who are you?” —"
+  },
+  "4": {
+   "text": "“Oh, I am employed only as an assistant. I come to find out where that"
+  },
+  "5": {
+   "text": "man is. He is here probably?” — “But I do not know anything. It is"
+  },
+  "6": {
+   "text": "wholly unknown. He is not here. I cannot tell.” Then he goes away from",
+   "note": "a small blot after 'from', at mid height; not the shape of a hyphen, not keyed",
+   "class": "artifact"
+  },
+  "7": {
+   "text": "there (of course, the man is standing motionless) and begins to talk again,"
+  },
+  "8": {
+   "text": "and he says, “Oh, where shall I go? Where is he?” He goes to the Upper"
+  },
+  "9": {
+   "text": "Beings. “Oh, you have come?” — “Yes!” — “What do you want?” — “I"
+  },
+  "10": {
+   "text": "am an assistant of these people. I come only in search (of some one).” —"
+  },
+  "11": {
+   "text": "“Indeed, but we do not know. That man did not come to us. It is quite"
+  },
+  "12": {
+   "text": "unknown (to us where he is).” — “You say so! But where may he be?”"
+  },
+  "13": {
+   "text": "He comes home and finds the patient, who meanwhile has died. He"
+  },
+  "14": {
+   "text": "says, “Oh, he is not there! The people yonder do not know about him."
+  },
+  "15": {
+   "text": "Oh, it is hard! Where shall I find him? I will go and look among the"
+  },
+  "16": {
+   "text": "people of Darkness.” He arrives at the Darkness. “You have come?” —"
+  },
+  "17": {
+   "text": "“Yes! Oh, oh, there he is!” Here at last he is found by the seeker. “Then"
+  },
+  "18": {
+   "text": "meˊñin?” — “Attauˊ liˊen˙ wɪˊyolɵ nɪˊlhɪŭm, tɪyeˊtyäᵋk. ᴇʟoˊn vai ɪmɪʟoˊn, qlaˊul 1",
+   "native": "meˊñin Attauˊ liˊen˙ wɪˊyolɵ nɪˊlhɪŭm tɪyeˊtyäᵋk ᴇʟoˊn vai ɪmɪʟoˊn qlaˊul",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ˙ = U+02D9 | ɪ = U+026A | ɵ = U+0275 | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ʟ = U+029F",
+   "doubt": {
+    "ɪmɪʟoˊn": "a dot stands over the second ɪ, which has the barred head of ɪ: a speck, or a dotted i"
+   },
+   "as_printed": {
+    "wɪˊyolɵ": "the last letter is a barred o",
+    "nɪˊlhɪŭm": "no hyphens, second ɪ barred head and foot, bowl on u",
+    "ɪmɪʟoˊn": "begins with ɪ, then m; a separate word from vai"
+   },
+   "second": {
+    "35": {
+     "read": "wɪˊyolɵ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "45": {
+     "read": "nɪˊlhɪŭm,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "83": {
+     "read": "vai ɪmɪ̇ʟoˊn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "who (art — “So only for assistant I am used, I came. That there man"
+  },
+  "20": {
+   "text": "thou)?”"
+  },
+  "21": {
+   "text": "miˊñkɪ vaˊrkɪn? Êˊtɪm wuˊtku?” — “Aˊmᴇn ŭm ᴇʟoˊn tɪthêmaˊrkɪn, g̣uq,",
+   "native": "miˊñkɪ vaˊrkɪn Êˊtɪm wuˊtku Aˊmᴇn ŭm ᴇʟoˊn tɪthêmaˊrkɪn g̣uq",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | Ê = E+U+0302 | ᴇ = U+1D07 | ŭ = u+U+0306 | ʟ = U+029F | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "22": {
+   "text": "where he is? Probably here?” — “But that one I ignore, oh,"
+  },
+  "23": {
+   "text": "tɪthêmaˊrkɪn. Eˊmi, nuwêlvačaˊt-ê-ŭm, uiˊñä, g̣êwêˊtɪ, miˊñkri.” ᴇnřaˊq ᴇˊñqo",
+   "native": "tɪthêmaˊrkɪn Eˊmi nuwêlvačaˊt-ê-ŭm uiˊñä g̣êwêˊtɪ miˊñkri ᴇnřaˊq ᴇˊñqo",
+   "resolved": "ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA | č = c+U+030C | ŭ = u+U+0306 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ř = r+U+030C",
+   "as_printed": {
+    "ᴇˊñqo": "a q with its descender, not k"
+   },
+   "second": {
+    "96": {
+     "read": "ᴇˊñqo",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "I ignore. Where is he, I am ignorant, not here, unknown, how.” — Then from there"
+  },
+  "25": {
+   "text": "newkweˊtqin, qailoˊqŭm, peˊnin wolvɪtvaˊlɪn, naqaˊm lŭmña nuwêthauˊqên,",
+   "native": "newkweˊtqin qailoˊqŭm peˊnin wolvɪtvaˊlɪn naqaˊm lŭmña nuwêthauˊqên",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302",
+   "as_printed": {
+    "qailoˊqŭm": "no hyphen between q and ŭ"
+   },
+   "second": {
+    "24": {
+     "read": "qailoˊqŭm,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "he departs, of course, the same motionless, but again he speaks,"
+  },
+  "27": {
+   "text": "niˊuqin ᴇn˙ñoˊt, “G̣ɪk, miˊñkri mɪˊlqätyäᵋk, miˊñkɪ neˊlyiᵋ?” G̣ɪrg̣oˊl-Vaˊɪrg̣êtɪ 5",
+   "native": "niˊuqin ᴇn˙ñoˊt G̣ɪk miˊñkri mɪˊlqätyäᵋk miˊñkɪ neˊlyiᵋ G̣ɪrg̣oˊl-Vaˊɪrg̣êtɪ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | G̣ = G+U+0323 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323 | ê = e+U+0302"
+  },
+  "28": {
+   "text": "he says so, “Oh, where shall I go, where has he To the Beings"
+  },
+  "29": {
+   "text": "become?” Upward"
+  },
+  "30": {
+   "text": "newkweˊtqɪn. “G̣o, yeˊtɪ?” — “ɪ.” — “Nreˊq-i-g̣ɪt?” — “Attauˊ, tênarêˊrkɪn,",
+   "native": "newkweˊtqɪn G̣o yeˊtɪ ɪ Nreˊq-i-g̣ɪt Attauˊ tênarêˊrkɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | G̣ = G+U+0323 | g̣ = g+U+0323 | ê = e+U+0302",
+   "as_printed": {
+    "newkweˊtqɪn": "ɪ with barred head and foot, no dot"
+   },
+   "second": {
+    "8": {
+     "read": "newkweˊtqɪn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "he departs. “Oh, thou — “Yes.” — “What dost thou — “So, I am searching,"
+  },
+  "32": {
+   "text": "camest?” want?”"
+  },
+  "33": {
+   "text": "wɪˊyolê-ŭm ñot.” — “Alŭˊmña! Aˊmᴇn ŭm ᴇʟoˊn wêˊlvalɪ-mɵˊrê. Wuˊtku",
+   "native": "wɪˊyolê-ŭm ñot Alŭˊmña Aˊmᴇn ŭm ᴇʟoˊn wêˊlvalɪ-mɵˊrê Wuˊtku",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ñ = n+U+0303 | ᴇ = U+1D07 | ʟ = U+029F | ɵ = U+0275",
+   "as_printed": {
+    "Alŭˊmña": "capital A set tight to l, no hyphen"
+   },
+   "second": {
+    "35": {
+     "read": "“Alŭˊmña!",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "assistant am I here.” — “So again! But of this ignoring are we. Here"
+  },
+  "35": {
+   "text": "luñ-ŭpkiˊʟɪn qlaˊul. Gêwêˊtɪ, miˊñkri.” — “Ewɪˊ! Naqaˊm ŭm euñaˊn ŭm,",
+   "native": "luñ-ŭpkiˊʟɪn qlaˊul Gêwêˊtɪ miˊñkri Ewɪˊ Naqaˊm ŭm euñaˊn ŭm",
+   "resolved": "ñ = n+U+0303 | ŭ = u+U+0306 | ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A | ê = e+U+0302",
+   "as_printed": {
+    "Gêwêˊtɪ": "no dot under the capital G"
+   },
+   "second": {
+    "35": {
+     "read": "Gêwêˊtɪ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "not coming (was) the man. Unknown, how.” — “Is it so! But then"
+  },
+  "37": {
+   "text": "miˊñkɪ?”",
+   "native": "miˊñkɪ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "38": {
+   "text": "where (is he)?”"
+  },
+  "39": {
+   "text": "Eˊnmen neˊme nraˊg̣tɪqên, nênaioᵋˊqên, viᵋˊlɪn ŭm quˊnum ᴇnqaˊn nineˊlqin. 10",
+   "native": "Eˊnmen neˊme nraˊg̣tɪqên nênaioᵋˊqên viᵋˊlɪn ŭm quˊnum ᴇnqaˊn nineˊlqin",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | ŭ = u+U+0306 | ᴇ = U+1D07",
+   "as_printed": {
+    "nraˊg̣tɪqên": "begins nr, no ɪ between; dot under g",
+    "nênaioᵋˊqên": "raised open e before the stress"
+   },
+   "second": {
+    "24": {
+     "read": "nraˊg̣tɪqên,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "40": {
+     "read": "nênaioᵋˊqên,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "Then again he comes home, he visits him, dead though that one became."
+  },
+  "41": {
+   "text": "Niˊuqin, “G̣uq, aˊmᴇn ŭm uiˊñä, miˊñkri, tɪmeteˊwkwäᵋk, am-g̣êmačaˊta reˊmkɪn",
+   "native": "Niˊuqin G̣uq aˊmᴇn ŭm uiˊñä miˊñkri tɪmeteˊwkwäᵋk am-g̣êmačaˊta reˊmkɪn",
+   "resolved": "ˊ = U+02CA | G̣ = G+U+0323 | ᴇ = U+1D07 | ŭ = u+U+0306 | ñ = n+U+0303 | ä = a+U+0308 | ɪ = U+026A | ᵋ = U+1D4B | g̣ = g+U+0323 | ê = e+U+0302 | č = c+U+030C"
+  },
+  "42": {
+   "text": "He says, “Oh, but (he is) not, how, I could not, all ignoring the people"
+  },
+  "43": {
+   "text": "iˊirkɪn. Uˊnmuñ-aˊnɪm eˊun, miˊñkri mɪluᵋˊäᵋn? ɪnaˊn Wolqêˊtɪ, Woˊlqɪ-Ramkêˊtɪ",
+   "native": "iˊirkɪn Uˊnmuñ-aˊnɪm eˊun miˊñkri mɪluᵋˊäᵋn ɪnaˊn Wolqêˊtɪ Woˊlqɪ-Ramkêˊtɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ᵋ = U+1D4B | ä = a+U+0308 | ê = e+U+0302"
+  },
+  "44": {
+   "text": "is. Woe is me, how shall I find him? Let to Darkness, to the Darkness People"
+  },
+  "45": {
+   "text": "¹ Compare Vol. VII of this series, p. 293."
+  }
+ }
+}

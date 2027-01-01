@@ -1,0 +1,370 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "133"
+  },
+  "2": {
+   "text": "all (the rubbish). Then the (suffering)"
+  },
+  "3": {
+   "text": "man becomes better, and is carried"
+  },
+  "4": {
+   "text": "back into the house."
+  },
+  "5": {
+   "text": "qäʟiˊi vai qlaˊul orawêʟ̣an nɪmeleuˊqin,",
+   "native": "qäʟiˊi vai qlaˊul orawêʟ̣an nɪmeleuˊqin",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ʟ̣ = ʟ+U+0323",
+   "as_printed": {
+    "orawêʟ̣an": "no stress mark over the a at 2x",
+    "nɪmeleuˊqin": "the fourth letter is a plain ascender l, no crossbar of a t"
+   },
+   "second": {
+    "56": {
+     "read": "orawêʟ̣an",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "83": {
+     "read": "nɪmeleuˊqin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "g̣oˊonqan panênaˊg̣tɪ g̣enleteˊtä.",
+   "native": "g̣oˊonqan panênaˊg̣tɪ g̣enleteˊtä",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "7": {
+   "text": "Told by Rɪkeˊwg̣i, a Maritime Chukchee man, at Mariinsky Post, October, 1900.",
+   "native": "Rɪkeˊwg̣i",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "8": {
+   "text": "8. Incantation for Pains in the Stomach (Nanqatᴇˊlkên êˊwg̣an).¹",
+   "native": "Nanqatᴇˊlkên êˊwg̣an",
+   "meaning": {
+    "Nanqatᴇˊlkên êˊwg̣an": "Incantation for Pains in the Stomach"
+   },
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "9": {
+   "text": "I call Quˊurkɪl.² This abdomen (of",
+   "native": "Quˊurkɪl",
+   "meaning": {
+    "Quˊurkɪl": "the name of the Raven in tales and myths"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "as_printed": {
+    "Quˊurkɪl": "Q with its tail, and small capital ɪ"
+   },
+   "second": {
+    "32": {
+     "read": "Quˊurkɪl.²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "mine) I make into a bay (of the sea)."
+  },
+  "11": {
+   "text": "(The bay) is frozen, (altogether) bound"
+  },
+  "12": {
+   "text": "with ice. (Plenty) of rubbish is there."
+  },
+  "13": {
+   "text": "All this rubbish is frozen there in (the"
+  },
+  "14": {
+   "text": "ice of) the bay; (the rubbish) is the"
+  },
+  "15": {
+   "text": "disease (of my stomach). “Oh, you"
+  },
+  "16": {
+   "text": "(my) stomach! you are full of pain."
+  },
+  "17": {
+   "text": "I make you into a frozen bay, into a"
+  },
+  "18": {
+   "text": "(very) old ice-floe, into a bad ice-floe.”"
+  },
+  "19": {
+   "text": "Quˊurkɪl nineiñeˊw-i-ŭm, naˊnqan ŭm",
+   "native": "Quˊurkɪl nineiñeˊw-i-ŭm naˊnqan ŭm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306"
+  },
+  "20": {
+   "text": "vai woˊtqan keˊñɪčvɪnu nineteiˊk-i-ŭm.",
+   "native": "vai woˊtqan keˊñɪčvɪnu nineteiˊk-i-ŭm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C",
+   "as_printed": {
+    "keˊñɪčvɪnu": "ends in nu on the scan"
+   },
+   "second": {
+    "44": {
+     "read": "qan keˊñɪčvɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "ᴇn˙qaˊm nɪqiˊtɪqin, g̣aqêtuˊkwaʟên, miˊñ- 5",
+   "native": "ᴇn˙qaˊm nɪqiˊtɪqin g̣aqêtuˊkwaʟên miˊñ-",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "22": {
+   "text": "kri ñog̣ñoˊg̣lɪñɪn ᴇˊn˙kɪ, ɪˊmɪ vai nɪqiˊtɪ-",
+   "native": "kri ñog̣ñoˊg̣lɪñɪn ᴇˊn˙kɪ ɪˊmɪ vai nɪqiˊtɪ-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "23": {
+   "text": "qin ñog̣ñoˊg̣lɪñɪn keñɪčvɪˊnɪk; tᴇˊčirg̣ɪn",
+   "native": "qin ñog̣ñoˊg̣lɪñɪn keñɪčvɪˊnɪk tᴇˊčirg̣ɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "24": {
+   "text": "ŭm woˊtqan. “G̣uq, naˊnqê-g̣ɪt, tᴇˊʟ̣-i-g̣ɪt,",
+   "native": "ŭm woˊtqan G̣uq naˊnqê-g̣ɪt tᴇˊʟ̣-i-g̣ɪt",
+   "resolved": "ɪ = U+026A | ʟ̣ = ʟ+U+0323 | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | G̣ = G+U+0323 | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "25": {
+   "text": "qiˊtɪ-keˊñɪčvɪnu tɪteiˊkɪ-g̣ɪt, pêˊttɪ-g̣êˊlčɪñɵ,",
+   "native": "qiˊtɪ-keˊñɪčvɪnu tɪteiˊkɪ-g̣ɪt pêˊttɪ-g̣êˊlčɪñɵ",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "26": {
+   "text": "aᵋqaˊ-g̣êˊlčɪnɵ.”",
+   "native": "aᵋqaˊ-g̣êˊlčɪnɵ",
+   "as_printed": {
+    "aᵋqaˊ-g̣êˊlčɪnɵ": "no tilde over the n at 2x, though line 25 prints g̣êˊlčɪñɵ with one"
+   },
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "second": {
+    "44": {
+     "read": "aᵋqaˊ-g̣êˊlčɪnɵ.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "10"
+  },
+  "28": {
+   "text": "Oh, oh! I call to Quˊurkɪl, “You",
+   "native": "Quˊurkɪl",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "29": {
+   "text": "Quˊurkɪl, you travel around from very",
+   "native": "Quˊurkɪl",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "30": {
+   "text": "remote times, I want your assistance."
+  },
+  "31": {
+   "text": "What are you going to do with this"
+  },
+  "32": {
+   "text": "bay? It is frozen. Mischievous people"
+  },
+  "33": {
+   "text": "(meaning hostile shamans) made it"
+  },
+  "34": {
+   "text": "freeze. You have a strong beak."
+  },
+  "35": {
+   "text": "What are you going to do?”"
+  },
+  "36": {
+   "text": "G̣uq, iuk, Quˊurkɪl nineiñeˊw-i-ŭm,",
+   "native": "G̣uq iuk Quˊurkɪl nineiñeˊw-i-ŭm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | G̣ = G+U+0323"
+  },
+  "37": {
+   "text": "“Quˊurkɪl-i-g̣ɪt penineiˊ-g̣ɪt leiˊwul-i-g̣ɪt,",
+   "native": "Quˊurkɪl-i-g̣ɪt penineiˊ-g̣ɪt leiˊwul-i-g̣ɪt",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "38": {
+   "text": "g̣ɪnɪkas˙qaˊñɪnvê-g̣ɪt. Miˊñkri qäntɪˊg̣ɪn",
+   "native": "g̣ɪnɪkas˙qaˊñɪnvê-g̣ɪt Miˊñkri qäntɪˊg̣ɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "39": {
+   "text": "woˊtqan keˊñɪčvɪn? Qêtuˊkwatyêᵋ, lauˊ-",
+   "native": "woˊtqan keˊñɪčvɪn Qêtuˊkwatyêᵋ lauˊ-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | č = c+U+030C | ᵋ = U+1D4B",
+   "as_printed": {
+    "lauˊlaw-raˊmkɪčha": "line 40 begins law with a w"
+   },
+   "second": {
+    "92": {
+     "read": "lauˊ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "law-raˊmkɪčha äᵋˊnqiˊtetyäᵋn? Eˊnmen 15",
+   "native": "law-raˊmkɪčha äᵋˊnqiˊtetyäᵋn Eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "41": {
+   "text": "vai yaqaiˊñɪn g̣ɪniˊn, miˊñkri qäntɪˊg̣ɪn?”",
+   "native": "vai yaqaiˊñɪn g̣ɪniˊn miˊñkri qäntɪˊg̣ɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "yaqaiˊñɪn": "the third letter is q with a descender, not r"
+   },
+   "second": {
+    "20": {
+     "read": "vai yaqaiˊñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "Then (the Raven) breaks the ice"
+  },
+  "43": {
+   "text": "through, but (in reality) it is disease"
+  },
+  "44": {
+   "text": "(which is broken). Everything that has"
+  },
+  "45": {
+   "text": "stuck under the water, in the depths,"
+  },
+  "46": {
+   "text": "I cause to be carried away. It is"
+  },
+  "47": {
+   "text": "floating on the surface."
+  },
+  "48": {
+   "text": "Eˊnmen vai ninupɪˊtkuqin qêˊtɪɪrg̣ɪn,",
+   "native": "Eˊnmen vai ninupɪˊtkuqin qêˊtɪɪrg̣ɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "49": {
+   "text": "qäʟiˊi ŭm ᴇʟoˊn vai tᴇˊčirg̣ɪn. Iˊme-",
+   "native": "qäʟiˊi ŭm ᴇʟoˊn vai tᴇˊčirg̣ɪn Iˊme-",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07",
+   "as_printed": {
+    "Iˊmeräᵋˊnut": "capital I with a stress, broken over the line end"
+   },
+   "second": {
+    "92": {
+     "read": "Iˊme-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "50": {
+   "text": "räᵋˊnut vai mimlečɪkuˊqin, ᴇn˙kečɪkuˊkin,",
+   "native": "räᵋˊnut vai mimlečɪkuˊqin ᴇn˙kečɪkuˊkin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308 | č = c+U+030C | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "51": {
+   "text": "eimis˙qäˊtɪlɪn tɪnewkweyuˊuäᵋn; nɪpg̣ɪl- 20",
+   "native": "eimis˙qäˊtɪlɪn tɪnewkweyuˊuäᵋn nɪpg̣ɪl-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "52": {
+   "text": "qeweˊtä nɪˊntäqin.",
+   "native": "qeweˊtä nɪˊntäqin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308"
+  },
+  "53": {
+   "text": "Then he³ comes to the man who"
+  },
+  "54": {
+   "text": "asked for assistance, and says to him,"
+  },
+  "55": {
+   "text": "“I have finished.” — “All right!”"
+  },
+  "56": {
+   "text": "Êg̣ɪtkɪnaˊg̣tɪ wɪyolatɪlêˊtɪ nɪˊlqätqin,",
+   "native": "Êg̣ɪtkɪnaˊg̣tɪ wɪyolatɪlêˊtɪ nɪˊlqätqin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | Ê = E+U+0302 | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "57": {
+   "text": "niniˊuqin, “Qaiˊvᴇ, tɪplɪˊtkuäᵋn.” —",
+   "native": "niniˊuqin Qaiˊvᴇ tɪplɪˊtkuäᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "58": {
+   "text": "“Eg̣eiˊ!”",
+   "native": "Eg̣eiˊ",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "59": {
+   "text": "Now I call to the Great Sea-Wind.⁴"
+  },
+  "60": {
+   "text": "“Oh, you, Great Sea-Wind, turn back"
+  },
+  "61": {
+   "text": "the broad river that flows to the sea-"
+  },
+  "62": {
+   "text": "shore!” There comes the Sea-Wind,"
+  },
+  "63": {
+   "text": "ᴇnřaˊq Maiñ-Añqaiˊg̣ɪn nineiñeˊw-i- 25",
+   "native": "ᴇnřaˊq Maiñ-Añqaiˊg̣ɪn nineiñeˊw-i-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ř = r+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | A = U+0041"
+  },
+  "64": {
+   "text": "ŭm, “G̣uk, iuk, Maiñ-Añqaiˊgê-g̣ɪr, ɪᵋm-",
+   "native": "ŭm G̣uk iuk Maiñ-Añqaiˊgê-g̣ɪr ɪᵋm-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | G̣ = G+U+0323 | g̣ = g+U+0323 | ᵋ = U+1D4B | A = U+0041",
+   "as_printed": {
+    "Maiñ-Añqaiˊgê-g̣ɪr": "no dot under the letter on the scan"
+   },
+   "second": {
+    "62": {
+     "read": "Maiñ-Añqaiˊgê-g̣ɪr",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "65": {
+   "text": "veˊem aˊñqa-čɵˊrmɪkên quweˊtɪlɪn qänliˊ-",
+   "native": "veˊem aˊñqa-čɵˊrmɪkên quweˊtɪlɪn qänliˊ-",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C"
+  },
+  "66": {
+   "text": "¹ Compare Vol. VII of this series, p. 503, No. 8, g."
+  },
+  "67": {
+   "text": "² This is the name of the Raven in tales and myths."
+  },
+  "68": {
+   "text": "³ That is, the man who utters the incantation. The man who told me this incantation spoke alternately"
+  },
+  "69": {
+   "text": "in the first and in the third person."
+  },
+  "70": {
+   "text": "⁴ The north on the Arctic Sea, and the east on the Pacific (cf. Vol. VII, p. 321).",
+   "note": "the note's own mark 4 is not printed (worn away or dropped); supplied to match the mark on line 59",
+   "class": "print"
+  }
+ }
+}

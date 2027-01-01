@@ -1,0 +1,353 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "123"
+  },
+  "2": {
+   "text": "its master, “Bow wow!” Still the master"
+  },
+  "3": {
+   "text": "slept. Oh, oh! they did not even hear"
+  },
+  "4": {
+   "text": "this deep and loud voice."
+  },
+  "5": {
+   "text": "qoˊnpŭ. Qaˊqo, qaˊko, qoloˊ-qolêiˊñɪn",
+   "native": "qoˊnpŭ Qaˊqo qaˊko qoloˊ-qolêiˊñɪn",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302 | ñ = n+U+0303 | ɪ = U+026A",
+   "as_printed": {
+    "qoˊnpŭ": "no raised dot after the n, no tilde on it",
+    "Qaˊqo": "the fourth letter is q, with a descender"
+   },
+   "second": {
+    "8": {
+     "read": "qoˊnpŭ.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "28": {
+     "read": "Qaˊqo,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "vaˊnêvan nuwaˊlomg̣aᵋn.",
+   "native": "vaˊnêvan nuwaˊlomg̣aᵋn",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "nuwaˊlomg̣aᵋn": "a w stands between u and a"
+   },
+   "second": {
+    "68": {
+     "read": "nuwaˊlomg̣aᵋn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "At last, out of mere compassion,"
+  },
+  "8": {
+   "text": "the dog snapped the chain in two and"
+  },
+  "9": {
+   "text": "rushed on the sleeping master. Then"
+  },
+  "10": {
+   "text": "it bit him in the finger. Then the"
+  },
+  "11": {
+   "text": "master woke up at last, and came out"
+  },
+  "12": {
+   "text": "at some place, somewhere up high."
+  },
+  "13": {
+   "text": "He killed a great many keˊlet [Tñotir-",
+   "native": "keˊlet Tñotir-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "14": {
+   "text": "g̣ɪn and the dog]. The dog also helped",
+   "native": "g̣ɪn",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "15": {
+   "text": "him in this."
+  },
+  "16": {
+   "text": "Eˊnmen aˊnɪ am-yaiˊvača wutiˊlhin",
+   "native": "Eˊnmen aˊnɪ am-yaiˊvača wutiˊlhin",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C",
+   "as_printed": {
+    "wutiˊlhin": "a dotted i before the n, no crossbars"
+   },
+   "second": {
+    "86": {
+     "read": "wutiˊlhin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "g̣emleˊlin, êtɪnvêˊti g̣apêˊnřɪtkɵlên yɪl-",
+   "native": "g̣emleˊlin êtɪnvêˊti g̣apêˊnřɪtkɵlên yɪl-",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | ř = r+U+030C | ɵ = U+0275",
+   "as_printed": {
+    "g̣emleˊlin": "an m stands between e and l",
+    "g̣apêˊnřɪtkɵlên": "the o has a bar across it"
+   },
+   "second": {
+    "11": {
+     "read": "g̣emleˊlin,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "70": {
+     "read": "g̣apêˊnřɪtkɵlên",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "qälêˊtɪ, ᴇnqaˊn vai, aˊrg̣ɪpŭ g̣eiˊg̣ulin 5",
+   "native": "qälêˊtɪ ᴇnqaˊn vai aˊrg̣ɪpŭ g̣eiˊg̣ulin",
+   "resolved": "ä = a+U+0308 | ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | g̣ = g+U+0323 | ŭ = u+U+0306"
+  },
+  "19": {
+   "text": "aᵋˊttä, eˊnmen kɪyeˊwkwiᵋ, naˊqam mêˊñ-",
+   "native": "aᵋˊttä eˊnmen kɪyeˊwkwiᵋ naˊqam mêˊñ-",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ê = e+U+0302 | ñ = n+U+0303"
+  },
+  "20": {
+   "text": "ko pɪˊntɪqätyiᵋ, g̣antoˊlên, g̣ɪrg̣oˊg̣ča g̣an-",
+   "native": "ko pɪˊntɪqätyiᵋ g̣antoˊlên g̣ɪrg̣oˊg̣ča g̣an-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323 | ê = e+U+0302 | č = c+U+030C"
+  },
+  "21": {
+   "text": "toˊlên, qaˊko, qaˊko g̣anmɪˊtkolên keˊlᴇ",
+   "native": "toˊlên qaˊko qaˊko g̣anmɪˊtkolên keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A | ᴇ = U+1D07"
+  },
+  "22": {
+   "text": "Tñoˊtirg̣ɪna, eˊur aᵋˊttä čaˊma, aᵋˊttɪčhɪn",
+   "native": "Tñoˊtirg̣ɪna eˊur aᵋˊttä čaˊma aᵋˊttɪčhɪn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ᵋ = U+1D4B | ä = a+U+0308 | č = c+U+030C"
+  },
+  "23": {
+   "text": "g̣eviˊnřeʟin.",
+   "native": "g̣eviˊnřeʟin",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ř = r+U+030C | ʟ = U+029F"
+  },
+  "24": {
+   "text": "10"
+  },
+  "25": {
+   "text": "Right after that, Notaˊrmê fled. Some",
+   "native": "Notaˊrmê",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302"
+  },
+  "26": {
+   "text": "(keˊlet) were killed. The people of",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "27": {
+   "text": "Tñoˊtirg̣ɪn remained quite safe.",
+   "native": "Tñoˊtirg̣ɪn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "28": {
+   "text": "Emɪteˊt ŭm g̣āˊnqan Notaˊrmê g̣e-",
+   "native": "Emɪteˊt ŭm g̣āˊnqan Notaˊrmê g̣e-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | g̣ = g+U+0323 | ā = a+U+0304 | ê = e+U+0302"
+  },
+  "29": {
+   "text": "g̣ɪˊnteulin, čɪˊmqŭk g̣aˊnmɪlên. Tñoˊtir-",
+   "native": "g̣ɪˊnteulin čɪˊmqŭk g̣aˊnmɪlên Tñoˊtir-",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ŭ = u+U+0306 | ê = e+U+0302 | ñ = n+U+0303"
+  },
+  "30": {
+   "text": "g̣ɪnên reˊmkɪn yeg̣teˊlhiᵋ.",
+   "native": "g̣ɪnên reˊmkɪn yeg̣teˊlhiᵋ",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "31": {
+   "text": "One of the next years Tñoˊtirg̣ɪn, in",
+   "native": "Tñoˊtirg̣ɪn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "32": {
+   "text": "his turn, went to make war against the"
+  },
+  "33": {
+   "text": "keˊlᴇ, [went to make war] against the",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "34": {
+   "text": "people of Notaˊrmê. He came to his",
+   "native": "Notaˊrmê",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302"
+  },
+  "35": {
+   "text": "place. Notaˊrmê said, “You have come!”",
+   "native": "Notaˊrmê",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302"
+  },
+  "36": {
+   "text": "— “Oh, I tell you! you have almost"
+  },
+  "37": {
+   "text": "killed me! Now I have come to you"
+  },
+  "38": {
+   "text": "openly. Well, now, let us have a"
+  },
+  "39": {
+   "text": "fight!” — “Eh! First let us go into"
+  },
+  "40": {
+   "text": "the house and have a meal!” — “No,"
+  },
+  "41": {
+   "text": "I do not want it. I refuse.” — “Ah,"
+  },
+  "42": {
+   "text": "all right!” He killed Tñoˊtirg̣ɪn.",
+   "native": "Tñoˊtirg̣ɪn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "43": {
+   "text": "ᴇnřaˊq ŭm vai qulithiˊwik Tñoˊtirg̣ɪn",
+   "native": "ᴇnřaˊq ŭm vai qulithiˊwik Tñoˊtirg̣ɪn",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ŭ = u+U+0306 | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "44": {
+   "text": "ᴇnřaˊ g̣arɪˊnnolên, kalaiˊtɪ Notaˊrmêna 15",
+   "native": "ᴇnřaˊ g̣arɪˊnnolên kalaiˊtɪ Notaˊrmêna",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302",
+   "as_printed": {
+    "ᴇnřaˊ": "ends at the stressed a, no q follows"
+   },
+   "second": {
+    "6": {
+     "read": "ᴇnřaˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "g̣arɪˊnnolên. Eˊnmen pŭkiˊrg̣iᵋ. Notaˊr-",
+   "native": "g̣arɪˊnnolên Eˊnmen pŭkiˊrg̣iᵋ Notaˊr-",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ᵋ = U+1D4B"
+  },
+  "46": {
+   "text": "mêna iˊunin; “Yeˊtyiᵋ?” — “Aˊmᴇn-ŭm-",
+   "native": "mêna iˊunin Yeˊtyiᵋ Aˊmᴇn-ŭm-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᵋ = U+1D4B | ᴇ = U+1D07 | ŭ = u+U+0306"
+  },
+  "47": {
+   "text": "ɪʟoˊn tɪˊnma ineˊntɪiᵋ kĭmeˊk, iˊg̣ɪt-ŭm-",
+   "native": "ɪʟoˊn tɪˊnma ineˊntɪiᵋ kĭmeˊk iˊg̣ɪt-ŭm-",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ᵋ = U+1D4B | ĭ = i+U+0306 | g̣ = g+U+0323 | ŭ = u+U+0306",
+   "as_printed": {
+    "ineˊntɪiᵋ": "begins with i, no q or r before it"
+   },
+   "second": {
+    "43": {
+     "read": "ineˊntɪiᵋ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "48": {
+   "text": "ɪʟoˊn oˊra tɪyoᵋˊwkut. Aˊmᴇn ŭm-ɪʟoˊn",
+   "native": "ɪʟoˊn oˊra tɪyoᵋˊwkut Aˊmᴇn ŭm-ɪʟoˊn",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ᵋ = U+1D4B | ᴇ = U+1D07 | ŭ = u+U+0306"
+  },
+  "49": {
+   "text": "mɪnmarauˊmɪk.” — “Eeˊ! Yaˊnɵt 20",
+   "native": "mɪnmarauˊmɪk Eeˊ Yaˊnɵt",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ɵ = U+0275"
+  },
+  "50": {
+   "text": "mɪnreˊs˙qiumɪk, mɪnqamɪˊtvamɪk.” —",
+   "native": "mɪnreˊs˙qiumɪk mɪnqamɪˊtvamɪk",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9"
+  },
+  "51": {
+   "text": "“Aˊmᴇn-ŭm-ɪʟoˊn qarêˊm. Tɪnkäᴇˊr-",
+   "native": "Aˊmᴇn-ŭm-ɪʟoˊn qarêˊm Tɪnkäᴇˊr-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ɪ = U+026A | ʟ = U+029F | ê = e+U+0302 | ä = a+U+0308",
+   "as_printed": {
+    "Tɪnkäᴇˊrkɪn": "a small capital E after the ä"
+   },
+   "second": {
+    "84": {
+     "read": "Tɪnkäᴇˊr-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "52": {
+   "text": "kɪn.” — “Eeˊ, tag̣aˊm.” Tñoˊtirg̣ɪn",
+   "native": "kɪn Eeˊ tag̣aˊm Tñoˊtirg̣ɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "53": {
+   "text": "tɪmnêˊn.",
+   "native": "tɪmnêˊn",
+   "resolved": "ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA"
+  },
+  "54": {
+   "text": "The keˊlᴇ is quite strong on his own",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "55": {
+   "text": "ground. And for what did he go to"
+  },
+  "56": {
+   "text": "the keˊlᴇ? (The keˊlᴇ) killed him, and",
+   "native": "keˊlᴇ keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "57": {
+   "text": "murdered all (his people). The end."
+  },
+  "58": {
+   "text": "ᴇnɪˊg̣-nuˊtek neˊrmeqin keˊlᴇ. Aˊmᴇn 25",
+   "native": "ᴇnɪˊg̣-nuˊtek neˊrmeqin keˊlᴇ Aˊmᴇn",
+   "resolved": "ᴇ = U+1D07 | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "59": {
+   "text": "ŭm aˊnɪ g̣araññɪtaˊlên kalaˊg̣tɪ? Tɪmnêˊn,",
+   "native": "ŭm aˊnɪ g̣araññɪtaˊlên kalaˊg̣tɪ Tɪmnêˊn",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ñ = n+U+0303 | ê = e+U+0302"
+  },
+  "60": {
+   "text": "tɪmɪˊtkɵnên ɪmɪloˊ. Pläg̣iˊ.",
+   "native": "tɪmɪˊtkɵnên ɪmɪloˊ Pläg̣iˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ɵ = U+0275 | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "61": {
+   "text": "Told by Qoraˊwg̣ê, a Reindeer Chukchee man of the Telqäˊp tundra, at Mariinsky",
+   "native": "Qoraˊwg̣ê Telqäˊp",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ä = a+U+0308"
+  },
+  "62": {
+   "text": "Post, October, 1900."
+  },
+  "63": {
+   "text": "16—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}
