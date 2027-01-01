@@ -569,16 +569,22 @@ def seam_verdict(ref: str, root: Path, text: Book | None = None) -> tuple[str, s
     witness` where a model set the label). With no measurable indent (a page opening on
     a heading) the label alone may say `fresh`, which is what an unwritten seam means
     anyway (`label`); it may not alone say `continued`, which writes markup on two
-    pages. Anything else is `unsettled` until `rulings/page_join` rules it
+    pages. On a page that sets a text beside its translation the two are its two columns, each
+    of which opens in the middle of a paragraph or does not (`two columns`). Anything else is
+    `unsettled` until `rulings/page_join` rules it
     (`ruled`), and `ruling open --kind page_join` lists it. `seam.OPENS_MEANS` reads the
     indent.
     """
+    from .columns import opens as columns_open
+    from .layout import two_columns
     from .seam import OPENS_MEANS
     from .text import book
     from .zones import zones_digest
     text = text or book(root)
     if ref in text.seams:
         return SEAM_VERDICTS[text.seams[ref][0]], "ruled"
+    if two_columns(root, ref) and (got := columns_open(text.lines(ref), ref, root)):
+        return got, "two columns"
     rec = text.opens.get(ref)
     ink = (OPENS_MEANS.get(rec["opens"])
            if rec and rec.get("zones") == zones_digest(ref, root) else None)

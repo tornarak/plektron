@@ -37,6 +37,7 @@ from pathlib import Path
 from typing import Any
 
 from . import keying, look, rulings, rulings_db
+from .columns import LEFT, RIGHT, places
 from .detectors import (
     _BREAK_HYPHEN,
     _BREAK_RANGE,
@@ -65,7 +66,7 @@ from .generate import (
 )
 from .glossed import native_rows
 from .kept import gathered
-from .layout import hyphen_leads, interlinear, stem_for
+from .layout import hyphen_leads, interlinear, stem_for, two_columns
 from .lines import page_lines
 from .readings import text_refs, text_source, zone_source
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
@@ -79,9 +80,11 @@ def _word(line: str, at: int, chars: str) -> dict:
     return {"text": chars, "at": [[line, at, chars]]}
 
 
-def _last(words: list[dict]) -> dict | None:
-    """The last word of a run, not counting what is printed under a word as its gloss."""
-    return next((w for w in reversed(words) if not w.get("gloss")), None)
+def _last(words: list[dict], side: str | None = None) -> dict | None:
+    """The last word of a run, not counting what is printed under a word as its gloss; with
+    `side`, of that column's."""
+    return next((w for w in reversed(words) if not w.get("gloss")
+                 and (side is None or w.get("side") == side)), None)
 
 
 def _tokens(line: str, text: str, at: int = 0) -> list[dict]:
@@ -233,8 +236,10 @@ class Book:
                     out.append((r, text, at))
             return out
 
-        # In a text glossed word by word, a native row goes on in the next native one.
+        # In a text glossed word by word, a native row goes on in the next native one, and
+        # one set beside its translation in its own column.
         native = native_rows(self.root, ref)
+        at_side = places(recs, ref, self.root) if two_columns(self.root, ref) else {}
 
         def words(rs) -> list[list[dict]]:
             out = [_tokens(r["line_id"], t, at) for r, t, at in rs]
@@ -242,6 +247,12 @@ class Book:
                 for (r, *_), row in zip(rs, out, strict=True):
                     for w in row if r["line_id"] not in native else ():
                         w["gloss"] = True
+            for (r, *_), row in zip(rs, out, strict=True):
+                if p := at_side.get(r["line_id"]):
+                    for w in row:
+                        w["side"] = p.side
+                        if not p.pair and not p.opens:
+                            w["goes_on"] = True
             return out
 
         buckets = _assign(recs, bands)
@@ -342,8 +353,8 @@ class Book:
         out: list[dict] = []
         for row in rows:
             row = [dict(w, at=list(w["at"])) for w in row]
-            if row and not row[0].get("gloss") and (end := _last(out)) and self._join(
-                    end, row[0]):
+            if row and not row[0].get("gloss") and (end := _last(out)) \
+                    and end.get("side") == row[0].get("side") and self._join(end, row[0]):
                 row = row[1:]
             out += row
         return out
@@ -367,23 +378,36 @@ class Book:
         blocks = self._flow(self._printed(ref)[0])
         return (blocks[0], blocks[-1]) if blocks else (None, None)
 
-    def _turn(self, ref: str) -> tuple[dict, dict] | None:
-        """The word broken between `ref` and the next page, as `(its first part, its
-        rest)`, where the text runs on and a word is broken."""
+    def _turn(self, ref: str) -> tuple[tuple[dict, dict], ...]:
+        """The words broken between `ref` and the next page, each as `(its first part, its
+        rest)`, where the text runs on and a word is broken: one at most, and of two columns
+        one in each."""
         nxt = self.next(ref)
         if nxt is None or self.gap(nxt) == "fresh":
-            return None
+            return ()
         ends, opens = self._flow(self.cut(ref)["blocks"]), self._flow(self.cut(nxt)["blocks"])
         if not ends or not opens:
-            return None
+            return ()
+        if ends[-1]["words"][0].get("side") and opens[0]["words"][0].get("side"):
+            return tuple(t for side in (LEFT, RIGHT) if (t := self._turned(
+                _last(ends[-1]["words"], side),
+                next((w for w in opens[0]["words"] if w.get("side") == side), None))))
         a, b = _last(ends[-1]["words"]), opens[0]["words"][0]
         # Where no measurement settles the gap, the print and the editor do: a hyphen at
         # the foot, and a block labelled as going on.
         if self.gap(nxt) not in RUNS_ON and not (
                 _BREAK_HYPHEN.search(a["text"]) and opens[0]["label"] == "MainZone-Continued"):
-            return None
+            return ()
+        return tuple(t for t in [self._broken(a, b)] if t)
+
+    def _broken(self, a: dict, b: dict) -> tuple[dict, dict] | None:
+        """`(a, b)` where they are one word that a line end or a page turn broke."""
         trial = dict(a, at=list(a["at"]), cuts=list(a.get("cuts", ())))
         return (a, b) if self._join(trial, b) else None
+
+    def _turned(self, a: dict | None, b: dict | None) -> tuple[dict, dict] | None:
+        """The same of one column, whose first line on the page says whether it goes on."""
+        return self._broken(a, b) if a and b and b.get("goes_on") else None
 
     @cached_property
     def census(self) -> dict[str, tuple[int, frozenset[str]]]:
@@ -401,7 +425,7 @@ class Book:
 
     def _count(self) -> dict[str, tuple[int, frozenset[str]]]:
         out: dict[str, tuple[int, frozenset[str]]] = {}
-        halves = {id(w) for r in self.refs if (t := self.turn(r)) for w in t}
+        halves = {id(w) for r in self.refs for t in self.turn(r) for w in t}
         for ref in self.refs:
             if text_source(ref, self.root)[1] != "#gt":
                 continue
@@ -556,24 +580,22 @@ class Book:
     def _printed(self, ref: str) -> tuple[list[dict], list[dict], list[dict]]:
         """`(blocks, turns, verdicts)`: the page's words joined and not yet corrected."""
         cut = self.cut(ref)
-        gone, turns = None, []
         prev = self._before.get(ref)
-        if prev and (t := self.turn(prev)):
-            gone = t[1]
-            turns = [{"from": prev, "at": p} for p in gone["at"]]
-        mine = self.turn(ref)
+        gone = [t[1] for t in self.turn(prev)] if prev else []
+        turns = [{"from": prev, "at": p} for w in gone for p in w["at"]]
+        mine = {id(a): b for a, b in self.turn(ref)}
         nxt = self.next(ref)
         blocks, verdicts = [], []
         for b in cut["blocks"]:
             ws = []
             for w in b["words"]:
-                if w is gone:
+                if any(w is g for g in gone):
                     continue
                 new = dict(w, at=[list(p) for p in w["at"]])
                 if "cuts" in w:
                     new["cuts"] = list(w["cuts"])
-                if mine and w is mine[0]:
-                    self._join(new, mine[1])
+                if id(w) in mine:
+                    self._join(new, mine[id(w)])
                     k = len(w["at"])
                     new["at"][k:] = [[*p, nxt] for p in new["at"][k:]]
                 if v := self._decide(new, ref):

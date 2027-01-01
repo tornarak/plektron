@@ -528,6 +528,7 @@ def page_lines(alto_path: Path, root: Path | None = None,
     where the page has no zones or the line sits in none.
     """
     from . import fixes
+    from .columns import order as by_column
     tree = etree.parse(str(alto_path))
     out = _alto_records(tree)
 
@@ -552,9 +553,9 @@ def page_lines(alto_path: Path, root: Path | None = None,
 
         def order(recs):
             there = {r["line_id"] for r in recs}
-            return reading_order(recs + [dict(r, src="corr", in_figdesc=None, in_graphic=None,
-                                              figdesc_straddle=None)
-                                         for r in beside if r["line_id"] not in there])
+            return by_column(reading_order(recs + [
+                dict(r, src="corr", in_figdesc=None, in_graphic=None, figdesc_straddle=None)
+                for r in beside if r["line_id"] not in there]), found, at)
         out = fixes.lay(out, found, at, fixes.page_size(page), order, rows)[0]
         if rows is not None:
             for i, r in enumerate(out):

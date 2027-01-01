@@ -131,6 +131,10 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
             isinstance(r, str) and REF_RE.match(r) for r in rows)):
         _refuse(p, "`interlinear` is true where the book glosses its texts word by word, the "
                    f"pages that do where few of them do, or absent; got {rows!r}")
+    cols = rec.get("two_columns", [])
+    if not isinstance(cols, list) or not all(isinstance(r, str) and REF_RE.match(r) for r in cols):
+        _refuse(p, "`two_columns` lists the pages that set a text beside its translation with a "
+                   f"line between them, PP-NNN, or is absent; got {cols!r}")
     again = rec.get("read_twice", DEFAULT_READ_TWICE)
     if isinstance(again, bool) or not isinstance(again, (int, float)) or not 0 <= again <= 1:
         _refuse(p, "`read_twice` is the share of the pages a model reads that a second reader "
@@ -251,6 +255,12 @@ def interlinear(root: Path, ref: str = "") -> bool:
     a book with a few glossed pages names them."""
     pages = project(root).get("interlinear", False)
     return bool(pages) if pages is True or not pages or not ref else ref in pages
+
+
+def two_columns(root: Path, ref: str) -> bool:
+    """Does this page set a text beside its translation, a line printed between the two
+    (`columns`)? Declared, because a table and a page of notes stand in columns too."""
+    return ref in project(root).get("two_columns", ())
 
 
 def reader(root: Path) -> str:

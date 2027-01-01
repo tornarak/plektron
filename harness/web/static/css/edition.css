@@ -444,6 +444,20 @@ table.text th { font-weight:700; text-align:center; vertical-align:bottom;
   background:color-mix(in srgb,var(--rule) 16%,transparent) }
 table.text thead tr:last-child th { border-bottom:3px double var(--fg) }
 table.text td.indent { padding-inline-start:1.6rem }
+/* A text beside its translation (`harness/columns.py`): two even columns and the line the
+   print sets between them, a pair of paragraphs to a row. A phone has one under the other. */
+table.columns { width:100%; table-layout:fixed }
+table.columns td { border:0; padding:.25rem .9rem; vertical-align:top }
+table.columns td:first-child { padding-inline-start:0 }
+table.columns td + td { border-inline-start:1px solid var(--fg); padding-inline-end:0 }
+table.columns td > p { margin:0 }
+table.columns td > p + p { text-indent:1.2rem }
+@media (max-width:600px) {
+  table.columns, table.columns tbody, table.columns tr, table.columns td { display:block }
+  table.columns td, table.columns td + td { border:0; padding:.15rem 0 }
+  table.columns td + td { padding-inline-start:1rem; border-inline-start:2px solid var(--rule) }
+  table.columns tr + tr { margin-top:.8rem }
+}
 /* The blank corner over a column of row labels is not a heading. */
 table.text th:empty { background:none; border-top-color:transparent;
   border-left-color:transparent }

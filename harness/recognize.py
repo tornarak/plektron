@@ -406,7 +406,9 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
 
     seg = blla.segment(page, model=seg_net, device=dev)
 
-    found, joined = list(seg.lines or []), None
+    from .columns import cut
+    whole = list(seg.lines or [])
+    found, joined = cut(whole, ref, root), None
     cfg = Z.zc.load_config(root)
     if Z.zc.joins_rows(cfg, ref):
         columns = Z.measure_frame(ref, root, cfg)["columns"]
@@ -451,6 +453,10 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
             device=dev,
             inputs={"raster": f"{Z.BLOTDIR}/{stem_for(ref, root)}.png"}),
             ident="harness-ocr-predict-lines"),
+        *([] if len(found) == len(whole) else [provenance.kraken_step(provenance.Producer(
+            step="harness lines predict", label="lines cut between the columns", kind="rule",
+            version="1", inputs={"lines_found": len(whole), "lines_cut": len(found)}),
+            ident="harness-ocr-predict-columns")]),
         *([] if joined is None else [provenance.kraken_step(provenance.Producer(
             step="harness lines predict", label="rows joined", kind="rule", version="1",
             inputs={"lines_found": len(found), "words_missed": len(missed),

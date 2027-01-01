@@ -1280,6 +1280,12 @@ every case of its word").
 `as_printed`, `language` …): their spelling, each held against the line, and which of them
 are rulings (`rulings`).
 
+**`columns.py`** — a page that sets a text beside its translation, a line printed between them
+(`two_columns` in the manifest). `stretches` reads that line off the scan, `places` says which column
+and which pair of paragraphs each line of the page is in, `order` reads the page pair by pair, `cut`
+parts a line that ran across, and `structure` is the page's table as a patch. It reads `scans/`, so
+in a clone without them the page has no columns.
+
 **`glossed.py`** — a book that prints a translation in small type under each word of a text
 (`interlinear` in its manifest): `under` is the gloss a word stands over, by place on the scan,
 which the word agents are handed with each line, and `printed` every gloss whole, for the check

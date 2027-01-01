@@ -1623,7 +1623,9 @@ class Renderer:
         thead = "".join(h for _, h in rows[:n])
         body = "".join(h for _, h in rows[n:])
         grid = (f"<thead>{thead}</thead><tbody>{body}</tbody>" if thead else body)
-        return (f'<table class="text">{''.join(head)}{grid}</table>'
+        # A text beside its translation (`columns.structure`), which a narrow screen stacks.
+        cls = "text columns" if el.get("type") == "columns" else "text"
+        return (f'<table class="{cls}">{''.join(head)}{grid}</table>'
                 f"{''.join(after)}")
 
     def el_sp(self, el) -> str:

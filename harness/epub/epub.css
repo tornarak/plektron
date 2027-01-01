@@ -64,6 +64,11 @@ figcaption { font-size: .9em; margin: .4em 0; }
 
 .table { overflow-x: auto; margin: 1em 0; }
 table { border-collapse: collapse; font-size: .9em; margin: 0 auto; }
+/* A text beside its translation (`harness/columns.py`). */
+table.columns { width: 100%; table-layout: fixed; }
+table.columns td { border: 0; padding: .2em .5em; vertical-align: top; }
+table.columns td + td { border-left: 1px solid; }
+table.columns td p { margin: 0; }
 caption { font-weight: bold; margin-bottom: .5em; }
 td, th { padding: .2em .6em; text-align: left; vertical-align: top; }
 thead th, thead td { border-bottom: 1px solid; }
