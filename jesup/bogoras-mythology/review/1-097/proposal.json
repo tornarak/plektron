@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS."
@@ -38,7 +39,11 @@
   "10": {
    "text": "Reˊmkɪn am-gɪnřêˊta nineˊntɪŭm.’ Teˊñɪl-",
    "native": "Reˊmkɪn am-gɪnřêˊta nineˊntɪŭm Teˊñɪl-",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ř = r+U+030C"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ř = r+U+030C",
+   "as_printed": {
+    "nineˊntɪŭm": "the scan, looked at again, prints it so, letter for letter",
+    "Teˊñɪli-g̣ɪt": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "11": {
    "text": "i-g̣ɪt ᴇnqaˊn.” — “G̣uq, aˊmᴇn ŭm puˊrelu",
@@ -93,7 +98,10 @@
   "22": {
    "text": "“G̣uq, qarêˊm iˊg̣ɪt. Eˊnmeč wɪˊyolu",
    "native": "G̣uq qarêˊm iˊg̣ɪt Eˊnmeč wɪˊyolu",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | g̣ = g+U+0323"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | g̣ = g+U+0323",
+   "as_printed": {
+    "wɪˊyolu": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "23": {
    "text": "qinelhɪˊrkɪn.” — “G̣uˊnä, qaiˊvᴇ paˊnêna",
@@ -221,12 +229,9 @@
    }
   },
   "53": {
-   "text": "mɪnpontoˊrkɪn-ê-g̣ɪt.” Iluˊkal-Eñeˊrä pɪn- 20",
-   "native": "mɪnpontoˊrkɪn-ê-g̣ɪt Iluˊkal-Eñeˊrä pɪn-",
-   "doubt": {
-    "Iluˊkal-Eñeˊrä": "a bowl over the first a, touching it (4x): a+breve, which the brief does not give; may be a damaged ä"
-   },
-   "resolved": "E = U+0045 | ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323",
+   "text": "mɪnpontoˊrkɪn-ê-g̣ɪt.” Iluˊkăl-Eñeˊrä pɪn- 20",
+   "native": "mɪnpontoˊrkɪn-ê-g̣ɪt Iluˊkăl-Eñeˊrä pɪn-",
+   "resolved": "E = U+0045 | ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ă = a+U+0306",
    "second": {
     "66": {
      "read": "Iluˊkăl-Eñeˊrä",
@@ -362,7 +367,10 @@
   "75": {
    "text": "iˊunin, “Tag̣aˊm, qannɪmaˊtyɪn. Elveˊlin",
    "native": "iˊunin Tag̣aˊm qannɪmaˊtyɪn Elveˊlin",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323",
+   "as_printed": {
+    "qannɪmaˊtyɪn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "76": {
    "text": "qänveˊntetyɪn.” Neˊme ruwenteˊnnin.",

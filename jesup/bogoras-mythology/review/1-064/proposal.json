@@ -1,287 +1,287 @@
 {
-  "contamination": {
-    "blind": true
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "62 BOGORAS, CHUKCHEE TEXTS."
   },
-  "by": "model:claude-sonnet-5-6",
-  "lines": {
-    "0": {
-      "text": "62 BOGORAS, CHUKCHEE TEXTS."
-    },
-    "1": {
-      "text": "After that they passed by a pile of household things,¹ past some luggage"
-    },
-    "2": {
-      "text": "and loaded sledges. Some had their reindeer tied up there. Then Uˊmqäqäi",
-      "native": "Uˊmqäqäi",
-      "resolved": "ˊ = U+02CA | ä = a+U+0308"
-    },
-    "3": {
-      "text": "untied his own thong, one of young-walrus hide. He discovered a grassy"
-    },
-    "4": {
-      "text": "hummock on the ground. To this hummock on the ground he tied the thong."
-    },
-    "5": {
-      "text": "Then he tied his reindeer to the end of this long thong, and let them"
-    },
-    "6": {
-      "text": "go. Only the end of the thong remained fastened to the hummock. So,"
-    },
-    "7": {
-      "text": "then, Uˊmqäqäi’s reindeer are tied to the end of a long thong of young-walrus",
-      "native": "Uˊmqäqäi’s",
-      "resolved": "ˊ = U+02CA | ä = a+U+0308"
-    },
-    "8": {
-      "text": "hide, let out to its full length."
-    },
-    "9": {
-      "text": "After that Uˊmqäqäi and his three companions sat down, with their faces",
-      "native": "Uˊmqäqäi",
-      "resolved": "ˊ = U+02CA | ä = a+U+0308"
-    },
-    "10": {
-      "text": "toward the entrance of one of the houses. The keˊlet in the house were",
-      "native": "keˊlet",
-      "resolved": "ˊ = U+02CA"
-    },
-    "11": {
-      "text": "cooking food. They hung up a kettle. One keˊlᴇ-man was working on the",
-      "native": "keˊlᴇ-man",
-      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
-    },
-    "12": {
-      "text": "curve of a sledge-runner. He was bending it quite a little. A keˊlᴇ-woman",
-      "native": "keˊlᴇ-woman",
-      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
-    },
-    "13": {
-      "text": "was cooking food. She was very pretty."
-    },
-    "14": {
-      "text": "She went out and looked around. Then she entered, and said, “Oh,"
-    },
-    "15": {
-      "text": "äᵋnluᵋˊnet, eˊʟe euˊrretkä, keleˊta vaˊnevan eluᵋˊkä. Qänuˊr mɵrg̣ɪnaˊn iˊg̣ɪt 1",
-      "native": "äᵋnluᵋˊnet eˊʟe euˊrretkä keleˊta vaˊnevan eluᵋˊkä Qänuˊr mɵrg̣ɪnaˊn iˊg̣ɪt",
-      "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ʟ = U+029F | ɵ = U+0275 | g̣ = g+U+0323 | ɪ = U+026A",
-      "as_printed": {
-        "keleˊta": "final a has no dots",
-        "eluᵋˊkä": "second letter is l, a tall stem"
-      },
-      "second": {
-        "40": {
-          "read": "keleˊta",
-          "by": "model:claude-sonnet-5-6"
-        },
-        "62": {
-          "read": "eluᵋˊkä.",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
-    "16": {
-      "text": "they could see not they do not by the not at all they are not Like to us at"
-    },
-    "17": {
-      "text": "them, appear to them, keˊlet seen. present",
-      "native": "keˊlet",
-      "resolved": "ˊ = U+02CA"
-    },
-    "18": {
-      "text": "kaˊmak vaˊnêvan euˊrrekelin.",
-      "native": "kaˊmak vaˊnêvan euˊrrekelin",
-      "resolved": "ˊ = U+02CA | ê = e+U+0302",
-      "doubt": {
-        "euˊrrekelin": "a bowl over the second-to-last e"
-      },
-      "second": {
-        "77": {
-          "read": "euˊrrekĕlin.",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
-    "19": {
-      "text": "evil spirit not at all is not visible."
-    },
-    "20": {
-      "text": "G̣ɪk, ᴇn˙qaˊm ᴇnqaˊn mag̣ɪˊnañok ineˊñɪk, oˊrg̣ut g̣etineñeˊʟin; quˊttɪrg̣ɪn",
-      "native": "G̣ɪk ᴇn˙qaˊm ᴇnqaˊn mag̣ɪˊnañok ineˊñɪk oˊrg̣ut g̣etineñeˊʟin quˊttɪrg̣ɪn",
-      "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ʟ = U+029F",
-      "as_printed": {
-        "oˊrg̣ut": "final letter is t with a crossbar",
-        "g̣etineñeˊʟin": "stress after the second e, none after the i; small capital l"
-      },
-      "second": {
-        "60": {
-          "read": "oˊrg̣ut",
-          "by": "model:claude-sonnet-5-6"
-        },
-        "75": {
-          "read": "g̣etineñeˊʟin;",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
-    "21": {
-      "text": "Oh, then there by a pile of by the sledges loaded, of the others"
-    },
-    "22": {
-      "text": "(household things) luggage,"
-    },
-    "23": {
-      "text": "ñan qaˊat g̣ewkuˊʟinet. ᴇn˙qaˊm Umqäqäiˊin ñiˊlhɪn, qäˊčekɪčhɪn g̣aˊrg̣ɪlên.",
-      "native": "ñan qaˊat g̣ewkuˊʟinet ᴇn˙qaˊm Umqäqäiˊin ñiˊlhɪn qäˊčekɪčhɪn g̣aˊrg̣ɪlên",
-      "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ʟ = U+029F | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308 | ɪ = U+026A | č = c+U+030C | ê = e+U+0302"
-    },
-    "24": {
-      "text": "reindeer are tied up. Then Umqäqäi’s thong, young-walrus thong untied.",
-      "native": "Umqäqäi’s",
-      "resolved": "ä = a+U+0308"
-    },
-    "25": {
-      "text": "Nuteˊs˙qäkin tɪˊmkɪlhɪn. Tɪmkɪlhêˊtɪ nuteˊs˙qäk ᴇˊn˙kɪ g̣ewkuˊʟin ñiˊlhɪn. 5",
-      "native": "Nuteˊs˙qäkin tɪˊmkɪlhɪn Tɪmkɪlhêˊtɪ nuteˊs˙qäk ᴇˊn˙kɪ g̣ewkuˊʟin ñiˊlhɪn",
-      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308 | ɪ = U+026A | ê = e+U+0302 | ᴇ = U+1D07 | g̣ = g+U+0323 | ʟ = U+029F | ñ = n+U+0303",
-      "as_printed": {
-        "Nuteˊs˙qäkin": "the letter after ä is k with an ascender"
-      },
-      "second": {
-        "8": {
-          "read": "Nuteˊs˙qäkin",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
-    "26": {
-      "text": "On the ground a hummock. To the hummock on the ground there he tied the thong."
-    },
-    "27": {
-      "text": "ᴇn˙qaˊm qoraˊñɪ ᴇˊn˙kɪ g̣eniuˊleulin, čoˊmɪtkɪng̣ɪpŭ g̣eñiˊlhiʟin, ᴇn˙qaˊm",
-      "native": "ᴇn˙qaˊm qoraˊñɪ ᴇˊn˙kɪ g̣eniuˊleulin čoˊmɪtkɪng̣ɪpŭ g̣eñiˊlhiʟin ᴇn˙qaˊm",
-      "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ŭ = u+U+0306 | ʟ = U+029F"
-    },
-    "28": {
-      "text": "Then the reindeer there to a long (rope) by the end he fastened, then"
-    },
-    "29": {
-      "text": "he fastened,"
-    },
-    "30": {
-      "text": "g̣awg̣aˊʟên vai; em-ñiˊlhin nuwotɪtvaˊqên tɪˊmkɪk. ᴇn˙qaˊm aˊnɪ Umqäqäiˊin",
-      "native": "g̣awg̣aˊʟên vai em-ñiˊlhin nuwotɪtvaˊqên tɪˊmkɪk ᴇn˙qaˊm aˊnɪ Umqäqäiˊin",
-      "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ʟ = U+029F | ê = e+U+0302 | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308"
-    },
-    "31": {
-      "text": "he let them go; only the thong remained on the hum- Then also Uˊmqäqäi’s",
-      "native": "Uˊmqäqäi’s",
-      "resolved": "ˊ = U+02CA | ä = a+U+0308"
-    },
-    "32": {
-      "text": "mock."
-    },
-    "33": {
-      "text": "qaˊat ñêˊlhɪ-čoˊmɪtkɪnɪk ñan qäˊčekɪčhɪk newkuˊtɪnet niuˊleu nêulawɪˊyña.",
-      "native": "qaˊat ñêˊlhɪ-čoˊmɪtkɪnɪk ñan qäˊčekɪčhɪk newkuˊtɪnet niuˊleu nêulawɪˊyña",
-      "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C | ä = a+U+0308"
-    },
-    "34": {
-      "text": "reindeer on the thong’s end on a young-walrus are tied to at a long to the length."
-    },
-    "35": {
-      "text": "thong (distance)"
-    },
-    "36": {
-      "text": "ᴇn˙qaˊm vai ñan tɪʟêˊg̣g̣ê nuwaqɵtvaˊqênat Umqäqäiˊɪnti ñɪroˊrg̣arɪ ᴇˊn˙kɪ.",
-      "native": "ᴇn˙qaˊm vai ñan tɪʟêˊg̣g̣ê nuwaqɵtvaˊqênat Umqäqäiˊɪnti ñɪroˊrg̣arɪ ᴇˊn˙kɪ",
-      "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ʟ = U+029F | ê = e+U+0302 | g̣ = g+U+0323 | ɵ = U+0275 | ä = a+U+0308",
-      "as_printed": {
-        "ñɪroˊrg̣arɪ": "no bowl over the first ɪ"
-      },
-      "second": {
-        "82": {
-          "read": "ñɪroˊrg̣arɪ",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
-    "37": {
-      "text": "Then toward the they sat down Uˊmqäqäi and the three of them there.",
-      "native": "Uˊmqäqäi",
-      "resolved": "ˊ = U+02CA | ä = a+U+0308"
-    },
-    "38": {
-      "text": "entrance others"
-    },
-    "39": {
-      "text": "ᴇn˙qaˊm nuwiˊqinet raˊčɪku ᴇnqaaˊt ŭm keˊlet, nɪkukeiwuˊqinet. ᴇn˙qaˊm 10",
-      "native": "ᴇn˙qaˊm nuwiˊqinet raˊčɪku ᴇnqaaˊt ŭm keˊlet nɪkukeiwuˊqinet ᴇn˙qaˊm",
-      "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ŭ = u+U+0306",
-      "as_printed": {
-        "nuwiˊqinet": "a straight stress stroke after the i, not a raised open e"
-      },
-      "second": {
-        "17": {
-          "read": "nuwiˊqinet",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
+  "1": {
+   "text": "After that they passed by a pile of household things,¹ past some luggage"
+  },
+  "2": {
+   "text": "and loaded sledges. Some had their reindeer tied up there. Then Uˊmqäqäi",
+   "native": "Uˊmqäqäi",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "3": {
+   "text": "untied his own thong, one of young-walrus hide. He discovered a grassy"
+  },
+  "4": {
+   "text": "hummock on the ground. To this hummock on the ground he tied the thong."
+  },
+  "5": {
+   "text": "Then he tied his reindeer to the end of this long thong, and let them"
+  },
+  "6": {
+   "text": "go. Only the end of the thong remained fastened to the hummock. So,"
+  },
+  "7": {
+   "text": "then, Uˊmqäqäi’s reindeer are tied to the end of a long thong of young-walrus",
+   "native": "Uˊmqäqäi’s",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "8": {
+   "text": "hide, let out to its full length."
+  },
+  "9": {
+   "text": "After that Uˊmqäqäi and his three companions sat down, with their faces",
+   "native": "Uˊmqäqäi",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "10": {
+   "text": "toward the entrance of one of the houses. The keˊlet in the house were",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "cooking food. They hung up a kettle. One keˊlᴇ-man was working on the",
+   "native": "keˊlᴇ-man",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "12": {
+   "text": "curve of a sledge-runner. He was bending it quite a little. A keˊlᴇ-woman",
+   "native": "keˊlᴇ-woman",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "13": {
+   "text": "was cooking food. She was very pretty."
+  },
+  "14": {
+   "text": "She went out and looked around. Then she entered, and said, “Oh,"
+  },
+  "15": {
+   "text": "äᵋnluᵋˊnet, eˊʟe euˊrretkä, keleˊta vaˊnevan eluᵋˊkä. Qänuˊr mɵrg̣ɪnaˊn iˊg̣ɪt 1",
+   "native": "äᵋnluᵋˊnet eˊʟe euˊrretkä keleˊta vaˊnevan eluᵋˊkä Qänuˊr mɵrg̣ɪnaˊn iˊg̣ɪt",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ʟ = U+029F | ɵ = U+0275 | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "keleˊta": "final a has no dots",
+    "eluᵋˊkä": "second letter is l, a tall stem"
+   },
+   "second": {
     "40": {
-      "text": "Then they are cooking in the house those keˊlet, they are hanging up Then",
-      "native": "keˊlet",
-      "resolved": "ˊ = U+02CA"
+     "read": "keleˊta",
+     "by": "model:claude-sonnet-5-6"
     },
-    "41": {
-      "text": "the kettle."
-    },
-    "42": {
-      "text": "kalaiˊña, — qlaˊulčɪñɪn, ᴇnqaˊn, — oˊrg̣ukên ung̣ɪˊrg̣ɪlhɪn nineteiˊkäqin, ᴇnřaˊq",
-      "native": "kalaiˊña qlaˊulčɪñɪn ᴇnqaˊn oˊrg̣ukên ung̣ɪˊrg̣ɪlhɪn nineteiˊkäqin ᴇnřaˊq",
-      "resolved": "ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | ɪ = U+026A | ᴇ = U+1D07 | g̣ = g+U+0323 | ê = e+U+0302 | ä = a+U+0308 | ř = r+U+030C"
-    },
-    "43": {
-      "text": "by a keˊlᴇ, — a man, he, — of a sledge runner’s curve he is preparing, and there",
-      "native": "keˊlᴇ",
-      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
-    },
-    "44": {
-      "text": "mač-yaˊa ninenkeñeuˊqin; ᴇn˙qaˊm ñeˊus˙qät nuwiˊqin, g̣a eˊnmen nɪteˊnqin",
-      "native": "mač-yaˊa ninenkeñeuˊqin ᴇn˙qaˊm ñeˊus˙qät nuwiˊqin g̣a eˊnmen nɪteˊnqin",
-      "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303 | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A",
-      "as_printed": {
-        "nɪteˊnqin": "the n after the stress has no tilde"
-      },
-      "second": {
-        "93": {
-          "read": "nɪteˊnqin",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
-    "45": {
-      "text": "enough far he is bending it; then the woman is cooking, ah then pretty one"
-    },
-    "46": {
-      "text": "teg̣-neˊus˙qät.",
-      "native": "teg̣-neˊus˙qät",
-      "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308",
-      "doubt": {
-        "teg̣-neˊus˙qät": "teg̣-ñeˊus˙qät; the n shows no tilde"
-      },
-      "second": {
-        "46": {
-          "read": "teg̣-neˊus˙qät.",
-          "by": "model:claude-sonnet-5-6"
-        }
-      }
-    },
-    "47": {
-      "text": "nice woman."
-    },
-    "48": {
-      "text": "¹ Compare Vol. VII of this series, p. 177."
+    "62": {
+     "read": "eluᵋˊkä.",
+     "by": "model:claude-sonnet-5-6"
     }
+   }
+  },
+  "16": {
+   "text": "they could see not they do not by the not at all they are not Like to us at"
+  },
+  "17": {
+   "text": "them, appear to them, keˊlet seen. present",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "18": {
+   "text": "kaˊmak vaˊnêvan euˊrrekĕlin.",
+   "native": "kaˊmak vaˊnêvan euˊrrekĕlin",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ĕ = e+U+0306",
+   "second": {
+    "77": {
+     "read": "euˊrrekĕlin.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "evil spirit not at all is not visible."
+  },
+  "20": {
+   "text": "G̣ɪk, ᴇn˙qaˊm ᴇnqaˊn mag̣ɪˊnañok ineˊñɪk, oˊrg̣ut g̣etineñeˊʟin; quˊttɪrg̣ɪn",
+   "native": "G̣ɪk ᴇn˙qaˊm ᴇnqaˊn mag̣ɪˊnañok ineˊñɪk oˊrg̣ut g̣etineñeˊʟin quˊttɪrg̣ɪn",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ʟ = U+029F",
+   "as_printed": {
+    "oˊrg̣ut": "final letter is t with a crossbar",
+    "g̣etineñeˊʟin": "stress after the second e, none after the i; small capital l"
+   },
+   "second": {
+    "60": {
+     "read": "oˊrg̣ut",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "75": {
+     "read": "g̣etineñeˊʟin;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "Oh, then there by a pile of by the sledges loaded, of the others"
+  },
+  "22": {
+   "text": "(household things) luggage,"
+  },
+  "23": {
+   "text": "ñan qaˊat g̣ewkuˊʟinet. ᴇn˙qaˊm Umqäqäiˊin ñiˊlhɪn, qäˊčekɪčhɪn g̣aˊrg̣ɪlên.",
+   "native": "ñan qaˊat g̣ewkuˊʟinet ᴇn˙qaˊm Umqäqäiˊin ñiˊlhɪn qäˊčekɪčhɪn g̣aˊrg̣ɪlên",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ʟ = U+029F | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308 | ɪ = U+026A | č = c+U+030C | ê = e+U+0302"
+  },
+  "24": {
+   "text": "reindeer are tied up. Then Umqäqäi’s thong, young-walrus thong untied.",
+   "native": "Umqäqäi’s",
+   "resolved": "ä = a+U+0308"
+  },
+  "25": {
+   "text": "Nuteˊs˙qäkin tɪˊmkɪlhɪn. Tɪmkɪlhêˊtɪ nuteˊs˙qäk ᴇˊn˙kɪ g̣ewkuˊʟin ñiˊlhɪn. 5",
+   "native": "Nuteˊs˙qäkin tɪˊmkɪlhɪn Tɪmkɪlhêˊtɪ nuteˊs˙qäk ᴇˊn˙kɪ g̣ewkuˊʟin ñiˊlhɪn",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308 | ɪ = U+026A | ê = e+U+0302 | ᴇ = U+1D07 | g̣ = g+U+0323 | ʟ = U+029F | ñ = n+U+0303",
+   "as_printed": {
+    "Nuteˊs˙qäkin": "the letter after ä is k with an ascender"
+   },
+   "second": {
+    "8": {
+     "read": "Nuteˊs˙qäkin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "On the ground a hummock. To the hummock on the ground there he tied the thong."
+  },
+  "27": {
+   "text": "ᴇn˙qaˊm qoraˊñɪ ᴇˊn˙kɪ g̣eniuˊleulin, čoˊmɪtkɪng̣ɪpŭ g̣eñiˊlhiʟin, ᴇn˙qaˊm",
+   "native": "ᴇn˙qaˊm qoraˊñɪ ᴇˊn˙kɪ g̣eniuˊleulin čoˊmɪtkɪng̣ɪpŭ g̣eñiˊlhiʟin ᴇn˙qaˊm",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ŭ = u+U+0306 | ʟ = U+029F"
+  },
+  "28": {
+   "text": "Then the reindeer there to a long (rope) by the end he fastened, then"
+  },
+  "29": {
+   "text": "he fastened,"
+  },
+  "30": {
+   "text": "g̣awg̣aˊʟên vai; em-ñiˊlhin nuwotɪtvaˊqên tɪˊmkɪk. ᴇn˙qaˊm aˊnɪ Umqäqäiˊin",
+   "native": "g̣awg̣aˊʟên vai em-ñiˊlhin nuwotɪtvaˊqên tɪˊmkɪk ᴇn˙qaˊm aˊnɪ Umqäqäiˊin",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ʟ = U+029F | ê = e+U+0302 | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308",
+   "as_printed": {
+    "nuwotɪtvaˊqên": "the scan, looked at again, prints it so, letter for letter"
+   }
+  },
+  "31": {
+   "text": "he let them go; only the thong remained on the hum- Then also Uˊmqäqäi’s",
+   "native": "Uˊmqäqäi’s",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "32": {
+   "text": "mock."
+  },
+  "33": {
+   "text": "qaˊat ñêˊlhɪ-čoˊmɪtkɪnɪk ñan qäˊčekɪčhɪk newkuˊtɪnet niuˊleu nêulawɪˊyña.",
+   "native": "qaˊat ñêˊlhɪ-čoˊmɪtkɪnɪk ñan qäˊčekɪčhɪk newkuˊtɪnet niuˊleu nêulawɪˊyña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C | ä = a+U+0308"
+  },
+  "34": {
+   "text": "reindeer on the thong’s end on a young-walrus are tied to at a long to the length."
+  },
+  "35": {
+   "text": "thong (distance)"
+  },
+  "36": {
+   "text": "ᴇn˙qaˊm vai ñan tɪʟêˊg̣g̣ê nuwaqɵtvaˊqênat Umqäqäiˊɪnti ñɪroˊrg̣arɪ ᴇˊn˙kɪ.",
+   "native": "ᴇn˙qaˊm vai ñan tɪʟêˊg̣g̣ê nuwaqɵtvaˊqênat Umqäqäiˊɪnti ñɪroˊrg̣arɪ ᴇˊn˙kɪ",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ʟ = U+029F | ê = e+U+0302 | g̣ = g+U+0323 | ɵ = U+0275 | ä = a+U+0308",
+   "as_printed": {
+    "ñɪroˊrg̣arɪ": "no bowl over the first ɪ"
+   },
+   "second": {
+    "82": {
+     "read": "ñɪroˊrg̣arɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "Then toward the they sat down Uˊmqäqäi and the three of them there.",
+   "native": "Uˊmqäqäi",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "38": {
+   "text": "entrance others"
+  },
+  "39": {
+   "text": "ᴇn˙qaˊm nuwiˊqinet raˊčɪku ᴇnqaaˊt ŭm keˊlet, nɪkukeiwuˊqinet. ᴇn˙qaˊm 10",
+   "native": "ᴇn˙qaˊm nuwiˊqinet raˊčɪku ᴇnqaaˊt ŭm keˊlet nɪkukeiwuˊqinet ᴇn˙qaˊm",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ŭ = u+U+0306",
+   "as_printed": {
+    "nuwiˊqinet": "a straight stress stroke after the i, not a raised open e"
+   },
+   "second": {
+    "17": {
+     "read": "nuwiˊqinet",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "Then they are cooking in the house those keˊlet, they are hanging up Then",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "41": {
+   "text": "the kettle."
+  },
+  "42": {
+   "text": "kalaiˊña, — qlaˊulčɪñɪn, ᴇnqaˊn, — oˊrg̣ukên ung̣ɪˊrg̣ɪlhɪn nineteiˊkäqin, ᴇnřaˊq",
+   "native": "kalaiˊña qlaˊulčɪñɪn ᴇnqaˊn oˊrg̣ukên ung̣ɪˊrg̣ɪlhɪn nineteiˊkäqin ᴇnřaˊq",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | ɪ = U+026A | ᴇ = U+1D07 | g̣ = g+U+0323 | ê = e+U+0302 | ä = a+U+0308 | ř = r+U+030C"
+  },
+  "43": {
+   "text": "by a keˊlᴇ, — a man, he, — of a sledge runner’s curve he is preparing, and there",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "44": {
+   "text": "mač-yaˊa ninenkeñeuˊqin; ᴇn˙qaˊm ñeˊus˙qät nuwiˊqin, g̣a eˊnmen nɪteˊnqin",
+   "native": "mač-yaˊa ninenkeñeuˊqin ᴇn˙qaˊm ñeˊus˙qät nuwiˊqin g̣a eˊnmen nɪteˊnqin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303 | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "nɪteˊnqin": "the n after the stress has no tilde"
+   },
+   "second": {
+    "93": {
+     "read": "nɪteˊnqin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "enough far he is bending it; then the woman is cooking, ah then pretty one"
+  },
+  "46": {
+   "text": "teg̣-neˊus˙qät.",
+   "native": "teg̣-neˊus˙qät",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308",
+   "doubt": {
+    "teg̣-neˊus˙qät": "teg̣-ñeˊus˙qät; the n shows no tilde"
+   },
+   "second": {
+    "46": {
+     "read": "teg̣-neˊus˙qät.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "nice woman."
+  },
+  "48": {
+   "text": "¹ Compare Vol. VII of this series, p. 177."
   }
+ }
 }

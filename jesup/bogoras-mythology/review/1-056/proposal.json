@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "54 BOGORAS, CHUKCHEE TEXTS."
@@ -73,7 +74,8 @@
    "native": "g̣āˊnqan ŭm ᴇnřaˊq aˊmên reˊmkɪk oratvaˊê G̣ɪk aˊmɪča kmiñeˊtyiᵋ ñeˊwän",
    "resolved": "g̣ = g+U+0323 | ā = a+U+0304 | ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07 | ř = r+U+030C | ê = e+U+0302 | ɪ = U+026A | G̣ = G+U+0323 | č = c+U+030C | ñ = n+U+0303 | ᵋ = U+1D4B | ä = a+U+0308",
    "as_printed": {
-    "reˊmkɪk": "ends in k, its ascender clear"
+    "reˊmkɪk": "ends in k, its ascender clear",
+    "oratvaˊê": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "39": {
@@ -95,7 +97,8 @@
    "as_printed": {
     "um": "no bowl over the u, looked at at 2x",
     "yɪlqäˊtyäᵋt": "a raised ᵋ before the t",
-    "ᴇnqanaˊt": "a n a, the stress on the last a"
+    "ᴇnqanaˊt": "a n a, the stress on the last a",
+    "kɪyeˊwkäᵋt": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "82": {
@@ -127,29 +130,26 @@
    "text": "child present day, out,"
   },
   "26": {
-   "text": "yaraˊñɪ ninekemliˊlqin, — ᴇn˙qaˊm kɪyeˊwkwäᵋt, naˊqam antoˊkᴇlên ñeˊus˙qät, 5",
-   "native": "yaraˊñɪ ninekemliˊlqin ᴇn˙qaˊm kɪyeˊwkwäᵋt naˊqam antoˊkᴇlên ñeˊus˙qät",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308 | ᵋ = U+1D4B | ê = e+U+0302",
-   "doubt": {
-    "antoˊkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "yaraˊñɪ ninekemliˊlqin, — ᴇn˙qaˊm kɪyeˊwkwäᵋt, naˊqam antoˊkᴇ̆lên ñeˊus˙qät, 5",
+   "native": "yaraˊñɪ ninekemliˊlqin ᴇn˙qaˊm kɪyeˊwkwäᵋt naˊqam antoˊkᴇ̆lên ñeˊus˙qät",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308 | ᵋ = U+1D4B | ê = e+U+0302 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "77": {
      "read": "antoˊkᴇ̆lên",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "ninekemliˊlqin": "the scan, looked at again, prints it so, letter for letter"
    }
   },
   "27": {
    "text": "house (she) is going around, — and then they awoke, still not going out woman,"
   },
   "28": {
-   "text": "neneˊneqäi anɪntoñaˊtkᴇlên.",
-   "native": "neneˊneqäi anɪntoñaˊtkᴇlên",
-   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303 | ᴇ = U+1D07 | ê = e+U+0302",
-   "doubt": {
-    "anɪntoñaˊtkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "neneˊneqäi anɪntoñaˊtkᴇ̆lên.",
+   "native": "neneˊneqäi anɪntoñaˊtkᴇ̆lên",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303 | ᴇ = U+1D07 | ê = e+U+0302 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "68": {
      "read": "anɪntoñaˊtkᴇ̆lên.",
@@ -161,29 +161,26 @@
    "text": "infant little she is not making to go out."
   },
   "30": {
-   "text": "“G̣ɪk, qantoˊêᵋ, qanɪntoñaˊtyêᵋ neneˊne.” ᴇnřaˊq eˊnmen aaˊlomkᴇlên,",
-   "native": "G̣ɪk qantoˊêᵋ qanɪntoñaˊtyêᵋ neneˊne ᴇnřaˊq eˊnmen aaˊlomkᴇlên",
-   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ᵋ = U+1D4B | ñ = n+U+0303 | ᴇ = U+1D07 | ř = r+U+030C",
-   "doubt": {
-    "aaˊlomkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "“G̣ɪk, qantoˊêᵋ, qanɪntoñaˊtyêᵋ neneˊne.” ᴇnřaˊq eˊnmen aaˊlomkᴇ̆lên,",
+   "native": "G̣ɪk qantoˊêᵋ qanɪntoñaˊtyêᵋ neneˊne ᴇnřaˊq eˊnmen aaˊlomkᴇ̆lên",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ᵋ = U+1D4B | ñ = n+U+0303 | ᴇ = U+1D07 | ř = r+U+030C | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "90": {
      "read": "aaˊlomkᴇ̆lên,",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "neneˊne": "the scan, looked at again, prints it so, letter for letter"
    }
   },
   "31": {
    "text": "“Oh, go out, make to go out infant.” This time too she is not hearing,"
   },
   "32": {
-   "text": "vaˊnêvan antoˊkᴇlên neˊus˙qät.",
-   "native": "vaˊnêvan antoˊkᴇlên neˊus˙qät",
-   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308",
-   "doubt": {
-    "antoˊkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "vaˊnêvan antoˊkᴇ̆lên neˊus˙qät.",
+   "native": "vaˊnêvan antoˊkᴇ̆lên neˊus˙qät",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308 | ᴇ̆ = ᴇ+U+0306",
    "as_printed": {
     "neˊus˙qät": "plain n, no tilde over it"
    },
@@ -202,12 +199,9 @@
    "text": "altogether not going out woman."
   },
   "34": {
-   "text": "Qän˙veˊr eˊnmen ɪrg̣aˊtɪk paˊnêna wulqätviˊiᵋ, eˊʟe antoˊkᴇlên. “Kaˊko,",
-   "native": "Qän˙veˊr eˊnmen ɪrg̣aˊtɪk paˊnêna wulqätviˊiᵋ eˊʟe antoˊkᴇlên Kaˊko",
-   "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B | ʟ = U+029F | ᴇ = U+1D07",
-   "doubt": {
-    "antoˊkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "Qän˙veˊr eˊnmen ɪrg̣aˊtɪk paˊnêna wulqätviˊiᵋ, eˊʟe antoˊkᴇ̆lên. “Kaˊko,",
+   "native": "Qän˙veˊr eˊnmen ɪrg̣aˊtɪk paˊnêna wulqätviˊiᵋ eˊʟe antoˊkᴇ̆lên Kaˊko",
+   "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B | ʟ = U+029F | ᴇ = U+1D07 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "80": {
      "read": "antoˊkᴇ̆lên.",
@@ -219,12 +213,9 @@
    "text": "So, too, to-morrow once more it grew dark, not not going out. “Oh,"
   },
   "36": {
-   "text": "kaˊko, kmiñeˊtel-i-g̣ɪt, neˊus˙qät-i-g̣ɪt, antoˊkᴇl-ê-g̣ɪt, neneˊneqäi iaˊm anɪntoñaˊtka 10",
-   "native": "kaˊko kmiñeˊtel-i-g̣ɪt neˊus˙qät-i-g̣ɪt antoˊkᴇl-ê-g̣ɪt neneˊneqäi iaˊm anɪntoñaˊtka",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ä = a+U+0308 | ᴇ = U+1D07 | ê = e+U+0302",
-   "doubt": {
-    "antoˊkᴇl-ê-g̣ɪt": "a bowl over the ᴇ"
-   },
+   "text": "kaˊko, kmiñeˊtel-i-g̣ɪt, neˊus˙qät-i-g̣ɪt, antoˊkᴇ̆l-ê-g̣ɪt, neneˊneqäi iaˊm anɪntoñaˊtka 10",
+   "native": "kaˊko kmiñeˊtel-i-g̣ɪt neˊus˙qät-i-g̣ɪt antoˊkᴇ̆l-ê-g̣ɪt neneˊneqäi iaˊm anɪntoñaˊtka",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ä = a+U+0308 | ᴇ = U+1D07 | ê = e+U+0302 | ᴇ̆ = ᴇ+U+0306",
    "as_printed": {
     "neˊus˙qät-i-g̣ɪt": "plain n, no tilde over it"
    },
@@ -246,13 +237,9 @@
    "text": "thou, thou, go out"
   },
   "39": {
-   "text": "rɪˊtɪrkɪn? Kaˊko, viˊen aaˊlomkᴇl-ê-g̣ɪt, alɪmaˊlkᴇl-ê-g̣ɪt.”",
-   "native": "rɪˊtɪrkɪn Kaˊko viˊen aaˊlomkᴇl-ê-g̣ɪt alɪmaˊlkᴇl-ê-g̣ɪt",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᴇ = U+1D07 | ê = e+U+0302 | g̣ = g+U+0323",
-   "doubt": {
-    "aaˊlomkᴇl-ê-g̣ɪt": "a bowl over the ᴇ",
-    "alɪmaˊlkᴇl-ê-g̣ɪt": "a bowl over the ᴇ"
-   },
+   "text": "rɪˊtɪrkɪn? Kaˊko, viˊen aaˊlomkᴇ̆l-ê-g̣ɪt, alɪmaˊlkᴇ̆l-ê-g̣ɪt.”",
+   "native": "rɪˊtɪrkɪn Kaˊko viˊen aaˊlomkᴇ̆l-ê-g̣ɪt alɪmaˊlkᴇ̆l-ê-g̣ɪt",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᴇ = U+1D07 | ê = e+U+0302 | g̣ = g+U+0323 | ᴇ̆ = ᴇ+U+0306",
    "as_printed": {
     "viˊen": "first letter is v, no dot after the n"
    },

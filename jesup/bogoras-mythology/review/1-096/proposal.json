@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "94"
@@ -197,14 +198,18 @@
   "38": {
    "text": "“Amtoˊ, ñeˊwäk tiˊurkɪn-i-g̣ɪt, ‘G̣ŭm-",
    "native": "Amtoˊ ñeˊwäk tiˊurkɪn-i-g̣ɪt G̣ŭm-",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323 | G̣ = G+U+0323 | ŭ = u+U+0306"
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323 | G̣ = G+U+0323 | ŭ = u+U+0306",
+   "as_printed": {
+    "ñeˊwäk": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "39": {
    "text": "naˊn iuˊter-reˊmkɪn am-gɪnřêˊta nineˊntɪ-",
    "native": "naˊn iuˊter-reˊmkɪn am-gɪnřêˊta nineˊntɪ-",
    "resolved": "ˊ = U+02CA | ɪ = U+026A | ř = r+U+030C | ê = e+U+0302",
    "as_printed": {
-    "am-gɪnřêˊta": "no dot under the g, looked at at 4x"
+    "am-gɪnřêˊta": "no dot under the g, looked at at 4x",
+    "nineˊntɪŭm": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "62": {
@@ -267,17 +272,17 @@
    "text": "again to his wife, “Close the trunk.”"
   },
   "51": {
-   "text": "Ilukal-Eñeˊr g̣eñeˊwä g̣iˊulin, “Kiˊtkit",
-   "native": "Ilukal-Eñeˊr g̣eñeˊwä g̣iˊulin Kiˊtkit",
-   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | E = U+0045",
-   "doubt": {
-    "Ilukal-Eñeˊr": "a bowl over the a of Ilukal"
-   },
+   "text": "Ilukăl-Eñeˊr g̣eñeˊwä g̣iˊulin, “Kiˊtkit",
+   "native": "Ilukăl-Eñeˊr g̣eñeˊwä g̣iˊulin Kiˊtkit",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | E = U+0045 | ă = a+U+0306",
    "second": {
     "16": {
      "read": "Ilukăl-Eñeˊr",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "g̣eñeˊwä": "the scan, looked at again, prints it so, letter for letter"
    }
   },
   "52": {
@@ -312,7 +317,10 @@
   "56": {
    "text": "“Qannɪmaˊtyɪn čeˊñɪl.”",
    "native": "Qannɪmaˊtyɪn čeˊñɪl",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "as_printed": {
+    "Qannɪmaˊtyɪn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "57": {
    "text": "Then a tempest of snow came. [Even]"

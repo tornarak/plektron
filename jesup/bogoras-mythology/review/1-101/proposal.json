@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS."
@@ -45,6 +46,9 @@
      "read": "Taˊn˙ñin",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "Taˊn˙ñin": "the scan, looked at again, prints it so, letter for letter"
    }
   },
   "9": {
@@ -120,7 +124,10 @@
   "28": {
    "text": "“Qarêˊm g̣ŭmnaˊn mɪnmuˊut, ñeˊus˙qät-i-",
    "native": "Qarêˊm g̣ŭmnaˊn mɪnmuˊut ñeˊus˙qät-i-",
-   "resolved": "ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ŭ = u+U+0306 | ɪ = U+026A | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308"
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ŭ = u+U+0306 | ɪ = U+026A | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308",
+   "as_printed": {
+    "ñeˊus˙qät-iŭm": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "29": {
    "text": "ŭm.” Niniˊuqin qlaˊula, “Qaiˊvᴇ lŭˊmña",
@@ -154,7 +161,10 @@
   "33": {
    "text": "taˊn˙ñɪ-ñaw, luˊur wot. Qênaˊnmŭêᵋ,",
    "native": "taˊn˙ñɪ-ñaw luˊur wot Qênaˊnmŭêᵋ",
-   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A | ê = e+U+0302 | ŭ = u+U+0306 | ᵋ = U+1D4B"
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A | ê = e+U+0302 | ŭ = u+U+0306 | ᵋ = U+1D4B",
+   "as_printed": {
+    "Qênaˊnmŭêᵋ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "34": {
    "text": "g̣uˊnä! Añɪˊrkɪlka-m traraˊg̣tɪaᵋ? Qa-",
@@ -238,7 +248,10 @@
   "47": {
    "text": "qan yêˊčamêt-tomg̣êˊtɪ qiˊilhɪn.” — “Qa- 20",
    "native": "qan yêˊčamêt-tomg̣êˊtɪ qiˊilhɪn Qa-",
-   "resolved": "ê = e+U+0302 | ˊ = U+02CA | č = c+U+030C | g̣ = g+U+0323 | ɪ = U+026A"
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | č = c+U+030C | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "yêˊčamêt-tomg̣êˊtɪ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "48": {
    "text": "rêˊm miˊilhäᵋn. Iˊunu nereˊlh-i-ŭm. Riˊ",
@@ -317,7 +330,10 @@
   "66": {
    "text": "“Qaiˊvᴇ qarêˊm eˊun mraˊg̣tɪaᵋk. Mɪˊr-",
    "native": "Qaiˊvᴇ qarêˊm eˊun mraˊg̣tɪaᵋk Mɪˊr-",
-   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A | ᵋ = U+1D4B"
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A | ᵋ = U+1D4B",
+   "as_printed": {
+    "Mɪˊrg̣eu": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "67": {
    "text": "g̣eu neˊme qänleteˊtyɪn. Yaˊnɵt ŭm 25",
@@ -334,14 +350,11 @@
    }
   },
   "68": {
-   "text": "mɪtaˊaqɵaᵋk.” Aaˊlomkelên ruwêtha-",
-   "native": "mɪtaˊaqɵaᵋk Aaˊlomkelên ruwêtha-",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ɵ = U+0275 | ᵋ = U+1D4B | ê = e+U+0302",
-   "doubt": {
-    "Aaˊlomkelên": "a bowl over the e"
-   },
+   "text": "mɪtaˊaqɵaᵋk.” Aaˊlomkĕlên ruwêtha-",
+   "native": "mɪtaˊaqɵaᵋk Aaˊlomkĕlên ruwêtha-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ɵ = U+0275 | ᵋ = U+1D4B | ê = e+U+0302 | ĕ = e+U+0306",
    "as_printed": {
-    "Aaˊlomkelên": "a small lowercase e after k, not a small capital, with a bowl over it"
+    "Aaˊlomkĕlên": "a small lowercase e after k, not a small capital, with a bowl over it"
    },
    "second": {
     "57": {

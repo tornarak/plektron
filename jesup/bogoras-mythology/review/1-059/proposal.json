@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS. 57"
@@ -51,11 +52,10 @@
    "text": "out his hand and found the big knife. He caught it and rushed out. The"
   },
   "15": {
-   "text": "lɪˊê-ñarauˊtilɵ mɪniˊnmɪk. Mɪnɪˊg̣tɪg̣aᵋn, g̣aiˊmañê [qol ŭm aqolêaˊlomkᴇlên]. 1",
-   "native": "lɪˊê-ñarauˊtilɵ mɪniˊnmɪk Mɪnɪˊg̣tɪg̣aᵋn g̣aiˊmañê qol ŭm aqolêaˊlomkᴇlên",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ɵ = U+0275 | g̣ = g+U+0323 | ᵋ = U+1D4B | ŭ = u+U+0306 | ᴇ = U+1D07",
+   "text": "lɪˊê-ñarauˊtilɵ mɪniˊnmɪk. Mɪnɪˊg̣tɪg̣aᵋn, g̣aiˊmañê [qol ŭm aqolêaˊlomkᴇ̆lên]. 1",
+   "native": "lɪˊê-ñarauˊtilɵ mɪniˊnmɪk Mɪnɪˊg̣tɪg̣aᵋn g̣aiˊmañê qol ŭm aqolêaˊlomkᴇ̆lên",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ɵ = U+0275 | g̣ = g+U+0323 | ᵋ = U+1D4B | ŭ = u+U+0306 | ᴇ = U+1D07 | ᴇ̆ = ᴇ+U+0306",
    "doubt": {
-    "aqolêaˊlomkᴇlên": "a bowl over the ᴇ",
     "g̣aiˊmañê": "the m is broken at its first shoulder; g̣aiˊınañê by its ink, keyed m"
    },
    "second": {
@@ -183,9 +183,12 @@
    "text": "him. edge"
   },
   "37": {
-   "text": "čiku, rɪtêˊn˙ma kirveteˊg̣nɪk kɪleˊnin eˊur vai têrg̣atêˊtɪ; nênatkêiˊñuqên, niner-",
-   "native": "čiku rɪtêˊn˙ma kirveteˊg̣nɪk kɪleˊnin eˊur vai têrg̣atêˊtɪ nênatkêiˊñuqên niner-",
-   "resolved": "č = c+U+030C | ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA | ˙ = U+02D9 | g̣ = g+U+0323 | ñ = n+U+0303"
+   "text": "čiku, rɪtêˊn˙ma kirveteˊg̣nɪk kɪleˊnin eˊur vai têrgatêˊtɪ; nênatkêiˊñuqên, niner-",
+   "native": "čiku rɪtêˊn˙ma kirveteˊg̣nɪk kɪleˊnin eˊur vai têrgatêˊtɪ nênatkêiˊñuqên niner-",
+   "resolved": "č = c+U+030C | ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA | ˙ = U+02D9 | g̣ = g+U+0323 | ñ = n+U+0303",
+   "as_printed": {
+    "têrgatêˊtɪ": "no dot under the g on the scan"
+   }
   },
   "38": {
    "text": "dark, by guess in the end of the he pursued and there crying; he came to the smell, he"

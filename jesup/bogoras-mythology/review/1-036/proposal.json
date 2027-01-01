@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "34 BOGORAS, CHUKCHEE TEXTS."
@@ -26,7 +27,10 @@
   "6": {
    "text": "Pläg̣iˊ, yoˊočhɪn tɪˊnmug̣aᵋn.",
    "native": "Pläg̣iˊ yoˊočhɪn tɪˊnmug̣aᵋn",
-   "resolved": "ä = a+U+0308, g̣ = g+U+0323, ˊ = U+02CA, č = c+U+030C, ɪ = U+026A, ᵋ = U+1D4B"
+   "resolved": "ä = a+U+0308, g̣ = g+U+0323, ˊ = U+02CA, č = c+U+030C, ɪ = U+026A, ᵋ = U+1D4B",
+   "as_printed": {
+    "tɪˊnmug̣aᵋn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "7": {
    "text": "Finished, wind the I killed it."
@@ -73,12 +77,9 @@
    "class": "artifact"
   },
   "19": {
-   "text": "Eˊnmen qol qlaˊul qon-raˊlɪn, erreˊč ñĭroˊrg̣arɪ. Eˊkɪk nɪtᴇˊlqin, eyɪˊlqakᴇlinet",
-   "native": "Eˊnmen qol qlaˊul qon-raˊlɪn erreˊč ñĭroˊrg̣arɪ Eˊkɪk nɪtᴇˊlqin eyɪˊlqakᴇlinet",
-   "resolved": "ˊ = U+02CA, ɪ = U+026A, č = c+U+030C, ñ = n+U+0303, ĭ = i+U+0306, g̣ = g+U+0323, ᴇ = U+1D07",
-   "doubt": {
-    "eyɪˊlqakᴇlinet": "a bowl over the ᴇ"
-   },
+   "text": "Eˊnmen qol qlaˊul qon-raˊlɪn, erreˊč ñĭroˊrg̣arɪ. Eˊkɪk nɪtᴇˊlqin, eyɪˊlqakᴇ̆linet",
+   "native": "Eˊnmen qol qlaˊul qon-raˊlɪn erreˊč ñĭroˊrg̣arɪ Eˊkɪk nɪtᴇˊlqin eyɪˊlqakᴇ̆linet",
+   "resolved": "ˊ = U+02CA, ɪ = U+026A, č = c+U+030C, ñ = n+U+0303, ĭ = i+U+0306, g̣ = g+U+0323, ᴇ = U+1D07 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "91": {
      "read": "eyɪˊlqakᴇ̆linet",
@@ -98,7 +99,8 @@
    "resolved": "ɪ = U+026A, ˊ = U+02CA, ᴇ = U+1D07, ʟ = U+029F, g̣ = g+U+0323, ä = a+U+0308, ˙ = U+02D9, č = c+U+030C, ᵋ = U+1D4B, Ñ = N+U+0303",
    "as_printed": {
     "yoˊyo": "y, o, stress, y, o: the last letter is a round o, not an a",
-    "Qän˙veˊr": "Q, ä, n, raised dot, v, plain e with no roof, stress, r"
+    "Qän˙veˊr": "Q, ä, n, raised dot, v, plain e with no roof, stress, r",
+    "ᴇʟɪˊg̣it": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "34": {
@@ -117,7 +119,10 @@
   "24": {
    "text": "wänä g̣iteˊninet wus˙qŭˊmčɪku, qäʟiˊi Reˊkkeñɪt.² Iˊwkwiᵋ, “Qän˙veˊr ŭm 5",
    "native": "wänä g̣iteˊninet wus˙qŭˊmčɪku qäʟiˊi Reˊkkeñɪt Iˊwkwiᵋ Qän˙veˊr ŭm",
-   "resolved": "ä = a+U+0308, g̣ = g+U+0323, ˊ = U+02CA, ˙ = U+02D9, ŭ = u+U+0306, č = c+U+030C, ɪ = U+026A, ʟ = U+029F, ñ = n+U+0303, ᵋ = U+1D4B"
+   "resolved": "ä = a+U+0308, g̣ = g+U+0323, ˊ = U+02CA, ˙ = U+02D9, ŭ = u+U+0306, č = c+U+030C, ɪ = U+026A, ʟ = U+029F, ñ = n+U+0303, ᵋ = U+1D4B",
+   "as_printed": {
+    "Reˊkkeñɪt": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "25": {
    "text": "the wife they were in the dark, and the Reˊkkeñ. She said, “But",
@@ -130,7 +135,10 @@
   "27": {
    "text": "nayoᵋˊmŭk.” Diˊndina nuvg̣êˊntoqênat qaˊat. Eˊnmen yeˊtyäᵋt, eˊnmen ŭm",
    "native": "nayoᵋˊmŭk Diˊndina nuvg̣êˊntoqênat qaˊat Eˊnmen yeˊtyäᵋt eˊnmen ŭm",
-   "resolved": "ᵋ = U+1D4B, ˊ = U+02CA, ŭ = u+U+0306, g̣ = g+U+0323, ê = e+U+0302, ä = a+U+0308"
+   "resolved": "ᵋ = U+1D4B, ˊ = U+02CA, ŭ = u+U+0306, g̣ = g+U+0323, ê = e+U+0302, ä = a+U+0308",
+   "as_printed": {
+    "Diˊndina": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "28": {
    "text": "we are visited With fire are breathing reindeer. Then they came, then"
@@ -150,11 +158,10 @@
    "text": "ing one"
   },
   "33": {
-   "text": "mɪttaˊmɪk, g̣oq inaˊnkên ŭm reˊqä?” — “G̣uq, ŭm uneliˊtulä.” — “Eiwuleˊtkᴇlɪ-",
-   "native": "mɪttaˊmɪk g̣oq inaˊnkên ŭm reˊqä G̣uq ŭm uneliˊtulä Eiwuleˊtkᴇlɪ-",
-   "resolved": "ɪ = U+026A, ˊ = U+02CA, g̣ = g+U+0323, ê = e+U+0302, ŭ = u+U+0306, ä = a+U+0308, G̣ = G+U+0323, ᴇ = U+1D07",
+   "text": "mɪttaˊmɪk, g̣oq inaˊnkên ŭm reˊqä?” — “G̣uq, ŭm uneliˊtulä.” — “Eiwuleˊtkᴇ̆lɪ-",
+   "native": "mɪttaˊmɪk g̣oq inaˊnkên ŭm reˊqä G̣uq ŭm uneliˊtulä Eiwuleˊtkᴇ̆lɪ-",
+   "resolved": "ɪ = U+026A, ˊ = U+02CA, g̣ = g+U+0323, ê = e+U+0302, ŭ = u+U+0306, ä = a+U+0308, G̣ = G+U+0323, ᴇ = U+1D07 | ᴇ̆ = ᴇ+U+0306",
    "doubt": {
-    "Eiwuleˊtkᴇlɪ-": "a bowl over the ᴇ",
     "uneliˊtulä": "a small thin slanted mark right of the second l may be a speck or a second stress, uneliˊtulˊä"
    },
    "as_printed": {

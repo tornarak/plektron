@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS."
@@ -302,15 +303,15 @@
    "native": "G̣uq ewkweˊtyäᵋt pŭkiˊrg̣äᵋt Mi-",
    "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ŭ = u+U+0306 | g̣ = g+U+0323 | G̣ = G+U+0323 | ä = a+U+0308",
    "note": "a small speck above the second w of ewkweˊtyäᵋt, taken as dirt, not a mark",
-   "class": "artifact"
+   "class": "artifact",
+   "as_printed": {
+    "Miteiˊ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "61": {
-   "text": "teiˊ!”¹ Aaˊlomkᴇlên. “G̣o, g̣aqaaˊnmê- 20",
-   "native": "teiˊ Aaˊlomkᴇlên G̣o g̣aqaaˊnmê-",
-   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ê = e+U+0302 | G̣ = G+U+0323 | g̣ = g+U+0323",
-   "doubt": {
-    "Aaˊlomkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "teiˊ!”¹ Aaˊlomkᴇ̆lên. “G̣o, g̣aqaaˊnmê- 20",
+   "native": "teiˊ Aaˊlomkᴇ̆lên G̣o g̣aqaaˊnmê-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ê = e+U+0302 | G̣ = G+U+0323 | g̣ = g+U+0323 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "34": {
      "read": "Aaˊlomkᴇ̆lên.",
@@ -319,12 +320,11 @@
    }
   },
   "62": {
-   "text": "ŭm.” Aaˊlomkᴇlên. “Akorg̣auˊkᴇlê-",
-   "native": "ŭm Aaˊlomkᴇlên Akorg̣auˊkᴇlê-",
-   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ê = e+U+0302 | g̣ = g+U+0323",
+   "text": "ŭm.” Aaˊlomkᴇ̆lên. “Akorg̣auˊkᴇ̆lê-",
+   "native": "ŭm Aaˊlomkᴇ̆lên Akorg̣auˊkᴇ̆lê-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ê = e+U+0302 | g̣ = g+U+0323 | ᴇ̆ = ᴇ+U+0306",
    "doubt": {
-    "Aaˊlomkᴇlên": "a bowl over the ᴇ",
-    "Akorg̣auˊkᴇlê-": "a bowl over the ᴇ; the mark before k is a curled turned comma, keyed as the stress ˊ"
+    "Akorg̣auˊkᴇ̆lê-": "the mark before k is a curled turned comma, keyed as the stress ˊ"
    },
    "second": {
     "32": {

@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS. 47"
@@ -55,12 +56,9 @@
    "text": "“Oh, you are wonderful! Still we have remained without maritime neighbors.”"
   },
   "15": {
-   "text": "rɪˊrkên emɪtkätvuˊkᴇlin nolootvaˊqên. Čig̣eˊik ŭm g̣ênaˊrêʟ̣ên g̣uluˊulin ŭm 1",
-   "native": "rɪˊrkên emɪtkätvuˊkᴇlin nolootvaˊqên Čig̣eˊik ŭm g̣ênaˊrêʟ̣ên g̣uluˊulin ŭm",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ᴇ = U+1D07 | Č = C+U+030C | g̣ = g+U+0323 | ŭ = u+U+0306 | ʟ̣ = U+029F+U+0323",
-   "doubt": {
-    "emɪtkätvuˊkᴇlin": "a bowl over the ᴇ"
-   },
+   "text": "rɪˊrkên emɪtkätvuˊkᴇ̆lin nolootvaˊqên. Čig̣eˊik ŭm g̣ênaˊrêʟ̣ên g̣uluˊulin ŭm 1",
+   "native": "rɪˊrkên emɪtkätvuˊkᴇ̆lin nolootvaˊqên Čig̣eˊik ŭm g̣ênaˊrêʟ̣ên g̣uluˊulin ŭm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ᴇ = U+1D07 | Č = C+U+030C | g̣ = g+U+0323 | ŭ = u+U+0306 | ʟ̣ = U+029F+U+0323 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "21": {
      "read": "emɪtkätvuˊkᴇ̆lin",
@@ -161,7 +159,10 @@
   "33": {
    "text": "pêˊnřɪnên. Eˊnmen vai leˊut g̣anêčhêtauˊlên piˊrik. Eˊnmen aˊnɪ yeˊn˙kɪ leˊut",
    "native": "pêˊnřɪnên Eˊnmen vai leˊut g̣anêčhêtauˊlên piˊrik Eˊnmen aˊnɪ yeˊn˙kɪ leˊut",
-   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ř = r+U+030C | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ˙ = U+02D9"
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ř = r+U+030C | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ˙ = U+02D9",
+   "as_printed": {
+    "yeˊn˙kɪ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "34": {
    "text": "he was assaulted. Then the head he has made it to in catch- Then down upon head"
@@ -183,7 +184,11 @@
   "39": {
    "text": "niˊwkwäᵋn, “G̣o, tɪteˊñet, leˊut êčhêtaˊtyêᵋ.” Wŭᵋˊtku ᴇˊn˙kɪ viᵋˊi, qaplêtaˊtyêᵋ.",
    "native": "niˊwkwäᵋn G̣o tɪteˊñet leˊut êčhêtaˊtyêᵋ Wŭᵋˊtku ᴇˊn˙kɪ viᵋˊi qaplêtaˊtyêᵋ",
-   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | G̣ = G+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302 | č = c+U+030C | ŭ = u+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9"
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | G̣ = G+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302 | č = c+U+030C | ŭ = u+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9",
+   "as_printed": {
+    "viᵋˊi": "the scan, looked at again, prints it so, letter for letter",
+    "qaplêtaˊtyêᵋ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "40": {
    "text": "they said it, “Oh, wonderful! head sprang off.” Then only he died, fell down."
@@ -211,7 +216,10 @@
   "44": {
    "text": "“Amtoˊ?” — “Qaiˊvᴇ, reᵋw ɪmɪloˊ tɪmaˊtaaᵋn.” — “G̣ɪ, tɪteˊñet-i-g̣ɪt. Eˊwkurg̣a-m-",
    "native": "Amtoˊ Qaiˊvᴇ reᵋw ɪmɪloˊ tɪmaˊtaaᵋn G̣ɪ tɪteˊñet-i-g̣ɪt Eˊwkurg̣a-m-",
-   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ᵋ = U+1D4B | ɪ = U+026A | G̣ = G+U+0323 | ñ = n+U+0303 | g̣ = g+U+0323"
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ᵋ = U+1D4B | ɪ = U+026A | G̣ = G+U+0323 | ñ = n+U+0303 | g̣ = g+U+0323",
+   "as_printed": {
+    "tɪmaˊtaaᵋn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "45": {
    "text": "“What (suc- — “Indeed, whale the whole I took.” — “Oh, wonder art thou. However,"

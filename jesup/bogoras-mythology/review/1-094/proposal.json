@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "92"
@@ -186,7 +187,10 @@
   "40": {
    "text": "Uʟiˊi G̣ɪnnêkwaˊɪrg̣ɪn miˊilhɪr.” Am-",
    "native": "Uʟiˊi G̣ɪnnêkwaˊɪrg̣ɪn miˊilhɪr Am-",
-   "resolved": "ʟ = U+029F | ˊ = U+02CA | G̣ = G+U+0323 | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323"
+   "resolved": "ʟ = U+029F | ˊ = U+02CA | G̣ = G+U+0323 | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323",
+   "as_printed": {
+    "AmGɪnoˊn-Kanoˊta": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "41": {
    "text": "Gɪnoˊn-Kanoˊta niniˊuqin, “Neˊmäqäi 15",
@@ -232,14 +236,18 @@
   "44": {
    "text": "per nineˊil-i-ŭm. Aᵋˊqa-kamaanvêˊtɪ",
    "native": "per nineˊil-i-ŭm Aᵋˊqa-kamaanvêˊtɪ",
-   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ᵋ = U+1D4B | ê = e+U+0302 | ɪ = U+026A"
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ᵋ = U+1D4B | ê = e+U+0302 | ɪ = U+026A",
+   "as_printed": {
+    "Aᵋˊqa-kamaanvêˊtɪ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "45": {
    "text": "rêkoqaˊlhɪn nineˊil-i-ŭm, êˊlhar, aᵋˊttɪ-",
    "native": "rêkoqaˊlhɪn nineˊil-i-ŭm êˊlhar aᵋˊttɪ-",
    "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | ᵋ = U+1D4B",
    "as_printed": {
-    "rêkoqaˊlhɪn": "k after the ê, not q"
+    "rêkoqaˊlhɪn": "k after the ê, not q",
+    "aᵋˊttɪyño-kamaanvêˊtɪ": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "13": {
@@ -342,12 +350,9 @@
    "resolved": "G̣ = G+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302"
   },
   "66": {
-   "text": "kᴇl-ê-ŭm.”",
-   "native": "kᴇl-ê-ŭm",
-   "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ŭ = u+U+0306",
-   "doubt": {
-    "kᴇl-ê-ŭm": "a bowl over the ᴇ"
-   },
+   "text": "kᴇ̆l-ê-ŭm.”",
+   "native": "kᴇ̆l-ê-ŭm",
+   "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ŭ = u+U+0306 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "40": {
      "read": "kᴇ̆l-ê-ŭṃ”",

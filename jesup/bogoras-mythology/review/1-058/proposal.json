@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "56 BOGORAS, CHUKCHEE TEXTS."
@@ -78,12 +79,9 @@
    "class": "artifact"
   },
   "17": {
-   "text": "Čot-taˊg̣nêtɪ neneˊneqäi pɪˊntɪqätyeᵋ. Neˊnwuäᵋn!” Uiˊñä, aaˊlomkᴇlên.",
-   "native": "Čot-taˊg̣nêtɪ neneˊneqäi pɪˊntɪqätyeᵋ Neˊnwuäᵋn Uiˊñä aaˊlomkᴇlên",
-   "resolved": "Č = C+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303 | ᴇ = U+1D07",
-   "doubt": {
-    "aaˊlomkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "Čot-taˊg̣nêtɪ neneˊneqäi pɪˊntɪqätyeᵋ. Neˊnwuäᵋn!” Uiˊñä, aaˊlomkᴇ̆lên.",
+   "native": "Čot-taˊg̣nêtɪ neneˊneqäi pɪˊntɪqätyeᵋ Neˊnwuäᵋn Uiˊñä aaˊlomkᴇ̆lên",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303 | ᴇ = U+1D07 | ᴇ̆ = ᴇ+U+0306",
    "as_printed": {
     "Čot-taˊg̣nêtɪ": "stress stands after ta, none after ê",
     "pɪˊntɪqätyeᵋ": "e before the raised ᵋ, not i"
@@ -148,7 +146,10 @@
   "25": {
    "text": "aiˊkolak moʟɪˊyñɪn ŭm. Miˊñkri, g̣enuˊlinet ᴇn˙qaˊm ᴇʟaˊt ɪmɪloˊ. “Vai, vai! 5",
    "native": "aiˊkolak moʟɪˊyñɪn ŭm Miˊñkri g̣enuˊlinet ᴇn˙qaˊm ᴇʟaˊt ɪmɪloˊ Vai vai",
-   "resolved": "ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᴇ = U+1D07 | ˙ = U+02D9"
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᴇ = U+1D07 | ˙ = U+02D9",
+   "as_printed": {
+    "aiˊkolak": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "26": {
    "text": "on the bed- the blood big. Indeed, he has eaten there mothers all. “There, there!",
@@ -159,12 +160,9 @@
    "text": "skins"
   },
   "28": {
-   "text": "vai ŭm uiˊñä. Erreˊč ŭm vai muˊʟä vai aiˊkolat.” Emɪteˊt-ŭm ataaˊnkᴇlên",
-   "native": "vai ŭm uiˊñä Erreˊč ŭm vai muˊʟä vai aiˊkolat Emɪteˊt-ŭm ataaˊnkᴇlên",
-   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | ʟ = U+029F | ɪ = U+026A | ᴇ = U+1D07 | ê = e+U+0302",
-   "doubt": {
-    "ataaˊnkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "vai ŭm uiˊñä. Erreˊč ŭm vai muˊʟä vai aiˊkolat.” Emɪteˊt-ŭm ataaˊnkᴇ̆lên",
+   "native": "vai ŭm uiˊñä Erreˊč ŭm vai muˊʟä vai aiˊkolat Emɪteˊt-ŭm ataaˊnkᴇ̆lên",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | ʟ = U+029F | ɪ = U+026A | ᴇ = U+1D07 | ê = e+U+0302 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "92": {
      "read": "ataaˊnkᴇ̆lên",
@@ -194,7 +192,10 @@
   "34": {
    "text": "“Am, aˊmᴇn, mɪnrantoˊmɪk! Raˊqalqal.” Nɪkêmaˊčɪ ñan rantoˊaᵋt, yep",
    "native": "Am aˊmᴇn mɪnrantoˊmɪk Raˊqalqal Nɪkêmaˊčɪ ñan rantoˊaᵋt yep",
-   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ê = e+U+0302 | č = c+U+030C | ñ = n+U+0303 | ᵋ = U+1D4B"
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ê = e+U+0302 | č = c+U+030C | ñ = n+U+0303 | ᵋ = U+1D4B",
+   "as_printed": {
+    "rantoˊaᵋt": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "35": {
    "text": "“Oh, oh, let us go from the No need of it.” In the night- from the house still"
@@ -232,7 +233,8 @@
    "note": "a raised dot before mɪtpêˊlan, off any letter, taken as a speck",
    "class": "artifact",
    "as_printed": {
-    "mɪtpêˊlaaᵋn": "t, with its crossbar, after mɪ"
+    "mɪtpêˊlaaᵋn": "t, with its crossbar, after mɪ",
+    "ɪnpɪnačhɪˊyñɪn": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "53": {
@@ -249,7 +251,8 @@
    "native": "uˊnmu ñan ŭm Aig̣ɪs˙qoˊok kêrvataˊg̣nɪk ɪmêtvaˊlin valaiˊñɪn g̣uq Uˊnmu",
    "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ê = e+U+0302",
    "as_printed": {
-    "valaiˊñɪn": "begins with v"
+    "valaiˊñɪn": "begins with v",
+    "uˊnmu": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "77": {
@@ -269,7 +272,8 @@
    "native": "ñan ŭm eˊun Qol ŭm ñeunduˊlin g̣aaˊlomlêᵋn iˊwkwiᵋ ᴇˊn˙ñot iˊunin G̣uq",
    "resolved": "ñ = n+U+0303 | ŭ = u+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9 | G̣ = G+U+0323",
    "as_printed": {
-    "ᴇˊn˙ñot": "stress after ᴇ, raised dot after n, none after o"
+    "ᴇˊn˙ñot": "stress after ᴇ, raised dot after n, none after o",
+    "g̣aaˊlomlêᵋn": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "75": {

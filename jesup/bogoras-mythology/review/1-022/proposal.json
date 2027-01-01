@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "20BOGORAS, CHUKCHEE TEXTS."
@@ -62,7 +63,9 @@
    "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
    "as_printed": {
     "Amtoˊ": "a straight leaning stroke stands after the o, before the question mark",
-    "Kɪtaˊ": "the word ends at the a with its stress stroke; no letter follows before the margin number 1"
+    "Kɪtaˊ": "the word ends at the a with its stress stroke; no letter follows before the margin number 1",
+    "čottag̣nêˊpŭ": "the scan, looked at again, prints it so, letter for letter",
+    "treᵋˊtyäᵋn": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "32": {
@@ -84,7 +87,10 @@
   "20": {
    "text": "ñaˊnko, mɪluˊᵋäᵋn.” Utteˊmil nɪmayᴇnqanaˊčhɪn, naqaˊm peˊʟe nŭmqɪtviˊqin,",
    "native": "ñaˊnko mɪluˊᵋäᵋn Utteˊmil nɪmayᴇnqanaˊčhɪn naqaˊm peˊʟe nŭmqɪtviˊqin",
-   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | ᴇ = U+1D07 | ᵋ = U+1D4B"
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "mɪluˊᵋäᵋn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "21": {
    "text": "it here, I want to see To the tree’s large one the, however soon diminished;"
@@ -142,7 +148,10 @@
   "33": {
    "text": "“G̣uq, eˊwi-ʟon ᴇnqanaiˊ-g̣ɪt. G̣eˊmg̣e-niˊkek qalhɪloˊurg̣ê-g̣ɪt ñinqäᴇtɪleˊkɪ.",
    "native": "G̣uq eˊwi-ʟon ᴇnqanaiˊ-g̣ɪt G̣eˊmg̣e-niˊkek qalhɪloˊurg̣ê-g̣ɪt ñinqäᴇtɪleˊkɪ",
-   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07"
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07",
+   "as_printed": {
+    "eˊwi-ʟon": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "34": {
    "text": "“Oh, there now this art thou. Whosoever source of sorrow art to those with"
@@ -153,7 +162,10 @@
   "36": {
    "text": "Miˊñkri, eˊnmen g̣eˊmg̣e-niˊkin ñiˊnqäi nênaˊg̣toqên, eˊun nuwiᵋˊqin. Eˊwi-ʟon",
    "native": "Miˊñkri eˊnmen g̣eˊmg̣e-niˊkin ñiˊnqäi nênaˊg̣toqên eˊun nuwiᵋˊqin Eˊwi-ʟon",
-   "resolved": "ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+   "resolved": "ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "nuwiᵋˊqin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "37": {
    "text": "How now, whosoever child is born, and it dies. There now"
@@ -172,7 +184,10 @@
   "41": {
    "text": "g̣eˊwkuʟin. Eˊun ninenlɪpeˊtqäet. ᴇnřaˊq teˊg̣ru-veᵋˊä nilg̣eˊtyäᵋn. Eˊnmen 10",
    "native": "g̣eˊwkuʟin Eˊun ninenlɪpeˊtqäet ᴇnřaˊq teˊg̣ru-veᵋˊä nilg̣eˊtyäᵋn Eˊnmen",
-   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ä = a+U+0308 | ř = r+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ä = a+U+0308 | ř = r+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "g̣eˊwkuʟin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "42": {
    "text": "they have tied Still he is breaking them. Now with a beach-grass they tied him. Then"
@@ -189,17 +204,18 @@
    "text": "whole night he was struggling. But again the grass-blade is tough, not to be"
   },
   "46": {
-   "text": "kᴇlin. Eˊnmen quliˊqul nɪkiˊrik, g̣aˊko têˊrg̣ɪtêr. Eˊnmen niˊuqin, “Paˊnêna",
-   "native": "kᴇlin Eˊnmen quliˊqul nɪkiˊrik g̣aˊko têˊrg̣ɪtêr Eˊnmen niˊuqin Paˊnêna",
-   "doubt": {
-    "kᴇlin": "a bowl over the ᴇ"
-   },
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ᴇ = U+1D07",
+   "text": "kᴇ̆lin. Eˊnmen quliˊqul nɪkiˊrik, g̣aˊko têˊrg̣ɪtêr. Eˊnmen niˊuqin, “Paˊnêna",
+   "native": "kᴇ̆lin Eˊnmen quliˊqul nɪkiˊrik g̣aˊko têˊrg̣ɪtêr Eˊnmen niˊuqin Paˊnêna",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "3": {
      "read": "kᴇ̆lin.",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "kᴇ̆lin": "the scan, looked at again, prints it so, letter for letter",
+    "nɪkiˊrik": "the scan, looked at again, prints it so, letter for letter"
    }
   },
   "47": {

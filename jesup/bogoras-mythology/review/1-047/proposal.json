@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS. 45"
@@ -57,12 +58,9 @@
    "text": "houseful. Then he came out and departed far yonder. He went home."
   },
   "17": {
-   "text": "Eˊun ñiˊräq ɪnpɪñeˊwqäg̣ti, elileˊkᴇläqäg̣ti nuwaqɵtvaˊqênat. ᴇnřaˊq loˊlo 1",
-   "native": "Eˊun ñiˊräq ɪnpɪñeˊwqäg̣ti elileˊkᴇläqäg̣ti nuwaqɵtvaˊqênat ᴇnřaˊq loˊlo",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323 | ᴇ = U+1D07 | ɵ = U+0275 | ê = e+U+0302 | ř = r+U+030C",
-   "doubt": {
-    "elileˊkᴇläqäg̣ti": "a bowl over the ᴇ"
-   },
+   "text": "Eˊun ñiˊräq ɪnpɪñeˊwqäg̣ti, elileˊkᴇ̆läqäg̣ti nuwaqɵtvaˊqênat. ᴇnřaˊq loˊlo 1",
+   "native": "Eˊun ñiˊräq ɪnpɪñeˊwqäg̣ti elileˊkᴇ̆läqäg̣ti nuwaqɵtvaˊqênat ᴇnřaˊq loˊlo",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323 | ᴇ = U+1D07 | ɵ = U+0275 | ê = e+U+0302 | ř = r+U+030C | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "46": {
      "read": "elileˊkᴇ̆läqäg̣ti",
@@ -76,7 +74,10 @@
   "19": {
    "text": "yɪtoˊnên quˊtɪna ɪnpɪñeˊw˙qäyɪk yakaˊg̣g̣êt nineniˊluqin. Eˊnmen ɪnpɪñeˊwqäi.",
    "native": "yɪtoˊnên quˊtɪna ɪnpɪñeˊw˙qäyɪk yakaˊg̣g̣êt nineniˊluqin Eˊnmen ɪnpɪñeˊwqäi",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308 | g̣ = g+U+0323"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "quˊtɪna": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "20": {
    "text": "he drew out to one of to the old woman noseward he swung it. Then old woman small."
@@ -106,7 +107,10 @@
   "27": {
    "text": "Qol ɪnpɪñeˊwqäi tɪmnêˊn, qɪyaˊʟ̣êpu ruweˊn˙ñinin, aiˊmak aᵋˊla-qoplaˊg̣tɪ 5",
    "native": "Qol ɪnpɪñeˊwqäi tɪmnêˊn qɪyaˊʟ̣êpu ruweˊn˙ñinin aiˊmak aᵋˊla-qoplaˊg̣tɪ",
-   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ê = e+U+0302 | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ˙ = U+02D9 | ᵋ = U+1D4B | g̣ = g+U+0323"
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ê = e+U+0302 | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ˙ = U+02D9 | ᵋ = U+1D4B | g̣ = g+U+0323",
+   "as_printed": {
+    "qɪyaˊʟ̣êpu": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "28": {
    "text": "One old woman small he killed, from the anus he flayed her, the body on an excrement-pile"
@@ -116,7 +120,8 @@
    "native": "riˊntɪnin ᴇn˙qaˊm g̣ɪˊlg̣ɪqäi yɪmnêˊn",
    "resolved": "ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | g̣ = g+U+0323 | ä = a+U+0308 | ê = e+U+0302",
    "as_printed": {
-    "riˊntɪnin": "the first i has its dot, no bars"
+    "riˊntɪnin": "the first i has its dot, no bars",
+    "yɪmnêˊn": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "12": {
@@ -178,7 +183,8 @@
    "native": "quˊnum čeˊmet liˊi iululeˊtyiᵋ lŭˊmña walqaˊʟɪñɪn G̣o viˊen˙ qraˊg̣tɪtɪk ɪnaˊn",
    "resolved": "ˊ = U+02CA | č = c+U+030C | ᵋ = U+1D4B | ŭ = u+U+0306 | ñ = n+U+0303 | ʟ = U+029F | ɪ = U+026A | G̣ = G+U+0323 | ˙ = U+02D9 | g̣ = g+U+0323",
    "as_printed": {
-    "viˊen˙": "begins with v, raised dot after n"
+    "viˊen˙": "begins with v, raised dot after n",
+    "čeˊmet": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "73": {
@@ -201,7 +207,11 @@
   "41": {
    "text": "Qäʟiˊi êtoˊ-qaiaˊqañ g̣ewkweˊʟin. “Leˊuti-tᴇˊʟ̣eᵋn ɪnaˊn nanwaˊqɵaᵋn! G̣o,",
    "native": "Qäʟiˊi êtoˊ-qaiaˊqañ g̣ewkweˊʟin Leˊuti-tᴇˊʟ̣eᵋn ɪnaˊn nanwaˊqɵaᵋn G̣o",
-   "resolved": "ä = a+U+0308 | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07 | ʟ̣ = ʟ+U+0323 | ᵋ = U+1D4B | ɪ = U+026A | ɵ = U+0275 | G̣ = G+U+0323"
+   "resolved": "ä = a+U+0308 | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07 | ʟ̣ = ʟ+U+0323 | ᵋ = U+1D4B | ɪ = U+026A | ɵ = U+0275 | G̣ = G+U+0323",
+   "as_printed": {
+    "êtoˊ-qaiaˊqañ": "the scan, looked at again, prints it so, letter for letter",
+    "g̣ewkweˊʟin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "42": {
    "text": "And so a little afterwards he departed. “Head-sufferer let them have him seated! Oh,"
@@ -209,7 +219,10 @@
   "43": {
    "text": "woˊtqan ŭm vai.” Venliˊi leuˊtɪ kɪˊplɪnên veˊmekä, tɪmnêˊn; viᵋiᵋ. O, aˊmᴇn",
    "native": "woˊtqan ŭm vai Venliˊi leuˊtɪ kɪˊplɪnên veˊmekä tɪmnêˊn viᵋiᵋ O aˊmᴇn",
-   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | ê = e+U+0302 | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07"
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | ê = e+U+0302 | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07",
+   "as_printed": {
+    "viᵋiᵋ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "44": {
    "text": "thus here.” Meanwhile on the he hit him with harpoon’s killed him; he died. Oh, but"

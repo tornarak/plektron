@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "28 BOGORAS, CHUKCHEE TEXTS."
@@ -51,7 +52,10 @@
   "15": {
    "text": "Eˊnmen qol qänuˊr ɪnpɪnaˊčhɪn g̣eñeˊwänä ñĭroˊrg̣arɪ, ñeˊekɪk ñĭroˊkau, 1",
    "native": "Eˊnmen qol qänuˊr ɪnpɪnaˊčhɪn g̣eñeˊwänä ñĭroˊrg̣arɪ ñeˊekɪk ñĭroˊkau",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ĭ = i+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ĭ = i+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323",
+   "as_printed": {
+    "ñĭroˊkau": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "16": {
    "text": "Once an- (let us say) old man with (his) wife three they, female child being the"
@@ -60,13 +64,9 @@
    "text": "other third,"
   },
   "18": {
-   "text": "ᴇn˙qaˊm yaˊnřa-ñaw ñeˊekɪk, aqlaˊulkᴇlên, amataˊkᴇlên. Erreˊč ᴇnqaˊn ñeˊekɪk,",
-   "native": "ᴇn˙qaˊm yaˊnřa-ñaw ñeˊekɪk aqlaˊulkᴇlên amataˊkᴇlên Erreˊč ᴇnqaˊn ñeˊekɪk",
-   "doubt": {
-    "aqlaˊulkᴇlên": "a bowl over the ᴇ",
-    "amataˊkᴇlên": "a bowl over the ᴇ"
-   },
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ř = r+U+030C | č = c+U+030C | ᴇ = U+1D07",
+   "text": "ᴇn˙qaˊm yaˊnřa-ñaw ñeˊekɪk, aqlaˊulkᴇ̆lên, amataˊkᴇ̆lên. Erreˊč ᴇnqaˊn ñeˊekɪk,",
+   "native": "ᴇn˙qaˊm yaˊnřa-ñaw ñeˊekɪk aqlaˊulkᴇ̆lên amataˊkᴇ̆lên Erreˊč ᴇnqaˊn ñeˊekɪk",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ř = r+U+030C | č = c+U+030C | ᴇ = U+1D07 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "44": {
      "read": "aqlaˊulkᴇ̆lên,",
@@ -131,7 +131,10 @@
   "33": {
    "text": "pŭˊg̣lɪ-lautɪˊyñɪn ᴇnqaˊn; pŭkiˊrg̣iᵋ yaˊrak, ᴇn˙qaˊm lautɪˊyñin yoročɪkouˊtɪ raˊtvu-",
    "native": "pŭˊg̣lɪ-lautɪˊyñɪn ᴇnqaˊn pŭkiˊrg̣iᵋ yaˊrak ᴇn˙qaˊm lautɪˊyñin yoročɪkouˊtɪ raˊtvu-",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "lautɪˊyñin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "34": {
    "text": "bare head big that; (she) came home, then head big into the sleeping- carried"
@@ -188,7 +191,8 @@
    "text": "ᴇnqaˊn leˊut, pŭˊg̣lɪ-lautiˊyñɪn gatan˙ñauˊñolên, “G̣m.” ᴇʟaˊ g̣aaˊloma g̣iˊwä,",
    "native": "ᴇnqaˊn leˊut pŭˊg̣lɪ-lautiˊyñɪn gatan˙ñauˊñolên G̣m ᴇʟaˊ g̣aaˊloma g̣iˊwä",
    "as_printed": {
-    "gatan˙ñauˊñolên": "no dot under the first g"
+    "gatan˙ñauˊñolên": "no dot under the first g",
+    "pŭˊg̣lɪ-lautiˊyñɪn": "the scan, looked at again, prints it so, letter for letter"
    },
    "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07",
    "second": {

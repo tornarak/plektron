@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS."
@@ -63,7 +64,13 @@
   "14": {
    "text": "Eˊnmen nɪreᵋˊuqin oraˊwêʟ̣an vêˊtɪ-m",
    "native": "Eˊnmen nɪreᵋˊuqin oraˊwêʟ̣an vêˊtɪ-m",
-   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ê = e+U+0302 | ʟ = U+029F | ʟ̣ = ʟ+U+0323"
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "nɪreᵋˊuqin": "the raised sign has the shape of a figure 3, as on 1-109; typed ᵋ, which the word wants"
+   },
+   "doubt": {
+    "nɪreᵋˊuqin": "the scan has what looks like a raised figure 3 where ᵋ is meant: a wrong sort, or a worn ᵋ"
+   }
   },
   "15": {
    "text": "reᵋˊw nênaˊnmŭqên. ᴇn˙qaˊm ŭm neˊme",
@@ -260,7 +267,10 @@
   "47": {
    "text": "řaᵋˊtwɪčɪku g̣ayoˊlaat. Eˊnmen walqaraˊ-",
    "native": "řaᵋˊtwɪčɪku g̣ayoˊlaat Eˊnmen walqaraˊ-",
-   "resolved": "ř = r+U+030C | ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323"
+   "resolved": "ř = r+U+030C | ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323",
+   "as_printed": {
+    "g̣ayoˊlaat": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "48": {
    "text": "čhɪn neluᵋˊäᵋn, peˊnin uiˊñä orawêʟ̣aˊ-",
@@ -268,14 +278,12 @@
    "resolved": "č = c+U+030C | ɪ = U+026A | ᵋ = U+1D4B | ˊ = U+02CA | ä = a+U+0308 | ñ = n+U+0303 | ê = e+U+0302 | ʟ = U+029F | ʟ̣ = ʟ+U+0323"
   },
   "49": {
-   "text": "kᴇlên. ᴇn˙keˊčiku yoˊnênat. Rɪnoˊurg̣ɪn 20",
-   "native": "kᴇlên ᴇn˙keˊčiku yoˊnênat Rɪnoˊurg̣ɪn",
-   "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ˙ = U+02D9 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | g̣ = g+U+0323",
-   "doubt": {
-    "kᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "kᴇ̆lên. ᴇn˙keˊčiku yoˊnênat. Rɪnoˊurg̣ɪn 20",
+   "native": "kᴇ̆lên ᴇn˙keˊčiku yoˊnênat Rɪnoˊurg̣ɪn",
+   "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ˙ = U+02D9 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | g̣ = g+U+0323 | ᴇ̆ = ᴇ+U+0306",
    "as_printed": {
-    "yoˊnênat": "a roof on the e, no raised ᵋ"
+    "yoˊnênat": "a roof on the e, no raised ᵋ",
+    "ᴇn˙keˊčiku": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "53": {
@@ -337,7 +345,10 @@
   "64": {
    "text": "Eˊnmen ᴇʟeˊnyuqäi g̣atêˊrg̣ata. Ča-",
    "native": "Eˊnmen ᴇʟeˊnyuqäi g̣atêˊrg̣ata Ča-",
-   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ʟ = U+029F | ä = a+U+0308 | g̣ = g+U+0323 | ê = e+U+0302 | Č = C+U+030C"
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ʟ = U+029F | ä = a+U+0308 | g̣ = g+U+0323 | ê = e+U+0302 | Č = C+U+030C",
+   "as_printed": {
+    "Čakɪˊttêqaia": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "65": {
    "text": "kɪˊttêqaia ninenileˊtqin. Eˊnmen yɪˊg̣rä;",

@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS."
@@ -76,7 +77,10 @@
   "17": {
    "text": "loᵋˊo, g̣ɪniˊn uwäᵋˊquč ᴇn˙qaˊm qon-čêˊ-",
    "native": "loᵋˊo g̣ɪniˊn uwäᵋˊquč ᴇn˙qaˊm qon-čêˊ-",
-   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308 | č = c+U+030C | ᴇ = U+1D07 | ˙ = U+02D9 | ê = e+U+0302"
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308 | č = c+U+030C | ᴇ = U+1D07 | ˙ = U+02D9 | ê = e+U+0302",
+   "as_printed": {
+    "qon-čêˊcɪrg̣a": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "18": {
    "text": "cɪrg̣a g̣antoˊlên luᵋˊäᵋn, ᴇnqaˊn reˊetyäᵋ.”",
@@ -109,7 +113,10 @@
   "23": {
    "text": "Eˊnmen wuˊlqätvik Kuˊurkɪl liˊñliñä",
    "native": "Eˊnmen wuˊlqätvik Kuˊurkɪl liˊñliñä",
-   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303"
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303",
+   "as_printed": {
+    "wuˊlqätvik": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "24": {
    "text": "naˊyoᵋn, vɪyeˊrelä, eˊnmen yɵrg̣êˊppɪñoi,",
@@ -117,12 +124,9 @@
    "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | ä = a+U+0308 | ɵ = U+0275 | g̣ = g+U+0323 | ê = e+U+0302 | ñ = n+U+0303"
   },
   "25": {
-   "text": "eˊnmen rantoˊñɪñoi, aaˊlomkᴇlên aˊrêk. 10",
-   "native": "eˊnmen rantoˊñɪñoi aaˊlomkᴇlên aˊrêk",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ê = e+U+0302",
-   "doubt": {
-    "aaˊlomkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "eˊnmen rantoˊñɪñoi, aaˊlomkᴇ̆lên aˊrêk. 10",
+   "native": "eˊnmen rantoˊñɪñoi aaˊlomkᴇ̆lên aˊrêk",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ê = e+U+0302 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "62": {
      "read": "aaˊlomkᴇ̆lên",
@@ -199,15 +203,15 @@
   "43": {
    "text": "tɪ pŭkiˊrg̣iᵋ, eiñeˊutkuiᵋ, “Miteiˊ!” Aaˊ-",
    "native": "tɪ pŭkiˊrg̣iᵋ eiñeˊutkuiᵋ Miteiˊ Aaˊ-",
-   "resolved": "ɪ = U+026A | ŭ = u+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | ñ = n+U+0303"
+   "resolved": "ɪ = U+026A | ŭ = u+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | ñ = n+U+0303",
+   "as_printed": {
+    "Miteiˊ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "44": {
-   "text": "lomkᴇlên. “Miteiˊ!” — “Wui?” —",
-   "native": "lomkᴇlên Miteiˊ Wui",
-   "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ˊ = U+02CA",
-   "doubt": {
-    "lomkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "lomkᴇ̆lên. “Miteiˊ!” — “Wui?” —",
+   "native": "lomkᴇ̆lên Miteiˊ Wui",
+   "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ˊ = U+02CA | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "13": {
      "read": "lomkᴇ̆lên.",
@@ -314,7 +318,10 @@
   "66": {
    "text": "nɪplɪˊtquqin, ñɪtoˊaᵋt kɪˊnmal; nêrg̣ɪp-",
    "native": "nɪplɪˊtquqin ñɪtoˊaᵋt kɪˊnmal nêrg̣ɪp-",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | ê = e+U+0302 | g̣ = g+U+0323"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | ê = e+U+0302 | g̣ = g+U+0323",
+   "as_printed": {
+    "nɪplɪˊtquqin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "67": {
    "text": "yêlhaˊtqên. Eˊnmen qänuˊr kɪthɪntaˊtyêᵋ,",

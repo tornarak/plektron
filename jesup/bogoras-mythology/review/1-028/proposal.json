@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "26 BOGORAS, CHUKCHEE TEXTS."
@@ -55,7 +56,12 @@
   "15": {
    "text": "ᴇʟɪˊg̣ä qlikeˊtɪk niˊnkäqin. “Reˊqäk ŭm aˊmᴇn qäliˊketyiᵋ, oraˊwêʟ̣etɪ 1",
    "native": "ᴇʟɪˊg̣ä qlikeˊtɪk niˊnkäqin Reˊqäk ŭm aˊmᴇn qäliˊketyiᵋ oraˊwêʟ̣etɪ",
-   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "niˊnkäqin": "the scan, looked at again, prints it so, letter for letter",
+    "Reˊqäk": "the scan, looked at again, prints it so, letter for letter",
+    "oraˊwêʟ̣etɪ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "16": {
    "text": "To the to be married she refuses. “To what however thou wilt be to a man",
@@ -69,16 +75,12 @@
    "text": "order"
   },
   "19": {
-   "text": "qlikeˊtɪk aaˊlomkᴇlên, eˊtɪm keˊlek qäliˊketyiᵋ?” Aaˊlomkᴇlên. Eˊnmen aˊmkɪn-",
-   "native": "qlikeˊtɪk aaˊlomkᴇlên eˊtɪm keˊlek qäliˊketyiᵋ Aaˊlomkᴇlên Eˊnmen aˊmkɪn-",
-   "doubt": {
-    "aaˊlomkᴇlên": "a bowl over the ᴇ",
-    "Aaˊlomkᴇlên": "a bowl over the ᴇ"
-   },
+   "text": "qlikeˊtɪk aaˊlomkᴇ̆lên, eˊtɪm keˊlek qäliˊketyiᵋ?” Aaˊlomkᴇ̆lên. Eˊnmen aˊmkɪn-",
+   "native": "qlikeˊtɪk aaˊlomkᴇ̆lên eˊtɪm keˊlek qäliˊketyiᵋ Aaˊlomkᴇ̆lên Eˊnmen aˊmkɪn-",
    "as_printed": {
     "keˊlek": "k at the end, no t; read off the scan"
    },
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ᴇ = U+1D07 | ᵋ = U+1D4B | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "41": {
      "read": "keˊlek",
@@ -115,7 +117,8 @@
    "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
    "as_printed": {
     "qän˙veˊr": "raised dot after n, no roof on the e",
-    "valoˊmnên": "begins with v, two arms only"
+    "valoˊmnên": "begins with v, two arms only",
+    "eˊuñoêᵋ": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "5": {
@@ -137,7 +140,11 @@
   "28": {
    "text": "ineqäliˊkeukɪ, veñeleˊtä; g̣ɪk, aˊmᴇn ŭm neˊme miˊñkɪm qäliˊketyi, gɪˊthɪ-kaˊla 5",
    "native": "ineqäliˊkeukɪ veñeleˊtä g̣ɪk aˊmᴇn ŭm neˊme miˊñkɪm qäliˊketyi gɪˊthɪ-kaˊla",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07",
+   "as_printed": {
+    "miˊñkɪm": "the scan, looked at again, prints it so, letter for letter",
+    "qäliˊketyi": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "29": {
    "text": "induce her to be she quarrels; oh, but again where she is married, to lake-keˊlᴇ",
@@ -160,7 +167,9 @@
    "native": "Eˊnmen wulqätviˊiᵋ gɪthêˊtɪ qätɪˊ Eˊnmen têpaiñaññoˊêᵋ g̣ɪˊthɪ-čoˊrmɪk",
    "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
    "as_printed": {
-    "qätɪˊ": "small capital i with head and foot bars, no dot"
+    "qätɪˊ": "small capital i with head and foot bars, no dot",
+    "gɪthêˊtɪ": "the scan, looked at again, prints it so, letter for letter",
+    "têpaiñaññoˊêᵋ": "the scan, looked at again, prints it so, letter for letter"
    },
    "second": {
     "44": {
@@ -203,7 +212,10 @@
   "40": {
    "text": "ŭm nɪraˊg̣tɪqên. 10",
    "native": "ŭm nɪraˊg̣tɪqên",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | g̣ = g+U+0323"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | g̣ = g+U+0323",
+   "as_printed": {
+    "nɪraˊg̣tɪqên": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "41": {
    "text": "she came home."

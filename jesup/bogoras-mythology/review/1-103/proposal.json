@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS."
@@ -115,7 +116,10 @@
   "23": {
    "text": "G̣ɪk, yɪtkomkaˊtɪñoi. Rɪyaˊg̣naukɪ 5",
    "native": "G̣ɪk yɪtkomkaˊtɪñoi Rɪyaˊg̣naukɪ",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | G̣ = G+U+0323 | g̣ = g+U+0323"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | G̣ = G+U+0323 | g̣ = g+U+0323",
+   "as_printed": {
+    "Rɪyaˊg̣naukɪ": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "24": {
    "text": "nɪg̣iteˊqinet eñeˊñɪlä. “G̣uq, eˊnmen",
@@ -154,7 +158,10 @@
   "28": {
    "text": "nêvan niᵋluleˊtyäᵋn. “G̣ɪk, čêq-aˊlvam- 10",
    "native": "nêvan niᵋluleˊtyäᵋn G̣ɪk čêq-aˊlvam-",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | č = c+U+030C | G̣ = G+U+0323 | ᵋ = U+1D4B"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | č = c+U+030C | G̣ = G+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "niᵋluleˊtyäᵋn": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "29": {
    "text": "vaˊlɪn, ɪnaˊnqên ŭm! Yɪtkoˊmk-uˊkwun",
@@ -385,13 +392,12 @@
    "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | č = c+U+030C"
   },
   "78": {
-   "text": "Ênatvaˊtkᴇlên Teñququˊñɪ g̣ɪnoˊn-uwêˊg-",
-   "native": "Ênatvaˊtkᴇlên Teñququˊñɪ g̣ɪnoˊn-uwêˊg-",
+   "text": "Ênatvaˊtkᴇ̆lên Teñququˊñɪ g̣ɪnoˊn-uwêˊg-",
+   "native": "Ênatvaˊtkᴇ̆lên Teñququˊñɪ g̣ɪnoˊn-uwêˊg-",
    "doubt": {
-    "Ênatvaˊtkᴇlên": "a bowl over the ᴇ",
     "g̣ɪnoˊn-uwêˊg-": "the last g has no dot under it; g̣ɪnoˊn-uwêˊg̣- is the usual form"
    },
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | Ê = E+U+0302 | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | Ê = E+U+0302 | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᴇ̆ = ᴇ+U+0306",
    "as_printed": {
     "g̣ɪnoˊn-uwêˊggŭpŭ": "no dot under either g on the scan"
    },

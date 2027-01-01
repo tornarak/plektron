@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "4 BOGORAS, CHUKCHEE TEXTS."
@@ -154,7 +155,10 @@
   "41": {
    "text": "character and becomes i. For instance: g̣eiˊlqäʟin instead of g̣e-yɪˊlqäʟin.",
    "native": "g̣eiˊlqäʟin g̣e-yɪˊlqäʟin",
-   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ʟ = U+029F | ɪ = U+026A"
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ʟ = U+029F | ɪ = U+026A",
+   "as_printed": {
+    "g̣e-yɪˊlqäʟin": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "42": {
    "text": "The terminal sound is often modified by the initial sound of the following"
@@ -174,7 +178,10 @@
   "47": {
    "text": "rected. I have written for instance correctly: uˊñer reluᵋˊñɪtkɪ, instead of uˊñel",
    "native": "uˊñer reluᵋˊñɪtkɪ uˊñel",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | ɪ = U+026A"
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | ɪ = U+026A",
+   "as_printed": {
+    "uˊñel": "the scan, looked at again, prints it so, letter for letter"
+   }
   }
  }
 }

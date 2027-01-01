@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "114"
@@ -73,12 +74,9 @@
    "resolved": "č = c+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | G̣ = G+U+0323 | ŭ = u+U+0306"
   },
   "16": {
-   "text": "ênaˊtvŭkᴇl-ê-g̣ɪt. ɪnaˊnkên ŭm, mɪtɪnä-",
-   "native": "ênaˊtvŭkᴇl-ê-g̣ɪt ɪnaˊnkên ŭm mɪtɪnä-",
-   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07 | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308",
-   "doubt": {
-    "ênaˊtvŭkᴇl-ê-g̣ɪt": "a bowl over the ᴇ"
-   },
+   "text": "ênaˊtvŭkᴇ̆l-ê-g̣ɪt. ɪnaˊnkên ŭm, mɪtɪnä-",
+   "native": "ênaˊtvŭkᴇ̆l-ê-g̣ɪt ɪnaˊnkên ŭm mɪtɪnä-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07 | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308 | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "21": {
      "read": "ênaˊtvŭkᴇ̆l-ê-g̣ɪt.",
@@ -133,7 +131,10 @@
   "26": {
    "text": "ɪrg̣aˊtɪk ŭm ᴇʟoˊn Kočaˊtkɵta nerenuuč- 10",
    "native": "ɪrg̣aˊtɪk ŭm ᴇʟoˊn Kočaˊtkɵta nerenuuč-",
-   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07 | ʟ = U+029F | č = c+U+030C | ɵ = U+0275"
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07 | ʟ = U+029F | č = c+U+030C | ɵ = U+0275",
+   "as_printed": {
+    "Kočaˊtkɵta": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "27": {
    "text": "veˊwkut. ᴇʟoˊn naraˊnmɪñ-g̣ɪt.” Peˊʟe",
@@ -226,12 +227,9 @@
    "text": "you must throw up the shore.”"
   },
   "48": {
-   "text": "ᴇnqaˊn g̣iˊulin, “Eig̣uleˊtkᴇl-i-ŭm či- 20",
-   "native": "ᴇnqaˊn g̣iˊulin Eig̣uleˊtkᴇl-i-ŭm či-",
-   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | g̣ = g+U+0323 | ŭ = u+U+0306 | č = c+U+030C",
-   "doubt": {
-    "Eig̣uleˊtkᴇl-i-ŭm": "a bowl over the ᴇ"
-   },
+   "text": "ᴇnqaˊn g̣iˊulin, “Eig̣uleˊtkᴇ̆l-i-ŭm či- 20",
+   "native": "ᴇnqaˊn g̣iˊulin Eig̣uleˊtkᴇ̆l-i-ŭm či-",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | g̣ = g+U+0323 | ŭ = u+U+0306 | č = c+U+030C | ᴇ̆ = ᴇ+U+0306",
    "second": {
     "62": {
      "read": "“Eig̣uleˊtkᴇ̆l-i-ŭm",
@@ -308,12 +306,9 @@
    "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | G̣ = G+U+0323 | g̣ = g+U+0323"
   },
   "67": {
-   "text": "em-nuˊñɪčɪn! Inenpelquˊutkalin ŭm wot,",
-   "native": "em-nuˊñɪčɪn Inenpelquˊutkalin ŭm wot",
-   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C | ŭ = u+U+0306",
-   "doubt": {
-    "Inenpelquˊutkalin": "a bowl over the a"
-   },
+   "text": "em-nuˊñɪčɪn! Inenpelquˊutkălin ŭm wot,",
+   "native": "em-nuˊñɪčɪn Inenpelquˊutkălin ŭm wot",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C | ŭ = u+U+0306 | ă = a+U+0306",
    "second": {
     "56": {
      "read": "Inenpelquˊutkălin",
@@ -339,7 +334,10 @@
   "71": {
    "text": "ŭm miˊñkri mnɪˊntɪ-g̣ɪr. G̣ɪnaˊn-čêˊmñol-",
    "native": "ŭm miˊñkri mnɪˊntɪ-g̣ɪr G̣ɪnaˊn-čêˊmñol-",
-   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | G̣ = G+U+0323 | č = c+U+030C | ê = e+U+0302"
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | G̣ = G+U+0323 | č = c+U+030C | ê = e+U+0302",
+   "as_printed": {
+    "mnɪˊntɪ-g̣ɪr": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "72": {
    "text": "ê-g̣ɪr. ᴇn˙ñataˊl ŭm naˊnmɪrkɪn-ê-g̣ɪt.",
@@ -354,7 +352,10 @@
   "74": {
    "text": "— “Qailoˊq-ŭm čit kĭmeˊk meˊčᴇn˙ku-",
    "native": "Qailoˊq-ŭm čit kĭmeˊk meˊčᴇn˙ku-",
-   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | č = c+U+030C | ĭ = i+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9"
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | č = c+U+030C | ĭ = i+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9",
+   "as_printed": {
+    "Qailoˊq-ŭm": "the scan, looked at again, prints it so, letter for letter"
+   }
   },
   "75": {
    "text": "waˊl-ê-ŭm.”",
