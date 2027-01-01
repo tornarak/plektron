@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS."
@@ -80,7 +81,10 @@
   "17": {
    "text": "mɪnreˊs˙qiumɪk.”",
    "native": "mɪnreˊs˙qiumɪk",
-   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9"
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9",
+   "as_printed": {
+    "mɪnreˊs˙qiumɪk": "a dotted i after the q, clear on the scan"
+   }
   },
   "18": {
    "text": "“But we have neighbors who indeed"
@@ -315,7 +319,8 @@
    "native": "ɪnpɪñawqaˊg̣čɪñɪn kĭmeˊk ênaˊnmŭêᵋ",
    "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | č = c+U+030C | ĭ = i+U+0306 | ê = e+U+0302 | ŭ = u+U+0306 | ᵋ = U+1D4B",
    "as_printed": {
-    "kĭmeˊk": "a bowl over the i and a stress after the e"
+    "kĭmeˊk": "a bowl over the i and a stress after the e",
+    "ênaˊnmŭêᵋ": "no q before the ê; the word begins with it on the scan"
    },
    "second": {
     "57": {
