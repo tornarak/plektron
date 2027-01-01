@@ -15,7 +15,7 @@ from lxml import etree
 
 from .. import addresses, langs
 from ..ns import TEI_NS, XML_ID, XML_LANG
-from ..tei_text import is_translation
+from ..tei_text import is_translation, unmarked_phrases
 from .xhtml import Known, Part, Unknown, name_of, plain
 
 _T = f"{{{TEI_NS}}}"
@@ -86,6 +86,8 @@ def mentions(doc) -> dict[str, list[str]]:
     the book naming anything."""
     out: dict[str, set[str]] = {}
     leaf = ""
+    phrases = {form: e.get(XML_ID) for e in doc.iter(f"{_T}entry")
+               if " " in (form := " ".join(plain(e.find(f".//{_T}orth")).split()))}
 
     def walk(el, on: str = "") -> None:
         nonlocal leaf
@@ -102,6 +104,7 @@ def mentions(doc) -> dict[str, list[str]]:
         said = [el.get("ref", "").replace(":", ".", 1)]
         if name in ("foreign", "name", "term", "phr", "item"):
             said.append((el.get("corresp") or "")[1:])
+        said += [phrases.get(run, "") for run, _ in unmarked_phrases(el)]
         for ident in filter(None, said):
             out.setdefault(ident, set()).add(on or leaf)
         for k in el:
@@ -236,12 +239,17 @@ def _filed(entries: dict[str, etree._Element]) -> dict[str, list[tuple[str, str]
     for i in sorted(entries, key=lambda i: _named(entries[i][0]), reverse=True):  # small first
         cases.setdefault(_named(entries[i][0]).casefold(), []).append(i)
 
+    def of(i: str) -> str:
+        """The word its entry says it is of, or itself."""
+        return next((to for xr in entries[i].iterfind(_T + "xr")
+                     if xr.get("type") in ("form-of", "spelling-of")
+                     and (to := xr[0].get("target")[1:]) in entries), i)
+
     def up(i: str) -> tuple[str, str]:
-        for xr in entries[i].iterfind(_T + "xr"):
-            to = xr[0].get("target")[1:]
-            if xr.get("type") in ("form-of", "spelling-of") and to in entries and to != i:
-                return to, _gram(entries[i])
-        twins = cases[_named(entries[i][0]).casefold()]
+        if (to := of(i)) != i:
+            return to, _gram(entries[i])
+        # Never under a spelling of itself, or each would be under the other.
+        twins = [t for t in cases[_named(entries[i][0]).casefold()] if t == i or of(t) != i]
         same = [t for t in twins if says[t] and says[t] == says[i]] if says[i] else \
             [t for t in twins if says[t]] or twins
         return same[0], ""

@@ -293,6 +293,15 @@ def test_two_that_differ_in_a_capital_are_one_word_unless_they_mean_two_things()
     assert _filed(part) == {"ho": ["Ho"], "Ke": ["ke"], "Mra": [], "mra": []}
 
 
+def test_a_small_lettered_spelling_of_a_word_that_says_nothing_is_under_it_alone():
+    """`Aiˊwan`, which no row explains, and `aiˊwan`, said to be a spelling of it."""
+    of = '<xr type="spelling-of" resp="#llm"><ref target="#word-ho-1">Ho</ref></xr>'
+    for entries in ((_entry("ho-1", "Ho"), _entry("ho-2", "ho", of)),
+                    (_entry("ho-2", "ho", of), _entry("ho-1", "Ho"))):
+        part, = _lexicon(*entries)
+        assert _filed(part) == {"Ho": ["ho"]}
+
+
 def test_a_gloss_is_quoted_without_the_stop_its_line_had():
     part, = _lexicon(_entry("a-1", "aa", '<sense><gloss>“ship;” or “boat.”</gloss></sense>'))
     assert part.el.find(f".//{T}gloss").text == "“ship” or “boat”"

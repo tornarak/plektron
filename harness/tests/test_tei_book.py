@@ -606,6 +606,40 @@ def test_a_phrase_has_an_entry_and_the_entries_of_its_words_point_at_it(native):
             (f"#{word_id(_nfd(phrase))}", _nfd(phrase))]
 
 
+@pytest.mark.parametrize("body", [
+    "<figure><figDesc>Fig. 1. {} {} (“master chief”).</figDesc></figure>",
+    "<figure><figDesc>Fig. 1.<list><item>{} {} (“master chief”)</item></list></figDesc></figure>",
+    '<lg type="interlinear"><l><seg>“{}</seg> <seg>{}</seg>;”</l><l>master chief</l></lg>'])
+def test_a_phrase_of_a_caption_or_an_interlinear_has_its_entry_and_its_page(native, body):
+    """No `<phr>` is round it: TEI takes none in a caption, and a gloss parts its words."""
+    from harness.epub.back import mentions
+    from harness.targets import word_id
+    phrase = f"{OWNER} {CHIEF}"
+    ruled(native, "dictionary", f"{phrase} | | “master chief” |")
+    _page(native, body.format(_ckt(OWNER), _ckt(CHIEF)) + "<p>So.</p>")
+    to = word_id(_nfd(phrase))
+    assert _said(_entry(native, phrase).find("t:sense/t:gloss", NS)) == "“master chief”"
+    for word in (OWNER, CHIEF):
+        assert _refs(_entry(native, word), "in-phrase") == [(f"#{to}", _nfd(phrase))]
+    assert mentions(tei_book.build(native).doc)[to] == ["1-021"]
+
+
+def test_words_a_caption_parts_are_no_phrase(native):
+    phrase = f"{OWNER} {CHIEF}"
+    ruled(native, "dictionary", f"{phrase} | | “master chief” |")
+    _page(native, f"<figure><figDesc>{_ckt(OWNER)} or {_ckt(CHIEF)}</figDesc></figure><p>So.</p>")
+    assert _entry(native, phrase) is None
+
+
+def test_another_spelling_of_a_phrase_has_an_entry_pointing_at_the_phrase(native):
+    from harness.targets import word_id
+    phrase, other = f"{OWNER} {CHIEF}", f"{OWNERS} {CHIEF}"
+    ruled(native, "dictionary", f"{phrase} | | “master chief” |", f"{other} | {phrase} | |")
+    _page(native, f'<p><phr resp="#llm">{_ckt(OWNERS)} {_ckt(CHIEF)}</phr></p>')
+    assert _refs(_entry(native, other), "spelling-of")[0][0] == f"#{word_id(_nfd(phrase))}"
+    assert _entry(native, phrase) is not None
+
+
 def test_a_form_ruled_not_native_has_no_entry(native):
     """German out of a span, and a handle the language table rules no foreign word."""
     ruled(native, "language", f"{OWNER} | none")

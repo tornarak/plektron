@@ -59,7 +59,7 @@ from .ns import TEI_NS
 from .refs import norm_ref
 from .seam import NOT_FLOW, UNITS
 from .state import MILESTONE_UNITS, load_toc
-from .tei_text import TRANSLATION, is_translation, reads
+from .tei_text import TRANSLATION, is_translation, reads, unmarked_phrases
 from .validate import CORPUS_HEADER
 
 _T = f"{{{TEI_NS}}}"
@@ -1066,7 +1066,7 @@ def _attested(root: Path) -> frozenset[str]:
 def _words(text, root: Path, rows: dict) -> dict[str, _Set]:
     """Every native form the text sets, keyed as its card is (`tei_html._tier1`), and each
     span pointed at the entry it will have. A phrase is one where the dictionary explains
-    it. The form of a misprint has none; its correction's has."""
+    it, or says which it is a spelling of, marked or not (`unmarked_phrases`). The form of a misprint has none; its correction's has."""
     from .langs import is_tier1
     from .layout import native_langs
     from .marks import stemmer
@@ -1074,17 +1074,29 @@ def _words(text, root: Path, rows: dict) -> dict[str, _Set]:
     out: dict[str, _Set] = {}
     handles: frozenset[str] | None = None
     leaf = ""
-    for el in text.iter(_T + "pb", *(_T + t for t in ("foreign", "term", "name", "phr"))):
+
+    def explained(form: str) -> bool:
+        row = rows.get(form)
+        return row is not None and bool(row.gloss or row.description or row.word)
+
+    stood: list[tuple[str, list]] = []
+    for el in text.iter(_T + "pb", *(_T + t for t in (
+            "foreign", "term", "name", "phr", "figDesc", "lg"))):
         if _name(el) == "pb":
             leaf = el.get(_ID) or ""
+            continue
+        if _name(el) in ("figDesc", "lg"):
+            for form, words in unmarked_phrases(el):
+                if explained(form := _nfd(form)):
+                    out.setdefault(form, _Set()).leaves.add(leaf)
+                    stood.append((form, words))
             continue
         if next(el.iterancestors(_T + "sic"), None) is not None or any(
                 map(is_translation, el.iterancestors())):
             continue                    # the book sets no word in its translation
         form, lang = _reads(el), el.get(_LANG)
         if _name(el) == "phr":
-            row = rows.get(form)
-            if row is None or not (row.gloss or row.description):
+            if not explained(form):
                 continue
         elif lang is not None:
             if not is_tier1(lang, native):
@@ -1107,6 +1119,10 @@ def _words(text, root: Path, rows: dict) -> dict[str, _Set]:
             got.langs[lang] = min(rank, got.langs.get(lang, rank), key=_RANKS.index)
         if _name(el) != "phr" and (up := next(el.iterancestors(_T + "phr"), None)) is not None:
             got.phrases.add(_reads(up))
+    for phrase, words in stood:
+        for form in (stem_of(_reads(w)) for w in words):
+            if form in out:
+                out[form].phrases.add(phrase)
     return out
 
 

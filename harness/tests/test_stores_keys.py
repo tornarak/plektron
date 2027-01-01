@@ -461,6 +461,16 @@ def test_phrases_are_keyed_on_the_pages_and_the_dictionary(tmp_path):
     assert stores.phrases(tmp_path) == {"a b": ["1-021", "1-022"]}
 
 
+def test_a_phrase_of_a_caption_has_a_card(tmp_path):
+    from harness.tests.test_generate import ruled
+
+    f = '<foreign xml:lang="ckt">{}</foreign>'.format
+    ruled(tmp_path, "dictionary", "a b | | one |")
+    tei(tmp_path, "1-021", f"<figure><figDesc>{f('a')} {f('b')} {f('c')}</figDesc></figure>")
+    tei(tmp_path, "1-022", f"<figure><figDesc>{f('a')}, {f('b')}</figDesc></figure>")
+    assert stores.phrases(tmp_path) == {"a b": ["1-021"]}
+
+
 # ------------------------------------------------------------------ the renderer
 
 

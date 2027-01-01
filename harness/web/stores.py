@@ -938,12 +938,13 @@ def occurrences(root: Path) -> dict:
 def _attestations(root: str, _key: bytes) -> tuple[dict, frozenset[str], dict[str, list[str]]]:
     """`{form: [(ref, lang), …]}` over every page in `tei/`, in one sweep: a sweep per
     form would make an index quadratic. With it, the forms that are only ever a misprint
-    the page corrects, and `{phrase: [ref, …]}` for what a page sets as a `<phr>`."""
+    the page corrects, and `{phrase: [ref, …]}` for what a page sets as a `<phr>`
+    and every run of words where it can set none (`unmarked_phrases`)."""
     from lxml import etree
 
     from ..langs import is_tier1
     from ..layout import native_langs
-    from ..tei_text import reads
+    from ..tei_text import reads, unmarked_phrases
     from ..validate import XML_LANG
     native = native_langs(Path(root))
 
@@ -962,6 +963,8 @@ def _attestations(root: str, _key: bytes) -> tuple[dict, frozenset[str], dict[st
             if (etree.QName(el).localname == "phr"
                     and next(el.iterancestors("{*}sic"), None) is None):
                 phrased.setdefault(lookup.norm_form(reads(el)), {})[ref] = None
+            for run, _words in unmarked_phrases(el):
+                phrased.setdefault(lookup.norm_form(run), {})[ref] = None
             lang = el.get(XML_LANG)
             if not is_tier1(lang, native):
                 continue
@@ -985,8 +988,8 @@ def misprints(root: Path) -> frozenset[str]:
 
 
 def phrases(root: Path) -> dict[str, list[str]]:
-    """`{phrase: [ref, …]}`: the phrases with a card, each a page sets as a `<phr>` and the
-    dictionary has a row for. Apart from `attestations`, whose forms are the book's words."""
+    """`{phrase: [ref, …]}`: the phrases with a card, each a page sets, as a `<phr>` or
+    where it can set none, and the dictionary has a row for. Apart from `attestations`, whose forms are the book's words."""
     rows = dictionary(root)
     return {f: on for f, on in _attestations(str(root), stamp(_tei_files(root)))[2].items()
             if f in rows}

@@ -2217,7 +2217,9 @@ page says of it. **A gloss of several words together is always the whole phrase'
 for its place in it or never stand alone, and so no piece of the translation is a gloss
 of one word, however plainly the two line up. No token is a phrase, so the row rules no word's language;
 `generate` sets `<phr resp>` round the words wherever a block prints them in that
-order, across a line too but never in a caption (TEI takes no `<phr>` in a `<figDesc>`), with each word's own `<foreign>` inside, and the rank
+order, across a line too but never in a caption (TEI takes no `<phr>` in a `<figDesc>`) nor in an interlinear
+gloss, which sets each word apart (there the phrase is found by its words standing together,
+`tei_text.unmarked_phrases`, and has its entry, its card and its pages all the same), with each word's own `<foreign>` inside, and the rank
 re-derives from the row as an erratum's does. `<phr>` carries no `xml:lang`: the
 words carry theirs. A word the book uses only inside a phrase says so, "a word of {the phrase}", and nothing
 else; a reader is shown that as "in" and a link to the phrase, whose own entry has what it means
@@ -2322,7 +2324,7 @@ in the population near 0.03%, which is the bar because the lookup is by hash
 alone. If one ever appears, the index refuses to load
 (`stores.lexicon_addresses`) and the build refuses the page: one card never opens
 for another's address. The population is every form the book's text attests and no ruling says is
-not native, every form a page in `tei/` sets, every phrase a page sets as a `<phr>` and
+not native, every form a page in `tei/` sets, every phrase a page sets, as a `<phr>` or where it can set none, and
 `rulings/dictionary` has a row for (`stores.phrases`), and every form whose `rulings/dictionary` row has a
 `remark`, so every form the
 reading view links has a card.
