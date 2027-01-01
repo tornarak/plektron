@@ -1,0 +1,291 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 19"
+  },
+  "1": {
+   "text": "questioned, “What do you want?” — “By my father I have been sent. I"
+  },
+  "2": {
+   "text": "was told, ‘Go and look for Children’s-Death.’” — “Oh, oh, and for what"
+  },
+  "3": {
+   "text": "purpose?” — “Only to show him to the people.” — “Well, surely, he is in"
+  },
+  "4": {
+   "text": "my neighbor’s house.” He went there. There was an old man who dwelled"
+  },
+  "5": {
+   "text": "in those regions, a mere mouth, smeared all around with dried blood."
+  },
+  "6": {
+   "text": "The shaman entered. “Oh, at last I see you.” The other one questioned him."
+  },
+  "7": {
+   "text": "(He replied,) “By my father you are bidden to come.” — “And for what"
+  },
+  "8": {
+   "text": "purpose?” — “He said thus, ‘I want to see the old woman¹ yonder.’” She"
+  },
+  "9": {
+   "text": "refused to go. “For what purpose?” — “They only want to see you. My"
+  },
+  "10": {
+   "text": "father said, ‘Go and look for Children’s-Death.’” — “Oh, but I refuse.” —"
+  },
+  "11": {
+   "text": "“Please come! It seems they will not believe me.”"
+  },
+  "12": {
+   "text": "Then she consented. She said to him, “Sit down on my body.” Then"
+  },
+  "13": {
+   "text": "she flew up with him. A great noise spread around. It was very loud. And"
+  },
+  "14": {
+   "text": "the whole world clattered and resounded. His father said, “Oh, what is the"
+  },
+  "15": {
+   "text": "matter again? The world is full of noise. It appears that really he has"
+  },
+  "16": {
+   "text": "ineññiˊunin; iniˊwkwiᵋ, ‘Kuwiˊčɪn qälqäiˊrg̣i!’” — “G̣o, lŭˊmña rɪraqaˊunvɵ?” — 1",
+   "native": "ineññiˊunin iniˊwkwiᵋ Kuwiˊčɪn qälqäiˊrg̣i G̣o lŭˊmña rɪraqaˊunvɵ",
+   "as_printed": {
+    "qälqäiˊrg̣i": "a dotted i at the end, looked at twice"
+   },
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ᵋ = U+1D4B",
+   "second": {
+    "49": {
+     "read": "qälqäiˊrg̣i!’”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "I was sent; I was told, ‘Children’s- thou look for!’” — “Oh, and again what for?” —"
+  },
+  "18": {
+   "text": "Death"
+  },
+  "19": {
+   "text": "“Atauˊ, lɵᵋˊnvɵ.” — “E, g̣uˊnä, ɪnaaˊlɪk vaˊrkɪn.” Eˊnmen qäˊti. Luˊur ᴇnqaˊn",
+   "native": "Atauˊ lɵᵋˊnvɵ E g̣uˊnä ɪnaaˊlɪk vaˊrkɪn Eˊnmen qäˊti Luˊur ᴇnqaˊn",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "ɪnaaˊlɪk": "ends in k, looked at enlarged",
+    "qäˊti": "stress after ä, none after i"
+   },
+   "second": {
+    "46": {
+     "read": "ɪnaaˊlɪk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "qäˊti.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "“Only for looking — “Eh, indeed, in the neigh- he is.” Then he went. And that"
+  },
+  "21": {
+   "text": "on.” bor’s (house)"
+  },
+  "22": {
+   "text": "ɪnpɪnaˊčhɪn, yɪkɪˊrg̣ɪn ᴇn˙keteˊg̣nɪ vaˊlɪn. Muˊʟä gakañoiˊpŭlên. G̣uq, res˙qiˊwkiᵋ.",
+   "native": "ɪnpɪnaˊčhɪn yɪkɪˊrg̣ɪn ᴇn˙keteˊg̣nɪ vaˊlɪn Muˊʟä gakañoiˊpŭlên G̣uq res˙qiˊwkiᵋ",
+   "doubt": {
+    "res˙qiˊwkiᵋ": "printed wki with no second w; res˙qiˊwkwiᵋ may be meant"
+   },
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "res˙qiˊwkiᵋ": "wki with no second w on the scan"
+   },
+   "note": "a thin stray stroke under the final ᵋ of res˙qiˊwkiᵋ, not keyed",
+   "class": "artifact",
+   "second": {
+    "92": {
+     "read": "res˙qiˊwkiᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "old man, mouth, on that limit being. With blood he is hoary. Oh, he entered."
+  },
+  "24": {
+   "text": "“G̣ɪk, g̣ɪnɪˊk eiˊuk ekäluˊk.” Neˊme pɪnlɵˊnên, “G̣ŭˊmɪk-ᴇʟɪˊg̣ä yetɪˊyvut",
+   "native": "G̣ɪk g̣ɪnɪˊk eiˊuk ekäluˊk Neˊme pɪnlɵˊnên G̣ŭˊmɪk-ᴇʟɪˊg̣ä yetɪˊyvut",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07",
+   "as_printed": {
+    "pɪnlɵˊnên": "the o is barred"
+   },
+   "second": {
+    "56": {
+     "read": "pɪnlɵˊnên,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "“Oh, for thee now at last.” Again he asked him, “By my father to come"
+  },
+  "26": {
+   "text": "neˊntɪ-g̣ɪt.” — “Iaˊm?” — “Iˊwkwiᵋ ᴇn˙ñot, ‘ᴇn˙keˊkin ɪnpɪñeˊw¹ mɪluᵋˊäᵋn.’” 5",
+   "native": "neˊntɪ-g̣ɪt Iaˊm Iˊwkwiᵋ ᴇn˙ñot ᴇn˙keˊkin ɪnpɪñeˊw mɪluᵋˊäᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "ᴇn˙ñot": "raised dot after n, no stress",
+    "mɪluᵋˊäᵋn": "begins with m"
+   },
+   "second": {
+    "48": {
+     "read": "ᴇn˙ñot,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "87": {
+     "read": "mɪluᵋˊäᵋn.’”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "thou art bidden.” — “Why?” — “He said thus, ‘Yonder old woman I want to see.’”"
+  },
+  "28": {
+   "text": "Eˊnmen nɪˊnqatqên. “Rɪraqaˊunvɵ?” — “Atauˊ nereluᵋˊñɪrkɪn-i-g̣ɪt. G̣iˊulin",
+   "native": "Eˊnmen nɪˊnqatqên Rɪraqaˊunvɵ Atauˊ nereluᵋˊñɪrkɪn-i-g̣ɪt G̣iˊulin",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "29": {
+   "text": "Then she refused (to go). “What for?” — “Only they want to see thee. He said"
+  },
+  "30": {
+   "text": "ᴇn˙ñoˊt, ‘Kuwiˊčɪn qälqäiˊrg̣ɪn.’” — “G̣uq, aˊmᴇn ŭm tɪnqäeˊrkɪn.” — “G̣uˊnä",
+   "native": "ᴇn˙ñoˊt Kuwiˊčɪn qälqäiˊrg̣ɪn G̣uq aˊmᴇn ŭm tɪnqäeˊrkɪn G̣uˊnä",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07",
+   "as_printed": {
+    "ᴇn˙ñoˊt": "raised dot after n, stress after o"
+   },
+   "second": {
+    "5": {
+     "read": "ᴇn˙ñoˊt,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "thus, ‘Children’s- thou look for her.’” — “Oh, but l refuse.” — “Indeed",
+   "misprint": {
+    "but l refuse": "but I refuse"
+   }
+  },
+  "32": {
+   "text": "Death"
+  },
+  "33": {
+   "text": "qaiˊvᴇ; qaˊiñun metiˊu rineˊlhɪiᵋ.”",
+   "native": "qaiˊvᴇ qaˊiñun metiˊu rineˊlhɪiᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "qaˊiñun": "plain a, no diaeresis"
+   },
+   "second": {
+    "32": {
+     "read": "qaˊiñun",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "yes; it seems not I shall be by"
+  },
+  "35": {
+   "text": "believed them.”"
+  },
+  "36": {
+   "text": "Eˊnmen vaˊlomg̣aᵋ. Iˊunin, “Uwêkêˊtkɪnɪk qäneˊlhiᵋ.” Reriñeuˊnin. Eˊnmen",
+   "native": "Eˊnmen vaˊlomg̣aᵋ Iˊunin Uwêkêˊtkɪnɪk qäneˊlhiᵋ Reriñeuˊnin Eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "37": {
+   "text": "Then she obeyed. She said “On my body’s top thou take a She made him fly Then"
+  },
+  "38": {
+   "text": "to him, place.” up.",
+   "as_printed": {
+    "up.": "a full stop"
+   },
+   "second": {
+    "92": {
+     "read": "up.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "aˊni g̣equˊlileʟin yaˊmawan. Eˊnmen ɪmɪloˊ ñaˊrg̣ɪnên am-ɪnkɪntaˊwa am-orwêlaˊa. 10",
+   "native": "aˊni g̣equˊlileʟin yaˊmawan Eˊnmen ɪmɪloˊ ñaˊrg̣ɪnên am-ɪnkɪntaˊwa am-orwêlaˊa",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323",
+   "as_printed": {
+    "aˊni": "the last letter is a dotted i"
+   },
+   "second": {
+    "2": {
+     "read": "aˊni",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "great noise spread very loud. And all the world clattering and resounding."
+  },
+  "41": {
+   "text": "Eˊnmen ᴇʟɪˊg̣ɪčhɪn, “G̣o, reᵋˊiᵋ lŭˊmña ñaˊrg̣ɪnên qočêtkɪnaˊtyêᵋ. Iᵋˊtɪg̣ lŭˊmña",
+   "native": "Eˊnmen ᴇʟɪˊg̣ɪčhɪn G̣o reᵋˊiᵋ lŭˊmña ñaˊrg̣ɪnên qočêtkɪnaˊtyêᵋ Iᵋˊtɪg̣ lŭˊmña",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "42": {
+   "text": "Then father the, “Oh, what is again the world is full of noise. It ap- again"
+  },
+  "43": {
+   "text": "the matter pears"
+  },
+  "44": {
+   "text": "qailhɪnaˊn˙g̣êt eñeˊñetvɪiᵋ.” Eˊnmen nuteˊs˙qäk pŭkêˊrɪñok rɪčɪpeuˊnin, rɪpɪntɪ-",
+   "native": "qailhɪnaˊn˙g̣êt eñeˊñetvɪiᵋ Eˊnmen nuteˊs˙qäk pŭkêˊrɪñok rɪčɪpeuˊnin rɪpɪntɪ-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "nuteˊs˙qäk": "ä and final k",
+    "pŭkêˊrɪñok": "a bowl over the u"
+   },
+   "second": {
+    "52": {
+     "read": "nuteˊs˙qäk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "66": {
+     "read": "pŭkêˊrɪñok",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "really he acquired new Then to the ground in the coming he made it dive he made"
+  },
+  "46": {
+   "text": "shamanistic power.” under,"
+  },
+  "47": {
+   "text": "¹ At first Children’s-Death is called a man, now a woman."
+  },
+  "48": {
+   "text": "3—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "34 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "bone splinters stuck in their throats and pierced them. Thus she killed them,"
+  },
+  "2": {
+   "text": "and they died. Finished. I have killed the wind.¹"
+  },
+  "3": {
+   "text": "welti piˊlhɪk ulveˊtyäᵋt, eiuˊpg̣äᵋt ŭm piˊlg̣ɪk. Räᵋˊnut ŭm, tɪˊmnênat, viᵋˊäᵋt. 1",
+   "native": "welti piˊlhɪk ulveˊtyäᵋt eiuˊpg̣äᵋt ŭm piˊlg̣ɪk Räᵋˊnut ŭm tɪˊmnênat viᵋˊäᵋt",
+   "resolved": "ˊ = U+02CA, ɪ = U+026A, ä = a+U+0308, ᵋ = U+1D4B, g̣ = g+U+0323, ŭ = u+U+0306, ê = e+U+0302"
+  },
+  "4": {
+   "text": "bone in the stuck, pierced throat. What then, she killed them, they"
+  },
+  "5": {
+   "text": "splinters throat died."
+  },
+  "6": {
+   "text": "Pläg̣iˊ, yoˊočhɪn tɪˊnmug̣aᵋn.",
+   "native": "Pläg̣iˊ yoˊočhɪn tɪˊnmug̣aᵋn",
+   "resolved": "ä = a+U+0308, g̣ = g+U+0323, ˊ = U+02CA, č = c+U+030C, ɪ = U+026A, ᵋ = U+1D4B"
+  },
+  "7": {
+   "text": "Finished, wind the I killed it."
+  },
+  "8": {
+   "text": "Told by Rɪkeˊwg̣i, a Maritime Chukchee man, at Mariinsky Post, in October, 1900.",
+   "native": "Rɪkeˊwg̣i",
+   "resolved": "ɪ = U+026A, ˊ = U+02CA, g̣ = g+U+0323"
+  },
+  "9": {
+   "text": "4. (The Youth who received Supernatural Powers from the Keˊlet.)",
+   "native": "Keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "Once upon a time there was another man who lived in a single house."
+  },
+  "11": {
+   "text": "There were only three of them. The son was suffering, so the parents (even)"
+  },
+  "12": {
+   "text": "could not sleep. A strong gale was blowing. Notwithstanding (the noise),"
+  },
+  "13": {
+   "text": "they heard the clattering of sledge-runners. The man’s wife looked out into"
+  },
+  "14": {
+   "text": "the darkness and saw the visitors. They were Reˊkkeñ. She said, “Oh, they",
+   "native": "Reˊkkeñ",
+   "resolved": "ˊ = U+02CA, ñ = n+U+0303"
+  },
+  "15": {
+   "text": "are coming down upon us!” Their reindeer were breathing fire. They came"
+  },
+  "16": {
+   "text": "and entered the house. The suffering one immediately even ceased to moan."
+  },
+  "17": {
+   "text": "“Oh, we come for provisions. Oh, dear! with what are you going to treat"
+  },
+  "18": {
+   "text": "us?” — “Oh, with thong-seal meat.” — “We are not used to it. Oh, with",
+   "note": "a short speck or broken piece stands just left of the second dash, at dash height",
+   "class": "artifact"
+  },
+  "19": {
+   "text": "Eˊnmen qol qlaˊul qon-raˊlɪn, erreˊč ñĭroˊrg̣arɪ. Eˊkɪk nɪtᴇˊlqin, eyɪˊlqakᴇlinet",
+   "native": "Eˊnmen qol qlaˊul qon-raˊlɪn erreˊč ñĭroˊrg̣arɪ Eˊkɪk nɪtᴇˊlqin eyɪˊlqakᴇlinet",
+   "resolved": "ˊ = U+02CA, ɪ = U+026A, č = c+U+030C, ñ = n+U+0303, ĭ = i+U+0306, g̣ = g+U+0323, ᴇ = U+1D07",
+   "doubt": {
+    "eyɪˊlqakᴇlinet": "a bowl over the ᴇ"
+   },
+   "second": {
+    "91": {
+     "read": "eyɪˊlqakᴇ̆linet",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "Once an- man with a single only three of them. Son is suffering, not sleeping"
+  },
+  "21": {
+   "text": "other house,"
+  },
+  "22": {
+   "text": "rɪpeˊt ᴇʟɪˊg̣it. Naqaˊm yoˊyo. Qän˙veˊr pag̣tuuˊrg̣ɪrg̣ɪčhɪn naaˊlomg̣aᵋn. Ñeˊ-",
+   "native": "rɪpeˊt ᴇʟɪˊg̣it Naqaˊm yoˊyo Qän˙veˊr pag̣tuuˊrg̣ɪrg̣ɪčhɪn naaˊlomg̣aᵋn Ñeˊ-",
+   "resolved": "ɪ = U+026A, ˊ = U+02CA, ᴇ = U+1D07, ʟ = U+029F, g̣ = g+U+0323, ä = a+U+0308, ˙ = U+02D9, č = c+U+030C, ᵋ = U+1D4B, Ñ = N+U+0303",
+   "as_printed": {
+    "yoˊyo": "y, o, stress, y, o: the last letter is a round o, not an a",
+    "Qän˙veˊr": "Q, ä, n, raised dot, v, plain e with no roof, stress, r"
+   },
+   "second": {
+    "34": {
+     "read": "yoˊyo.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "46": {
+     "read": "Qän˙veˊr",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "even fathers. However, wind. Then runner-clatter the they heard it. By"
+  },
+  "24": {
+   "text": "wänä g̣iteˊninet wus˙qŭˊmčɪku, qäʟiˊi Reˊkkeñɪt.² Iˊwkwiᵋ, “Qän˙veˊr ŭm 5",
+   "native": "wänä g̣iteˊninet wus˙qŭˊmčɪku qäʟiˊi Reˊkkeñɪt Iˊwkwiᵋ Qän˙veˊr ŭm",
+   "resolved": "ä = a+U+0308, g̣ = g+U+0323, ˊ = U+02CA, ˙ = U+02D9, ŭ = u+U+0306, č = c+U+030C, ɪ = U+026A, ʟ = U+029F, ñ = n+U+0303, ᵋ = U+1D4B"
+  },
+  "25": {
+   "text": "the wife they were in the dark, and the Reˊkkeñ. She said, “But",
+   "native": "Reˊkkeñ",
+   "resolved": "ˊ = U+02CA, ñ = n+U+0303"
+  },
+  "26": {
+   "text": "watched (it were)"
+  },
+  "27": {
+   "text": "nayoᵋˊmŭk.” Diˊndina nuvg̣êˊntoqênat qaˊat. Eˊnmen yeˊtyäᵋt, eˊnmen ŭm",
+   "native": "nayoᵋˊmŭk Diˊndina nuvg̣êˊntoqênat qaˊat Eˊnmen yeˊtyäᵋt eˊnmen ŭm",
+   "resolved": "ᵋ = U+1D4B, ˊ = U+02CA, ŭ = u+U+0306, g̣ = g+U+0323, ê = e+U+0302, ä = a+U+0308"
+  },
+  "28": {
+   "text": "we are visited With fire are breathing reindeer. Then they came, then"
+  },
+  "29": {
+   "text": "by them.”"
+  },
+  "30": {
+   "text": "res˙qiˊwkwäᵋt, neˊme g̣ɪthɪteˊm tᴇˊʟ̣eᵋn eqäññeˊtkä g̣eneˊʟ̣in. “G̣uq, takaiˊpŭ",
+   "native": "res˙qiˊwkwäᵋt neˊme g̣ɪthɪteˊm tᴇˊʟ̣eᵋn eqäññeˊtkä g̣eneˊʟ̣in G̣uq takaiˊpŭ",
+   "resolved": "˙ = U+02D9, ˊ = U+02CA, ä = a+U+0308, ᵋ = U+1D4B, g̣ = g+U+0323, ɪ = U+026A, ᴇ = U+1D07, ʟ̣ = ʟ+U+0323, ñ = n+U+0303, G̣ = G+U+0323, ŭ = u+U+0306, ʟ = U+029F"
+  },
+  "31": {
+   "text": "they entered, again forcibly the suffer- without moaning has become. “Oh, for provision"
+  },
+  "32": {
+   "text": "ing one"
+  },
+  "33": {
+   "text": "mɪttaˊmɪk, g̣oq inaˊnkên ŭm reˊqä?” — “G̣uq, ŭm uneliˊtulä.” — “Eiwuleˊtkᴇlɪ-",
+   "native": "mɪttaˊmɪk g̣oq inaˊnkên ŭm reˊqä G̣uq ŭm uneliˊtulä Eiwuleˊtkᴇlɪ-",
+   "resolved": "ɪ = U+026A, ˊ = U+02CA, g̣ = g+U+0323, ê = e+U+0302, ŭ = u+U+0306, ä = a+U+0308, G̣ = G+U+0323, ᴇ = U+1D07",
+   "doubt": {
+    "Eiwuleˊtkᴇlɪ-": "a bowl over the ᴇ",
+    "uneliˊtulä": "a small thin slanted mark right of the second l may be a speck or a second stress, uneliˊtulˊä"
+   },
+   "as_printed": {
+    "inaˊnkên": "first letter is a dotted i with no bar across its head, and a roof stands over the e"
+   },
+   "second": {
+    "25": {
+     "read": "inaˊnkên",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "“Eiwuleˊtkᴇ̆lɪ-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "68": {
+     "read": "uneliˊtulä.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "we came, oh, dear! what — “Oh, thong-seal meat.” — “We do not know",
+   "note": "a speck stands just left of the dash after meat.”",
+   "class": "artifact"
+  },
+  "35": {
+   "text": "(shall it be)?” it."
+  },
+  "36": {
+   "text": "muˊri. G̣uq, naqaˊm ŭm reˊqä?” — “Mêmɪlɪˊtola.” — “Eˊʟe ᴇn˙ñiˊn˙ vaˊla",
+   "native": "muˊri G̣uq naqaˊm ŭm reˊqä Mêmɪlɪˊtola Eˊʟe ᴇn˙ñiˊn˙ vaˊla",
+   "resolved": "ˊ = U+02CA, G̣ = G+U+0323, ŭ = u+U+0306, ä = a+U+0308, ê = e+U+0302, ɪ = U+026A, ʟ = U+029F, ᴇ = U+1D07, ˙ = U+02D9, ñ = n+U+0303",
+   "as_printed": {
+    "vaˊla": "ends in an ordinary lower-case a, not a small capital E"
+   },
+   "second": {
+    "96": {
+     "read": "vaˊla",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "Oh, but what?” — “Ring-seal meat.” — “Not of such"
+  },
+  "38": {
+   "text": "¹ On the shores inhabited by the Chukchee, wind and bad weather continue for weeks, preventing all"
+  },
+  "39": {
+   "text": "hunting and travelling. During those days the people stay in the inner room of the house and while away the"
+  },
+  "40": {
+   "text": "time of unavoidable leisure by telling endless stories. The story-telling is considered a magic means of laying"
+  },
+  "41": {
+   "text": "the wind. This idea is expressed in the last sentence. The same idea prevails among some American tribes"
+  },
+  "42": {
+   "text": "(see, for instance, Franz Boas, Chinook Texts, p. 112)."
+  },
+  "43": {
+   "text": "² Reˊkkeñɪt are evil spirits (see Vol. VII of this series, p. 295).",
+   "native": "Reˊkkeñɪt",
+   "resolved": "ˊ = U+02CA, ñ = n+U+0303, ɪ = U+026A",
+   "meaning": {
+    "Reˊkkeñɪt": "evil spirits"
+   }
+  }
+ }
+}

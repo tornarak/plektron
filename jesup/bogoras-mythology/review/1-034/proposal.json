@@ -1,0 +1,218 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "32 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "throw me into the flames.” — “Oh, all right! Then, however, I shall be"
+  },
+  "2": {
+   "text": "quite alone. I can talk with you at least.” — “Obey me, indeed. You are"
+  },
+  "3": {
+   "text": "suffering, quite vainly we suffer together. I shall procure a body for myself.”"
+  },
+  "4": {
+   "text": "Oh, she made a fire. It blazed up. Then the skull spoke to her again,"
+  },
+  "5": {
+   "text": "and said, “Well, now, throw me into the fire! Then stay with head drawn"
+  },
+  "6": {
+   "text": "back into the collar of your dress, in this manner, and do not look up."
+  },
+  "7": {
+   "text": "Indeed, no matter who may look upon you, or what voices you may hear,"
+  },
+  "8": {
+   "text": "do not look up!”"
+  },
+  "9": {
+   "text": "She obeyed, threw (the skull) into the fire, then staid with head drawn"
+  },
+  "10": {
+   "text": "back and bent down. Thus she remained. Then the fire blazed up with a"
+  },
+  "11": {
+   "text": "noise for a long time. Then it went out. She remained with her head bent"
+  },
+  "12": {
+   "text": "down, then she began to hear a noise, a clattering of runners; then also,"
+  },
+  "13": {
+   "text": "“Oh, oh, oh; oh, oh, oh!” from a herd; loud voices, “Ah, ah, ah; ah, ah,"
+  },
+  "14": {
+   "text": "ah!” and whistling. Then a caravan clattered by, still she continued to sit"
+  },
+  "15": {
+   "text": "with head bent down. The clattering came nearer, and the cries, “Wag̣oˊ,",
+   "native": "Wag̣oˊ",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "16": {
+   "text": "aˊmɪnan treneˊlhä; veleˊrɪm mɪtwêt˙haˊurkɪn.” — “Quwaloˊmɪrkɪn g̣uˊnä, teg̣i- 1",
+   "native": "aˊmɪnan treneˊlhä veleˊrɪm mɪtwêt˙haˊurkɪn Quwaloˊmɪrkɪn g̣uˊnä teg̣i-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "aˊmɪnan": "looked at: final letter is n, a raised stress after a"
+   },
+   "second": {
+    "5": {
+     "read": "aˊmɪnan",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "alone I shall become; at least we talk with thee.” — “Hear me truly, thou"
+  },
+  "18": {
+   "text": "miˊn˙ñirkɪn, attauˊ liˊen˙ mɪtteg̣imiˊn˙ñirkɪn. Muwêˊññɪtaaq emɪteˊt-ŭm.”",
+   "native": "miˊn˙ñirkɪn attauˊ liˊen˙ mɪtteg̣imiˊn˙ñirkɪn Muwêˊññɪtaaq emɪteˊt-ŭm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "19": {
+   "text": "sufferest, vainly we suffer. I shall go for (my) body in this case.”"
+  },
+  "20": {
+   "text": "G̣uq, tapênyoˊlhiñg̣êᵋ, pênyoˊlhɪn ŭm nleteˊtyiᵋ; ruwêt˙hawauˊnên lŭˊmñä,",
+   "native": "G̣uq tapênyoˊlhiñg̣êᵋ pênyoˊlhɪn ŭm nleteˊtyiᵋ ruwêt˙hawauˊnên lŭˊmñä",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "lŭˊmñä": "looked at: final a has two dots"
+   },
+   "second": {
+    "94": {
+     "read": "lŭˊmñä,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "Oh, she made a hearth, hearth flashed up; it talked to her again,"
+  },
+  "22": {
+   "text": "iˊunin, “Tag̣aˊm, rineniˊntɪiᵋ pênyolhêˊtɪ, ᴇn˙qaˊm qag̣noˊpg̣êᵋ êrɪčɪkouˊtɪ uˊrri",
+   "native": "iˊunin Tag̣aˊm rineniˊntɪiᵋ pênyolhêˊtɪ ᴇn˙qaˊm qag̣noˊpg̣êᵋ êrɪčɪkouˊtɪ uˊrri",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "uˊrri": "looked at: word begins with u, no w"
+   },
+   "second": {
+    "96": {
+     "read": "uˊrri",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "said to her, “Well, now, throw me on the hearth, then sit with head into your clothes thus"
+  },
+  "24": {
+   "text": "bent down (collar)"
+  },
+  "25": {
+   "text": "ᴇn˙ñiˊn˙, eˊun eʟeˊpkä. Qaiˊvᴇ, reˊqä nereg̣iteˊg̣ɪt, räᵋˊnutet vai raaloˊmñɪnat 5",
+   "native": "ᴇn˙ñiˊn˙ eˊun eʟeˊpkä Qaiˊvᴇ reˊqä nereg̣iteˊg̣ɪt räᵋˊnutet vai raaloˊmñɪnat",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "26": {
+   "text": "thus, and do not look. Truly, whatever may look on thee, whatever there thou shalt hear"
+  },
+  "27": {
+   "text": "things them"
+  },
+  "28": {
+   "text": "quliˊlɪt, en˙ñeˊ eʟeˊpkä.”",
+   "native": "quliˊlɪt en˙ñeˊ eʟeˊpkä",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308"
+  },
+  "29": {
+   "text": "giving (do) not look on.”"
+  },
+  "30": {
+   "text": "voice,"
+  },
+  "31": {
+   "text": "Eˊun waloˊmg̣êᵋ, rɪˊntɪnin pênyolhêˊtɪ, ᴇn˙qaˊm êg̣noˊpg̣êᵋ. G̣uq, eˊnmen",
+   "native": "Eˊun waloˊmg̣êᵋ rɪˊntɪnin pênyolhêˊtɪ ᴇn˙qaˊm êg̣noˊpg̣êᵋ G̣uq eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "32": {
+   "text": "And she heard threw it on the hearth, then she sat with head Oh, then"
+  },
+  "33": {
+   "text": "(obeyed), bent down."
+  },
+  "34": {
+   "text": "nɪg̣nopɪtvaˊqên, aˊmᴇn ŭm eˊnmen pênyoˊlhɪn nuurg̣ɪrg̣eˊtqin, nɪnleteleˊtqin aˊm-",
+   "native": "nɪg̣nopɪtvaˊqên aˊmᴇn ŭm eˊnmen pênyoˊlhɪn nuurg̣ɪrg̣eˊtqin nɪnleteleˊtqin aˊm-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "35": {
+   "text": "she sat with head and then hearth made noise, flashed out all"
+  },
+  "36": {
+   "text": "bent down,"
+  },
+  "37": {
+   "text": "kɪnɪčo, ᴇn˙qaˊm piˊnkuiᵋ pênyoˊlhɪčhɪn, liˊen˙ nuwaqɵtvaˊqên nɪg̣nopɪtvaˊqên, luˊur",
+   "native": "kɪnɪčo ᴇn˙qaˊm piˊnkuiᵋ pênyoˊlhɪčhɪn liˊen˙ nuwaqɵtvaˊqên nɪg̣nopɪtvaˊqên luˊur",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "38": {
+   "text": "the time, then went out the hearth, only she is sitting her head bent down, only"
+  },
+  "39": {
+   "text": "woˊtqan qän˙veˊr wŭˊrg̣ɪrg̣ɪn waloˊmɪñonên, peˊg̣tu-uˊrg̣ɪrg̣ɪn. Qän˙veˊr eˊur, 10",
+   "native": "woˊtqan qän˙veˊr wŭˊrg̣ɪrg̣ɪn waloˊmɪñonên peˊg̣tu-uˊrg̣ɪrg̣ɪn Qän˙veˊr eˊur",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "qän˙veˊr": "looked at: raised dot after n, plain e with stress, no roof"
+   },
+   "second": {
+    "15": {
+     "read": "qän˙veˊr",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "this then noise she began to hear it, runner-noise. Then also,"
+  },
+  "41": {
+   "text": "“G̣o, g̣o, g̣o; g̣oq, g̣oq, g̣oq!” Ñaˊlvɪlɪčhɪn. Qän˙veˊr eˊur quliˊqul, “G̣a, g̣a,",
+   "native": "G̣o g̣o g̣o g̣oq g̣oq g̣oq Ñaˊlvɪlɪčhɪn Qän˙veˊr eˊur quliˊqul G̣a g̣a",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | Ñ = N+U+0303 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323"
+  },
+  "42": {
+   "text": "“Oh, oh, oh; oh, oh, oh!” Herd the. Then also voice(s), “Ah, ah,"
+  },
+  "43": {
+   "text": "g̣a; g̣aq, g̣aq, g̣aq!” Wɪyopčaˊn. Qän˙veˊr vai mooˊlɪčhɪn wŭrg̣ɪrg̣ɪññoˊê eˊnmen",
+   "native": "g̣a g̣aq g̣aq g̣aq Wɪyopčaˊn Qän˙veˊr vai mooˊlɪčhɪn wŭrg̣ɪrg̣ɪññoˊê eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "44": {
+   "text": "ah; ah, ah, ah!” Whistling. Then there the caravan made noise, still"
+  },
+  "45": {
+   "text": "araˊla ɪg̣noˊpɪlɪn. Wŭˊrg̣ɪrg̣ɪn ŭm vai g̣eˊpkiʟ̣in, “Wag̣oˊ, yag̣oˊ!” Luˊur vai",
+   "native": "araˊla ɪg̣noˊpɪlɪn Wŭˊrg̣ɪrg̣ɪn ŭm vai g̣eˊpkiʟ̣in Wag̣oˊ yag̣oˊ Luˊur vai",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ˊ = U+02CA | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "46": {
+   "text": "quite with head bent Noise that reached, “Wag̣o, yag̣o!” Only that",
+   "native": "Wag̣o yag̣o",
+   "resolved": "g̣ = g+U+0323"
+  },
+  "47": {
+   "text": "down."
+  }
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "22 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "Nevertheless, when the angry ones spoke again, she paid no attention to"
+  },
+  "2": {
+   "text": "them. Oh, but are the children dying only owing to the angry ones?"
+  },
+  "3": {
+   "text": "Again the (shaman’s) father sent him, “Go and look for Death, by whom"
+  },
+  "4": {
+   "text": "people are killed.” Then again he sought among all kinds of beings, but"
+  },
+  "5": {
+   "text": "could not find him. “What luck?” — “Oh, nothing.” — “Oho, I thought"
+  },
+  "6": {
+   "text": "you were a shaman!” He departed again, this time underground. Again he"
+  },
+  "7": {
+   "text": "could not find Death, and came back. “What luck?” — “Oh, I could not find"
+  },
+  "8": {
+   "text": "him.” — “Oh, but what is the matter with you?” That was a wonderful father."
+  },
+  "9": {
+   "text": "Then he travelled along the crevices in the ground, and saw Iuˊmetun.",
+   "native": "Iuˊmetun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "Iuˊmetun was black like coal, and had only three fingers on each hand. “Oh,",
+   "native": "Iuˊmetun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "that is you. You are the source of death.” Iuˊmetun said, “What do you",
+   "native": "Iuˊmetun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "want?” — “I have come to visit you.” — “Oh, now you are meddling again"
+  },
+  "13": {
+   "text": "with my affairs. No live being has ever been able to see me, and now you"
+  },
+  "14": {
+   "text": "have seen me. I was not, however, to be seen by anybody.” — “My father"
+  },
+  "15": {
+   "text": "bids you come.” — “Where to and for what purpose?” — “They only want"
+  },
+  "16": {
+   "text": "to see you.” They departed. “What luck?” — “Yes, now I have brought"
+  },
+  "17": {
+   "text": "him.” — “Well, bring him here.”"
+  },
+  "18": {
+   "text": "G̣uq, neˊme ᴇʟɪˊg̣ɪčhä tñiˊunin. “Vêᵋˊɪrg̣ɪn qälqäiˊrg̣ɪn! Reˊqä reˊmkɪn 1",
+   "native": "G̣uq neˊme ᴇʟɪˊg̣ɪčhä tñiˊunin Vêᵋˊɪrg̣ɪn qälqäiˊrg̣ɪn Reˊqä reˊmkɪn",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "19": {
+   "text": "Oh, again by father the he is sent. “Death look for! By what people"
+  },
+  "20": {
+   "text": "nɪˊnmuqin?” Neˊme eˊnmen g̣aˊmg̣a-vaˊɪrg̣êˊpŭ nineˊirqin, eˊnmen nɪmeteuˊqin.",
+   "native": "nɪˊnmuqin Neˊme eˊnmen g̣aˊmg̣a-vaˊɪrg̣êˊpŭ nineˊirqin eˊnmen nɪmeteuˊqin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | g̣ = g+U+0323",
+   "as_printed": {
+    "g̣aˊmg̣a-vaˊɪrg̣êˊpŭ": "a stress stroke stands after va, as well as after g̣a and g̣ê"
+   },
+   "second": {
+    "45": {
+     "read": "g̣aˊmg̣a-vaˊɪrg̣êˊpŭ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "are killed?” Again then among all beings he searched, then he could not."
+  },
+  "22": {
+   "text": "“Amtoˊ?” — “G̣uq, uiˊñä.” — “Kaˊko, mitiuˊ eñeˊñɪlɪ-g̣ɪt.” Neˊme newkweˊtqin,",
+   "native": "Amtoˊ G̣uq uiˊñä Kaˊko mitiuˊ eñeˊñɪlɪ-g̣ɪt Neˊme newkweˊtqin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "Amtoˊ": "a stress stroke stands after the o",
+    "eñeˊñɪlɪ-g̣ɪt": "small capital i with no dot after l, then a hyphen"
+   },
+   "second": {
+    "4": {
+     "read": "“Amtoˊ?”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "64": {
+     "read": "eñeˊñɪlɪ-g̣ɪt.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "“What — “Oh, nothing.” — “Oho, I thought shaman art thou.” Again he went,"
+  },
+  "24": {
+   "text": "(result)?”"
+  },
+  "25": {
+   "text": "ᴇnřaˊq nuteˊs˙qäk êučaˊg̣tɪ. Neˊme nɪmeteuˊqin, nɪyeˊtqin. “Amtoˊ?” — “G̣o,",
+   "native": "ᴇnřaˊq nuteˊs˙qäk êučaˊg̣tɪ Neˊme nɪmeteuˊqin nɪyeˊtqin Amtoˊ G̣o",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07",
+   "as_printed": {
+    "nuteˊs˙qäk": "raised dot after s, a with diaeresis, ends in k"
+   },
+   "second": {
+    "16": {
+     "read": "nuteˊs˙qäk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "this time ground beneath. Again he could not, he came. “What — “Oh,"
+  },
+  "27": {
+   "text": "(result)?”"
+  },
+  "28": {
+   "text": "tɪmeteˊwkwäk.” — “Kokkoiˊ, kataˊum reˊqärkɪn?” Tɪteˊñet ᴇʟɪˊg̣ɪčhɪn. 5",
+   "native": "tɪmeteˊwkwäk Kokkoiˊ kataˊum reˊqärkɪn Tɪteˊñet ᴇʟɪˊg̣ɪčhɪn",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07",
+   "as_printed": {
+    "tɪmeteˊwkwäk": "ä is followed directly by k, no raised letter"
+   },
+   "second": {
+    "9": {
+     "read": "tɪmeteˊwkwäk.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "I could not.” — “Oho, this time what is the matter Wonder father the."
+  },
+  "30": {
+   "text": "with thee?”"
+  },
+  "31": {
+   "text": "ᴇnqaˊn ᴇnřaˊq nuteˊs˙qäk pag̣talkoiˊpŭ nɪleiˊvuqin. Iuˊmetun¹ luᵋˊnin, eˊnmen",
+   "native": "ᴇnqaˊn ᴇnřaˊq nuteˊs˙qäk pag̣talkoiˊpŭ nɪleiˊvuqin Iuˊmetun luᵋˊnin eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "32": {
+   "text": "Then this time (of the)ground by the crevices he travelled along. Iuˊmetun he saw, and",
+   "native": "Iuˊmetun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "nuˊuqin, qänur qun wɪˊlquul, ñĭroˊn-rɪˊlhɪlɪn. “Eˊuñan, woˊtqan, vêᵋˊɪrg̣ê-g̣ɪt.”",
+   "native": "nuˊuqin qänur qun wɪˊlquul ñĭroˊn-rɪˊlhɪlɪn Eˊuñan woˊtqan vêᵋˊɪrg̣ê-g̣ɪt",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B | ĭ = i+U+0306",
+   "as_printed": {
+    "nuˊuqin": "u after n, no dot",
+    "qänur": "no stress stroke on the word"
+   },
+   "second": {
+    "4": {
+     "read": "nuˊuqin,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "14": {
+     "read": "qänur",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "(he was) like just coal, with three fingers. “So then, this one, death’s source"
+  },
+  "35": {
+   "text": "black one, art thou.”"
+  },
+  "36": {
+   "text": "Iuˊmetunä iuˊnin, “G̣o, reˊqäl-i-g̣ɪt?” — “Tɪyopaˊt-hɪt.” — “Kaq! Lŭˊmña",
+   "native": "Iuˊmetunä iuˊnin G̣o reˊqäl-i-g̣ɪt Tɪyopaˊt-hɪt Kaq Lŭˊmña",
+   "note": "the u before nä in Iuˊmetunä has a tail below the line, a damaged sort; keyed u",
+   "class": "print",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "iuˊnin": "dotted i then u, stress after the u"
+   },
+   "second": {
+    "18": {
+     "read": "iuˊnin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "By Iuˊmetun he was “Oh, what do you — “I visit thee.” — “Oh! Now again",
+   "native": "Iuˊmetun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "told, want?”"
+  },
+  "39": {
+   "text": "g̣ɪnaˊn peg̣čɪˊñu ineˊlhiiᵋ. G̣aˊmg̣a-varaˊta loᵋk nɪlvaˊw-ê-ŭm. Wŭᵋˊtkum lŭˊmña",
+   "native": "g̣ɪnaˊn peg̣čɪˊñu ineˊlhiiᵋ G̣aˊmg̣a-varaˊta loᵋk nɪlvaˊw-ê-ŭm Wŭᵋˊtkum lŭˊmña",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "peg̣čɪˊñu": "small capital i with bars at head and foot, no dot",
+    "Wŭᵋˊtkum": "ends in m"
+   },
+   "second": {
+    "14": {
+     "read": "peg̣čɪˊñu",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "85": {
+     "read": "Wŭᵋˊtkum",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "thou meddling hast for me. By every living being to be I was unable. This time again"
+  },
+  "41": {
+   "text": "interest seen",
+   "as_printed": {
+    "interest": "ends in t, no letter after it"
+   },
+   "second": {
+    "31": {
+     "read": "interest",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "g̣ɪnaˊn ineluᵋˊiᵋ. Aˊlɪmɪ aloᵋkaˊg̣tɪ vaˊlᴇ-ŭm.” — “ᴇʟɪˊg̣ä yetɪˊyvut neˊntɪ-g̣ɪt.” — 10",
+   "native": "g̣ɪnaˊn ineluᵋˊiᵋ Aˊlɪmɪ aloᵋkaˊg̣tɪ vaˊlᴇ-ŭm ᴇʟɪˊg̣ä yetɪˊyvut neˊntɪ-g̣ɪt",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "43": {
+   "text": "thou hast seen me. However of not to be kind I am.” — “By the to the order treated art thou.” —",
+   "note": "a stray stroke before kind, not keyed; the mark after thou is a dot with a small nub at its foot, keyed as a full stop, draft has a comma",
+   "class": "artifact"
+  },
+  "44": {
+   "text": "seen father to come"
+  },
+  "45": {
+   "text": "¹ Iuˊmetun is a spirit of nightmare, living in the open country and hiding in the crevices of the ground.",
+   "native": "Iuˊmetun",
+   "meaning": {
+    "Iuˊmetun": "a spirit of nightmare, living in the open country and hiding in the crevices of the ground"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "46": {
+   "text": "He is much dreaded by the Chukchee (cf. Vol. VII of this series, pp. 42, 293)."
+  }
+ }
+}

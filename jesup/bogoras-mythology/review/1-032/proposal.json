@@ -1,0 +1,207 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "30 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "same manner. The girl came back, it grew dark, and they lay down to sleep."
+  },
+  "2": {
+   "text": "Again she set (the skull) in the evening before herself, and laughed at it,"
+  },
+  "3": {
+   "text": "“Hi, hi!” And the other answered, “Hm!”"
+  },
+  "4": {
+   "text": "“How wonderful you are, O woman! Why are you laughing so, being"
+  },
+  "5": {
+   "text": "alone, quite alone in your sleeping-room?” — “No, indeed! I am only laughing"
+  },
+  "6": {
+   "text": "at a cap, newly made and adorned.”"
+  },
+  "7": {
+   "text": "On the next day the mother said, “Let us go and fetch fuel.” They"
+  },
+  "8": {
+   "text": "gathered fuel, cut wood, and broke off (branches of) bushes. Then the"
+  },
+  "9": {
+   "text": "mother said, “The wood-binding is too short. I will go and get some more."
+  },
+  "10": {
+   "text": "Surely, I shall be back soon.” — “No, indeed, I will go.” — “No, I.” —"
+  },
+  "11": {
+   "text": "“Ah, well, go and get it.”"
+  },
+  "12": {
+   "text": "So the mother went home. When she came home, her husband had"
+  },
+  "13": {
+   "text": "broken camp and loaded a boat. He loaded the tent on the boat. They"
+  },
+  "14": {
+   "text": "were setting off for the opposite shore. They left their daughter and cast"
+  },
+  "15": {
+   "text": "her off. When they had almost finished, the girl could not wait any longer;"
+  },
+  "16": {
+   "text": "therefore she went to look. She was moving along the steep river-bank when"
+  },
+  "17": {
+   "text": "she saw that boat loaded, and (her father’s) work finished. Oh, she ran on"
+  },
+  "18": {
+   "text": "wulqätviˊiᵋ ŭm, rɪˊlhäᵋt, neˊme g̣anatčauˊlên aivêčaˊnma, ninenten˙ñeweˊtqin, 1",
+   "native": "wulqätviˊiᵋ ŭm rɪˊlhäᵋt neˊme g̣anatčauˊlên aivêčaˊnma ninenten˙ñeweˊtqin",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ᵋ = U+1D4B | ŭ = u+U+0306 | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ê = e+U+0302 | ˙ = U+02D9 | ñ = n+U+0303"
+  },
+  "19": {
+   "text": "it grew dark, they lay again she has set it (up) in the evening, laughed to it,"
+  },
+  "20": {
+   "text": "down,"
+  },
+  "21": {
+   "text": "“G̣ɪ, g̣ɪ.” Qän˙veˊr lŭˊmnä, “G̣m!” qoʟ̣aiˊñɪn.",
+   "native": "G̣ɪ g̣ɪ Qän˙veˊr lŭˊmnä G̣m qoʟ̣aiˊñɪn",
+   "as_printed": {
+    "Qän˙veˊr": "raised dot after n, plain e, no roof",
+    "lŭˊmnä": "plain n, no tilde; diaeresis on a"
+   },
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | g̣ = g+U+0323 | ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ŭ = u+U+0306 | ʟ̣ = U+029F+U+0323 | ñ = n+U+0303",
+   "second": {
+    "32": {
+     "read": "Qän˙veˊr",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "51": {
+     "read": "lŭˊmnä,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "“Hi, hi!” Then again, “Hm!” the other one big."
+  },
+  "23": {
+   "text": "“Tɪteˊñet-i-g̣ɪt, ñeˊus˙qät-i-g̣ɪt, iaˊm ᴇʟoˊn ten˙ñeˊurkin, naqaˊm am-g̣ɪnaˊn,",
+   "native": "Tɪteˊñet-i-g̣ɪt ñeˊus˙qät-i-g̣ɪt iaˊm ᴇʟoˊn ten˙ñeˊurkin naqaˊm am-g̣ɪnaˊn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ˙ = U+02D9 | ä = a+U+0308 | ᴇ = U+1D07 | ʟ = U+029F"
+  },
+  "24": {
+   "text": "“Wonder-art-thou, woman-art-thou, why thou laughest, but only thou,"
+  },
+  "25": {
+   "text": "tɪlv-am-g̣ɪnaˊn?” — “Aˊnɪ, attauˊ, vai tɵn-kalêññoˊqênat qeˊlit attauˊ teˊn˙ñu",
+   "native": "tɪlv-am-g̣ɪnaˊn Aˊnɪ attauˊ vai tɵn-kalêññoˊqênat qeˊlit attauˊ teˊn˙ñu",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ɵ = U+0275 | ê = e+U+0302 | ñ = n+U+0303 | ˙ = U+02D9"
+  },
+  "26": {
+   "text": "quite only thou?” — “Indeed, vainly, new adorned caps vainly to the laugh"
+  },
+  "27": {
+   "text": "tɪlhɪˊrkɪnet.” 5",
+   "native": "tɪlhɪˊrkɪnet",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "28": {
+   "text": "I do them.”"
+  },
+  "29": {
+   "text": "ɪrg̣aˊtɪk ŭm ᴇʟaˊ, “Kɪˊnmal mɪnuñeˊlmɪk!” Vai uñeˊlyäᵋt, g̣uq, nuurkiˊqinet,",
+   "native": "ɪrg̣aˊtɪk ŭm ᴇʟaˊ Kɪˊnmal mɪnuñeˊlmɪk Vai uñeˊlyäᵋt g̣uq nuurkiˊqinet",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07 | ʟ = U+029F | ñ = n+U+0303 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "30": {
+   "text": "To-morrow mother, “Together let us go for fuel!” There gathered fuel, oh, they cut wood,"
+  },
+  "31": {
+   "text": "uˊttuut neˊpriäᵋn. Eˊnmen ᴇʟaˊ iˊwkwiᵋ, “Ênomaˊt, uñiˊnen-kɪltɪˊlhɪn čiuˊmäqin,",
+   "native": "uˊttuut neˊpriäᵋn Eˊnmen ᴇʟaˊ iˊwkwiᵋ Ênomaˊt uñiˊnen-kɪltɪˊlhɪn čiuˊmäqin",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ʟ = U+029F | Ê = E+U+0302 | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C"
+  },
+  "32": {
+   "text": "bush-wood they plucked. One time mother said, “The tie, wood binding short one,"
+  },
+  "33": {
+   "text": "yɪˊlhiil mɪˊg̣tɪäᵋn. Yäqqäiˊ ᴇn˙qaˊm peˊʟe treˊetyäᵋ.” — “Eˊlᴇ aˊmᴇn, g̣ŭmnaˊn",
+   "native": "yɪˊlhiil mɪˊg̣tɪäᵋn Yäqqäiˊ ᴇn˙qaˊm peˊʟe treˊetyäᵋ Eˊlᴇ aˊmᴇn g̣ŭmnaˊn",
+   "as_printed": {
+    "Eˊlᴇ": "no k; capital E, stress, l, small capital E"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9 | ʟ = U+029F | ŭ = u+U+0306",
+   "second": {
+    "78": {
+     "read": "— “Eˊlᴇ aˊmᴇn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "supplement I will fetch. Sure then quickly I shall come.” — “No, indeed, I (will go)"
+  },
+  "35": {
+   "text": "qaiˊvᴇ.” — “Êloˊ, g̣ŭmnaˊn!” — “Eeˊ, tam, qäg̣tɪˊg̣ɪn!”",
+   "native": "qaiˊvᴇ Êloˊ g̣ŭmnaˊn Eeˊ tam qäg̣tɪˊg̣ɪn",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | Ê = E+U+0302 | g̣ = g+U+0323 | ŭ = u+U+0306 | ä = a+U+0308 | ɪ = U+026A"
+  },
+  "36": {
+   "text": "surely.” — “No, I!” — “Ah, well, fetch it!”"
+  },
+  "37": {
+   "text": "Eˊnmen-qun raˊg̣tɪeᵋ ᴇʟaˊ. G̣uq, eˊnmeč ŭm eˊun pŭkiˊrg̣iᵋ yaˊrak, g̣aran- 10",
+   "native": "Eˊnmen-qun raˊg̣tɪeᵋ ᴇʟaˊ G̣uq eˊnmeč ŭm eˊun pŭkiˊrg̣iᵋ yaˊrak g̣aran-",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ᵋ = U+1D4B | ᴇ = U+1D07 | ʟ = U+029F | G̣ = G+U+0323 | č = c+U+030C | ŭ = u+U+0306"
+  },
+  "38": {
+   "text": "So then came home mother. Oh, when she came home, has"
+  },
+  "39": {
+   "text": "čêmauˊlên uwäᵋˊquč, äᵋˊttwet g̣etiˊneñeʟin, yaraˊñɪ nineiñeˊqin, eˊlqɪäᵋt ročhêˊtɪ,",
+   "native": "čêmauˊlên uwäᵋˊquč äᵋˊttwet g̣etiˊneñeʟin yaraˊñɪ nineiñeˊqin eˊlqɪäᵋt ročhêˊtɪ",
+   "as_printed": {
+    "g̣etiˊneñeʟin": "the l is a small capital, dot under the g only"
+   },
+   "resolved": "č = c+U+030C | ê = e+U+0302 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323 | ñ = n+U+0303 | ʟ = U+029F | ɪ = U+026A",
+   "second": {
+    "42": {
+     "read": "g̣etiˊneñeʟin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "broken the tent husband, boat has loaded, tent loaded on, they set off to the op-"
+  },
+  "41": {
+   "text": "posite shore,"
+  },
+  "42": {
+   "text": "leˊñɪtaq ŭm napêlaˊaᵋn ŭm vai ñeˊekɪk, nančaatvaˊwkaᵋn. G̣uq, g̣aplɪtkoˊññoˊlê-",
+   "native": "leˊñɪtaq ŭm napêlaˊaᵋn ŭm vai ñeˊekɪk nančaatvaˊwkaᵋn G̣uq g̣aplɪtkoˊññoˊlê-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302 | ᵋ = U+1D4B | č = c+U+030C | G̣ = G+U+0323 | g̣ = g+U+0323"
+  },
+  "43": {
+   "text": "already they left her female child, cast her off. Oh, they almost finished,"
+  },
+  "44": {
+   "text": "nat, atčauˊ luwauˊnen, luˊur ñeˊus˙qät, qän˙veˊr eˊnmen yopaˊtyêᵋ, yɪnřɪˊtkɪnɪk",
+   "native": "nat atčauˊ luwauˊnen luˊur ñeˊus˙qät qän˙veˊr eˊnmen yopaˊtyêᵋ yɪnřɪˊtkɪnɪk",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308 | ê = e+U+0302 | ᵋ = U+1D4B | ɪ = U+026A | ř = r+U+030C"
+  },
+  "45": {
+   "text": "wait she could not, therefore woman, so that one time she went to on the steep"
+  },
+  "46": {
+   "text": "look, river-bank"
+  }
+ }
+}

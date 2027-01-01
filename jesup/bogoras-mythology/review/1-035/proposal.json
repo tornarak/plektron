@@ -1,0 +1,205 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 33"
+  },
+  "1": {
+   "text": "yag̣oˊ!” Then a man called her from the front, “Well, there, what are you",
+   "native": "yag̣oˊ",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "2": {
+   "text": "doing?” Oh, she looked up. A large caravan was coming. The herd was"
+  },
+  "3": {
+   "text": "quite big. The man, her husband, was standing in front of her, clad in a"
+  },
+  "4": {
+   "text": "shirt made of thin furs, in the best of skins."
+  },
+  "5": {
+   "text": "They built a camp, and put up the tent. He was quite rich in reindeer."
+  },
+  "6": {
+   "text": "Then, in truth, she began to feel quite well."
+  },
+  "7": {
+   "text": "In the beginning of the cold, early in the fall, (the parents of the woman)"
+  },
+  "8": {
+   "text": "saw smoke rising. “Come, say, what settlement have we noticed just now?"
+  },
+  "9": {
+   "text": "Come, let us go and visit it.” They crossed with a boat, her parents, the"
+  },
+  "10": {
+   "text": "father with the mother. “Oh, sit down in the outer tent. I shall cook"
+  },
+  "11": {
+   "text": "some food for you.” She prepared for cooking, and filled the kettle with"
+  },
+  "12": {
+   "text": "meat and fat."
+  },
+  "13": {
+   "text": "While she was cooking, she broke some thigh-bones to extract the"
+  },
+  "14": {
+   "text": "marrow. When the meal was finished, she gave them the marrow (with the"
+  },
+  "15": {
+   "text": "bone splinters). “Eat this marrow!” They ate the marrow, but the thigh-"
+  },
+  "16": {
+   "text": "qlaˊul qulileˊtyiᵋ rɪaiñauˊkɪ. “Aˊnɪ vai, nreˊq-i-g̣ɪt ᴇnřaˊq?” G̣o, lileˊpgiᵋ. Eˊun 1",
+   "native": "qlaˊul qulileˊtyiᵋ rɪaiñauˊkɪ Aˊnɪ vai nreˊq-i-g̣ɪt ᴇnřaˊq G̣o lileˊpgiᵋ Eˊun",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ř = r+U+030C | ᵋ = U+1D4B",
+   "as_printed": {
+    "nreˊq-i-g̣ɪt": "scan shows n before reˊ, two hyphens and a dot under g; differs from Reˊq-i-g̣ɪt of 1-020 only by that n"
+   },
+   "second": {
+    "57": {
+     "read": "nreˊq-i-g̣ɪt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "man gave voice from the front “Well, there, what-art-thou now?” Oh, (she) looked And"
+  },
+  "18": {
+   "text": "side. (doing) up."
+  },
+  "19": {
+   "text": "vai nɪˊmnɪmɪčhɪn g̣eˊpkiʟ̣in. Qoloˊ, qoloˊ, ñaˊlvɪlɪčhɪn! Eˊnmen ŭm uwäᵋˊquč",
+   "native": "vai nɪˊmnɪmɪčhɪn g̣eˊpkiʟ̣in Qoloˊ qoloˊ ñaˊlvɪlɪčhɪn Eˊnmen ŭm uwäᵋˊquč",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | g̣ = g+U+0323 | ʟ̣ = U+029F+U+0323 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "20": {
+   "text": "there the camp reached. Big, big, herd the! This time husband"
+  },
+  "21": {
+   "text": "qlaˊul aˊmᴇn ŭm nɪtvêtčaˊqên wŭlh-êˊräqäiä aˊmᴇn ŭm vai liˊi-teñ-eviˊrälin.",
+   "native": "qlaˊul aˊmᴇn ŭm nɪtvêtčaˊqên wŭlh-êˊräqäiä aˊmᴇn ŭm vai liˊi-teñ-eviˊrälin",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ɪ = U+026A | ê = e+U+0302 | č = c+U+030C | ä = a+U+0308 | ñ = n+U+0303"
+  },
+  "22": {
+   "text": "(man) indeed is standing with a thin-fur shirt indeed there truly well clothed."
+  },
+  "23": {
+   "text": "small"
+  },
+  "24": {
+   "text": "Eˊnmen taraˊñg̣aᵋt, yaraˊčhɪn neteiˊkɪäᵋn. G̣uq, eˊnmen čaučuwaˊčhin!",
+   "native": "Eˊnmen taraˊñg̣aᵋt yaraˊčhɪn neteiˊkɪäᵋn G̣uq eˊnmen čaučuwaˊčhin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ᵋ = U+1D4B | č = c+U+030C | ɪ = U+026A | ä = a+U+0308 | G̣ = G+U+0323"
+  },
+  "25": {
+   "text": "This time they made the tent the they made it. Oh, then the one rich"
+  },
+  "26": {
+   "text": "tent, (in reindeer)."
+  },
+  "27": {
+   "text": "Qailhɪnaˊn˙g̣êt lɪˊê-tanɪčêˊtɪnoêᵋ. 5",
+   "native": "Qailhɪnaˊn˙g̣êt lɪˊê-tanɪčêˊtɪnoêᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | g̣ = g+U+0323 | ê = e+U+0302 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "28": {
+   "text": "In truth truly she began to feel well."
+  },
+  "29": {
+   "text": "Eˊnmen ŭm ᴇˊn˙kɪ laᵋlaᵋˊnroma g̣ɪtharoˊk ŭm liˊen˙ ᴇnqaˊn ñɪˊlhɪl nɪlɪntoˊlɪn",
+   "native": "Eˊnmen ŭm ᴇˊn˙kɪ laᵋlaᵋˊnroma g̣ɪtharoˊk ŭm liˊen˙ ᴇnqaˊn ñɪˊlhɪl nɪlɪntoˊlɪn",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9 | ɪ = U+026A | ᵋ = U+1D4B | g̣ = g+U+0323 | ñ = n+U+0303",
+   "as_printed": {
+    "ñɪˊlhɪl": "first vowel is the small capital with bars at head and foot, not a"
+   },
+   "second": {
+    "80": {
+     "read": "ñɪˊlhɪl",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "Then there in the beginning in the begin- then that smoke smoke going"
+  },
+  "31": {
+   "text": "of the cold ning of the fall up"
+  },
+  "32": {
+   "text": "neluᵋˊäᵋn. “Kɪtaˊm ñoˊon raᵋˊ-nɪˊmnɪm wŭᵋˊtku-ᴇˊn˙kɪ mɪtluᵋˊäᵋn. Kɪtaˊm, mɪn-",
+   "native": "neluᵋˊäᵋn Kɪtaˊm ñoˊon raᵋˊ-nɪˊmnɪm wŭᵋˊtku-ᴇˊn˙kɪ mɪtluᵋˊäᵋn Kɪtaˊm mɪn-",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "33": {
+   "text": "they saw it. “Come, then, what settlement now at first we saw it. Come, then, let"
+  },
+  "34": {
+   "text": "yopaˊn˙mɪk.” Eˊnmen ŭm äᵋˊttwä ñoˊnɪm iᵋˊrg̣äᵋt, ᴇˊn˙kɪ ᴇʟɪˊg̣ɪt pêlaˊtkolɪt",
+   "native": "yopaˊn˙mɪk Eˊnmen ŭm äᵋˊttwä ñoˊnɪm iᵋˊrg̣äᵋt ᴇˊn˙kɪ ᴇʟɪˊg̣ɪt pêlaˊtkolɪt",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ɪ = U+026A | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07 | ʟ = U+029F | ê = e+U+0302"
+  },
+  "35": {
+   "text": "us visit (it).” That time with the yonder crossed, thither parents those who had"
+  },
+  "36": {
+   "text": "boat left her",
+   "as_printed": {
+    "boat": "the scan shows b o a t, no h"
+   },
+   "second": {
+    "15": {
+     "read": "boat",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "qäˊtyäᵋt, ɪnpɪnaˊčhɪn ŭm ᴇʟɪˊg̣ɪn g̣eñeˊwänä, “G̣ɪ, Čot-taˊg̣nɪk quwaˊqɵtɪk,",
+   "native": "qäˊtyäᵋt ɪnpɪnaˊčhɪn ŭm ᴇʟɪˊg̣ɪn g̣eñeˊwänä G̣ɪ Čot-taˊg̣nɪk quwaˊqɵtɪk",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | č = c+U+030C | ŭ = u+U+0306 | ᴇ = U+1D07 | ʟ = U+029F | g̣ = g+U+0323 | ñ = n+U+0303 | G̣ = G+U+0323 | Č = C+U+030C | ɵ = U+0275"
+  },
+  "38": {
+   "text": "they went, old man father with the wife, “Oh, in the outer tent sit down,"
+  },
+  "39": {
+   "text": "muwiˊtik.” Uwiˊninet, eˊnmen kokaiˊñɪn yɪreˊnnin tekiˊčhä, eˊče. 10",
+   "native": "muwiˊtik Uwiˊninet eˊnmen kokaiˊñɪn yɪreˊnnin tekiˊčhä eˊče",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C | ä = a+U+0308"
+  },
+  "40": {
+   "text": "I will cook for She cooked for then the kettle she filled it with meat, with"
+  },
+  "41": {
+   "text": "you.” them, fat."
+  },
+  "42": {
+   "text": "G̣uq, aˊmen ŭm uwêˊma takɪmlaˊg̣nênat g̣ataˊttɪwalma. Qemiˊ-plɪˊtkuk",
+   "native": "G̣uq aˊmen ŭm uwêˊma takɪmlaˊg̣nênat g̣ataˊttɪwalma Qemiˊ-plɪˊtkuk",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302 | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "43": {
+   "text": "Oh, during the she prepared marrow with the thigh-bone Eating finishing"
+  },
+  "44": {
+   "text": "cooking for them splinters."
+  },
+  "45": {
+   "text": "kɪmlaˊt ᴇnqaaˊt yɪˊlninet, “Woˊtqaat qänuˊutkɪ!” Räᵋˊnut ŭm, kɪmluˊäᵋt, teˊttɪ-",
+   "native": "kɪmlaˊt ᴇnqaaˊt yɪˊlninet Woˊtqaat qänuˊutkɪ Räᵋˊnut ŭm kɪmluˊäᵋt teˊttɪ-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᴇ = U+1D07 | ä = a+U+0308 | ᵋ = U+1D4B | ŭ = u+U+0306"
+  },
+  "46": {
+   "text": "(pieces of) those she gave to “Those eat!” What then, ate marrow, thigh-"
+  },
+  "47": {
+   "text": "marrow them,"
+  }
+ }
+}

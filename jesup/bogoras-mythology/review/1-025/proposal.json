@@ -1,0 +1,273 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "23",
+   "note": "line 0's box also covers the page number; keyed here only",
+   "class": "layout"
+  },
+  "2": {
+   "text": "Then he showed him to them. He was no larger than a reindeer-fly."
+  },
+  "3": {
+   "text": "“Ah, here you are! You are Iuˊmetun. You kill everybody without illness.",
+   "native": "Iuˊmetun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "4": {
+   "text": "We say, ‘How wonderful, what has killed him?’ And it is you.” — “No, I"
+  },
+  "5": {
+   "text": "am not the one.” — “Indeed, you are the one. If you are not the one,"
+  },
+  "6": {
+   "text": "then, indeed, I cannot become black. But if you are really Iuˊmetun, I shall",
+   "native": "Iuˊmetun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "become black from you.” — “No, truly, I am not the one. Set me free.”"
+  },
+  "8": {
+   "text": "Indeed, he renounced his own body. “Now we will bind you.” Meanwhile"
+  },
+  "9": {
+   "text": "he was induced to touch the man’s skin. All at once the place where he"
+  },
+  "10": {
+   "text": "had been touched reddened, and then became black. “What now, then?"
+  },
+  "11": {
+   "text": "Indeed, you are Iuˊmetun.” — “Oh, truly I am not he.” — “Yes, you are.",
+   "native": "Iuˊmetun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "You are evil, you are a source of trouble. Why do you meddle with the"
+  },
+  "13": {
+   "text": "affairs of man?” — “Oh, the Ground-Beings (evil spirits) tell me to do so.”"
+  },
+  "14": {
+   "text": "“Also, when a man is alone in the open country, you meddle with him."
+  },
+  "15": {
+   "text": "Oh, we will tie you up.” — “Oh, set me free! From now on treat the"
+  },
+  "16": {
+   "text": "“Miˊñkɪ, reˊqu?” — “Atauˊ loᵋˊnvɵ.” Ewkweˊtyäᵋt. “Amtoˊ?” — “Qaiˊvᴇm, 1",
+   "native": "Miˊñkɪ reˊqu Atauˊ loᵋˊnvɵ Ewkweˊtyäᵋt Amtoˊ Qaiˊvᴇm",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "Miˊñkɪ": "i with its dot, not e",
+    "reˊqu": "no raised open e before the stress",
+    "Amtoˊ": "a stress stroke after the o",
+    "Qaiˊvᴇm": "ends in small capital E and m"
+   },
+   "second": {
+    "5": {
+     "read": "“Miˊñkɪ,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "16": {
+     "read": "reˊqu?”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "74": {
+     "read": "“Amtoˊ?”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "“Qaiˊvᴇm,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "“Where, why?” — “Simply for seeing.” They departed. “What — “Yes,"
+  },
+  "18": {
+   "text": "(success)?”"
+  },
+  "19": {
+   "text": "iˊg̣ɪt treˊtyäᵋn.” — “Kɪtaˊm, ñuˊnři.”",
+   "native": "iˊg̣ɪt treˊtyäᵋn Kɪtaˊm ñuˊnři",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ř = r+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "20": {
+   "text": "now I brought him.” — “Now, (bring him) here.”"
+  },
+  "21": {
+   "text": "Eˊnmen rɪkalêrouˊnên. Roraˊmêl meiñeˊlɪn. “Ewiʟoˊn, ᴇnqanaiˊ-g̣ɪt, Iuˊmetui-",
+   "native": "Eˊnmen rɪkalêrouˊnên Roraˊmêl meiñeˊlɪn Ewiʟoˊn ᴇnqanaiˊ-g̣ɪt Iuˊmetui-",
+   "doubt": {
+    "rɪkalêrouˊnên": "a small clean mark over the first a, leaning left like a grave accent; no listed letter, may be a speck or a broken mark"
+   },
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07",
+   "second": {
+    "18": {
+     "read": "rɪkȧlêrouˊnên.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "Then he showed him. Of reindeer- large. “Aha, this art thou, Iuˊmetun",
+   "native": "Iuˊmetun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "23": {
+   "text": "fly size"
+  },
+  "24": {
+   "text": "g̣ɪr. G̣amg̣-oraˊwêʟ̣an tŭmñ-atᴇčɪˊrɪka nênaˊnmê-g̣ɪt. Muˊri g̣iˊwä, ‘Amnôˊt",
+   "native": "g̣ɪr G̣amg̣-oraˊwêʟ̣an tŭmñ-atᴇčɪˊrɪka nênaˊnmê-g̣ɪt Muˊri g̣iˊwä Amnôˊt",
+   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ô = o+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07"
+  },
+  "25": {
+   "text": "art thou. Every-man quite without illness killest thou. We say, ‘What"
+  },
+  "26": {
+   "text": "tɪteˊñer, reˊqä tɪmɪˊrkɪnên? Qäʟiˊi g̣ɪt!’” — “G̣uˊnä, qarêmênaiˊ-g̣ŭm.” — “G̣uˊnä, 5",
+   "native": "tɪteˊñer reˊqä tɪmɪˊrkɪnên Qäʟiˊi g̣ɪt G̣uˊnä qarêmênaiˊ-g̣ŭm G̣uˊnä",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323",
+   "as_printed": {
+    "tɪteˊñer": "ends in r"
+   },
+   "second": {
+    "5": {
+     "read": "tɪteˊñer,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "wonder, by what is he killed? But it is thee!’” — “Truly, not this one am I.” — “Truly,"
+  },
+  "28": {
+   "text": "qaiˊvᴇ. Eˊur qarêmênaˊnɵ riˊtyäᵋ, qailhɪnaˊn˙g̣ᴇt qarêˊm mɪneˊetyäᵋk. Eˊur",
+   "native": "qaiˊvᴇ Eˊur qarêmênaˊnɵ riˊtyäᵋ qailhɪnaˊn˙g̣ᴇt qarêˊm mɪneˊetyäᵋk Eˊur",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "qailhɪnaˊn˙g̣ᴇt": "small capital E with no roof"
+   },
+   "second": {
+    "56": {
+     "read": "qailhɪnaˊn˙g̣ᴇt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "yes. If to not this one shalt thou indeed not I shall become If"
+  },
+  "30": {
+   "text": "be, black."
+  },
+  "31": {
+   "text": "Iumetuˊnu riˊtyäᵋ rineˊnewkwäᵋ.” — “G̣o, g̣uˊnä qarêmênaiˊ-g̣ŭm, qinerriˊltɪk.”",
+   "native": "Iumetuˊnu riˊtyäᵋ rineˊnewkwäᵋ G̣o g̣uˊnä qarêmênaiˊ-g̣ŭm qinerriˊltɪk",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "32": {
+   "text": "to Iuˊmetum thou shalt thou shalt make me — “Oh, truly not this one am I, set me free.”",
+   "native": "Iuˊmetum",
+   "misprint": {
+    "Iuˊmetum": "Iuˊmetun"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "be black.”"
+  },
+  "34": {
+   "text": "Veˊtɪ uwiˊk tñeˊwu nineˊlhäqin. “ᴇʟoˊn mɪrrɪˊwkut-hɪt.” — Eˊnmen qän˙veˊr",
+   "native": "Veˊtɪ uwiˊk tñeˊwu nineˊlhäqin ᴇʟoˊn mɪrrɪˊwkut-hɪt Eˊnmen qän˙veˊr",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | ᴇ = U+1D07",
+   "as_printed": {
+    "qän˙veˊr": "raised dot after n, e without a roof"
+   },
+   "second": {
+    "94": {
+     "read": "qän˙veˊr",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Really (his) body to re- he treats. “Now we will bind thee.” — Then meanwhile"
+  },
+  "36": {
+   "text": "nouncing"
+  },
+  "37": {
+   "text": "piˊrinin g̣iˊlhɪn. ᴇˊnɪkɪm pêrêˊɪrg̣ɪn g̣iteˊnin, ᴇnqaˊn aimêˊtirg̣ɪn cêlhɪroˊêᵋ, neˊetyiᵋ.",
+   "native": "piˊrinin g̣iˊlhɪn ᴇˊnɪkɪm pêrêˊɪrg̣ɪn g̣iteˊnin ᴇnqaˊn aimêˊtirg̣ɪn cêlhɪroˊêᵋ neˊetyiᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "ᴇˊnɪkɪm": "ends in m"
+   },
+   "second": {
+    "24": {
+     "read": "ᴇˊnɪkɪm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "he took by the All at once the place of he looked this taking reddened, grew black."
+  },
+  "39": {
+   "text": "him skin. his taking on it,"
+  },
+  "40": {
+   "text": "“Amtoˊ, ᴇnqaˊn qaiˊvᴇ Iuˊmetui-g̣ɪr.” — “G̣o, g̣uˊnä, qarêmênaiˊ-g̣ŭm.” — “G̣uˊnä, 10",
+   "native": "Amtoˊ ᴇnqaˊn qaiˊvᴇ Iuˊmetui-g̣ɪr G̣o g̣uˊnä qarêmênaiˊ-g̣ŭm G̣uˊnä",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07"
+  },
+  "41": {
+   "text": "“What now, then indeed Iuˊmetun art thou.” — “Oh, indeed, not this one am l.” — “Indeed,",
+   "native": "Iuˊmetun",
+   "misprint": {
+    "l": "I"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "42": {
+   "text": "qaiˊvᴇ. Eᵋˊtqi, añaˊčɪrg̣ê-g̣ɪt. Iaˊm peg̣čiˊñu nineˊlhɪ-g̣ɪr oraˊwêʟ̣an?” — “Aˊmᴇn",
+   "native": "qaiˊvᴇ Eᵋˊtqi añaˊčɪrg̣ê-g̣ɪt Iaˊm peg̣čiˊñu nineˊlhɪ-g̣ɪr oraˊwêʟ̣an Aˊmᴇn",
+   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "43": {
+   "text": "yes. Badly, source of art Why meddling hast thou for man?” — “But"
+  },
+  "44": {
+   "text": "trouble thou. interest"
+  },
+  "45": {
+   "text": "ŭm ᴇʟoˊn Notaˊs˙qa-Vaˊɪrg̣a iniˊwkiᵋ.”",
+   "native": "ŭm ᴇʟoˊn Notaˊs˙qa-Vaˊɪrg̣a iniˊwkiᵋ",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "46": {
+   "text": "by the Ground-Beings I am told.”"
+  },
+  "47": {
+   "text": "“Neˊme nuˊte vaˊlɪn ᴇnneˊnčän oraˊwêʟ̣an peg̣čiˊñu qälhɪˊg̣ɪn. Aˊmᴇn ŭm",
+   "native": "Neˊme nuˊte vaˊlɪn ᴇnneˊnčän oraˊwêʟ̣an peg̣čiˊñu qälhɪˊg̣ɪn Aˊmᴇn ŭm",
+   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "48": {
+   "text": "“Again in the being one man meddling thou hast for But"
+  },
+  "49": {
+   "text": "(open) country interest him."
+  }
+ }
+}

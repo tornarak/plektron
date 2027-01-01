@@ -1,0 +1,243 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 25"
+  },
+  "1": {
+   "text": "From now on, let the Ground-Beings be placated by offerings. Let a dog be"
+  },
+  "2": {
+   "text": "killed, let it be stabbed (with an iron knife). Also let blood be sprinkled on"
+  },
+  "3": {
+   "text": "the ground. Sausages let also be [stabbed] offered. The Sea-Beings also must"
+  },
+  "4": {
+   "text": "be made friendly. When the people are unable to find game, something small"
+  },
+  "5": {
+   "text": "may be used, a small root of Polygonum viviparum. It must be thrown into"
+  },
+  "6": {
+   "text": "the sea. Then sea-game shall appear again, and all kinds of sea-game shall"
+  },
+  "7": {
+   "text": "be taken. Also a man who has trouble with his young children may call as"
+  },
+  "8": {
+   "text": "a shaman a little old beggar-woman.¹ Then the child’s clothes must be pinned"
+  },
+  "9": {
+   "text": "in some unusual manner. Let them be quite friendly to the conjurer. And"
+  },
+  "10": {
+   "text": "when the conjurer comes, let them give her some small presents. She may"
+  },
+  "11": {
+   "text": "take home some sausage. A part of it has to be thrown to the Incantation-"
+  },
+  "12": {
+   "text": "Beings. Then the child shall cease to suffer. Oh, set me free!” They set"
+  },
+  "13": {
+   "text": "him free. Unfortunately he proved a liar. The end."
+  },
+  "14": {
+   "text": "traɪnraˊtɪñoaᵋn. Notaˊs˙qa-Vaˊɪrg̣a leuleˊwu ineˊlhɪiᵋ liˊen iᵋˊtɪk. Iˊg̣ɪr ɪˊmi 1",
+   "native": "traɪnraˊtɪñoaᵋn Notaˊs˙qa-Vaˊɪrg̣a leuleˊwu ineˊlhɪiᵋ liˊen iᵋˊtɪk Iˊg̣ɪr ɪˊmi",
+   "as_printed": {
+    "ɪˊmi": "the last letter has a dot and no bars: i, not ɪ",
+    "Iˊg̣ɪr": "capital I, stroke, g with dot below, ɪ, and the word ends in r"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "second": {
+    "95": {
+     "read": "ɪˊmi",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "88": {
+     "read": "Iˊg̣ɪr",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "I shall help him. By the Ground-Beings to the wrong I am put only. Now also"
+  },
+  "16": {
+   "text": "Notaˊs˙qa-Vaˊɪrg̣ɪn narataaroˊñɪñoñɪn. ɪˊmɪ aᵋˊttɪn naraˊnmɪrkɪn, naratɪˊnpɪrkɪn.",
+   "native": "Notaˊs˙qa-Vaˊɪrg̣ɪn narataaroˊñɪñoñɪn ɪˊmɪ aᵋˊttɪn naraˊnmɪrkɪn naratɪˊnpɪrkɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "17": {
+   "text": "the Ground-Beings shall be treated with offerings. Also a dog shall be killed, shall be stabbed."
+  },
+  "18": {
+   "text": "Muˊʟumul ɪˊmɪ naranêntɪtkoˊñɪñoñɪn notas˙qêˊtɪ. Roˊrat ɪˊmɪ naraˊnmɪrkɪn,",
+   "native": "Muˊʟumul ɪˊmɪ naranêntɪtkoˊñɪñoñɪn notas˙qêˊtɪ Roˊrat ɪˊmɪ naraˊnmɪrkɪn",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303",
+   "as_printed": {
+    "notas˙qêˊtɪ": "the stress stands after ê and the last letter is ɪ with bars"
+   },
+   "second": {
+    "55": {
+     "read": "notas˙qêˊtɪ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Blood also shall be thrown to the ground. (Sausage also shall be killed,"
+  },
+  "20": {
+   "text": "made of)"
+  },
+  "21": {
+   "text": "abomasum"
+  },
+  "22": {
+   "text": "naratɪˊnpɪrkɪn. ɪˊmɪ Aˊñqa-Vaˊɪrg̣ɪn narantoˊmg̣aunên. ɪˊmɪ g̣ɪnniˊg̣-ñɪˊttɪg̣ luwaˊulin",
+   "native": "naratɪˊnpɪrkɪn ɪˊmɪ Aˊñqa-Vaˊɪrg̣ɪn narantoˊmg̣aunên ɪˊmɪ g̣ɪnniˊg̣-ñɪˊttɪg̣ luwaˊulin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323"
+  },
+  "23": {
+   "text": "shall be stabbed. Also Sea-Beings shall be made friendly. Also the game to find unable"
+  },
+  "24": {
+   "text": "oraˊwêr-raˊmkɪn ɪˊmɪ nuteˊs˙qäqin räᵋˊnutqäi eeˊkelhɪqäi narataiˊkɪñoñɪn añqaˊg̣tɪ 5",
+   "native": "oraˊwêr-raˊmkɪn ɪˊmɪ nuteˊs˙qäqin räᵋˊnutqäi eeˊkelhɪqäi narataiˊkɪñoñɪn añqaˊg̣tɪ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "25": {
+   "text": "man’s people also of the ground something small (root) of shall be used to the sea"
+  },
+  "26": {
+   "text": "small Polygonum"
+  },
+  "27": {
+   "text": "viviparum"
+  },
+  "28": {
+   "text": "naranêntɪtkoˊññonên. Naqaˊm lŭmña g̣ɪnniˊk reurreˊtyäᵋ. ɪˊmɪ tŭˊmñê-mêˊmlɪkên",
+   "native": "naranêntɪtkoˊññonên Naqaˊm lŭmña g̣ɪnniˊk reurreˊtyäᵋ ɪˊmɪ tŭˊmñê-mêˊmlɪkên",
+   "as_printed": {
+    "lŭmña": "bowl over u and no stress mark",
+    "g̣ɪnniˊk": "the word ends in k, nothing after it"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "second": {
+    "40": {
+     "read": "lŭmña",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "g̣ɪnniˊk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "shall be thrown. And again the game shall appear. Also any kind of water-"
+  },
+  "30": {
+   "text": "g̣ɪnniˊk naraimêˊtɪñoñɪn. ɪˊmɪ äᵋqäñinqäieˊtɪlɪn čataˊm-yêᵋˊčhɪ-npɪñaˊwqai, ᴇn˙qaˊm",
+   "native": "g̣ɪnniˊk naraimêˊtɪñoñɪn ɪˊmɪ äᵋqäñinqäieˊtɪlɪn čataˊm-yêᵋˊčhɪ-npɪñaˊwqai ᴇn˙qaˊm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "31": {
+   "text": "game shall be taken. Also badly children having moon-luminary old woman little, then"
+  },
+  "32": {
+   "text": "(beggar¹)"
+  },
+  "33": {
+   "text": "keimiˊtɪlu naraˊlhɪño. ɪˊmi ñinqaˊyin eviˊrɪn am-aˊlva narênatêpɪñoˊrkɪn. Ečeˊnur",
+   "native": "keimiˊtɪlu naraˊlhɪño ɪˊmi ñinqaˊyin eviˊrɪn am-aˊlva narênatêpɪñoˊrkɪn Ečeˊnur",
+   "as_printed": {
+    "ɪˊmi": "the last letter has a dot: i, not ɪ",
+    "eviˊrɪn": "the last letter is n, not t"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | č = c+U+030C",
+   "second": {
+    "31": {
+     "read": "ɪˊmi",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "51": {
+     "read": "eviˊrɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "to a conjurer shall be asked. Also child’s clothes variously shall be pinned. Let it be"
+  },
+  "35": {
+   "text": "keimiˊtɪlä iˊtɪlɪn veˊtɪ veimeˊnu nereˊlhɪñɪn, ɪˊmɪ keimiˊtɪlä leiˊvuk räᵋˊnutqäiti",
+   "native": "keimiˊtɪlä iˊtɪlɪn veˊtɪ veimeˊnu nereˊlhɪñɪn ɪˊmɪ keimiˊtɪlä leiˊvuk räᵋˊnutqäiti",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "36": {
+   "text": "(one) to the being truly friendly shall be treated, also as conjurer in walking something small"
+  },
+  "37": {
+   "text": "conjurer"
+  },
+  "38": {
+   "text": "g̣eˊilä, ɪˊmɪ roˊrat ᴇnqaˊn ᴇˊnɪkɪ rɪraˊg̣tannên Êwg̣aˊnvɵ-Vaɪrg̣êˊtɪ reniˊntɪtkurkɪnin, 10",
+   "native": "g̣eˊilä ɪˊmɪ roˊrat ᴇnqaˊn ᴇˊnɪkɪ rɪraˊg̣tannên Êwg̣aˊnvɵ-Vaɪrg̣êˊtɪ reniˊntɪtkurkɪnin",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | Ê = E+U+0302 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07",
+   "as_printed": {
+    "ᴇˊnɪkɪ": "no raised dot, and the word ends in ɪ with no t"
+   },
+   "second": {
+    "34": {
+     "read": "ᴇˊnɪkɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "must be also sausage then by him shall be taken to the Incantation-Beings shall be thrown,"
+  },
+  "40": {
+   "text": "given, home"
+  },
+  "41": {
+   "text": "ᴇn˙qaˊm ñiˊnqäi ɪˊmɪ etᴇˊlkä nineˊlqin. G̣uq, aˊmᴇn qinerriˊlhɪtɪk.” G̣uq,",
+   "native": "ᴇn˙qaˊm ñiˊnqäi ɪˊmɪ etᴇˊlkä nineˊlqin G̣uq aˊmᴇn qinerriˊlhɪtɪk G̣uq",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | G̣ = G+U+0323 | ᴇ = U+1D07"
+  },
+  "42": {
+   "text": "then the child also not suffering becomes. Oh, set me free.” Oh,"
+  },
+  "43": {
+   "text": "nerriˊlhäᵋn. Kɪtaˊtkᴇ näᵋˊraqin. Pläg̣iˊ.",
+   "native": "nerriˊlhäᵋn Kɪtaˊtkᴇ näᵋˊraqin Pläg̣iˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "44": {
+   "text": "they set him free. Unfortunately the lying one. The end."
+  },
+  "45": {
+   "text": "Told by Rɪkeˊwg̣i, a Maritime Chukchee man, at Mariinsky Post, October, 1900.",
+   "native": "Rɪkeˊwg̣i",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "46": {
+   "text": "¹ Among the Pacific Chukchee, čataˊm-yêᵋˊčhɪn means “beggar-woman,” though both words signify “moon.”",
+   "native": "čataˊm-yêᵋˊčhɪn",
+   "meaning": {
+    "čataˊm-yêᵋˊčhɪn": "beggar-woman"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "47": {
+   "text": "Some tale must underlie this term, but I have been unable to secure it."
+  }
+ }
+}
