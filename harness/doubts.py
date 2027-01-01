@@ -42,7 +42,8 @@ def unread(ref: str, root: Path = Path(".")) -> list[dict]:
 
 def asked(ref: str, root: Path = Path(".")) -> list[dict]:
     """The page's open questions: `{ref, line, ask, form, second, other, why, text}`, and
-    `to`, the whole line as the second reader has it."""
+    `to`, the whole line as the second reader has it; `unsure`, that the editor looked and
+    could not tell (`put_aside`), those last."""
     ref = norm_ref(ref)
     if not proposal_path(ref, root).exists():
         return []                       # read by hand: nobody else is asking
@@ -51,7 +52,8 @@ def asked(ref: str, root: Path = Path(".")) -> list[dict]:
 
     def ask(kind: str, line: int, form: str, **more) -> None:
         out.append({"ref": ref, "line": str(line), "ask": kind, "form": form, "second": "",
-                    "other": "", "why": "", "to": "", "text": lines[line].get("text", ""), **more})
+                    "other": "", "why": "", "to": "", "text": lines[line].get("text", ""),
+                    "unsure": form in (lines[line].get("unsure") or ()), **more})
     for w in kept(ref, root):
         i = int(w["line"])
         if w["agrees"] is False and i not in done:
@@ -68,7 +70,28 @@ def asked(ref: str, root: Path = Path(".")) -> list[dict]:
             if (i, printed) not in ruled:
                 native = is_native(printed, rec, root)
                 ask("native misprint" if native else "misprint", i, printed, other=corrected)
-    return sorted(out, key=lambda q: (ASKS.index(q["ask"]), int(q["line"])))
+    return sorted(out, key=lambda q: (q["unsure"], ASKS.index(q["ask"]), int(q["line"])))
+
+
+def put_aside(ref: str, line: int, root: Path, form: str) -> None:
+    """The editor cannot tell: the question about this form stays open and is listed by
+    itself, and the screen asks it no more. Kept on the reader's line, beside what it asks."""
+    import json
+
+    from .proposal_check import _write_json
+    ref, form = norm_ref(ref), _nfd(form)
+    if not any(q["line"] == str(line) and q["form"] == form for q in asked(ref, root)):
+        raise ValueError(f"{ref}:{line}: nothing is asked about {form!r}. Nothing was written")
+    path = proposal_path(ref, root)
+    src = path.read_text(encoding="utf-8")
+    read = json.loads(src)
+    mine = read["lines"][str(line)]
+    was = mine.get("unsure") or []
+    if form not in was:
+        mine["unsure"] = [*was, form]
+        _write_json(path, read, src, {"by": "put aside by the editor", "field": "unsure",
+                                      "edits": [{"line": str(line), "from": was,
+                                                 "to": mine["unsure"]}]})
 
 
 def as_second(text: str, form: str, read: str) -> str:

@@ -1021,12 +1021,16 @@ def run_doubts(a) -> int:
     refs = page_refs(a) or [r for r in text_refs(a.root)
                             if text_source(r, a.root)[1] != GT_RANK]
     with progress("reading the proposals") as tick:
-        rows, second = [], []
+        rows, aside, second = [], [], []
         for r in ptrack(refs, tick):
-            rows += [{k: v for k, v in q.items() if k != "to"} for q in asked(r, a.root)]
+            for q in asked(r, a.root):
+                (aside if q["unsure"] else rows).append(
+                    {k: v for k, v in q.items() if k not in ("to", "unsure")})
             if n := len(unread(r, a.root)):
                 second.append({"ref": r, "words": n})
     out(a, rows, "asked", heading=True)
+    if aside:
+        out(a, aside, "put aside: the editor could not tell", heading=True)
     if second:
         out(a, second, "waiting for a second reader (reading blind)", heading=True)
     return 0

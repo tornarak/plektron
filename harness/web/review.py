@@ -167,6 +167,8 @@ class LineSave(BaseModel):
     meant: str = ""
     #: The printed form of a misprint to take away, and nothing else said.
     dismiss: str = ""
+    #: The form of a question the editor cannot answer, and nothing else said.
+    unsure: str = ""
 
 
 class Save(BaseModel):

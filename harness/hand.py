@@ -20,7 +20,7 @@ from typing import Any
 
 from . import judgements, keying, names
 from .accept import _lay
-from .doubts import _nfd, answer, asked, dismiss, rule
+from .doubts import _nfd, answer, asked, dismiss, put_aside, rule
 from .fixes import freeze
 from .proposal_check import _said, _value
 from .readings import GT_RANK, GT_STORE, text_source
@@ -46,7 +46,8 @@ def _answered(asks: list[dict], held: dict[str, str],
     out = []
     for q in asks:
         k, given = said.pop(q["form"], ("", "")) if q["ask"] in MISPRINTS else ("", "")
-        out.append(q | {"said": k} | ({"other": given} if k == "misprint" else {}))
+        out.append(q | {"said": k or ("unsure" if q["unsure"] else "")}
+                   | ({"other": given} if k == "misprint" else {}))
     return out + [{"ask": "misprint", "form": form, "second": "", "why": "", "to": "",
                    "other": given if k == "misprint" else "", "said": k}
                   for form, (k, given) in said.items()]
@@ -113,11 +114,12 @@ def unchecked(root: Path = Path(".")) -> list[str]:
 
 def questions(refs: list[str], root: Path = Path(".")) -> dict[str, dict[str, int]]:
     """How many questions of each kind are open on each page: those of `refs`, or every page
-    whose text is a model's. A page with none is left out."""
+    whose text is a model's. One put aside is not counted, and a page with none is left out."""
     from .readings import GT_RANK, text_refs, text_source
     out = {}
     for ref in refs or text_refs(root):
-        if text_source(ref, root)[1] != GT_RANK and (got := asked(ref, root)):
+        if text_source(ref, root)[1] != GT_RANK and (
+                got := [q for q in asked(ref, root) if not q["unsure"]]):
             out[ref] = dict(Counter(q["ask"] for q in got))
     return out
 
@@ -149,6 +151,11 @@ def _read(ref: str, edits: list[dict], lines: dict[int, dict], root: Path) -> di
                        for q in lines[i]["asks"]) and not dismiss(
                            ref, i, root, gone)[0]["withdrawn"]:
                 raise ValueError(f"{ref}:{i} has no misprint {gone!r} to dismiss. Nothing was "
+                                 "written")
+            continue
+        if aside := e.get("unsure"):
+            if not any(q["form"] == _nfd(aside) for q in lines[i]["asks"]):
+                raise ValueError(f"{ref}:{i}: nothing is asked about {aside!r}. Nothing was "
                                  "written")
             continue
         if given is None and not e.get("note") and not lines[i]["waits"]:
@@ -197,7 +204,9 @@ def _strange(typed: str, was: str, root: Path) -> list[str]:
 def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = False) -> dict:
     """Take what the editor says of these lines, `{index, prior, text, note, misprint, meant}`
     each, all or none. One with no `text` says nothing of how its line reads. One with
-    `dismiss` takes that misprint away and says nothing else (`doubts.dismiss`). With
+    `dismiss` takes that misprint away and says nothing else (`doubts.dismiss`); beside another
+    that says how the line reads, it was a misreading. One with `unsure` puts the question
+    about that form aside (`doubts.put_aside`). With
     `finish`, every other line is taken as it stands and the page becomes checked text.
 
     `{ref, lines, texts, changed, finished, refused, moved}`: `texts` is each line given one
@@ -214,10 +223,13 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
     freeze(ref, root)
     # Not stripped: `form => ` is one meant as printed for no reason given.
     said = {int(e["index"]): {k: e.get(k) or "" for k in ("note", *RULED)}
-            for e in edits if not e.get("dismiss")}
+            for e in edits if not e.get("dismiss") and not e.get("unsure")}
     finish = finish and not was["checked"]
     held = {i: dict(v) for i, v in load_decisions(ref, root).items()}
     _dismiss(ref, [e for e in edits if e.get("dismiss")], lines, held, root)
+    for e in edits:
+        if e.get("unsure"):
+            put_aside(ref, int(e["index"]), root, e["unsure"])
     if finish:
         whole = {i: texts.get(i, x["text"]) for i, x in lines.items()}
         # Every check of the page, before anything of it is written.

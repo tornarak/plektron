@@ -8,6 +8,15 @@
 <button type=button data-say=dismissed aria-label="dismiss" title="dismiss: not a misprint to rule on; take it away and say nothing of the word">X <kbd>alt-l</kbd></button>
 {%- endmacro %}
 
+{#- The second row: what is no answer to the question as it was put. -#}
+{% macro rest(q) -%}
+<div class=rest>
+{%- if q.ask in ('misprint', 'native misprint') %}
+<button type=button data-say=misread title="the reader misread the print: the line says what the correction does, and there is no misprint">misreading (speck) <kbd>alt-m</kbd></button>
+{%- endif %}
+<button type=button data-say=unsure{% if q.said == 'unsure' %} class=on{% endif %} title="I cannot tell, or it makes no sense: put it aside for somebody to look into, and ask me no more">??? <kbd>alt-u</kbd></button></div>
+{%- endmacro %}
+
 {% macro question(q) -%}
 <div class="ask{{ ' done' if q.said }}" data-ask="{{ q.ask }}" data-said="{{ q.said }}" data-form="{{ q.form }}" data-to="{{ q.to }}">
 {%- if q.ask == 'to look at' %}<span class=q>To look at: {{ q.why }}</span>
@@ -22,7 +31,8 @@
 <button type=button data-say=first>first reader: <b>{{ q.form }}</b> <kbd>alt-j</kbd></button>
 <button type=button data-say=second>second reader: <b>{{ q.second }}</b> <kbd>alt-k</kbd></button>
 {%- endif %}
-{% if q.ask != 'to look at' %}<div class=where data-other="{{ q.second }}"></div>{% endif %}</div>
+{% if q.ask != 'to look at' %}{{ rest(q) }}
+<div class=where data-other="{{ q.second }}"></div>{% endif %}</div>
 {%- endmacro %}
 
 {% macro line(b, base, alone=False) -%}

@@ -69,6 +69,7 @@ textarea:focus{outline:2px solid #47f;border-color:#47f}
 .ask kbd{visibility:hidden}
 .ln.at .ask.next kbd{visibility:visible}
 .ask .form{width:9rem}
+.ask .rest{flex:1 0 100%;display:flex;gap:.6rem}
 /* How the rest of the book spells what is asked about. */
 .ask .where{flex:1 0 100%;font-size:14px}
 .ask .where:empty{display:none}

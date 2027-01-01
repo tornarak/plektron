@@ -12,7 +12,7 @@ import pytest
 from harness import hand, judgements
 from harness import rulings_db as db
 from harness.accept import accept
-from harness.doubts import answer
+from harness.doubts import answer, asked
 from harness.readings import checked, text_source
 from harness.review import load_decisions
 from harness.tests.test_issue_page import HTTPError, Session
@@ -311,6 +311,7 @@ def test_the_questions_of_the_book_are_counted_and_each_page_brings_its_own(aski
     assert "doubtfui" in lines and f"/page/{REF}#l-{REF}-2" in lines
     # The lines above and below, to read by.
     assert nfd(TEXT[0]) in lines
+    assert lines.count("data-say=unsure") == 3 and lines.count("data-say=misread") == 1
 
 
 def test_with_nothing_open_the_pages_still_to_check_are_listed(root):
@@ -406,6 +407,33 @@ def test_dismissing_what_is_not_there_is_refused(root):
         hand.save(REF, [edit(1, None, "machine 1", dismiss="xyz")], root)
 
 
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_a_misreading_puts_the_line_right_and_leaves_no_misprint(asking):
+    """`where the. Yakut`: the full stop was a speck, and dismissing it left it in the text."""
+    db.create(asking)
+    accept(REF, asking, commit=True)
+    text, right = "a (doubtful) line, adn more", "a (doubtful) line, and more"
+    hand.save(REF, [edit(2, None, text, dismiss="adn"),
+                    edit(2, right, text, note="misreading (speck)")], asking)
+    assert words(asking)[2] == right and 2 not in asks(asking)
+    assert load_decisions(REF, asking)[2]["note"] == "misreading (speck)"
+    assert not db.read(asking, "misprint") and not db.read(asking, "as_printed")
+
+
+def test_a_question_the_editor_cannot_answer_is_put_aside_and_not_lost(asking):
+    accept(REF, asking, commit=True)
+    text = "a (doubtful) line, adn more"
+    hand.save(REF, [edit(2, None, text, unsure="adn")], asking)
+    assert asks(asking)[2] == [("letters", "doubtful", ""), ("misprint", "adn", "unsure")]
+    assert hand.questions([REF], asking) == {REF: {"letters": 1, "read twice": 1}}
+    assert [q["form"] for q in asked(REF, asking) if q["unsure"]] == ["adn"]
+    assert checked(REF, asking) == frozenset(), "it says nothing of how the line reads"
+    hand.save(REF, [edit(2, None, text, unsure="doubtful")], asking)
+    assert hand.questions([REF], asking) == {REF: {"read twice": 1}}
+    with pytest.raises(ValueError, match="nothing is asked about 'xyz'"):
+        hand.save(REF, [edit(2, None, text, unsure="xyz")], asking)
+
+
 JS = Path(__file__).parents[1] / "web/static/js/reading.js"
 
 
@@ -429,6 +457,17 @@ def node(expr: str):
 ])
 def test_the_readings_chosen_on_a_line_are_put_together(tos, want):
     assert node(f"compose('a doubtful line, blaek', {json.dumps(tos)})") == want
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+@pytest.mark.parametrize("line,form,fix,want", [
+    ("where the. Yakut live", "the.", "the", "where the Yakut live"),
+    ("the man, the. dog", "the", "a", ""),      # which of them is not said
+    ("where the. Yakut", "the.", "", ""),
+    ("costs 5", "5", "$& 6", "costs $& 6"),
+])
+def test_a_misread_word_is_put_right_only_where_there_is_one_to_put_right(line, form, fix, want):
+    assert node(f"reread({json.dumps(line)}, {json.dumps(form)}, {json.dumps(fix)})") == want
 
 
 def test_the_command_says_a_page_has_no_lines_before_it_serves(tmp_path, capsys, monkeypatch):

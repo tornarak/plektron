@@ -27,6 +27,12 @@ function compose(base, tos) {
   return parts.sort((x, y) => y[0] - x[0])
     .reduce((s, [a, z, said]) => s.slice(0, a) + said + s.slice(z), base);
 }
+// The line with a word a reader misread put right, or '' where that is the editor's to type:
+// the word is not on it once, or what it should be is not said.
+function reread(text, form, fix) {
+  return form && fix && fix !== form && text.split(form).length === 2
+    ? text.replace(form, () => fix) : '';
+}
 // --- end of what is tested alone
 
 const all = (q, el) => [...(el || document).querySelectorAll(q)];
@@ -133,8 +139,10 @@ async function ask(body) {
 }
 async function post(l, edit) {
   const t = box(l), i = l.dataset.line;
+  // `also` goes in the same save as an edit of its own: both are kept, or neither is.
+  const {also, ...own} = edit;
   const j = await ask({ref: l.dataset.ref, finish: false,
-    edits: [{index: +i, prior: t.dataset.prior, ...edit}]});
+    edits: [also, own].filter(Boolean).map(e => ({index: +i, prior: t.dataset.prior, ...e}))});
   const no = (j.refused || []).map(x => `${x.said}: ${x.why}`);
   if (edit.note !== undefined) note(l).dataset.text = edit.note;
   if (i in (j.texts || {})) {
@@ -176,9 +184,35 @@ function take(l) {
     .then(() => { if (l.dataset.sent === sent) delete l.dataset.sent; });
 }
 
+// The reader misread the print, a speck for a full stop: the line says what the print does, and
+// there is no misprint. A line already put right by hand goes in as it was typed.
+const SPECK = 'misreading (speck)';
+function misread(a) {
+  const l = a.closest('.ln'), t = box(l), n = note(l), was = [t.value, n.value, a.dataset.said];
+  if (asksOf(l).some(x => !x.dataset.said && !isPrint(x))) {
+    say(`${name(l)}: choose its reading first`, 'bad'); return;
+  }
+  const [form, fix] = pair(a);
+  const now_ = t.value !== t.dataset.prior ? t.value : reread(t.value, form, fix);
+  if (!now_) { say('put the line right in its box, then say it was a misreading', 'bad'); t.focus(); return; }
+  t.value = now_; n.value = n.value || SPECK; grow(t);
+  a.dataset.said = 'misread';
+  const sent = l.dataset.sent = now(l);
+  draw();
+  send(l, {text: t.value, note: n.value, ...rulings(l), also: {dismiss: form}},
+       () => { [t.value, n.value, a.dataset.said] = was; grow(t); })
+    .then(() => { if (l.dataset.sent === sent) delete l.dataset.sent; });
+}
+
 let turn = 0;
 function answer(a, what) {
   const l = a.closest('.ln'), was = a.dataset.said;
+  if (what === 'unsure') {
+    a.dataset.said = what; draw();
+    send(l, {unsure: a.dataset.form}, () => { a.dataset.said = was; });
+    return;
+  }
+  if (what === 'misread') { misread(a); return; }
   if (!isPrint(a)) {
     a.dataset.said = what; a.dataset.turn = ++turn;
     const letters = asksOf(l).filter(x => !isPrint(x));
@@ -218,8 +252,10 @@ function enter() {
   if (open(l).length) say(`${name(l)}: a misprint, or meant as printed? alt-j or alt-k; alt-l dismisses it`);
   else move(1);
 }
-function choose(n) {
-  const a = at && open(at)[0], b = a && all('[data-say]', a)[n];
+// The answer `n` of the first row, or the one that says `what`.
+function choose(n, what) {
+  const a = at && open(at)[0], b = a && (what ? a.querySelector(`[data-say=${what}]`)
+    : all('[data-say]', a).filter(x => !x.closest('.rest'))[n]);
   if (!b) { say(at && !a ? 'nothing more is asked about this line' : 'Enter takes this line as it reads'); return; }
   answer(a, b.dataset.say);
   if (a.dataset.said && !open(at).length) move(1);
@@ -379,6 +415,8 @@ addEventListener('keydown', e => {
   if (e.altKey) {
     const n = ['KeyJ', 'KeyK', 'KeyL'].indexOf(e.code);
     if (n >= 0) { stop(); choose(n); }
+    const rest = {KeyM: 'misread', KeyU: 'unsure'}[e.code];
+    if (rest) { stop(); choose(0, rest); }
     if (e.code === 'KeyO') {
       stop();
       if (PAGE) location.href = `${B}/questions${at ? '#' + at.id : ''}`;
