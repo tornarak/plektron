@@ -31,11 +31,13 @@ but where they say so.
   slip of the printer's for it: key `ˊ`, and say so in a `doubt`. `Ya’nɵt` on 1-101 is the one known (the editor).
 - **The pause between two vowels is `'`**, the plain apostrophe, whatever its curl on the scan (the editor): `yiñe'a`,
   in the key on 1-006. It is rare; a mark that leans straight is the stress.
-- **`ᵋ`** is small and raised, and may stand before the stress: `luᵋˊnin`.
+- **`ᵋ`** is small and raised, and may stand before the stress: `luᵋˊnin`. It often ends a word, `iˊwkwiᵋ`.
+  One that looks like a raised 3 is still `ᵋ`: say so in `as_printed`.
 - **A raised `e`, `ᵉ`, stands before `i`**: `ᵉi`. The raised i, `ⁱ`, on 1-046 is the printer's error for it (the editor): key `ⁱ` with a `misprint`.
 - **A roof, `ê`, or a bowl, `ŭ` `ĭ` `ĕ` `ᴇ̆` `ă`**, over the letter (the editor). The bowl over `ᴇ` is nearly always in `-kᴇ̆l-`: `aaˊlomkᴇ̆lên`
   on 1-085. Key it only where you see it: 1-015 and 1-017 print `kᴇl` bare. **Over an `i` of either shape it is `ĭ`**, never `ɪ` with a
   bowl: `ñĭroˊq`, `kĭmeˊk` (the editor). No letter here has the accent of `é`.
+- **The capital of `ɵ` is `Ɵ`** (U+019F), as in `Ɵttɪraˊn`, 1-149 (the editor).
 - **`š`** is in the speech of women, in some songs.
 - A name keeps its stress before an English ending: `Uˊmqäqäi’s`.
 - **Any letter keyed because it is the usual one gets a `doubt`**, with no exception.
