@@ -37,6 +37,14 @@
 |---|---|---|---|---|---|
 | eagle | | yes | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| eagle | | once | | model:claude-opus-5-6 | mz |
+| Eagles | | once | | model:claude-opus-5-6 | mz |
+| birds of prey | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The birds. “Birds of prey” (chukchi-1-252) includes hawks, eagles, falcons and owls, although these groups are not closely related. “Eagle” (chukchi-1-253) may mean the white-tailed eagle or the golden eagle. Both live in the region, and the page does not specify the species.

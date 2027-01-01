@@ -19,6 +19,13 @@
 | Щучья рѣка | ru | yes | |
 | Щучья | ru | no | the modern spelling; the book prints the pre-reform Щучья рѣка |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Pike River | | yes | | model:claude-opus-5-6 | mz |
+| Щучья рѣка | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

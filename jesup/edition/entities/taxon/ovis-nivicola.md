@@ -27,6 +27,13 @@
 | баранъ | ru | yes | | | |
 | бараньяго | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| mountain-sheep | | yes | | model:claude-opus-5-6 | mz |
+| Ovis nivicola | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -20,6 +20,12 @@
 | Cape Erri | | yes | |
 | Cape Shelagskoy | | yes | Bogoras equates them outright, chukchi-1-041 |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Cape Erri | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Named for the [[people:shelag]] (chukchi-1-036).

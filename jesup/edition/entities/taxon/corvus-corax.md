@@ -26,6 +26,14 @@
 | raven | | yes | | model:claude-opus-5-6 | ed |
 | ravens | | yes | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| raven | | once | | model:claude-opus-5-6 | mz |
+| ravens | | yes | | model:claude-opus-5-6 | mz |
+| {koryak:va'lve_} | kpy | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

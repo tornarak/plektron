@@ -26,6 +26,13 @@
 | ptarmigan | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | ptarmigans | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| ptarmigan | | once | | model:claude-opus-5-6 | mz |
+| ptarmigans | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -17,6 +17,12 @@
 |---|---|---|---|
 | Vaccinium uliginosum | la | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Vaccinium uliginosum | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

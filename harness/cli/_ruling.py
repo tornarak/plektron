@@ -72,6 +72,10 @@ def register(cli):
         help="which agents the round is for; may be given twice. `entry` goes after `word`, "
         "since it starts from what a word is said to mean; `picture` says what each picture "
         "shows, those of the entries too with --all [layout and word]")
+    opt(p, "--names", default=None, metavar="FILE",
+        help="with `--agent entry`, ask of these names only, one on a line as `ruling open "
+        "--kind no_entry` has them, a native one as its `{key}`; `#` begins a comment "
+        "[every name]")
     by(p)
     commit(p, "open the round and queue it")
 
@@ -92,7 +96,10 @@ def register(cli):
     opt(p, "--release", is_flag=True,
         help="offer again each batch that was taken and has not come back, once its agent is "
         "known to be gone")
-    commit(p, "write the faults, or release")
+    opt(p, "--withdraw", is_flag=True,
+        help="take out of the round each batch no agent has taken; what it asks is open to "
+        "another round")
+    commit(p, "write the faults, release, or withdraw")
 
     p = action(g, "review", run_review, section="The pass",
                help="a coordinator's reading of what a round wrote. Bare, hands over the next "
@@ -431,16 +438,19 @@ def _new_round(a, commit: bool, **cells) -> dict:
 def run_queue(a) -> int:
     from .. import questions as Q
     from ..dispatch import Unready
-    from ..rounds import NoRound, cut, folder, queue
+    from ..rounds import NoRound, cut, folder, queue, read_names
     if a.by == "ed" or not db.MAKER.fullmatch(a.by):
         raise click.UsageError(f"--by {a.by!r}: `model:NAME`, what the agents run on")
+    if a.names and tuple(a.agents) != ("entry",):
+        raise click.UsageError("--names is for --agent entry, by itself")
     try:
         if (folder(a.root, a.round_) / "queue.json").exists():
             raise NoRound(f"round {a.round_} is queued already: name another")
         with progress("asking") as tick:
             agents = tuple(a.agents) or AGENTS[:2]
             refs = page_refs(a) or Q.pages(a.root)
-            got = cut(a.root, a.round_, refs, a.by, tick, agents=agents)
+            got = cut(a.root, a.round_, refs, a.by, tick, agents=agents,
+                      names=read_names(Path(a.names)) if a.names else None)
         out(a, [{"batch": b["id"], "questions": sum(map(len, b["asks"].values())),
                  **{k: len(b["asks"].get(k, ())) for k, v in Q.KINDS.items()
                     if v.agent in agents}}
@@ -518,7 +528,7 @@ def run_claim(a) -> int:
 def run_reconcile(a) -> int:
     from .. import rounds as R
     if a.round_ is None:
-        if a.faults or a.release:
+        if a.faults or a.release or a.withdraw:
             raise click.UsageError("name the round")
         here = set(R.here(a.root))
         out(a, [{**r, "queued_here": r["id"] in here} for r in db.rounds(a.root)])
@@ -527,6 +537,7 @@ def run_reconcile(a) -> int:
         if a.faults:
             _new_round(a, a.commit, faults=a.faults)
         gone = R.release(a.root, a.round_) if a.release and a.commit else []
+        out_of_it = R.withdraw(a.root, a.round_) if a.withdraw and a.commit else []
         with progress("asking") as tick:
             rows = R.reconcile(a.root, a.round_, tick)
     except R.NoRound as e:
@@ -536,6 +547,8 @@ def run_reconcile(a) -> int:
     waits = [r["batch"] for r in rows if r["state"] != "back"]
     if gone:
         print(f"offered again: {', '.join(gone)}", file=sys.stderr)
+    if out_of_it:
+        print(f"taken out of the round: {', '.join(out_of_it)}", file=sys.stderr)
     return verdict(a, 1 if n or waits else 0,
                    "; ".join(filter(None, (
                        f"not back: {', '.join(waits)}" if waits else "",

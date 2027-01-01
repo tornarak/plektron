@@ -16,6 +16,12 @@
 |---|---|---|---|
 | Dall | | no | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Dall | | no | also his book | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

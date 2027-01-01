@@ -17,6 +17,12 @@
 | Gilyak | | yes | |
 | Gilyaks | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Gilyak | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

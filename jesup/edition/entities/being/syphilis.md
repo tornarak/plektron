@@ -18,6 +18,12 @@
 | syphilis | en | yes | |
 | Chuvantzy disease | en | no | a rendering of the Chukchee name, not a form the book prints |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| syphilis | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The Chukchi name means “Chuvan Being”. The disease probably reached the Chukchi through the [[people:chuvans]], who traded between them and the [[people:russians]] (chukchi-1-063).

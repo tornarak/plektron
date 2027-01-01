@@ -25,6 +25,12 @@
 |---|---|---|---|
 | Американская земля | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Alaskan | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Bogoras writes only of its coast, from Cape Nome to Point Barrow. The Chukchi name, {Ki_'i_mi_n}, comes from the Eskimo name of [[place:cape-prince-of-wales]] (chukchi-1-041).

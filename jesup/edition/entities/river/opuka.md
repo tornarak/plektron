@@ -19,6 +19,12 @@
 | Opuka River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | River Opuka | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Opuka River | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

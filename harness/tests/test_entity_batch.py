@@ -43,6 +43,30 @@ def book(tmp_path):
     return root
 
 
+def test_a_round_may_ask_of_chosen_names_only(book, capsys, tmp_path):
+    """Most names of a book earn no entry: a coordinator who has read the list deals out the
+    rest. What an earlier round holds and nobody took is given back first."""
+    queue(book)
+    (names := tmp_path / "names.txt").write_text("# places\nPantelikha\n")
+    ask = ("queue", "e2", "1-022", "--what", "x", "--by", A, "--names", str(names))
+    assert said(capsys, book, *ask, "--agent", "entry")["out"] == []      # e1 has it
+    assert run(book, "reconcile", "e1", "--withdraw", "--commit") == 0
+    assert run(book, *ask) == 2                              # layout and word agents too
+    assert run(book, *ask, "--agent", "entry", "--commit") == 0
+    got = said(capsys, book, "claim", "e2", "entry")["out"]
+    assert [q["name"] for q in got["no_entry"]] == ["Pantelikha"]
+    names.write_text("Nowhere\n")
+    assert run(book, "queue", "e3", *ask[2:], "--agent", "entry") == 1
+
+
+def test_a_batch_an_agent_has_is_not_withdrawn(book):
+    queue(book)
+    assert run(book, "claim", "e1", "entry") == 0
+    assert run(book, "reconcile", "e1", "--withdraw", "--commit") == 1
+    assert run(book, "reconcile", "e1", "--release", "--commit") == 1
+    assert run(book, "claim", "e1", "entry") == 0
+
+
 def ent(root, *argv: str) -> int:
     return main(["entity", *argv, "--root", str(root)])
 

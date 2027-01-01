@@ -27,6 +27,16 @@
 | form | lang | auto | note |
 |---|---|---|---|
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {koryak:Kere'ki} | yux | yes | Yukaghir name | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| корякъ | ru | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Reindeer people | | once | in this book, Reindeer Koryak | model:claude-opus-5-6 | mz |
+| Reindeer man | | yes | in this book, a Reindeer Koryak | model:claude-opus-5-6 | mz |
+| Reindeer men | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

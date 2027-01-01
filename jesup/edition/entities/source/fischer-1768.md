@@ -19,6 +19,12 @@
 | Fischer I | | yes | |
 | Fischer | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| FISCHER | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

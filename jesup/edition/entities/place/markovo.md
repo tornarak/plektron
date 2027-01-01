@@ -27,6 +27,12 @@
 |---|---|---|---|
 | Марково | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Markova | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 A Russian settlement and trading point on the middle [[river:anadyr]]. Bogoras worked there.

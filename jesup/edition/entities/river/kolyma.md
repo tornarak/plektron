@@ -34,6 +34,15 @@
 | колымчане | ru | yes | | model:claude-opus-5-6/reads | mz |
 | колымчанъ | ru | yes | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kolyma River | | yes | | model:claude-opus-5-6 | mz |
+| Kolyma | | yes | | model:claude-opus-5-6 | mz |
+| Lower Kolyma | | yes | | model:claude-opus-5-6 | mz |
+| Upper Kolyma | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

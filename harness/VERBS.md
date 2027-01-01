@@ -1913,6 +1913,7 @@ first one's database.
 ```
 --what TEXT  what the round is sent to do (required)
 --agent {layout,word,entry,picture}  which agents the round is for; may be given twice. `entry` goes after `word`, since it starts from what a word is said to mean, and is told on stderr how many have no meaning yet; `picture` says what each picture shows, those of the entries too with `--all` [layout and word]
+--names FILE  with `--agent entry`, ask of these names only, one on a line as `ruling open --kind no_entry` has them, a native one as its `{key}`; `#` begins a comment. A name nothing is asked of is refused [every name]
 --by WHO     what the agents run on, `model:NAME` (required)
 --all        every page with a text, and every leaf with a caption
 --commit     open the round and queue it; report otherwise
@@ -1929,12 +1930,13 @@ AGENT  layout, word, entry, picture
 
 ### ruling reconcile [ROUND]
 **Does** says what came back of a round: each batch `waiting`, `out` with an agent or `back`, how many questions it was given, how many are `open` still, and which are `left`. Then whether the round is finished: every batch back and every row read over. Without ROUND, every round, with how many of its rows stand, how many are unread and what went wrong in it.
-**Reads** the database, `review/_rounds/`, what `ruling open` reads. **Writes** with `--commit`, the faults or the release. **Exit** 0 where the round is finished; 1 where it is not. Bare, 0.
+**Reads** the database, `review/_rounds/`, what `ruling open` reads. **Writes** with `--commit`, the faults, the release or the withdrawal. **Exit** 0 where the round is finished; 1 where it is not. Bare, 0.
 **Note** a batch is back once `ruling add --round ROUND --commit` has taken in the file `ruling claim` named for it.
 ```
 --faults TEXT  say what kept going wrong in the round
 --release      offer again each batch that was taken and has not come back, once its agent is known to be gone
---commit       write the faults, or release; report otherwise
+--withdraw    take out of the round each batch no agent has taken; what it asks is open to another round
+--commit       write the faults, release, or withdraw; report otherwise
 --root --json --toon --pager
 ```
 

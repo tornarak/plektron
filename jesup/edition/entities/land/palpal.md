@@ -19,6 +19,13 @@
 | Palpal Mountains | | yes | |
 | Palpal | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Palpal Mountains | | yes | | model:claude-opus-5-6 | mz |
+| Palpal | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The upland between the [[river:anadyr]] and the Pacific watersheds. The range itself forms the divide. On Bogoras's map it runs east-southeast from about [[place:chukchee-fair]] to the head of the [[river:opuka]].

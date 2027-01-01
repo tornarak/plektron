@@ -17,6 +17,12 @@
 | Traps | | no | |
 | Mason, Traps | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Mason, Traps | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

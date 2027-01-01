@@ -16,6 +16,13 @@
 | United States National Museum | | yes | |
 | National Museum | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| National Museum | | yes | | model:claude-opus-5-6 | mz |
+| United States National Museum | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

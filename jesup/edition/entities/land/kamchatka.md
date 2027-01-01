@@ -18,6 +18,12 @@
 |---|---|---|---|
 | Kamchatka | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kamchatka | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Bogoras uses the name for an area larger than the peninsula. It extends north to {=Tiličiki}, Olyutorka and the Olyutorsky capes. The outline on the map shows only the peninsula.

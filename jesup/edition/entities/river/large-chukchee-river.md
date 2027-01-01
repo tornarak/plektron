@@ -22,6 +22,12 @@
 | Chukchee River | | no | bare, the book does not say which | | |
 | Big Chukchee River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Большая Чукочья рѣка | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 It flows directly into the East Siberian Sea, not into the Kolyma.

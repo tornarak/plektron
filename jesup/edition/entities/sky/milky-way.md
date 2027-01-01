@@ -28,6 +28,12 @@
 | {Aru-ve'yem} | kpy | yes | Koryak, Muddy River | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | {Yae_1-ve'yem} | kpy | yes | Koryak, Clay River | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Milky Way | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

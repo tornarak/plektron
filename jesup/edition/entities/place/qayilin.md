@@ -18,6 +18,13 @@
 | {Qa'yi_li_n} | ckt | yes | |
 | Хаилино | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Qa'yi_li_n} | kpy | yes | | model:claude-opus-5-6 | mz |
+| Хаилино | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -30,6 +30,13 @@
 |---|---|---|---|---|---|
 | otter | | once | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| otter | | once | | model:claude-opus-5-6 | mz |
+| otters | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

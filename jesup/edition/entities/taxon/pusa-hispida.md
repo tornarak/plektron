@@ -35,6 +35,15 @@
 | ringed-seal | | yes | | model:claude-opus-5-6 | ed |
 | ringed-seals | | yes | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Phoca hispida | | yes | | model:claude-opus-5-6 | mz |
+| ringed seal | | yes | | model:claude-opus-5-6 | mz |
+| ringed-seal | | yes | | model:claude-opus-5-6 | mz |
+| ringed-seals | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -20,6 +20,12 @@
 | Karagha | | no | also the gulf |
 | Karagha Island | | yes | the book's spelling |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Karagha Island | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The village, the bay and the island share the name.

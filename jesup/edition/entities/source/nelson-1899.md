@@ -24,6 +24,12 @@
 | The Eskimo about Bering Strait | | yes | | model:claude-sonnet-5-6 | ed |
 | Nelson | | yes | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Nelson | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

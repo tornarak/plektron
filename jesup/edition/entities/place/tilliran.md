@@ -21,6 +21,13 @@
 | Тилечики | ru | yes | |
 | Тиличики | ru | unprinted | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Ti_'l.l.i_ran} | kpy | yes | | model:claude-opus-5-6 | mz |
+| Тилечики | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 On Skrytaya harbour, behind the spit that closes the northern end of Korf Bay.

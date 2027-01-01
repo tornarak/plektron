@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+
 ## aliases
 
 | form | lang | auto | note |
@@ -12,6 +13,12 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Axelrod | | yes | |
+
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Axelrod | | yes | | model:claude-opus-5-6 | mz |
 
 ## gloss
 

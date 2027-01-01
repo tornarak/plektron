@@ -17,6 +17,13 @@
 | Samoyeds | | yes | |
 | Samoyed | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Samoyed | | yes | | model:claude-opus-5-6 | mz |
+| Samoyeds | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

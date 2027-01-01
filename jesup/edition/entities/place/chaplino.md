@@ -30,6 +30,12 @@
 |---|---|---|---|---|---|
 | {eskimo:Un~a'zik} | ypk | yes | the older pronunciation | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Мысъ Чаплинъ | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 A trading post and whaling village of [[people:chukchi]] and [[people:yupik]] on Cape Chaplino. The Soviet government closed it in the late 1950s and moved its people.

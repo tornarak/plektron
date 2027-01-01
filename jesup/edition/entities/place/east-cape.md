@@ -30,6 +30,13 @@
 | мысъ Вежневъ | ru | yes | |
 | {chukchi-materials:Pe_1'e_1k} | ckt | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| East Cape | | yes | | model:claude-opus-5-6 | mz |
+| Мысъ Дежневъ | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

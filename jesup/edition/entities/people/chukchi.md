@@ -44,6 +44,12 @@
 |---|---|---|---|---|---|
 | Chukchee | | once | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Chukchee | | once | | model:claude-opus-5-6 | model:claude-opus-5-6 |
+
 ## gloss
 
 (unwritten)

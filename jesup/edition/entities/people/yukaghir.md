@@ -30,6 +30,13 @@
 | юкагиръ | ru | yes | |
 | юкагирскій | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Yukaghir | | once | | model:claude-opus-5-6 | mz |
+| Omoki | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Hunters, fishers and herders to the west of the Chukchi. They lost much of their land to the Chukchi after the Cossacks withdrew. The [[people:chuvans]] are a part of this people.

@@ -24,6 +24,13 @@
 |---|---|---|---|
 | комаръ | ru | once | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| mosquitoes | | once | | model:claude-opus-5-6 | mz |
+| mosquito | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

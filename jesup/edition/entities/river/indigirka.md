@@ -26,6 +26,13 @@
 | Индигирка | ru | yes | |
 | Индигирскій | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Indighirka River | | yes | | model:claude-opus-5-6 | mz |
+| Indighirka | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

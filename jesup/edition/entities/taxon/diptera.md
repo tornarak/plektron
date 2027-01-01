@@ -26,6 +26,13 @@
 | оводъ | ru | once | | | |
 | паутъ | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| reindeer-flies | | yes | | model:claude-opus-5-6 | mz |
+| reindeer-fly | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

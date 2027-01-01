@@ -20,6 +20,12 @@
 | Nordenskiöld I | | yes | |
 | Nordenskiöld, Vol. II | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Nordenskiöld, I | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

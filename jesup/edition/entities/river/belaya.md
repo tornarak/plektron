@@ -21,6 +21,13 @@
 | White Rivers | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | Бѣлая рѣка | ru | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| White River | | yes | | model:claude-opus-5-6 | mz |
+| Бѣла рѣка | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

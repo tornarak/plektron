@@ -19,6 +19,12 @@
 | grayling | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | graylings | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| grayling | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The graylings. The book's *Thymallus vulgaris* is the European grayling, but several species live in Siberia. The page does not show which one Bogoras meant.

@@ -31,6 +31,13 @@
 |---|---|---|---|---|---|
 | ermine | | yes | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| ermine | | yes | | model:claude-opus-5-6 | mz |
+| ermines | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The species is circumpolar.

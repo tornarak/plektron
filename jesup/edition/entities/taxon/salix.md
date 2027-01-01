@@ -29,6 +29,13 @@
 | ивовый | ru | yes | | model:claude-opus-5-6 | mz |
 | талинка | ru | yes | | model:claude-opus-5-6 | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| willow | | yes | | model:claude-opus-5-6 | mz |
+| willows | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

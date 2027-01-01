@@ -16,6 +16,13 @@
 | Kennan | | yes | |
 | Tent-Life in Siberia | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kennan | | yes | | model:claude-opus-5-6 | mz |
+| Tent-Life in Siberia | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

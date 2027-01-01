@@ -35,6 +35,13 @@
 | dog | | once | | model:claude-opus-5-6 | ed |
 | dogs | | once | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| dog | | once | | model:claude-opus-5-6 | mz |
+| dogs | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

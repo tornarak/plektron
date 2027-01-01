@@ -27,6 +27,13 @@
 |---|---|---|---|
 | мухоморъ | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| fly-agaric | | yes | | model:claude-opus-5-6 | mz |
+| Agaricus muscarius | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The fly-agaric. The genus *Agaricus* formerly included nearly all gilled mushrooms. This species has belonged to *Amanita* since the genus was divided.

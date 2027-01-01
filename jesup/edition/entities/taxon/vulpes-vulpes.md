@@ -31,6 +31,17 @@
 | красная лисица | ru | yes | |
 | черная лисица | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| gray fox | | yes | | model:claude-opus-5-6 | mz |
+| black fox | | yes | | model:claude-opus-5-6 | mz |
+| red foxes | | once | | model:claude-opus-5-6 | mz |
+| red fox | | once | | model:claude-opus-5-6 | mz |
+| Gray foxes | | yes | | model:claude-opus-5-6 | mz |
+| black foxes | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The red fox. The black fox, the cross fox and the gray fox of the fur trade are colour forms of this species. Traders graded and priced them separately. In modern English the gray fox is *Urocyon cinereoargenteus*, a North American species.

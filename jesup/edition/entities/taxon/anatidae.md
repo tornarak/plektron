@@ -36,6 +36,17 @@
 | утокъ | ru | once | | model:claude-opus-5-6/reads | mz |
 | гусыней | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| ducks | | once | | model:claude-opus-5-6 | mz |
+| goose | | once | | model:claude-opus-5-6 | mz |
+| geese | | once | | model:claude-opus-5-6 | mz |
+| duck | | once | | model:claude-opus-5-6 | mz |
+| swan | | once | | model:claude-opus-5-6 | mz |
+| swans | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -35,6 +35,15 @@
 | thong-seal | | yes | | model:claude-opus-5-6 | ed |
 | thong-seals | | yes | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| thong-seal | | yes | | model:claude-opus-5-6 | mz |
+| ground-seal | | yes | | model:claude-opus-5-6 | mz |
+| Erignathus barbatus | | yes | | model:claude-opus-5-6 | mz |
+| thong-seals | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

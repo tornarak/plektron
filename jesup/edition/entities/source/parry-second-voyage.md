@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+- authority: parry1824
 - link: wikidata:Q51496923
 - link: url:https://archive.org/details/journalofsecondv00parr
 
@@ -16,6 +17,12 @@
 |---|---|---|---|
 | Parry | | yes | |
 | Parry, Second Voyage | | yes | the short title the book cites it by |
+
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Parry, II | | yes | | model:claude-opus-5-6 | mz |
 
 ## gloss
 

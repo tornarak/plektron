@@ -27,6 +27,13 @@
 | американскій | ru | yes | |
 | американцевъ | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| American whalers | | yes | | model:claude-opus-5-6 | mz |
+| Americans | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

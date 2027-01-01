@@ -27,6 +27,14 @@
 | бѣлый медвѣдь | ru | yes | | | |
 | бѣлый медвѣдище | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| polar bear | | yes | | model:claude-opus-5-6 | mz |
+| polar-bear | | yes | | model:claude-opus-5-6 | mz |
+| white bear | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

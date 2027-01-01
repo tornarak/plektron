@@ -15,6 +15,12 @@
 |---|---|---|---|
 | Patkanov | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Patkanov | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

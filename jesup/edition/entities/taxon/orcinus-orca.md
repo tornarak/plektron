@@ -26,6 +26,13 @@
 |---|---|---|---|
 | морскіе оборотни | ru | yes | “sea shape-shifters”; the 1900 book calls the animal a large dolphin, under the same Chukchee name |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| killer-whale | | once | | model:claude-opus-5-6 | mz |
+| killer-whales | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

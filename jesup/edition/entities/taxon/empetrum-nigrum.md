@@ -23,6 +23,12 @@
 |---|---|---|---|---|---|
 | Empetrum nigrum | | yes | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Empetrum nigrum | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -18,6 +18,12 @@
 | Caucasians | | yes | |
 | Caucasian | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Caucasian | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 A racial type in the anthropometry of 1904. Bogoras uses the word for Europeans in general, not for the peoples of the Caucasus. See [[people:physical-anthropology]].

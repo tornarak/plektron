@@ -31,6 +31,12 @@
 | {eskimo:Qa'a-ra'mkin} | ckt | yes | | model:claude-opus-5-6 | ed |
 | {eskimo:Kaara'mkak} | und | yes | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Tungus | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

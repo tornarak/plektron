@@ -18,6 +18,13 @@
 | Aleut | | once | |
 | Aleuts | | once | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Aleut | | once | | model:claude-opus-5-6 | mz |
+| Aleuts | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -20,6 +20,12 @@
 | Cape Anannon | | yes | | | |
 | Мыс Олюторский | ru | unprinted | | ed | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Cape Anannon | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Modern charts and the maps of Bogoras's time call this cape Мыс Олюторский. Bogoras uses that name for a different cape, [[place:cape-olutorsky]], on [[water:korf-bay]] (chukchi-1-032).

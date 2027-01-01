@@ -20,6 +20,13 @@
 | крылатая нерпа | ru | yes | |
 | winged seal | en | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Histriophoca fasciata | | yes | | model:claude-opus-5-6 | mz |
+| ribbon-seal | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

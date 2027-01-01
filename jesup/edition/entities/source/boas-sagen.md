@@ -15,6 +15,12 @@
 |---|---|---|---|
 | Indianische Sagen | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Indianische Sagen | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

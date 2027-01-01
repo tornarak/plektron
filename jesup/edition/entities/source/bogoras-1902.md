@@ -18,6 +18,12 @@
 | Bogoras, Anthropologist | | yes | | | |
 | American Anthropologist | | yes | | ed | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Bogoras, Anthropologist | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

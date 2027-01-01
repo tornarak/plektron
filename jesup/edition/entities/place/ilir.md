@@ -16,6 +16,12 @@
 | {I'lir} | ckt | yes | |
 | Култусно | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Култусно | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 In northern [[land:kamchatka]]. Its exact position is uncertain. Modern Kultushino (Култушино) is in the right district, a few kilometres from [[place:tilliran]] and [[place:alut]]. Bogoras's list places Ilir between these two. However, the two names differ by more than spelling.

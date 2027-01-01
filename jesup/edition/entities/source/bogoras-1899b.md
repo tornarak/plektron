@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+- authority: bogoraz1899
 
 ## aliases
 

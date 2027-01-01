@@ -26,6 +26,14 @@
 |---|---|---|---|
 | черный медвѣдь | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| brown bear | | yes | | model:claude-opus-5-6 | mz |
+| black bear | | yes | | model:claude-opus-5-6 | mz |
+| Black bears | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The book uses both “brown bear” and “black bear” for this species, and the Chukchi use one word for it. Other black bears do not live in the region. *U. americanus* is North American, and the range of *U. thibetanus* ends far south of the Kolyma. Some brown bears have dark coats.

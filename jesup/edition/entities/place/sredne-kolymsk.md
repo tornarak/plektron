@@ -30,6 +30,13 @@
 | Среднеколымскъ | ru | yes | |
 | Средній (Колымскъ) | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Sredne-Kolymsk | | yes | | model:claude-opus-5-6 | mz |
+| Sredne Kolymsk | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

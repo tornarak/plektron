@@ -32,6 +32,13 @@
 |---|---|---|---|---|---|
 | seal | | once | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| seals | | once | | model:claude-opus-5-6 | mz |
+| seal | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

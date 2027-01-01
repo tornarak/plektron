@@ -17,6 +17,12 @@
 |---|---|---|---|
 | sweet-brier | en | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| sweet-brier | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 In British usage *sweet-brier* means *R. rubiginosa*, which does not grow in Siberia. Accounts of northeastern Asia usually use the word for the prickly rose, *R. acicularis*. The page does not show which species Bogoras meant.

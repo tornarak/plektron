@@ -16,6 +16,12 @@
 |---|---|---|---|
 | Krause | | no | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Krause | | no | also his book | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

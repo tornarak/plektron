@@ -24,6 +24,14 @@
 | Заливъ Адмирала Бутакова | ru | yes | | | |
 | {C^ec^i'kin} {qu'im} | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {C^e'c^in} Bay | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Чечинская губа | ru | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Заливъ Адмирала Бутакова | ru | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+
 ## gloss
 
 (unwritten)

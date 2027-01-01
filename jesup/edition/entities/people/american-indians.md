@@ -27,6 +27,14 @@
 | индіецъ | ru | yes | |
 | индійцевъ | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| North American Indians | | yes | | model:claude-opus-5-6 | mz |
+| Indians | | once | | model:claude-opus-5-6 | mz |
+| American Indians | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

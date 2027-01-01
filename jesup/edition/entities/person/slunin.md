@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+
 ## aliases
 
 | form | lang | auto | note |
@@ -12,6 +13,12 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Slunin | | no | |
+
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Slunin | | no | also his book | model:claude-opus-5-6 | mz |
 
 ## gloss
 

@@ -17,6 +17,12 @@
 |---|---|---|---|
 | Rubus arcticus | la | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Rubus arcticus | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

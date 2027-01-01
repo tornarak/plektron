@@ -24,6 +24,12 @@
 |---|---|---|---|
 | Hedysarum obscurum | la | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Hedisarum obscurum | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

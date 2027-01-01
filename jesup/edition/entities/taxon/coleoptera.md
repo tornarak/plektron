@@ -31,6 +31,12 @@
 | beetle | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | beetles | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Beetles | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Beetles. Bogoras gives the Chukchi name for a small black beetle (chukchi-materials-1-041). Kjellman, whom he cites there, uses the name for all beetles (*Alla coloeoptera* in Swedish).

@@ -19,6 +19,14 @@
 | Krasheninnikoff II | | yes | |
 | Krasheninnikoff I | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Krasheninnikoff, II | | yes | | model:claude-opus-5-6 | mz |
+| Krasheninnikoff, I | | yes | | model:claude-opus-5-6 | mz |
+| Krasheninnikoff | | no | also the man | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

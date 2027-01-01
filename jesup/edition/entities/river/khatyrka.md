@@ -22,6 +22,13 @@
 | {Hati_'rkan} | | yes | | | |
 | Khatyrka | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Хатырка | ru | no | also the village | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| {Vati_'rkan} | ckt | no | the Chukchee form, also a village | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+
 ## gloss
 
-The river is east of the village of [[place:khatyrka]], which has the same Russian name.
+The Russians used the same name for the river Ilpi and its village, [[place:ilpi]], which are farther west.

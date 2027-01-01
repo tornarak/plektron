@@ -18,6 +18,13 @@
 | {Qare'n~i_n} | ckt | yes | |
 | Карага | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Qare'n~i_n} | kpy | yes | | model:claude-opus-5-6 | mz |
+| Карага | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

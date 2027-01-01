@@ -29,6 +29,13 @@
 | Нижнеколымскъ | ru | yes | | | |
 | нижнеколымчане | ru | yes | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Nishne-Kolymsk | | yes | | model:claude-opus-5-6 | mz |
+| Nishne Kolymsk | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

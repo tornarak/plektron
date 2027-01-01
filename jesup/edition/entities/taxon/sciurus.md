@@ -18,6 +18,13 @@
 | squirrel | en | once | |
 | squirrels | en | once | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| squirrels | | once | | model:claude-opus-5-6 | mz |
+| squirrel | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

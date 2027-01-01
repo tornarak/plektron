@@ -17,6 +17,12 @@
 |---|---|---|---|
 | Kamchadal | | once | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kamchadal | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

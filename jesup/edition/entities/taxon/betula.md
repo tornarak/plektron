@@ -19,6 +19,14 @@
 | birch-wood | en | yes | |
 | birch-bark | en | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| birch-bark | | yes | | model:claude-opus-5-6 | mz |
+| birch | | yes | | model:claude-opus-5-6 | mz |
+| birch-wood | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -34,6 +34,13 @@
 | bear | | once | | model:claude-opus-5-6 | ed |
 | bears | | once | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| bear | | once | | model:claude-opus-5-6 | mz |
+| bears | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The word “bear” alone often means the polar bear when the book has just mentioned polar bears (chukchi-1-183, chukchi-1-184, chukchi-2-135).

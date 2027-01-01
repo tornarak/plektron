@@ -21,6 +21,14 @@
 | Парень | ru | yes | |
 | Paren | | yes | the romanized Russian name |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Paren | | once | | model:claude-opus-5-6 | mz |
+| {Poi'ti_n} | kpy | yes | | model:claude-opus-5-6 | mz |
+| Парень | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 A Koryak village known for its iron-working (chukchi-1-076).

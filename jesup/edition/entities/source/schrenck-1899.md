@@ -20,6 +20,13 @@
 | Völker des Amur Landes | de | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | Reisen und Forschungen im Amur-Lande | de | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Schrenck, II | | yes | | model:claude-opus-5-6 | mz |
+| Schrenck | | no | also the man, and [[source:schrenck-1887]] | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

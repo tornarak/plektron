@@ -23,6 +23,12 @@
 | Gishiga Bay | | yes | |
 | Гижигинская губа | ru | unprinted | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Gishiga Bay | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+
 ## gloss
 
 Gizhiga Bay and [[water:penzhina-bay]] are the two arms of Shelikhov Gulf, in the northeast of the [[water:okhotsk-sea]]. The Taygonos peninsula separates them.

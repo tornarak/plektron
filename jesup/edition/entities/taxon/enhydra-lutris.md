@@ -18,6 +18,12 @@
 | sea-otters | en | yes | |
 | marine beavers | en | yes | glossed sea-otters on the page |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| sea-otters | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

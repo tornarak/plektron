@@ -18,6 +18,12 @@
 | Préhistorique | | yes | the short title the book cites it by |
 | G. Mortillet | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Préhistorique | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Gabriel de Mortillet's *Le Préhistorique: {=antiquité} de l'homme* (1883), "his well-known work on prehistoric man in France" (chukchi-1-097). Bogoras cites its claim that reindeer-breeding is impossible without the watch-dog. Mortillet took this claim from [[source:vogt]]. Authorities Quoted does not list the work.

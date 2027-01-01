@@ -22,6 +22,12 @@
 |---|---|---|---|
 | Майдель | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Maydell | | no | also his book | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

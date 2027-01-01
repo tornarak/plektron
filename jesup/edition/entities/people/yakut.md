@@ -24,6 +24,12 @@
 | якутъ | ru | yes | |
 | якутскій | ru | no | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Yakut | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

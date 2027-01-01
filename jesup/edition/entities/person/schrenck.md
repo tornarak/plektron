@@ -16,6 +16,12 @@
 |---|---|---|---|
 | Schrenck | | no | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Schrenck | | no | also his books | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

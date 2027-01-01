@@ -29,6 +29,12 @@
 | {Wol.va'ki_-r-imti'li_n} | kpy | yes | Koryak, “Crosswise-bow-carrier” | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | {Ulveiyinitilae_1n} | kpy | yes | Koryak, from Jochelson | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Orion | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

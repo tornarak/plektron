@@ -23,6 +23,13 @@
 | Имп. Академіи Наукъ | ru | yes | |
 | {=Académie} {=Impériale} des Sciences | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Imperial Academy of Sciences | | yes | | model:claude-opus-5-6 | mz |
+| Academy of Sciences | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

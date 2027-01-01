@@ -18,6 +18,13 @@
 | Rubus chamæmorus | la | yes | | | |
 | cloud-berry | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Rubus chamæmorus | | yes | | model:claude-opus-5-6 | mz |
+| cloud-berry | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

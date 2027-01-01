@@ -24,6 +24,14 @@
 |---|---|---|---|
 | экспедиція Джезупа | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Jesup Expedition | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Jesup North Pacific Expedition | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Siberian Expedition | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The expedition of 1897–1902 to the peoples of both shores of the North Pacific, financed by Morris K. Jesup and directed by [[person:boas]] for the American Museum of Natural History. Bogoras's journey of 1900–01 was part of it.

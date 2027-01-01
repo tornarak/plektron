@@ -17,6 +17,13 @@
 | Ursa Major | en | yes | |
 | {wi_yotki_n~a'uli_t} | ckt | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Ursa Major | | yes | | model:claude-opus-5-6 | mz |
+| Great Bear | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

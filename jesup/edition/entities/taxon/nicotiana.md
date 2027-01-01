@@ -17,6 +17,12 @@
 |---|---|---|---|
 | tobacco | en | once | "Turkish", Manchurian and American are trade grades, not taxa |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| tobacco | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

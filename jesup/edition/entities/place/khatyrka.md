@@ -16,9 +16,13 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| {I'lpi} | ckt | yes | |
-| Хатырка | ru | no | also [[river:khatyrka]]; the Russians apply it here too, per chukchi-1-359 fn 1 |
+
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Vati_'rkan} | ckt | no | also the river | model:claude-opus-5-6 | mz |
 
 ## gloss
 
-The name also refers to a river and to the whole country of that division of the [[people:kerek]]. The river now called [[river:khatyrka]] is farther east.
+Jochelson's {Vati_'rkan}, a village of the [[people:kerek]] with three houses, is probably this village, because its name in Chukchi today is the same. The books use the Russian name Khatyrka for another village, [[place:ilpi]], which is farther west.

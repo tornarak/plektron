@@ -17,7 +17,6 @@
 | Eagle | en | no | not the bird; chukchi-3-071 sets the same word for the Eagle of the exchange-marriage tale |
 | {Pehi'ttin} | ckt | yes | |
 | {Pa'hi_tti_n} | kpy | yes | |
-| {Pe'geten} | kpy | yes | |
 
 ## gloss
 

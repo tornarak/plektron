@@ -28,6 +28,15 @@
 | казацкій | ru | yes | | model:claude-opus-5-6/reads | mz |
 | Казачей | ru | yes | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| cossacks | | once | | model:claude-opus-5-6 | mz |
+| Cossacks | | once | | model:claude-opus-5-6 | mz |
+| Cossack | | once | | model:claude-opus-5-6 | mz |
+| cossack | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

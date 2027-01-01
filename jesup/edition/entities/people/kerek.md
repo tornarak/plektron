@@ -24,6 +24,12 @@
 | кэрэкъ | ru | yes | |
 | {chukchi-materials:Ke_1're_1k} | ckt | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kerek | | once | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+
 ## gloss
 
 A people between the [[people:chukchi]] and the [[people:koryak]].

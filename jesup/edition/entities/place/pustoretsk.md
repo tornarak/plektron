@@ -18,6 +18,13 @@
 | {Ewle'wun} | ckt | yes | |
 | Пусторѣцкъ | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Ewle'wun} | kpy | yes | | model:claude-opus-5-6 | mz |
+| Пусторѣцкъ | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

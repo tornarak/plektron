@@ -24,6 +24,12 @@
 |---|---|---|---|
 | Дежневъ | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Deshneff | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The modern village of [[place:dezhnyovo]] is named after him.

@@ -21,6 +21,13 @@
 | Мыс Говена | ru | unprinted | the modern chart's name for this cape |
 | Cape Govensky | | yes | the Russian maps' name for it |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Cape Alutorsky | | yes | | model:claude-opus-5-6 | mz |
+| Cape Govensky | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Modern charts call this cape Мыс Говена. They use the name Мыс Олюторский for [[place:cape-anannon]] (chukchi-1-032). On the same page, Dall's Eskimo colony “at Cape Olutorsky” is also at Cape Anannon.

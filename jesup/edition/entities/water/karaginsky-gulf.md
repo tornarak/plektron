@@ -19,6 +19,12 @@
 | Karagha Bay | | yes | |
 | Karagha | | no | also the island |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Karagha Bay | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -35,6 +35,13 @@
 |---|---|---|---|---|---|
 | hare | | once | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| hare | | once | | model:claude-opus-5-6 | mz |
+| hares | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The species is uncertain, because the book gives no Latin name.

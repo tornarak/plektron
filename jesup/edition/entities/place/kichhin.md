@@ -19,6 +19,12 @@
 | Кичиги | ru | yes | |
 | Старая Кичига | ru | unprinted | the site, now an urochishche |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Ki'c^hi_n} | kpy | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

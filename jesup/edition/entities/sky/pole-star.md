@@ -29,6 +29,13 @@
 | Motionless Star | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | {ae_1lka'p-an~a'i} | kpy | yes | Koryak, “nailed star” | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Polar Star | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| {koryak:Ac^ka'p-an~a'i} | kpy | yes | Koryak name, “nail-star” | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+
 ## gloss
 
 (unwritten)

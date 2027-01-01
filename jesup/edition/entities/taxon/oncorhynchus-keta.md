@@ -20,6 +20,14 @@
 | Oncorhynchus lagocephalus | la | yes | |
 | O. lagocephalus | la | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Oncorhynchus keta | | yes | | model:claude-opus-5-6 | mz |
+| O. keta | | yes | | model:claude-opus-5-6 | mz |
+| Oncorhynchus lagocephalus | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The chum salmon. The book calls it *pink salmon* on chukchi-1-190 and gives two Latin names, "O. lagocephalus or keta". The first is an old name of the same species. The modern pink salmon is [[taxon:oncorhynchus-gorbuscha]], which the book calls *humpback*.

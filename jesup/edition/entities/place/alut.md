@@ -19,6 +19,13 @@
 | Олюторскъ | ru | yes | |
 | Олюторка | ru | unprinted | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {A'lut} | kpy | yes | | model:claude-opus-5-6 | mz |
+| Олюторскъ | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

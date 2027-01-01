@@ -35,6 +35,13 @@
 | mouse | | once | | model:claude-opus-5-6 | ed |
 | mice | | once | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| mice | | once | | model:claude-opus-5-6 | mz |
+| mouse | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The “mice” that store roots on the tundra (chukchi-1-254) are voles or lemmings, [[taxon:arvicolinae]], and not true mice.

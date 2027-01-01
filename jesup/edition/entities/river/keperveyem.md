@@ -26,6 +26,13 @@
 | р. Россомашьей | | yes | | model:claude-opus-5-6/reads | mz |
 | рѣкѣ Россомашьей | ru | yes | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Wolverine River | | yes | | model:claude-opus-5-6 | mz |
+| Россомашья рѣка | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

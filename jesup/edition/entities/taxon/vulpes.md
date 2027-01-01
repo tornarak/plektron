@@ -34,6 +34,13 @@
 | fox | | once | | model:claude-opus-5-6 | ed |
 | foxes | | once | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| foxes | | once | | model:claude-opus-5-6 | mz |
+| fox | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The word “fox” alone may mean the white fox, [[taxon:vulpes-lagopus]], or the red fox, [[taxon:vulpes-vulpes]].

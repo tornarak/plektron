@@ -21,6 +21,13 @@
 | Okhotsk Sea | | yes | | | |
 | Sea of Okhotsk | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Sea of Okhotsk | | yes | | model:claude-opus-5-6 | mz |
+| Okhotsk Sea | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

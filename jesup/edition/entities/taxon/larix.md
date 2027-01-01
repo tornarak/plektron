@@ -20,6 +20,14 @@
 | larch-wood | en | yes | |
 | larchwood | en | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| larch | | yes | | model:claude-opus-5-6 | mz |
+| larch-tree | | yes | | model:claude-opus-5-6 | mz |
+| larch-wood | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

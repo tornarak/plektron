@@ -19,6 +19,13 @@
 | mushrooms | en | once | |
 | mushroom | en | once | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| fungus | | once | | model:claude-opus-5-6 | mz |
+| mushrooms | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

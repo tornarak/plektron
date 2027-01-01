@@ -19,6 +19,13 @@
 | Подкагерно | ru | yes | |
 | Подкагерное | ru | unprinted | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Pitka'hen~} | kpy | yes | | model:claude-opus-5-6 | mz |
+| Подкагерно | ru | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

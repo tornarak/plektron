@@ -19,6 +19,14 @@
 | Slunin II | | yes | |
 | Slunin I | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Slunin, I | | yes | | model:claude-opus-5-6 | mz |
+| Slunin, II | | yes | | model:claude-opus-5-6 | mz |
+| Slunin | | no | also the man | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -17,6 +17,12 @@
 |---|---|---|---|
 | Smith Sound | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Smith Sound | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Between Greenland and Ellesmere Island.

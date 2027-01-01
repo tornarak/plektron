@@ -11,6 +11,7 @@ import json
 import re
 from itertools import pairwise
 from pathlib import Path
+from unicodedata import normalize
 
 from . import questions as Q
 from .dispatch import take
@@ -73,6 +74,18 @@ def _row(root: Path, kind: str, q: dict) -> str:
         return row_name(root, "entity_link", {"line": q.get("line", ""), "form": expand(
             q["name"], root).text})
     return q["row"] if "row" in q else q["key"] or q["form"]
+
+
+def _named(row: str) -> str:
+    """The name in an entry question's `row`, its line left off."""
+    return normalize("NFD", row.split("/", 1)[1])
+
+
+def read_names(path: Path) -> set[str]:
+    """The names a file lists, one on a line, a native one as its `{key}`."""
+    return {normalize("NFD", s).strip("{}")
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if (s := line.strip()) and not s.startswith("#")}
 
 
 def _size(rows: object) -> int:
@@ -148,14 +161,23 @@ def _pictures(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[d
 
 
 def cut(root: Path, id_: str, refs: list[str], by: str, tick=None,
-        only: set[str] | None = None, agents: tuple[str, ...] = ("layout", "word")) -> dict:
+        only: set[str] | None = None, agents: tuple[str, ...] = ("layout", "word"),
+        names: set[str] | None = None) -> dict:
     """The round's batches as they would be dealt out to `agents`, writing nothing. `only` is
-    the words to ask about, and nothing else then is."""
+    the words to ask about, and nothing else then is. `names` is the names of the entry
+    agents' questions, by key: of those no entry covers, and of the lines several could."""
     asked = Q.ask(root, refs, tuple(k for k, v in Q.KINDS.items() if v.agent in agents)
                   if only is None else ("word",), tick)
     if only is not None:
         asked["word"] = [r for r in asked["word"] if r["form"] in only]
     asked = {**dict.fromkeys(Q.KINDS, []), **asked}
+    if names is not None:
+        for k in ("no_entry", "which_entry"):
+            asked[k] = [r for r in asked[k] if _named(r["row"]) in names]
+        found = {_named(r["row"]) for k in ("no_entry", "which_entry") for r in asked[k]}
+        if lost := sorted(names - found):
+            raise NoRound(f"nothing is asked of {', '.join(lost)}: `ruling open --kind "
+                          "no_entry` has each name as it is asked")
     # Nobody says what a picture shows who has not seen it.
     away = [r["row"] for r in asked["picture_text"] if not r["look"]]
     asked["picture_text"] = [r for r in asked["picture_text"] if r["look"]]
@@ -286,6 +308,17 @@ def release(root: Path, id_: str, under: Path = DIR) -> list[str]:
             if _state(root, id_, b["id"], under) == "out"]
     for b in gone:
         (folder(root, id_, under) / "claims" / b).unlink(missing_ok=True)
+    return gone
+
+
+def withdraw(root: Path, id_: str) -> list[str]:
+    """Take out of a round the batches no agent has taken: what they ask is open again to
+    whoever asks next. One taken or back stays."""
+    round_ = load(root, id_)
+    gone = [b["id"] for b in round_["batches"] if _state(root, id_, b["id"]) == "waiting"]
+    round_["batches"] = [b for b in round_["batches"] if b["id"] not in gone]
+    (folder(root, id_) / "queue.json").write_text(
+        json.dumps(round_, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return gone
 
 

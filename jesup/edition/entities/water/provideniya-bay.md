@@ -20,6 +20,12 @@
 | Plover Bay | | yes | the whalers' name, and the book's ordinary one |
 | Providence Bay | | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Plover Bay | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 Gondatti confuses it with [[water:tkachen-bay]] (chukchi-1-051).

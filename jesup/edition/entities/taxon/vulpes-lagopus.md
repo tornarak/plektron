@@ -39,6 +39,15 @@
 |---|---|---|---|---|---|
 | polar foxes | | once | | model:claude-opus-5-6 | ed |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Blue foxes | | yes | | model:claude-opus-5-6 | mz |
+| white foxes | | once | | model:claude-opus-5-6 | mz |
+| polar foxes | | once | | model:claude-opus-5-6 | mz |
+| White fox | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The arctic fox, which the book calls the white fox. The blue fox is a colour form of the same species. Older works often call this animal *Alopex lagopus*.

@@ -27,6 +27,12 @@
 | Якуннинъ | ru | yes | |
 | {chukchi-materials:Ja:ku'nni_1n} | ckt | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Pavlutsky | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

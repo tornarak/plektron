@@ -24,6 +24,12 @@
 |---|---|---|---|
 | Анадырская крѣпость | ru | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Anadyrsk | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The Russian fortress on the middle [[river:anadyr]], abandoned in the eighteenth century. The present town of [[place:anadyr]] developed from Mariinsky Post at the river's mouth.

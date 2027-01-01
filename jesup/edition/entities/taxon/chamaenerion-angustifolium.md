@@ -19,6 +19,12 @@
 | Epilobium angustifolium | la | yes | | | |
 | fire-weed | en | yes | | model:claude-opus-5-6 | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Epilobium angustifolium | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

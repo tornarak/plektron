@@ -22,6 +22,13 @@
 | Penshina River | | yes | the book's spelling |
 | Penshina | | no | also the bay |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Penshina | | no | | model:claude-opus-5-6 | mz |
+| Penshina River | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The river flows into [[water:penzhina-bay]] at the head of the Sea of Okhotsk.
