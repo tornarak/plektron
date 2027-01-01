@@ -62,3 +62,5 @@ but where they say so.
 - A letter cited on its own as a sound, `š` or `č`, goes in `resolved` and not in `native`.
 - **`reading sheets --out` needs the whole path**, from `/` down to `jesup/bogoras-mythology/review/PP-NNN/…`: a short one lands outside the book.
 - **A raised dot or other native mark never goes on an English word**: a stray dot beside one is a speck.
+- **A bowl over an `a`** (1-096, `Ilukal-Eñeˊr`) goes as one over `e` does: the letter bare, and the `doubt` "a bowl over the a".
+- **`as_printed` on a word broken over a line end** is keyed on the two halves joined, without the line-end hyphen, as `reading check` names it. The form the line itself prints does not clear it.

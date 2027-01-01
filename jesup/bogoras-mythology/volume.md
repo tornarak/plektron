@@ -112,3 +112,4 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   `g`s of each batch before accepting it.
 - **1-085 line 45**: the stroke before `Teiuˊäᵋk` is the broken arm of the T, not a stress.
 - **Held for the breve over `ᴇ`, besides those above**: 1-075, 1-083, 1-085.
+- **1-096 line 51 has a breve over `a`**, `Ilukăl-Eñeˊr`, clear on the scan; held with the others. 1-094 held for `kᴇ̆l-`.
