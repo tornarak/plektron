@@ -1,0 +1,265 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 55"
+  },
+  "1": {
+   "text": "boring camps, who were serving there as suitors, — they also went to sleep."
+  },
+  "2": {
+   "text": "The old man had a single unmarried daughter. Both of (the suitors) were"
+  },
+  "3": {
+   "text": "serving there with the desire of having her for a wife."
+  },
+  "4": {
+   "text": "The little infant awoke and began to cry, “Añaˊ, añaˊ, añaˊ!” The",
+   "native": "Añaˊ añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "mother and her female companions were sleeping quite soundly. So from"
+  },
+  "6": {
+   "text": "the outside, from the side of the outer tent,¹ the keˊlᴇ answered, “Añaˊ, añaˊ,",
+   "native": "keˊlᴇ Añaˊ añaˊ",
+   "resolved": "ᴇ = U+1D07 | ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "7": {
+   "text": "añaˊ!” Once more the infant cried, “Añaˊ, añaˊ, añaˊ!” and from the entrance-",
+   "native": "añaˊ Añaˊ añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "8": {
+   "text": "room was answered, “Añaˊ, añaˊ, añaˊ!” And still before the keˊlᴇ reached",
+   "native": "Añaˊ añaˊ añaˊ keˊlᴇ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "9": {
+   "text": "the entrance-room, the infant crept out from under the pillow, then rose and"
+  },
+  "10": {
+   "text": "strode over to the sleeping-room on the rear side."
+  },
+  "11": {
+   "text": "Before he could reach the rear-side sleeping-room, a boy who was there"
+  },
+  "12": {
+   "text": "awoke, and uttered a cry. Then the infant dropped down. All the people"
+  },
+  "13": {
+   "text": "awoke. “See there! the little infant has appeared (out of the sleeping-room)!”"
+  },
+  "14": {
+   "text": "and from under the pillow it still continued, “Añaˊ, añaˊ, añaˊ!”",
+   "native": "Añaˊ añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "15": {
+   "text": "The people awoke. “How strange it is! Think of them! The mother"
+  },
+  "16": {
+   "text": "and her female companions are still sleeping.” The old man, even, began to"
+  },
+  "17": {
+   "text": "ɪnpɪnaˊčhêên ênqaˊn qun-ñeˊekɪk, yaˊnřa-ñaw, ᴇnqaˊn ŭm ᴇnqaˊn ñačhɪñaundɵˊ- 1",
+   "native": "ɪnpɪnaˊčhêên ênqaˊn qun-ñeˊekɪk yaˊnřa-ñaw ᴇnqaˊn ŭm ᴇnqaˊn ñačhɪñaundɵˊ-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ê = e+U+0302 | ñ = n+U+0303 | ř = r+U+030C | ᴇ = U+1D07 | ŭ = u+U+0306 | ɵ = U+0275",
+   "as_printed": {
+    "ênqaˊn": "a small e with a roof, beside ᴇnqaˊn twice on the same line"
+   },
+   "second": {
+    "20": {
+     "read": "ênqaˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "old man’s that single woman-child, separate-woman, that one that from both sides for"
+  },
+  "19": {
+   "text": "kênat, — ñirenleˊñu, ᴇnqaˊat g̣eiˊlqäʟeet ɪˊmɪñ.",
+   "native": "kênat ñirenleˊñu ᴇnqaˊat g̣eiˊlqäʟeet ɪˊmɪñ",
+   "resolved": "ê = e+U+0302 | ñ = n+U+0303 | ˊ = U+02CA | ᴇ = U+1D07 | g̣ = g+U+0323 | ä = a+U+0308 | ʟ = U+029F | ɪ = U+026A"
+  },
+  "20": {
+   "text": "wife serving, — two of them, those have slept also."
+  },
+  "21": {
+   "text": "Nananaqaˊg̣cɪñɪn ŭm aˊmɪ g̣eg̣g̣euˊlɪn, nɪtêrg̣ɪrɵˊqên, “Añaˊ, añaˊ, añaˊ!”",
+   "native": "Nananaqaˊg̣cɪñɪn ŭm aˊmɪ g̣eg̣g̣euˊlɪn nɪtêrg̣ɪrɵˊqên Añaˊ añaˊ añaˊ",
+   "doubt": {
+    "Nananaqaˊg̣cɪñɪn": "Nananaqaˊg̣čɪñɪn, the c is printed with no caron"
+   },
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | ê = e+U+0302 | ɵ = U+0275",
+   "second": {
+    "11": {
+     "read": "Nananaqaˊg̣cɪñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "Infant little the awoke, he began to cry, “Añaˊ, añaˊ, añaˊ!”",
+   "native": "Añaˊ añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "23": {
+   "text": "ᴇʟaˊt qoˊn˙pŭ g̣eiˊlqäʟeet. Qän˙veˊr eˊur ñarg̣ɪnoiˊpŭ čottaˊg̣nêpŭ, “Añaˊ, añaˊ,",
+   "native": "ᴇʟaˊt qoˊn˙pŭ g̣eiˊlqäʟeet Qän˙veˊr eˊur ñarg̣ɪnoiˊpŭ čottaˊg̣nêpŭ Añaˊ añaˊ",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ŭ = u+U+0306 | g̣ = g+U+0323 | ä = a+U+0308 | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C | ê = e+U+0302",
+   "as_printed": {
+    "ᴇʟaˊt": "a final t is printed",
+    "qoˊn˙pŭ": "n with a raised dot after it, no tilde",
+    "čottaˊg̣nêpŭ": "the stress follows ta, none after nê"
+   },
+   "second": {
+    "3": {
+     "read": "ᴇʟaˊt",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "12": {
+     "read": "qoˊn˙pŭ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "75": {
+     "read": "čottaˊg̣nêpŭ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "The altogether have slept. So from the outside from the pillow’s “Añaˊ, añaˊ,",
+   "native": "Añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "25": {
+   "text": "mothers edge,",
+   "as_printed": {
+    "mothers": "no t is printed after the s"
+   },
+   "second": {
+    "27": {
+     "read": "mothers",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "añaˊ!” Kalaiˊña. Eˊnmen nananaqaˊg̣čɪñɪn, “Añaˊ, añaˊ, añaˊ!” Qän˙veˊr 5",
+   "native": "añaˊ Kalaiˊña Eˊnmen nananaqaˊg̣čɪñɪn Añaˊ añaˊ añaˊ Qän˙veˊr",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | č = c+U+030C | ɪ = U+026A | ä = a+U+0308 | ˙ = U+02D9"
+  },
+  "27": {
+   "text": "añaˊ!” by the keˊlᴇ big. Once more infant little the, “Añaˊ, añaˊ, añaˊ!” So",
+   "native": "añaˊ keˊlᴇ Añaˊ añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "28": {
+   "text": "tɪʟɪraiˊpŭ, “Añaˊ, añaˊ, añaˊ!” Eˊčhi tɪˊʟɪran taˊag̣nên, čot-yêˊñêtɪ pɪˊntɪqätyiᵋ",
+   "native": "tɪʟɪraiˊpŭ Añaˊ añaˊ añaˊ Eˊčhi tɪˊʟɪran taˊag̣nên čot-yêˊñêtɪ pɪˊntɪqätyiᵋ",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ŭ = u+U+0306 | ñ = n+U+0303 | č = c+U+030C | g̣ = g+U+0323 | ê = e+U+0302 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "29": {
+   "text": "from the “Añaˊ, añaˊ, añaˊ!” Before door house he touched, pillow to the appeared",
+   "native": "Añaˊ añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "30": {
+   "text": "door house, under side through"
+  },
+  "31": {
+   "text": "neneˊneqäi, quˊtyiᵋ ŭm aˊmên, qoiˊma-rouˊtɪ wêˊqätyiᵋ.",
+   "native": "neneˊneqäi quˊtyiᵋ ŭm aˊmên qoiˊma-rouˊtɪ wêˊqätyiᵋ",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ŭ = u+U+0306 | ê = e+U+0302 | ɪ = U+026A"
+  },
+  "32": {
+   "text": "infant little, he arose, to the rear-side he strode."
+  },
+  "33": {
+   "text": "sleeping-room"
+  },
+  "34": {
+   "text": "Eˊčhi qoiˊma-ron weˊqännin, qlaˊulqai qoiˊma-roˊkên kɪyeˊwkwiᵋ, qulileˊtyiᵋ.",
+   "native": "Eˊčhi qoiˊma-ron weˊqännin qlaˊulqai qoiˊma-roˊkên kɪyeˊwkwiᵋ qulileˊtyiᵋ",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ä = a+U+0308 | ê = e+U+0302 | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "35": {
+   "text": "Before rear-side sleep- he strode over, man little of the rear-side he awoke, gave voice."
+  },
+  "36": {
+   "text": "ing-room sleeping-room"
+  },
+  "37": {
+   "text": "ᴇn˙qaˊm pêkag̣taˊtyêᵋ têrg̣aˊtɪlɪn. ᴇn˙qaˊm rɪg̣g̣euˊninet ɪmɪloˊ. “Vai, vai,",
+   "native": "ᴇn˙qaˊm pêkag̣taˊtyêᵋ têrg̣aˊtɪlɪn ᴇn˙qaˊm rɪg̣g̣euˊninet ɪmɪloˊ Vai vai",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ᵋ = U+1D4B | ɪ = U+026A"
+  },
+  "38": {
+   "text": "Then fell down the crying one. Then they awoke all. “There, there,"
+  },
+  "39": {
+   "text": "neneˊneqäi pɪˊntɪqätyêᵋ.” Liˊen˙ čot-yêˊñkɪ, “Añaˊ, añaˊ, añaˊ!” 10",
+   "native": "neneˊneqäi pɪˊntɪqätyêᵋ Liˊen˙ čot-yêˊñkɪ Añaˊ añaˊ añaˊ",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | ˙ = U+02D9 | č = c+U+030C | ñ = n+U+0303"
+  },
+  "40": {
+   "text": "infant little appeared through.” And still pillow on the “Añaˊ, añaˊ, añaˊ!”",
+   "native": "Añaˊ añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "41": {
+   "text": "under side,"
+  },
+  "42": {
+   "text": "Kɪyaučaˊêᵋ ŭm reˊmkɪn, “Tɪteˊñen ñan, ɪnaˊnken! Vêˊnom ᴇrg̣ɪnaˊn!",
+   "native": "Kɪyaučaˊêᵋ ŭm reˊmkɪn Tɪteˊñen ñan ɪnaˊnken Vêˊnom ᴇrg̣ɪnaˊn",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˊ = U+02CA | ê = e+U+0302 | ᵋ = U+1D4B | ŭ = u+U+0306 | ñ = n+U+0303 | ᴇ = U+1D07 | g̣ = g+U+0323",
+   "as_printed": {
+    "Tɪteˊñen": "ends in n",
+    "ɪnaˊnken": "the last e has no roof"
+   },
+   "second": {
+    "43": {
+     "read": "“Tɪteˊñen",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "ɪnaˊnken!",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "All awoke people, “Wonderful! good gracious! Let them (be)!"
+  },
+  "44": {
+   "text": "¹ Čot-taˊgɪn (literally, “pillow’s edge”) is used to designate the outer tent. The pillows of the sleeping-",
+   "native": "Čot-taˊgɪn",
+   "doubt": {
+    "Čot-taˊgɪn": "Čot-taˊg̣ɪn, no dot is printed under the g"
+   },
+   "meaning": {
+    "Čot-taˊgɪn": "pillow’s edge"
+   },
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ɪ = U+026A",
+   "as_printed": {
+    "Čot-taˊgɪn": "the g has no dot under it at 4x"
+   },
+   "second": {
+    "6": {
+     "read": "Čot-taˊgɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "room form its outer border. Beyond that border the outer tent begins (cf. Vol. VII of this series, p. 171)."
+  }
+ }
+}

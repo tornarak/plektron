@@ -1,0 +1,196 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 53"
+  },
+  "1": {
+   "text": "deep!” He (the keˊlᴇ) thrust down his spear-shaft,¹ but could not touch the",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "2": {
+   "text": "ground. “Oh, it is deep! Let us leave it! Indeed, what shall we do?”"
+  },
+  "3": {
+   "text": "They left them. The next day the husband came, and saw the slaughtered"
+  },
+  "4": {
+   "text": "dog lying by the entrance. He said, “Oh, good gracious! I left all of my"
+  },
+  "5": {
+   "text": "house-mates quite safe, but what may have happened to them?” He gave a"
+  },
+  "6": {
+   "text": "start and forced an entrance. The woman appeared (from under the cover"
+  },
+  "7": {
+   "text": "of the sleeping-room). “Halloo! What is the matter with you?” — “Nothing."
+  },
+  "8": {
+   "text": "We are all right.” Only when in the sleeping-room did she tell him. Ended."
+  },
+  "9": {
+   "text": "nɪᵋyoᵋˊnên. “G̣uq, g̣emɪˊs˙qälɪn ŭm, aˊnɪ. Mɪnpêlaˊaᵋn ŭm, qailoˊkɪm miˊñkri 1",
+   "native": "nɪᵋyoᵋˊnên G̣uq g̣emɪˊs˙qälɪn ŭm aˊnɪ Mɪnpêlaˊaᵋn ŭm qailoˊkɪm miˊñkri",
+   "resolved": "ɪ = U+026A | ᵋ = U+1D4B | ˊ = U+02CA | ê = e+U+0302 | G̣ = G+U+0323 | g̣ = g+U+0323 | ˙ = U+02D9 | ä = a+U+0308 | ŭ = u+U+0306 | ñ = n+U+0303",
+   "as_printed": {
+    "Mɪnpêlaˊaᵋn": "stress stands after the a, none after the ê"
+   },
+   "second": {
+    "61": {
+     "read": "Mɪnpêlaˊaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "would be “Oh, deep! Let us leave it, indeed how"
+  },
+  "11": {
+   "text": "reached."
+  },
+  "12": {
+   "text": "mĭnɪˊntɪn.”",
+   "native": "mĭnɪˊntɪn",
+   "resolved": "ĭ = i+U+0306 | ɪ = U+026A | ˊ = U+02CA"
+  },
+  "13": {
+   "text": "should we act?”"
+  },
+  "14": {
+   "text": "Napêˊlaaᵋn. ɪrg̣aˊtɪk uwäᵋˊquč g̣eˊeʟ̣in, tɪˊʟɪnqač aᵋttɪqaˊanmio luᵋˊnin, iˊunin",
+   "native": "Napêˊlaaᵋn ɪrg̣aˊtɪk uwäᵋˊquč g̣eˊeʟ̣in tɪˊʟɪnqač aᵋttɪqaˊanmio luᵋˊnin iˊunin",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | g̣ = g+U+0323 | ä = a+U+0308 | č = c+U+030C | ʟ̣ = U+029F+U+0323 | ʟ = U+029F"
+  },
+  "15": {
+   "text": "They left it. To-morrow husband came, by the en- dog slaughtered he saw it, he said"
+  },
+  "16": {
+   "text": "trance-side so,"
+  },
+  "17": {
+   "text": "ᴇn˙ñoˊt, iˊwkwiᵋ, “G̣uq, ɪnaˊnkên ŭm. Emɪteˊt-ŭm tɪpêlaˊnat nɪmeˊlqinet, naˊqam",
+   "native": "ᴇn˙ñoˊt iˊwkwiᵋ G̣uq ɪnaˊnkên ŭm Emɪteˊt-ŭm tɪpêlaˊnat nɪmeˊlqinet naˊqam",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B | G̣ = G+U+0323 | ɪ = U+026A | ê = e+U+0302 | ŭ = u+U+0306",
+   "note": "a small comma-like mark stands at the upper left of the i of iˊwkwiᵋ, not keyed; the second letter of ɪnaˊnkên is a broken n",
+   "class": "artifact"
+  },
+  "18": {
+   "text": "he spoke, “Oh, my! Indeed, I left them good ones, but"
+  },
+  "19": {
+   "text": "ŭm ɪʟoˊn reᵋˊäᵋt?” G̣ečeññiteˊʟin. Tɪˊttɪl nênarkɪpčeuˊqên, ᴇˊn˙kɪ ñeˊwän 5",
+   "native": "ŭm ɪʟoˊn reᵋˊäᵋt G̣ečeññiteˊʟin Tɪˊttɪl nênarkɪpčeuˊqên ᴇˊn˙kɪ ñeˊwän",
+   "resolved": "ŭ = u+U+0306 | ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ᵋ = U+1D4B | ä = a+U+0308 | G̣ = G+U+0323 | č = c+U+030C | ñ = n+U+0303 | ê = e+U+0302 | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "20": {
+   "text": "what is the He gave a start. To the he gave a push, then wife"
+  },
+  "21": {
+   "text": "matter with them?” entrance"
+  },
+  "22": {
+   "text": "ureˊwkwiᵋ. “Mei, räᵋˊ-turi?” — “Êloˊ, nɪmeˊl-muri.” Wŭᵋˊtku reˊlku tuˊwnên.",
+   "native": "ureˊwkwiᵋ Mei räᵋˊ-turi Êloˊ nɪmeˊl-muri Wŭᵋˊtku reˊlku tuˊwnên",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ä = a+U+0308 | Ê = E+U+0302 | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302"
+  },
+  "23": {
+   "text": "appeared. “Halloo! what is with — “No, good is with us.” Only at first in the she told him."
+  },
+  "24": {
+   "text": "you?” sleeping-"
+  },
+  "25": {
+   "text": "room"
+  },
+  "26": {
+   "text": "Pläg̣iˊ.",
+   "native": "Pläg̣iˊ",
+   "resolved": "ä = a+U+0308 | g̣ = g+U+0323 | ˊ = U+02CA"
+  },
+  "27": {
+   "text": "The end."
+  },
+  "28": {
+   "text": "Told by Aqaˊñña, a Maritime Chukchee woman, at Mariinsky Post, October, 1900.",
+   "native": "Aqaˊñña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "29": {
+   "text": "8. (The Child-Monster.)"
+  },
+  "30": {
+   "text": "One time some people lived in an underground house. It had three"
+  },
+  "31": {
+   "text": "sleeping-rooms. That of the son was on the eastern side; that of the father"
+  },
+  "32": {
+   "text": "was on the western side; the third one was in the middle, on the rear side"
+  },
+  "33": {
+   "text": "of the house. This last was another man’s. They lived in group-marriage,"
+  },
+  "34": {
+   "text": "and their habitations stood quite close to one another."
+  },
+  "35": {
+   "text": "Eˊnmen quˊtti walqaraˊlɪt; ñĭroˊq yoˊrot, qol eˊkkin yoroˊñɪ aivaˊʟonqar,",
+   "native": "Eˊnmen quˊtti walqaraˊlɪt ñĭroˊq yoˊrot qol eˊkkin yoroˊñɪ aivaˊʟonqar",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ĭ = i+U+0306 | ʟ = U+029F",
+   "as_printed": {
+    "eˊkkin": "two k, each with its own ascender and arms"
+   },
+   "second": {
+    "67": {
+     "read": "eˊkkin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "Once some (living in) the three sleeping- one son’s sleeping- (to) the windward"
+  },
+  "37": {
+   "text": "jaw-bone house; rooms, room side;"
+  },
+  "38": {
+   "text": "ɪnpɪnaˊchêên ᴇʟɪˊg̣ɪnên yoroˊñɪ aig̣ɪs˙qoˊonqar; qol qoiˊmaron wŭˊt˙hɪčɪ, tuˊmg̣ɪn",
+   "native": "ɪnpɪnaˊchêên ᴇʟɪˊg̣ɪnên yoroˊñɪ aig̣ɪs˙qoˊonqar qol qoiˊmaron wŭˊt˙hɪčɪ tuˊmg̣ɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ᴇ = U+1D07 | ʟ = U+029F | g̣ = g+U+0323 | ñ = n+U+0303 | ˙ = U+02D9 | ŭ = u+U+0306 | č = c+U+030C",
+   "as_printed": {
+    "tuˊmg̣ɪn": "m with three stems, then g with a dot under, ɪ and n"
+   },
+   "second": {
+    "95": {
+     "read": "tuˊmg̣ɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "old man’s father’s sleeping- (to) the leeward side; the rear-side (in) the middle, strangers’"
+  },
+  "40": {
+   "text": "room other sleeping-room"
+  },
+  "41": {
+   "text": "ᴇnqaˊn, qoˊnɪrɪm g̣eñewtuˊmg̣eʟeet ᴇnqaˊnat g̣ačɪmčêˊêra. 10",
+   "native": "ᴇnqaˊn qoˊnɪrɪm g̣eñewtuˊmg̣eʟeet ᴇnqaˊnat g̣ačɪmčêˊêra",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ñ = n+U+0303 | ʟ = U+029F | č = c+U+030C | ê = e+U+0302"
+  },
+  "42": {
+   "text": "that, because in the group-marriage those with the near house"
+  },
+  "43": {
+   "text": "were they, (to the house)."
+  },
+  "44": {
+   "text": "¹ He thought the blood of the dog was a deep river."
+  }
+ }
+}

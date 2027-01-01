@@ -1,0 +1,247 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 61"
+  },
+  "1": {
+   "text": "it, all of them. “Oh, there! Stop it! Oh!” They felt afraid. Notwith-"
+  },
+  "2": {
+   "text": "standing, it continued, “Ototototototoiˊ!” — “And now you may jostle me with",
+   "native": "Ototototototoiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "your elbows, as before.” — “Ototototototoiˊ, otatatatatataiˊ!” With one breath",
+   "native": "Ototototototoiˊ otatatatatataiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "4": {
+   "text": "the keˊlᴇ swallowed all the people, the doers of violence. He killed them all.",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "5": {
+   "text": "The end."
+  },
+  "6": {
+   "text": "“ɪ, tuˊn-nikeˊk. Räᵋˊnut?” Tɪl-eimeˊwä iˊtɪ quliˊqul. Naaˊlomg̣aᵋn ɪmɪloˊ. 1",
+   "native": "ɪ tuˊn-nikeˊk Räᵋˊnut Tɪl-eimeˊwä iˊtɪ quliˊqul Naaˊlomg̣aᵋn ɪmɪloˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323",
+   "as_printed": {
+    "iˊtɪ": "a dotted i before the stress, not an e"
+   },
+   "second": {
+    "55": {
+     "read": "iˊtɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "“Oh, how suddenly! What?” Grad- approaching was voice. They heard it all."
+  },
+  "8": {
+   "text": "ually",
+   "as_printed": {
+    "ually": "u a l l y, the rest of Grad- on the row above"
+   },
+   "second": {
+    "50": {
+     "read": "ually",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "“Tag̣aˊm, qapaˊaeᵋ, g̣ŭm!” Aˊyɪlha, miˊñkri. Venliˊi, “Ototototototoiˊ” —",
+   "native": "Tag̣aˊm qapaˊaeᵋ g̣ŭm Aˊyɪlha miˊñkri Venliˊi Ototototototoiˊ",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ᵋ = U+1D4B | ŭ = u+U+0306 | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "10": {
+   "text": "“Well, now, cease, oh!” In fear, certainly. Still, “Ototototototoiˊ!” —",
+   "native": "Ototototototoiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "“ᴇn˙ñataˊl kirveteˊru qineteiˊkɪtɪk.” — “Ototototototoiˊ, otatatatatataiˊ!” Vɪyêˊɪrg̣a",
+   "native": "ᴇn˙ñataˊl kirveteˊru qineteiˊkɪtɪk Ototototototoiˊ otatatatatataiˊ Vɪyêˊɪrg̣a",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "12": {
+   "text": "“From this elbow jostling act on me.” — “Ototototototoiˊ, otatatatatataiˊ!” (With his)",
+   "native": "Ototototototoiˊ otatatatatataiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "time on breath"
+  },
+  "14": {
+   "text": "vɪˊyi-tiuiˊwunin reˊmkɪn, termečɪˊñɪlɪt, timiˊtkɵnênat. Plägiˊ!",
+   "native": "vɪˊyi-tiuiˊwunin reˊmkɪn termečɪˊñɪlɪt timiˊtkɵnênat Plägiˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303 | ɵ = U+0275 | ê = e+U+0302 | ä = a+U+0308",
+   "as_printed": {
+    "Plägiˊ": "dot under g, dotted i and stress stroke all clear"
+   },
+   "second": {
+    "93": {
+     "read": "Pläg̣iˊ!",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "breathing he drew (the) people, the violence-doers, he killed all of them. Finished."
+  },
+  "16": {
+   "text": "them in"
+  },
+  "17": {
+   "text": "Told by Vɪyêˊnto the Blind, a Maritime Chukchee man, at Mariinsky Post, October, 1900.",
+   "native": "Vɪyêˊnto",
+   "resolved": "ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA",
+   "doubt": {
+    "Mariinsky": "Mariïnsky, a smaller second dot right of the dot of the second i"
+   },
+   "second": {
+    "70": {
+     "read": "at Mariinsky",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "10. (Uˊmqäqäi’s Adventure.)",
+   "native": "Uˊmqäqäi’s",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "19": {
+   "text": "This, indeed, is not a story, it is actual fact concerning somewhat ancient"
+  },
+  "20": {
+   "text": "times. A certain man lived in the olden time. In those days the keˊlᴇ evil",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "keˊlᴇ": "evil spirits"
+   }
+  },
+  "21": {
+   "text": "spirits were going around visible, just like our own people, quite openly."
+  },
+  "22": {
+   "text": "Then in the Telqäˊp land one Uˊmqäqäi and his companions were going",
+   "native": "Telqäˊp Uˊmqäqäi",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "23": {
+   "text": "somewhere, driving reindeer. There were three of them, all reindeer-drivers."
+  },
+  "24": {
+   "text": "So many they were. Then they saw a herd, and passed by on the outside"
+  },
+  "25": {
+   "text": "of it. They also passed by houses. There were three houses, but nobody"
+  },
+  "26": {
+   "text": "noticed them. They were quite invisible, were not seen at all by the keˊlet,",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "27": {
+   "text": "just as at present an evil spirit is invisible to us."
+  },
+  "28": {
+   "text": "Qarêˊmên iᵋˊtɪk lŭˊmñɪl, pɪˊñɪl meč telenyeˊpkin. Eˊnmen qol g̣iˊʟ̣in, telen- 5",
+   "native": "Qarêˊmên iᵋˊtɪk lŭˊmñɪl pɪˊñɪl meč telenyeˊpkin Eˊnmen qol g̣iˊʟ̣in telen-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | ŭ = u+U+0306 | ñ = n+U+0303 | č = c+U+030C | g̣ = g+U+0323 | ʟ̣ = U+029F+U+0323"
+  },
+  "29": {
+   "text": "It is not indeed a story, (real) some- of old time. Then some was, in the old"
+  },
+  "30": {
+   "text": "tiding what one"
+  },
+  "31": {
+   "text": "yeˊp ŭm aˊmɪ. Čit vai kaˊmak keˊlᴇ ᴇččakaˊta nɪleiˊwuqin, qänuˊr vai muˊrg̣in",
+   "native": "yeˊp ŭm aˊmɪ Čit vai kaˊmak keˊlᴇ ᴇččakaˊta nɪleiˊwuqin qänuˊr vai muˊrg̣in",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | Č = C+U+030C | ᴇ = U+1D07 | č = c+U+030C | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "nɪleiˊwuqin": "the letter after the stress has the four strokes of a w"
+   },
+   "second": {
+    "66": {
+     "read": "nɪleiˊwuqin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "time indeed. Of yore evil spirit keˊlᴇ in the outside travelled, like our",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "33": {
+   "text": "reˊmkɪn, ᴇččakaˊta liˊen˙.",
+   "native": "reˊmkɪn ᴇččakaˊta liˊen˙",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | č = c+U+030C | ˙ = U+02D9"
+  },
+  "34": {
+   "text": "people, in the outside only."
+  },
+  "35": {
+   "text": "ᴇn˙qaˊm Telqäˊpɪk rai Umqäqäiˊɪnti g̣ekeˊñɪlɪt miˊñkri g̣eekeˊñɪtkulinet,",
+   "native": "ᴇn˙qaˊm Telqäˊpɪk rai Umqäqäiˊɪnti g̣ekeˊñɪlɪt miˊñkri g̣eekeˊñɪtkulinet",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "36": {
+   "text": "Then in the Telqäˊp- there Uˊmqäqäi and driving rein- wheresoever they were driving,",
+   "native": "Telqäˊp- Uˊmqäqäi",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "37": {
+   "text": "land companions deer"
+  },
+  "38": {
+   "text": "ñĭroˊrg̣arɪ, ñĭroˊq g̣ekeˊñɪlɪt, en˙ñiˊn˙mŭkeˊlɪt ᴇnqanaˊt. Eˊnmen luˊur vai ñeˊlvŭl",
+   "native": "ñĭroˊrg̣arɪ ñĭroˊq g̣ekeˊñɪlɪt en˙ñiˊn˙mŭkeˊlɪt ᴇnqanaˊt Eˊnmen luˊur vai ñeˊlvŭl",
+   "resolved": "ñ = n+U+0303 | ĭ = i+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ŭ = u+U+0306 | ᴇ = U+1D07",
+   "as_printed": {
+    "ᴇnqanaˊt": "stress stands after the second a, before t"
+   },
+   "second": {
+    "63": {
+     "read": "ᴇnqanaˊt.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "three of them, three driving (with so many they were. Then also herd"
+  },
+  "40": {
+   "text": "reindeer),"
+  },
+  "41": {
+   "text": "ŭm ᴇˊn˙kɪ ñalvŭlɪnolhaˊta nɪalaˊqênat yaraˊg̣tɪ, eˊnmen ñĭroˊq yaˊrat vaˊnêvan 10",
+   "native": "ŭm ᴇˊn˙kɪ ñalvŭlɪnolhaˊta nɪalaˊqênat yaraˊg̣tɪ eˊnmen ñĭroˊq yaˊrat vaˊnêvan",
+   "resolved": "ŭ = u+U+0306 | ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9 | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302 | g̣ = g+U+0323 | ĭ = i+U+0306",
+   "as_printed": {
+    "yaˊrat": "stress stroke alone after the a, no raised letter before it; ends in t"
+   },
+   "second": {
+    "81": {
+     "read": "yaˊrat",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "there by the herd’s border they passed to the houses; then three houses, not at all"
+  }
+ }
+}

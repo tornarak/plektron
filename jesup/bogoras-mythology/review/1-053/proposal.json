@@ -1,0 +1,259 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 51"
+  },
+  "1": {
+   "text": "away, at first to the reindeer-herd, then to the open country. After that the"
+  },
+  "2": {
+   "text": "reindeer brought her back, and her backbone was all (torn off) and destroyed."
+  },
+  "3": {
+   "text": "From there the reindeer took her to the reindeer-herd again, running. After"
+  },
+  "4": {
+   "text": "a while it brought her back, and her whole body was destroyed. Merely her"
+  },
+  "5": {
+   "text": "legs were left unbroken. After that, before (the time when) only her legs"
+  },
+  "6": {
+   "text": "were left, he unharnessed the reindeer."
+  },
+  "7": {
+   "text": "Before he freed it, it fell down and died. Then the master began to"
+  },
+  "8": {
+   "text": "cough in the manner of a reindeer; and he was tearing (the ground) all the"
+  },
+  "9": {
+   "text": "time, reindeer-like. After that he fell, swooning. Then he died. The end."
+  },
+  "10": {
+   "text": "läᵋleˊñkɪ ŭm vai. Eˊnmen vai wuˊrrɪ ᴇnqaˊn g̣amaˊtɪñolên, eˊnmen yaˊnɵt 1",
+   "native": "läᵋleˊñkɪ ŭm vai Eˊnmen vai wuˊrrɪ ᴇnqaˊn g̣amaˊtɪñolên eˊnmen yaˊnɵt",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ŭ = u+U+0306 | ᴇ = U+1D07 | g̣ = g+U+0323 | ê = e+U+0302 | ɵ = U+0275"
+  },
+  "11": {
+   "text": "in the winter-time, also. Then so that one it has drawn her, then at first"
+  },
+  "12": {
+   "text": "qaačɪkoiˊpŭ, qän˙veˊr ᴇˊn˙ki notaˊg̣tɪ, qän˙veˊr ᴇˊn˙kɪ rɪpkireˊnnin qaˊata, eˊun",
+   "native": "qaačɪkoiˊpŭ qän˙veˊr ᴇˊn˙ki notaˊg̣tɪ qän˙veˊr ᴇˊn˙kɪ rɪpkireˊnnin qaˊata eˊun",
+   "resolved": "č = c+U+030C | ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | ä = a+U+0308 | ˙ = U+02D9 | ᴇ = U+1D07 | g̣ = g+U+0323",
+   "as_printed": {
+    "ᴇˊn˙ki": "the last letter is a dotted i",
+    "qaˊata": "ends in ta, then a comma"
+   },
+   "second": {
+    "31": {
+     "read": "ᴇˊn˙ki",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "qaˊata,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "to the reindeer- after that there to the (open) after that there it brought her by the and"
+  },
+  "14": {
+   "text": "herd, country, back reindeer,"
+  },
+  "15": {
+   "text": "qeˊptiril g̣eteˊlpɪlin. Neˊme ᴇˊn˙ko ñan rɪqaˊantounên, neˊme iremyeˊtyiᵋ. Neˊme",
+   "native": "qeˊptiril g̣eteˊlpɪlin Neˊme ᴇˊn˙ko ñan rɪqaˊantounên neˊme iremyeˊtyiᵋ Neˊme",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ê = e+U+0302 | ᵋ = U+1D4B",
+   "doubt": {
+    "rɪqaˊantounên": "the n before ê is broken at the arch and looks like r and a stem; rɪqaˊantourɪên"
+   },
+   "as_printed": {
+    "ᴇˊn˙ko": "ends in o"
+   },
+   "second": {
+    "40": {
+     "read": "ᴇˊn˙ko",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "59": {
+     "read": "rɪqaˊantounên,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "her back- was finished. Again from there it brought her to the again it galloped. Again"
+  },
+  "17": {
+   "text": "bone reindeer-herd,"
+  },
+  "18": {
+   "text": "ᴇtoˊ-qaiaˊqañ rɪpkireˊnnin, uwiˊg̣ g̣eteˊlpɪlin. Erreˊč ŭm am-g̣ɪtkaˊt g̣eg̣nuˊlinet.",
+   "native": "ᴇtoˊ-qaiaˊqañ rɪpkireˊnnin uwiˊg̣ g̣eteˊlpɪlin Erreˊč ŭm am-g̣ɪtkaˊt g̣eg̣nuˊlinet",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ŭ = u+U+0306",
+   "as_printed": {
+    "ᴇtoˊ-qaiaˊqañ": "begins with a small capital E with no roof"
+   },
+   "second": {
+    "8": {
+     "read": "ᴇtoˊ-qaiaˊqañ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "after a while it brought her the body was finished. Only mere legs were left not"
+  },
+  "20": {
+   "text": "back, consumed."
+  },
+  "21": {
+   "text": "ᴇnřaˊq ŭm ᴇˊn˙ko eˊčhi am-g̣ɪtkaˊt neˊlyäᵋt, wɪyaˊnnênat. 5",
+   "native": "ᴇnřaˊq ŭm ᴇˊn˙ko eˊčhi am-g̣ɪtkaˊt neˊlyäᵋt wɪyaˊnnênat",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ŭ = u+U+0306 | ˙ = U+02D9 | č = c+U+030C | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ê = e+U+0302"
+  },
+  "22": {
+   "text": "Now from there before only legs were (left), he unharnessed"
+  },
+  "23": {
+   "text": "(the reindeer)."
+  },
+  "24": {
+   "text": "Eˊčhi wɪyaˊnnên qoraˊñɪ, qaplêtaˊt ŭm qoraˊñi, viᵋˊiᵋ. ᴇnřaˊq ᴇnqaˊn êˊtɪn",
+   "native": "Eˊčhi wɪyaˊnnên qoraˊñɪ qaplêtaˊt ŭm qoraˊñi viᵋˊiᵋ ᴇnřaˊq ᴇnqaˊn êˊtɪn",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ᵋ = U+1D4B | ᴇ = U+1D07 | ř = r+U+030C",
+   "as_printed": {
+    "qoraˊñi": "ends in a dotted i",
+    "êˊtɪn": "ends in n"
+   },
+   "second": {
+    "56": {
+     "read": "qoraˊñi,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "96": {
+     "read": "êˊtɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "Before he unharnessed the reindeer, fell down the reindeer, died. Now that owner"
+  },
+  "26": {
+   "text": "qaˊamêl g̣atalhaˊtɪñolên, eˊur vai ᴇˊn˙ki qaˊamêl nuwêˊttatqên, em-leuˊtä vai.",
+   "native": "qaˊamêl g̣atalhaˊtɪñolên eˊur vai ᴇˊn˙ki qaˊamêl nuwêˊttatqên em-leuˊtä vai",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308"
+  },
+  "27": {
+   "text": "reindeer-like began to cough, and also there reindeer-like he was tearing always with"
+  },
+  "28": {
+   "text": "(the ground) with his head."
+  },
+  "29": {
+   "text": "his antlers,"
+  },
+  "30": {
+   "text": "Qän˙ver nenkeˊirreuqin. Viᵋˊiᵋ. Erreˊč.¹",
+   "native": "Qän˙ver nenkeˊirreuqin Viᵋˊiᵋ Erreˊč",
+   "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ᵋ = U+1D4B | č = c+U+030C",
+   "as_printed": {
+    "Qän˙ver": "no stress mark over the e"
+   },
+   "second": {
+    "9": {
+     "read": "Qän˙ver",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "After that he fell, swooning. He died. The end."
+  },
+  "32": {
+   "text": "Told by Qoˊtirg̣ɪn, a Maritime Chukchee man, in the village Mɪˊs˙qᴀn, in March, 1901.",
+   "native": "Qoˊtirg̣ɪn Mɪˊs˙qᴀn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ᴀ = U+1D00"
+  },
+  "33": {
+   "text": "7. (The Visit of the Keˊlet.)",
+   "native": "Keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "Once a small house stood alone in the wilderness. The keˊlet were going",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "to visit it. Only a woman and her children were at home. The man, her"
+  },
+  "36": {
+   "text": "Eˊnmen ᴇnneˊn yaraˊqai g̣antɵˊmñawa, keleˊtä nênaˊyoᵋqên. ᴇn˙qaˊn ᴇˊn˙kɪ",
+   "native": "Eˊnmen ᴇnneˊn yaraˊqai g̣antɵˊmñawa keleˊtä nênaˊyoᵋqên ᴇn˙qaˊn ᴇˊn˙kɪ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | g̣ = g+U+0323 | ɵ = U+0275 | ñ = n+U+0303 | ä = a+U+0308 | ê = e+U+0302 | ᵋ = U+1D4B | ˙ = U+02D9 | ɪ = U+026A",
+   "as_printed": {
+    "ᴇnneˊn": "the vowel before the stress is e"
+   },
+   "second": {
+    "14": {
+     "read": "ᴇnneˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "Once one house small lost (in the wilder- by the was visited. Then there"
+  },
+  "38": {
+   "text": "ness), keˊlet",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "erreˊč ñeˊus˙qät, eˊur ñiˊnqäg̣ti ᴇˊn˙kɪ, qoraˊk ŭm qlaˊulqai uwäᵋˊquč; ra-g̣roˊl- 10",
+   "native": "erreˊč ñeˊus˙qät eˊur ñiˊnqäg̣ti ᴇˊn˙kɪ qoraˊk ŭm qlaˊulqai uwäᵋˊquč ra-g̣roˊl-",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ɪ = U+026A | ŭ = u+U+0306 | ᵋ = U+1D4B"
+  },
+  "40": {
+   "text": "only woman, also children there, with the man small husband; house from",
+   "as_printed": {
+    "only": "o n l y on the scan"
+   },
+   "second": {
+    "3": {
+     "read": "only",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "reindeer"
+  },
+  "42": {
+   "text": "¹ Most of the episodes contained in this story are borrowed from well-known Chukchee Stories, —"
+  },
+  "43": {
+   "text": "“Eleˊndi and his Sons,” “The Shaman with Warts,” etc. These were published in my Russian edition of Chuk-",
+   "native": "Eleˊndi",
+   "resolved": "ˊ = U+02CA"
+  },
+  "44": {
+   "text": "chee Materials, collected in the Kolyma country. Here the episodes in question appear in an abbreviated form."
+  },
+  "45": {
+   "text": "Still they prove the uniformity of Chukchee folk-lore from the Kolyma River to the Pacific Ocean."
+  },
+  "46": {
+   "text": "7—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}

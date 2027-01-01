@@ -1,0 +1,233 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "52 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "husband, was with the herd. On the rear side of the house was a funeral-"
+  },
+  "2": {
+   "text": "place, and there lay a corpse. One time the woman showed herself to the"
+  },
+  "3": {
+   "text": "middle from the sleeping-room,¹ and saw the dead one. In the evening the"
+  },
+  "4": {
+   "text": "woman saw him. “Ah, ah! where are you from?” — “No. I am your neigh-"
+  },
+  "5": {
+   "text": "bor. I came to see you. Oh, enough! You do not know. Keˊlet are going",
+   "native": "Keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "6": {
+   "text": "to visit you, and they are already near by.”"
+  },
+  "7": {
+   "text": "A little dog was there, a tiny one, somewhere in the sleeping-room or"
+  },
+  "8": {
+   "text": "in the outer tent. “Oh, there is no need of (grudging) this little dog. Now,"
+  },
+  "9": {
+   "text": "then, I am going back. Come out and go with me, along my road.”"
+  },
+  "10": {
+   "text": "She dressed herself, carried out the little dog and slaughtered it behind"
+  },
+  "11": {
+   "text": "the house. Then she drew a line with blood all around the house. “Now,"
+  },
+  "12": {
+   "text": "enter! They are coming yonder.”"
+  },
+  "13": {
+   "text": "“Oh, how is it, it stays on the other shore? What, now on the island?"
+  },
+  "14": {
+   "text": "From what point must I begin? Let it be from there. Oh, it seems to be"
+  },
+  "15": {
+   "text": "mɪnqal ᴇnqaˊn viᵋˊlɪn palaˊwkun nɪtvaˊqên, luˊur ŭm ᴇnqaˊn am-g̣ɪnoˊn-roiˊpŭ 1",
+   "native": "mɪnqal ᴇnqaˊn viᵋˊlɪn palaˊwkun nɪtvaˊqên luˊur ŭm ᴇnqaˊn am-g̣ɪnoˊn-roiˊpŭ",
+   "resolved": "ɪ = U+026A | ᴇ = U+1D07 | ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302 | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "16": {
+   "text": "the rear there dead one funeral-place² is there, and then that from the middle sleep-"
+  },
+  "17": {
+   "text": "side ing-room"
+  },
+  "18": {
+   "text": "g̣eweˊrwulin ñeˊus˙qät, qäˊʟii viᵋˊlɪn. Aivêˊčhɪla ñeˊus˙qätä g̣iteˊnin. “Kekeˊ,",
+   "native": "g̣eweˊrwulin ñeˊus˙qät qäˊʟii viᵋˊlɪn Aivêˊčhɪla ñeˊus˙qätä g̣iteˊnin Kekeˊ",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308 | ʟ = U+029F | ᵋ = U+1D4B | ɪ = U+026A | ê = e+U+0302 | č = c+U+030C",
+   "as_printed": {
+    "qäˊʟii": "the stress stands after ä, before the small capital ʟ, with two dotted i after it"
+   },
+   "second": {
+    "33": {
+     "read": "qäˊʟii",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "showed herself woman, and this the dead By the evening woman he was seen. “Ah, ah,"
+  },
+  "20": {
+   "text": "from under the skirt (was) one."
+  },
+  "21": {
+   "text": "mêñkoˊkên?” — “Eˊʟe, ɪnaaˊl-ê-ŭm g̣ɪnɪkeiˊ-g̣ŭm tɪyeˊtyäᵋk. G̣uq, rattan˙ñaˊwñɪn!",
+   "native": "mêñkoˊkên Eˊʟe ɪnaaˊl-ê-ŭm g̣ɪnɪkeiˊ-g̣ŭm tɪyeˊtyäᵋk G̣uq rattan˙ñaˊwñɪn",
+   "resolved": "ê = e+U+0302 | ñ = n+U+0303 | ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A | ŭ = u+U+0306 | g̣ = g+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B | G̣ = G+U+0323 | ˙ = U+02D9"
+  },
+  "22": {
+   "text": "where from?” — “No, neighbor am I thine-am I I came. Oh, enough!"
+  },
+  "23": {
+   "text": "wêlvačaˊarkɪn ᴇnqaˊn ŭm g̣ɪt, keleˊtä nayoᵋˊrkɪn-ê-g̣ɪt. Qän˙veˊr pŭkêrɪñoˊaᵋt",
+   "native": "wêlvačaˊarkɪn ᴇnqaˊn ŭm g̣ɪt keleˊtä nayoᵋˊrkɪn-ê-g̣ɪt Qän˙veˊr pŭkêrɪñoˊaᵋt",
+   "resolved": "ê = e+U+0302 | č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ŭ = u+U+0306 | g̣ = g+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B | ˙ = U+02D9 | ñ = n+U+0303"
+  },
+  "24": {
+   "text": "thou dost not know there thou, by the keˊlet by them visited art thou. So that they have come",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "kɪmeˊk.” 5",
+   "native": "kɪmeˊk",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "almost.”"
+  },
+  "27": {
+   "text": "Aˊmᴇn ŭm vai aᵋˊttɪqäi nŭpluᵋˊqineqäi ᴇˊn˙kɪ g̣aˊtvata, reˊlku m eˊur,",
+   "native": "Aˊmᴇn ŭm vai aᵋˊttɪqäi nŭpluᵋˊqineqäi ᴇˊn˙kɪ g̣aˊtvata reˊlku m eˊur",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ᵋ = U+1D4B | ɪ = U+026A | ä = a+U+0308 | ˙ = U+02D9 | g̣ = g+U+0323",
+   "as_printed": {
+    "m": "a single m standing alone before eˊur, evenly spaced; no other letter printed beside it"
+   },
+   "second": {
+    "3": {
+     "read": "Aˊmᴇn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "And also there dog small a little one small there was, in the sleep- or,"
+  },
+  "29": {
+   "text": "ing room"
+  },
+  "30": {
+   "text": "čottaˊg̣nɪk miˊñkɪ. “Amᴇn ŭm raˊqalqal ᴇnqaˊn aᵋˊttɪqäi. Luˊur ñot traˊg̣tɪrkɪn.",
+   "native": "čottaˊg̣nɪk miˊñkɪ Amᴇn ŭm raˊqalqal ᴇnqaˊn aᵋˊttɪqäi Luˊur ñot traˊg̣tɪrkɪn",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ᴇ = U+1D07 | ŭ = u+U+0306 | ᵋ = U+1D4B | ä = a+U+0308",
+   "as_printed": {
+    "čottaˊg̣nɪk": "lower-case č, double t, no hyphen",
+    "Amᴇn": "capital A, no stress mark over or after it, small capital ᴇ"
+   },
+   "second": {
+    "6": {
+     "read": "čottaˊg̣nɪk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "28": {
+     "read": "“Amᴇn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "in the outer whereso- “But not needed that dog small. But I am going"
+  },
+  "32": {
+   "text": "tent ever. home."
+  },
+  "33": {
+   "text": "G̣ŭmɪˊg̣-reˊen qärêˊthŭpg̣êᵋ, qantoˊêᵋ.”",
+   "native": "G̣ŭmɪˊg̣-reˊen qärêˊthŭpg̣êᵋ qantoˊêᵋ",
+   "resolved": "G̣ = G+U+0323 | ŭ = u+U+0306 | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "34": {
+   "text": "With me together thou follow the road, come out!”"
+  },
+  "35": {
+   "text": "Eˊur ñan kêˊrg̣ŭpg̣êᵋ, aˊttɪqäi rɪneˊnnin, raiˊvačɪg̣ tɪmnên, yaraˊñɪ kamlêˊlɪ",
+   "native": "Eˊur ñan kêˊrg̣ŭpg̣êᵋ aˊttɪqäi rɪneˊnnin raiˊvačɪg̣ tɪmnên yaraˊñɪ kamlêˊlɪ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ê = e+U+0302 | g̣ = g+U+0323 | ŭ = u+U+0306 | ᵋ = U+1D4B | ɪ = U+026A | ä = a+U+0308 | č = c+U+030C",
+   "as_printed": {
+    "tɪmnên": "roof on the e, no stress mark after it"
+   },
+   "second": {
+    "72": {
+     "read": "tɪmnên,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "Then she dressed up, dog small carried out it, on the leeward- slaugh- the house all around"
+  },
+  "37": {
+   "text": "side of the house tered it,"
+  },
+  "38": {
+   "text": "muˊʟä keliˊnin. “Tam qäreˊs˙qiwkwiᵋ, luˊur woˊtɪ pŭkiˊrg̣äᵋt.” 10",
+   "native": "muˊʟä keliˊnin Tam qäreˊs˙qiwkwiᵋ luˊur woˊtɪ pŭkiˊrg̣äᵋt",
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | ä = a+U+0308 | ˙ = U+02D9 | ᵋ = U+1D4B | ɪ = U+026A | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "39": {
+   "text": "with she drew “Now enter, there those came.”"
+  },
+  "40": {
+   "text": "blood a line."
+  },
+  "41": {
+   "text": "“G̣oq, lŭˊmña eˊur roˊčᴇn˙kɪ nɪtvaˊqên, lŭˊmña iˊlirɪk. Mêˊñko mɪññoˊaᵋn,",
+   "native": "G̣oq lŭˊmña eˊur roˊčᴇn˙kɪ nɪtvaˊqên lŭˊmña iˊlirɪk Mêˊñko mɪññoˊaᵋn",
+   "resolved": "G̣ = G+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | ᴇ = U+1D07 | ˙ = U+02D9 | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "42": {
+   "text": "“Oh, again what on the other it stays, again on an From where shall I begin,"
+  },
+  "43": {
+   "text": "shore island.",
+   "as_printed": {
+    "shore": "shore, no letter after the e"
+   },
+   "second": {
+    "19": {
+     "read": "shore",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "kɪtaˊm ñoˊon, eˊtɪm g̣emɪˊs˙qälin.” Poig̣-ɵˊttä nênoiˊpŭqên, vaˊnᴇvan nuteˊs˙qän",
+   "native": "kɪtaˊm ñoˊon eˊtɪm g̣emɪˊs˙qälin Poig̣-ɵˊttä nênoiˊpŭqên vaˊnᴇvan nuteˊs˙qän",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ˙ = U+02D9 | ä = a+U+0308 | ɵ = U+0275 | ê = e+U+0302 | ŭ = u+U+0306 | ᴇ = U+1D07"
+  },
+  "45": {
+   "text": "let (it be) from it seems deep.” With the spear- they thrust, not at all the ground"
+  },
+  "46": {
+   "text": "there, shaft"
+  },
+  "47": {
+   "text": "¹ She showed herself, evidently in answer to some call or in looking for the cause of some noise."
+  },
+  "48": {
+   "text": "² Compare Vol. VII of this series, p. 526."
+  }
+ }
+}

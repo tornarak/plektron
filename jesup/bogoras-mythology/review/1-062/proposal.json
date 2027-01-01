@@ -1,0 +1,261 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:claude-sonnet-5-6",
+  "lines": {
+    "0": {
+      "text": "60 BOGORAS, CHUKCHEE TEXTS."
+    },
+    "1": {
+      "text": "Then the keˊlᴇ called him: “O child!” Till then he had no assistant",
+      "native": "keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+    },
+    "2": {
+      "text": "spirits, not a single one. “O child!” — “Ho!” — “What do you want?” —"
+    },
+    "3": {
+      "text": "“Oh, enough of this! The people treat me very badly and with violence, all"
+    },
+    "4": {
+      "text": "the people.” — “Oh, well, go out!” The keˊlᴇ made him go out. He went",
+      "native": "keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+    },
+    "5": {
+      "text": "out, and went again to those who were performing the thanksgiving ceremonial."
+    },
+    "6": {
+      "text": "“Oh, indeed, take part in the ceremonial! Oh, where have you come from?"
+    },
+    "7": {
+      "text": "Take part in the ceremonial, will you?”"
+    },
+    "8": {
+      "text": "He again began to take part in the ceremonial, and sang as before,"
+    },
+    "9": {
+      "text": "“Ototototototoiˊ!” — “Ah, ah, what a song he is using again!” He continued,",
+      "native": "Ototototototoiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "10": {
+      "text": "notwithstanding, “Ototototototoiˊ, otatatatatataiˊ!” Then from within, from under-",
+      "native": "Ototototototoiˊ otatatatatataiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "11": {
+      "text": "ground, came the answer, “Ototototototoiˊ!”",
+      "native": "Ototototototoiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "12": {
+      "text": "One old man from a neighboring house heard this. The others were"
+    },
+    "13": {
+      "text": "noisy, and heard nothing. “Well, now, stop your noise! I heard something."
+    },
+    "14": {
+      "text": "A voice came to me.” — “Where should he find such a voice, this scamp?”"
+    },
+    "15": {
+      "text": "Then again it came from within."
+    },
+    "16": {
+      "text": "“Oh, my! What is it?” The voice gradually approached. They heard"
+    },
+    "17": {
+      "text": "Qän˙veˊr eiñeˊunin: “Neneˊn!” keleˊtä. ᴇnqaˊn uiˊñä čit eñeˊñkälin, tɪlv- 1",
+      "native": "Qän˙veˊr eiñeˊunin Neneˊn keleˊtä ᴇnqaˊn uiˊñä čit eñeˊñkälin tɪlv",
+      "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ᴇ = U+1D07 | č = c+U+030C | ɪ = U+026A",
+      "note": "a blot under the i of čit; i takes no dot, so not keyed",
+      "class": "artifact",
+      "as_printed": {
+        "eiñeˊunin": "the stroke stands between e and u on the scan"
+      },
+      "second": {
+        "18": {
+          "read": "eiñeˊunin:",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "Then he called him: “Child!” by the keˊlᴇ. That one nothing be- no spirits quite",
+      "native": "keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+    },
+    "19": {
+      "text": "fore having,"
+    },
+    "20": {
+      "text": "uiˊñä. “Neneˊn!” — “G̣oi?” — “Nreˊq-i-g̣ɪt?” — “G̣o, rattan˙ñaˊwñɪn, eˊtqi",
+      "native": "uiˊñä Neneˊn G̣oi Nreˊq-i-g̣ɪt G̣o rattan˙ñaˊwñɪn eˊtqi",
+      "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | G̣ = G+U+0323 | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9",
+      "as_printed": {
+        "eˊtqi": "no raised ᵋ on the scan, only the stress stroke after e"
+      },
+      "second": {
+        "96": {
+          "read": "eˊtqi",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "nothing. “Child!” — “Ho!” — “What do you want?” — “Oh, enough of this! badly"
+    },
+    "22": {
+      "text": "reˊmkä termečiˊñu nɪˊlh-i-ŭm varaˊta.” — “Qoqqoiˊ, tag̣aˊm, qantoˊêᵋ!” Nɪntowˊnên",
+      "native": "reˊmkä termečiˊñu nɪˊlh-i-ŭm varaˊta Qoqqoiˊ tag̣aˊm qantoˊêᵋ Nɪntowˊnên",
+      "resolved": "ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | ñ = n+U+0303 | ɪ = U+026A | ŭ = u+U+0306 | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B",
+      "note": "a blot under the ñ of termečiˊñu; ñ takes no dot, so not keyed",
+      "class": "artifact",
+      "as_printed": {
+        "varaˊta": "v a r a, stroke, t a; the third letter is r"
+      },
+      "second": {
+        "40": {
+          "read": "varaˊta.”—",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "by the violently doing I am treated by the folk.” — “Ugh, now then, go out!” He made him"
+    },
+    "24": {
+      "text": "people go out"
+    },
+    "25": {
+      "text": "keleˊtä. Ñɪtoˊêᵋ, mñêlêˊtɪ qätɪˊ, mñiˊlɪk res˙qiˊwkwiᵋ. “G̣o, qämñiˊiᵋ! G̣uq,",
+      "native": "keleˊtä Ñɪtoˊêᵋ mñêlêˊtɪ qätɪˊ mñiˊlɪk res˙qiˊwkwiᵋ G̣o qämñiˊiᵋ G̣uq",
+      "resolved": "ˊ = U+02CA | ä = a+U+0308 | Ñ = N+U+0303 | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | ñ = n+U+0303 | ˙ = U+02D9 | G̣ = G+U+0323"
+    },
+    "26": {
+      "text": "by the keˊlᴇ. He went to those per- he went, by those he entered. “Oh, be thanks- Oh,",
+      "native": "keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+    },
+    "27": {
+      "text": "out, forming the performing the giving!"
+    },
+    "28": {
+      "text": "thanksgiving thanksgiving"
+    },
+    "29": {
+      "text": "ceremonial ceremonial"
+    },
+    "30": {
+      "text": "mêˊñko yeˊtɪ? qämñiˊiᵋ, g̣uˊnä!” 5",
+      "native": "mêˊñko yeˊtɪ qämñiˊiᵋ g̣uˊnä",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323"
+    },
+    "31": {
+      "text": "whence thou be thanks- now then!”"
+    },
+    "32": {
+      "text": "comest? giving,"
+    },
+    "33": {
+      "text": "Neˊme mñêññoˊê. Neˊme eˊnmen: “Ototototototoiˊ!” — “A, g̣a, miˊñkri,",
+      "native": "Neˊme mñêññoˊê Neˊme eˊnmen Ototototototoiˊ A g̣a miˊñkri",
+      "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ê = e+U+0302 | g̣ = g+U+0323"
+    },
+    "34": {
+      "text": "Again he began to be Again this time: “Ototototototoiˊ!” — “Ah, ah, how is it,",
+      "native": "Ototototototoiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "35": {
+      "text": "thanksgiving."
+    },
+    "36": {
+      "text": "räᵋ-g̣reˊpqäi yaˊarkɪnên mečičuˊ?” Venliˊi, “Ototototototoiˊ, otatatatatataiˊ!”",
+      "native": "räᵋ-g̣reˊpqäi yaˊarkɪnên mečičuˊ Venliˊi Ototototototoiˊ otatatatatataiˊ",
+      "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323 | ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | č = c+U+030C"
+    },
+    "37": {
+      "text": "what for a little he uses it besides?” Notwith- “Ototototototoiˊ, otatatatatataiˊ!”",
+      "native": "Ototototototoiˊ otatatatatataiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "38": {
+      "text": "song standing,"
+    },
+    "39": {
+      "text": "Qän˙veˊr onmɪčɪkoiˊpŭ, notas˙qačɪkoiˊpŭ, “Ototototototoiˊ!”",
+      "native": "Qän˙veˊr onmɪčɪkoiˊpŭ notas˙qačɪkoiˊpŭ Ototototototoiˊ",
+      "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ŭ = u+U+0306"
+    },
+    "40": {
+      "text": "Then from within, from underground, “Ototototototoiˊ!”",
+      "native": "Ototototototoiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "41": {
+      "text": "Qutiˊinä ɪnpɪnaˊčha ɪnaaˊla g̣aaˊlomlên. Čɪˊmqŭq ᴇnqaˊn niqulileˊtqin,",
+      "native": "Qutiˊinä ɪnpɪnaˊčha ɪnaaˊla g̣aaˊlomlên Čɪˊmqŭq ᴇnqaˊn niqulileˊtqin",
+      "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323 | ê = e+U+0302 | Č = C+U+030C | ŭ = u+U+0306 | ᴇ = U+1D07",
+      "as_printed": {
+        "Qutiˊinä": "one t on the scan",
+        "Čɪˊmqŭq": "the last letter has a descender, q"
+      },
+      "second": {
+        "6": {
+          "read": "Qutiˊinä",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "63": {
+          "read": "Čɪˊmqŭq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "By one old man neighbor he heard it. Some part then are noisy,"
+    },
+    "43": {
+      "text": "vaˊnêvan eˊʟe aˊlomka. — “Tag̣aˊm, equˊlikä qäneˊlhɪtɪk! Tuaˊlomg̣aᵋn, 10",
+      "native": "vaˊnêvan eˊʟe aˊlomka Tag̣aˊm equˊlikä qäneˊlhɪtɪk Tuaˊlomg̣aᵋn",
+      "resolved": "ˊ = U+02CA | ê = e+U+0302 | ʟ = U+029F | g̣ = g+U+0323 | ä = a+U+0308 | ɪ = U+026A | ᵋ = U+1D4B"
+    },
+    "44": {
+      "text": "nothing not not heard. — “Well, now, voiceless make yourself! I heard it,"
+    },
+    "45": {
+      "text": "inenqulileˊwkwiᵋ!” — “Mêˊnko lŭˊmña nɪluᵋˊäᵋn, mêˊrkičɪrg̣ɪn?” Qän˙veˊr lŭˊmña",
+      "native": "inenqulileˊwkwiᵋ Mêˊnko lŭˊmña nɪluᵋˊäᵋn mêˊrkičɪrg̣ɪn Qän˙veˊr lŭˊmña",
+      "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302 | ŭ = u+U+0306 | ñ = n+U+0303 | ɪ = U+026A | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ˙ = U+02D9",
+      "as_printed": {
+        "Mêˊnko": "plain n, no tilde over it",
+        "nɪluᵋˊäᵋn": "n ɪ l u, raised ᵋ, stroke, ä, raised ᵋ, n"
+      },
+      "doubt": {
+        "Mêˊnko": "Mêˊñko, printed with no tilde, perhaps a slip of the printer"
+      },
+      "second": {
+        "32": {
+          "read": "— “Mêˊnko",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "52": {
+          "read": "nɪluᵋˊäᵋn,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "46": {
+      "text": "voice came to me!” — “Whence again would he find it, the scamp?” Then again"
+    },
+    "47": {
+      "text": "onmɪčɪkoiˊpŭ.",
+      "native": "onmɪčɪkoiˊpŭ",
+      "resolved": "ɪ = U+026A | č = c+U+030C | ˊ = U+02CA | ŭ = u+U+0306"
+    },
+    "48": {
+      "text": "from within."
+    }
+  }
+}

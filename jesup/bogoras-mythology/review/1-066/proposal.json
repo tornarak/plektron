@@ -1,0 +1,321 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "64"
+  },
+  "1": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "2": {
+   "text": "untie them. Then he pulled the noose over the grassy hummock, and thus"
+  },
+  "3": {
+   "text": "loosened his reindeer. They fled, all of them. The ground became soft, like"
+  },
+  "4": {
+   "text": "water. Nevertheless they came to their house. The end."
+  },
+  "5": {
+   "text": "Aˊmᴇn ɪm ᴇʟoˊn ñoˊon g̣eg̣iˊnteulin. Nuteˊs˙qän ɪm g̣utheˊʟɪn, qänuˊr miˊmɪl",
+   "native": "Aˊmᴇn ɪm ᴇʟoˊn ñoˊon g̣eg̣iˊnteulin Nuteˊs˙qän ɪm g̣utheˊʟɪn qänuˊr miˊmɪl",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ʟ = U+029F | ñ = n+U+0303 | g̣ = g+U+0323 | ˙ = U+02D9 | ä = a+U+0308",
+   "as_printed": {
+    "g̣eg̣iˊnteulin": "dotted i, not small capital"
+   },
+   "second": {
+    "37": {
+     "read": "g̣eg̣iˊnteulin.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "However, there (far off) they fled away. The ground grew soft, like water"
+  },
+  "7": {
+   "text": "g̣eneˊʟin. G̣uq, aˊmᴇn ŭm aˊni pŭkiˊrg̣äᵋt ᴇrrɪg̣raˊk. Erreˊt-teˊg̣in.",
+   "native": "g̣eneˊʟin G̣uq aˊmᴇn ŭm aˊni pŭkiˊrg̣äᵋt ᴇrrɪg̣raˊk Erreˊt-teˊg̣in",
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B | ɪ = U+026A",
+   "as_printed": {
+    "g̣eneˊʟin": "no dot under the ʟ; dotted i",
+    "Erreˊt-teˊg̣in": "dotted i, not small capital"
+   },
+   "second": {
+    "6": {
+     "read": "g̣eneˊʟin.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "88": {
+     "read": "Erreˊt-teˊg̣in.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "it became. Oh, however, they came to their house. End’s limit."
+  },
+  "9": {
+   "text": "Told by Qoˊtirg̣ɪn, a Maritime Chukchee man, in the village of Miˊs˙qᴀn, November, 1900.",
+   "native": "Qoˊtirg̣ɪn Miˊs˙qᴀn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ᴀ = U+1D00",
+   "as_printed": {
+    "Miˊs˙qᴀn": "dotted i, not small capital"
+   },
+   "second": {
+    "76": {
+     "read": "of Miˊs˙qᴀn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "11. (The Adventures of the Brothers.)¹"
+  },
+  "11": {
+   "text": "A company of brothers went to sea"
+  },
+  "12": {
+   "text": "in a boat. They were caught by a"
+  },
+  "13": {
+   "text": "foul wind and carried away to another"
+  },
+  "14": {
+   "text": "land. They lost their way in a dense"
+  },
+  "15": {
+   "text": "fog, but at last they sighted land. It"
+  },
+  "16": {
+   "text": "was an extraordinary land, a quite"
+  },
+  "17": {
+   "text": "dark one. They spoke thus: “Oh, my!"
+  },
+  "18": {
+   "text": "we have come to a strange land.”"
+  },
+  "19": {
+   "text": "They walked for a while, and saw"
+  },
+  "20": {
+   "text": "people that were gulls. The gulls"
+  },
+  "21": {
+   "text": "could also speak in the manner of men."
+  },
+  "22": {
+   "text": "“Oh, here are those people from"
+  },
+  "23": {
+   "text": "the mainland!” — “Yes!” — “What"
+  },
+  "24": {
+   "text": "is the matter with you?” — “We were"
+  },
+  "25": {
+   "text": "badly treated by the wind.” — “Oh, how"
+  },
+  "26": {
+   "text": "terrible!” — “But we are dying!” The"
+  },
+  "27": {
+   "text": "Gull people said, “You shall not die."
+  },
+  "28": {
+   "text": "Go down slowly along that sea-beach"
+  },
+  "29": {
+   "text": "yonder, then you will not die. Indeed,"
+  },
+  "30": {
+   "text": "[on your way] there is a stranded car-"
+  },
+  "31": {
+   "text": "cass (lying on the beach). You must"
+  },
+  "32": {
+   "text": "not eat of it. Otherwise you will die."
+  },
+  "33": {
+   "text": "When you shall have passed it by,"
+  },
+  "34": {
+   "text": "then you will see the carcass of a"
+  },
+  "35": {
+   "text": "hunch-backed whale (Megaptera boöps)"
+  },
+  "36": {
+   "text": "stranded (on the beach). You may eat"
+  },
+  "37": {
+   "text": "some of its liver.”"
+  },
+  "38": {
+   "text": "Yičemreˊtti g̣ettwɪleˊʟinet, yoˊa leu-",
+   "native": "Yičemreˊtti g̣ettwɪleˊʟinet yoˊa leu-",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ʟ = U+029F",
+   "as_printed": {
+    "yoˊa": "a follows the stress directly, no second y"
+   },
+   "second": {
+    "81": {
+     "read": "yoˊa",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "leˊwu g̣eˊlhɪlinet, qolêˊ-notaˊg̣tɪ g̣enle-",
+   "native": "leˊwu g̣eˊlhɪlinet qolêˊ-notaˊg̣tɪ g̣enle-",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302"
+  },
+  "40": {
+   "text": "teˊʟ̣inet, g̣aiñatŭmñêuˊlênat, nuˊtenut 5",
+   "native": "teˊʟ̣inet g̣aiñatŭmñêuˊlênat nuˊtenut",
+   "resolved": "ˊ = U+02CA | ʟ̣ = U+029F+U+0323 | g̣ = g+U+0323 | ñ = n+U+0303 | ŭ = u+U+0306 | ê = e+U+0302"
+  },
+  "41": {
+   "text": "neluᵋˊäᵋn aˊlvam-vaˊlɪn nuuˊs˙qäqin.",
+   "native": "neluᵋˊäᵋn aˊlvam-vaˊlɪn nuuˊs˙qäqin",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ˙ = U+02D9"
+  },
+  "42": {
+   "text": "Iˊwkwäᵋt ᴇn˙ñoˊt: “G̣uq, ɪnaˊnkên ŭm,",
+   "native": "Iˊwkwäᵋt ᴇn˙ñoˊt G̣uq ɪnaˊnkên ŭm",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | G̣ = G+U+0323 | ɪ = U+026A | ê = e+U+0302 | ŭ = u+U+0306"
+  },
+  "43": {
+   "text": "aˊlva-notaˊg̣tɪ nɪˊlqän-muˊrɪ.” Eˊnmen",
+   "native": "aˊlva-notaˊg̣tɪ nɪˊlqän-muˊrɪ Eˊnmen",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308"
+  },
+  "44": {
+   "text": "qaiaˊqañ tɪleˊäᵋt. Yaˊya-raˊmkɪn ne-",
+   "native": "qaiaˊqañ tɪleˊäᵋt Yaˊya-raˊmkɪn ne-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "45": {
+   "text": "luᵋˊäᵋn. G̣ɪk, čaˊma nuwêthauˊqaat 10",
+   "native": "luᵋˊäᵋn G̣ɪk čaˊma nuwêthauˊqaat",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ä = a+U+0308 | G̣ = G+U+0323 | ɪ = U+026A | č = c+U+030C | ê = e+U+0302"
+  },
+  "46": {
+   "text": "orawêʟ̣aˊ-mêl.",
+   "native": "orawêʟ̣aˊ-mêl",
+   "resolved": "ê = e+U+0302 | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA"
+  },
+  "47": {
+   "text": "“G̣uq, em-ruˊñɪčɪt?” — “G̣uq, ɪ!” —",
+   "native": "G̣uq em-ruˊñɪčɪt G̣uq ɪ",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C",
+   "as_printed": {
+    "em-ruˊñɪčɪt": "the fourth letter is r, not n"
+   },
+   "second": {
+    "35": {
+     "read": "em-ruˊñɪčɪt?”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "48": {
+   "text": "“Reˊqälɪ-tuˊri?”—“Yoˊya leuleˊwu g̣eˊlhɪ-",
+   "native": "Reˊqälɪ-tuˊri Yoˊya leuleˊwu g̣eˊlhɪ-",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323",
+   "as_printed": {
+    "g̣eˊlhɪmuˊri": "g̣eˊlhɪ- ends the line with a hyphen and muˊri opens the next; g has its dot",
+    "Reˊqälɪ-tuˊri": "dash and quotes set tight against it",
+    "Yoˊya": "dash and quotes set tight against it"
+   },
+   "second": {
+    "90": {
+     "read": "leˊwu g̣eˊlhɪ-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "18": {
+     "read": "“Reˊqälɪ-tuˊri",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "51": {
+     "read": "“Yoˊya",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "49": {
+   "text": "muˊri. — “G̣uq, ɪnaˊnkên ŭm.” — “G̣uq,",
+   "native": "muˊri G̣uq ɪnaˊnkên ŭm G̣uq",
+   "resolved": "ˊ = U+02CA | G̣ = G+U+0323 | ɪ = U+026A | ê = e+U+0302 | ŭ = u+U+0306"
+  },
+  "50": {
+   "text": "tɪteˊñet, mɪtviᵋˊmɪk.” Yaˊyaqa niˊunet,² 15",
+   "native": "tɪteˊñet mɪtviᵋˊmɪk Yaˊyaqa niˊunet",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "51": {
+   "text": "“Qarêˊm quwiᵋˊtɪk. G̣āˊnqan añqaˊ-",
+   "native": "Qarêˊm quwiᵋˊtɪk G̣āˊnqan añqaˊ-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | G̣ = G+U+0323 | ā = a+U+0304 | ñ = n+U+0303",
+   "as_printed": {
+    "añqaˊčoˊrmɪ": "añqaˊ- ends the line with a hyphen and čoˊrmɪ opens the next; no stress on the first a"
+   },
+   "second": {
+    "89": {
+     "read": "añqaˊ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "52": {
+   "text": "čoˊrmɪ yêˊta rerkɪleˊñɪtkɪ, qarêˊm qu-",
+   "native": "čoˊrmɪ yêˊta rerkɪleˊñɪtkɪ qarêˊm qu-",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ñ = n+U+0303"
+  },
+  "53": {
+   "text": "wiᵋˊtɪk. Miteliˊi tɪlaˊnvu vaˊrkɪn riˊʟ̣u,",
+   "native": "wiᵋˊtɪk Miteliˊi tɪlaˊnvu vaˊrkɪn riˊʟ̣u",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ʟ̣ = U+029F+U+0323"
+  },
+  "54": {
+   "text": "en˙ñeˊ aqamɪˊtvaka qiˊtyitɪk, ᴇn˙ñataˊl",
+   "native": "en˙ñeˊ aqamɪˊtvaka qiˊtyitɪk ᴇn˙ñataˊl",
+   "resolved": "˙ = U+02D9 | ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07"
+  },
+  "55": {
+   "text": "ŭm reviᵋˊntɪk. ᴇnqaˊn raalaˊñɪtkɪ, ᴇn- 20",
+   "native": "ŭm reviᵋˊntɪk ᴇnqaˊn raalaˊñɪtkɪ ᴇn-",
+   "resolved": "ŭ = u+U+0306 | ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ñ = n+U+0303"
+  },
+  "56": {
+   "text": "řaˊq kiˊpu-riˊʟ̣u reluᵋˊñɪtkɪ, qapontoˊtɪk",
+   "native": "řaˊq kiˊpu-riˊʟ̣u reluᵋˊñɪtkɪ qapontoˊtɪk",
+   "resolved": "ř = r+U+030C | ˊ = U+02CA | ʟ̣ = U+029F+U+0323 | ᵋ = U+1D4B | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "57": {
+   "text": "kiˊtkit.”",
+   "native": "kiˊtkit",
+   "resolved": "ˊ = U+02CA"
+  },
+  "58": {
+   "text": "¹ This tale represents a clever intermixture of some elements of Russian or Turko-Mongol origin with"
+  },
+  "59": {
+   "text": "others which are genuine Chukchee."
+  },
+  "60": {
+   "text": "² This is the usual construction of the Chukchee active verb, — the subject in the cases Auctoris; the"
+  },
+  "61": {
+   "text": "object in the nominative; and the verb agrees with the object, — but certain prefixes and infixes in the stem"
+  },
+  "62": {
+   "text": "of the verb refer to the subject, and agree with it."
+  }
+ }
+}

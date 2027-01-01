@@ -1,0 +1,227 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:claude-sonnet-5-6",
+  "lines": {
+    "0": {
+      "text": "BOGORAS, CHUKCHEE TEXTS. 59"
+    },
+    "1": {
+      "text": "and they always treated him violently. The neighbors were all the time"
+    },
+    "2": {
+      "text": "striking him."
+    },
+    "3": {
+      "text": "Some of the people arranged a thanksgiving ceremonial. He came to"
+    },
+    "4": {
+      "text": "that house, together with the other guests. Then they said, “Oh, you take"
+    },
+    "5": {
+      "text": "part in the ceremonial!” — “Oh, how can I take part in the ceremonial?"
+    },
+    "6": {
+      "text": "I have no (shamanistic knowledge). I am wholly ignorant.” — “Oh, then"
+    },
+    "7": {
+      "text": "just sing a little.” Then he began to take part in the ceremonial, and simply"
+    },
+    "8": {
+      "text": "sang a song: “Ototototototoiˊ, otatatatatataiˊ!”",
+      "native": "Ototototototoiˊ otatatatatataiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "9": {
+      "text": "“Oh, what is it? Why does he use this bad little song?” They gave"
+    },
+    "10": {
+      "text": "him a sound thrashing. He was defenceless. Then they ordered him again:"
+    },
+    "11": {
+      "text": "“Well, then, take part in the ceremonial.” — “Ototototototoiˊ, otatatatatataiˊ!”",
+      "native": "Ototototototoiˊ otatatatatataiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "12": {
+      "text": "They gave him another thrashing."
+    },
+    "13": {
+      "text": "There was an old jaw-bone house, quite ancient and empty [the jaw-bone"
+    },
+    "14": {
+      "text": "house]. He went there in the dark, and there he sang into this house,"
+    },
+    "15": {
+      "text": "“Ototototototoiˊ, otatatatatataiˊ!” Then from the dark, from within, the keˊlᴇ",
+      "native": "Ototototototoiˊ otatatatatataiˊ keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+    },
+    "16": {
+      "text": "answered, “Ototototototoiˊ, otatatatatataiˊ!” He sang again, “Ototototototoiˊ!”",
+      "native": "Ototototototoiˊ otatatatatataiˊ Ototototototoiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "17": {
+      "text": "and it answered, “Ototototototoiˊ!” from within.",
+      "native": "Ototototototoiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "18": {
+      "text": "G̣emñiˊtä čiˊmqŭq reˊmkɪn, tuˊmug̣-reˊen mnêlêˊtɪ g̣eˊlqäʟin. Naˊqam 1",
+      "native": "G̣emñiˊtä čiˊmqŭq reˊmkɪn tuˊmug̣-reˊen mnêlêˊtɪ g̣eˊlqäʟin Naˊqam",
+      "resolved": "G̣ = G+U+0323 | ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | ŭ = u+U+0306 | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ʟ = U+029F",
+      "as_printed": {
+        "g̣eˊlqäʟin": "e then the stress then l, no i between"
+      },
+      "second": {
+        "78": {
+          "read": "g̣eˊlqäʟin.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "Arranged the partly people, with the strangers to those per- he went. However,"
+    },
+    "20": {
+      "text": "thanksgiving together forming the"
+    },
+    "21": {
+      "text": "ceremonial thanksgiving"
+    },
+    "22": {
+      "text": "ceremonial"
+    },
+    "23": {
+      "text": "niˊuqinet quˊtti, “G̣e, am, qämñiˊiᵋ!” — “G̣o! miˊñkri mɪmñiˊän? Uiˊñɪl-i-ŭm,",
+      "native": "niˊuqinet quˊtti G̣e am qämñiˊiᵋ G̣o miˊñkri mɪmñiˊän Uiˊñɪl-i-ŭm",
+      "resolved": "ˊ = U+02CA | G̣ = G+U+0323 | ä = a+U+0308 | ñ = n+U+0303 | ᵋ = U+1D4B | ɪ = U+026A | ŭ = u+U+0306"
+    },
+    "24": {
+      "text": "said some, “Eh, well, take part in the — “Oh! how shall I take part Nothing I am,"
+    },
+    "25": {
+      "text": "thanksgiving in the thanksgiving having"
+    },
+    "26": {
+      "text": "ceremonial!” ceremonial?"
+    },
+    "27": {
+      "text": "eiwuleˊtkɪl-i-ŭm!” — “G̣o, emɪteˊt ŭm qätɪpeiˊñeiᵋ!” Qän˙veˊr eˊur nɪmñêˊññoê.",
+      "native": "eiwuleˊtkɪl-i-ŭm G̣o emɪteˊt ŭm qätɪpeiˊñeiᵋ Qän˙veˊr eˊur nɪmñêˊññoê",
+      "resolved": "ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | G̣ = G+U+0323 | ä = a+U+0308 | ñ = n+U+0303 | ᵋ = U+1D4B | ˙ = U+02D9 | ê = e+U+0302"
+    },
+    "28": {
+      "text": "not knowing I am!” — “Oh, at least sing!” Therefore he began to take"
+    },
+    "29": {
+      "text": "part in the thanks-"
+    },
+    "30": {
+      "text": "giving ceremonial."
+    },
+    "31": {
+      "text": "Liˊen eˊun eˊnmen g̣eg̣reˊplin: “Ototototototoiˊ, Otatatatatataiˊ!”",
+      "native": "Liˊen eˊun eˊnmen g̣eg̣reˊplin Ototototototoiˊ Otatatatatataiˊ",
+      "resolved": "ˊ = U+02CA | g̣ = g+U+0323"
+    },
+    "32": {
+      "text": "Only then he sang a song: “Ototototototoiˊ, Otatatatatataiˊ!”",
+      "native": "Ototototototoiˊ Otatatatatataiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "33": {
+      "text": "“G̣uq, miˊnkri ñan? Iaˊm äqäˊ-g̣reˊpqäi yaˊarkɪnên?” Natačaiˊwuan. 5",
+      "native": "G̣uq miˊnkri ñan Iaˊm äqäˊ-g̣reˊpqäi yaˊarkɪnên Natačaiˊwuan",
+      "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302 | č = c+U+030C"
+    },
+    "34": {
+      "text": "“Oh, how is it? Why bad little song he is using?” They struck him hard."
+    },
+    "35": {
+      "text": "Nɪyɪˊrkäqin. Naqaˊm nɪn˙ñiˊuqin neˊme, “G̣uˊnä, qämñiˊiᵋ!” — “Ototototototoiˊ,",
+      "native": "Nɪyɪˊrkäqin Naqaˊm nɪn˙ñiˊuqin neˊme G̣uˊnä qämñiˊiᵋ Ototototototoiˊ",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ˙ = U+02D9 | ñ = n+U+0303 | G̣ = G+U+0323 | ᵋ = U+1D4B"
+    },
+    "36": {
+      "text": "A soft one However, they sent him again, “Now, then, be thanks- — “Ototototototoiˊ,",
+      "native": "Ototototototoiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "37": {
+      "text": "(in a scuffle). giving!”"
+    },
+    "38": {
+      "text": "otatatatatataiˊ!” Neˊme nɪtalaiˊwuqên.",
+      "native": "otatatatatataiˊ Neˊme nɪtalaiˊwuqên",
+      "resolved": "ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302"
+    },
+    "39": {
+      "text": "otatatatatataiˊ!” Again they strike him.",
+      "native": "otatatatatataiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "40": {
+      "text": "Qän˙veˊr pêˊtti-walkač˙olhêˊtɪ, am-ran g̣apêttaˊʟên walkaˊtčiñɪn. Ñeˊnři",
+      "native": "Qän˙veˊr pêˊtti-walkač˙olhêˊtɪ am-ran g̣apêttaˊʟên walkaˊtčiñɪn Ñeˊnři",
+      "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | ɪ = U+026A | g̣ = g+U+0323 | ʟ = U+029F | ñ = n+U+0303 | Ñ = N+U+0303 | ř = r+U+030C",
+      "as_printed": {
+        "Ñeˊnři": "the vowel is e with its crossbar, not u"
+      },
+      "second": {
+        "95": {
+          "read": "Ñeˊnři",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "Then to the old jaw-bone house, alone-house has grown old the jaw-bone house. There"
+    },
+    "42": {
+      "text": "g̣eˊlqäʟin wus˙qŭˊmčɪku, ñeˊnři onmɪčɪkouˊtɪ tɪpaiñaˊññoêᵋ, “Ototototototoiˊ,",
+      "native": "g̣eˊlqäʟin wus˙qŭˊmčɪku ñeˊnři onmɪčɪkouˊtɪ tɪpaiñaˊññoêᵋ Ototototototoiˊ",
+      "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ʟ = U+029F | ˙ = U+02D9 | ŭ = u+U+0306 | č = c+U+030C | ɪ = U+026A | ñ = n+U+0303 | ř = r+U+030C | ê = e+U+0302 | ᵋ = U+1D4B"
+    },
+    "43": {
+      "text": "he has gone in the dark, there inward he sang, “Ototototototoiˊ,",
+      "native": "Ototototototoiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "44": {
+      "text": "otatatatatataiˊ!” Qän˙veˊr wŭs˙qɪêˊn˙g̣ɪpŭ onmɪčɪkoiˊpŭ, “Ototototototoiˊ, ota- 10",
+      "native": "otatatatatataiˊ Qän˙veˊr wŭs˙qɪêˊn˙g̣ɪpŭ onmɪčɪkoiˊpŭ Ototototototoiˊ ota-",
+      "resolved": "ˊ = U+02CA | ä = a+U+0308 | ˙ = U+02D9 | ŭ = u+U+0306 | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323 | č = c+U+030C"
+    },
+    "45": {
+      "text": "otatatatatataiˊ!” Then from the dark from within, “Ototototototoiˊ, ota-",
+      "native": "otatatatatataiˊ Ototototototoiˊ ota-",
+      "resolved": "ˊ = U+02CA"
+    },
+    "46": {
+      "text": "tatatatataiˊ!” Kalaiˊñɪn. ᴇnřaˊq lŭˊmñä, “Ototototototoiˊ!” Qän˙veˊr, “Ototo-",
+      "native": "tatatatataiˊ Kalaiˊñɪn ᴇnřaˊq lŭˊmñä Ototototototoiˊ Qän˙veˊr Ototo-",
+      "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ř = r+U+030C | ŭ = u+U+0306 | ä = a+U+0308 | ˙ = U+02D9"
+    },
+    "47": {
+      "text": "tatatatataiˊ!” Keˊlᴇ. Now again, “Ototototototoiˊ!” Then, “Ototo-",
+      "native": "tatatatataiˊ Keˊlᴇ Ototototototoiˊ Ototo-",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+    },
+    "48": {
+      "text": "totototoiˊ!” onmɪčɪkoiˊpŭ.",
+      "native": "totototoiˊ onmɪčɪkoiˊpŭ",
+      "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ŭ = u+U+0306"
+    },
+    "49": {
+      "text": "totototoiˊ!” from within.",
+      "native": "totototoiˊ",
+      "resolved": "ˊ = U+02CA"
+    },
+    "50": {
+      "text": "8—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+    }
+  }
+}

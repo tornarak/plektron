@@ -1,0 +1,235 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 63"
+  },
+  "1": {
+   "text": "oh! as compared with yesterday, we feel ashamed.¹ Oh, my! we are terrified!”"
+  },
+  "2": {
+   "text": "(We call superstitious terror also shame.¹) The woman entered, and said,"
+  },
+  "3": {
+   "text": "“Oh, we feel ashamed, we are terrified!” — “Oh, how strange you are!"
+  },
+  "4": {
+   "text": "Wherefore this shame? Good gracious! what is oppressing us so?” And it"
+  },
+  "5": {
+   "text": "was only the men who came. “Oh, how strange you are! You feel terrified."
+  },
+  "6": {
+   "text": "But what is oppressing us so?” Then Uˊmqäqäi pointed with his finger at",
+   "native": "Uˊmqäqäi",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "7": {
+   "text": "the woman. Immediately shefelt a stinging pain, and could not breathe",
+   "misprint": {
+    "shefelt": "she felt"
+   }
+  },
+  "8": {
+   "text": "freely. “Oh, oh, oh!” — “Oh, how strange you are! What is oppressing"
+  },
+  "9": {
+   "text": "us so again? Then let us make haste! Oh, something is oppressing us!”"
+  },
+  "10": {
+   "text": "Then Uˊmqäqäi and his companions fled far away. (We call such a",
+   "native": "Uˊmqäqäi",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "11": {
+   "text": "departure to a distant point a “flight”²). The others quickly untied their"
+  },
+  "12": {
+   "text": "reindeer; but Uˊmqäqäi’s reindeer tightened the noose, so that he could not",
+   "native": "Uˊmqäqäi’s",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "13": {
+   "text": "ᴇn˙qaˊm niˊntoqên, niʟ̣apɪtkoˊññoqên, nreˊs˙qiuqin. “G̣okkoiˊ! aivêˊkênak 1",
+   "native": "ᴇn˙qaˊm niˊntoqên niʟ̣apɪtkoˊññoqên nreˊs˙qiuqin G̣okkoiˊ aivêˊkênak",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ê = e+U+0302 | ʟ̣ = U+029F+U+0323 | ɪ = U+026A | ñ = n+U+0303 | G̣ = G+U+0323"
+  },
+  "14": {
+   "text": "Then she goes out, she looks on, she enters. “Oho! (in comparison)"
+  },
+  "15": {
+   "text": "with yesterday"
+  },
+  "16": {
+   "text": "mɪnñɪrkɪlaˊarkɪn, tɪteˊñet, mɪč˙ɪmg̣umg̣eˊerkɪn” (yêmg̣umg̣aˊtirg̣ɪn ɪm ñɪrkɪlaˊtɵ",
+   "native": "mɪnñɪrkɪlaˊarkɪn tɪteˊñet mɪč˙ɪmg̣umg̣eˊerkɪn yêmg̣umg̣aˊtirg̣ɪn ɪm ñɪrkɪlaˊtɵ",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | č = c+U+030C | ˙ = U+02D9 | g̣ = g+U+0323 | ê = e+U+0302 | ɵ = U+0275"
+  },
+  "17": {
+   "text": "we are feeling shame, wonder, we are terrified” (superstitious terror as shame"
+  },
+  "18": {
+   "text": "g̣eˊlhä čaˊma mɵrg̣ɪnaˊn). Nreˊs˙qiuqin ñeˊus˙qät. “G̣uq, mɪnñɪrkɪlaˊarkɪn, aˊnɪ",
+   "native": "g̣eˊlhä čaˊma mɵrg̣ɪnaˊn Nreˊs˙qiuqin ñeˊus˙qät G̣uq mɪnñɪrkɪlaˊarkɪn aˊnɪ",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | ɵ = U+0275 | ɪ = U+026A | ˙ = U+02D9 | ñ = n+U+0303 | G̣ = G+U+0323",
+   "doubt": {
+    "mɵrg̣ɪnaˊn": "the stress is printed as a curled comma, ’"
+   },
+   "second": {
+    "22": {
+     "read": "mɵrg̣ɪnaˊn).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "is spoken also by us). She enters the woman. “Oh, we are feeling shame,"
+  },
+  "20": {
+   "text": "mɪč˙ɪmg̣umg̣eˊerkɪn!” — “G̣uq, čêq-aˊlvam-vaˊlɪ-tɵˊrê! Iaˊm ñɪrkɪlaˊtɪ woˊtên?",
+   "native": "mɪč˙ɪmg̣umg̣eˊerkɪn G̣uq čêq-aˊlvam-vaˊlɪ-tɵˊrê Iaˊm ñɪrkɪlaˊtɪ woˊtên",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˙ = U+02D9 | g̣ = g+U+0323 | ˊ = U+02CA | G̣ = G+U+0323 | ê = e+U+0302 | ɵ = U+0275 | ñ = n+U+0303"
+  },
+  "21": {
+   "text": "we are terrified!” — “Oh, quite strange being are you! Wherefore shame this?"
+  },
+  "22": {
+   "text": "ɪnaˊnqên ŭm, reˊqä narantɪmlaˊarkɪn, g̣uq?” Qäʟiˊi ᴇnqaˊn oraˊwêʟ̣at g̣eˊpkiʟ̣inet. 5",
+   "native": "ɪnaˊnqên ŭm reˊqä narantɪmlaˊarkɪn g̣uq Qäʟiˊi ᴇnqaˊn oraˊwêʟ̣at g̣eˊpkiʟ̣inet",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ʟ = U+029F | ᴇ = U+1D07 | ʟ̣ = U+029F+U+0323",
+   "as_printed": {
+    "ɪnaˊnqên": "a clear q with its descender, not k"
+   },
+   "second": {
+    "5": {
+     "read": "ɪnaˊnqên",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "Good gracious! by what are we pressed upon, oh?” Meantime those men are come."
+  },
+  "24": {
+   "text": "“G̣uq, vai, čêq-aˊlvam-vaˊlɪ-tɵˊrê, g̣o! yêmg̣umg̣otɪñoˊtɪk. Narantɪmlaˊn-mɵˊrê",
+   "native": "G̣uq vai čêq-aˊlvam-vaˊlɪ-tɵˊrê g̣o yêmg̣umg̣otɪñoˊtɪk Narantɪmlaˊn-mɵˊrê",
+   "resolved": "G̣ = G+U+0323 | č = c+U+030C | ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ɵ = U+0275 | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "25": {
+   "text": "“Oh, quite strange being are you, oh! you began to be terrified. Are we pressed upon"
+  },
+  "26": {
+   "text": "reˊqä?” ᴇn˙qaˊm ᴇnqaˊn Umqäqäiˊɪnä rɪlhɪndig̣iweˊnnin ñeˊus˙qät. Eˊnmen luˊur",
+   "native": "reˊqä ᴇn˙qaˊm ᴇnqaˊn Umqäqäiˊɪnä rɪlhɪndig̣iweˊnnin ñeˊus˙qät Eˊnmen luˊur",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᴇ = U+1D07 | ˙ = U+02D9 | ɪ = U+026A | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "27": {
+   "text": "by what?” Then there by Uˊmqäqäi with a finger is pointed at the woman. Then but",
+   "native": "Uˊmqäqäi",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "28": {
+   "text": "eˊg̣ripg̣iᵋ, awg̣êntoyaˊnvuka. “G̣e g̣e g̣e!” — “Tɪteˊñet-tuˊri, reˊqä lŭˊmñä",
+   "native": "eˊg̣ripg̣iᵋ awg̣êntoyaˊnvuka G̣e g̣e g̣e Tɪteˊñet-tuˊri reˊqä lŭˊmñä",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | ê = e+U+0302 | G̣ = G+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308 | ŭ = u+U+0306"
+  },
+  "29": {
+   "text": "she felt sting- could not breathe freely. “Oh, oh, oh!” — “Wonder are you, by what again"
+  },
+  "30": {
+   "text": "ing pain,"
+  },
+  "31": {
+   "text": "nantɪmlaˊnmɪk? Mɪng̣aičaˊurkɪn g̣uˊnä. O, narantɪmlaˊn-mɵˊrê reˊqä!”",
+   "native": "nantɪmlaˊnmɪk Mɪng̣aičaˊurkɪn g̣uˊnä O narantɪmlaˊn-mɵˊrê reˊqä",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | č = c+U+030C | ä = a+U+0308 | ɵ = U+0275 | ê = e+U+0302"
+  },
+  "32": {
+   "text": "we are pressed upon? Let us make haste indeed. Oh, we are pressed upon by what!”"
+  },
+  "33": {
+   "text": "ᴇn˙qaˊm ᴇnqaˊn Umqäqäiˊɪnti g̣eg̣ɪnteuˊlinet, (g̣ɪntaˊwkurg̣ɵ g̣eˊlhä gāˊnqan 10",
+   "native": "ᴇn˙qaˊm ᴇnqaˊn Umqäqäiˊɪnti g̣eg̣ɪnteuˊlinet g̣ɪntaˊwkurg̣ɵ g̣eˊlhä gāˊnqan",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323 | ɵ = U+0275 | ā = a+U+0304",
+   "as_printed": {
+    "gāˊnqan": "no dot under the g, looked at 4x"
+   },
+   "second": {
+    "91": {
+     "read": "gāˊnqan 10",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "Then those Umqäqäi and his fled away, (a flight we call there",
+   "native": "Umqäqäi",
+   "resolved": "ä = a+U+0308",
+   "doubt": {
+    "Umqäqäi": "a small mark stands high between m and q, a speck or a misplaced stress"
+   },
+   "second": {
+    "24": {
+     "read": "Um˙qäqäi and",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "companions [far off]"
+  },
+  "36": {
+   "text": "awkwaˊtirg̣ɪn). Eˊnmen quˊttɪrg̣ɪn qaˊat peˊʟeqäi nerriˊnet, naˊqam aˊmᴇn",
+   "native": "awkwaˊtirg̣ɪn Eˊnmen quˊttɪrg̣ɪn qaˊat peˊʟeqäi nerriˊnet naˊqam aˊmᴇn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ʟ = U+029F | ä = a+U+0308 | ᴇ = U+1D07"
+  },
+  "37": {
+   "text": "the departure). Then by the others the quick were untied, however"
+  },
+  "38": {
+   "text": "reindeer"
+  },
+  "39": {
+   "text": "Umqäqäiˊin ñêlhɪg̣êˊt qaˊat g̣atɪˊmlênat rɪˊrɪg̣ nênalwauˊqên. Qän˙veˊr ᴇn˙ñiˊn˙",
+   "native": "Umqäqäiˊin ñêlhɪg̣êˊt qaˊat g̣atɪˊmlênat rɪˊrɪg̣ nênalwauˊqên Qän˙veˊr ᴇn˙ñiˊn˙",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ñ = n+U+0303 | ê = e+U+0302 | ɪ = U+026A | g̣ = g+U+0323 | ˙ = U+02D9 | ᴇ = U+1D07"
+  },
+  "40": {
+   "text": "Uˊmqäqäi’s down with reindeer were tightened untie he could not. Therefore thus",
+   "native": "Uˊmqäqäi’s",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "41": {
+   "text": "the thong (them)"
+  },
+  "42": {
+   "text": "g̣āˊnqan rɪčäčɪnteuˊnin ñiˊlhɪn. ᴇn˙ñiˊn˙ ñaˊan qän˙veˊr qaˊat kilheˊnninet. G̣uq!",
+   "native": "g̣āˊnqan rɪčäčɪnteuˊnin ñiˊlhɪn ᴇn˙ñiˊn˙ ñaˊan qän˙veˊr qaˊat kilheˊnninet G̣uq",
+   "resolved": "g̣ = g+U+0323 | ā = a+U+0304 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ä = a+U+0308 | ñ = n+U+0303 | ᴇ = U+1D07 | ˙ = U+02D9 | G̣ = G+U+0323"
+  },
+  "43": {
+   "text": "there (very he pulled over the thong Thus after that the he loosened. Oh!"
+  },
+  "44": {
+   "text": "far off) (noose). reindeer"
+  },
+  "45": {
+   "text": "¹ Ñɪrkɪlaˊarkɪn (“thou art ashamed”) is also used as a synonyme of yimg̣umg̣eˊerkɪn (“thou feelest super-",
+   "native": "Ñɪrkɪlaˊarkɪn yimg̣umg̣eˊerkɪn",
+   "resolved": "Ñ = N+U+0303 | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323",
+   "meaning": {
+    "Ñɪrkɪlaˊarkɪn": "thou art ashamed",
+    "yimg̣umg̣eˊerkɪn": "thou feelest superstitious fear"
+   }
+  },
+  "46": {
+   "text": "stitious fear”); cf. also p. 29."
+  },
+  "47": {
+   "text": "² Remark of the narrator."
+  }
+ }
+}

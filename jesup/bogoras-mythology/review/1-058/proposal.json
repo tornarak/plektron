@@ -1,0 +1,288 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "56 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "mutter, “Only think of it! The infant has appeared from under the pillow."
+  },
+  "2": {
+   "text": "Let them carry it back.” No answer. They do not hear."
+  },
+  "3": {
+   "text": "“Oh, oh! There, now, rouse them!” One woman went out and walked"
+  },
+  "4": {
+   "text": "over to that sleeping-room. She lifted the cover of the sleeping-room; but"
+  },
+  "5": {
+   "text": "there was nothing at all there, only plenty of blood on the bed-skins. Indeed,"
+  },
+  "6": {
+   "text": "the infant has eaten up the mother and her companions! “Oh, there is"
+  },
+  "7": {
+   "text": "nothing here, only the bed-skins full of blood!” The women did not take"
+  },
+  "8": {
+   "text": "care of the child when it cried. So the keˊlᴇ did so (in their place).",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "9": {
+   "text": "“Oh, oh! Let us go away quickly! No need of this child.” That very"
+  },
+  "10": {
+   "text": "night they left the house before dawn. They pitched their tent some ways"
+  },
+  "11": {
+   "text": "up the hill near by. They left the little one in the old house, quite alive."
+  },
+  "12": {
+   "text": "All of a sudden the old man said, “Oh, we have left a knife, a big"
+  },
+  "13": {
+   "text": "knife, carried on a shoulder-strap! It is hanging down (in the sleeping-room)"
+  },
+  "14": {
+   "text": "on the western side in the corner. Alas!” One of the suitors heard this, and"
+  },
+  "15": {
+   "text": "g̣eiˊlqälɪnet ᴇʟaˊt.” Qän˙veˊr ɪnpɪnaˊchɪn maraučêtɪnoˊêᵋ: “Vêˊnom g̣ɪnaˊn. 1",
+   "native": "g̣eiˊlqälɪnet ᴇʟaˊt Qän˙veˊr ɪnpɪnaˊchɪn maraučêtɪnoˊêᵋ Vêˊnom g̣ɪnaˊn",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ᴇ = U+1D07 | ʟ = U+029F | ˙ = U+02D9 | č = c+U+030C | ê = e+U+0302 | ᵋ = U+1D4B",
+   "as_printed": {
+    "ᴇʟaˊt": "ᴇʟ a, stress, t; the t is printed",
+    "ɪnpɪnaˊchɪn": "plain c, no caron over it"
+   },
+   "doubt": {
+    "ɪnpɪnaˊchɪn": "printed with a plain c; ɪnpɪnaˊčhɪn elsewhere, possibly a dropped caron"
+   },
+   "second": {
+    "20": {
+     "read": "ᴇʟaˊt.”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "47": {
+     "read": "ɪnpɪnaˊchɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "have slept mothers.” So old man began to chide: “Let thee (be)!",
+   "note": "a raised blot after 'slept', taken as not type (no note on the page answers it)",
+   "class": "artifact"
+  },
+  "17": {
+   "text": "Čot-taˊg̣nêtɪ neneˊneqäi pɪˊntɪqätyeᵋ. Neˊnwuäᵋn!” Uiˊñä, aaˊlomkᴇlên.",
+   "native": "Čot-taˊg̣nêtɪ neneˊneqäi pɪˊntɪqätyeᵋ Neˊnwuäᵋn Uiˊñä aaˊlomkᴇlên",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303 | ᴇ = U+1D07",
+   "doubt": {
+    "aaˊlomkᴇlên": "a bowl over the ᴇ"
+   },
+   "as_printed": {
+    "Čot-taˊg̣nêtɪ": "stress stands after ta, none after ê",
+    "pɪˊntɪqätyeᵋ": "e before the raised ᵋ, not i"
+   },
+   "second": {
+    "9": {
+     "read": "Čot-taˊg̣nêtɪ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "43": {
+     "read": "pɪˊntɪqätyeᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "aaˊlomkᴇ̆lên.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "Pillow to the infant little appeared through. Let them carry No (thing), not listening."
+  },
+  "19": {
+   "text": "edge it in.”"
+  },
+  "20": {
+   "text": "“Am, am, kaˊko! Tag̣aˊm, qänɪg̣g̣eus˙qiˊwkutkɪ!” Ñeˊus˙qät ñɪtoˊêᵋ. G̣i,",
+   "native": "Am am kaˊko Tag̣aˊm qänɪg̣g̣eus˙qiˊwkutkɪ Ñeˊus˙qät ñɪtoˊêᵋ G̣i",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | ɪ = U+026A | ˙ = U+02D9 | Ñ = N+U+0303 | ñ = n+U+0303 | ê = e+U+0302 | ᵋ = U+1D4B | G̣ = G+U+0323"
+  },
+  "21": {
+   "text": "“Oh, oh! There, now, make them wake up all at once.” Woman went out. Oh,"
+  },
+  "22": {
+   "text": "eˊnmen ŭm nɪtoˊêᵋ, yorouˊtɪ qatɪˊ, tɪʟoˊmnên yoroˊñɪ, eˊun uiˊñä, tɪlv-uiˊñä, erreˊč",
+   "native": "eˊnmen ŭm nɪtoˊêᵋ yorouˊtɪ qatɪˊ tɪʟoˊmnên yoroˊñɪ eˊun uiˊñä tɪlv-uiˊñä erreˊč",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B | ʟ = U+029F | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C",
+   "as_printed": {
+    "nɪtoˊêᵋ": "first n has no tilde",
+    "qatɪˊ": "a with no dots, ɪ with bars"
+   },
+   "doubt": {
+    "nɪtoˊêᵋ": "printed with a plain n; ñɪtoˊêᵋ on line 20, possibly a dropped tilde"
+   },
+   "second": {
+    "16": {
+     "read": "nɪtoˊêᵋ,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "36": {
+     "read": "qatɪˊ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "once more went out, to the sleep- she door opened the sleep- and no nothing at all, only"
+  },
+  "24": {
+   "text": "ing-room went, ing-room, (thing),"
+  },
+  "25": {
+   "text": "aiˊkolak moʟɪˊyñɪn ŭm. Miˊñkri, g̣enuˊlinet ᴇn˙qaˊm ᴇʟaˊt ɪmɪloˊ. “Vai, vai! 5",
+   "native": "aiˊkolak moʟɪˊyñɪn ŭm Miˊñkri g̣enuˊlinet ᴇn˙qaˊm ᴇʟaˊt ɪmɪloˊ Vai vai",
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "26": {
+   "text": "on the bed- the blood big. Indeed, he has eaten there mothers all. “There, there!",
+   "note": "a small slanted tick before 'there' (he has eaten / there), taken as a speck",
+   "class": "artifact"
+  },
+  "27": {
+   "text": "skins"
+  },
+  "28": {
+   "text": "vai ŭm uiˊñä. Erreˊč ŭm vai muˊʟä vai aiˊkolat.” Emɪteˊt-ŭm ataaˊnkᴇlên",
+   "native": "vai ŭm uiˊñä Erreˊč ŭm vai muˊʟä vai aiˊkolat Emɪteˊt-ŭm ataaˊnkᴇlên",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | ʟ = U+029F | ɪ = U+026A | ᴇ = U+1D07 | ê = e+U+0302",
+   "doubt": {
+    "ataaˊnkᴇlên": "a bowl over the ᴇ"
+   },
+   "second": {
+    "92": {
+     "read": "ataaˊnkᴇ̆lên",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "there nothing. Only there in the there bed-skins.” At least not touching"
+  },
+  "30": {
+   "text": "blood"
+  },
+  "31": {
+   "text": "têˊrg̣ɪlɪn, ᴇn˙qaˊm keleˊtä g̣ataˊanlên.",
+   "native": "têˊrg̣ɪlɪn ᴇn˙qaˊm keleˊtä g̣ataˊanlên",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308"
+  },
+  "32": {
+   "text": "the crying then by the he was touched."
+  },
+  "33": {
+   "text": "one, keˊlᴇ",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "34": {
+   "text": "“Am, aˊmᴇn, mɪnrantoˊmɪk! Raˊqalqal.” Nɪkêmaˊčɪ ñan rantoˊaᵋt, yep",
+   "native": "Am aˊmᴇn mɪnrantoˊmɪk Raˊqalqal Nɪkêmaˊčɪ ñan rantoˊaᵋt yep",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ê = e+U+0302 | č = c+U+030C | ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "35": {
+   "text": "“Oh, oh, let us go from the No need of it.” In the night- from the house still"
+  },
+  "36": {
+   "text": "house! time they went out"
+  },
+  "37": {
+   "text": "quickly,"
+  },
+  "38": {
+   "text": "ɪrg̣ɪroˊka, ênnoˊtkɪnɪk taraˊng̣aᵋt, aˊun-aiouˊtɪ napêˊlaaᵋn ᴇnqanaˊqai.",
+   "native": "ɪrg̣ɪroˊka ênnoˊtkɪnɪk taraˊng̣aᵋt aˊun-aiouˊtɪ napêˊlaaᵋn ᴇnqanaˊqai",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ᵋ = U+1D4B | ᴇ = U+1D07",
+   "as_printed": {
+    "taraˊng̣aᵋt": "n with no tilde"
+   },
+   "second": {
+    "40": {
+     "read": "taraˊng̣aᵋt,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "not dawning, on the slope of they pitched alto- alive they left that little one."
+  },
+  "40": {
+   "text": "the hill the tent, gether"
+  },
+  "41": {
+   "text": "Eˊnmen ɪnpɪnačhɪˊyñɪn, “G̣uq, vaˊlᴇ mɪtpêˊlaaᵋn, êmtêˊ-valaiˊñɪn mɪtpêˊlan 10",
+   "native": "Eˊnmen ɪnpɪnačhɪˊyñɪn G̣uq vaˊlᴇ mɪtpêˊlaaᵋn êmtêˊ-valaiˊñɪn mɪtpêˊlan",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303 | G̣ = G+U+0323 | ᴇ = U+1D07 | ê = e+U+0302 | ᵋ = U+1D4B",
+   "note": "a raised dot before mɪtpêˊlan, off any letter, taken as a speck",
+   "class": "artifact",
+   "as_printed": {
+    "mɪtpêˊlaaᵋn": "t, with its crossbar, after mɪ"
+   },
+   "second": {
+    "53": {
+     "read": "mɪtpêˊlaaᵋn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "Once more old man big, “Ugh, knife we left, for carrying-knife big we left"
+  },
+  "43": {
+   "text": "uˊnmu ñan ŭm. Aig̣ɪs˙qoˊok kêrvataˊg̣nɪk ɪmêtvaˊlin valaiˊñɪn, g̣uq! Uˊnmu",
+   "native": "uˊnmu ñan ŭm Aig̣ɪs˙qoˊok kêrvataˊg̣nɪk ɪmêtvaˊlin valaiˊñɪn g̣uq Uˊnmu",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ê = e+U+0302",
+   "as_printed": {
+    "valaiˊñɪn": "begins with v"
+   },
+   "second": {
+    "77": {
+     "read": "valaiˊñɪn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "alas! On the leeward at the side of the hanging down knife big, oh! Alas!”"
+  },
+  "45": {
+   "text": "side elbow"
+  },
+  "46": {
+   "text": "ñan ŭm eˊun.” Qol ŭm ñeunduˊlin g̣aaˊlomlêᵋn, iˊwkwiᵋ ᴇˊn˙ñot, iˊunin, “G̣uq,",
+   "native": "ñan ŭm eˊun Qol ŭm ñeunduˊlin g̣aaˊlomlêᵋn iˊwkwiᵋ ᴇˊn˙ñot iˊunin G̣uq",
+   "resolved": "ñ = n+U+0303 | ŭ = u+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9 | G̣ = G+U+0323",
+   "as_printed": {
+    "ᴇˊn˙ñot": "stress after ᴇ, raised dot after n, none after o"
+   },
+   "second": {
+    "75": {
+     "read": "ᴇˊn˙ñot,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "One for the wife heard it, he said thus, he said “Oh,"
+  },
+  "48": {
+   "text": "serving to him,"
+  }
+ }
+}

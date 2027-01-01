@@ -1,0 +1,250 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 57"
+  },
+  "1": {
+   "text": "spoke thus: “Oh, truly, I want to show myself a true suitor! I will fetch the"
+  },
+  "2": {
+   "text": "knife. I am able to do it. [The other one did not utter a sound.] I say to"
+  },
+  "3": {
+   "text": "you quite openly, I came for a wife. I want to marry her straightway.”"
+  },
+  "4": {
+   "text": "He took off his outer clothes, then tied his trousers tightly above the"
+  },
+  "5": {
+   "text": "ankles. The old man said, “No, indeed! Be quiet! No need of this! Even"
+  },
+  "6": {
+   "text": "of the knife there is no need at all.” — “Nay, certainly I shall fetch it.”"
+  },
+  "7": {
+   "text": "He ran to the jaw-bone house, heeding not the night-time or the darkness."
+  },
+  "8": {
+   "text": "When he approached it, the same ominous crying was heard from it"
+  },
+  "9": {
+   "text": "uninterruptedly: “Añaˊ, añaˊ, añaˊ!” He walked around the jaw-bone house",
+   "native": "Añaˊ añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "10": {
+   "text": "and entered it. Then he walked around the crying one close to the sleeping-room."
+  },
+  "11": {
+   "text": "As soon as the man entered, the infant gave pursuit. In the outer tent,"
+  },
+  "12": {
+   "text": "through the darkness, from that corner the infant pursued him, crying all"
+  },
+  "13": {
+   "text": "the time. As soon as it scented him, it gave pursuit. The man stretched"
+  },
+  "14": {
+   "text": "out his hand and found the big knife. He caught it and rushed out. The"
+  },
+  "15": {
+   "text": "lɪˊê-ñarauˊtilɵ mɪniˊnmɪk. Mɪnɪˊg̣tɪg̣aᵋn, g̣aiˊmañê [qol ŭm aqolêaˊlomkᴇlên]. 1",
+   "native": "lɪˊê-ñarauˊtilɵ mɪniˊnmɪk Mɪnɪˊg̣tɪg̣aᵋn g̣aiˊmañê qol ŭm aqolêaˊlomkᴇlên",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ɵ = U+0275 | g̣ = g+U+0323 | ᵋ = U+1D4B | ŭ = u+U+0306 | ᴇ = U+1D07",
+   "doubt": {
+    "aqolêaˊlomkᴇlên": "a bowl over the ᴇ",
+    "g̣aiˊmañê": "the m is broken at its first shoulder; g̣aiˊınañê by its ink, keyed m"
+   },
+   "second": {
+    "85": {
+     "read": "aqolêaˊlomkᴇ̆lên].",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "58": {
+     "read": "g̣aiˊɪmañê",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "truly wife seeking let us be. We will bring it, able (to do it) [the other voice not making a sound]."
+  },
+  "17": {
+   "text": "G̣ŭm, g̣uˊnä liˊi-iˊppe tiˊurkɪn, g̣ŭm ñeˊuk tɪleˊrkɪn, trañautɪˊñɪrkɪn vêˊtᴇ qun!”",
+   "native": "G̣ŭm g̣uˊnä liˊi-iˊppe tiˊurkɪn g̣ŭm ñeˊuk tɪleˊrkɪn trañautɪˊñɪrkɪn vêˊtᴇ qun",
+   "resolved": "G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302 | ᴇ = U+1D07",
+   "as_printed": {
+    "vêˊtᴇ": "ends in a small capital E, three arms on an upright"
+   },
+   "second": {
+    "89": {
+     "read": "vêˊtᴇ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "I, however quite truly I say, I for a am going I want to marry straight way!”",
+   "note": "a raised speck after truly, no mark of the language",
+   "class": "artifact"
+  },
+  "19": {
+   "text": "wife about,"
+  },
+  "20": {
+   "text": "Nɪčvitureˊqin nɪpaaqačaˊwg̣uqên. ɪnpɪnačiˊyña, “G̣uq, g̣uˊnä, iluˊkä qat-",
+   "native": "Nɪčvitureˊqin nɪpaaqačaˊwg̣uqên ɪnpɪnačiˊyña G̣uq g̣uˊnä iluˊkä qat-",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | G̣ = G+U+0323 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308",
+   "as_printed": {
+    "iluˊkä": "i, l, u, stress, k, ä; an l follows the i"
+   },
+   "second": {
+    "88": {
+     "read": "iluˊkä",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "He took off his he tied (his trousers) By the old man big, “Oh, indeed, motion-"
+  },
+  "22": {
+   "text": "outer clothes around his calves. less"
+  },
+  "23": {
+   "text": "vaˊrkɪn, raˊqalqal, aˊlɪmɪ vaˊlᴇ raˊqalqal.” — “G̣uˊnä, qaiˊvᴇ tɪˊg̣tɪrkɪn.” Luˊur",
+   "native": "vaˊrkɪn raˊqalqal aˊlɪmɪ vaˊlᴇ raˊqalqal G̣uˊnä qaiˊvᴇ tɪˊg̣tɪrkɪn Luˊur",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | G̣ = G+U+0323 | g̣ = g+U+0323 | ä = a+U+0308"
+  },
+  "24": {
+   "text": "abide, not needed, even knife not needed.” — “Indeed, certainly I bring it.” And then"
+  },
+  "25": {
+   "text": "walqaraiˊñêtɪ kɪčaučaˊtyêᵋ, naˊqam wus˙qŭˊmčɪku naˊqam nɪkiˊtä. 5",
+   "native": "walqaraiˊñêtɪ kɪčaučaˊtyêᵋ naˊqam wus˙qŭˊmčɪku naˊqam nɪkiˊtä",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C | ᵋ = U+1D4B | ˙ = U+02D9 | ŭ = u+U+0306 | ä = a+U+0308"
+  },
+  "26": {
+   "text": "to the jaw-bone he galloped off, but in the dark but in the"
+  },
+  "27": {
+   "text": "house big night-time."
+  },
+  "28": {
+   "text": "Nineimeuˊqin waˊlqar. Liˊen˙ äq-eiñeˊwa quliˊtä, “Añaˊ, añaˊ, añaˊ!”",
+   "native": "Nineimeuˊqin waˊlqar Liˊen˙ äq-eiñeˊwa quliˊtä Añaˊ añaˊ añaˊ",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308 | ñ = n+U+0303"
+  },
+  "29": {
+   "text": "He approached jaw-bone Only bad crying voice “Añaˊ, añaˊ, añaˊ!”",
+   "native": "Añaˊ añaˊ añaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "30": {
+   "text": "house. giving,"
+  },
+  "31": {
+   "text": "Ninekeˊmlilqin waˊlqar, nreˊs˙qiuqin, ralkoiˊpŭ ninekeˊmlilqin têrg̣aˊtɪlɪn.",
+   "native": "Ninekeˊmlilqin waˊlqar nreˊs˙qiuqin ralkoiˊpŭ ninekeˊmlilqin têrg̣aˊtɪlɪn",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ŭ = u+U+0306 | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "32": {
+   "text": "He walked around jaw-bone entered, from the he went around the crying one."
+  },
+  "33": {
+   "text": "house, sleeping-room"
+  },
+  "34": {
+   "text": "G̣i, pŭkiˊrg̣iᵋ res˙qiˊwkwiᵋ qlaˊul, neneneˊqäiä kɪleˊnin. Čottaˊg̣nɪk wus˙qŭˊm-",
+   "native": "G̣i pŭkiˊrg̣iᵋ res˙qiˊwkwiᵋ qlaˊul neneneˊqäiä kɪleˊnin Čottaˊg̣nɪk wus˙qŭˊm-",
+   "resolved": "G̣ = G+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | ˙ = U+02D9 | ä = a+U+0308 | ɪ = U+026A | Č = C+U+030C",
+   "as_printed": {
+    "kɪleˊnin": "one n after the stress",
+    "Čottaˊg̣nɪk": "tt with no hyphen between"
+   },
+   "second": {
+    "66": {
+     "read": "kɪleˊnin.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "81": {
+     "read": "Čottaˊg̣nɪk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Oh, he reached entered man, by the infant little he pursued On the pillow’s in the"
+  },
+  "36": {
+   "text": "him. edge"
+  },
+  "37": {
+   "text": "čiku, rɪtêˊn˙ma kirveteˊg̣nɪk kɪleˊnin eˊur vai têrg̣atêˊtɪ; nênatkêiˊñuqên, niner-",
+   "native": "čiku rɪtêˊn˙ma kirveteˊg̣nɪk kɪleˊnin eˊur vai têrg̣atêˊtɪ nênatkêiˊñuqên niner-",
+   "resolved": "č = c+U+030C | ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA | ˙ = U+02D9 | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "38": {
+   "text": "dark, by guess in the end of the he pursued and there crying; he came to the smell, he"
+  },
+  "39": {
+   "text": "corner him"
+  },
+  "40": {
+   "text": "kileˊqin. Uˊrri mɪng̣ɪˊʟɪnɪn rɪˊnnin, eˊur êmtêˊ-valaiˊñɪn rɪpɪtkeuˊnin, piˊrinin, 10",
+   "native": "kileˊqin Uˊrri mɪng̣ɪˊʟɪnɪn rɪˊnnin eˊur êmtêˊ-valaiˊñɪn rɪpɪtkeuˊnin piˊrinin",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ʟ = U+029F | ê = e+U+0302 | ñ = n+U+0303",
+   "as_printed": {
+    "rɪˊnnin": "begins with r, not y"
+   },
+   "second": {
+    "37": {
+     "read": "rɪˊnnin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "pursued him. Thus hand he did it, and for carrying-knife big he hit it, he took it,"
+  },
+  "42": {
+   "text": "eˊun g̣antoˊs˙qêulên eˊur ᴇnqaˊn têrg̣atêˊtɪ ninerkileˊqin, eˊnmen ŭm g̣antoˊs˙-",
+   "native": "eˊun g̣antoˊs˙qêulên eˊur ᴇnqaˊn têrg̣atêˊtɪ ninerkileˊqin eˊnmen ŭm g̣antoˊs˙-",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ˙ = U+02D9 | ê = e+U+0302 | ᴇ = U+1D07 | ɪ = U+026A | ŭ = u+U+0306"
+  },
+  "43": {
+   "text": "and rushed out and that crying he pursued him, then he rushed"
+  },
+  "44": {
+   "text": "qačaʟên g̣akɪthɪntaˊʟên yaraiˊpŭ, erreˊč waˊlqar ninekeˊmlilqin rag̣roˊlmɪk-kamlêˊl,",
+   "native": "qačaʟên g̣akɪthɪntaˊʟên yaraiˊpŭ erreˊč waˊlqar ninekeˊmlilqin rag̣roˊlmɪk-kamlêˊl",
+   "resolved": "č = c+U+030C | ʟ = U+029F | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306",
+   "as_printed": {
+    "yaraiˊpŭ": "an r between the two a"
+   },
+   "second": {
+    "33": {
+     "read": "yaraiˊpŭ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "out he ran away from the only jaw-bone he walked around around the house in a"
+  },
+  "46": {
+   "text": "house, house circle,"
+  },
+  "47": {
+   "text": "ᴇn˙qaˊm nreˊs˙qiuqin têrg̣aˊtɪlɪn.",
+   "native": "ᴇn˙qaˊm nreˊs˙qiuqin têrg̣aˊtɪlɪn",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "48": {
+   "text": "then entered the crying one."
+  }
+ }
+}
