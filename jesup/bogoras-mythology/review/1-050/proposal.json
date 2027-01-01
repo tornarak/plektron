@@ -1,0 +1,264 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "48 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "They went for the whale with a train of pack-sledges. He stood on the"
+  },
+  "2": {
+   "text": "seashore. That Aiˊwan who was killed had sons; and while the reindeer-",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "breeder, the victor of yesterday, was standing on the shore, the son of the"
+  },
+  "4": {
+   "text": "Aiˊwan concealed a long thong in the sand (across his path). He tugged",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "5": {
+   "text": "at the thong, (tripped up the reindeer-breeder,) and made him fall into the"
+  },
+  "6": {
+   "text": "water."
+  },
+  "7": {
+   "text": "So he was drowned and died. The Aiˊwan took the wife of the reindeer-",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "breeder (and also his herd). Nevertheless he did not care very much about"
+  },
+  "9": {
+   "text": "the reindeer, only slaughtered them all the time in great numbers. Still he"
+  },
+  "10": {
+   "text": "ate no meat, only the tongues of the reindeer. Every morning he slaughtered"
+  },
+  "11": {
+   "text": "reindeer. On waking up, he would say to his wife, that of the reindeer-",
+   "note": "a round ink blot at the baseline after 'to', no comma tail; not keyed",
+   "class": "artifact"
+  },
+  "12": {
+   "text": "breeder, “Put my clothes on me!” On her refusal, he would beat her so"
+  },
+  "13": {
+   "text": "hard that her head would become all swollen from the blows of his stick."
+  },
+  "14": {
+   "text": "“Oh, bring the herd to the house!” Then again he slaughters reindeer. The"
+  },
+  "15": {
+   "text": "wife cried, sorrowing for the reindeer. “Why are you crying?” — “So!” —"
+  },
+  "16": {
+   "text": "G̣uq, muˊutä nag̣taˊarkɪn, pŭkiˊrg̣äᵋt, eˊnmen aˊñqa-čoˊrmɪk nɪtvêˊtčaqên. 1",
+   "native": "G̣uq muˊutä nag̣taˊarkɪn pŭkiˊrg̣äᵋt eˊnmen aˊñqa-čoˊrmɪk nɪtvêˊtčaqên",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | ñ = n+U+0303 | č = c+U+030C | ᵋ = U+1D4B | g̣ = g+U+0323 | G̣ = G+U+0323",
+   "as_printed": {
+    "aˊñqa-čoˊrmɪk": "stress on the first a, ɪ and final k, as keyed",
+    "nɪtvêˊtčaqên": "the stress stands after ê, before t"
+   },
+   "second": {
+    "69": {
+     "read": "aˊñqa-čoˊrmɪk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "87": {
+     "read": "nɪtvêˊtčaqên.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "Oh, with pack- they fetch it, they came, then on the seashore he stood."
+  },
+  "18": {
+   "text": "sledges caravan"
+  },
+  "19": {
+   "text": "ᴇn˙qaˊm ᴇnqaˊn aiwanaˊčhɪn ŭm vai tɪmyoˊ g̣ewmiˊñɪlin. ᴇnřaq, ŭm aiˊvᴇqên",
+   "native": "ᴇn˙qaˊm ᴇnqaˊn aiwanaˊčhɪn ŭm vai tɪmyoˊ g̣ewmiˊñɪlin ᴇnřaq ŭm aiˊvᴇqên",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ŭ = u+U+0306 | g̣ = g+U+0323 | ñ = n+U+0303 | ř = r+U+030C | ê = e+U+0302",
+   "as_printed": {
+    "ᴇnřaq": "no stress mark over the a at 2x"
+   },
+   "second": {
+    "78": {
+     "read": "ᴇnřaq,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "Then that Aiˊwan the killed one with children. Now, of the",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "21": {
+   "text": "yesterday"
+  },
+  "22": {
+   "text": "inenteikewäˊtɪlɪn aˊrmačɪ-čauˊču aˊñqa-čoˊrmɪk wêtčaˊlɪn, ᴇnřaˊq ŭm aiˊwan-",
+   "native": "inenteikewäˊtɪlɪn aˊrmačɪ-čauˊču aˊñqa-čoˊrmɪk wêtčaˊlɪn ᴇnřaˊq ŭm aiˊwan-",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303 | ê = e+U+0302 | ᴇ = U+1D07 | ř = r+U+030C | ŭ = u+U+0306"
+  },
+  "23": {
+   "text": "the inducer to wrestling warrior reindeer- on the seashore standing, now by Aiwan’s",
+   "native": "Aiwan’s",
+   "as_printed": {
+    "Aiwan": "no stress mark in the gloss row"
+   },
+   "second": {
+    "94": {
+     "read": "Aiwan’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "breeder"
+  },
+  "25": {
+   "text": "aˊkkata ñiˊlhɪn g̣ečheiuluˊulin aˊñqa-čoˊrmɪ, ᴇnřaˊq ŭm ñiˊlhɪn g̣etiñus˙qičeˊʟin.",
+   "native": "aˊkkata ñiˊlhɪn g̣ečheiuluˊulin aˊñqa-čoˊrmɪ ᴇnřaˊq ŭm ñiˊlhɪn g̣etiñus˙qičeˊʟin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ᴇ = U+1D07 | ř = r+U+030C | ŭ = u+U+0306 | ˙ = U+02D9 | ʟ = U+029F"
+  },
+  "26": {
+   "text": "son a thong in the sand concealed on the seashore, now the thong he gave a tug to."
+  },
+  "27": {
+   "text": "Eˊur ŭm nêčhêtauˊqên mêmlêˊtɪ. 5",
+   "native": "Eˊur ŭm nêčhêtauˊqên mêmlêˊtɪ",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302 | č = c+U+030C | ɪ = U+026A"
+  },
+  "28": {
+   "text": "And made him to spring to the water."
+  },
+  "29": {
+   "text": "Viᵋˊiᵋ, pɪlqäˊtyiᵋ. ᴇnřaˊq ŭm čauˊčuwên ñeˊwän mataˊnên, naˊqam ŭm eˊun",
+   "native": "Viᵋˊiᵋ pɪlqäˊtyiᵋ ᴇnřaˊq ŭm čauˊčuwên ñeˊwän mataˊnên naˊqam ŭm eˊun",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308 | ᴇ = U+1D07 | ř = r+U+030C | ŭ = u+U+0306 | č = c+U+030C | ê = e+U+0302 | ñ = n+U+0303",
+   "as_printed": {
+    "pɪlqäˊtyiᵋ": "begins with p, bowl and descender",
+    "ñeˊwän": "ends in n"
+   },
+   "second": {
+    "18": {
+     "read": "pɪlqäˊtyiᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "60": {
+     "read": "ñeˊwän",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "He died, was drowned. Now reindeer-breeder’s wife he took her, but"
+  },
+  "31": {
+   "text": "aqoraˊɪnrêtka aiˊwan, liˊen˙ relquˊčɪku, naˊqam qoraˊñɪ nênaimɪtkoiˊvuqên, naˊqam",
+   "native": "aqoraˊɪnrêtka aiˊwan liˊen˙ relquˊčɪku naˊqam qoraˊñɪ nênaimɪtkoiˊvuqên naˊqam",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ˙ = U+02D9 | č = c+U+030C | ñ = n+U+0303"
+  },
+  "32": {
+   "text": "not careful for the Aiˊwan, only in the sleeping- but the rein- he slaughters in great but",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "reindeer room, deer number,"
+  },
+  "34": {
+   "text": "tɪˊrg̣ɪtɪr eˊʟe enuᵋˊkä, em-yiˊliil nineˊnuᵋqin qoˊrên. Aˊmkɪn-ɪrg̣anrêˊt nɪqaaˊn-",
+   "native": "tɪˊrg̣ɪtɪr eˊʟe enuᵋˊkä em-yiˊliil nineˊnuᵋqin qoˊrên Aˊmkɪn-ɪrg̣anrêˊt nɪqaaˊn-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ʟ = U+029F | ᵋ = U+1D4B | ä = a+U+0308 | ê = e+U+0302",
+   "note": "a stray hair stroke at the left of the e of eˊʟe and a small mark low before nɪqaaˊn-; neither keyed",
+   "class": "artifact"
+  },
+  "35": {
+   "text": "the meat no not eating, only tongue he eats of reindeer. On every morrow he slaughters"
+  },
+  "36": {
+   "text": "matqên. Kɪyeuˊkɪ naˊqam ñawanêˊtɪ čaučuwaˊg̣tɪ, “Qênankêˊrgɪpatyêᵋ!” Eˊn-",
+   "native": "matqên Kɪyeuˊkɪ naˊqam ñawanêˊtɪ čaučuwaˊg̣tɪ Qênankêˊrgɪpatyêᵋ Eˊn-",
+   "resolved": "ê = e+U+0302 | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "Qênankêˊrgɪpatyêᵋ": "no dot under this g at 2x"
+   },
+   "second": {
+    "78": {
+     "read": "“Qênankêˊrgɪpatyêᵋ!”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "reindeer. On the however to the wife to the reindeer- “Dress me!” Now"
+  },
+  "38": {
+   "text": "awakening breeder,"
+  },
+  "39": {
+   "text": "men ᴇnqaˊtɪk tačaiˊwêwa rɪpeˊt lautɪˊyñɪn ninenɪnnuteuˊqen, ɵˊttɪ-kɪpčêˊwa. 10",
+   "native": "men ᴇnqaˊtɪk tačaiˊwêwa rɪpeˊt lautɪˊyñɪn ninenɪnnuteuˊqen ɵˊttɪ-kɪpčêˊwa",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ê = e+U+0302 | ñ = n+U+0303 | ɵ = U+0275"
+  },
+  "40": {
+   "text": "on her refusal by striking even head big he makes swollen, by stick-striking."
+  },
+  "41": {
+   "text": "“G̣uq, ñeˊlvŭl qanrag̣taˊthɪtkɪ.” Eˊnmen neˊme nɪqaanmatɪlaˊtqên. ᴇnřaˊq ŭm",
+   "native": "G̣uq ñeˊlvŭl qanrag̣taˊthɪtkɪ Eˊnmen neˊme nɪqaanmatɪlaˊtqên ᴇnřaˊq ŭm",
+   "resolved": "G̣ = G+U+0323 | ñ = n+U+0303 | ˊ = U+02CA | ŭ = u+U+0306 | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302 | ᴇ = U+1D07 | ř = r+U+030C"
+  },
+  "42": {
+   "text": "“Oh, the herd bring to the house.” Then again he slaughters reindeer much. Now"
+  },
+  "43": {
+   "text": "ñeˊwän teˊrg̣ɪlɪn, qaaˊg̣tɪ g̣ɪloˊlên. “Iam têrg̣aˊarkɪn?” — “Atauˊ.” — “Uwa-",
+   "native": "ñeˊwän teˊrg̣ɪlɪn qaaˊg̣tɪ g̣ɪloˊlên Iam têrg̣aˊarkɪn Atauˊ Uwa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302",
+   "doubt": {
+    "qaaˊg̣tɪ": "q˙aaˊg̣tɪ: a small slanted speck stands high between q and a, taken as not type"
+   },
+   "as_printed": {
+    "teˊrg̣ɪlɪn": "no roof on the e"
+   },
+   "second": {
+    "29": {
+     "read": "q˙aaˊg̣tɪ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "15": {
+     "read": "teˊrg̣ɪlɪn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "the wife weeping, for the sorrowful. “Why weepest thou?” — “So.” — “For"
+  },
+  "45": {
+   "text": "reindeer"
+  },
+  "46": {
+   "text": "qočêˊg̣tɪ g̣ɪloˊrkɪn?” — “Eˊʟe.” — “Eˊnmen ŭm iamˊ têrg̣aˊarkɪn?” Teˊrmečɪn yaᵋˊrat.",
+   "native": "qočêˊg̣tɪ g̣ɪloˊrkɪn Eˊʟe Eˊnmen ŭm iamˊ têrg̣aˊarkɪn Teˊrmečɪn yaᵋˊrat",
+   "resolved": "č = c+U+030C | ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ʟ = U+029F | ŭ = u+U+0306 | ᵋ = U+1D4B"
+  },
+  "47": {
+   "text": "husband sorrowest thou?” — “No.” — “Then why weepest thou?” Violence-doer very."
+  }
+ }
+}

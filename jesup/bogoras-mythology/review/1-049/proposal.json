@@ -1,0 +1,248 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 47"
+  },
+  "1": {
+   "text": "lay buried in the sand. He dug for it with his nails. Somehow then he"
+  },
+  "2": {
+   "text": "took it by the holes in the edge with two fingers, and, ceasing to dig any"
+  },
+  "3": {
+   "text": "more, shook off the sand. He pulled it out, so strong was he. He spread"
+  },
+  "4": {
+   "text": "it upon the ground, the blubber upwards, to serve as a wrestling-place."
+  },
+  "5": {
+   "text": "Then they took off their clothes, the Aiˊwan and the reindeer-breeder,",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "6": {
+   "text": "and they wrestled. It was quite slippery just to tread upon that blubber."
+  },
+  "7": {
+   "text": "The Aiˊwan extended his hands. Then he was attacked by the reindeer-",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "breeder. The latter, catching him by the head, caused it to spring off. The"
+  },
+  "9": {
+   "text": "head rolled down upon the ground. He is still standing with extended hands,"
+  },
+  "10": {
+   "text": "headless. Then only did the others say, “Oh, how wonderful! the head has"
+  },
+  "11": {
+   "text": "sprung off!” The Aiˊwan fell down and died. The reindeer-breeder took",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "possession of the whale and went home. His father asked him, “Eh?” —"
+  },
+  "13": {
+   "text": "“I came back.” — “What result?” — “Indeed, I took the whole whale.” —"
+  },
+  "14": {
+   "text": "“Oh, you are wonderful! Still we have remained without maritime neighbors.”"
+  },
+  "15": {
+   "text": "rɪˊrkên emɪtkätvuˊkᴇlin nolootvaˊqên. Čig̣eˊik ŭm g̣ênaˊrêʟ̣ên g̣uluˊulin ŭm 1",
+   "native": "rɪˊrkên emɪtkätvuˊkᴇlin nolootvaˊqên Čig̣eˊik ŭm g̣ênaˊrêʟ̣ên g̣uluˊulin ŭm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ᴇ = U+1D07 | Č = C+U+030C | g̣ = g+U+0323 | ŭ = u+U+0306 | ʟ̣ = U+029F+U+0323",
+   "doubt": {
+    "emɪtkätvuˊkᴇlin": "a bowl over the ᴇ"
+   },
+   "second": {
+    "21": {
+     "read": "emɪtkätvuˊkᴇ̆lin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "of walrus not blubber scraped buried was. In sand covered up buried."
+  },
+  "17": {
+   "text": "away"
+  },
+  "18": {
+   "text": "ᴇnqaˊn veg̣iˊtkunin; kiˊtkit pottɪñaiˊpŭ eiˊminnin ñêraˊn-rɪˊlha; eˊnmen eveg̣ɪˊt-",
+   "native": "ᴇnqaˊn veg̣iˊtkunin kiˊtkit pottɪñaiˊpŭ eiˊminnin ñêraˊn-rɪˊlha eˊnmen eveg̣ɪˊt-",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | ê = e+U+0302",
+   "doubt": {
+    "ñêraˊn-rɪˊlha": "ñêraˊn-rɪˊlhä; two tiny fragments over the a, lower and smaller than the dots of ä elsewhere"
+   },
+   "second": {
+    "70": {
+     "read": "ñêraˊn-rɪˊlha;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "This he dug for with somewhat by the holes he took it with two fingers; then, not digging"
+  },
+  "20": {
+   "text": "his nails; (in the border) out with"
+  },
+  "21": {
+   "text": "kukä têuˊlanên. Yɪtoˊnên g̣āˊnqan, emɪteˊt ŭm vêˊtɪ nɪqeˊtvŭqin. Nuteˊs˙qäk",
+   "native": "kukä têuˊlanên Yɪtoˊnên g̣āˊnqan emɪteˊt ŭm vêˊtɪ nɪqeˊtvŭqin Nuteˊs˙qäk",
+   "resolved": "ä = a+U+0308 | ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ā = a+U+0304 | ŭ = u+U+0306 | ˙ = U+02D9",
+   "as_printed": {
+    "vêˊtɪ": "roof over the e is clear on the scan; lower-case v",
+    "nɪqeˊtvŭqin": "ɪ with bars head and foot, then q e stress t v, bowl over the u, q i n"
+   },
+   "note": "a hooked blot joins the crossbar of the t to the head of the ɪ in vêˊtɪ; not keyed",
+   "class": "artifact",
+   "second": {
+    "64": {
+     "read": "vêˊt□ɪ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "76": {
+     "read": "nɪqeˊtvŭqin.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "the nails, he shook it. He pulled there (far off), namely quite strong one. On the ground"
+  },
+  "23": {
+   "text": "it out"
+  },
+  "24": {
+   "text": "rɪrɪraˊnnên, mɪˊtkämɪt g̣ɪrg̣og̣čaˊg̣tɪ, räᵋˊnut quˊnum loˊñɪl eˊnmen taikaus˙qɪoˊlvu.",
+   "native": "rɪrɪraˊnnên mɪˊtkämɪt g̣ɪrg̣og̣čaˊg̣tɪ räᵋˊnut quˊnum loˊñɪl eˊnmen taikaus˙qɪoˊlvu",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | g̣ = g+U+0323 | č = c+U+030C | ᵋ = U+1D4B | ñ = n+U+0303 | ˙ = U+02D9"
+  },
+  "25": {
+   "text": "he spread it, the blubber upwards, what now walrus- then for a place to wrestle."
+  },
+  "26": {
+   "text": "blubber"
+  },
+  "27": {
+   "text": "Eˊnmen akêrkɪtvɪᵋˊat, eˊur aiˊwan ᴇˊrrɪ čauˊču, g̣eteikeuˊleet. Miˊñkri, 5",
+   "native": "Eˊnmen akêrkɪtvɪᵋˊat eˊur aiˊwan ᴇˊrrɪ čauˊču g̣eteikeuˊleet Miˊñkri",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | ᵋ = U+1D4B | ᴇ = U+1D07 | č = c+U+030C | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "28": {
+   "text": "Then they took off clothes, the Aiˊwan they the reindeer- they wrestled. How,",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "breeder,"
+  },
+  "30": {
+   "text": "mɪtkäˊtkɪnɪk ineteˊntɪk niˊtäqin. Aiwanaiˊg̣ɪn g̣akɪˊtɪmaʟên. Eˊnmen čaučuwaˊta",
+   "native": "mɪtkäˊtkɪnɪk ineteˊntɪk niˊtäqin Aiwanaiˊg̣ɪn g̣akɪˊtɪmaʟên Eˊnmen čaučuwaˊta",
+   "resolved": "ɪ = U+026A | ä = a+U+0308 | ˊ = U+02CA | g̣ = g+U+0323 | ʟ = U+029F | ê = e+U+0302 | č = c+U+030C"
+  },
+  "31": {
+   "text": "on the blubber top treading upon slippery. The Aiˊwan has extended his Then by the reindeer-",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "hands. breeder"
+  },
+  "33": {
+   "text": "pêˊnřɪnên. Eˊnmen vai leˊut g̣anêčhêtauˊlên piˊrik. Eˊnmen aˊnɪ yeˊn˙kɪ leˊut",
+   "native": "pêˊnřɪnên Eˊnmen vai leˊut g̣anêčhêtauˊlên piˊrik Eˊnmen aˊnɪ yeˊn˙kɪ leˊut",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ř = r+U+030C | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ˙ = U+02D9"
+  },
+  "34": {
+   "text": "he was assaulted. Then the head he has made it to in catch- Then down upon head"
+  },
+  "35": {
+   "text": "spring off ing it. the ground"
+  },
+  "36": {
+   "text": "nɪrɪlteˊlqin. Paˊnêna nɪkɪtɪmaˊtqên, uiˊñä eleuˊtɪkä. Wŭᵋˊtku ᴇˊn˙kɪ quˊtɪrɪk",
+   "native": "nɪrɪlteˊlqin Paˊnêna nɪkɪtɪmaˊtqên uiˊñä eleuˊtɪkä Wŭᵋˊtku ᴇˊn˙kɪ quˊtɪrɪk",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | ŭ = u+U+0306 | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "37": {
+   "text": "is rolling. Still he is extending his no without head. Then only (by) the"
+  },
+  "38": {
+   "text": "hands, others"
+  },
+  "39": {
+   "text": "niˊwkwäᵋn, “G̣o, tɪteˊñet, leˊut êčhêtaˊtyêᵋ.” Wŭᵋˊtku ᴇˊn˙kɪ viᵋˊi, qaplêtaˊtyêᵋ.",
+   "native": "niˊwkwäᵋn G̣o tɪteˊñet leˊut êčhêtaˊtyêᵋ Wŭᵋˊtku ᴇˊn˙kɪ viᵋˊi qaplêtaˊtyêᵋ",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | G̣ = G+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302 | č = c+U+030C | ŭ = u+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "40": {
+   "text": "they said it, “Oh, wonderful! head sprang off.” Then only he died, fell down."
+  },
+  "41": {
+   "text": "G̣ɪk, ɪmɪloˊ reᵋw iˊtkenin, raˊg̣tɪêᵋ. ᴇʟɪˊg̣ɪqäiä iˊunin: “E?” — “Tɪyeˊtyäᵋk.” — 10",
+   "native": "G̣ɪk ɪmɪloˊ reᵋw iˊtkenin raˊg̣tɪêᵋ ᴇʟɪˊg̣ɪqäiä iˊunin E Tɪyeˊtyäᵋk",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | g̣ = g+U+0323 | ê = e+U+0302 | ᴇ = U+1D07 | ʟ = U+029F | ä = a+U+0308",
+   "as_printed": {
+    "raˊg̣tɪêᵋ": "dot under the g and roof over the e both clear on the scan"
+   },
+   "second": {
+    "38": {
+     "read": "raˊg̣tɪêᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "Oh, the whole whale he took came home. By the father he was “Eh?” — “I came.” —"
+  },
+  "43": {
+   "text": "away, small spoken to:"
+  },
+  "44": {
+   "text": "“Amtoˊ?” — “Qaiˊvᴇ, reᵋw ɪmɪloˊ tɪmaˊtaaᵋn.” — “G̣ɪ, tɪteˊñet-i-g̣ɪt. Eˊwkurg̣a-m-",
+   "native": "Amtoˊ Qaiˊvᴇ reᵋw ɪmɪloˊ tɪmaˊtaaᵋn G̣ɪ tɪteˊñet-i-g̣ɪt Eˊwkurg̣a-m-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ᵋ = U+1D4B | ɪ = U+026A | G̣ = G+U+0323 | ñ = n+U+0303 | g̣ = g+U+0323"
+  },
+  "45": {
+   "text": "“What (suc- — “Indeed, whale the whole I took.” — “Oh, wonder art thou. However,"
+  },
+  "46": {
+   "text": "cess)?”"
+  },
+  "47": {
+   "text": "ɪʟoˊn aiwaˊnka mɪtɪneˊl.”",
+   "native": "ɪʟoˊn aiwaˊnka mɪtɪneˊl",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA",
+   "as_printed": {
+    "ɪʟoˊn": "first letter is a small capital i with bars head and foot and no middle arm, not ᴇ"
+   },
+   "second": {
+    "10": {
+     "read": "ɪʟoˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "48": {
+   "text": "without the we became.”"
+  },
+  "49": {
+   "text": "Aiˊwan (neighbors)",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Aiˊwan": "neighbors"
+   }
+  }
+ }
+}

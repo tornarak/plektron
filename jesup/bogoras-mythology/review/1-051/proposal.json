@@ -1,0 +1,267 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 49"
+  },
+  "1": {
+   "text": "“You are mourning for your husband?” — “No!” — “Then why are you"
+  },
+  "2": {
+   "text": "crying?” He was ready for violence."
+  },
+  "3": {
+   "text": "A small Spider-Woman visited this one who was secretly crying. She"
+  },
+  "4": {
+   "text": "came down to that place. “You are married to the Aiˊwan?” — “Oh, yes!...",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "5": {
+   "text": "And he is all the time exterminating the herd. The whole time he is slaugh-"
+  },
+  "6": {
+   "text": "tering, but he eats only tongues, and consumes no meat.” — “Oh, right away"
+  },
+  "7": {
+   "text": "prepare some clothes. When you are ready with them, when you have"
+  },
+  "8": {
+   "text": "finished them, promise to the sea a shy reindeer-buck. Then offer to the"
+  },
+  "9": {
+   "text": "sea those clothes.” She promised. Then she threw those clothes in the"
+  },
+  "10": {
+   "text": "direction of the sea. The Aiˊwan was asleep. The wife remained outside,",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "and continued to cry. All at once her husband appeared in the distance from"
+  },
+  "12": {
+   "text": "the direction of the sea, the one who was drowned the other day. The wife"
+  },
+  "13": {
+   "text": "brushed away her tears. “What is there? Methinks, my husband.” Then he"
+  },
+  "14": {
+   "text": "came. “Oh, my! you have come!” — “Yes. Why are you crying?” —"
+  },
+  "15": {
+   "text": "“Why, this Aiˊwan here, who stays with us, has almost exterminated our",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "whole herd.” Her husband questioned her, and said to her, “Oh, let us"
+  },
+  "17": {
+   "text": "seize him!”"
+  },
+  "18": {
+   "text": "G̣uq, Kuˊrg̣u-Ñeˊutqäyä ᴇnqaˊn ŭm viˊn˙vɪ teˊrg̣ɪlɪn ñeˊus˙qät yoᵋˊnên, ken- 1",
+   "native": "G̣uq Kuˊrg̣u-Ñeˊutqäyä ᴇnqaˊn ŭm viˊn˙vɪ teˊrg̣ɪlɪn ñeˊus˙qät yoᵋˊnên ken-",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | g̣ = g+U+0323 | Ñ = N+U+0303 | ä = a+U+0308 | ᴇ = U+1D07 | ŭ = u+U+0306 | ˙ = U+02D9 | ɪ = U+026A | ñ = n+U+0303 | ᵋ = U+1D4B | ê = e+U+0302",
+   "as_printed": {
+    "teˊrg̣ɪlɪn": "plain e, no roof over it, dot under the g",
+    "yoᵋˊnên": "a raised open e stands between the o and the stress"
+   },
+   "second": {
+    "59": {
+     "read": "teˊrg̣ɪlɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "85": {
+     "read": "yoᵋˊnên,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Oh, by Spider-Woman small this one secretly weeping woman was visited, she"
+  },
+  "20": {
+   "text": "keleˊtyiᵋ ᴇñqoˊro. “Aiwanata g̣amataiˊ-g̣ɪr?” — “G̣ɪk, ɪ!... Miˊñkri, amkɪnɪčoˊ",
+   "native": "keleˊtyiᵋ ᴇñqoˊro Aiwanata g̣amataiˊ-g̣ɪr G̣ɪk ɪ Miˊñkri amkɪnɪčoˊ",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ᴇ = U+1D07 | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | G̣ = G+U+0323 | č = c+U+030C",
+   "as_printed": {
+    "ᴇñqoˊro": "n with a tilde, no raised dot after it",
+    "amkɪnɪčoˊ": "one word, no hyphen after am, stress after the final o"
+   },
+   "second": {
+    "18": {
+     "read": "ᴇñqoˊro.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "amkɪnɪčoˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "came down from there. “By an Aiˊwan married art thou?” — “Oh, yes!... And how, all the time",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "qän˙veˊr ñeˊlvŭl qoˊññonên. Amkɪnɪčoˊ tɪmɪtkoiˊvuk, naˊqam erreˊč yiˊliil",
+   "native": "qän˙veˊr ñeˊlvŭl qoˊññonên Amkɪnɪčoˊ tɪmɪtkoiˊvuk naˊqam erreˊč yiˊliil",
+   "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C"
+  },
+  "23": {
+   "text": "even the herd he began to All the time slaughtering, but only tongues"
+  },
+  "24": {
+   "text": "exterminate."
+  },
+  "25": {
+   "text": "ruˊrkɪnin, teˊkičhɪn vaˊnevan.” — “G̣uq, emɪteˊt ŭm eviˊrɪt qäteiˊkɪg̣ɪnet. Eˊur",
+   "native": "ruˊrkɪnin teˊkičhɪn vaˊnevan G̣uq emɪteˊt ŭm eviˊrɪt qäteiˊkɪg̣ɪnet Eˊur",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | G̣ = G+U+0323 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "vaˊnevan": "plain e, no roof over it"
+   },
+   "second": {
+    "32": {
+     "read": "vaˊnevan.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "he consumes, the meat quite not — “Oh, all at once clothes make them. When"
+  },
+  "27": {
+   "text": "(consumed).”"
+  },
+  "28": {
+   "text": "reteiˊkɪñɪnet, replɪˊtkuñɪnet, ñɪtoˊ-čŭˊmñɪ qätvuˊun añqaˊg̣tɪ, ᴇn˙qaˊm ᴇnqaˊnat 5",
+   "native": "reteiˊkɪñɪnet replɪˊtkuñɪnet ñɪtoˊ-čŭˊmñɪ qätvuˊun añqaˊg̣tɪ ᴇn˙qaˊm ᴇnqaˊnat",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | č = c+U+030C | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "29": {
+   "text": "you shall make you shall finish them, shy (reindeer) promise to the sea, then those"
+  },
+  "30": {
+   "text": "them, buck (clothes)"
+  },
+  "31": {
+   "text": "qäniˊntɪñinet.” G̣ɪk, eˊnmen tuˊwnên. ᴇn˙ñataˊl añqañqačaˊg̣tɪ eviˊrɪt riˊntɪninet.",
+   "native": "qäniˊntɪñinet G̣ɪk eˊnmen tuˊwnên ᴇn˙ñataˊl añqañqačaˊg̣tɪ eviˊrɪt riˊntɪninet",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | G̣ = G+U+0323 | ê = e+U+0302 | ᴇ = U+1D07 | ˙ = U+02D9 | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "32": {
+   "text": "throw.” Oh, then she promised. After that to seaside clothes she threw them.",
+   "as_printed": {
+    "them.": "a round full stop, set a little below the line"
+   },
+   "second": {
+    "96": {
+     "read": "she threw them.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "Aiwanaˊčhɪn ŭm g̣eyɪˊlqäʟin eˊnmen. Ñeˊwän ŭm ñaˊrg̣ɪn nɪtvaˊqên neˊme",
+   "native": "Aiwanaˊčhɪn ŭm g̣eyɪˊlqäʟin eˊnmen Ñeˊwän ŭm ñaˊrg̣ɪn nɪtvaˊqên neˊme",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ŭ = u+U+0306 | g̣ = g+U+0323 | ä = a+U+0308 | ʟ = U+029F | Ñ = N+U+0303 | ñ = n+U+0303 | ê = e+U+0302",
+   "as_printed": {
+    "g̣eyɪˊlqäʟin": "one word, no hyphen after g̣e",
+    "Ñeˊwän": "ends in n; specks under the Ñ are not type",
+    "nɪtvaˊqên": "stress stands after the a, none after the ɪ"
+   },
+   "second": {
+    "30": {
+     "read": "g̣eyɪˊlqäʟin",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "56": {
+     "read": "Ñeˊwän",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "84": {
+     "read": "nɪtvaˊqên",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "The Aiˊwan has asleep been then. Wife outside was again",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "nɪtêrg̣aˊtqên. Luˊur ñoˊon uwäᵋˊquč ininiˊiᵋ añqañqačaiˊpŭ, aivên˙ñoˊonkên",
+   "native": "nɪtêrg̣aˊtqên Luˊur ñoˊon uwäᵋˊquč ininiˊiᵋ añqañqačaiˊpŭ aivên˙ñoˊonkên",
+   "resolved": "ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C | ŭ = u+U+0306 | ˙ = U+02D9"
+  },
+  "36": {
+   "text": "she wept. And then yonder husband appeared from seaside, of the other day"
+  },
+  "37": {
+   "text": "in the distance"
+  },
+  "38": {
+   "text": "rɪpalqaˊwg̣o. G̣uq, mêrêgtuwaˊê ñeˊwän. “Uˊriñan, mel-uwäᵋˊquč. Naˊqam",
+   "native": "rɪpalqaˊwg̣o G̣uq mêrêgtuwaˊê ñeˊwän Uˊriñan mel-uwäᵋˊquč Naˊqam",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | G̣ = G+U+0323 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C"
+  },
+  "39": {
+   "text": "that drowned one. Oh, tears brushed away wife. “What is there, methinks husband. There"
+  },
+  "40": {
+   "text": "lŭˊmña.” Qän˙vêˊr pŭkiˊrg̣iᵋ. “Keˊke ñaˊul, yeˊtɪ!” — “ɪ! Iaˊm nɪtêrg̣aˊt-ê- 10",
+   "native": "lŭˊmña Qän˙vêˊr pŭkiˊrg̣iᵋ Keˊke ñaˊul yeˊtɪ ɪ Iaˊm nɪtêrg̣aˊt-ê-",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ˙ = U+02D9 | ê = e+U+0302 | g̣ = g+U+0323 | ᵋ = U+1D4B | ɪ = U+026A",
+   "as_printed": {
+    "Keˊke": "stress after the first e, none after the last",
+    "yeˊtɪ": "begins with y, its tail below the line"
+   },
+   "second": {
+    "42": {
+     "read": "“Keˊke",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "59": {
+     "read": "yeˊtɪ!”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "again.” Then he came. “Oh, my! thou hast — “Yes! Why crying art"
+  },
+  "42": {
+   "text": "come?”"
+  },
+  "43": {
+   "text": "g̣ɪt!” — “Miˊñkri quˊnum ñot aiwanaiˊg̣ɪn wuˊtku vaˊrkɪn, rɪpeˊt ŭm ñeˊlvŭl",
+   "native": "g̣ɪt Miˊñkri quˊnum ñot aiwanaiˊg̣ɪn wuˊtku vaˊrkɪn rɪpeˊt ŭm ñeˊlvŭl",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306"
+  },
+  "44": {
+   "text": "thou?” — “Why this here Aiˊwan big here he is, even the herd",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "45": {
+   "text": "qoˊññonên.” Uwäᵋˊqučitä pɪnlɵˊnên, iˊunin, “G̣uq, aˊmᴇn ŭm mɪnpiˊreäᵋn!”",
+   "native": "qoˊññonên Uwäᵋˊqučitä pɪnlɵˊnên iˊunin G̣uq aˊmᴇn ŭm mɪnpiˊreäᵋn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ê = e+U+0302 | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C | ɪ = U+026A | ɵ = U+0275 | G̣ = G+U+0323 | ᴇ = U+1D07 | ŭ = u+U+0306"
+  },
+  "46": {
+   "text": "he began to By the husband she was asked, she was “Oh, well, let us take him!”"
+  },
+  "47": {
+   "text": "exterminate.” told,"
+  }
+ }
+}

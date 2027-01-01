@@ -1,0 +1,259 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "50 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "They seized him and carried him outside. Then they laid him, stretched"
+  },
+  "2": {
+   "text": "out on his back, on a dung-hill. They fastened his hands (to the ground)"
+  },
+  "3": {
+   "text": "with spikes. And every morning all the neighbors, on awakening, would pour"
+  },
+  "4": {
+   "text": "(the contents of) their chamber-vessels into his mouth. Still he lived. Thus"
+  },
+  "5": {
+   "text": "they poured into his mouth urine and excrement. “Oh, let me go! I shall"
+  },
+  "6": {
+   "text": "give you my wives. Have them for slaves.” — “Oh, but we do not (want"
+  },
+  "7": {
+   "text": "them).” — “I shall give you my riches.” — “I do not believe you!” — “Indeed,"
+  },
+  "8": {
+   "text": "I shall give you my wives and children. And you shall have (my) children"
+  },
+  "9": {
+   "text": "for slaves.” And, indeed, he was a rich Aiˊwan. So they unbound him.",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "The reindeer-breeder followed him. He gave his wives, and his children for"
+  },
+  "11": {
+   "text": "reindeer-herdsmen."
+  },
+  "12": {
+   "text": "Then he brought to his home the small old woman, the Aiˊwan old",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "woman, the mother of this one, who before that used to employ evil charms."
+  },
+  "14": {
+   "text": "He took a reindeer, a quite unbroken one; then he undressed her, and"
+  },
+  "15": {
+   "text": "attached her (to it) by the ankle. Thus he tied her to the unbroken reindeer."
+  },
+  "16": {
+   "text": "The reindeer ran away. It was winter-time. Then the reindeer dragged her"
+  },
+  "17": {
+   "text": "Nepiˊreäᵋn, nenneˊäᵋn. Eˊnmen eᵋle-quˊplek nenwuˊrrɪntetyäᵋn, eˊn˙kɪ aᵋˊlqepä 1",
+   "native": "Nepiˊreäᵋn nenneˊäᵋn Eˊnmen eᵋle-quˊplek nenwuˊrrɪntetyäᵋn eˊn˙kɪ aᵋˊlqepä",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ɪ = U+026A | ˙ = U+02D9",
+   "doubt": {
+    "nenwuˊrrɪntetyäᵋn": "a round dot stands over the second n; it may be n˙ set over the letter, or a speck"
+   },
+   "as_printed": {
+    "eˊn˙kɪ": "e with no small capital, a stress, n, a raised dot, kɪ"
+   },
+   "second": {
+    "82": {
+     "read": "eˊn˙kɪ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "neṅwuˊrrɪntetyäᵋn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "They took him, they carried Then upon an excre- they laid him upon his there with spikes"
+  },
+  "19": {
+   "text": "him out. ment-pile back,"
+  },
+  "20": {
+   "text": "mɪˊng̣ɪt ganomauˊlaat, ᴇˊmkɪn ɪrg̣aˊtɪk g̣amñênaˊala kɪyeuˊkɪ ᴇčuˊulhɪn nɪˊttäqin",
+   "native": "mɪˊng̣ɪt ganomauˊlaat ᴇˊmkɪn ɪrg̣aˊtɪk g̣amñênaˊala kɪyeuˊkɪ ᴇčuˊulhɪn nɪˊttäqin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ᴇ = U+1D07 | ñ = n+U+0303 | ê = e+U+0302 | č = c+U+030C | ä = a+U+0308"
+  },
+  "21": {
+   "text": "hands they have fastened, each morning by every neighbor on awaken- chamber-pot they pour",
+   "note": "a small comma-shaped mark under the hyphen of awaken- is taken as a blemish",
+   "class": "artifact"
+  },
+  "22": {
+   "text": "ing out"
+  },
+  "23": {
+   "text": "yɪkɪrg̣ɪčɪkouˊtɪ. Naˊqam ŭm neyuleˊtqin wuˊrrɪ, eˊnmen vai yɪkɪrg̣ɪčɪkouˊtɪ",
+   "native": "yɪkɪrg̣ɪčɪkouˊtɪ Naˊqam ŭm neyuleˊtqin wuˊrrɪ eˊnmen vai yɪkɪrg̣ɪčɪkouˊtɪ",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ˊ = U+02CA | ŭ = u+U+0306",
+   "as_printed": {
+    "wuˊrrɪ": "ends in ɪ with bars at head and foot, no dot"
+   },
+   "second": {
+    "57": {
+     "read": "wuˊrrɪ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "into his mouth. Still he is alive thus, then here into (his) mouth"
+  },
+  "25": {
+   "text": "nineˊttäqin ᴇn˙ñiˊn ᴇttaˊ, piˊrkä. “G̣uq, aˊmᴇn ŭm qinerriˊlhɪtɪk, ɪnaˊn ñeˊwänti",
+   "native": "nineˊttäqin ᴇn˙ñiˊn ᴇttaˊ piˊrkä G̣uq aˊmᴇn ŭm qinerriˊlhɪtɪk ɪnaˊn ñeˊwänti",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | G̣ = G+U+0323 | ŭ = u+U+0306 | ɪ = U+026A",
+   "as_printed": {
+    "ᴇn˙ñiˊn": "no raised dot after the last n"
+   },
+   "second": {
+    "19": {
+     "read": "ᴇn˙ñiˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "they pour into it thus urine, excrement. “Oh, now set me free, (exhortative) (my) wives"
+  },
+  "27": {
+   "text": "miˊilhɪt. Ñaˊučhu qälhɪˊg̣ɪnet.” — “G̣uq, aˊmᴇn ŭm qarêˊm!” — “ɪnaˊn, 5",
+   "native": "miˊilhɪt Ñaˊučhu qälhɪˊg̣ɪnet G̣uq aˊmᴇn ŭm qarêˊm ɪnaˊn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | Ñ = N+U+0303 | č = c+U+030C | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ŭ = u+U+0306 | ê = e+U+0302"
+  },
+  "28": {
+   "text": "I shall give For female have them.” — “Oh, however, no!” — “(Exhort.)"
+  },
+  "29": {
+   "text": "thee. slaves"
+  },
+  "30": {
+   "text": "g̣aiˊmɪčɪn miˊilhɪr.” — “Čaˊmam.” — “Qaiˊvᴇ ɪnaˊn g̣añenqaiˊma ñeˊwänti",
+   "native": "g̣aiˊmɪčɪn miˊilhɪr Čaˊmam Qaiˊvᴇ ɪnaˊn g̣añenqaiˊma ñeˊwänti",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | Č = C+U+030C | ᴇ = U+1D07 | ñ = n+U+0303 | ä = a+U+0308",
+   "as_printed": {
+    "Čaˊmam": "capital C with a caron, ends in am"
+   },
+   "second": {
+    "39": {
+     "read": "“Čaˊmam.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "riches I shall give — “No.” — “Indeed (exhort.) with children the wives"
+  },
+  "32": {
+   "text": "thee.”"
+  },
+  "33": {
+   "text": "miˊiltɪk, ɪnaˊn kmiˊñɪn pureˊlu qälhɪˊg̣ɪtkɪ.” G̣uq, aˊmᴇn ŭm naˊqam ŭm",
+   "native": "miˊiltɪk ɪnaˊn kmiˊñɪn pureˊlu qälhɪˊg̣ɪtkɪ G̣uq aˊmᴇn ŭm naˊqam ŭm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ŭ = u+U+0306",
+   "as_printed": {
+    "pureˊlu": "the stress stands after the e"
+   },
+   "second": {
+    "39": {
+     "read": "pureˊlu",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "I shall give (exhort.) (my) for slaves you shall have.” Oh, however,"
+  },
+  "35": {
+   "text": "you, children"
+  },
+  "36": {
+   "text": "g̣aiˊmɪč-aiˊwan čaˊma. Nerrɪˊäᵋn. Kɪleˊnnin čaučuwaˊta. Ñeˊwänti yɪˊlninet,",
+   "native": "g̣aiˊmɪč-aiˊwan čaˊma Nerrɪˊäᵋn Kɪleˊnnin čaučuwaˊta Ñeˊwänti yɪˊlninet",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ä = a+U+0308 | ᵋ = U+1D4B | Ñ = N+U+0303"
+  },
+  "37": {
+   "text": "a rich Aiˊwan in the They unbound He was followed by the reindeer- Wives he gave him,",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "same time. him. breeder."
+  },
+  "39": {
+   "text": "eˊur kmiˊñɪt qoraɪnřêˊtɪlɵ.",
+   "native": "eˊur kmiˊñɪt qoraɪnřêˊtɪlɵ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ř = r+U+030C | ê = e+U+0302 | ɵ = U+0275"
+  },
+  "40": {
+   "text": "and the children for reindeer herdsmen."
+  },
+  "41": {
+   "text": "ᴇnřaˊq ŭm ɪnpɪñeˊwqäi ᴇn˙qaˊm aiwanɪnpɪñaˊwqäi rɪraˊg̣tannên ᴇnqaˊnen 10",
+   "native": "ᴇnřaˊq ŭm ɪnpɪñeˊwqäi ᴇn˙qaˊm aiwanɪnpɪñaˊwqäi rɪraˊg̣tannên ᴇnqaˊnen",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308 | ˙ = U+02D9 | g̣ = g+U+0323 | ê = e+U+0302"
+  },
+  "42": {
+   "text": "Now an old woman then Aiˊwan old woman small he brought her of this one",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "43": {
+   "text": "small home"
+  },
+  "44": {
+   "text": "ᴇʟaˊ, g̣uiweleˊʟin čit. Qoraˊñɪ envineukä yɪlheˊnnin, kêttuwaˊnnên, pêpêˊg̣g̣ŭpŭ",
+   "native": "ᴇʟaˊ g̣uiweleˊʟin čit Qoraˊñɪ envineukä yɪlheˊnnin kêttuwaˊnnên pêpêˊg̣g̣ŭpŭ",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA | g̣ = g+U+0323 | č = c+U+030C | ñ = n+U+0303 | ɪ = U+026A | ä = a+U+0308 | ê = e+U+0302 | ŭ = u+U+0306"
+  },
+  "45": {
+   "text": "mother, one with bad before A reindeer, an unbroken he attached, undressed her, by ankle"
+  },
+  "46": {
+   "text": "charms that. one,",
+   "as_printed": {
+    "one,": "a comma"
+   },
+   "second": {
+    "88": {
+     "read": "one,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "yɪlheˊnnin. Eˊnmen aˊnɪ anvêˊnaukaˊg̣tɪ g̣ewkuˊʟin. Qaaiˊñɪn ŭm g̣erilemyeˊʟin,",
+   "native": "yɪlheˊnnin Eˊnmen aˊnɪ anvêˊnaukaˊg̣tɪ g̣ewkuˊʟin Qaaiˊñɪn ŭm g̣erilemyeˊʟin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ʟ = U+029F | ñ = n+U+0303 | ŭ = u+U+0306",
+   "as_printed": {
+    "g̣ewkuˊʟin": "the stress stands after the u, dot under the g"
+   },
+   "second": {
+    "57": {
+     "read": "g̣ewkuˊʟin.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "48": {
+   "text": "attached her. Then to the unbroken one he tied her. Reindeer big galloped away,"
+  }
+ }
+}

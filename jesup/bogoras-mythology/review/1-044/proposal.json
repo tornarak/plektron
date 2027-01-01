@@ -1,0 +1,202 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "42 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "Those that possess evil charms also dwell upon the moon in another"
+  },
+  "2": {
+   "text": "place. Also Epilepsy was created. Of old the people were immortal. Also"
+  },
+  "3": {
+   "text": "Coughing-of-Blood comes from there. And also a man who is visited by his"
+  },
+  "4": {
+   "text": "enemy’s anger and ceases to catch game, his misfortune is also from there."
+  },
+  "5": {
+   "text": "It is necessary to be on guard, else even the lucky one may feel want."
+  },
+  "6": {
+   "text": "Truly, the game is made scarce by supernatural means. Then it becomes"
+  },
+  "7": {
+   "text": "hard to kill. The sacrificing-shamans also have been created from there, and"
+  },
+  "8": {
+   "text": "every kind of “Beings,” at least part of them. The end. Let the wind cease!"
+  },
+  "9": {
+   "text": "Uiweˊʟeᵋt ŭm elvulaˊk g̣atvaˊññolên yêᵋlheˊpŭ. Neˊme Iteˊyun¹ g̣antɵˊm- 1",
+   "native": "Uiweˊʟeᵋt ŭm elvulaˊk g̣atvaˊññolên yêᵋlheˊpŭ Neˊme Iteˊyun g̣antɵˊm",
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | ᵋ = U+1D4B | ŭ = u+U+0306 | g̣ = g+U+0323 | ñ = n+U+0303 | ê = e+U+0302 | ɵ = U+0275",
+   "meaning": {
+    "Iteˊyun": "Spirit of Epilepsy"
+   }
+  },
+  "10": {
+   "text": "Those with in another have been dwelling on the moon. Also Epilepsy has been"
+  },
+  "11": {
+   "text": "evil charms place"
+  },
+  "12": {
+   "text": "g̣aulên. Čit eviᵋˊkälin reˊmkɪn. Neˊme muˊʟɪ-teˊg̣g̣i ᴇn˙keˊkin. Eˊur oraˊwêʟ̣an",
+   "native": "g̣aulên Čit eviᵋˊkälin reˊmkɪn Neˊme muˊʟɪ-teˊg̣g̣i ᴇn˙keˊkin Eˊur oraˊwêʟ̣an",
+   "resolved": "g̣ = g+U+0323 | ê = e+U+0302 | Č = C+U+030C | ᵋ = U+1D4B | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ʟ = U+029F | ᴇ = U+1D07 | ˙ = U+02D9 | ʟ̣ = ʟ+U+0323"
+  },
+  "13": {
+   "text": "created. Of old immortal the people. Also blood coughing from there. And the man"
+  },
+  "14": {
+   "text": "neˊme aˊn˙ñênɵ lɪˊnyo, g̣ɪnniˊg̣-ñɪttɪˊk qäˊlmetvin ŭm čaˊma iᵋˊñqun vai kɪntayaˊn",
+   "native": "neˊme aˊn˙ñênɵ lɪˊnyo g̣ɪnniˊg̣-ñɪttɪˊk qäˊlmetvin ŭm čaˊma iᵋˊñqun vai kɪntayaˊn",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ê = e+U+0302 | ɵ = U+0275 | ɪ = U+026A | g̣ = g+U+0323 | ä = a+U+0308 | ŭ = u+U+0306 | č = c+U+030C | ᵋ = U+1D4B",
+   "as_printed": {
+    "iᵋˊñqun": "a tilde stands clear over the n"
+   },
+   "second": {
+    "78": {
+     "read": "iᵋˊñqun",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "also to the anger set to, for game catching misfortune also lest the lucky one"
+  },
+  "16": {
+   "text": "rag̣noˊurkɪn vêˊtɪ g̣ɪnniˊk ŭm aˊmᴇn nênankêttuwaˊtqên. Neˊme teˊg̣rɪk niˊg̣täqin.",
+   "native": "rag̣noˊurkɪn vêˊtɪ g̣ɪnniˊk ŭm aˊmᴇn nênankêttuwaˊtqên Neˊme teˊg̣rɪk niˊg̣täqin",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ŭ = u+U+0306 | ᴇ = U+1D07 | ä = a+U+0308",
+   "as_printed": {
+    "vêˊtɪ": "a roof stands clear over the e, beside the stress"
+   },
+   "second": {
+    "18": {
+     "read": "vêˊtɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "shall feel scarcity truly game they make scarce by means Also to shooting hard one."
+  },
+  "18": {
+   "text": "of magic.",
+   "as_printed": {
+    "magic.": "a round full stop is printed after the c"
+   },
+   "second": {
+    "66": {
+     "read": "magic.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Mñe-eñeˊñɪlɪn g̣antɵˊmg̣aulên ᴇn˙ñoˊt iˊme-reˊqin, Vaˊɪrg̣ɪn em-čɪˊmqŭk. G̣uq, 5",
+   "native": "Mñe-eñeˊñɪlɪn g̣antɵˊmg̣aulên ᴇn˙ñoˊt iˊme-reˊqin Vaˊɪrg̣ɪn em-čɪˊmqŭk G̣uq",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ɵ = U+0275 | ê = e+U+0302 | ᴇ = U+1D07 | ˙ = U+02D9 | č = c+U+030C | ŭ = u+U+0306 | G̣ = G+U+0323"
+  },
+  "20": {
+   "text": "Sacrificing shaman was created thus of every thing, Beings² all to some part. Oh,"
+  },
+  "21": {
+   "text": "pläg̣iˊ! Yoˊyočhɪn ŭm nɪpaˊaaᵋn.",
+   "native": "pläg̣iˊ Yoˊyočhɪn ŭm nɪpaˊaaᵋn",
+   "resolved": "ä = a+U+0308 | g̣ = g+U+0323 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ŭ = u+U+0306 | ᵋ = U+1D4B",
+   "as_printed": {
+    "Yoˊyočhɪn": "a y with its tail stands between the stress and the second o"
+   },
+   "second": {
+    "40": {
+     "read": "Yoˊyočhɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "ended! Wind the must cease."
+  },
+  "23": {
+   "text": "Told by Rɪˊnto, a Maritime Chukchee man, at Mariinsky Post, in October, 1900.",
+   "native": "Rɪˊnto",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "24": {
+   "text": "5. (Contest with the Keˊlet.)",
+   "native": "Keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "Free Translation."
+  },
+  "26": {
+   "text": "One time there was a man whose sons were all dying. He became old,"
+  },
+  "27": {
+   "text": "and was left without sons. Then in his old age a male child was born to"
+  },
+  "28": {
+   "text": "him. The child grew, and began to construct a boat. While the father was"
+  },
+  "29": {
+   "text": "sleeping, the boy would work on the boat."
+  },
+  "30": {
+   "text": "Then he set off, departed far yonder. On his journey he saw a man"
+  },
+  "31": {
+   "text": "Eˊnmen qol qlaˊul, eˊkket ŭm eˊur nuwiᵋqinet yɪtoˊot, räᵋˊnut ŭm g̣epeˊl-",
+   "native": "Eˊnmen qol qlaˊul eˊkket ŭm eˊur nuwiᵋqinet yɪtoˊot räᵋˊnut ŭm g̣epeˊl",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ᵋ = U+1D4B | ɪ = U+026A | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "32": {
+   "text": "Once another man, sons were dying born ones, what though he became"
+  },
+  "33": {
+   "text": "qäʟin, uiˊñä g̣eneˊʟ̣in eˊkkekä, pelqälqiweˊwä ñiˊnqäi g̣ag̣toˊlên, g̣ɪk eˊnmen",
+   "native": "qäʟin uiˊñä g̣eneˊʟ̣in eˊkkekä pelqälqiweˊwä ñiˊnqäi g̣ag̣toˊlên g̣ɪk eˊnmen",
+   "resolved": "ä = a+U+0308 | ʟ = U+029F | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ʟ̣ = ʟ+U+0323 | ê = e+U+0302 | ɪ = U+026A"
+  },
+  "34": {
+   "text": "old, no became without sons, in his old being child was born, oh, then"
+  },
+  "35": {
+   "text": "meiñeˊtyiᵋ, teᵋˊttwuñg̣iᵋ, ᴇʟɪˊg̣ɪ-yɪˊlqama nɪteᵋˊttwunqin.",
+   "native": "meiñeˊtyiᵋ teᵋˊttwuñg̣iᵋ ᴇʟɪˊg̣ɪ-yɪˊlqama nɪteᵋˊttwunqin",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B | g̣ = g+U+0323 | ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A"
+  },
+  "36": {
+   "text": "he grew, he made a boat, in father’s sleep he was making a boat."
+  },
+  "37": {
+   "text": "Eˊnmen räᵋˊnut ŭm ᴇˊlqɪiᵋ, eˊnmen ŭm g̣āˊnqan³ ewkweˊtyiᵋ, luˊur eˊnmen 10",
+   "native": "Eˊnmen räᵋˊnut ŭm ᴇˊlqɪiᵋ eˊnmen ŭm g̣āˊnqan ewkweˊtyiᵋ luˊur eˊnmen",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ŭ = u+U+0306 | ᴇ = U+1D07 | ɪ = U+026A | g̣ = g+U+0323 | ā = a+U+0304"
+  },
+  "38": {
+   "text": "Then what though he set off, then there (very far) he departed, and then"
+  },
+  "39": {
+   "text": "¹ Spirit of Epilepsy. See Vol. VII of this series, p. 42."
+  },
+  "40": {
+   "text": "² Benevolent spirits. Compare Volume VII of this series, p. 303."
+  },
+  "41": {
+   "text": "³ G̣āˊnqan refers to the motion to an indefinite, very distant place.",
+   "native": "G̣āˊnqan",
+   "resolved": "G̣ = G+U+0323 | ā = a+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "G̣āˊnqan": "the motion to an indefinite, very distant place"
+   }
+  }
+ }
+}

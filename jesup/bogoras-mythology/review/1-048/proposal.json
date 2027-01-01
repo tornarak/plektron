@@ -1,0 +1,248 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "46",
+   "note": "box is a narrow sliver and does not fit the page number 46, which begins left of it and is keyed whole here",
+   "class": "layout"
+  },
+  "2": {
+   "text": "He reached home, and his parents rejoiced. He said, “Oh, indeed! I"
+  },
+  "3": {
+   "text": "have destroyed some of the murderers.” Ended. I have killed the wind."
+  },
+  "4": {
+   "text": "Yaˊrau pŭkiˊrg̣iᵋ, aˊmᴇn ŭm ᴇʟɪˊg̣ɪt g̣akorg̣auˊlênat. Iˊwkwiᵋ ᴇn˙ñoˊt: “G̣ɪk, 1",
+   "native": "Yaˊrau pŭkiˊrg̣iᵋ aˊmᴇn ŭm ᴇʟɪˊg̣ɪt g̣akorg̣auˊlênat Iˊwkwiᵋ ᴇn˙ñoˊt G̣ɪk",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | g̣ = g+U+0323 | ᵋ = U+1D4B | ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | ê = e+U+0302 | ˙ = U+02D9 | ñ = n+U+0303 | G̣ = G+U+0323",
+   "as_printed": {
+    "Yaˊrau": "Y, a, stress, r, a, u; no k at the end"
+   },
+   "second": {
+    "4": {
+     "read": "Yaˊrau",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "To the he reached, and then parents rejoiced. He spoke thus: “Oh,"
+  },
+  "6": {
+   "text": "home"
+  },
+  "7": {
+   "text": "ᴇʟoˊn teiˊn˙ñɪčɪt iᵋˊtɪk čɪˊmqŭk tɪtkuˊnet.” Pläg̣i! Yoˊočhɪn tɪnmuˊgäᵋn.",
+   "native": "ᴇʟoˊn teiˊn˙ñɪčɪt iᵋˊtɪk čɪˊmqŭk tɪtkuˊnet Pläg̣i Yoˊočhɪn tɪnmuˊgäᵋn",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A | č = c+U+030C | ᵋ = U+1D4B | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323",
+   "as_printed": {
+    "Pläg̣i": "dot under g, no stress after the i",
+    "tɪnmuˊgäᵋn": "stress after u, plain g with no dot, ä with two dots"
+   },
+   "second": {
+    "66": {
+     "read": "Pläg̣i!",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "tɪnmuˊgäᵋn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "there the murderers indeed some I destroyed them.” Ended! Wind the I killed."
+  },
+  "9": {
+   "text": "Told by Rɪkeˊwgi, a Maritime Chukchee man, at Mariinsky Post, in October, 1900.",
+   "native": "Rɪkeˊwgi",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "as_printed": {
+    "Rɪkeˊwgi": "plain g, no dot under it"
+   },
+   "second": {
+    "15": {
+     "read": "by Rɪkeˊwgi, a",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "6. (The Aiˊwan and the Reindeer-Breeder.)",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "In olden times there was an Aiˊwan warrior who hunted whales. He",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "had killed a whale. He had a reindeer-breeding neighbor. The son of this"
+  },
+  "13": {
+   "text": "neighbor said to his old father, “Now, then, go to the whale-hunter (and ask"
+  },
+  "14": {
+   "text": "for some meat).” — “All right!” The Aiˊwan said to the old man, “Oh,",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "15": {
+   "text": "what do you want?” — “My son sent me.” — “Did he?” He turned out"
+  },
+  "16": {
+   "text": "the upper part of his trousers. Then he filled it full with blubber. The old"
+  },
+  "17": {
+   "text": "man came home. “What result?” But he felt angry. “Why did you not"
+  },
+  "18": {
+   "text": "go yourself?”"
+  },
+  "19": {
+   "text": "Then the son went, in his turn. He came to the Aiˊwan. The latter",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "20": {
+   "text": "was cutting the whale (in the shallow water). One of his companions said to"
+  },
+  "21": {
+   "text": "him, “The reindeer-breeder has come to you.” Then he came to the shore."
+  },
+  "22": {
+   "text": "A walrus-hide destined to be split, with the blubber not yet scraped away,"
+  },
+  "23": {
+   "text": "Teˊlen-yeˊp quˊnum eˊnmen talankênqaˊtkên aˊrmač-aiˊwan nireᵋˊwqin; neˊme",
+   "native": "Teˊlen-yeˊp quˊnum eˊnmen talankênqaˊtkên aˊrmač-aiˊwan nireᵋˊwqin neˊme",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "24": {
+   "text": "In the olden time then from the old time’s limit warrior Aiˊwan hunted whales; again",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "g̣ereᵋˊwlin. G̣ačaučuwaˊlên. Eˊkketä čaučuwaˊta iˊunin ᴇʟɪˊg̣ɪqäi: “Kɪtaˊm,",
+   "native": "g̣ereᵋˊwlin G̣ačaučuwaˊlên Eˊkketä čaučuwaˊta iˊunin ᴇʟɪˊg̣ɪqäi Kɪtaˊm",
+   "resolved": "g̣ = g+U+0323 | ᵋ = U+1D4B | ˊ = U+02CA | G̣ = G+U+0323 | č = c+U+030C | ê = e+U+0302 | ä = a+U+0308 | ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A",
+   "as_printed": {
+    "Eˊkketä": "stress after the capital E, none after the second e"
+   },
+   "second": {
+    "42": {
+     "read": "Eˊkketä",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "he has killed a He is with the reindeer- By the son by the reindeer- he was father small: “Now, then,"
+  },
+  "27": {
+   "text": "whale. breeding (neighbors). breeder spoken to"
+  },
+  "28": {
+   "text": "raᵋulêˊtɪ qälqätyiᵋˊ.” — “Ee tam, qailhinaˊn˙g̣êt!” Čaučuwanpɪnaˊčhäqäi 5",
+   "native": "raᵋulêˊtɪ qälqätyiᵋˊ Ee tam qailhinaˊn˙g̣êt Čaučuwanpɪnaˊčhäqäi",
+   "resolved": "ᵋ = U+1D4B | ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308 | ˙ = U+02D9 | g̣ = g+U+0323 | Č = C+U+030C | č = c+U+030C",
+   "as_printed": {
+    "qailhinaˊn˙g̣êt": "dotted i after h, not a small capital"
+   },
+   "second": {
+    "57": {
+     "read": "qailhinaˊn˙g̣êt!”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "to the whale- thou go.” — “Aha, indeed!” Reindeer-breeding old man small"
+  },
+  "30": {
+   "text": "hunter"
+  },
+  "31": {
+   "text": "aiwanaˊta iˊunin: “G̣o, reˊqäl-i-g̣ɪt?” — “Kmiˊñä inenñiˊuiᵋ!” — “Ewɪˊ!” G̣ɪk,",
+   "native": "aiwanaˊta iˊunin G̣o reˊqäl-i-g̣ɪt Kmiˊñä inenñiˊuiᵋ Ewɪˊ G̣ɪk",
+   "resolved": "ˊ = U+02CA | G̣ = G+U+0323 | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "32": {
+   "text": "by the Aiˊwan he was “Oh, what dost thou — “By (my) I was sent!” — “Wert Oh,",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "spoken to: (want)?” child thou!”"
+  },
+  "34": {
+   "text": "nɪquimeviriuˊqin. Eˊnmen mɪˊtka nênatɪˊyoqên quˊyim konaiˊkên. Raˊg̣tɪêᵋ.",
+   "native": "nɪquimeviriuˊqin Eˊnmen mɪˊtka nênatɪˊyoqên quˊyim konaiˊkên Raˊg̣tɪêᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "Raˊg̣tɪêᵋ": "dot under g and a roof over e"
+   },
+   "second": {
+    "93": {
+     "read": "Raˊg̣tɪêᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "he breeches’ upper part Then with he poured full the upper of the breeches. He came"
+  },
+  "36": {
+   "text": "turned out. blubber part home."
+  },
+  "37": {
+   "text": "“Amtoˊ?” Eˊnmen g̣an˙ñênaiˊpɪlên ᴇʟɪˊg̣ɪqäi. “Naˊqam ŭm aˊmᴇn činiˊt eˊʟe",
+   "native": "Amtoˊ Eˊnmen g̣an˙ñênaiˊpɪlên ᴇʟɪˊg̣ɪqäi Naˊqam ŭm aˊmᴇn činiˊt eˊʟe",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ˙ = U+02D9 | ñ = n+U+0303 | ê = e+U+0302 | ɪ = U+026A | ᴇ = U+1D07 | ʟ = U+029F | ä = a+U+0308 | ŭ = u+U+0306 | č = c+U+030C"
+  },
+  "38": {
+   "text": "“What (result)?” Then angered father small. “However (your)self not"
+  },
+  "39": {
+   "text": "eˊlqätä!”",
+   "native": "eˊlqätä",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "40": {
+   "text": "going!”"
+  },
+  "41": {
+   "text": "Eˊnmen eˊkɪk qätyiᵋˊ. Pŭkiˊrg̣iᵋ. Aiwanaˊčhin ŭm nɪčviˊtkurkɪn reᵋw; 10",
+   "native": "Eˊnmen eˊkɪk qätyiᵋˊ Pŭkiˊrg̣iᵋ Aiwanaˊčhin ŭm nɪčviˊtkurkɪn reᵋw",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ŭ = u+U+0306 | g̣ = g+U+0323 | č = c+U+030C"
+  },
+  "42": {
+   "text": "Then son went. Came. The Aiˊwan cuts up the whale;",
+   "native": "Aiˊwan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "43": {
+   "text": "tuˊmg̣ä niˊuqin: “G̣ɪnɪˊk čauˊču g̣eˊeʟ̣in.” G̣ɪk, eˊnmen ñɪpeˊiᵋ. E, rêpaˊlhɪlqäl",
+   "native": "tuˊmg̣ä niˊuqin G̣ɪnɪˊk čauˊču g̣eˊeʟ̣in G̣ɪk eˊnmen ñɪpeˊiᵋ E rêpaˊlhɪlqäl",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | G̣ = G+U+0323 | ɪ = U+026A | č = c+U+030C | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ñ = n+U+0303 | ᵋ = U+1D4B | ê = e+U+0302"
+  },
+  "44": {
+   "text": "by the he was “To thee reindeer- came.” Oh, then he came Oh, for a dried"
+  },
+  "45": {
+   "text": "companion spoken to: breeder to the shore. walrus-hide"
+  },
+  "46": {
+   "text": "destined one"
+  }
+ }
+}
