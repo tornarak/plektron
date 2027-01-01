@@ -87,6 +87,14 @@ def test_each_paragraph_is_read_before_the_one_that_opens_beside_it(root):
         0, 2, 1, 3, 4, 5, 8, 6, 7, 9, 10, 12, 11]
 
 
+def test_the_printed_line_is_followed_to_both_its_ends(root):
+    boxes = columns.printed_line(PAGE, root)
+    a, _ = columns.stretches(PAGE, root)
+    assert all(x < X < x + w for x, _, w, _ in boxes)
+    assert min(y for _, y, _, _ in boxes) == a.top
+    assert columns.printed_line("1-002", root) == []
+
+
 def test_openings_are_paired_in_order_and_one_with_no_fellow_is_left_over():
     assert columns.openings([100, 500, 900], [100, 530, 900], 30) == [(0, 0), (1, 1), (2, 2)]
     assert columns.openings([100, 500, 900], [100, 900], 30) == [(0, 0), (2, 1)]

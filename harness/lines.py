@@ -992,6 +992,11 @@ def line_gaps(ref: str, root: Path, store: str,
     for z in _zones(ref, root):
         _cover(z["hpos"], z["vpos"], z["width"], z["height"])
 
+    # The line printed between two columns is no line of text, and nobody need say so.
+    from .columns import printed_line
+    for box in printed_line(ref, root):
+        _cover(*box)
+
     bands = ink_bands(ink_mask(img), p0, p1, covered,
                       min_h=px(root, MIN_BAND_H), gap=px(root, COLUMN_GAP))
     for b in bands:

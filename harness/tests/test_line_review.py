@@ -51,6 +51,20 @@ def at(rec):
     return [(r["hpos"], r["vpos"]) for r in rec["lines"]]
 
 
+@pytest.mark.parametrize("marks, listed", [(3, True), (1, False)])
+def test_letters_called_no_type_are_shown_and_a_lone_blot_is_not(root, marks, listed):
+    from PIL import Image, ImageDraw
+    scan = root / "scans" / f"chukchi-{REF}.png"
+    with Image.open(scan) as img:
+        img = img.convert("L")
+        for k in range(marks):
+            ImageDraw.Draw(img).rectangle([300 + 60 * k, 600, 320 + 60 * k, 625], fill=0)
+        img.save(scan)
+    rec = review(root, {"op": "omit", "x0": 280, "y0": 590, "x1": 600, "y1": 640},
+                 {"op": "omit", **MISSED})
+    assert rec["errors"] == [] and [o["marks"] for o in rec["called_dirt"]] == [marks] * listed
+
+
 def test_print_in_a_zone_and_in_no_line_is_shown_until_it_is_answered_for(root):
     rec = review(root)
     assert rec["errors"] == [] and [u["y0"] // 10 for u in rec["unlined"]] == [51]

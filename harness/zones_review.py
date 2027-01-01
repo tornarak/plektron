@@ -42,6 +42,7 @@ from . import fixes, line_review, provenance, zone_answers, zone_questions
 from . import zones as zmod
 from . import zones_config as zc
 from .atomic import write_atomic
+from .layout import px
 from .lines import alto_for_lines, line_band, page_lines
 from .paths import all_refs, verdict_path
 from .readings import LLM_ZONES
@@ -330,6 +331,40 @@ def unlined(ref: str, zones: list[dict], lines: list[dict], root: Path = Path(".
             and not ink_excuse(b, list(omits))]
 
 
+#: How high and wide a mark is that may be a letter, at 300 dpi.
+LETTER = ((11, 55), (5, 60))
+
+
+def called_dirt(ref: str, lines: list[dict], omits: list[dict],
+                root: Path = Path("."), ink=None) -> list[dict]:
+    """The `omits` that hold marks the size of letters and in no line, two at least, with how
+    many: `{x0, y0, x1, y1, marks}`. A reviewer called the last row of a table of letters, `w y`,
+    a smudge (*Chukchee Mythology*, 1-005), and nothing else would have said that it was print."""
+    import numpy as np
+    from scipy import ndimage
+
+    from .columns import printed_line
+    from .lines import ink_mask
+    out = []
+    if not omits:
+        return out
+    ink = ink_mask(zmod.scan_for(ref, root)) if ink is None else ink
+    held = [fixes.box_of(r) for r in lines if r.get("vpos") is not None and r.get("width")]
+    held += [(x, y, x + w, y + h) for x, y, w, h in printed_line(ref, root)]
+    (low, high), (thin, wide) = ([px(root, v) for v in pair] for pair in LETTER)
+    for o in omits:
+        x0, y0, x1, y1 = (int(o[k]) for k in ("x0", "y0", "x1", "y1"))
+        here = ink[y0:y1, x0:x1].copy()
+        for a, b, c, d in held:
+            here[max(0, round(b) - y0):max(0, round(d) - y0), max(0, round(a) - x0):max(0, round(c) - x0)] = False
+        found = ndimage.find_objects(ndimage.label(here, np.ones((3, 3)))[0])
+        n = sum(low <= v.stop - v.start <= high and thin <= u.stop - u.start <= wide
+                for v, u in found)
+        if n > 1:
+            out.append({"x0": x0, "y0": y0, "x1": x1, "y1": y1, "marks": n})
+    return out
+
+
 def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict]:
     """Everything wrong with the verdict before it is applied, but what its line edits are
     held to (`line_review.rows`). `added` are the lines those add, numbered below 0."""
@@ -521,14 +556,16 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None,
     result, `None` wherever an error stopped it being computed. `lines` are the page's lines
     with the verdict's fixes on them, `rows` those fixes and `omits` the ink it calls no type.
     `open` is text the applied bands still leave out (`loose`), which fails nothing here and
-    holds the page from `zones accept`; `unlined` is print in a band and in no line. The
+    holds the page from `zones accept`; `unlined` is print in a band and in no line, and
+    `called_dirt` what an `omit` may hold of print (`called_dirt`). The
     editor's answers to the book's questions are in it (`zone_questions`), and, unless
     `answers` is off, what they have said of single zones (`zone_answers`).
     """
     ref = norm_ref(ref)
     cfg = cfg or zc.load_config(root)
     rec = {"ref": ref, "errors": [], "inherited": [], "verdict": None, "zones": None,
-           "base": None, "open": [], "lines": [], "rows": [], "omits": [], "unlined": []}
+           "base": None, "open": [], "lines": [], "rows": [], "omits": [], "unlined": [],
+           "called_dirt": []}
     try:
         v = load(ref, root)
     except ValueError as e:
@@ -592,6 +629,7 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None,
     rec["zones"] = got
     rec["open"] = loose(ref, got, rec["lines"], root, cfg, geo[2], ink, rec["omits"])
     rec["unlined"] = unlined(ref, got, rec["lines"], root, rec["omits"])
+    rec["called_dirt"] = called_dirt(ref, rec["lines"], rec["omits"], root, ink)
     return rec
 
 

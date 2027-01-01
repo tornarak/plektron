@@ -152,6 +152,16 @@ def _row_below(ink, foot: int, x: float, scale: float) -> int:
     return 0
 
 
+def printed_line(ref: str, root: Path = Path(".")) -> list[tuple[int, int, int, int]]:
+    """Where the printed line stands, as boxes `(x, y, width, height)` that follow its lean."""
+    wide, out = px(root, 5), []
+    for s in stretches(ref, root):
+        ends = [(s.top, s.at[0][1]), *s.at, (s.foot, s.at[-1][1])]
+        for (y0, a), (y1, b) in zip(ends, ends[1:], strict=False):
+            out.append((round(min(a, b)) - wide, y0, round(abs(a - b)) + 2 * wide, y1 - y0 + 1))
+    return out
+
+
 def _middle(rec: dict) -> float:
     return rec["vpos"] + rec["height"] / 2
 

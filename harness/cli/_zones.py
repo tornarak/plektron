@@ -543,7 +543,7 @@ def _reviews(a, refs: list[str]) -> list[str]:
     cfg = load_config(a.root)
     with progress("judging") as tick:
         recs = [zr.issues(ref, a.root, cfg) for ref in ptrack(refs, tick)]
-    pages, tables = [], {"errors": [], "inherited": [], "open": [], "unlined": []}
+    pages, tables = [], {"errors": [], "inherited": [], "open": [], "unlined": [], "called_dirt": []}
     for rec in recs:
         v, got = rec["verdict"] or {}, rec["zones"]
         edits = [e for e in v.get("edits") or [] if isinstance(e, dict)]
@@ -551,7 +551,7 @@ def _reviews(a, refs: list[str]) -> list[str]:
         pages.append({"ref": rec["ref"], "zone_edits": len(edits) - lines, "line_edits": lines,
                       "notes": len(v.get("notes") or []), "errors": len(rec["errors"]),
                       "labels": " ".join(z["label"] for z in got) if got else ""})
-        for k in ("errors", "inherited", "unlined"):
+        for k in ("errors", "inherited", "unlined", "called_dirt"):
             tables[k] += [{"ref": rec["ref"], **e} for e in rec[k]]
         tables["open"] += [{"ref": rec["ref"], "outside every band": zr.where(o)}
                            for o in rec["open"]]
