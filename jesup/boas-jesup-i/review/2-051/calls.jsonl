@@ -7,3 +7,5 @@
 {"action": "zoom", "zoom": 4, "only": "25@77", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[25, 3259, 4712, 3869, 4867]], "reason": "read mark after g before ina"}
 {"action": "pairs", "images": 1, "boxes": [["2-051", 2, 4402, 1470, 4945, 1626, 2], ["2-051", 9, 4495, 2302, 4941, 2480, 2], ["2-051", 12, 4673, 2645, 4942, 2822, 4]], "labels": ["2", "9", "12"]}
 {"action": "pairs", "images": 1, "boxes": [["2-051", 19, 1660, 3494, 2174, 3671, 2], ["2-104", 9, 1525, 2302, 2079, 2449, 2]], "labels": ["19", "2-104"]}
+{"action": "zoom", "zoom": 2, "only": "25", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[25, 1830, 4712, 3927, 4867]], "reason": "band: verse, quote or head?"}
+{"action": "zoom", "zoom": 2, "only": "28", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[28, 1409, 5158, 5006, 5335]], "reason": "band: verse, quote or head?"}

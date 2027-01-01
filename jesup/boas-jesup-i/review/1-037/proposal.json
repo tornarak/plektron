@@ -80,8 +80,8 @@
       "text": "blood of the dogs. In Fig. 10 we have a representation of the monster"
     },
     "25": {
-      "text": "TsʼᴇMʼâˊs (see p. 20). Fig. 11 is a painting used by G˙itsēˊes, a tribe of the",
-      "native": "TsʼᴇMʼâˊs G˙itsēˊes",
+      "text": "Tsʼᴇmʼâˊs (see p. 20). Fig. 11 is a painting used by G˙itsēˊes, a tribe of the",
+      "native": "Tsʼᴇmʼâˊs G˙itsēˊes",
       "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | â = a+U+0302 | ˊ = U+02CA | ˙ = U+02D9 | ē = e+U+0304",
       "second": {
         "74": {
@@ -92,7 +92,9 @@
           "read": "Tsʼᴇᴍʼâˊs",
           "by": "model:claude-sonnet-5-6"
         }
-      }
+      },
+      "class": "print",
+      "note": "the m of this one is printed as a small capital; the eight others in the book have a plain m. A typesetter's error (the editor, 2027-01-01)"
     },
     "26": {
       "text": "Tsimshian, and is said to represent a fish-net."

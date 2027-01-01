@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "7@73,8@12,25@58,32@11", "images": 4, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[7, 3902, 2003, 4512, 2189], [8, 1552, 2155, 2162, 2306], [25, 3413, 4179, 4023, 4352], [32, 2278, 5440, 2613, 5604]], "reason": "diacritics and marks 4x"}
 {"action": "zoom", "zoom": 4, "only": "7@28,7@61,32@27", "images": 3, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[7, 2177, 2003, 2787, 2189], [7, 3447, 2003, 4057, 2189], [32, 2562, 5440, 3172, 5604]], "reason": "apostrophe shapes and dash length"}
 {"action": "pairs", "images": 1, "boxes": [["2-073", 3, 4708, 1557, 5042, 1708, 4]], "labels": ["3"]}
+{"action": "zoom", "zoom": 2, "only": "33", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 1288, 5630, 5084, 5803]], "reason": "band: verse, quote or head?"}

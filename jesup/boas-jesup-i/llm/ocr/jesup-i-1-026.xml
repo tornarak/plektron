@@ -126,11 +126,11 @@
                     </TextLine>
 
                     
-                    <TextLine ID="mz_1-026_l17" HPOS="1418" VPOS="2397" WIDTH="2281" HEIGHT="105" BASELINE="1422 2451 3699 2455" TAGREFS="TYPE_1">
+                    <TextLine ID="mz_1-026_l17" HPOS="1120" VPOS="2397" WIDTH="2579" HEIGHT="105" BASELINE="1120 2451 3699 2451" TAGREFS="TYPE_1">
                         <Shape>
-                            <Polygon POINTS="3695 2428 3656 2404 3648 2397 1422 2397 1422 2451 1418 2475 1544 2498 1548 2498 1552 2498 1555 2498 1555 2494 1575 2479 1638 2498 1642 2498 1646 2498 1650 2498 1653 2498 1673 2479 1740 2498 1744 2498 1747 2498 1751 2498 1755 2498 1783 2479 1916 2498 1920 2498 2230 2479 2304 2498 2308 2498 2312 2502 2480 2502 2480 2498 2484 2498 2488 2498 2488 2494 2508 2479 3625 2498 3629 2498 3633 2498 3695 2475 3699 2455 3695 2428 3695 2428"/>
+                            <Polygon POINTS="1120 2397 3699 2397 3699 2502 1120 2502"/>
                         </Shape>
-                        <String CONTENT="separates vowels which do not form diphthongs."/>
+                        <String CONTENT="-, separates vowels which do not form diphthongs."/>
                     </TextLine>
 
                     
