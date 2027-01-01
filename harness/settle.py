@@ -37,8 +37,9 @@ ONCE = "a native word, read once"
 UNREADABLE = re.compile(r"\?+/\?+")
 #: A form on so many lines is asked about where it first stands.
 OFTEN = 4
-#: Claude's credits for one place read blind: 1,700 for 68 places (2026-12-30).
-CREDITS = 25
+#: Claude's credits for one blind reader, however few its places: ten took 224,832 for 231
+#: places, most of it what each is told before it looks (2027-01-01).
+CREDITS = 22_500
 QUOTES = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'"})
 DASHES = str.maketrans(dict.fromkeys("–—−", "-"))
 SMALL = str.maketrans("ᴀᴇɪʟᴏ", "aeilo")

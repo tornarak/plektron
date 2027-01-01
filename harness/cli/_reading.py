@@ -1378,7 +1378,8 @@ def run_settle(a) -> int:
     asked = sum(r["differ"] + r["native"] + r["doubts"] for r in rows)
     out(a, {"pages": len(rows), **{k: sum(r[k] for r in rows)
                                    for k in ("differ", "native", "doubts")},
-            "places": asked, "credits": asked * settle.CREDITS}, name="asked")
+            "places": asked, "readers": (n := -(-asked // settle.strips.A_READER)),
+            "credits": n * settle.CREDITS}, name="asked")
     out(a, rows, name="pages", heading=True)
     if a.commit:
         for said in settle.prompts(refs, a.root):

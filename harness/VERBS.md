@@ -1728,7 +1728,7 @@ LINE                             the line's index
 ```
 
 ### reading settle [REF ...]
-**Does** sets a cheap reader's pages beside the drafts they started from (`harness/settle.py`). Marked as a `doubt` of its line: each place where the two differ and no rule of the keying says which, and every native word, since the reader started from the draft and keeps its mistakes; a word on four lines or more where it first stands. Then `places` and about what they cost to have read blind, in Claude's `credits`.
+**Does** sets a cheap reader's pages beside the drafts they started from (`harness/settle.py`). Marked as a `doubt` of its line: each place where the two differ and no rule of the keying says which, and every native word, since the reader started from the draft and keeps its mistakes; a word on four lines or more where it first stands. Then `places`, the `readers` that takes and about what they cost, in Claude's `credits`.
 **Reads** `review/PP-NNN/proposal.json`, `mz/ocr/`.
 **Writes** under `--commit`, `review/PP-NNN/proposal.json` and the strips in `blind/`; and prints on stderr a prompt for each blind-reader, 25 places to one over as many pages as that takes.
 **Exit** always 0.

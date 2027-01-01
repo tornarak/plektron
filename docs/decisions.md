@@ -2559,5 +2559,11 @@ settle` now, on what the three taught, and these were chosen on the way:
   misread everywhere would have been agreed on everywhere.
 - **Indents are measured**, on every page (`zones indents`). It flagged two of 250 finished pages of *The
   Koryak*, both beside pictures, and 67 of 250 of Volume I as the machine left them.
+- **What settling costs is the blind readers**: 22,500 credits each, some 1,000 a place, and not the 25 that
+  "1,700 for the blind readers" above would make it. A page of plain English has a place or five and costs next
+  to nothing so; a page full of native names has 35 to 60, and costs what a Claude reader would (48,000).
+- **Six pages read by both, blind to each other, came out word for word alike once DeepSeek's were settled.** Before,
+  they parted at 39 places, and Claude was right at each one looked at; on one page DeepSeek had `ʼ` for nearly every
+  `ˊ`, with no doubt of it. It found a letter the draft lacks (`ᵷ`) and doubted it, as it should.
 - **The first batch**: 20 unlike pages of Jesup Volume I. 19 came back, for 20 cents; 18 were looked at, and none
   was wrong. The table of letters (1-026) ran out of calls, and the limit went from 60 to 100.
