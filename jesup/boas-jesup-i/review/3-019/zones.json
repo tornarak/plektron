@@ -1,0 +1,12 @@
+{"ref": "3-019",
+ "reviewed": {"file": "mz/zones/jesup-i-3-019.xml", "bands_sha256": "877388533165cd6773bbc786f2f5924e48f722b930b6551c5d0e881b95c1acd3",
+              "lines_sha256": "8f93779e4d4c4e9ff63066c5bdfafb09e6ef0f19906119b3b298fc6845387269"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens with lowercase 'bank.' mid-sentence from the previous page and is flush with line 3 (hpos 307 vs 311): no indent, so the paragraph opened earlier and this band is MainZone-Continued, not MainZone-P"},
+   {"op": "merge", "band": 4,
+    "why": "line 16 'lower groove in Fig. 45, are, however, con-' runs straight on from line 15 in the same sentence, set narrow only because a figure stands beside it; a paragraph is not cut where the column narrows"}
+ ],
+ "notes": [],
+ "questions": []}

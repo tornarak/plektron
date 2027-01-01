@@ -1,0 +1,11 @@
+{"ref": "3-018",
+ "reviewed": {"file": "mz/zones/jesup-i-3-018.xml",
+              "bands_sha256": "8fa799d9fe129457c6722b02e0e19e3a0d21b55f39f5f2e5ddaca79b2797638a",
+              "lines_sha256": "0ed62f3f34a298b7fc198d9b4915a1e909c5f9bcffb1763649675f748c1acdac"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 begins flush with lines 3-9 (hpos 577 vs 573-581) and resumes mid-sentence ('stone hammers or mauls were secured...') from the previous page: a paragraph continuation, not a paragraph start."}
+ ],
+ "notes": [],
+ "questions": []}

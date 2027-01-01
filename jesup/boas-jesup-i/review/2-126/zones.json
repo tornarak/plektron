@@ -1,0 +1,21 @@
+{"ref": "2-126",
+ "reviewed": {"file": "mz/zones/jesup-i-2-126.xml",
+              "bands_sha256": "5b5ff2404ae472955b364ff76e4da4acb40b60414a7754aabae7c71111eba191",
+              "lines_sha256": "edfa16ff462c2bb10cc39b9391af26300715b8532ebc04e33c8a7c1d4fd84890"},
+ "bands": 10,
+ "edits": [
+   {"op": "split", "line": 5, "label": "MainZone-Other", "why": "line 5 begins Fig. 2 (indented to hpos 1504): the plate-explanation convention makes each Fig. entry a MainZone-Other band of its own"},
+   {"op": "split", "line": 7, "label": "MainZone-Other", "why": "line 7 begins Fig. 3 (hpos 1504): each Fig. entry of a plate explanation is its own MainZone-Other band"},
+   {"op": "split", "line": 9, "label": "MainZone-Other", "why": "line 9 begins Fig. 4 (hpos 1504): each Fig. entry is its own MainZone-Other band"},
+   {"op": "split", "line": 10, "label": "MainZone-Other", "why": "line 10 begins Fig. 5 (hpos 1508): each Fig. entry is its own MainZone-Other band"},
+   {"op": "split", "line": 12, "label": "MainZone-Other", "why": "line 12 begins Fig. 6 (hpos 1504): each Fig. entry is its own MainZone-Other band"},
+   {"op": "relabel", "band": 4, "label": "MainZone-Other", "why": "line 15 is the hung first line of Fig. 7 in the plate explanation, not an indented body paragraph"},
+   {"op": "merge", "band": 5, "why": "line 16 is the continuation of the Fig. 7 entry, hung at hpos 1916; the four lines 15-18 are one Fig. entry"},
+   {"op": "merge", "band": 6, "why": "line 17 continues the Fig. 7 entry (hpos 1911), not a new paragraph"},
+   {"op": "merge", "band": 7, "why": "line 18 finishes the Fig. 7 entry (hpos 1898), not a new paragraph"},
+   {"op": "split", "line": 21, "label": "MainZone-Other", "why": "line 21 begins Fig. 9 (hpos 1500): each Fig. entry of a plate explanation is its own MainZone-Other band"},
+   {"op": "relabel", "band": 9, "label": "MainZone-Other", "why": "line 23 is the hung first line of Fig. 10 in the plate explanation, not an indented body paragraph"},
+   {"op": "merge", "band": 10, "why": "line 24 is the continuation of the Fig. 10 entry (hpos 1903); the two lines are one Fig. entry"}
+ ],
+ "notes": [],
+ "questions": []}

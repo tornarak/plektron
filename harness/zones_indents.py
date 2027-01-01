@@ -13,6 +13,9 @@ from statistics import median
 from .shortfalls import EVEN, SET_IN
 
 OPENS, RUNS_ON = "MainZone-P", "MainZone-Continued"
+#: A paragraph goes on in a second zone only past a picture, which leaves more than this many
+#: lines' heights between the middles of two lines; the printer's own lines stand about 1.5 apart.
+PAST_A_PICTURE = 3.0
 
 
 def _inward(lines: list[dict], i: int, tall: float) -> float | None:
@@ -57,6 +60,27 @@ def faults(zones: list[dict], lines: list[dict]) -> list[dict]:
                 continue
             out.append({"line": r["index"], "zone": label, "what": what,
                         "heights": round(inward, 2), "text": (r.get("text") or "")[:60]})
+    return out + _cuts(zones, by, tall)
+
+
+def _cuts(zones: list[dict], by: dict[int, list[dict]], tall: float) -> list[dict]:
+    """Each zone with no line in it, and each that goes on from the one above with no picture
+    between: one paragraph in two."""
+    out, last = [], None
+    for z in sorted(range(len(zones)), key=lambda z: zones[z]["y0"]):
+        label, mine = zones[z]["label"], sorted(by.get(z, ()), key=lambda r: r["vpos"])
+        if not mine:
+            out.append({"line": None, "zone": label, "what": "holds no line", "heights": 0.0,
+                        "text": ""})
+            continue
+        r = mine[0]
+        if last and label == RUNS_ON and last[0] in (OPENS, RUNS_ON):
+            apart = (r["vpos"] + r["height"] / 2 - last[1]) / tall
+            if apart < PAST_A_PICTURE:
+                out.append({"line": r["index"], "zone": label,
+                            "what": "goes on from the zone above, no picture between",
+                            "heights": round(apart, 2), "text": (r.get("text") or "")[:60]})
+        last = label, mine[-1]["vpos"] + mine[-1]["height"] / 2
     return out
 
 

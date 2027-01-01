@@ -7,7 +7,7 @@
     </sourceImageInformation>
     <Processing ID="OCR_0">
       <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
-      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-1-048.xml; in.bands_sha256: ee4f4564814d8064a85616f9f6bc0a81423c8a5ae39bdcd3fc958b7ade159fa5; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-048/zones.json; in.verdict_sha256: 169a3cb13da9323af9096f35130ff0405f91d256fad9f440d058b93d493e093d; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-1-048.xml; in.bands_sha256: ee4f4564814d8064a85616f9f6bc0a81423c8a5ae39bdcd3fc958b7ade159fa5; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-048/zones.json; in.verdict_sha256: ed317f0d9c83ea7fc218e80d0ad0ea9330cfc970f019a78d56f137a91c38a58e; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
       <processingSoftware>
         <softwareName>harness</softwareName>
       </processingSoftware>
@@ -19,14 +19,9 @@
   <Layout>
     <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
-        <TextBlock HPOS="1199" VPOS="1253" WIDTH="3548" HEIGHT="157" ID="dp_1-048_001" TAGREFS="BT1">
+        <TextBlock HPOS="1199" VPOS="1253" WIDTH="3548" HEIGHT="423" ID="dp_1-048_001" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="1199 1253 4747 1253 4747 1410 1199 1410"/>
-          </Shape>
-        </TextBlock>
-        <TextBlock HPOS="1199" VPOS="1567" WIDTH="3548" HEIGHT="109" ID="dp_1-048_002" TAGREFS="BT1">
-          <Shape>
-            <Polygon POINTS="1199 1567 4747 1567 4747 1676 1199 1676"/>
+            <Polygon POINTS="1199 1253 4747 1253 4747 1676 1199 1676"/>
           </Shape>
         </TextBlock>
         <TextBlock HPOS="1199" VPOS="1802" WIDTH="3548" HEIGHT="259" ID="dp_1-048_003" TAGREFS="BT1">

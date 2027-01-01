@@ -1239,7 +1239,7 @@ opinion of which pages are held out.
 ```
 
 ### zones indents [REF ...]
-**Does** the lines set in like a paragraph's first that open nothing, the paragraphs that open flush, and the zones that run on from the page before and are set in. By where each line's box starts beside its neighbours in the zone, and no raster (`zones_indents.faults`). **Run it after a batch of reviews and before `zones accept`**: a reviewer's word that it saw an indent is no evidence.
+**Does** the lines set in like a paragraph's first that open nothing, the paragraphs that open flush, and the zones that run on from the page before and are set in; also a zone with no line in it, and a paragraph cut in two zones with no picture between. By where each line's box starts beside its neighbours in the zone, and no raster (`zones_indents.faults`). **Run it after a batch of reviews and before `zones accept`**: a reviewer's word that it saw an indent is no evidence.
 **Reads** the zones as they stand, or what `review/PP-NNN/zones.json` makes of them; `mz/ocr/`.
 **Writes** —
 **Exit** always 0 — measurement. Two false alarms in 250 pages of *The Koryak*, both beside a picture and since allowed for (2027-01-01).

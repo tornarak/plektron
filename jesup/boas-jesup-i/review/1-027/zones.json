@@ -1,11 +1,25 @@
-{"ref": "1-027",
- "reviewed": {"file": "mz/zones/jesup-i-1-027.xml",
-              "bands_sha256": "593dcb8e5c9bf85b0b9f577497e5877918aeecb9bfb333b7eeec5b5baeae23b6",
-              "lines_sha256": "f803750f1124af0807e3246a1950802574abe170c4f683f2e29da5c2edd35f70"},
+{
+ "ref": "1-027",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-1-027.xml",
+  "bands_sha256": "593dcb8e5c9bf85b0b9f577497e5877918aeecb9bfb333b7eeec5b5baeae23b6",
+  "lines_sha256": "f803750f1124af0807e3246a1950802574abe170c4f683f2e29da5c2edd35f70"
+ },
  "bands": 8,
  "edits": [
-   {"op": "add", "y0": 6094, "y1": 6204, "label": "QuireMarksZone",
-    "why": "line 36 '[13]' is the page number in square brackets at the foot of a first page with no running head: the convention makes it its own QuireMarksZone, and it stands in no band"}
+  {
+   "op": "add",
+   "y0": 6094,
+   "y1": 6204,
+   "label": "QuireMarksZone",
+   "why": "line 36 '[13]' is the page number in square brackets at the foot of a first page with no running head: the convention makes it its own QuireMarksZone, and it stands in no band"
+  },
+  {
+   "op": "merge",
+   "band": 5,
+   "why": "Empty: only the printed rule under the title. (The coordinator, over the review.)"
+  }
  ],
  "notes": [],
- "questions": []}
+ "questions": []
+}

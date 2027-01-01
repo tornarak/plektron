@@ -7,7 +7,7 @@
     </sourceImageInformation>
     <Processing ID="OCR_0">
       <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
-      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-6-005.xml; in.bands_sha256: 1f03d694349dcf455dd4c9601bb6a6053a8ff550d04a2aa357568d12b0d68817; in.bands_by: harness zones heads; in.verdict: review/6-005/zones.json; in.verdict_sha256: 7256443fad0a4c5f61a337605761f527b743f18c2a0581392d8cb38270cfb6f1; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-6-005.xml; in.bands_sha256: 1f03d694349dcf455dd4c9601bb6a6053a8ff550d04a2aa357568d12b0d68817; in.bands_by: harness zones heads; in.verdict: review/6-005/zones.json; in.verdict_sha256: 8a0ed4cc3b672bdf2d9a35f55317f5e7f7f6eddf2ebb5a59c18325a083155193; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
       <processingSoftware>
         <softwareName>harness</softwareName>
       </processingSoftware>
@@ -37,14 +37,9 @@
             <Polygon POINTS="877 1283 4425 1283 4425 1471 877 1471"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="877" VPOS="1471" WIDTH="3548" HEIGHT="158" ID="llm6-005_010" TAGREFS="BT1">
+        <TextBlock HPOS="877" VPOS="1471" WIDTH="3548" HEIGHT="314" ID="llm6-005_010" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="877 1471 4425 1471 4425 1629 877 1629"/>
-          </Shape>
-        </TextBlock>
-        <TextBlock HPOS="877" VPOS="1681" WIDTH="3548" HEIGHT="104" ID="dp_6-005_003" TAGREFS="BT1">
-          <Shape>
-            <Polygon POINTS="877 1681 4425 1681 4425 1785 877 1785"/>
+            <Polygon POINTS="877 1471 4425 1471 4425 1785 877 1785"/>
           </Shape>
         </TextBlock>
         <TextBlock HPOS="877" VPOS="1837" WIDTH="3548" HEIGHT="731" ID="dp_6-005_004" TAGREFS="BT2">

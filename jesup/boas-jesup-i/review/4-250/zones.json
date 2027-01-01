@@ -1,23 +1,78 @@
 {
-  "ref": "4-250",
-  "reviewed": {
-    "file": "mz/zones/jesup-i-4-250.xml",
-    "bands_sha256": "90674d7501c27151458951b6aa0560319712645023d79aeab52322389f3266b9",
-    "lines_sha256": "ba9d872d67589c6ae87d27a685784cbdfd3a450084c513e2d02bb6d750c7dbc7"
+ "ref": "4-250",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-250.xml",
+  "bands_sha256": "90674d7501c27151458951b6aa0560319712645023d79aeab52322389f3266b9",
+  "lines_sha256": "ba9d872d67589c6ae87d27a685784cbdfd3a450084c513e2d02bb6d750c7dbc7"
+ },
+ "bands": 3,
+ "edits": [
+  {
+   "op": "split",
+   "line": 6,
+   "label": "MainZone-Other",
+   "why": "line 6 (hpos 1386) opens the hung entry FIGS. 6-12 at the margin; convention: each Fig. entry of a plate explanation is a MainZone-Other band of its own."
   },
-  "bands": 3,
-  "edits": [
-    {"op": "split", "line": 6, "label": "MainZone-Other", "why": "line 6 (hpos 1386) opens the hung entry FIGS. 6-12 at the margin; convention: each Fig. entry of a plate explanation is a MainZone-Other band of its own."},
-    {"op": "split", "line": 15, "label": "MainZone-Other", "why": "line 15 (hpos 1391) opens the hung entry FIG. 13 at the margin; each Fig. entry of a plate explanation is its own MainZone-Other band."},
-    {"op": "split", "line": 20, "label": "MainZone-Other", "why": "line 20 (hpos 1386) opens the hung entry FIG. 14 at the margin; each Fig. entry is its own MainZone-Other band."},
-    {"op": "split", "line": 22, "label": "MainZone-Other", "why": "line 22 (hpos 1391) opens the hung entry FIGS. 15-17 at the margin; each Fig. entry is its own MainZone-Other band."},
-    {"op": "split", "line": 26, "label": "MainZone-Other", "why": "line 26 (hpos 1386) opens the hung entry FIGS. 18, 19 at the margin; each Fig. entry is its own MainZone-Other band."},
-    {"op": "split", "line": 28, "label": "MainZone-Other", "why": "line 28 (hpos 1386) opens the hung entry FIG. 20 at the margin; each Fig. entry is its own MainZone-Other band."},
-    {"op": "split", "line": 30, "label": "MainZone-Other", "why": "line 30 (hpos 1386) opens the hung entry FIG. 21 at the margin; each Fig. entry is its own MainZone-Other band."},
-    {"op": "split", "line": 32, "label": "MainZone-Other", "why": "line 32 (hpos 1386) is the single-line hung entry FIG. 22; each Fig. entry is its own MainZone-Other band."},
-    {"op": "split", "line": 33, "label": "MainZone-Other", "why": "line 33 (hpos 1386) opens the hung entry FIG. 23 at the margin; each Fig. entry is its own MainZone-Other band."},
-    {"op": "split", "line": 35, "label": "MainZone-Other", "why": "line 35 (hpos 1391) opens the hung entry FIG. 24 at the margin; each Fig. entry is its own MainZone-Other band."}
-  ],
-  "notes": [],
-  "questions": []
+  {
+   "op": "split",
+   "line": 15,
+   "label": "MainZone-Other",
+   "why": "line 15 (hpos 1391) opens the hung entry FIG. 13 at the margin; each Fig. entry of a plate explanation is its own MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 20,
+   "label": "MainZone-Other",
+   "why": "line 20 (hpos 1386) opens the hung entry FIG. 14 at the margin; each Fig. entry is its own MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 22,
+   "label": "MainZone-Other",
+   "why": "line 22 (hpos 1391) opens the hung entry FIGS. 15-17 at the margin; each Fig. entry is its own MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 26,
+   "label": "MainZone-Other",
+   "why": "line 26 (hpos 1386) opens the hung entry FIGS. 18, 19 at the margin; each Fig. entry is its own MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 28,
+   "label": "MainZone-Other",
+   "why": "line 28 (hpos 1386) opens the hung entry FIG. 20 at the margin; each Fig. entry is its own MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 30,
+   "label": "MainZone-Other",
+   "why": "line 30 (hpos 1386) opens the hung entry FIG. 21 at the margin; each Fig. entry is its own MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 32,
+   "label": "MainZone-Other",
+   "why": "line 32 (hpos 1386) is the single-line hung entry FIG. 22; each Fig. entry is its own MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 33,
+   "label": "MainZone-Other",
+   "why": "line 33 (hpos 1386) opens the hung entry FIG. 23 at the margin; each Fig. entry is its own MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 35,
+   "label": "MainZone-Other",
+   "why": "line 35 (hpos 1391) opens the hung entry FIG. 24 at the margin; each Fig. entry is its own MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "Empty: only the printed rule under the title. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": [],
+ "questions": []
 }

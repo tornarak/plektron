@@ -1,0 +1,104 @@
+{
+ "ref": "2-130",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-2-130.xml",
+  "bands_sha256": "042822105de8a8664955b2dbb20e95cbf225da6030865825554d3aab8104f8df",
+  "lines_sha256": "5c7386f3626ff9e31e16209c559aabf83296e474bd9fdcf4cd77e016ffeaa5be"
+ },
+ "bands": 10,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 1,
+   "label": "MainZone-Other",
+   "why": "No running head or folio on this plate-explanation page: line 0 is the heading EXPLANATION OF PLATE XII., MainZone-Other, not a running title."
+  },
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "Line 0 (EXPLANATION OF PLATE XII.) sits astride bands 1 and 2; the heading is one MainZone-Other band."
+  },
+  {
+   "op": "relabel",
+   "band": 7,
+   "label": "MainZone-Other",
+   "why": "Line 18 is the first line of the hung Fig. 9 entry of a plate explanation, MainZone-Other, not a paragraph (MainZone-P)."
+  },
+  {
+   "op": "relabel",
+   "band": 9,
+   "label": "MainZone-Other",
+   "why": "Line 20 is the first line of the hung Fig. 10 entry of a plate explanation, MainZone-Other, not a paragraph (MainZone-P)."
+  },
+  {
+   "op": "merge",
+   "band": 6,
+   "why": "Band 5 is an empty sliver above line 2 and line 2's centre falls in the gap before band 6; merging joins the Fig. 1 entry to the table-explanation block so it can be split into the Fig. entries, and takes loose line 2 with it."
+  },
+  {
+   "op": "merge",
+   "band": 8,
+   "why": "Line 19 continues the Fig. 9 entry; each Fig. entry, hung, is one MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 10,
+   "why": "Line 21 continues the Fig. 10 entry; each Fig. entry, hung, is one MainZone-Other band."
+  },
+  {
+   "op": "split",
+   "line": 4,
+   "label": "MainZone-Other",
+   "why": "Line 4 opens the Fig. 2 entry; each Fig. entry, hung, is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 6,
+   "label": "MainZone-Other",
+   "why": "Line 6 opens the Fig. 3 entry; each Fig. entry, hung, is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 8,
+   "label": "MainZone-Other",
+   "why": "Line 8 opens the Fig. 4 entry; each Fig. entry, hung, is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 10,
+   "label": "MainZone-Other",
+   "why": "Line 10 opens the Fig. 5 entry; each Fig. entry, hung, is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 12,
+   "label": "MainZone-Other",
+   "why": "Line 12 opens the Fig. 6 entry; each Fig. entry, hung, is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 14,
+   "label": "MainZone-Other",
+   "why": "Line 14 opens the Fig. 7 entry; each Fig. entry, hung, is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 16,
+   "label": "MainZone-Other",
+   "why": "Line 16 opens the Fig. 8 entry; each Fig. entry, hung, is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "absorb",
+   "line": 2,
+   "into": "above",
+   "why": "Line 2 is the first line of the hung Fig. 1 entry, lying loose between bands 5 and 6; it belongs with its entry's band."
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "Empty: only the printed rule under the table of colours. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

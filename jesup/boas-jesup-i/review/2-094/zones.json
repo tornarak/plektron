@@ -1,0 +1,23 @@
+{
+ "ref": "2-094",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-2-094.xml",
+  "bands_sha256": "630e6d78abe920341b9402b9197d79a2899c060258fb00bafab0ced37cea556e",
+  "lines_sha256": "88434256c27dab9ba89b922ee34db13a141b3f3cee39f6b2de784396043a7692"
+ },
+ "bands": 8,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "band 4 (y 2427-2487) is empty: no line, no ink, the blank below line 9 before the VI. head; MainZone-P requires an indented first line, which it has not, so it is no paragraph start and joins the Continued band above"
+  },
+  {
+   "op": "merge",
+   "band": 3,
+   "why": "Line 3 runs on from line 2 with no picture between: one paragraph. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

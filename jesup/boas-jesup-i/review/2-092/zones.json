@@ -1,0 +1,12 @@
+{"ref": "2-092",
+ "reviewed": {"file": "mz/zones/jesup-i-2-092.xml", "bands_sha256": "b9aee0aae40d09fc564f732906ffa11ce9ce39a44286f40cdd3b9bd374122ccd",
+              "lines_sha256": "38da6c02d070580aae928d89fa3607e9aa342dffe4a1aff3170971c519c4fa51"},
+ "bands": 8,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "band 3 holds no line at all and is labelled MainZone-P, which requires an indented first line; the text it spans belongs to the paragraph band 2 carries from the top of the page (MainZone-Continued)."},
+   {"op": "merge", "band": 4, "why": "line 31 ('who, as soon as she saw him coming…') is flush at hpos 1391 with the lines above and below (1378-1395): a continuation mid-sentence of the paragraph band 2 carries, so it joins band 2 (MainZone-Continued); its own MainZone-Continued label is carried in by the merge."},
+   {"op": "merge", "band": 5, "why": "line 32 ('reached the village…') is flush at hpos 1387, continuing the same sentence from line 31: no paragraph opens, so the fragment joins band 2."},
+   {"op": "merge", "band": 6, "why": "line 33 ('parents, her brothers, and her sister.') is flush at hpos 1382, the end of the sentence begun on line 31, so it joins band 2."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,12 @@
+{"ref": "2-097",
+ "reviewed": {"file": "mz/zones/jesup-i-2-097.xml", "bands_sha256": "d5554fb6c8ce17c1dcaf3208cf3a571c92b5082a07b34e829d4c79a892c8ded3",
+              "lines_sha256": "d2bc006f2e6e879ae18bffed76531ce8c24b637cfd4d97ae27e0ada6f56338ce"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "No interruption and no indent: line 35 is flush at hpos 1382, the line spacing from line 34 (5330+117=5447) to line 35 (5455) is the ordinary line gap, and the sentence runs on ('...stands / near the door...'); band 3 is a fragment of the same paragraph continuing in band 2, not a new band."},
+   {"op": "merge", "band": 4, "why": "Line 38 'all the time, \"They are near by.\"' is flush at hpos 1378 and follows line 37 with the same ~118 px baseline step; it is mid-sentence continuation of the paragraph, no indent and no interruption."},
+   {"op": "merge", "band": 5, "why": "Line 39 'time, he cries, \"They have arrived!...' is flush at hpos 1378 and steps ~117 px below line 38; mid-sentence continuation, not a paragraph start."},
+   {"op": "merge", "band": 6, "why": "Labelled MainZone-P, but line 40 'roof.\" E'xem continues...' is flush at hpos 1378 with line 39 (1378) — confirmed in the zoom of 40@0, where 'roof.' starts at the body margin — and continues the same sentence; a continuation, so it joins band 2 and takes MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

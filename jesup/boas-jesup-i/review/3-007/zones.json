@@ -1,0 +1,10 @@
+{"ref": "3-007",
+ "reviewed": {"file": "mz/zones/jesup-i-3-007.xml", "bands_sha256": "25e6876e108527a928a4186611828757ebe8df9ab7cad5eab465753956eb9948",
+              "lines_sha256": "0765d84fe2287e1b524f8fe931fe62755a4aad432cc23dff711d88c5f0a31592"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 begins flush (hpos 401, same as line 3) and opens mid-sentence 'Indians report were used in the ceremonials...': continuation of a paragraph from the previous page, not a paragraph start"}
+ ],
+ "notes": [],
+ "questions": []}

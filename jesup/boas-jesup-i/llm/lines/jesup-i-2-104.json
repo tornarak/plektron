@@ -1,0 +1,17 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "move", "line": [3242, 1837, 4890, 1941], "after": [1569, 3340, 2302, 3436], "note": "the Kwakiutl list is two columns read down the left column then down the right, and the machine numbered row by row; line 5 is the first line of the right column and is read after the whole left column (alphabetically a'... to O''mealmai, lines 4-35 odd/cont.)", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3312, 1923, 4348, 2032], "after": [3242, 1837, 4890, 1941], "note": "right column, continuation of the entry at line 5; read straight after it", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3255, 2127, 4018, 2223], "after": [3312, 1923, 4348, 2032], "note": "right column entry following line 7 in column reading order", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3247, 2205, 4604, 2318], "after": [3255, 2127, 4018, 2223], "note": "right column entry following line 10 in column reading order", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3251, 2314, 4881, 2431], "after": [3247, 2205, 4604, 2318], "note": "right column entry following line 12 in column reading order", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3312, 2409, 3537, 2500], "after": [3251, 2314, 4881, 2431], "note": "right column, continuation of the entry at line 14; read straight after it", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3238, 2491, 4881, 2595], "after": [3312, 2409, 3537, 2500], "note": "right column entry following line 16 in column reading order", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3247, 2591, 4877, 2686], "after": [3238, 2491, 4881, 2595], "note": "right column entry following line 18 in column reading order", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3320, 2682, 3767, 2777], "after": [3247, 2591, 4877, 2686], "note": "right column, continuation of the entry at line 20; read straight after it", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3247, 2782, 4872, 2873], "after": [3320, 2682, 3767, 2777], "note": "right column entry following line 22 in column reading order", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3320, 2860, 3615, 2955], "after": [3247, 2782, 4872, 2873], "note": "right column, continuation of the entry at line 24; read straight after it", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3242, 2951, 4031, 3046], "after": [3320, 2860, 3615, 2955], "note": "right column entry following line 26 in column reading order", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3260, 3050, 4330, 3146], "after": [3242, 2951, 4031, 3046], "note": "right column entry following line 28 in column reading order", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3251, 3141, 4131, 3258], "after": [3260, 3050, 4330, 3146], "note": "right column entry following line 30 in column reading order", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "move", "line": [3247, 3250, 4699, 3345], "after": [3251, 3141, 4131, 3258], "note": "right column entry following line 32 in column reading order, last line of the list", "by": "model:deepseek-v4p1-flash-1214"}
+]}

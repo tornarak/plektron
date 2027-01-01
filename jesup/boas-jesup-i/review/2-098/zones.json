@@ -1,0 +1,10 @@
+{"ref": "2-098",
+ "reviewed": {"file": "mz/zones/jesup-i-2-098.xml",
+              "bands_sha256": "cf01603c88c233d6c0a9a413e8c114fd9bba880642d4fb5b4ad1158ab0ce5d54",
+              "lines_sha256": "13c93c507906e7843e075494ef12afb7d2f0d4dc3b77684008c67f74759eec82"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "Band 2 (line 2, hpos 1469) and band 3 (line 3, hpos 1469) are one paragraph: line 2 ends 'The people take small' and line 3 continues 'pieces of blankets, and sew...', flush with no indent; a band that begins in the middle of a paragraph merges into the one above, so bands 2 and 3 are one MainZone-Continued band of lines 2-13."}
+ ],
+ "notes": [],
+ "questions": []}

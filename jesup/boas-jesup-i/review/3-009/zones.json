@@ -1,0 +1,24 @@
+{
+  "ref": "3-009",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-009.xml",
+    "bands_sha256": "9c5a96189ef02215be7c5affc57c16dc6a99a9ca00df22a946fa8c46eda6c07e",
+    "lines_sha256": "103c23c0b49b3a23e7e80f1fc8339f37e911073a88035d3abf1073d2c127d2b0"
+  },
+  "bands": 11,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 opens at hpos 446, flush with line 3 (450) at the body margin, continuing a paragraph from the previous page; MainZone-P requires an opening indent, so this is MainZone-Continued."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "line 4 ('semble Chinese jade...') completes the hyphenated word 're-semble' of line 3: the band starts in the middle of the paragraph and joins band 2 above (MainZone-Continued)."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -7,7 +7,7 @@
     </sourceImageInformation>
     <Processing ID="OCR_0">
       <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
-      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-1-027.xml; in.bands_sha256: 593dcb8e5c9bf85b0b9f577497e5877918aeecb9bfb333b7eeec5b5baeae23b6; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-027/zones.json; in.verdict_sha256: 2d76cd59d29121bc1aa5b9fc27a0cd2ad301c1d97970fd479425637c6027e5de; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-1-027.xml; in.bands_sha256: 593dcb8e5c9bf85b0b9f577497e5877918aeecb9bfb333b7eeec5b5baeae23b6; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-027/zones.json; in.verdict_sha256: 7d16642bd161ea4e88ccb0614f7d2c1cd63ef540e1dc7815a2efb4945974cbec; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
       <processingSoftware>
         <softwareName>harness</softwareName>
       </processingSoftware>
@@ -37,14 +37,9 @@
             <Polygon POINTS="133 1488 3681 1488 3681 1582 133 1582"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="133" VPOS="1739" WIDTH="3548" HEIGHT="110" ID="dp_1-027_004" TAGREFS="BT1">
+        <TextBlock HPOS="133" VPOS="1739" WIDTH="3548" HEIGHT="313" ID="dp_1-027_004" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="133 1739 3681 1739 3681 1849 133 1849"/>
-          </Shape>
-        </TextBlock>
-        <TextBlock HPOS="133" VPOS="1958" WIDTH="3548" HEIGHT="94" ID="dp_1-027_005" TAGREFS="BT1">
-          <Shape>
-            <Polygon POINTS="133 1958 3681 1958 3681 2052 133 2052"/>
+            <Polygon POINTS="133 1739 3681 1739 3681 2052 133 2052"/>
           </Shape>
         </TextBlock>
         <TextBlock HPOS="133" VPOS="2193" WIDTH="3548" HEIGHT="3039" ID="dp_1-027_006" TAGREFS="BT2">
