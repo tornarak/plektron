@@ -70,10 +70,20 @@ def all_refs(root: Path, store: str) -> list[str]:
 def all_scans(root: Path = Path(".")) -> list[str]:
     """Every ref that physically exists, in (part, scan index) order.
 
-    Folio prediction must walk this, never `all_refs`: an OCR store may be sparse, and
-    only physical adjacency licenses folio+1.
+    Folio prediction must walk this (`all_leaves` in a clone), never `all_refs`: an OCR
+    store may be sparse, and only physical adjacency licenses folio+1.
     """
     return _refs_under(root, f"scans/{stem(root)}-*.png")
+
+
+def all_leaves(root: Path = Path(".")) -> list[str]:
+    """`all_scans`; or in a clone, which has no `scans/`, the leaves that the tracked
+    `data/pdf_images.json` says were cut into it. For a reader that needs the order of
+    the leaves and never opens a raster."""
+    from .scans import PDF_IMAGES, pdf_images
+    if (root / SCANS).is_dir() or not (root / PDF_IMAGES).is_file():
+        return all_scans(root)
+    return sorted((r for r in pdf_images(root) if not r.startswith("_")), key=parse_ref)
 
 
 def with_context(refs: list[str], spec: str,

@@ -1,7 +1,7 @@
 [project]
 name = "plektron"
 version = "0.1.0"
-description = "Bogoras, The Chukchee — annotated digital edition"
+description = "Annotated digital editions of public-domain ethnographies"
 requires-python = ">=3.14"
 dependencies = [
     # **Declared because the CLI is built on them**, not because either is new to
@@ -111,7 +111,12 @@ dev = [
 #
 # `--no-loadscope-reorder`: xdist hands out the files with the most tests first, so
 # the slow corpus walks, a few tests each, started last and the run waited on them.
+#
+# `norecursedirs`: pytest's own list and `scratch`, where trial copies of the repo stand,
+# and a bare `pytest` ran the tests of every one. `testpaths` does not do it: `conftest.py`
+# changes directory before pytest looks the path up.
 [tool.pytest.ini_options]
+norecursedirs = ["*.egg", ".*", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}", "scratch"]
 addopts = "--durations=10 --no-loadscope-reorder"
 markers = ["no_rulings_stand_in: a text with no rulings database is refused, as outside the tests"]
 

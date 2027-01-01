@@ -143,18 +143,18 @@ def foreign_terms_nearby(ref: str, root: Path = Path("."),
     """Foreign spans on the pages physically around `ref`.
 
     Recomputed from `tei/` on every call. Scope is the same part and `span` scans either
-    side in `all_scans` order.
+    side in `all_leaves` order.
 
     An error-checking aid: it shows a term keyed two ways on neighbouring pages and never
     licenses harmonizing one to the other. Tier-1 content is reproduced from *this*
     page's `gt/ocr/`, and validate.py re-derives every `#gt` span from it.
     """
     from .layout import stem_for
-    from .paths import all_scans
+    from .paths import all_leaves
     from .refs import parse_ref
 
     part, _ = parse_ref(ref)
-    refs = [r for r in all_scans(root) if parse_ref(r)[0] == part]
+    refs = [r for r in all_leaves(root) if parse_ref(r)[0] == part]
     if ref not in refs:
         return []
     i = refs.index(ref)
@@ -204,11 +204,11 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
     other part.
     """
     from .layout import stem_for
-    from .paths import all_scans
+    from .paths import all_leaves
     from .refs import parse_ref
 
     part, _ = parse_ref(ref)
-    refs = [r for r in all_scans(root) if parse_ref(r)[0] == part]
+    refs = [r for r in all_leaves(root) if parse_ref(r)[0] == part]
     if ref not in refs:
         raise KeyError(f"{ref} has no scan under {root}")
 

@@ -3,6 +3,8 @@
 A folio is known only where a transcribed page recorded one, and carries forward from
 there. `expected_folio` is null wherever that chain breaks: read it off the page.
 """
+import json
+
 import pytest
 
 from harness.state import entry_state
@@ -43,6 +45,16 @@ def test_untranscribed_predecessor_predicts_nothing(repo):
 def test_folio_propagates_to_the_next_scan(repo):
     transcribe(repo, "1-004", 30)
     assert entry_state("1-005", repo)["expected_folio"] == 31
+
+
+def test_a_clone_has_no_scans_and_takes_the_leaves_from_the_tracked_manifest(tmp_path):
+    """`tei generate` checks each page it built, and a clone could not: this asked `scans/`."""
+    (tmp_path / "tei").mkdir()
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "pdf_images.json").write_text(
+        json.dumps({"_about": "", "1-004": {}, "1-005": {}, "2-001": {}}), encoding="utf-8")
+    transcribe(tmp_path, "1-004", 30)
+    assert entry_state("1-005", tmp_path)["expected_folio"] == 31
 
 
 def test_a_gap_breaks_the_chain_rather_than_being_counted_across(repo):
