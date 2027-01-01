@@ -120,13 +120,14 @@ def drawn(refs: list[str], one_in: int, seed: str) -> list[str]:
 
 def two_ways(root: Path) -> list[dict]:
     """The words the text has in two spellings nobody has ruled on: `{forms, at}`, `at` the
-    pages of each."""
+    pages of each. One left beside those that are ruled on is no question, nor is a capital."""
     from .marks import gt_conflicts
     folds: dict[str, dict[str, list[str]]] = {}
     for r in gt_conflicts(root)["conflict"]:
         if not r["exempt"]:
             folds.setdefault(r["fold"], {}).setdefault(I._nfd(r["form"]), []).append(r["ref"])
-    return [{"forms": [*at], "at": at} for at in folds.values()]
+    return [{"forms": [*at], "at": at} for at in folds.values()
+            if len({f.casefold() for f in at}) > 1]
 
 
 def pictures(root: Path, refs: list[str]) -> list[dict]:
@@ -251,12 +252,12 @@ def queue(root: Path, cut_: dict) -> None:
 
 # --- handing a batch over ----------------------------------------------------------------
 
-def claim(root: Path, id_: str) -> dict | None:
-    """Take the round's next batch and write out what its agent reads; None where every
-    batch is taken."""
+def claim(root: Path, id_: str, batch: str = "") -> dict | None:
+    """Take the round's next batch, or the one named, and write out what its agent reads; None
+    where every batch is taken, or that one is."""
     round_ = load(root, id_)
     for b in round_["batches"]:
-        if take(folder(root, id_) / "claims" / b["id"]):
+        if batch in ("", b["id"]) and take(folder(root, id_) / "claims" / b["id"]):
             stem = f"{id_}-{b['id']}"
             FILES.mkdir(parents=True, exist_ok=True)
             at = FILES.absolute()

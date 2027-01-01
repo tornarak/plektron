@@ -57,8 +57,9 @@ scan. Leaves with no text (plates, blanks) are not among them.
    - **a link missing or cut short**: a name of a person, people, place, kind of animal or
      plant, being or book that has an entry (the file your batch names at its head lists them
      all) and stands here without its link;
-     or a link on part of a longer name. An entry's name is linked wherever it is meant, and
-     not in headings.
+     or a link on part of a longer name. **A name linked higher on the same page is right
+     without a link**, and so is one in a heading or a caption, or in a
+     compound (*seal-net*).
 2. **Then open the page's scan once**, as it is, and set the page beside it: is every paragraph,
    note, caption and table there, in its order? Is a list a list, a quotation a quotation?
 3. **Look closer only where something seems wrong**: `reading zoom PP-NNN LINE --store gt
@@ -99,7 +100,8 @@ book, and say what you found with `issue reply ID '…'`. Closing one is theirs.
 - **What is filed already**, open or closed. A closed one was answered.
 - **What the edition means to do**: English spelled as the author did (séance, rôle, cortège,
   waggon); an old name for an animal or a people, whose card has the present one; a name in
-  two spellings; `70/?957`, a museum's number with `?` for a digit too small to read, and
+  two spellings; no link on a people's name that only describes the next word (*Russian
+  traders*, *Reindeer camps*), and the people's card where their language is meant; `70/?957`, a museum's number with `?` for a digit too small to read, and
   `(??/????)` for one with none; dot leaders and the space before `!` and `?` left out; an English compound that renders a native one word for word.
 - **The author's facts and style.** He may be wrong, and clumsy. A comma between a subject and
   its verb, or one left out round a phrase, is his way of writing; so is an odd turn of words.

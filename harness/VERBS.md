@@ -2830,7 +2830,8 @@ PP-NNN           page refs, any number
 **Does** an agent's: takes the round's next batch, writes out what it is to read under `scratch/issues/`, and prints where that is, the command to file with and the one to end on.
 **Reads** `review/_rounds/issues/ROUND/`, the text, `tei/`, the issues of the batch's pages. **Writes** `scratch/issues/`, the claim. **Exit** 0 / 1 when every batch is taken.
 ```
-ROUND   the round's name
+ROUND       the round's name
+--batch ID  that batch, and no other [the next]
 --root --json --toon
 ```
 
@@ -3304,16 +3305,19 @@ transcripts, and DeepSeek Harness's logs of the agents run there, and writes not
 **Note** the session is discovered from `--root`, whose path Claude Code slugs into the transcript directory name; the newest session *that has transcripts* wins, since a session that dispatched nothing has a `tasks/` directory too and picking it would report the empty batch as the batch.
 
 ### agents batch PASS
-**Does** sends a queue of pages to DeepSeek, a page an agent (`harness/agent_batch.py`): the queue `zones queue` or `reading queue` wrote, by the agent file and under the guard a Claude agent has. Without `--commit`, what it should cost: the pages times the mean of such pages before, failed tries counted, with the middle one and the middle eight tenths. No such page before, no figure.
+**Does** sends a queue of pages to DeepSeek, a page an agent, or a round's names or lists, a batch an agent, which is then the "page" below (`harness/agent_batch.py`): the queue `zones queue`, `reading queue`, `ruling queue --agent entry` or `issue queue` wrote, by the agent file and under the guard a Claude agent has. Without `--commit`, what it should cost: the pages times the mean of such pages before, failed tries counted, with the middle one and the middle eight tenths. No such page before, no figure.
 **Reads** `review/_queue.txt` or the zoning queue, `config/deepseek.json` (the model and tier of each pass, how many at once, and a `limit_usd` if one is set), `data/agent_runs.jsonl`.
-**Writes** under `--commit`: `review/PP-NNN/zones.json`, or `proposal.json` with the numbers and records beside it; `data/agent_runs.jsonl`, a line a session; and while it runs a copy of the book under `scratch/`.
+**Writes** under `--commit`: `review/PP-NNN/zones.json`, or `proposal.json` with the numbers and records beside it; for `entry` the entries and the rulings, by `entity add`, and each agent's report in `review/_rounds/ROUND/said/`; `data/agent_runs.jsonl`, a line a session; and while it runs a copy of the book under `scratch/`.
 **Exit** 0 every page home, or an estimate; 1 a page left, nothing queued, or a guard that did not hold; 2 usage.
 **Note** **nothing is sent until a live agent has been refused a page of `gt/ocr/`.** DSH starts without a plugin that fails to load, and the guards are one.
 **Note** **a page comes home as its session ends, if the agent stopped by itself and the work is whole**: every line read, or a verdict `zones check` passes. It is tried twice. What is left is on the queue still, unclaimed, for Claude's agents, and so is everything not sent when the account, or a `limit_usd`, ran out: do not wait for more.
+**Note** **entry agents share one copy of the entries and file in it**, so each sees what the others wrote; what one filed is filed in the book after all that were filed before it. What the book refuses stays claimed, with its file in `scratch/rulings/`, to be mended and filed by hand. The round is queued `--by` the model, its name without the tier, and its rows are read over like any other's.
+**Note** **`issues` agents file in a copy that has the book's issues**, and a batch's own are filed in the book when it is done, under numbers of the book's, with the replies and the words called good. An issue the book refuses is kept in `review/_rounds/issues/ROUND/refused/`.
 **Note** `reading check` and `reading accept` are still to be run, as after any batch.
 ```
-WHAT      zones, reading
+WHAT      zones, reading, entry, issues
 --commit  send them [off]
+--round ROUND  the round, of `entry` and `issues` only
 --jobs N  how many agents at once [config/deepseek.json's]
 --root --json --toon --pager
 ```

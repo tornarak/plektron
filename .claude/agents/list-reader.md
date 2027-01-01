@@ -92,7 +92,8 @@ from the others' is worth a look: "N. Dyachkoff" among four without one.
 - **A village's entry on the bay, spit, island or cape of its name** is right, unless that has an
   entry of its own.
 
-A link that is short or missing is on the names list, not for you, and an old name for a people
+**A people's name that means their language** is right on the people. A link that is short or
+missing is on the names list, not for you, and an old name for a people
 or an animal is no fault. An entry with nothing wrong needs no word.
 
 # Names the links miss
@@ -108,6 +109,8 @@ own, the link goes there.
 
 **A name with no link.** Wrong where the words mean the entry. Right where they are something
 else: *bears no resemblance*, a tale's *Bear's Ear*, the Russian language beside the people.
+Right too where a people's name only describes the next word: *Russian traders*, *American
+buyers*, *Reindeer camps*, *Indian tales*.
 
 File once for each name, on the first place it is wrong, `--kind link`, `--words` the whole name,
 `--reads` the entry, and in `--says` the other places wrong in the same way, or `all of them`.

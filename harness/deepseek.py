@@ -27,7 +27,7 @@ from .layout import shared
 from .usage import PRICES
 
 CONFIG = "config/deepseek.json"
-PASSES = ("zones", "reading")
+PASSES = ("zones", "reading", "entry", "issues")
 #: Of a pass: the model's whole name, how hard it thinks, and when its session is stopped.
 FIELDS = {"model": str, "effort": str, "jobs": int, "minutes": (int, float), "calls": int}
 #: The provider's words when the account has nothing left. Every later page would fail the same way.
@@ -80,6 +80,11 @@ def settings(root: Path) -> dict:
 def short(model: str) -> str:
     """A model by the last part of its name, which is the whole of what sets its price."""
     return model.rsplit("/", 1)[-1]
+
+
+def named(model: str) -> str:
+    """The name its work is signed with: the tier is a price, and no other model."""
+    return re.sub(r"-(flex|spot)$", "", short(model))
 
 
 def usd(model: str, fresh: int, cached: int, out: int) -> float:
@@ -257,9 +262,10 @@ class Programs:
     """The programs of one batch, `TOGETHER` agents in each. One that dies takes its agents with
     it, each of whom is said to have failed, and no other is put in it."""
 
-    def __init__(self, cwd: Path, made: dict, name: str, stderr: Path):
+    def __init__(self, cwd: Path, made: dict, name: str, stderr: Path,
+                 env: dict[str, str] | None = None):
         self.cmd = [PROGRAM, "--profile", name, "--patch", str(made["patch"])]
-        self.cwd, self.made, self.stderr = cwd, made, stderr
+        self.cwd, self.made, self.stderr, self.env = cwd, made, stderr, env or {}
         self.lock, self.all = threading.Lock(), []
         stderr.mkdir(parents=True, exist_ok=True)
 
@@ -269,7 +275,7 @@ class Programs:
                 if not w.closed and w.open < TOGETHER and w.served < SERVES:
                     break
             else:
-                w = _Wire(self.cmd, self.cwd, environment(self.cwd),
+                w = _Wire(self.cmd, self.cwd, {**environment(self.cwd), **self.env},
                           self.stderr / f"{len(self.all)}.txt")
                 self.all.append(w)
                 w.hello = w.ask("initialize", protocolVersion=1, clientCapabilities={

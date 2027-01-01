@@ -1578,14 +1578,15 @@ def copy_without(root: Path, other: Path, refs: set[str]) -> None:
                             if any(ref_of_line(r[k]) in refs for k in TABLES[t].key)])
 
 
-def copy_less(root: Path, other: Path, gone: list[tuple[str, dict]]) -> None:
+def copy_less(root: Path, other: Path, gone: list[tuple[str, dict]], issues_too: bool = False
+              ) -> None:
     """Copy the database to where the text at `other`, a copy of this one, looks for its
     own, without these rows, each with its table. **Nor any issue**: a second reader who sees
-    what the first found is no second reader."""
+    what the first found is no second reader. `issues_too` keeps them, for who is a first one."""
     from . import issues
     with _alone(root) as d:
         shutil.copytree(d, home(other), ignore=shutil.ignore_patterns("harness.lock"))
-    if issues.there(home(other)):
+    if not issues_too and issues.there(home(other)):
         _sql(home(other), _commit([f"delete from `{t}`;" for t in issues.TABLES],
                                   "leave the issues out", "harness"))
     if gone:

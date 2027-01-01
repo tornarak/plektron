@@ -75,9 +75,9 @@ def register(cli):
 
 
     p = action(g, "batch", run_batch,
-               help="send a queue of pages to DeepSeek, a page an agent: the queue "
-               "`zones queue` or `reading queue` wrote, the same agent file and the same "
-               "guard. Without --commit it says what that should cost, by what such pages "
+               help="send a queue of pages to DeepSeek, a page an agent, or a round's names, a "
+               "batch an agent: the queue `zones queue`, `reading queue`, `ruling queue` or `issue queue` "
+               "wrote, the same agent file and the same guard. Without --commit it says what that should cost, by what such pages "
                "have cost, and sends nothing. A page comes home as it ends, if its agent "
                "stopped by itself and the work is whole; any other stays on the queue for "
                "a Claude agent")
@@ -85,6 +85,9 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
         help="send them, and bring the work home into review/PP-NNN/; an estimate only "
              "otherwise")
+    opt(p, "--round", "round_", default="", metavar="ROUND",
+        help="with `entry` and `issues`, and only there: the round `ruling queue --agent entry` "
+             "or `issue queue` queued")
     add_jobs(p, help="how many agents at once [config/deepseek.json's]")
 
     p = action(g, "spent", run_spent,
@@ -126,22 +129,29 @@ def register(cli):
 
 
 def run_batch(a) -> int:
-    from ..agent_batch import PASS, Batch, estimate, to_send
+    from ..agent_batch import ROUNDS, Batch, estimate, pass_of, to_send
     from ..deepseek import DeepSeekError
     from ..dispatch import Unready
+    from ..rounds import NoRound
+    if (a.what in ROUNDS) != bool(a.round_):
+        raise click.UsageError("--round names the round of `entry` or `issues`, and of no other pass")
     try:
         if a.jobs is not None and a.jobs < 1:
             raise click.UsageError("--jobs is how many agents at once: 1 or more")
-        refs = to_send(PASS[a.what], a.root)
+        refs = to_send(pass_of(a.what, a.round_), a.root)
         if not refs:
             raise click.ClickException(
+                f"no batch of {a.round_} waits: `{ROUNDS[a.what]} reconcile {a.round_}` says who "
+                "has them"
+                if a.round_ else
                 f"no page waits on the {a.what} queue: `harness {a.what} queue PP-NNN …` first")
         out(a, estimate(a.what, len(refs), a.root), name="estimate")
         if not a.commit:
             click.echo("nothing sent: --commit sends them", err=True)
             return 0
-        got = Batch(a.what, a.root, a.jobs, say=lambda s: click.echo(s, err=True)).run()
-    except (DeepSeekError, Unready) as e:
+        got = Batch(a.what, a.root, a.jobs, say=lambda s: click.echo(s, err=True),
+                    round_=a.round_).run()
+    except (DeepSeekError, Unready, NoRound) as e:
         raise click.ClickException(str(e)) from None
     left = [r for r in got["pages"] if r["state"] != "home"]
     out(a, {"sent": len(refs), "home": len(refs) - len(left), "left": len(left),

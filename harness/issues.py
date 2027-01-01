@@ -379,6 +379,18 @@ def reply(root: Path, id_: int, text: str, by: str, commit: bool = True) -> dict
     return x
 
 
+def forget(root: Path, round_: str) -> None:
+    """Take out what one batch filed, `r1/pages-02`, with what was said of it: for a copy of the
+    book, where a batch that broke off is done again."""
+    with db._alone(root):
+        if ids := [x["id"] for x in load(root) if x["round"] == round_]:
+            at = f"book = {db._q(layout.stem(root))} and"
+            among = f"({', '.join(map(str, ids))})"
+            _write(root, [f"delete from `issue_note` where {at} `issue` in {among};",
+                          f"delete from `issue` where {at} `id` in {among};"],
+                   f"{round_} begun again", "harness")
+
+
 def second(x: dict) -> str:
     """What a second reader read there, the last of them, or blank."""
     return next((n["text"].removeprefix(SECOND) for n in reversed(x["notes"])

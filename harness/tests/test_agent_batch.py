@@ -92,6 +92,12 @@ def test_nothing_is_sent_where_the_guard_lets_a_read_through(book, monkeypatch):
     assert [r["ref"] for r in B.runs(book)] == ["guard"] and waiting(book) == REFS
 
 
+def test_an_agent_that_did_not_try_the_guard_is_asked_once_more(book, monkeypatch):
+    with pytest.raises(D.DeepSeekError, match="nothing was sent"):
+        send(book, monkeypatch, guard="unasked")
+    assert [r["ref"] for r in B.runs(book)] == ["guard"] * 2 and waiting(book) == REFS
+
+
 def test_nothing_is_sent_where_a_plugin_did_not_load(book, monkeypatch):
     with pytest.raises(D.DeepSeekError, match="did not load"):
         send(book, monkeypatch, plugin="broken")

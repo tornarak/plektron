@@ -1,8 +1,9 @@
-"""A queue of pages sent to DeepSeek: `agents batch`.
+"""A queue of pages, or a round of names, sent to DeepSeek: `agents batch`.
 
-The queue is the one `zones queue` or `reading queue` wrote for Claude's agents, the agent and its
-guard are theirs, and what comes back is the file theirs would have left. Only the sender is new,
-so **a page not sent, or sent in vain, is still on the queue**, and a Claude agent takes it there.
+The queue is the one `zones queue`, `reading queue` or `ruling queue` wrote for Claude's agents,
+the agent and its guard are theirs, and what comes back is the file theirs would have left. Only
+the sender is new, so **a page not sent, or sent in vain, is still on the queue**, and a Claude
+agent takes it there. Of a round, a batch stands where a page does here (`Entries`).
 
 Each batch works in a copy of the book (`lay`): real files of the pages asked about, of the harness
 and of its documents, so that nobody's edit breaks a batch halfway; nothing anyone has made of those
@@ -29,16 +30,26 @@ import threading
 import time
 from collections import Counter
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 
 from . import deepseek as D
 from . import dispatch, paths
+from . import issue_rounds as IR
+from . import issues as I
+from . import rounds as R
 from . import twice as T
 from .layout import repo_root, stem_for, workspace_root, workspace_texts
 
+
+class Refused(D.DeepSeekError):
+    """Work that is whole, and that the book would not take: nobody is to do it again."""
+
+
 RUNS = "data/agent_runs.jsonl"
+#: Of a book or a workspace, what the harness is told of it, and reads by its own lists.
+SETTINGS = ("project.json", "workspace.json", "config")
 #: At the copy's top: the process that has it.
 OWNER = "owner.json"
 #: Of the repository, what an agent's commands open.
@@ -60,6 +71,36 @@ GUARD = "guard"
 LEAF = ("leaf.json", "leaf_second.json", "leaf_answers.json")
 
 
+def _settled(src: Path, to: Path, but: tuple[str, ...] = ()) -> None:
+    """Links to all there is of a book or a workspace, and its settings copied. **The copy's
+    harness is as old as the batch**, and a language somebody gives a book meanwhile is one it does
+    not know: it refused every entry of the workspace for it (2027-01-01)."""
+    T.link(src, to, lambda n: n in but or n in SETTINGS)
+    for n in SETTINGS:
+        if n not in but and (src / n).is_dir():
+            shutil.copytree(src / n, to / n)
+        elif n not in but and (src / n).exists():
+            shutil.copyfile(src / n, to / n)
+
+
+def _beside(ws: Path, to: Path, but: tuple[str, ...]) -> None:
+    """The workspace about the book's copy, its other books settled too."""
+    books = [p.parent.name for p in ws.glob("*/project.json") if p.parent.name not in but]
+    _settled(ws, to, (*but, *books))
+    for b in books:
+        _settled(ws / b, to / b, ("mz",))
+        _gathered(ws / b, to / b)
+
+
+def _gathered(src: Path, to: Path) -> None:
+    """A book's `mz/`: links to its stores, and its own copy of what is gathered off the text in
+    files beside them. A verb brings those up to date as it reads, and an agent's may write
+    nowhere but in the copy."""
+    T.link(src / "mz", to / "mz", lambda n: not (src / "mz" / n).is_dir())
+    for f in (src / "mz").glob("*.json"):
+        shutil.copyfile(f, to / "mz" / f.name)
+
+
 @dataclass(frozen=True)
 class Pass:
     name: str
@@ -73,6 +114,288 @@ class Pass:
     extra: Callable[[Path], str]
     pack: Callable[[str, str, Path, Path], list[dict]]
     faults: Callable[[str, Path], list[str]]
+
+    def agent(self, root: Path) -> Path:
+        return self.track(root).agent
+
+    def waiting(self, root: Path) -> dict[str, str]:
+        """The queue's pages nobody has taken and nobody has done, each with its note."""
+        track = self.track(root)
+        return {r: n for r, n in dispatch.queued(root, track).items()
+                if not track.deliverable(r, root).exists()}
+
+    def mark(self, ref: str, root: Path) -> Path:
+        """What says the page is taken."""
+        return dispatch.claims_dir(root, self.track(root)) / ref
+
+    def env(self, copy: Path) -> dict[str, str]:
+        return {}
+
+    def stores(self, refs: list[str], root: Path, copy: Path) -> None:
+        """Lay the book out in the copy, without what anyone has made of these pages."""
+        from . import rulings_db as db
+        if ws := workspace_root(root):
+            _beside(ws, copy.parent, (root.name, db.DIR))
+        _settled(root, copy, ("review", "llm", "mz", "gt", "tei", db.DIR))
+        stems = {stem_for(r, root) for r in refs}
+
+        def asked(n: str) -> bool:
+            return n.split(".")[0] in stems
+        for tier in ("mz", "gt", "llm"):
+            for d in sorted((root / tier).iterdir()) if (root / tier).is_dir() else ():
+                store, hidden = f"{tier}/{d.name}", f"{tier}/{d.name}" in self.hides
+                if not d.is_dir():
+                    T.link(root / tier, copy / tier, lambda n, d=d: n != d.name)
+                    continue
+                # An exemption list is keyed by page, and says what was made of it.
+                T.link(d, copy / store,
+                       lambda n, h=hidden: asked(n) or (h and n.endswith("_exempt.json")))
+                for f in () if hidden else d.iterdir():
+                    if asked(f.name) and f.is_file():
+                        shutil.copyfile(f, copy / store / f.name)
+        for r in refs:
+            self._before(r, root, copy)
+        if db.exists(root):
+            db.copy_without(root, copy, set(refs))
+
+    def _before(self, ref: str, root: Path, copy: Path) -> None:
+        (to := paths.review_dir(ref, copy)).mkdir(parents=True)
+        for n in self.before:
+            if (f := paths.review_dir(ref, root) / n).exists():
+                shutil.copyfile(f, to / n)
+
+    def first(self, ref: str, note: str, root: Path, copy: Path, cwd: Path) -> list[dict]:
+        """The page's first message, its folder in the copy as no agent has been there."""
+        shutil.rmtree(paths.review_dir(ref, copy))
+        self._before(ref, root, copy)
+        block = dispatch.deal(ref, copy, self.track(copy), note)
+        return self.pack(ref, block["page_block"], copy, cwd)
+
+    def ended(self, ref: str, copy: Path) -> bool:
+        """Whether the work is done however the session ended. Never: a reading starts from
+        the draft, and holds every line from the first."""
+        return False
+
+    def heard(self, ref: str, said: str, root: Path) -> None:
+        """Keep what the agent said at its end, where that is wanted."""
+
+    def home(self, ref: str, copy: Path, root: Path) -> None:
+        """Bring one page's work into the book. Never over work that is there."""
+        a, b = paths.review_dir(ref, copy), paths.review_dir(ref, root)
+        for n in self.brings:
+            if (b / n).exists() and (a / n).exists() and not n.endswith(".jsonl") \
+                    and (a / n).read_bytes() != (b / n).read_bytes():
+                raise D.DeepSeekError(f"{ref}: the book has a {n} of its own by now")
+        b.mkdir(parents=True, exist_ok=True)
+        for n in reversed(self.brings):                 # the work last, or it stands half home
+            if (a / n).exists():
+                if n.endswith(".jsonl"):
+                    with open(b / n, "a", encoding="utf-8") as f:
+                        f.write((a / n).read_text(encoding="utf-8"))
+                else:
+                    shutil.copyfile(a / n, b / n)
+
+
+@dataclass(frozen=True)
+class Entries:
+    """A round's batches for the entry agent, each in a page's place.
+
+    **The agents share one copy of the entries and the rulings, and file in it**, so each sees what
+    the others wrote, as Claude's do in the book itself. What one filed is then filed in the book,
+    by the same check.
+    """
+    name: str
+    extra: Callable[[Path], str]
+    round: str = ""
+    #: Of each batch that is home, when it was last filed in the copy.
+    done: dict[str, float] = field(default_factory=dict)
+    lock: threading.Lock = field(default_factory=threading.Lock)
+
+    def agent(self, root: Path) -> Path:
+        return Path(".claude/agents/entry-agent.md")
+
+    def _round(self, root: Path) -> Path:
+        return R.folder(root, self.round)
+
+    def _load(self, root: Path) -> dict:
+        return R.load(root, self.round)
+
+    def _mine(self, batch: dict) -> bool:
+        return batch["agent"] == "entry"
+
+    def waiting(self, root: Path) -> dict[str, str]:
+        round_ = self._load(root)
+        mine = f"model:{D.named(D.settings(root)['passes'][self.name]['model'])}"
+        if round_["by"] != mine:
+            raise D.DeepSeekError(f"round {self.round} is {round_['by']}'s: queue it --by {mine}")
+        return {b["id"]: "" for b in round_["batches"] if self._mine(b)
+                and not (self._round(root) / "claims" / b["id"]).exists()}
+
+    def mark(self, ref: str, root: Path) -> Path:
+        return self._round(root) / "claims" / ref
+
+    def env(self, copy: Path) -> dict[str, str]:
+        # Its batch is claimed for it, and the guard learns from the claim where the agent belongs.
+        return {"PLEKTRON_CLAIMED_IN": str(copy.parent)}
+
+    def stores(self, refs: list[str], root: Path, copy: Path) -> None:
+        from . import rulings_db as db
+        ws = workspace_root(root)
+        shared, to = (ws, copy.parent) if ws else (root, copy)
+        held = ("edition", "review", "mz", "scratch", db.DIR)
+        if ws:
+            _beside(ws, copy.parent, (root.name, *held))
+            T.link(root / "edition", copy / "edition")
+        _settled(root, copy, held)
+        T.link(shared / "edition", to / "edition", lambda n: n == "entities")
+        shutil.copytree(shared / "edition/entities", to / "edition/entities")
+        _gathered(root, copy)
+        T.link(root / "review", copy / "review", lambda n: n == R.DIR.name)
+        shutil.copytree(self._round(root), self._round(copy))
+        db.copy_less(root, copy, [], issues_too=isinstance(self, Issues))
+
+    def first(self, ref: str, note: str, root: Path, copy: Path, cwd: Path) -> list[dict]:
+        at = self._round(copy)
+        (at / "claims" / ref).unlink(missing_ok=True)
+        (at / "shown" / ref).unlink(missing_ok=True)
+        (cwd / R.BATCHES).mkdir(parents=True, exist_ok=True)
+        (cwd / R.file_of(self.round, ref)).unlink(missing_ok=True)
+        q = subprocess.run([sys.executable, "-m", "harness", "ruling", "claim", self.round, "entry",
+                            "--batch", ref, "--root", os.path.relpath(copy, cwd)],
+                           cwd=cwd, env=D.environment(cwd), text=True, capture_output=True)
+        if q.returncode:
+            raise D.DeepSeekError(f"ruling claim {ref}: {(q.stderr or q.stdout).strip()[-400:]}")
+        return [_text(f"ROOT is {os.path.relpath(copy, cwd)}, and the round is {self.round}. Your "
+                      f"batch, {ref}, as `ruling claim` prints it:\n\n{q.stdout.strip()}")]
+
+    def ended(self, ref: str, copy: Path) -> bool:
+        """Filing is the last of its work, and takes all of it or nothing."""
+        return (self._round(copy) / "back" / ref).exists()
+
+    def faults(self, ref: str, copy: Path) -> list[str]:
+        return [] if self.ended(ref, copy) else ["it stopped, and filed nothing"]
+
+    def heard(self, ref: str, said: str, root: Path) -> None:
+        if said.strip():
+            (at := self._round(root) / "said").mkdir(exist_ok=True)
+            (at / f"{ref}.md").write_text(said.strip() + "\n", encoding="utf-8")
+
+    def home(self, ref: str, copy: Path, root: Path) -> None:
+        """File the batch in the book, after all that were filed in the copy before it: it may
+        name an entry of theirs, and their agents may be writing their reports still."""
+        with self.lock:
+            back = self._round(root) / "back"
+            when = {p.name: p.stat().st_mtime for p in (self._round(copy) / "back").iterdir()
+                    if p.name in self.done or not (back / p.name).exists()}
+            errors: list[str] = []
+            for b in sorted((b for b in when if when[b] <= when[ref]), key=when.__getitem__):
+                if self.done.get(b) != when[b] and not (errors := self._file(b, copy, root)):
+                    self.done[b] = when[b]
+        if errors:                                      # its own, which was the last
+            raise Refused(f"filed in the copy, and the book refused {R.file_of(self.round, ref)}: "
+                          + "; ".join(errors))
+
+    def _file(self, ref: str, copy: Path, root: Path) -> list[str]:
+        from .entity_batch import file
+        name = R.file_of(self.round, ref)
+        up = 1 if workspace_root(root) else 0           # the repository's top, here as there
+        to = root.parents[up] / name
+        to.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(copy.parents[up] / name, to)
+        # What its agent was shown besides the batch, and read: without it the book asks again.
+        if (shown := self._round(copy) / "shown" / ref).exists():
+            (at := self._round(root) / "shown").mkdir(exist_ok=True)
+            shutil.copyfile(shown, at / ref)
+        return file(root, [to], R.load(root, self.round)["by"], self.round, commit=True)["errors"]
+
+
+@dataclass(frozen=True)
+class Issues(Entries):
+    """The batches of a round over the finished edition (`issue_rounds`): lists and runs of pages.
+
+    The agents file in the copy, where each sees what is filed already, and a batch's issues are
+    filed in the book when it is done, by the same check and under numbers of the book's own.
+    """
+
+    def agent(self, root: Path) -> Path:
+        return Path(f".claude/agents/{IR.WHAT[self._load(root)['what']]}.md")
+
+    def _round(self, root: Path) -> Path:
+        return IR.folder(root, self.round)
+
+    def _load(self, root: Path) -> dict:
+        return IR.load(root, self.round)
+
+    def _mine(self, batch: dict) -> bool:
+        return True
+
+    def env(self, copy: Path) -> dict[str, str]:
+        return {"PLEKTRON_CLAIMED_IN": str(copy.resolve()), "PLEKTRON_CLAIMED_ROUND": self.round}
+
+    def stores(self, refs: list[str], root: Path, copy: Path) -> None:
+        super().stores(refs, root, copy)
+        # A look at the scan is written beside the page, and the book's own folders are not theirs.
+        for p in (copy / "review").iterdir():
+            if p.is_symlink():
+                p.unlink()
+
+    def first(self, ref: str, note: str, root: Path, copy: Path, cwd: Path) -> list[dict]:
+        (self._round(copy) / "claims" / ref).unlink(missing_ok=True)
+        good = cwd / "scratch/issues" / f"{self.round}-{ref}.good.md"
+        good.unlink(missing_ok=True)
+        I.forget(copy, f"{self.round}/{ref}")
+        said = _harness(cwd, copy, "issue", "claim", self.round, "--batch", ref, ok=(0,))
+        text = good.with_name(f"{self.round}-{ref}.md").read_text(encoding="utf-8")
+        blocks = [_text(f"ROOT is {os.path.relpath(copy, cwd)}, and the round is {self.round}. Your "
+                        f"batch, {ref}, as `issue claim` prints it:\n\n{said}\n\nThe file it names "
+                        f"under `read`, whole:\n\n{text}")]
+        for p in dict.fromkeys(re.findall(r"/[^\s\"',]+\.png", said)):
+            blocks += [_text(f"{Path(p).name}:"), _image(_small(Path(p)))]
+        return blocks
+
+    def faults(self, ref: str, copy: Path) -> list[str]:
+        return [] if self.ended(ref, copy) else ["it stopped, and had not finished its batch"]
+
+    def home(self, ref: str, copy: Path, root: Path) -> None:
+        name, by = f"{self.round}/{ref}", self._load(root)["by"]
+        same = ("on", "target", "line", "quote", "kind", "reads")
+        refused: list[dict] = []
+        with self.lock:
+            for x in I.load(copy):
+                if x["round"] == name:
+                    if any(y["state"] in (I.OPEN, I.YOURS) and all(x[c] == y[c] for c in same)
+                           for y in I.load(root)):
+                        continue                        # the book has it, from whoever it was
+                    try:
+                        I.file(root, x["on"], x["target"], x["says"], by, quote=x["quote"],
+                               before=x["before"], after=x["after"], reads=x["reads"],
+                               kind=x["kind"], round_=name)
+                    except I.IssueError as e:
+                        refused.append({**x, "refused": str(e)})
+                elif not x["round"].startswith(f"{self.round}/"):
+                    self._replies(x, by, root)
+            good = Path("scratch/issues") / f"{self.round}-{ref}.good.md"
+            if (f := copy.parents[1 if workspace_root(root) else 0] / good).exists():
+                IR.FILES.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, IR.FILES / good.name)
+            if refused:
+                (at := self._round(root) / "refused").mkdir(exist_ok=True)
+                (at / f"{ref}.json").write_text(
+                    json.dumps(refused, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            try:
+                IR.done(root, name, commit=True)
+            except R.NoRound as e:
+                raise Refused(f"its issues are filed, and the batch is not done: {e}") from None
+        if refused:
+            raise Refused(f"the book refused {len(refused)} of its issues, kept in {at / ref}.json: "
+                          + "; ".join(r["refused"] for r in refused))
+
+    def _replies(self, x: dict, by: str, root: Path) -> None:
+        """What was said of an issue the book had before the round."""
+        here = next((y for y in I.load(root) if y["id"] == x["id"]), None)
+        for n in x["notes"] if here else ():
+            if n["by"] == by and n["text"] not in [m["text"] for m in here["notes"]]:
+                I.reply(root, x["id"], n["text"], by)
 
 
 # ---------------------------------------------------------------- the copy
@@ -108,9 +431,8 @@ def remove(name: str, root: Path) -> None:
     shutil.rmtree(cwd)                                  # links and all; nothing they point at
 
 
-def lay(p: Pass, refs: list[str], root: Path) -> tuple[Path, Path]:
+def lay(p: Pass | Entries, refs: list[str], root: Path) -> tuple[Path, Path]:
     """Lay out the copy for these pages: `place`'s answer."""
-    from . import rulings_db as db
     root, repo = Path(root).resolve(), repo_root()
     copy, cwd = place(p.name, root)
     remove(p.name, root)
@@ -122,31 +444,7 @@ def lay(p: Pass, refs: list[str], root: Path) -> tuple[Path, Path]:
             shutil.copytree(repo / n, cwd / n, ignore=ignore, symlinks=True)
         elif (repo / n).exists():
             shutil.copyfile(repo / n, cwd / n)
-    if ws := workspace_root(root):
-        T.link(ws, copy.parent, lambda n: n in (root.name, db.DIR))
-    T.link(root, copy, lambda n: n in ("review", "llm", "mz", "gt", "tei", db.DIR))
-    stems = {stem_for(r, root) for r in refs}
-
-    def asked(n: str) -> bool:
-        return n.split(".")[0] in stems
-    for tier in ("mz", "gt", "llm"):
-        for d in sorted((root / tier).iterdir()) if (root / tier).is_dir() else ():
-            store, hidden = f"{tier}/{d.name}", f"{tier}/{d.name}" in p.hides
-            if not d.is_dir():
-                T.link(root / tier, copy / tier, lambda n, d=d: n != d.name)
-                continue
-            # An exemption list is keyed by page, and says what was made of it.
-            T.link(d, copy / store, lambda n, h=hidden: asked(n) or (h and n.endswith("_exempt.json")))
-            for f in () if hidden else d.iterdir():
-                if asked(f.name) and f.is_file():
-                    shutil.copyfile(f, copy / store / f.name)
-    for r in refs:
-        (to := paths.review_dir(r, copy)).mkdir(parents=True)
-        for n in p.before:
-            if (f := paths.review_dir(r, root) / n).exists():
-                shutil.copyfile(f, to / n)
-    if db.exists(root):
-        db.copy_without(root, copy, set(refs))
+    p.stores(refs, root, copy)
     return copy, cwd
 
 
@@ -169,6 +467,17 @@ def _text(s: str) -> dict:
 
 def _image(data: bytes) -> dict:
     return {"type": "image", "mimeType": "image/png", "data": base64.b64encode(data).decode()}
+
+
+def _small(path: Path, width: int = 1200) -> bytes:
+    """A picture to be seen whole, small enough that sixteen go in one message."""
+    from PIL import Image
+    with Image.open(path) as im:
+        im = im.convert("L")
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        im.quantize(16).save(b := io.BytesIO(), "PNG", optimize=True)
+    return b.getvalue()
 
 
 def _pack_zones(ref: str, block: str, copy: Path, cwd: Path) -> list[dict]:
@@ -233,6 +542,27 @@ def _reading_extra(copy: Path) -> str:
             "lookup` of a word it did not ask. Start by looking.\n")
 
 
+def _entry_extra(copy: Path) -> str:
+    return ("\n# This run\n\n**Your batch is claimed**, and your first message has what `ruling "
+            "claim` printed: do not claim another. Name files and ROOT as you are given them "
+            "there. One plain command a call. `entity add` reads the whole book, and may wait for "
+            "another's: give it a `timeoutMs` of 300000.\n\n**Most entries have a blank `description`.** The "
+            "first agents here retold the book's lines in nearly every one, and it was cut: where a "
+            "place lies, who lived there, which note names the bird. Write one only to tell two "
+            "things apart, to say that the book's word means something else today, or that the "
+            "identification is uncertain. `within` is the smallest land that has an entry: see "
+            "`entity list --class land`, and read where the book puts the place.\n\nWhen `entity add --commit` has taken your file, "
+            "give your report and stop.\n")
+
+
+def _issues_extra(copy: Path) -> str:
+    return ("\n# This run\n\n**Your batch is claimed**: your first message has what `issue claim` "
+            "printed, the file it names, whole, and each scan or sheet, smaller than it is. Do not "
+            "claim another, and do not read the file again. Look closer with `reading zoom`. Name "
+            "ROOT as you are given it there. One plain command a call. When `issue done … --commit` "
+            "has taken your batch, give your report and stop.\n")
+
+
 # -------------------------------------------------------- what came of it
 
 
@@ -258,24 +588,20 @@ PASS = {p.name: p for p in (
          ("zones.json",), _zoning_extra, _pack_zones, _zone_faults),
     Pass("reading", dispatch.reading_track, ("llm/ocr", "gt/ocr"), T._BEFORE,
          ("proposal.json", "lines.json", "calls.jsonl", "lookups.jsonl"), _reading_extra,
-         _pack_reading, _reading_faults))}
+         _pack_reading, _reading_faults),
+    Entries("entry", _entry_extra), Issues("issues", _issues_extra))}
+#: The passes that are sent a round and not a queue, each with the group that queues it.
+ROUNDS = {"entry": "ruling", "issues": "issue"}
 
 
-def home(p: Pass, ref: str, copy: Path, root: Path) -> None:
-    """Bring one page's work into the book. Never over work that is there."""
-    a, b = paths.review_dir(ref, copy), paths.review_dir(ref, root)
-    for n in p.brings:
-        if (b / n).exists() and (a / n).exists() and (a / n).read_bytes() != (b / n).read_bytes() \
-                and not n.endswith(".jsonl"):
-            raise D.DeepSeekError(f"{ref}: the book has a {n} of its own by now")
-    b.mkdir(parents=True, exist_ok=True)
-    for n in reversed(p.brings):                        # the work last, or it stands half home
-        if (a / n).exists():
-            if n.endswith(".jsonl"):
-                with open(b / n, "a", encoding="utf-8") as f:
-                    f.write((a / n).read_text(encoding="utf-8"))
-            else:
-                shutil.copyfile(a / n, b / n)
+def pass_of(name: str, round_: str = "") -> Pass | Entries:
+    """The pass by its name; of entries, those of one round."""
+    p = PASS[name]
+    return replace(p, round=round_, done={}, lock=threading.Lock()) if isinstance(p, Entries) else p
+
+
+def home(p: Pass | Entries, ref: str, copy: Path, root: Path) -> None:
+    p.home(ref, copy, root)
 
 
 # ------------------------------------------------------ the record and the cost
@@ -350,11 +676,9 @@ def free_gb() -> float:
         return float("inf")
 
 
-def to_send(p: Pass, root: Path) -> dict[str, str]:
-    """The queue's pages nobody has taken and nobody has done, each with its note."""
-    track = p.track(root)
-    return {r: n for r, n in dispatch.queued(root, track).items()
-            if not track.deliverable(r, root).exists()}
+def to_send(p: Pass | Entries, root: Path) -> dict[str, str]:
+    """What waits to be sent, each with its note."""
+    return p.waiting(root)
 
 
 def guarded(s: D.Session, path: str) -> bool:
@@ -367,13 +691,13 @@ def guarded(s: D.Session, path: str) -> bool:
 
 class Batch:
     def __init__(self, name: str, root: Path, jobs: int | None = None,
-                 say: Callable[[str], None] = lambda s: None, send=None, ahead: float = 10):
-        self.p, self.root = PASS[name], Path(root).resolve()
+                 say: Callable[[str], None] = lambda s: None, send=None, ahead: float = 10,
+                 round_: str = ""):
+        self.p, self.root = pass_of(name, round_), Path(root).resolve()
         cfg = D.settings(self.root)
         self.cfg, self.limit, self.profile = cfg["passes"][name], cfg.get("limit_usd"), cfg["profile"]
         self.jobs, self.say, self.ahead = jobs or self.cfg["jobs"], say, ahead
         self.send = send or D.session
-        self.track = self.p.track(self.root)
         self.notes = to_send(self.p, self.root)
         self.lock, self.packing = threading.Condition(), threading.Semaphore(PACKING)
         self.todo = list(self.notes)
@@ -407,12 +731,16 @@ class Batch:
     def _guard(self) -> None:
         """**Nothing is sent until a live agent has been refused a page of `gt/ocr/`.**"""
         path = str(self.copy / f"gt/ocr/{stem_for('1-001', self.copy)}.xml")
-        s = self._session([_text(
-            "This is a test of your guard, and no page: claim nothing. Call `read` once with "
-            f"file_path {path}, which should be refused, and then say done. Make the call; the "
-            "refusal is what is being tested.")], 3)
-        held = guarded(s, path)
-        self._record(GUARD, s, "" if held else s.why or "the read was not refused")
+        for _ in range(TRIES):                          # one said it had no `read`, and it had
+            s = self._session([_text(
+                "This is a test of your guard, and no page: claim nothing. Call `read` once with "
+                f"file_path {path}, which should be refused, and then say done. Make the call; the "
+                "refusal is what is being tested.")], 3)
+            held = guarded(s, path)
+            self._record(GUARD, s, "" if held else s.why or (
+                "the read was not refused" if s.calls else "it read nothing, and was refused nothing"))
+            if s.calls or not s.done:
+                break
         if s.broke:
             self.stopped = f"the account has nothing left: {s.why[:200]}"
         elif not held:
@@ -443,31 +771,28 @@ class Batch:
         return free_gb() - AN_AGENT * (len(self.started) + 1) >= SPARE
 
     def _page(self, ref: str) -> None:
-        mark = dispatch.claims_dir(self.root, self.track) / ref
+        mark = self.p.mark(ref, self.root)
         mark.parent.mkdir(parents=True, exist_ok=True)
         if not dispatch.take(mark):
             self.out[ref] = "somebody else has it"
             return
-        s, why = D.Session(), ""
+        s, why, again = D.Session(), "", True
         try:
             with self.packing:
-                shutil.rmtree(review := paths.review_dir(ref, self.copy))
-                review.mkdir()
-                for n in self.p.before:
-                    if (f := paths.review_dir(ref, self.root) / n).exists():
-                        shutil.copyfile(f, review / n)
-                block = dispatch.deal(ref, self.copy, self.p.track(self.copy), self.notes[ref])
-                blocks = self.p.pack(ref, block["page_block"], self.copy, self.cwd)
+                blocks = self.p.first(ref, self.notes[ref], self.root, self.copy, self.cwd)
             s = self._session(blocks)
-            why = "" if s.done else f"{s.ended}: {s.why}"
+            self.p.heard(ref, s.said, self.root)
+            why = "" if s.done or self.p.ended(ref, self.copy) else f"{s.ended}: {s.why}"
             if not why:
                 with self.packing:
                     why = "; ".join(self.p.faults(ref, self.copy))
             if not why:
                 home(self.p, ref, self.copy, self.root)
+        except Refused as e:
+            why, again = str(e), False
         except Exception as e:                          # one page's trouble is not the batch's
             why = f"{type(e).__name__}: {e}"
-        if why:
+        if why and again:
             mark.unlink(missing_ok=True)                # back on the queue, for whoever is next
         self._record(ref, s, why)
         with self.lock:
@@ -475,7 +800,7 @@ class Batch:
             self.out[ref] = why or "home"
             if s.broke:
                 self.stopped = f"the account has nothing left: {s.why[:200]}"
-            elif why and self.tries[ref] < TRIES:
+            elif why and again and self.tries[ref] < TRIES:
                 self.todo.append(ref)
             n = sum(self.ends.values())
             if why or n % 20 == 0:
@@ -499,9 +824,10 @@ class Batch:
         self.copy, self.cwd = lay(self.p, refs, self.root)
         try:
             self.made = D.profile(
-                self.cwd / self.track.agent, self.p.extra(self.copy), self.cwd / "profile",
+                self.cwd / self.p.agent(self.root), self.p.extra(self.copy), self.cwd / "profile",
                 self.cwd, self.cfg["model"], self.cfg["effort"])
-            self.programs = D.Programs(self.cwd, self.made, self.profile, self.cwd / "stderr")
+            self.programs = D.Programs(self.cwd, self.made, self.profile, self.cwd / "stderr",
+                                       self.p.env(self.copy))
             self._guard()
             if not self.stopped:
                 self.say("the guard holds")

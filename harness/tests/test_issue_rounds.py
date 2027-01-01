@@ -276,6 +276,17 @@ def test_a_word_the_book_has_two_ways_is_never_called_good(odd, capsys, monkeypa
     assert "only the scan can say" in capsys.readouterr().err
 
 
+def test_a_word_is_asked_about_while_two_spellings_of_it_are_not_ruled_on(monkeypatch):
+    """Once the odd one is ruled the book's own, the other is the word and no question."""
+    def row(form, exempt):
+        return {"fold": "kukupin", "form": form, "ref": "1-022", "exempt": exempt}
+    rows = [row("Kuku-pin", False), row("Kuku-pɪn", False), row("kuku-pɪn", False)]
+    monkeypatch.setattr("harness.marks.gt_conflicts", lambda root: {"conflict": rows})
+    assert [t["forms"] for t in R.two_ways(Path("."))] == [["Kuku-pin", "Kuku-pɪn", "kuku-pɪn"]]
+    rows[0]["exempt"] = True
+    assert R.two_ways(Path(".")) == []
+
+
 # --- links and pictures ---------------------------------------------------------------------
 
 def test_links_are_dealt_by_entry_each_with_its_line(linked):

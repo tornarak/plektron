@@ -26,6 +26,9 @@ block() { echo "Blocked: $1" >&2; exit 2; }
 
 # Two lines: the book the batch was claimed in, and the round, by whoever is asking.
 MINE="${TMPDIR:-/tmp}/plektron-issues-agent-$(printf '%s' "$INPUT" | jq -r '.agent_id // .session_id // "nobody"' | tr -cd 'A-Za-z0-9_-')"
+# One sent with its batch claimed is told both by whoever claimed it (`agents batch`).
+[ -s "$MINE" ] || [ -z "$PLEKTRON_CLAIMED_ROUND" ] \
+  || printf '%s\n%s\n' "$PLEKTRON_CLAIMED_IN" "$PLEKTRON_CLAIMED_ROUND" > "$MINE"
 BOOK=$(sed -n 1p "$MINE" 2>/dev/null)
 ROUND=$(sed -n 2p "$MINE" 2>/dev/null)
 book() { (cd "${CLAUDE_PROJECT_DIR:-.}" && realpath -m -- "$1") ; }

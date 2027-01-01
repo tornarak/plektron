@@ -33,6 +33,16 @@ the scan, and file what is one as an issue, `--kind layout --reads '¶ first wor
 
 says what came back. One whose agent is gone is offered again with `--release`.
 
+**Or send the round to DeepSeek**, in place of spawning agents: queue it `--by
+model:deepseek-v4p1-flash-1214`, then, in the background and one round of a book at a time,
+
+    uv run harness agents batch issues --round ROUND --root ROOT             what it should cost
+    uv run harness agents batch issues --round ROUND --commit --root ROOT    sends it
+
+The contracts, the guard and the lists are the same, and each batch's issues are in the book when
+it ends. A batch it could not finish is on the round still: send a Claude agent, with the prompt
+`issue queue` printed.
+
 ## A second look at the print
 
 Before anything is settled, whatever is said of how a few words are printed goes to a reader who

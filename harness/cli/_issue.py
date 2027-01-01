@@ -143,6 +143,7 @@ def register(cli):
                help="an agent's: take the round's next batch and print where it is written out. "
                "Exit 1 when every batch is taken" + _ROUND)
     arg(p, "round_", metavar="ROUND")
+    opt(p, "--batch", default="", metavar="ID", help="that batch, and no other [the next]")
 
     p = action(g, "done", run_done, section=rounds,
                help="an agent's: a batch is finished. Of the spellings, take in the words its "
@@ -362,8 +363,9 @@ def run_queue(a) -> int:
 
 
 def run_claim(a) -> int:
-    if (b := R.claim(a.root, a.round_)) is None:
-        click.echo("nothing left to claim: every batch of the round is taken")
+    if (b := R.claim(a.root, a.round_, a.batch)) is None:
+        click.echo(f"{a.batch} is taken, or the round has no such batch" if a.batch else
+                   "nothing left to claim: every batch of the round is taken")
         return 1
     root, look = Path(a.root).resolve(), b.pop("look")
     ends = f"--round {b['name']} --by {b['by']} --commit --root {root}"

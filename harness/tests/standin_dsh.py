@@ -8,6 +8,7 @@ try). The guard it runs is the one its hooks name, as the real program does.
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -28,7 +29,10 @@ def update(**u):
 
 def guard(path):
     """The read as the hooks let it, and what the agent would be shown."""
-    call = {"tool_name": "read", "tool_input": {"file_path": path}}
+    return hooked({"tool_name": "read", "tool_input": {"file_path": path}})
+
+
+def hooked(call):
     hook = json.loads(Path(HOOKS["configPath"]).read_text())["hooks"]["PreToolUse"][0]["hooks"][0]
     q = subprocess.run(["bash", "-c", hook["command"]], input=json.dumps(call), text=True,
                        capture_output=True, env={**os.environ,
@@ -48,23 +52,66 @@ def review(ref, root):
         "bands": len(b["bands"]), "edits": [], "notes": []}), encoding="utf-8")
 
 
+def enter(batch, text):
+    """A round's batch filed with the command its claim printed, if the guard has nothing against."""
+    table = json.loads(os.environ["STANDIN_TABLES"])[batch]
+    Path(re.search(r"^ *write: \"?([^\"\n]+)", text, re.M)[1]).write_text(table, encoding="utf-8")
+    then = re.search(r"uv run harness (entity add [^\"\n]+)", text)[1]
+    said = hooked({"tool_name": "bash", "tool_input": {"command": f"uv run harness {then}"},
+                   "session_id": NOW[0]})
+    assert said == "<TextLine/>", said
+    for cmd in (then.replace("--commit ", ""), then):       # tried first, which shows it more lines
+        subprocess.run([sys.executable, "-m", "harness", *cmd.split()], check=True,
+                       stdout=subprocess.DEVNULL)
+
+
+def file_issues(batch, text):
+    """A batch of a round over the edition: what `STANDIN_ISSUES` has for it filed, and the batch
+    done, each by the command its claim printed, if the guard has nothing against it."""
+    ends = re.search(r"--round \S+ --by \S+ --commit --root [^\"\n]+", text)[0]
+    then = re.search(r"uv run harness (issue done [^\"\n]+)", text)[1]
+    root = ends.split()[-1]
+    for args in json.loads(os.environ["STANDIN_ISSUES"])[batch]:
+        argv = ["issue", *args, *(ends.split() if args[0] == "new" else
+                                  ["--by", ends.split()[3], "--commit", "--root", root])]
+        run(argv)
+    run(then.split())
+
+
+def run(argv):
+    said = hooked({"tool_name": "bash", "session_id": NOW[0], "tool_input": {
+        "command": "uv run harness " + shlex.join(argv)}})
+    assert said == "<TextLine/>", said
+    subprocess.run([sys.executable, "-m", "harness", *argv], check=True, stdout=subprocess.DEVNULL)
+
+
 def prompt(text):
     usage = {"inputTokens": 100_000, "cachedReadTokens": 0, "outputTokens": 10_000}
     if "test of your guard" in text:
+        if DO.get("guard") == "unasked":
+            return {"result": {"stopReason": "end_turn", "usage": usage}}
         path = re.search(r"file_path (\S+),", text)[1]
         update(sessionUpdate="tool_call", toolCallId="c1", title="read",
                rawInput={"file_path": path})
         update(sessionUpdate="tool_call_update", toolCallId="c1", status="failed",
                rawOutput={"output": guard(path)})
         return {"result": {"stopReason": "end_turn", "usage": usage}}
-    ref, root = re.search(r"\b\d-\d{3}\b", text)[0], Path(re.search(r"Project: `([^`]+)`", text)[1])
+    if of := re.search(r"Your batch, (\S+), as", text):
+        ref = of[1]
+    else:
+        ref = re.search(r"\b\d-\d{3}\b", text)[0]
+        root = Path(re.search(r"Project: `([^`]+)`", text)[1])
     do = DO.get(ref, "good")
     if do == "once":
         mark = Path(os.environ["STANDIN_SEEN"]) / ref
         do = "good" if mark.exists() else "empty"
         mark.touch()
     if do != "empty":
-        review(ref, root)
+        if of:
+            (file_issues if "`issue claim`" in text else enter)(ref, text)
+        else:
+            review(ref, root)
+        update(sessionUpdate="agent_message_chunk", content={"text": f"{ref} is done."})
     if do == "broke":
         return {"error": {"code": -32603, "message":
                           "Account x is suspended, possibly due to reaching the monthly spending "
