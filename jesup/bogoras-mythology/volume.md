@@ -79,3 +79,7 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 ## Waiting on the editor
 
 - The header's publication details, a model's reading of the cover and the Contents.
+- **A bowl over `e` and over `ᴇ`**: printed clearly in `euˊrrek·lin` (1-064), `Aaˊlomk·lên` (1-101), and with the small capital in
+  `aaˊlomk·lên` (1-085), where the dot here stands for the letter in question. The book's key says very short vowels take
+  the breve. The notation licenses it on `i` and `u` alone, and *The Chukchee*'s one `e` with a bowl was ruled a misprint. Proposed: license
+  both for this book. **No page that has one can go into the text until then.**

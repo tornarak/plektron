@@ -3,8 +3,8 @@
   "places": [
     {
       "find": "é",
-      "ask": "An `e` with a mark over it. Is it `ê`, `ĕ` or `ē`, or an `e` with the stress `ˊ` after it? Look at the shape of the mark.",
-      "_why": "The draft of 1-064 has `euˊrrekélin`, and the notation has no acute over a letter (2027-01-01)."
+      "ask": "An `e` with a mark over it. Is it `ê`, or `ē`, or an `e` with a bowl over it, or an `e` with the stress `ˊ` after it? Look at the shape of the mark.",
+      "_why": "The recognizer has not seen an `e` with a bowl and writes an acute: 1-064, 1-101 (2027-01-01)."
     },
     {
       "find": "[|\\[\\]]",
