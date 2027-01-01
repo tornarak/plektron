@@ -28,7 +28,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| mammoth | | once | | model:claude-opus-5-6 | mz |
+| mammoth | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

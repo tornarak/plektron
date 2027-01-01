@@ -33,7 +33,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| Reindeer-men | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Reindeer-men | | yes | | model:claude-sonnet-5-6 | ed |
 
 ## gloss
 

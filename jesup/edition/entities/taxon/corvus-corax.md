@@ -22,9 +22,9 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| {eskimo:mi_'taxluk} | ypk | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
-| raven | | yes | | model:claude-opus-5-6 | mz |
-| ravens | | yes | | model:claude-opus-5-6 | mz |
+| {eskimo:mi_'taxluk} | ypk | yes | | model:claude-sonnet-5-6 | ed |
+| raven | | yes | | model:claude-opus-5-6 | ed |
+| ravens | | yes | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

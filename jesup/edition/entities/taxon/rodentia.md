@@ -32,8 +32,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| mouse | | once | | model:claude-opus-5-6 | mz |
-| mice | | once | | model:claude-opus-5-6 | mz |
+| mouse | | once | | model:claude-opus-5-6 | ed |
+| mice | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

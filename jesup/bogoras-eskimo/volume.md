@@ -149,7 +149,5 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 
 ## Waiting on the editor
 
-- The note on `awalaˊxpiya` (1-049), which a model worded.
-- The spellings added to older entries, at `#llm` until approved.
 - The 50 glossed blocks and the Contents table (1-007), proposed in `tei/patches/`.
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-005, 1-009 and 1-011.

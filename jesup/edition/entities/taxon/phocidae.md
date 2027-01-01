@@ -30,7 +30,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| seal | | once | | model:claude-opus-5-6 | mz |
+| seal | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

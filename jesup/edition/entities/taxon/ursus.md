@@ -31,8 +31,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| bear | | once | | model:claude-opus-5-6 | mz |
-| bears | | once | | model:claude-opus-5-6 | mz |
+| bear | | once | | model:claude-opus-5-6 | ed |
+| bears | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

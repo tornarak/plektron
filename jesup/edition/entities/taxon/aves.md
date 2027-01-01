@@ -35,7 +35,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| eagle | | yes | | model:claude-opus-5-6 | mz |
+| eagle | | yes | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

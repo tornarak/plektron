@@ -30,7 +30,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| walrus | | once | | model:claude-opus-5-6 | mz |
+| walrus | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

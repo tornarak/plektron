@@ -32,7 +32,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| Russian | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Russian | | yes | | model:claude-sonnet-5-6 | ed |
 
 ## gloss
 

@@ -31,9 +31,9 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| wolverene | | yes | | model:claude-opus-5-6 | mz |
-| wolverenes | | yes | | model:claude-opus-5-6 | mz |
-| {eskimo:qa'ps*ik} | ypk | yes | | model:claude-opus-5-6 | mz |
+| wolverene | | yes | | model:claude-opus-5-6 | ed |
+| wolverenes | | yes | | model:claude-opus-5-6 | ed |
+| {eskimo:qa'ps*ik} | ypk | yes | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

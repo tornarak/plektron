@@ -21,7 +21,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| Empetrum nigrum | | yes | | model:claude-opus-5-6 | mz |
+| Empetrum nigrum | | yes | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

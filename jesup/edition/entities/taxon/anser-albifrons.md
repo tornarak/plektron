@@ -21,8 +21,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| geese | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
-| Anser albifrons | | yes | | model:claude-opus-5-6 | mz |
+| geese | | yes | | model:claude-sonnet-5-6 | ed |
+| Anser albifrons | | yes | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

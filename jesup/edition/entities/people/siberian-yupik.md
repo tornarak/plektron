@@ -34,8 +34,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| {eskimo:Ai'vane+n} | ckt | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
-| Asiatic Eskimo | | once | | model:claude-opus-5-6 | mz |
+| {eskimo:Ai'vane+n} | ckt | yes | | model:claude-sonnet-5-6 | ed |
+| Asiatic Eskimo | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

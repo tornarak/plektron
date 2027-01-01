@@ -32,8 +32,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| ringed-seal | | yes | | model:claude-opus-5-6 | mz |
-| ringed-seals | | yes | | model:claude-opus-5-6 | mz |
+| ringed-seal | | yes | | model:claude-opus-5-6 | ed |
+| ringed-seals | | yes | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

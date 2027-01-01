@@ -28,7 +28,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| otter | | once | | model:claude-opus-5-6 | mz |
+| otter | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

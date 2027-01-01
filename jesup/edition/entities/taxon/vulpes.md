@@ -31,8 +31,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| fox | | once | | model:claude-opus-5-6 | mz |
-| foxes | | once | | model:claude-opus-5-6 | mz |
+| fox | | once | | model:claude-opus-5-6 | ed |
+| foxes | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

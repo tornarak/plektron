@@ -22,7 +22,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| vakhna fish | | yes | | model:claude-opus-5-6/reads | mz |
+| vakhna fish | | yes | | model:claude-opus-5-6/reads | ed |
 
 ## gloss
 

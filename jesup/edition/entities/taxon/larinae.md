@@ -31,8 +31,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| gull | | once | | model:claude-opus-5-6 | mz |
-| gulls | | once | | model:claude-opus-5-6 | mz |
+| gull | | once | | model:claude-opus-5-6 | ed |
+| gulls | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

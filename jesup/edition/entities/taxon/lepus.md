@@ -33,7 +33,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| hare | | once | | model:claude-opus-5-6 | mz |
+| hare | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

@@ -14,7 +14,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | {eskimo:Nu'yak} | und | yes | | model:claude-sonnet-5-6 | ed |
-| {eskimo:Nui'ak} | ypk | yes | | model:claude-sonnet-5-6 | ed |
+| {eskimo:Nui'ak} | und | yes | | model:claude-sonnet-5-6 | ed |
 
 ## gloss
 

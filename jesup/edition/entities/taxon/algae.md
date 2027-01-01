@@ -21,7 +21,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| seaweed | | once | | model:claude-opus-5-6 | mz |
+| seaweed | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

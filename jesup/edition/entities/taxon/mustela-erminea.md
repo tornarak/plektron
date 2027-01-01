@@ -29,7 +29,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| ermine | | yes | | model:claude-opus-5-6 | mz |
+| ermine | | yes | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

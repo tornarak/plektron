@@ -30,9 +30,9 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| oysters | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
-| shell | | once | | model:claude-opus-5-6 | mz |
-| shells | | once | | model:claude-opus-5-6 | mz |
+| oysters | | yes | | model:claude-sonnet-5-6 | ed |
+| shell | | once | | model:claude-opus-5-6 | ed |
+| shells | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

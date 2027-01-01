@@ -25,7 +25,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| {eskimo:Cibu'kak} | ypk | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| {eskimo:Cibu'kak} | ypk | yes | | model:claude-sonnet-5-6 | ed |
 
 ## gloss
 

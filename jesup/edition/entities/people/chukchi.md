@@ -42,7 +42,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| Chukchee | | once | | model:claude-opus-5-6 | mz |
+| Chukchee | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

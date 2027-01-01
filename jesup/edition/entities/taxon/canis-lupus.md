@@ -31,8 +31,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| wolf | | once | | model:claude-opus-5-6 | mz |
-| wolves | | once | | model:claude-opus-5-6 | mz |
+| wolf | | once | | model:claude-opus-5-6 | ed |
+| wolves | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

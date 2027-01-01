@@ -32,7 +32,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| fish | | once | | model:claude-opus-5-6 | mz |
+| fish | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

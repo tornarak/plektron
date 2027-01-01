@@ -22,7 +22,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| {Kuva'r} | ypk | no | | model:claude-opus-5-6 | mz |
+| {Kuva'r} | ypk | no | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

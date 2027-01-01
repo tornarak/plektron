@@ -37,7 +37,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| polar foxes | | once | | model:claude-opus-5-6 | mz |
+| polar foxes | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

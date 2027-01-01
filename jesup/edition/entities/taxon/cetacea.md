@@ -30,8 +30,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| whale | | once | | model:claude-opus-5-6 | mz |
-| whales | | once | | model:claude-opus-5-6 | mz |
+| whale | | once | | model:claude-opus-5-6 | ed |
+| whales | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

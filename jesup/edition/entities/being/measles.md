@@ -20,7 +20,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| measles | | once | | model:claude-opus-5-6 | mz |
+| measles | | once | | model:claude-opus-5-6 | ed |
 
 ## gloss
 

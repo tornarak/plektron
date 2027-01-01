@@ -32,8 +32,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| thong-seal | | yes | | model:claude-opus-5-6 | mz |
-| thong-seals | | yes | | model:claude-opus-5-6 | mz |
+| thong-seal | | yes | | model:claude-opus-5-6 | ed |
+| thong-seals | | yes | | model:claude-opus-5-6 | ed |
 
 ## gloss
 
