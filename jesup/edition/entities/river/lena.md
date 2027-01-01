@@ -4,6 +4,8 @@
 - review: ed
 - within: land:russian-far-east
 - geo: watershed:lena
+- link: wikidata:Q46841
+- link: wikipedia:Lena_River
 
 ## aliases
 

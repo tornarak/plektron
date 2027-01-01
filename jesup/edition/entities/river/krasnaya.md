@@ -20,7 +20,4 @@
 
 ## gloss
 
-Bogoras's "Red River" is the [[river:anadyr]] tributary feeding Red Lake — озеро
-Красное, the largest lake of the Anadyr lowland, named for the reddish rock of its shore
-and joined to the Anadyr by two channels. The river itself is hard to find on modern
-maps.
+Bogoras's “Red River”, the [[river:anadyr]] tributary feeding Red Lake, озеро Красное, the largest lake of the [[river:anadyr]] lowland, named for the reddish rock of its shore and joined to the [[river:anadyr]] by two channels. The river itself is hard to find on modern maps.

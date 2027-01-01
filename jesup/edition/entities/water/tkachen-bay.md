@@ -26,6 +26,4 @@
 
 ## gloss
 
-The bay at [[place:tkachen]], which the book names five ways: "{C^e'c^in} Bay is
-called Tkachen Bay or Admiral Butakoff’s Bay. American whalers call it Marquis
-Bay, of which Krause made 'Marcus Bay'" (chukchi-1-051, note 3).
+(unwritten)

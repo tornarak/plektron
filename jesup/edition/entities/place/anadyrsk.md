@@ -3,6 +3,8 @@
 - by: unrecorded
 - review: ed
 - within: river:anadyr
+- link: wikidata:Q1994778
+- link: wikipedia:Anadyrsk
 
 ## aliases
 

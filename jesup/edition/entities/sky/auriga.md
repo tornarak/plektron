@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q10476
+- link: wikipedia:Auriga
 
 ## aliases
 

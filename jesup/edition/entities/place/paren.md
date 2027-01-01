@@ -23,7 +23,4 @@
 
 ## gloss
 
-The Koryak village on [[water:penzhina-bay]] whose people "have for a long time
-occupied themselves with" iron-working (chukchi-1-076); named with
-[[place:kamenskoye]] at chukchi-1-164, and one end of the stretch
-[[person:jochelson]] travelled from [[place:gizhiginsk]] (chukchi-1-044).
+A Koryak village known for its iron-working (chukchi-1-076).

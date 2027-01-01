@@ -19,11 +19,8 @@
 |---|---|---|---|
 | {Ti_'l.l.i_ran} | ckt | yes | |
 | Тилечики | ru | yes | |
-| Тиличики | ru | no | the modern spelling; not printed in the book |
+| Тиличики | ru | unprinted | |
 
 ## gloss
 
-Тиличики, in the Olyutorsky district, on Skrytaya harbour behind the spit that closes
-the northern end of Korfa Bay. chukchi-1-359 lists it in “Northern and Adjacent Pacific
-Shore” as {Ti_'l.l.i_ran}, with Тилечики for its Russian name, one letter from the
-modern spelling.
+On Skrytaya harbour, behind the spit that closes the northern end of Korf Bay.

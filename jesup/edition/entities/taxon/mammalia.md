@@ -18,4 +18,4 @@
 
 ## gloss
 
-The mammals. The book itself never uses the rank.
+(unwritten)

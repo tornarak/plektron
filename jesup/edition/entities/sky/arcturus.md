@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q12985
+- link: wikipedia:Arcturus
 
 ## aliases
 

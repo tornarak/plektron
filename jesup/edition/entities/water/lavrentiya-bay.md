@@ -5,11 +5,14 @@
 - within: land:chukchi-peninsula
 - geo: 65.6642 -171.097
 - link: geonames:2119248
+- link: wikidata:Q5080350
+- link: wikipedia:Saint_Lawrence_Bay,_Chukotka
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Залив Лаврентия | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -20,7 +23,4 @@
 
 ## gloss
 
-Залив Лаврентия, on the Bering-Strait coast. [[place:yandogay]] and
-[[river:marich]] are on it (chukchi-1-047, chukchi-1-072). Not to be read for
-[[land:st-lawrence-island]], which the book names 49 times and which is a
-different place with the same saint.
+Not to be confused with [[land:st-lawrence-island]].

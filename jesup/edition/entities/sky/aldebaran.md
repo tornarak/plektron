@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q88540091
+- link: wikipedia:Aldebaran
 
 ## aliases
 

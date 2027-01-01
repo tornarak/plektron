@@ -19,5 +19,4 @@
 
 ## gloss
 
-Catherine II of Russia (1729–1796), by whose reign the book dates the founding of the
-Anui fair. The footnote at chukchi-1-078 reads only "Catharine the Second".
+(unwritten)

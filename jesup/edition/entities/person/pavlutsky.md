@@ -2,6 +2,9 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q1961345
+- link: wikipedia:Dmitry_Pavlutsky
+
 ## aliases
 
 | form | lang | auto | note |

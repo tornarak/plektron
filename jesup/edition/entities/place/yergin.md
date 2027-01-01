@@ -19,5 +19,4 @@
 
 ## gloss
 
-chukchi-1-052: "on the southwestern end of the island {Kihi'ni}" ([[land:kihini]]) — 3 houses,
-not in the Register. Named again at chukchi-1-160 beside [[place:kihini]].
+(unwritten)

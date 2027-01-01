@@ -37,11 +37,4 @@
 
 ## gloss
 
-The book's *mice* are those of chukchi-1-250, where the herdsmen of the {Telqa:'p} are
-"accused by their neighbors of catching mice and eating them raw", and chukchi-1-254,
-where "nests of mice are also robbed" for the roots stored in them — the Chukchee
-holding that some of those roots are poisoned by the mice against robbers, "partly as an
-intoxicant, like fly-agaric".
-
-The animal that caches roots on the tundra is a vole or a lemming
-([[taxon:arvicolinae]]) rather than a mouse in any narrow sense.
+The “mice” that store roots on the tundra (chukchi-1-254) are voles or lemmings, [[taxon:arvicolinae]], rather than mice in any narrow sense.

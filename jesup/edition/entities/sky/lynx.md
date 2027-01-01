@@ -19,10 +19,4 @@
 
 ## gloss
 
-The Western constellation, used as a bearing for a Chukchee one: chukchi-2-036 names it
-"the Elk-Hunter (Lynx)", chukchi-2-035 has a hunter of it with "a dog tied behind his
-sledge", and chukchi-2-013 notes that one of its reindeer-drivers carries the same name
-as the cat's-cradle figure "Mouse-Driver". The Chukchee constellation is the Elk-Hunter,
-and Lynx is what Bogoras explains it by.
-
-The animal is [[taxon:lynx-lynx]].
+The Western constellation by which Bogoras explains the Chukchee Elk-Hunter (chukchi-2-035, chukchi-2-036). The animal is [[taxon:lynx-lynx]].

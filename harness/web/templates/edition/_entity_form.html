@@ -4,7 +4,7 @@
 <li{% if s.was %} data-was='{{ s.was }}'{% endif %}>
 <input data-of='form' value='{{ s.form }}' aria-label='spelling' placeholder='spelling' required spellcheck='false'>
 <input data-of='lang' value='{{ s.lang }}' aria-label='language' placeholder='ckt' size='3' spellcheck='false'>
-<select data-of='auto' aria-label='links'>{% for v, called in [('yes', 'links everywhere'), ('once', 'links once a page'), ('no', 'asks each time')] %}
+<select data-of='auto' aria-label='links'>{% for v, called in [('yes', 'links everywhere'), ('once', 'links once a page'), ('no', 'asks each time'), ('unprinted', 'in no book')] %}
 <option value='{{ v }}'{% if s.auto == v %} selected{% endif %}>{{ called }}</option>{% endfor %}</select>
 <button type='button' data-entry='unspell' aria-label='take this spelling off' title='take it off'>×</button>
 <input data-of='note' value='{{ s.note }}' aria-label='note' placeholder='note'>

@@ -17,6 +17,4 @@
 
 ## gloss
 
-A village on the American side of Bering Strait (eskimo-1-034). In a song sung at
-[[place:chaplino]] the singer's heart yearns for a woman there who sings and dances well
-(eskimo-1-033).
+A village on the American side of Bering Strait (eskimo-1-034).

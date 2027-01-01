@@ -3,6 +3,8 @@
 - by: model:sonnet-5-6
 - review: ed
 - within: land:diomede-islands
+- link: wikidata:Q958528
+- link: wikipedia:Big_Diomede_Island
 
 ## aliases
 

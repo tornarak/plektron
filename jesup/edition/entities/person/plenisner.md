@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+
 ## aliases
 
 | form | lang | auto | note |
@@ -15,8 +16,4 @@
 
 ## gloss
 
-Lieut.-Col. Plenisner, "the commandant of Okhotsk in the year 1763", to whom the
-reports of that year the book quotes were made (chukchi-3-022, chukchi-3-161).
-chukchi-3-148 has him there "in the sixties of the seventeenth century", which its
-own dates make the eighteenth. His chart of the Chukchee land is
-[[source:plenisner-1852]].
+Commandant of Okhotsk in 1763. He is put in the seventeenth century by mistake on chukchi-3-148. His chart of the Chukchee land is [[source:plenisner-1852]].

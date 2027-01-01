@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q9302
+- link: wikipedia:Delphinus
 
 ## aliases
 

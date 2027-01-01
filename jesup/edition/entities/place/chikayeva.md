@@ -21,12 +21,4 @@
 
 ## gloss
 
-A settlement on the [[river:anadyr]] immediately beside
-[[place:under-the-cliffs]], a little below the mouth of the [[river:belaya]]
-and Ust-Belaya. Bogoras’s map stacks the two labels one above the other on the
-same stretch, and chukchi-1-048 counts them in one breath — “Chikayeva has two
-families, and Under-the-Cliffs three” — adding that the first name has been
-borrowed by the Chukchee, which is why a Russian name sits on a Chukchee
-settlement. chukchi-1-175 has the reindeer leaving the [[land:palpal]] for it.
-
-It stood a little west of [[place:under-the-cliffs]]; how far, the map does not say.
+On the [[river:anadyr]], just west of [[place:under-the-cliffs]].

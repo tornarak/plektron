@@ -4,6 +4,8 @@
 - review: ed
 - within: river:anadyr
 - geo: watershed:main
+- link: wikidata:Q1630726
+- link: wikipedia:Mayn
 
 ## aliases
 

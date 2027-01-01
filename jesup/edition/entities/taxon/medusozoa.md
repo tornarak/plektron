@@ -18,5 +18,4 @@
 
 ## gloss
 
-Jellyfish. In one tale a starving boy lives on those a walrus leaves behind in the house
-(eskimo-1-027, eskimo-1-028).
+(unwritten)

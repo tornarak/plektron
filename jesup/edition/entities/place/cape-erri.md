@@ -4,11 +4,14 @@
 - review: ed
 - within: land:chukotka
 - geo: 70.1069 170.4873
+- link: wikidata:Q2247634
+- link: wikipedia:Cape_Shelagsky
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Cape Shelagsky | en | unprinted | | model:claude-opus-5-6 | mz |
 
 ## aliases: chukchi
 
@@ -19,6 +22,4 @@
 
 ## gloss
 
-The northwestern corner of the Chukchee coast. Named for the
-[[people:shelag]], per chukchi-1-036; with [[place:east-cape]] it bounds the Arctic
-shore that tradition says the [[people:shelag]] once held (chukchi-1-041).
+Named for the [[people:shelag]] (chukchi-1-036).

@@ -22,9 +22,4 @@
 
 ## gloss
 
-[[person:jochelson]]’s *The Koryak* — Memoirs AMNH Vol. X, and Vol. VI of the Jesup
-series this book is Vol. VII of. It is not in Authorities Quoted: part 1 went to press
-in 1904, before the work existed.
-
-Parts 2 and 3 cite it as "Vol. VI, Jochelson, The Koryak, p. NN", by its volume in the
-series.
+Memoirs AMNH Vol. X, and Vol. VI of the Jesup series. Parts 2 and 3 cite it as “Vol. VI”. It is not in Authorities Quoted, which went to press in 1904, before the work existed.

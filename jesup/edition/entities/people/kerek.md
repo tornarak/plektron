@@ -26,5 +26,4 @@
 
 ## gloss
 
-An intermediate group between the [[people:chukchi]] and [[people:koryak]] living on the borderland between the two.
-Bogoras characterises them as the "ruder", more atavistic rump of both groups.
+A people between the [[people:chukchi]] and the [[people:koryak]].

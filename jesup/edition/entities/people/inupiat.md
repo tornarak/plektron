@@ -29,15 +29,4 @@
 
 ## gloss
 
-The Eskimo of the American side of the strait, including the Diomede Islanders.
-[[land:alaska]] is {Ki_'i_mi_n} in Chukchee, so its people are **{Ki_'i_mi_li_t}**; they are
-also **{Ro'c^hi_li_t}**, "opposite-shore people"; and also **{Yi_ki_rg.a'uli_t}**, "the
-[large] mouthed", from {yi_ki_'rg.i_n} "mouth" — chukchi-1-041 says the labrets they wore
-"having made their mouths their most conspicuous feature".
-
-**The labrets are what identify them.** chukchi-1-041 attaches {Yi_ki_rg.a'uli_t} to the
-Diomede Islanders in one sentence and to the inhabitants of the American
-continent in the next, which reads like two peoples until the ornament is
-noticed: labret-wearing is the Bering Strait {=Iñupiat}'s, and the Chukchee are
-naming one people by the thing that distinguishes them from the Eskimo on their
-own shore.
+The Eskimo of the American side of the strait, including the Diomede Islanders. Their Chukchee name {Yi_ki_rg.a'uli_t}, “large-mouthed”, is for the labrets they wore (chukchi-1-041). Labret-wearing is the Bering Strait {=Iñupiat}'s, and tells them from the Eskimo of the Asian shore.

@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q3427
+- link: wikipedia:Vega
 
 ## aliases
 

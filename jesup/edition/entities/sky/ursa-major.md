@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q8918
+- link: wikipedia:Ursa_Major
 
 ## aliases
 

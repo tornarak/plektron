@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q12980
+- link: wikipedia:Polaris
 
 ## aliases
 

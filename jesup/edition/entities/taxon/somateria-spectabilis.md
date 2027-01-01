@@ -6,8 +6,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| king eider | en | unprinted | | ed | ed |
 
 ## aliases: eskimo
 
@@ -18,4 +19,4 @@
 
 ## gloss
 
-The king eider. eskimo-1-018 prints the Latin name as *Somatheria spectabilis*.
+(unwritten)

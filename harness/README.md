@@ -399,8 +399,8 @@ comment so that XPath, the schema and `tei validate` can see it.
 **`entity_file.py`** — one entry's file in parts, and the only writer of one: `EntryFile` is read,
 changed and written back with the rest as it stood. What a file means stays `entities.parse`'s.
 **`entity_edit.py`** is an entry changed by hand: the form on its card (`harness/web/edition.py`,
-`harness/web/static/js/entry.js`), another identity for it (`renamed`, which `entity rename` shares), and
-its deletion. A change is tried on the store (`entities.check`, `would`) before it is written.
+`harness/web/static/js/entry.js`), another identity for it (`renamed`, which `entity rename` shares),
+its deletion, and many descriptions at once (`describe`). A change is tried on the store (`entities.check`, `would`) before it is written.
 
 **`entities.py`** — the encyclopedia store, and the one matcher over it. Parses
 `edition/entities/<class>/<slug>.md` on the caption store's old pattern (heading-sliced, NFD on

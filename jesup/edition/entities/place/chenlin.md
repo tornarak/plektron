@@ -18,13 +18,4 @@
 
 ## gloss
 
-A settlement that had already gone when Bogoras passed: "Between {A'c^on} and
-{Wute'en}, in former times, there was a small settlement, {C^e'nlin}, occupied by the
-{Wute'eli_t} and the Chukchee. The greater part of its inhabitants, however,
-perished in the famine of 1880. The remainder turned to reindeer-breeding or
-emigrated to {Wute'en} and to St. Lawrence Island" (chukchi-1-051). The {Wute'eli_t} are the
-people of {Wute'en}, which is [[place:sirenik]].
-
-**The exact placement is uncertain.** The point on the map is set about halfway between
-[[place:achchen]] and [[place:sirenik]], which is all the text says about where it
-stood.
+Deserted after the famine of 1880 (chukchi-1-051). Its place on the map is a guess, about halfway between [[place:achchen]] and [[place:sirenik]].

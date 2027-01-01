@@ -18,4 +18,4 @@
 
 ## gloss
 
-Bogoras puts it "on the east point of the same spit".
+(unwritten)

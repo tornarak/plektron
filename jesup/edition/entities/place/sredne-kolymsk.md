@@ -8,6 +8,8 @@
 - within: river:kolyma
 - geo: 67.4559 153.704
 - link: geonames:2121025
+- link: wikidata:Q196464
+- link: wikipedia:Srednekolymsk
 
 ## aliases
 

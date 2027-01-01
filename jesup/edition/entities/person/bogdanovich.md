@@ -2,6 +2,9 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q2365809
+- link: wikipedia:Karol_Bohdanowicz
+
 ## aliases
 
 | form | lang | auto | note |

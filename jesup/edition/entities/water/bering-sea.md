@@ -3,6 +3,8 @@
 - by: unrecorded
 - review: ed
 - geo: marine:bering-sea
+- link: wikidata:Q44725
+- link: wikipedia:Bering_Sea
 
 ## aliases
 
@@ -17,5 +19,4 @@
 
 ## gloss
 
-The sea south of [[water:bering-strait]]. The book's usual name for the water
-off the Pacific coast of [[land:chukotka]].
+(unwritten)

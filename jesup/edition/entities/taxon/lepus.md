@@ -37,9 +37,4 @@
 
 ## gloss
 
-The book says *hare* and gives no Latin name, so which hare it means is not certain.
-chukchi-1-308's *polar hare* is its one qualified form and names no species either.
-
-The [[land:hare-mountains]] are a range on the Kanchalan. On chukchi-2-036 a Chukchee
-name for Cassiopeia is glossed "group of hares"; the animal is in the etymology only,
-and Bogoras says he never heard the constellation called hares rather than reindeer.
+Which hare is meant is not certain, since the book gives no Latin name.

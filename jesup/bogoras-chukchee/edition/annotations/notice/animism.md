@@ -93,7 +93,7 @@ himself. The dog "must, I think, have reasoned to himself in a rapid and
 unconscious manner, that movement without any apparent cause indicated the
 presence of some strange living agent". His next sentence goes straight to
 religion: "The belief in spiritual agencies would easily pass into the belief
-in the existence of one or more gods" ([[darwin-1871]], I, ch. III).
+in the existence of one or more gods" ([[darwin-1871]], ch. III).
 
 Nearly a century later the same argument returned as a research programme.
 Stewart Guthrie's *Faces in the Clouds* (1993) explained religion as

@@ -29,8 +29,4 @@
 
 ## gloss
 
-Never one people in the book: Bogoras sets Chukchee tales, shamanism, skin-work and
-implements against the Indians of America as a whole, from "the North-Pacific Indians of
-America", whose tales stand closest (chukchi-2-017), to the {Zun~i} (chukchi-1-356) and
-the Blackfoot (chukchi-3-040). The comparison across Bering Strait is the question the
-Jesup expedition was mounted to answer.
+(unwritten)

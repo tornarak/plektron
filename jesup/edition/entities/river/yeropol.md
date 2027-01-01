@@ -4,6 +4,8 @@
 - review: ed
 - within: river:anadyr
 - geo: watershed:yeropol
+- link: wikidata:Q16648732
+- link: wikipedia:Yeropol
 
 ## aliases
 

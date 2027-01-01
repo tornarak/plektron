@@ -17,7 +17,7 @@
 |---|---|---|---|
 | {A'lut} | ckt | yes | |
 | Олюторскъ | ru | yes | |
-| Олюторка | ru | no | the modern spelling; not printed in the book |
+| Олюторка | ru | unprinted | |
 
 ## gloss
 

@@ -18,7 +18,4 @@
 
 ## gloss
 
-The village on the Arctic coast. chukchi-1-052 calls two villages "cliff's end": this
-one, {Ot-e_nmi_ta'hi_n}, "cliff's end of {U'ten}", in the stretch where "all the
-villages belong to the Chukchee tribe", and a Naukan one, {e_nmi_ta'hi_n} alone, on the
-Pacific side, which is [[place:dezhnyovo]].
+On the Arctic shore west of Uelen. Not [[place:dezhnyovo]] on the Pacific side, whose Chukchee name means the same.

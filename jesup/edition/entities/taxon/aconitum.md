@@ -8,8 +8,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| monkshood | en | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -19,5 +20,4 @@
 
 ## gloss
 
-The monkshoods, *Aconitum*. The book names no species, and *Aconita* is its form of the
-name.
+(unwritten)

@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q10406
+- link: wikipedia:Corona_Borealis
 
 ## aliases
 

@@ -4,6 +4,8 @@
 - review: ed
 - within: land:chukotka
 - geo: watershed:baranikha-or-rauchua
+- link: wikidata:Q2574082
+- link: wikipedia:Rauchua
 
 ## aliases
 

@@ -18,7 +18,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Anui Mountains | | yes | |
-| Анюйский хребет | ru | no | the range's modern name; not printed in the book |
+| Анюйский хребет | ru | unprinted | the range's modern name |
 
 ## aliases: chukchi-materials
 
@@ -29,6 +29,4 @@
 
 ## gloss
 
-The range above the two Anui rivers, [[river:bolshoy-anyuy]] and
-[[river:maliy-anyuy]]. Home of the beast {Keli'lhu} in the legend at chukchi-1-034, and
-a place the natives said sulphur was once found (chukchi-1-295).
+The range above the two Anui rivers, [[river:bolshoy-anyuy]] and [[river:maliy-anyuy]].

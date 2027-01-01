@@ -16,6 +16,4 @@
 
 ## gloss
 
-A Reindeer Chukchee herd-owner of the Omolon, son of {Amra'kwurg.i_n}, and
-after him the Russian administration’s “principal chief” of the Chukchee
-(chukchi-1-099). See [[person:maydell]].
+A Reindeer Chukchee herd-owner of the Omolon, whom the Russian administration made “principal chief” of the Chukchee (chukchi-1-099).

@@ -7,8 +7,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Helsinki | en | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -18,6 +19,4 @@
 
 ## gloss
 
-Helsinki, by its Swedish name: the city of the Museum of Ethnography and History,
-whose two specimens of Chukchee ivory armour the book knows from Ratzel's figure
-(chukchi-1-204, chukchi-1-208).
+(unwritten)

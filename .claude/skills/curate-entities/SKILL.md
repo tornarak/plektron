@@ -48,8 +48,8 @@ itself. Ask of each:
 - **Is a `taxon:` under the Latin name used now?** The book's is a century old: look it up, and
   look for a split since, which leaves the name to a kind that lives somewhere else. The
   book's own name stays as a spelling, `lang` `la`.
-- **Does the description say something the passages do not**, and nothing the book does not
-  bear out?
+- **Does the description say something the passages and the card do not**, and nothing the book
+  does not bear out? Blank is better than a retelling, or a name by itself.
 - **A `none`**: does the word on that line truly mean none of the entries?
 
 Then, in `scratch/rulings/ROUND-review-NN.md`:
@@ -97,8 +97,14 @@ and `entity open` lists what the entries still lack.
   find them all.
 - **A group above a species earns an entry** only where it holds two or more entries, or the
   book names the group itself (`Gadi`, "various species of Gadi", chukchi-1-191).
-- **A gloss is for a reader, whole** (the editor, 2026-12-30): what the thing is and what the
-  book says of it. No history of the entry, no command, nothing of where it is filed, what has
+- **A name no book prints**, a river's modern one or a bird's common one, is a spelling at
+  `auto: unprinted` (`entity alias --auto unprinted --shared`), never a description.
+- **Paring a description down** (the editor, 2027-01-01): cut what retells the book and what the
+  card shows. **What the edition brings from outside stays, at its length**: the diagnoses an
+  illness may have, how a species is classed now, a man's other names, why a place is uncertain.
+  Show the editor old beside new, then `entity describe FILE` puts the table in.
+- **A gloss is for a reader, whole** (the editor, 2026-12-30): what tells the thing from others,
+  and what a reader would not find in the passages. No history of the entry, no command, nothing of where it is filed, what has
   an entry or a link and what has none, or how its map was framed. That a point or an
   identification is uncertain is said plainly, as of the place. A decision the editor still
   owes is an issue on the entry (`issue new place:SLUG`), never a paragraph of it. What a

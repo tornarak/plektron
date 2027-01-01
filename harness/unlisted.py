@@ -200,7 +200,7 @@ def _of_other_books(root: Path) -> dict[str, list[dict]]:
             continue
         rec = entities.parse(p.read_text(encoding="utf-8"), where=str(p), root=root)
         for t in rec["aliases"]:
-            if t["text"] not in ("", own):
+            if t["text"] not in ("", own) and t["scope"] != entities.UNPRINTED:
                 idx.setdefault(t["form"], []).append(
                     {"id": rec["id"], "lang": t["lang"], "auto": t["auto"],
                      "scope": t["scope"], "approved": entities.approved(rec), "word": "",

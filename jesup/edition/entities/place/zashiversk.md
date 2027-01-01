@@ -10,8 +10,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Зашиверск | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -30,6 +31,4 @@
 
 ## gloss
 
-Зашиверск, on the [[river:indigirka]]; abandoned in the nineteenth century. The book
-mentions it for its chief officer Banner, who had a hand in the founding of the Anui
-fair at [[place:ostrovnoye]].
+Abandoned in the nineteenth century.

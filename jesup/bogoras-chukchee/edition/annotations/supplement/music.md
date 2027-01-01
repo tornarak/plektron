@@ -69,8 +69,8 @@ Bogoras transcribes songs and describes drumming. He had a way to record them
 graphophone), but the book can give a reader only the words. Nor was he the only
 one recording. His host at Indian Point in 1901, [[person:kuvar]], "has
 everything," his field notes say, "even a phonograph, which his daughter uses to
-record Aiwan, Chukchi, and other songs" (as [[yupik-transitions]] quotes them). 1-350 gives "The
-Song of the Fox", a dialogue between the fox and the bear sung in two voices —
+record Aiwan, Chukchi, and other songs" (as [[yupik-transitions]] quotes them). The book gives "The
+Song of the Fox" (1-350), a dialogue between the fox and the bear sung in two voices —
 "the fox speaks in a thin treble voice; the bear" in another — and 2-166 reports
 that in imitative song "the walrus and the bear roar, the reindeer snorts". A
 page of text cannot carry either.

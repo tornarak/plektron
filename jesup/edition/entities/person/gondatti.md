@@ -2,6 +2,9 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q4143057
+- link: wikipedia:Nikolay_Gondatti
+
 ## aliases
 
 | form | lang | auto | note |

@@ -32,6 +32,4 @@
 
 ## gloss
 
-Trading post on Cape Chaplino inhabited by [[people:chukchi]] and [[people:yupik]].
-Important trading and whaling center. Dismantled and the natives resettled by the
-Soviets in the late 50s.
+A trading post and whaling village of [[people:chukchi]] and [[people:yupik]] on Cape Chaplino. The Soviet government closed it in the late 1950s and moved its people.

@@ -4,6 +4,7 @@
 - review: ed
 - within: river:anadyr
 - geo: watershed:shchuchya-or-pike
+- link: wikidata:Q36156095
 
 ## aliases
 

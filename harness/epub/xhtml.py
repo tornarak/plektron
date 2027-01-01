@@ -778,6 +778,8 @@ def _records(page: Page, el) -> str:
 #: What names a thing in its record: the first is its entry's, those of a `@type` its others.
 _NAMES = ("persName", "orgName", "placeName", "name", "label", "title")
 _OF_A_WORK = ("author", "title", "pubPlace", "date")
+#: The `@type` of a name no book prints, such as a river's modern one.
+UNPRINTED = "unprinted"
 
 
 def _record(page: Page, el) -> str:
@@ -790,12 +792,15 @@ def _record(page: Page, el) -> str:
     lines = [f"<h2>{_joined(page, names[:1])}{tag(el)}</h2>"]
     if names[1:]:
         lines.append(f'<p class="also">{made("Also ")}{_joined(page, names[1:])}</p>')
+    if other := [k for k in _kids(el) if k.get("type") == UNPRINTED]:
+        lines.append(f'<p class="also">{made("Not in the book: ")}{_joined(page, other)}</p>')
     if work := _work(page, el):
         lines.append(f'<p class="work">{work}</p>')
     see, shown = [], []
     for k in _kids(el):
         kind = k.get("type")
-        if k in names or k in cut or (name_of(el) == "bibl" and name_of(k) in _OF_A_WORK):
+        if k in names or k in cut or kind == UNPRINTED or (
+                name_of(el) == "bibl" and name_of(k) in _OF_A_WORK):
             continue
         if name_of(k) == "location":
             lat, lon = map(float, "".join(k.itertext()).split())

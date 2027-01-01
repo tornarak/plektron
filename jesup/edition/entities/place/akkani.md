@@ -4,6 +4,7 @@
 - review: ed
 - within: land:chukchi-peninsula
 - geo: 65.4970 -171.1729
+- link: wikidata:Q11957133
 
 ## aliases
 

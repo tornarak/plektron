@@ -8,8 +8,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| coho salmon | en | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -19,4 +20,4 @@
 
 ## gloss
 
-The coho salmon.
+(unwritten)

@@ -18,21 +18,9 @@
 |---|---|---|---|
 | Cape Olutorsky | | yes | |
 | Cape Alutorsky | | yes | |
-| Мыс Олюторский | ru | no | the modern chart's name, and by this edition's account it names [[place:cape-anannon]] rather than this cape; not printed in the book |
-| Мыс Говена | ru | no | the modern chart's name for this cape; not printed in the book |
+| Мыс Говена | ru | unprinted | the modern chart's name for this cape |
 | Cape Govensky | | yes | the Russian maps' name for it |
 
 ## gloss
 
-**Not the cape modern charts call Мыс Олюторский** — that headland is
-[[place:cape-anannon]]. "The Cape Olutorsky of Russian and American maps is in reality
-Cape Anannon […] while the real Cape Olutorsky lies close to Baron Korff's Bay (on the
-Russian maps, Cape Govensky)" (chukchi-1-032, repeated in chukchi-1-359's note 2), and
-the book's own map draws ALUTORSKY CAPE on the eastern headland of [[water:korf-bay]],
-with ANANNON CAPE some 230 km east of it.
-
-The name is used the other way once, in the sentence just before the
-correction: Dall's 1879 Eskimo colony "at Cape Olutorsky" (chukchi-1-032) is reported
-in the maps' sense, which is what prompts Bogoras to correct it.
-
-The maps' name for this cape, Cape Govensky, is kept on modern charts as Мыс Говена.
+Modern charts call it Мыс Говена. Their Мыс Олюторский is [[place:cape-anannon]] (chukchi-1-032). Dall's Eskimo colony “at Cape Olutorsky”, on the same page, is at that one.

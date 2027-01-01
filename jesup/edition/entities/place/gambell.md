@@ -18,8 +18,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Gambell | | yes | the modern name; Bogoras never uses it |
-| {=Čibukak} | | yes | GeoNames 5862664 heads the village under this spelling |
+| Gambell | | unprinted | |
+| {=Čibukak} | | unprinted | GeoNames 5862664 heads the village under this spelling |
 
 ## aliases: eskimo
 
@@ -29,15 +29,4 @@
 
 ## gloss
 
-The Yupik village on the northwest cape of [[land:st-lawrence-island]], and the modern
-Gambell, Alaska. The English name is a memorial to Vene C. Gambell and his wife,
-missionaries there 1894–1898, and post-dates the village by however long the village has
-stood; Bogoras writes only the native form.
-
-At chukchi-1-164 its inhabitants are named with the Eskimo of [[place:chaplino]],
-[[place:cape-chukotsky]] and [[place:sirenik]] as the people still whaling on the
-Pacific, "all use explosive harpoons" — the only place in the whaling passage where the
-book crosses to the American side.
-
-The village is also called Sivuqaq, which is the Yupik name of the **island**,
-[[land:st-lawrence-island]], as well.
+The Yupik village on the northwest cape of [[land:st-lawrence-island]], also called Sivuqaq, like the island. The English name is for the missionaries Vene C. Gambell and his wife, there from 1894 to 1898.

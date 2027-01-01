@@ -385,7 +385,7 @@ class Batch:
             self.errors.append(f"{ident}: no such entry, here or in the batch")
             return
         auto, had = r.get("auto", "no").lower() or "no", self._row(e, form)
-        if auto not in E.AUTO_VALUES:
+        if auto not in E.AUTO_VALUES or auto == E.UNPRINTED:     # a batch is what a book prints
             self.errors.append(f"{what}: auto {auto!r}: `yes`, `once` or `no`")
         if had and not self.reading:
             self.errors.append(f"{what}: listed there already")

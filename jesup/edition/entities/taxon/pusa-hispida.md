@@ -37,4 +37,4 @@
 
 ## gloss
 
-The ringed seal.
+(unwritten)

@@ -5,11 +5,14 @@
 - within: land:russian-far-east
 - geo: marine:okhotsk-sea
 - geo: marine:shelikhov-gulf
+- link: wikidata:Q41602
+- link: wikipedia:Sea_of_Okhotsk
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Охотское море | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -20,6 +23,4 @@
 
 ## gloss
 
-Охотское море. [[water:penzhina-bay]] and [[water:gizhiga-bay]] are its
-northeastern corner; [[place:kamenskoye]] and [[place:paren]] are the Koryak
-villages on it (chukchi-1-164).
+(unwritten)

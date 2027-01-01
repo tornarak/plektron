@@ -4,6 +4,8 @@
 - review: ed
 - within: land:northeast-siberia
 - geo: watershed:okhota
+- link: wikidata:Q1466439
+- link: wikipedia:Okhota
 
 ## aliases
 

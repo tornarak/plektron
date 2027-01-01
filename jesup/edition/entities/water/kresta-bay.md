@@ -9,8 +9,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Залив Креста | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -20,7 +21,4 @@
 
 ## gloss
 
-Залив Креста, the inlet north of the mouth of the [[river:anadyr]]. Bogoras
-uses it with [[water:kolyuchin-bay]] to delimit the [[land:chukchi-peninsula]]
-(chukchi-1-047), and again as the southern end of the coast the Reindeer Chukchee
-occupy (chukchi-1-098).
+(unwritten)

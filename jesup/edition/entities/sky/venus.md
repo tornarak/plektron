@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q313
+- link: wikipedia:Venus
 
 ## aliases
 

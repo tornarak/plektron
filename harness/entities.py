@@ -164,7 +164,11 @@ def link_tags(owner: str, over_name: bool = False, resp: str = "#mz") -> tuple[s
                 "</name>")
     return f'<rs ref="{owner}" resp="{resp}">', "</rs>"
 
-#: The alias column's three values → how widely a rule may apply the form.
+#: A name no book here prints, such as a river's modern one: it is shown, never looked for in
+#: a page (`alias_index`), and `entity check` fails where a book does print it.
+UNPRINTED = "unprinted"
+
+#: The alias column's four values → how widely a rule may apply the form.
 #:
 #: `once` links the **first occurrence on the page** and leaves the rest bare. It is for a
 #: form that is not doubtful but is set thousands of times, as `Chukchee` is; `no` would
@@ -174,7 +178,7 @@ def link_tags(owner: str, over_name: bool = False, resp: str = "#mz") -> tuple[s
 #: In the record `auto` is a boolean, "a rule may link this at all", true for `yes` and
 #: `once` alike, and the scope is a second key: callers test `claim["auto"]` for
 #: truthiness, and the string `"no"` would pass.
-AUTO_VALUES = {"yes": "all", "once": "first", "no": ""}
+AUTO_VALUES = {"yes": "all", "once": "first", "no": "", UNPRINTED: UNPRINTED}
 
 #: Who wrote an entry or a spelling, and who has read it over, in the rulings' words
 #: (`rulings_db.MAKER`, `rulings.UNREAD`). `unrecorded` is what was here before anything
@@ -508,12 +512,12 @@ def parse(text: str, where: str = "", root: Path = Path(".")) -> dict:
             auto = cells[2].lower()
             if auto not in AUTO_VALUES:
                 raise Malformed(
-                    f"{at}alias {form!r}: `auto` is `yes`, `once` or `no` (got "
+                    f"{at}alias {form!r}: `auto` is `yes`, `once`, `no` or `{UNPRINTED}` (got "
                     f"{auto!r}). It is the author's declaration that the form is "
                     f"safe out of context, so there is no default for it")
             own_by, own_review = (cells + [""] * 6)[4:6]
             made, read = _marks(own_by or by, own_review or review, f"{at}alias {form!r}: ")
-            aliases.append({"form": form, "lang": lang, "auto": auto != "no",
+            aliases.append({"form": form, "lang": lang, "auto": auto in ("yes", "once"),
                             "scope": AUTO_VALUES[auto],
                             "note": cells[3] if len(cells) > 3 else "",
                             "word": "", "by": made, "review": read, "text": text_stem,
@@ -796,11 +800,14 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
 
     A form appears once whoever claims it, so this is where a collision shows. `approved`
     is both the spelling's and its entry's; a card's claims rest on the card alone. `of` is
-    the name a dictionary's spelling belongs to, and `known` whether that one is approved.
+    the name a dictionary's spelling belongs to, and `known` whether that one is approved. A
+    name no book prints claims nothing.
     """
     idx: dict[str, list[dict]] = {}
     for rec in store.values():
         for t in rec["aliases"]:
+            if t["scope"] == UNPRINTED:
+                continue
             idx.setdefault(t["form"], []).append(
                 {"id": rec["id"], "lang": t["lang"], "auto": t["auto"],
                  "scope": t["scope"],
@@ -1603,6 +1610,40 @@ def occurrences(ids, refs, store: dict, root: Path = Path("."),
                         "ambiguous": len(h["ids"]) > 1,
                         "hyphenated": h["hyphenated"]})
     return out
+
+
+def seen(got: dict[str, dict], store: dict) -> dict[str, dict[str, str]]:
+    """`{id: {form: page}}`: which of its spellings each entry of `occurrences` is printed by,
+    linked or not, and the first page each is on."""
+    idx = alias_index(store)
+    made = matcher(idx)
+    out: dict[str, dict[str, str]] = {i: {} for i in got}
+    for i, rows in got.items():
+        for r in rows["unlinked"]:
+            out[i].setdefault(r["form"], r["ref"])
+        for text, ref in {r["text"]: r["ref"] for r in reversed(rows["linked"])}.items():
+            for h in match(text, idx, made):
+                for f in made[1].get(h["text"], [h["form"]]):
+                    if i in {c["id"] for c in idx.get(f, ())}:
+                        out[i].setdefault(f, ref)
+    return out
+
+
+def misnamed_unprinted(root: Path, tick: Callable | None = None) -> list[str]:
+    """Every name said to be in no book that a book of the workspace prints, but where it
+    links to another entry."""
+    from .tei_html import readable
+    errors = []
+    for book in workspace_texts(root):
+        store = {i: {**r, "aliases": rows} for i, r in load(book).items()
+                 if (rows := [{**t, "scope": ""} for t in r["aliases"]
+                              if t["scope"] == UNPRINTED])}
+        if store:
+            got = occurrences(store, readable(book), store, book, tick)
+            errors += [f"{i}: {names.keyed(f, root)} is `{UNPRINTED}`, and {stem(book)}-{ref} "
+                       "prints it: make it `yes`, `once` or `no`"
+                       for i, forms in seen(got, store).items() for f, ref in forms.items()]
+    return errors
 
 
 @names.one_look()

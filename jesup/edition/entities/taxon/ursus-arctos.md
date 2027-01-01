@@ -28,19 +28,4 @@
 
 ## gloss
 
-The bear of the forest border.
-
-The book calls it both *brown bear* and *black bear*, and they are one species. It never
-sets the two words on the same page and gives them one account between them. The
-clearest witness is the bear ceremonial: chukchi-2-051 has the Lamut and Yukaghir
-venerating the *black* bear, chukchi-2-136 has the Lamut boiling the head of the *brown*
-bear whole and eating it at one sitting, and these are the same custom among the same
-people. Chukchee draws no such line either: {Kei'n~in} is the word (chukchi-2-197,
-chukchi-2-245), and it renders "Brown Bear River" at chukchi-1-184 and plain "Bear
-River" at chukchi-1-359.
-
-Nor is there a second bear it could be: neither *U. americanus*, which is North
-American, nor *U. thibetanus*, whose range stops far south of the Kolyma, reaches the
-country described. Dark-coated brown bears do.
-
-The polar bear is [[taxon:ursus-maritimus]].
+The book calls it both brown bear and black bear, and they are one species; the Chukchee have one word for it. Nor is there a second bear it could be: neither *U. americanus*, which is North American, nor *U. thibetanus*, whose range stops far south of the Kolyma, reaches the country described. Dark-coated brown bears do.

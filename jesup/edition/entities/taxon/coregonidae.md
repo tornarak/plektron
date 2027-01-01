@@ -20,10 +20,4 @@
 
 ## gloss
 
-The whitefish family, and **the book's own word**: chukchi-1-188 opposes it to
-[[taxon:salmonidae]] geographically — Salmonidæ spawn up to the mouth of the Anadyr on
-the Pacific, "On the Arctic shore, Coregonidæ begin to be abundant from Chaun Bay, and
-especially from the mouth of the Kolyma westward." chukchi-1-190's net passage repeats
-the split.
-
-Modern taxonomy has folded this family into Salmonidae as the subfamily Coregoninae.
+The whitefish family. Modern taxonomy has folded it into Salmonidae as the subfamily Coregoninae.

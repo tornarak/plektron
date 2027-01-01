@@ -21,5 +21,4 @@
 
 ## gloss
 
-chukchi-1-359 lists it under "The Lower Kolyma", which is the country and not the river:
-it flows into the East Siberian Sea on its own.
+It flows into the East Siberian Sea on its own, and not into the Kolyma.

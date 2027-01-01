@@ -308,6 +308,16 @@ def test_a_texts_number_and_title_lines_are_its_heads():
     assert [_said(h) for h in body[0].findall("t:head", NS)] == ["1.", "Lead", "Tale."]
 
 
+def test_the_first_of_a_row_of_smaller_headings_is_no_head_of_the_section_above():
+    """`TRANSLATIONS OF INCANTATIONS.`, then `1. INCANTATIONS FOR TAMING …`, the first of
+    fourteen ruled headings that no milestone opens."""
+    _, body = _divided('<milestone unit="chapter" n="chI"/><p><label>THE NAME.</label></p>'
+                       '<p><label type="heading">1. ONE.</label></p><p>a</p>'
+                       '<p><label type="heading">2. TWO.</label></p><p>b</p>')
+    assert [_said(h) for h in body[0].findall("t:head", NS)] == ["THE NAME."]
+    assert [_said(p) for p in body[0].findall("t:p", NS)] == ["1. ONE.", "a", "2. TWO.", "b"]
+
+
 def test_two_sets_of_notes_to_one_text_are_told_apart():
     """The *Materials*' text 29 is two tales, `а)` and `b)`, each with its notes from 1."""
     def note(n, label):

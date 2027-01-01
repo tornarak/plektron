@@ -21,13 +21,12 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note | by | review |
-|---|---|---|---|---|---|
-| Чукотскій носъ | ru | yes | | | |
-| Носъ | ru | no | | | |
-| Носу | ru | no | | | |
+| form | lang | auto | note |
+|---|---|---|---|
+| Чукотскій носъ | ru | yes | |
+| Носъ | ru | no | |
+| Носу | ru | no | |
 
 ## gloss
 
 The northeastern tip of Asia, between the Chukchi and Bering Seas.
-[[person:bogoras]] travels there in 1900–01 (chukchi-1-021).

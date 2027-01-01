@@ -8,8 +8,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| snowy owl | en | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -20,4 +21,4 @@
 
 ## gloss
 
-The snowy owl.
+(unwritten)

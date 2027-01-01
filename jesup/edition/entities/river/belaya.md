@@ -4,6 +4,8 @@
 - review: ed
 - within: river:anadyr
 - geo: watershed:belaya-or-white
+- link: wikidata:Q815243
+- link: wikipedia:Belaya_(Chukotka)
 
 ## aliases
 

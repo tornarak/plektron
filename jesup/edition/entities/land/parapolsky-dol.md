@@ -20,7 +20,4 @@
 
 ## gloss
 
-Bogoras defines it outright, in a footnote at chukchi-1-035: **“The high flat country
-between Penshina and Baron Korff’s Bays.”** The isthmus joining
-[[land:kamchatka]] to the mainland, bounded by [[water:penzhina-bay]] on the
-Okhotsk side and [[water:korf-bay]] on the Bering side.
+The isthmus joining [[land:kamchatka]] to the mainland, between [[water:penzhina-bay]] and [[water:korf-bay]] (chukchi-1-035).

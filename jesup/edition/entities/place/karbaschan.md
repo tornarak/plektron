@@ -19,6 +19,4 @@
 
 ## gloss
 
-A Yukaghir village bearing an [[people:even]] name, by chukchi-1-359's footnote 4.
-Bogoras's map puts it at the fork in the middle [[river:omolon]]; the point shown here
-is read off that map.
+A Yukaghir village with an [[people:even]] name. The point is read off Bogoras's map.

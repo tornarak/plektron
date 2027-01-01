@@ -2,6 +2,9 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q155914
+- link: wikipedia:Peter_Simon_Pallas
+
 ## aliases
 
 | form | lang | auto | note |

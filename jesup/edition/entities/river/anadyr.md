@@ -34,7 +34,4 @@
 
 ## gloss
 
-The river draining the Anadyr basin into the Bering Sea. [[person:bogoras]]
-places [[people:maritime-chukchi]] settlements “between the mouth of the Anadyr
-and Indian Point” (chukchi-1-021). The book uses the bare name for the region
-and the bay as freely as for the river.
+Bogoras uses the bare name for the region and the bay as freely as for the river.

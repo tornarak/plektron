@@ -22,7 +22,4 @@
 
 ## gloss
 
-Alaska, on Norton Sound. Reached by Chukchee from [[place:chaplino]] and
-[[place:east-cape]] aboard the whalers, with [[place:cape-nome]] (chukchi-1-090). The
-note at chukchi-1-042 records that the fort bears the same native name, {Te'sik}, as a
-place on the Asiatic side.
+(unwritten)

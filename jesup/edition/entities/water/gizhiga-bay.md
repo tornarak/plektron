@@ -8,6 +8,8 @@
 - within: water:okhotsk-sea
 - geo: marine:gizhiga-bay
 - link: geonames:2125556
+- link: wikidata:Q1527243
+- link: wikipedia:Gizhigin_Bay
 
 ## aliases
 
@@ -19,13 +21,8 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Gishiga Bay | | yes | |
-| Гижигинская губа | ru | no | the modern name; not printed in the book |
+| Гижигинская губа | ru | unprinted | |
 
 ## gloss
 
-Гижигинская губа. The third of the three things the book calls Gishiga: the river
-[[river:gizhiga]], the town [[place:gizhiginsk]] at its mouth, and this.
-
-It and [[water:penzhina-bay]] are both arms of Shelikhov Gulf, the northeastern reach of
-the [[water:okhotsk-sea]], with the Taygonos peninsula between them. Bogoras never names
-the gulf.
+It and [[water:penzhina-bay]] are both arms of Shelikhov Gulf, the northeastern reach of the [[water:okhotsk-sea]], with the Taygonos peninsula between them.

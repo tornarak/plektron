@@ -24,7 +24,4 @@
 
 ## gloss
 
-Where it stood is uncertain. Bogoras's register (chukchi-1-053) sets {Ne'ten} on the
-Arctic coast after Enurmin, beside the hunting station {Ne'te-ke'n~ic^vun} (“the curve
-of {Ne'ten}”); chukchi-3-117 puts the land {Ne'ten} near Cape {Pe'ek}
-([[place:east-cape]]).
+Where it stood is uncertain. Bogoras's register sets it on the Arctic coast after Enurmin (chukchi-1-053); chukchi-3-117 puts the land {Ne'ten} near [[place:east-cape]].

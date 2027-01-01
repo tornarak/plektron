@@ -17,7 +17,7 @@
 |---|---|---|---|
 | {Ki'c^hi_n} | ckt | yes | |
 | Кичиги | ru | yes | |
-| Старая Кичига | ru | no | the site, now an urochishche; not printed in the book |
+| Старая Кичига | ru | unprinted | the site, now an urochishche |
 
 ## gloss
 

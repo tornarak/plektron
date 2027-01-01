@@ -24,6 +24,4 @@
 
 ## gloss
 
-Franz Boas (1858–1942), editor of the [[event:jesup-expedition]]’s publications and of
-this volume, and the expedition’s director under Morris K. Jesup. Named as series editor
-on the title page.
+Franz Boas (1858–1942), director of the [[event:jesup-expedition]] and editor of its publications.

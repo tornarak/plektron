@@ -16,11 +16,4 @@
 
 ## gloss
 
-The racial type of turn-of-the-century anthropometry, and in this book a
-description of features rather than of anyone: a nose with a low bridge (chukchi-1-055),
-a face "strongly Mongolian in outline," which Bogoras reports as commoner among
-the women than the men (chukchi-1-056). The word is never a name for a group of people
-here — it modifies a nose or a profile.
-
-On what the category is worth, see [[people:physical-anthropology]]. The
-[[people:mongols]] are a real people; the book spells both *Mongolian*.
+The racial type of the anthropometry of 1904, describing a nose or a profile and never a people. The [[people:mongols]] are a real people; the book spells both Mongolian. See [[people:physical-anthropology]].

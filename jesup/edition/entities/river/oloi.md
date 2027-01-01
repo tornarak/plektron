@@ -4,6 +4,8 @@
 - review: ed
 - within: river:kolyma
 - geo: watershed:oloi
+- link: wikidata:Q1111329
+- link: wikipedia:Oloy
 
 ## aliases
 

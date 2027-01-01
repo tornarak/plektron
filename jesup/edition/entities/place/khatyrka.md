@@ -21,4 +21,4 @@
 
 ## gloss
 
-The village, and by chukchi-1-359's footnote 1 also a river and the whole country of that division of the [[people:kerek]]. The Russians apply Хатырка to it; the river properly called that is [[river:khatyrka]], farther east.
+Also the name of a river, and of the whole country of that division of the [[people:kerek]]. The river properly called [[river:khatyrka]] is farther east.

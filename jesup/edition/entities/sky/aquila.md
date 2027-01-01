@@ -21,14 +21,4 @@
 
 ## gloss
 
-Aquila, named in the Western way and used as a bearing rather than as a
-constellation the Chukchee keep. chukchi-2-033: "The stars Altair and Tarazed of the
-constellation Eagle are combined by the Chukchee into a separate constellation",
-which "is believed to usher in the light of the new year, because it begins to
-appear above the horizon at the time of the winter solstice", and to which the
-Reindeer Chukchee and most Maritime families sacrifice at its first appearance.
-On both the Kolyma and the Anadyr Bogoras was told it was a forefather of the
-tribe.
-
-The Eagle is the Western constellation Bogoras describes this one by, as he does the
-Chukchee Elk-Hunter by [[sky:lynx]].
+The Chukchee make a constellation of its stars Altair and Tarazed, whose first rising, at the winter solstice, brings the new year (chukchi-2-033).

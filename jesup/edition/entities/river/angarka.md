@@ -5,11 +5,13 @@
 - within: river:bolshoy-anyuy
 - geo: watershed:angarka
 - link: geonames:2127158
+- link: wikidata:Q32228761
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Ангарка | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -20,5 +22,4 @@
 
 ## gloss
 
-Ангарка, an affluent of the Large Anui. The Anui fair met near its mouth before
-it settled at [[place:ostrovnoye]] (chukchi-1-078).
+(unwritten)

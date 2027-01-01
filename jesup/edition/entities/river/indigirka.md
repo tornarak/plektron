@@ -4,6 +4,8 @@
 - review: ed
 - within: land:northeast-siberia
 - geo: watershed:indigirka
+- link: wikidata:Q82207
+- link: wikipedia:Indigirka
 
 ## aliases
 

@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q13423
+- link: wikipedia:Pleiades
 
 ## aliases
 

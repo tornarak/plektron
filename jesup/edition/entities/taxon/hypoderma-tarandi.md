@@ -20,12 +20,4 @@
 
 ## gloss
 
-The **first** of chukchi-1-108's "two kinds of reindeer-flies", and one insect under two
-names: "(Œstrus tarandi Nordenskiöld, Tabanus tarandinus Slunin)". It lays its
-eggs on the hair, the maggot burrows into the epidermis and grows "to the size
-of a hazel-nut", and the herdsmen "very dexterously pick out these maggots …
-and eat them with great relish."
-
-This is the reindeer warble fly, *Hypoderma tarandi*. The other fly, of the
-nostrils, is [[taxon:cephenemyia-trompe]], printed under a name that today
-belongs to this one.
+The reindeer warble fly, whose maggots live under the skin of the back (chukchi-1-108). The book gives it two names, *Œstrus tarandi* and *Tabanus tarandinus*.

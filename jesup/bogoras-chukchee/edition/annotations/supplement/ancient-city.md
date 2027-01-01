@@ -12,7 +12,7 @@
 
 | alias | url | title | note |
 |---|---|---|---|
-| small-1874 | https://archive.org/details/ancientcitystudy00fust | Fustel de Coulanges, *The Ancient City*, tr. Willard Small | Boston: Lee & Shepard, 1874; the translation quoted below |
+| small-1874 | https://archive.org/details/ancientcitystudy00fust | Fustel de Coulanges, *The Ancient City*, tr. Willard Small | Boston: Lee & Shepard, 1874; the translation quoted here |
 | fustel-1864 | https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique | Fustel de Coulanges, *La {=Cité} antique* | the French original, 1864 |
 
 ## summary

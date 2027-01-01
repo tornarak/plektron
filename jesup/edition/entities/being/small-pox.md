@@ -7,8 +7,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| variola | la | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -18,5 +19,4 @@
 
 ## gloss
 
-Variola. Bogoras gives no Chukchee name for it, and does not say whether it was reckoned
-a Being, as [[being:syphilis]] is by its very name.
+(unwritten)

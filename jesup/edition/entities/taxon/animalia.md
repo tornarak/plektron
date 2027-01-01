@@ -17,4 +17,4 @@
 
 ## gloss
 
-The animals. The book itself never uses the rank.
+(unwritten)

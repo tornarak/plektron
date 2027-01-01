@@ -2134,7 +2134,7 @@ earns an entry is `.claude/agents/entry-agent.md`'s. Every action that writes wa
 ```
 --by WHO  who writes it: `ed` for the editor, or `model:NAME`. Required
 --lang CODE  the language the form is a name in, from `harness/langs.py` [unstated]
---auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]
+--auto {yes,once,no,unprinted}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit; `unprinted`, a name no book here prints, never looked for [no]
 --note TEXT  the note cell, shown to a reader: what else the form means, or what kind of spelling it is
 --shared  put the row in `## aliases`, which every text reads, rather than this text's `## aliases: STEM` [off]
 --commit  write it; without this the row is reported and not added
@@ -2143,6 +2143,16 @@ earns an entry is `.claude/agents/entry-agent.md`'s. Every action that writes wa
 **Note** FORM and `--note` are prose under the rule for names (Conventions): `{Kulu'c^i}` for a form in a book's notation, a plain word as itself.
 **Note** **give the lowest case the book sets**: a row is reached by every case above its own and by none below (`docs/edition.md`, "How a form is matched").
 **Note** `licensed` says whether a rule may now link the form: one entry's claim on it stands, and that is not `auto: no`.
+
+### entity describe FILE...
+**Does** gives many entries the descriptions a table has for them, whole or not at all, and prints each old beside new. The table is `entry | description`, in the store's own writing (`{key}`, `[[place:uelen]]`, `chukchi-1-044`); a blank cell leaves the entry without one.
+**Reads** the tables, `edition/entities/`. **Writes** the entries, under `--commit`. No page shows a description, so none is built. **Exit** 0; 1 where anything is refused, and then nothing is written.
+```
+--commit  write it; without this the change is reported and not made
+--root --json --toon --pager
+```
+**Note** an entry keeps who wrote it and who has read it: the table is what the editor has seen and agreed to.
+**Note** refused: an entry that is not there or is named twice, a card (`disambig:`), and whatever `entity check` would find wrong afterwards.
 
 ### entity new ID
 **Does** makes an entry, its `by` whoever writes it: the editor's own is approved, a model's is read by nobody yet. Its description is left `(unwritten)`.
@@ -2180,6 +2190,7 @@ earns an entry is `.claude/agents/entry-agent.md`'s. Every action that writes wa
 ```
 **Note** **a card file** (`edition/entities/disambig/`) is refused where one of its forms stands on an entry's own table or on a second card, a member is no entry, it has fewer than two members or no forms, or its `title:` is none of the forms (`docs/edition.md`, "A contested form links to its disambiguation").
 **Note** collisions are looked for up the case ladder, as `match` climbs it, and each is reported once, where its claimants first meet; `rows` names the spellings that met.
+**Note** a name at `auto: unprinted` that a page of any book prints is an error, by the count `entity occurrences` makes. It names the page.
 **Note** whether a child's shape lies inside its parent's is `geo verify`'s, and never fails.
 
 ### entity list
@@ -2244,7 +2255,7 @@ earns an entry is `.claude/agents/entry-agent.md`'s. Every action that writes wa
 **Note** a card's id approves its account (`disambig:tannit`).
 
 ### entity occurrences [ID...]
-**Does** where an entity appears in `tei/`: the links there are, and the names nobody has linked, each with the words either side.
+**Does** where an entity appears in `tei/`: the links there are, and the names nobody has linked, each with the words either side; and its spellings that no page of this book has, but inside a longer name, and that do not say so (`auto: unprinted`). A name several entries share is not listed.
 **Reads** `edition/entities/`, `tei/`. **Writes** — **Exit** 0.
 ```
 --all

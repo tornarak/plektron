@@ -36,9 +36,4 @@
 
 ## gloss
 
-The foxes. The book names two species and colours them in English —
-[[taxon:vulpes-lagopus]] the *white fox*, much the commoner and the staple of the fur
-trade, and [[taxon:vulpes-vulpes]] the *red fox* — and chukchi-1-179 is where it sets
-them side by side. But most of the book says only *fox*: the fox of chukchi-1-253's
-famine meat, of chukchi-2-137's carcass ceremonial, of the tales at chukchi-1-350. Those
-mentions name no species.
+Where the book says only “fox” it may be the white fox, [[taxon:vulpes-lagopus]], or the red, [[taxon:vulpes-vulpes]].

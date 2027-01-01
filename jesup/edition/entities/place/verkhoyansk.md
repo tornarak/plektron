@@ -5,6 +5,7 @@
 - within: river:yana
 - geo: 67.5539 133.3898
 - link: geonames:2013465
+- link: wikidata:Q133057
 - link: wikipedia:Verkhoyansk
 
 ## aliases

@@ -21,5 +21,4 @@
 
 ## gloss
 
-The water between [[land:chukchi-peninsula]] and the Alaskan shore, and the
-route the book's traders and boat crews take east.
+(unwritten)

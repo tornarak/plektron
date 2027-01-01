@@ -27,18 +27,4 @@
 
 ## gloss
 
-The far shore, and where the Asiatic Eskimo are argued to have come from.
-
-**chukchi-1-041 gives the Chukchee name for it: {Ki_'i_mi_n}.** Its inhabitants are {Ki_'i_mi_li_t},
-and also {Yi_ki_rg.a'uli_t}, and also {Ro'c^hi_li_t} — “opposite-shore people”. Footnote 2
-derives the word from the Asiatic Eskimo {Ki='xmi}, an inhabitant of
-[[place:cape-prince-of-wales]], which those Eskimo call {Ki'hi}: {Ki='xmi} is “the
-inhabitant of {Ki'hi}”. So the Chukchee name for a continent is built out of the
-name of the one cape of it they can see.
-
-The page says *American Continent*, not Alaska, but every {Ki_'i_mi_n} in the book is
-across the strait.
-
-The Alaska Bogoras writes about is the coast, not the interior: the strait shore from
-Cape Nome to Cape Prince of Wales, with King Island, St. Michael and Port Clarence, and
-Point Barrow far to the north.
+Bogoras writes only of its coast, from Cape Nome to Point Barrow. The Chukchee name, {Ki_'i_mi_n}, comes from the Eskimo name of [[place:cape-prince-of-wales]] (chukchi-1-041).

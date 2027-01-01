@@ -22,6 +22,4 @@
 
 ## gloss
 
-The old Chukchee who “had lived with me for two years in the Kolyma country,
-and had patiently helped me the whole time even in the most tedious
-ethnographical work” (chukchi-1-068), and one of the tellers of the Materials.
+An old Chukchee who worked with Bogoras for two years in the Kolyma country (chukchi-1-068), and one of the tellers of the Materials.

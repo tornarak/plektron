@@ -20,15 +20,4 @@
 
 ## gloss
 
-The reindeer-moss of chukchi-1-102, which is the single most important plant in the
-book — the whole winter fodder of the herds, and Bogoras lists seven Chukchee
-kinds of it with two Latin names attached ([[taxon:cetraria]],
-[[taxon:stereocaulon-paschale]]).
-
-A lichen is a fungus in symbiosis with an alga, so the modern placement is under
-[[taxon:fungi]]; Bogoras's own century treated *Lichenes* as a group in its own
-right, and calls these mosses.
-
-Only two of the seven have a Latin name at all. The others — {Qai-watta'pqai},
-{Koihu'-watta'p}, {Mi_'rg.i_c^hi_n}, {Aio'pi_c^u-watta'p} and the colour varieties — are
-Chukchee folk kinds with none in the print.
+Bogoras's reindeer-moss, the winter food of the herds (chukchi-1-102). A lichen is a fungus in symbiosis with an alga, so the modern placement is under [[taxon:fungi]]; Bogoras's own century treated Lichenes as a group in its own right, and he calls these mosses. He lists seven Chukchee kinds, only two of them with Latin names.

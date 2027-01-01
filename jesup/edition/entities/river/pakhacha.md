@@ -4,6 +4,7 @@
 - review: ed
 - within: land:kamchatka
 - geo: watershed:pakhacha-or-poqach
+- link: wikidata:Q4347327
 
 ## aliases
 

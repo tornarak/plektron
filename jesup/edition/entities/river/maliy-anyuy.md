@@ -4,6 +4,8 @@
 - review: ed
 - within: river:kolyma
 - geo: watershed:maliy-anyuy-or-dry-anuy
+- link: wikidata:Q1115719
+- link: wikipedia:Maly_Anyuy
 
 ## aliases
 

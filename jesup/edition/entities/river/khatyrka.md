@@ -24,8 +24,4 @@
 
 ## gloss
 
-The river chukchi-1-359’s footnote 1 calls the proper Хатырка, east of
-[[place:khatyrka]]. {Hati_'ykan} and {Hati_'rkan} are its Kerek names.
-
-The Russians call the village, [[place:khatyrka]], by the same name, as the footnote
-says.
+East of the village of [[place:khatyrka]], which has the same name in Russian.

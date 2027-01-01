@@ -175,8 +175,14 @@ Leave out what is a spelling of something else that only mentions it.
   Good ones say which of two this is, what the book's word covers that the modern one does
   not, or why a name was read as this thing. Cite a page with its book's name:
   `chukchi-1-044`. Another entry is `[[place:uelen]]`, and must be there. **Leave it blank
-  where there is nothing of that sort to say.** Never write how the entry came about, nor
-  about this work.
+  where there is nothing of that sort to say**: most entries have none, and that is no gap.
+  Never write how the entry came about, nor about this work. Nor these:
+  - **a name by itself**, in any language: *The snowy owl.* One the book prints is a spelling;
+    one it does not, you name in your report;
+  - what the card shows already: the pages, the other spellings, what it is inside, the
+    villages or kinds under it;
+  - what holds for one book only: *the people this book is about*. Every volume shares the
+    entry, so say *Bogoras*, or the book's name.
 - **What you know from elsewhere** may tell you that two names are one place, or which
   species a word means today. It may never be what the description claims the book says. Where
   only your memory says it and you are not certain, that is a doubt.

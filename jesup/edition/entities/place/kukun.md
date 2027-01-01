@@ -18,8 +18,4 @@
 
 ## gloss
 
-chukchi-1-052: 1 house, "all the other inhabitants have become
-reindeer-breeders", against the Register's 3. Bogoras notes at chukchi-1-048 that
-Krause "evidently confounds the small village {Ku'kun} with the larger
-{Lu'e_1ren}", reversing the two house-counts — so a source naming this place with
-20 houses is naming the other one. On the Pacific coast (chukchi-1-054).
+Krause confuses it with the larger {Lu'e_1ren}, so a village of this name with 20 houses is the other (chukchi-1-048).

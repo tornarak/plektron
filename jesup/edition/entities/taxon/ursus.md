@@ -36,15 +36,4 @@
 
 ## gloss
 
-The book names two bears: [[taxon:ursus-arctos]], the bear of the forest border, which
-it calls *brown* on two pages and *black* on four, and [[taxon:ursus-maritimus]], the
-polar bear of the sea-ice. But much of the book says only *bear*: the bear of
-chukchi-1-350's tale who lets the fox heal his wounds with red-hot stones, the one the
-Kamchadal track in late spring (chukchi-1-150), the {re'kken~} that appears bear-sized
-in the open (chukchi-2-023). Those mentions name no species.
-
-A good many of them are the polar bear all the same, carried through a paragraph that
-named it once and then dropped the adjective (chukchi-1-183, chukchi-1-184,
-chukchi-2-135). The carcass ceremonial is the hardest of these: chukchi-2-135 and
-chukchi-2-136 run the whale and the bear together and colour neither, though the
-head-feast they describe is the polar bear's.
+Where the book says only “bear” it is often the polar bear, carried on from an earlier mention (chukchi-1-183, chukchi-1-184, chukchi-2-135).

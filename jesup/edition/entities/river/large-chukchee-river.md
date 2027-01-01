@@ -5,6 +5,8 @@
 - within: land:northeast-siberia
 - geo: watershed:bolshaya-chukochka-or-large-chukchee
 - link: geonames:2126618
+- link: wikidata:Q1548523
+- link: wikipedia:Bolshaya_Chukochya
 
 ## aliases
 
@@ -22,5 +24,4 @@
 
 ## gloss
 
-chukchi-1-359 lists it under "The Lower Kolyma", which is the country and not the river:
-it flows into the East Siberian Sea on its own.
+It flows into the East Siberian Sea on its own, and not into the Kolyma.

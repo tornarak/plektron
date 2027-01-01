@@ -5,11 +5,13 @@
 - within: land:chukchi-peninsula
 - geo: 64.4167 -173.4
 - link: wikidata:Q4100560
+- link: wikipedia:Providence_Bay
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Бухта Провидения | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -20,6 +22,4 @@
 
 ## gloss
 
-Бухта Провидения. The village [[place:ien]] stands on it (chukchi-1-051, chukchi-1-088).
-Bogoras notes at chukchi-1-051 that Gondatti "has confounded Providence Bay with
-[[water:tkachen-bay]]".
+Gondatti confuses it with [[water:tkachen-bay]] (chukchi-1-051).

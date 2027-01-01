@@ -4,6 +4,8 @@
 - review: ed
 - within: land:russian-far-east
 - geo: watershed:amur
+- link: wikidata:Q6862
+- link: wikipedia:Amur
 
 ## aliases
 

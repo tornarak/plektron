@@ -19,5 +19,4 @@
 
 ## gloss
 
-chukchi-1-051 puts it "on the island called {Ipe'kut} in Chukchee", which is
-[[land:ipekut]].
+(unwritten)

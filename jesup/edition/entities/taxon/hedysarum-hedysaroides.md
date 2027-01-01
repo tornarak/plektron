@@ -8,8 +8,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| alpine sweetvetch | en | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -25,4 +26,4 @@
 
 ## gloss
 
-Alpine sweetvetch, a plant of the pea family.
+(unwritten)

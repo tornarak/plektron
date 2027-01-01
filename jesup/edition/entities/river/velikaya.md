@@ -4,6 +4,8 @@
 - review: ed
 - within: land:chukotka
 - geo: watershed:velikaya-or-big-river
+- link: wikidata:Q1920731
+- link: wikipedia:Velikaya_(Chukotka)
 
 ## aliases
 
@@ -20,10 +22,4 @@
 
 ## gloss
 
-A river running into the estuary of the [[river:anadyr]] from the south, near the
-Koryak border; it is also called Bolshaya, "Big", in Russian. Bogoras counts it an
-affluent of the Anadyr, calls it {Utte'g.ni_c^en}, and says the Russians call it Big
-River (chukchi-1-046). His map (chukchi-1-361) has it rising by the [[land:palpal]]
-Mountains and running north into the mouth of the Anadyr, apart from the
-[[river:mayn]]. He never uses the name Velikaya, which is Russian for "great": the
-identification is the edition's.
+A river running into the estuary of the [[river:anadyr]] from the south, Bogoras's Big River. He never uses the name Velikaya, which is Russian for “great”: the identification is the edition's.

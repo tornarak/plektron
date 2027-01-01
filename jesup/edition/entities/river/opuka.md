@@ -4,6 +4,7 @@
 - review: ed
 - within: land:chukotka
 - geo: watershed:opuka
+- link: wikidata:Q4335536
 
 ## aliases
 

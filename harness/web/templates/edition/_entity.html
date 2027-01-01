@@ -53,13 +53,13 @@
     {# Three states: `first` links the first occurrence on a page and leaves the rest bare,
        and is spelt out so a reader can see why one "Chukchee" is a link and the next is
        not. A working column: `edition serve` only. #}
-    {% if not static %}<td>{{ {'all': 'auto', 'first': 'once a page'}.get(t.scope, 'suggest') }}</td>{% endif %}
+    {% if not static %}<td>{{ {'all': 'auto', 'first': 'once a page', 'unprinted': ''}.get(t.scope, 'suggest') }}</td>{% endif %}
     {# A form lent by a card is the card's to explain, so the row points there. The notes
        carry `[[…]]` links too. #}
     <td>{% if t.word %}<a class='ent' data-ref='disambig:{{ t.word }}'
         href='{{ base }}/{{ addr.entity("disambig:" ~ t.word) }}'>the word's card</a>
         {%- elif t.of %}a spelling of {{ t.of }}
-        {%- else %}{{ t.note_html | safe }}{% endif %}</td></tr>
+        {%- else %}{% if t.scope == 'unprinted' %}not in the book{% if t.note_html %}; {% endif %}{% endif %}{{ t.note_html | safe }}{% endif %}</td></tr>
 {% endfor %}
 </table>
 {% endif %}

@@ -4,6 +4,8 @@
 - review: ed
 - within: land:chukotka
 - geo: watershed:tumanskaya-or-telqap
+- link: wikidata:Q2219410
+- link: wikipedia:Tumanskaya
 
 ## aliases
 

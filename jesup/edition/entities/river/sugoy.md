@@ -21,7 +21,7 @@
 | Сухая | ru | yes | |
 | {Buks*unda} | eve | yes | |
 | Buyunda | | yes | |
-| Сугой | ru | no | the modern Russian name; not printed in the book |
+| Сугой | ru | unprinted | |
 
 ## gloss
 

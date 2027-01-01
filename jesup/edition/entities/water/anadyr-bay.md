@@ -4,11 +4,14 @@
 - review: ed
 - within: land:chukotka
 - geo: marine:anadyr-bay
+- link: wikidata:Q483824
+- link: wikipedia:Gulf_of_Anadyr
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Анадырский залив | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -19,6 +22,4 @@
 
 ## gloss
 
-Анадырский залив, the gulf the [[river:anadyr]] drains into. One of the four
-things the book calls Anadyr — the river, the region, the town
-([[place:anadyr]]) and this.
+(unwritten)

@@ -4,6 +4,8 @@
 - review: ed
 - within: river:kolyma
 - geo: watershed:omolon
+- link: wikidata:Q1142842
+- link: wikipedia:Omolon
 
 ## aliases
 

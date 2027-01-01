@@ -322,9 +322,11 @@ def _only_label(el):
 def _as_heads(items: list, at: int) -> tuple[list, bool]:
     """`(the printed heading's lines from items[at], whether the next block opens with a
     run-in head)`. A line is a text's number (`4.`), or a label with nothing beside it
-    but a note's marker."""
+    but a note's marker. A heading somebody ruled under one the zones gave is the next
+    smaller, and no part of it."""
     from .tei_html import _front_labels, _number_line
     lines = []
+    zoned = False
     for el in items[at:]:
         if _name(el) in ("gap", "figure", "pb"):
             continue
@@ -337,6 +339,9 @@ def _as_heads(items: list, at: int) -> tuple[list, bool]:
             and all(_name(k) == "ref" and k.get("type") == "note"
                     and not (k.tail or "").strip() for k in kids[1:]))
         if _number_line(el) or (alone and kids[0].get("type") != "notes"):
+            if alone and zoned and kids[0].get("type") == "heading":
+                return lines, False
+            zoned = zoned or (alone and not kids[0].get("type"))
             lines.append(el)
             continue
         return lines, _front_labels(el) > 0
@@ -900,13 +905,18 @@ def _record(rec: dict, store: dict, held: set[str], own: str, cite: page_names.C
     el = _make(tag, id=targets.entity_id(rec["id"]), resp=rank)
     if tag in ("org", "place"):
         el.set("type", rec["class"])
-    forms = {(a["form"], a["lang"]) for a in rec["aliases"] if a["text"] == own}
+    other = {(a["form"], a["lang"]) for a in rec["aliases"]
+             if a["text"] in ("", own) and a["scope"] == entities.UNPRINTED}
+    forms = {(a["form"], a["lang"]) for a in rec["aliases"] if a["text"] == own} - other
     # The name the entry goes by is often a form the book prints, said once.
     same = [lang for form, lang in forms if form == rec["canonical"]]
     el.append(_make(naming, rec["canonical"], lang=same[0] if len(same) == 1 else ""))
     for form, lang in sorted(forms):
         if form != rec["canonical"]:
             el.append(_make(naming, form, type="form", lang=lang))
+    for form, lang in sorted(other):
+        if form != rec["canonical"]:
+            el.append(_make(naming, form, type=entities.UNPRINTED, lang=lang))
     el.extend(_work(rec, works))
     for g in rec["geo"]:
         if g["kind"] == "point" and tag == "place":

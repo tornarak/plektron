@@ -5,6 +5,8 @@
 - within: river:maliy-anyuy
 - geo: 68.1104 164.175
 - link: geonames:2122356
+- link: wikidata:Q4338977
+- link: wikipedia:Ostrovnoye,_Chukotka_Autonomous_Okrug
 
 ## aliases
 
@@ -34,10 +36,4 @@
 
 ## gloss
 
-The Anui fair. Held at irregular intervals "sometimes on the Dry Anui, near
-[[place:mount-obrom]], and at a place called Ostrovnoye … sometimes on the
-Large Anui, near the mouth of its affluent, the [[river:angarka]]. Finally
-Ostrovnoye prevailed, because the Chukchee were more numerous on the Dry Anui"
-(chukchi-1-078). The book glosses the name "Insular".
-
-It stands on the Dry Anui, [[river:maliy-anyuy]].
+Where the Anui fair settled, after being held at several places on the two Anui rivers (chukchi-1-078).

@@ -4,6 +4,8 @@
 - review: ed
 - within: river:kolyma
 - geo: watershed:bolshoy-anyuy-or-large-anuy
+- link: wikidata:Q1465920
+- link: wikipedia:Bolshoy_Anyuy
 
 ## aliases
 

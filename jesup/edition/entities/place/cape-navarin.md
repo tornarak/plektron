@@ -9,8 +9,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Мыс Наварин | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -21,5 +22,4 @@
 
 ## gloss
 
-Мыс Наварин. Named with [[place:cape-barykoff]], at chukchi-1-032 and chukchi-1-093, as
-the far end of the Chukchee trading expeditions southward.
+(unwritten)

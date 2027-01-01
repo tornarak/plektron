@@ -4,6 +4,8 @@
 - review: ed
 - within: land:chukchi-peninsula
 - geo: 64.9105 -172.4979
+- link: wikidata:Q4538236
+- link: wikipedia:Yanrakynnot
 
 ## aliases
 

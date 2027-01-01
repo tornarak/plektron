@@ -46,7 +46,4 @@
 
 ## gloss
 
-The people this book is about, in the book’s own spelling. Bogoras divides them
-throughout into the [[people:reindeer-chukchi]] of the interior and the
-[[people:maritime-chukchi]] of the coast, and treats the division as the organising fact
-of their material life (chukchi-1-021).
+(unwritten)

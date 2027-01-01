@@ -19,4 +19,4 @@
 
 ## gloss
 
-Bogoras gives the Yupik as {A'vak}, "near Cape Chukotsky".
+(unwritten)

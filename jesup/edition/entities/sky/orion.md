@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q8860
+- link: wikipedia:Orion_(constellation)
 
 ## aliases
 

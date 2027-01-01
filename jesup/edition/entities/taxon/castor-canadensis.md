@@ -27,6 +27,4 @@
 
 ## gloss
 
-The American beaver, known in both books almost only by its skins, traded from
-America: Bogoras says the animal is not found in northeastern Asia
-(chukchi-materials-1-176, chukchi-1-078).
+The American beaver, known here by its skins, traded from America (chukchi-1-078).

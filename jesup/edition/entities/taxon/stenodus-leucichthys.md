@@ -20,6 +20,4 @@
 
 ## gloss
 
-The nelma or inconnu, *Stenodus leucichthys* — the large predatory whitefish of
-the Siberian rivers. chukchi-1-190 sets it inside a run of *Coregonus* and it has since
-been given a genus of its own.
+The nelma or inconnu, the large predatory whitefish of the Siberian rivers. The book sets it in a run of *Coregonus* (chukchi-1-190), and it has since been given a genus of its own.

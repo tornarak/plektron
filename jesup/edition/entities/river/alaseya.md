@@ -4,6 +4,8 @@
 - review: ed
 - within: land:northeast-siberia
 - geo: watershed:alazeya
+- link: wikidata:Q82228
+- link: wikipedia:Alazeya
 
 ## aliases
 

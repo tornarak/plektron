@@ -39,16 +39,4 @@
 
 ## gloss
 
-The book's "Asiatic Eskimo", the Yupik of the Asian shore, as against the
-[[people:yupik]] of Alaska. Bogoras divides them on chukchi-1-051 and chukchi-1-052 into
-three: the {Ai'wan} of the Pacific coast, the [[people:naukans]] of East Cape, and the
-[[people:sireniks]] of {Wute'en}.
-
-The villages of the {Ai'wan} run from {Wute'en} to {Nepe'kuten}, "the last {Ai'wan}
-village" (chukchi-1-051). One between them is mixed: {C^e'c^in}, [[place:tkachen]], is
-"Chukchee and {Ai'wan}, half and half". An Eskimo name does not make an Eskimo village:
-[[place:enmilin]] has one, and so have most of the villages north of {Kihi'ni} on
-chukchi-1-052, in a stretch Bogoras gives to the Chukchee.
-
-[[place:gambell]], across the water on [[land:st-lawrence-island]], is named at
-chukchi-1-164.
+The book's “Asiatic Eskimo”, the [[people:yupik]] of the Asian shore. Bogoras divides them into the {Ai'wan} of the Pacific coast, the [[people:naukans]] of East Cape and the [[people:sireniks]] (chukchi-1-051, chukchi-1-052).

@@ -9,8 +9,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Остров Карагинский | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -21,6 +22,4 @@
 
 ## gloss
 
-Остров Карагинский. "The Koryak village in [[water:karaginsky-gulf]] … lies on the
-mainland shore, opposite the large island Karagha" (chukchi-1-048) — the village, the
-bay and the island share the name. Named again at chukchi-1-160.
+The village, the bay and the island share the name.

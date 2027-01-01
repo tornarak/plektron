@@ -2,6 +2,7 @@
 
 - by: unrecorded
 - review: ed
+
 ## aliases
 
 | form | lang | auto | note |
@@ -17,8 +18,4 @@
 
 ## gloss
 
-The settled, Russian-speaking population of the Kolyma and the Anadyr, which the
-book treats as a group of its own beside the Russians and the native peoples. By
-chukchi-1-036 it is mixed: on the Kolyma chiefly [[people:yukaghir]] with Russian
-admixture and some [[people:yakut]] and [[people:chuvans]]; on the Anadyr Yukaghir
-and Chuvantzy with some [[people:koryak]] and Russian.
+The settled, Russian-speaking people of the Kolyma and the Anadyr: chiefly [[people:yukaghir]], with [[people:chuvans]], [[people:koryak]], [[people:yakut]] and Russians among them (chukchi-1-036).

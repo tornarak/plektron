@@ -18,5 +18,4 @@
 
 ## gloss
 
-chukchi-1-053: 11 houses, the name signifying "curve" "with a slight modification of the
-last vowel". {Ne'te-ke'n~ic^vun}, on the same page, is another place.
+Not {Ne'te-ke'n~ic^vun}, on the same page (chukchi-1-053).

@@ -39,13 +39,4 @@
 
 ## gloss
 
-The birds. Two of the book's English names stand for no single group of them.
-
-*Birds of prey* (chukchi-1-252, tabooed by the Reindeer Chukchee) takes in hawks, eagles
-and falcons, which are not each other's closest relatives, and owls, which are further
-still: [[taxon:bubo-scandiacus]], the one raptor the chapter names in Latin, is the
-snowy owl the same sentence says *is* eaten.
-
-*Eagle* (chukchi-1-253, "as the eagle and the raven. To kill the former would bring a
-dense fog") may be the white-tailed eagle or the golden eagle. Both occur in the
-country, and the page does not say which.
+The birds. Birds of prey (chukchi-1-252) takes in hawks, eagles and falcons, which are not each other's closest relatives, and owls, which are further still. Eagle (chukchi-1-253) may be the white-tailed eagle or the golden eagle: both occur in the country, and the page does not say which.

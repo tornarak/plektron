@@ -35,6 +35,14 @@ def entry(root: Path, ident: str, *, review: str = "ed",
 
 # ------------------------------------------------------------- the identity
 
+def test_a_name_no_book_prints_is_on_its_entry_and_claims_nothing(tmp_path):
+    entry(tmp_path, "river:lena", aliases=[("Lena", True), ("Лена", "unprinted", "ru")])
+    store = E.load(tmp_path)
+    assert [(t["form"], t["auto"], t["scope"]) for t in store["river:lena"]["aliases"]] == [
+        ("Lena", True, "all"), ("Лена", False, E.UNPRINTED)]
+    assert set(E.alias_index(store)) == {"Lena"}
+
+
 def test_an_identity_is_class_and_slug():
     """The man and the book he wrote share the slug `jochelson`."""
     assert E.split_id("person:jochelson") == ("person", "jochelson")
@@ -496,12 +504,12 @@ def test_once_licenses_a_link_exactly_as_yes_does():
     assert E.auto_forms(i) == {"Chukchee": "people:chukchi"}
 
 
-def test_the_auto_column_offers_all_three_when_it_refuses_one(tmp_path):
+def test_the_auto_column_offers_all_four_when_it_refuses_one(tmp_path):
     p = entry(tmp_path, "place:markova")
     p.write_text(p.read_text(encoding="utf-8").replace(
         "|---|---|---|---|\n", "|---|---|---|---|\n| Markova | | maybe | |\n"),
         encoding="utf-8")
-    with pytest.raises(E.Malformed, match="`yes`, `once` or `no`"):
+    with pytest.raises(E.Malformed, match="`yes`, `once`, `no` or `unprinted`"):
         E.load(tmp_path)
 
 

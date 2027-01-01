@@ -45,6 +45,7 @@ def _title(url: str) -> str:
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from harness.entities import ENTDIR, load, parse  # noqa: E402
+from harness.entity_file import EntryFile  # noqa: E402
 from harness.names import stored  # noqa: E402
 from tools.gazetteer import SESSION, SPARQL, entities  # noqa: E402
 from tools.gazetteer import search as gz_search  # noqa: E402
@@ -431,6 +432,13 @@ def _pairs(a) -> list[tuple[str, str]]:
     return out
 
 
+def _with_links(text: str, links: list[str]) -> str:
+    """An entry's file with these for its `link:` lines."""
+    e = EntryFile.read(text)
+    e.set("link", *sorted(links))
+    return e.text()
+
+
 def run_set(a) -> int:
     """`link: wikidata:Q…` written, and `link: wikipedia:…` derived from it.
 
@@ -438,8 +446,6 @@ def run_set(a) -> int:
     separately would be a second identification able to disagree with the first. An entry
     that already names another QID is left alone without `--replace`.
     """
-    from harness.cli._entity import _set_lines
-
     root = Path(a.root)
     store = load(root)
     pairs = _pairs(a)
@@ -479,8 +485,7 @@ def run_set(a) -> int:
         if a.commit:
             p = root / rec["path"] if not Path(rec["path"]).is_absolute() \
                 else Path(rec["path"])
-            text = _set_lines(p.read_text(encoding="utf-8"), "link",
-                              sorted(links))
+            text = _with_links(p.read_text(encoding="utf-8"), links)
             text = stored(text, root, ENTDIR)
             parse(text, where=str(p), root=root)
             p.write_text(text, encoding="utf-8")
@@ -532,8 +537,6 @@ def run_fill(a) -> int:
     gate. It never touches an entry with a `wikidata:` of its own; where the two
     disagree, that is a finding for a human.
     """
-    from harness.cli._entity import _set_lines
-
     root = Path(a.root)
     store = load(root)
     todo = [(i, r) for i, r in sorted(store.items())
@@ -557,8 +560,8 @@ def run_fill(a) -> int:
         if a.commit:
             p = root / rec["path"] if not Path(rec["path"]).is_absolute() \
                 else Path(rec["path"])
-            text = _set_lines(p.read_text(encoding="utf-8"), "link",
-                              sorted(rec["links"] + [f"wikidata:{qid}"]))
+            text = _with_links(p.read_text(encoding="utf-8"),
+                               [*rec["links"], f"wikidata:{qid}"])
             text = stored(text, root, ENTDIR)
             parse(text, where=str(p), root=root)
             p.write_text(text, encoding="utf-8")

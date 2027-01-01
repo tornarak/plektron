@@ -215,9 +215,12 @@ in `reading context`, and `ruling open --kind which_entry`. A `rulings/entity_li
 answers it, naming the entry or `none`, and links at the row's rank. What fails the first
 links to a card, below.
 
-**`auto` has three values.** `yes` links every occurrence, `no` none, asking on each, and
+**`auto` has four values.** `yes` links every occurrence, `no` none, asking on each, and
 `once` the first on a page, the rest left bare: for a name that is never in doubt and stands on
 every page. Two entities both claiming a form at `yes` or `once` is `entity check`'s error.
+`unprinted` is a name no book here prints, such as an island's Russian one: the card and the
+EPUB say so beside it, no page is searched for it, and `entity check` fails once a book prints it.
+A name and nothing more belongs here and not in the description.
 
 **No rule links a name in a heading**, and a heading does not spend a `once` name's link: the
 first mention in the text has it. A ruling on the line (`entity_link`) still links there.

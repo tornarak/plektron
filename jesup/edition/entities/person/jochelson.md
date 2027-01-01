@@ -30,6 +30,4 @@
 
 ## gloss
 
-Waldemar Jochelson (1855–1937), ethnographer of the Yukaghir and Koryak and
-[[person:bogoras]]’s colleague on the [[event:jesup-expedition]]. The book also
-cites his publications by surname alone; see [[source:jochelson-yukaghir]].
+Waldemar Jochelson (1855–1937), ethnographer of the Yukaghir and the Koryak, and Bogoras's colleague on the [[event:jesup-expedition]].

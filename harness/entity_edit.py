@@ -164,6 +164,41 @@ def save(ident: str, said: dict, root: Path) -> dict:
             return {"error": str(err)}
 
 
+def describe(paths: list[Path], root: Path, write: bool) -> tuple[list[dict], list[str]]:
+    """Many entries' descriptions out of tables of `entry | description`, all or none: each
+    that changes as `{id, was, now}`, and why they may not go in. An entry keeps its marks,
+    and no page is built, since none shows a description."""
+    rows, errors, files = [], [], {}
+    with lock(root):
+        for cols, body in (t for p in paths for t in db._tables(p.read_text(encoding="utf-8"))):
+            if cols != ("entry", "description"):
+                errors.append(f"a table of {' | '.join(cols)}: it is entry | description")
+                continue
+            for r in body:
+                ident = r[0]
+                if ident.startswith(f"{E.DISAMBIG}:"):
+                    errors.append(f"{ident} is a card: its account is written in its file")
+                    continue
+                p = E.path_for(ident, root)
+                if len(r) != 2 or not p.exists():
+                    errors.append(f"{ident}: {len(r)} cells, not 2" if p.exists()
+                                  else f"no entry {ident}")
+                    continue
+                if p in files:
+                    errors.append(f"{ident} is there twice")
+                    continue
+                e = EntryFile.read(p.read_text(encoding="utf-8"))
+                was, e.gloss = e.gloss, stored(r[1], root, E.ENTDIR) or E.UNWRITTEN
+                files[p] = e.text()
+                if was != e.gloss:
+                    rows.append({"id": ident, "was": was, "now": e.gloss})
+        if not errors and files:
+            errors = [_named(x, root) for x in E.check(root, would=files)["errors"]]
+        if write and not errors:
+            lay({p: files[p] for p in (E.path_for(r["id"], root) for r in rows)})
+    return rows, errors
+
+
 def delete(ident: str, root: Path) -> dict:
     """An entry taken out, unless something points to it."""
     with lock(root):

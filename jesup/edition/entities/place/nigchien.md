@@ -19,6 +19,4 @@
 
 ## gloss
 
-Modern maps call the spit "Nigchigen". chukchi-1-052: 2 houses,
-against the Register's 2 houses and 12 inhabitants; the Eskimo form is glossed
-there as "one with seals". Named again at chukchi-1-042.
+Modern maps call the spit “Nigchigen”.

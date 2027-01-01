@@ -8,15 +8,17 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| rosebay willowherb | en | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Epilobium angustifolium | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Epilobium angustifolium | la | yes | | | |
+| fire-weed | en | yes | | model:claude-opus-5-6 | mz |
 
 ## gloss
 
-Fireweed, or rosebay willowherb.
+(unwritten)

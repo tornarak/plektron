@@ -20,5 +20,4 @@
 
 ## gloss
 
-Named at chukchi-1-051, where [[place:nepekuten]] is put "on the island called {Ipe'kut}
-in Chukchee (Eskimo, {Ci'r.luk})". The outline on the map is the editor's own tracing.
+The outline on the map is the editor's own tracing.

@@ -16,9 +16,8 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Golyghina | | yes | |
-| Голыгино | ru | no | the modern spelling; not printed in the book |
+| Голыгино | ru | unprinted | |
 
 ## gloss
 
-Голыгино, southwestern [[land:kamchatka]]; named once, with
-[[place:yavina]], for its dogs (chukchi-1-134).
+(unwritten)

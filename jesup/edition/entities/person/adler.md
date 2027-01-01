@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q23071392
+
 ## aliases
 
 | form | lang | auto | note |

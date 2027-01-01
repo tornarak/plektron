@@ -23,10 +23,4 @@
 
 ## gloss
 
-A village of the tale *The Chukchee* calls "Baby", «Малютка», Materials no. 83, where the hero takes one of his
-three wives; the Materials' note sets it beside Enurmin as likewise a coastal
-Chukchee settlement. The book does not locate it.
-
-The village register (chukchi-1-052) has no village of this name. It may be the register's
-[[place:cheitun]], modern Chegitun, on the same stretch of coast as Enurmin, though neither
-book says so.
+A village of a tale, Materials no. 83, where the hero takes one of his three wives. It may be [[place:cheitun]], modern Chegitun, though neither book says so.

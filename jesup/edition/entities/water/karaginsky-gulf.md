@@ -4,6 +4,8 @@
 - review: ed
 - within: land:kamchatka
 - geo: marine:karagha-bay
+- link: wikidata:Q2391874
+- link: wikipedia:Karaginsky_Gulf
 
 ## aliases
 

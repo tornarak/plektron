@@ -8,8 +8,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Явино | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -19,5 +20,4 @@
 
 ## gloss
 
-Явино, one of the two southwestern Kamchadal villages whose dogs Bogoras says
-are especially valued (chukchi-1-134); the other is [[place:golyghina]].
+(unwritten)

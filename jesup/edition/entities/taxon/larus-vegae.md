@@ -3,6 +3,8 @@
 - by: model:claude-opus-5-6
 - review: model:claude-opus-5-6-coordinator
 - part-of: taxon:larinae
+- link: wikidata:Q589154
+- link: wikipedia:Vega_gull
 
 ## aliases
 

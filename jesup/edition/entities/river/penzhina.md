@@ -8,6 +8,7 @@
 - within: land:kamchatka
 - geo: watershed:penzhina-or-penshina
 - link: wikidata:Q612112
+- link: wikipedia:Penzhina
 
 ## aliases
 
@@ -23,6 +24,4 @@
 
 ## gloss
 
-The river that falls into [[water:penzhina-bay]] at the head of the Sea of Okhotsk;
-in the seventeenth-century reports of Part III, the Koryak frontier "somewhere
-along the upper course of the Penshina River" (chukchi-3-150).
+The river that falls into [[water:penzhina-bay]] at the head of the Sea of Okhotsk.

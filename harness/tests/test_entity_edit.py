@@ -65,6 +65,58 @@ def test_what_is_changed_is_the_editors(book):
     assert "Anadyrsk</name>" in page(book)
 
 
+def test_a_table_of_descriptions_goes_in_and_the_entries_keep_their_marks(book):
+    from harness.cli import main
+    f = book / "cuts.md"
+    f.write_text("| entry | description |\n|---|---|\n"
+                 "| place:markova | A town of [[land:chukotka]]. |\n| land:chukotka | |\n")
+    was = E.path_for("place:markova", book).read_text()
+    assert main(["entity", "describe", str(f), "--root", str(book)]) == 0
+    assert E.path_for("place:markova", book).read_text() == was
+    assert main(["entity", "describe", str(f), "--root", str(book), "--commit"]) == 0
+    got = E.load(book)
+    rec = got["place:markova"]
+    assert (rec["gloss"], rec["by"], rec["review"]) == ("A town of [[land:chukotka]].",
+                                                        "model:a", "mz")
+    assert E.UNWRITTEN in E.path_for("land:chukotka", book).read_text()
+
+
+@pytest.mark.parametrize("row, why", [
+    ("| place:nowhere | A town. |", "no entry place:nowhere"),
+    ("| disambig:markova | Two towns. |", "a card"),
+    ("| land:chukotka | See [[place:nowhere]]. |", "place:nowhere"),
+    ("| place:markova | A hamlet. |", "twice"),
+])
+def test_a_table_of_descriptions_goes_in_whole_or_not_at_all(book, row, why):
+    f = book / "cuts.md"
+    f.write_text("| entry | description |\n|---|---|\n| place:markova | A town. |\n" + row)
+    rows, errors = X.describe([f], book, write=True)
+    assert why in "; ".join(errors)
+    assert E.load(book)["place:markova"]["gloss"] == "A village."
+
+
+def test_a_name_said_to_be_in_no_book_is_held_to_it(book):
+    from harness.cli import main
+    # Markova is printed, and links to another entry, so it is not this one's.
+    fine = [("Лена", "unprinted"), ("Markova", "unprinted")]
+    entry(book, "river:lena", aliases=fine)
+    assert E.misnamed_unprinted(book) == []
+    entry(book, "river:lena", aliases=[*fine, ("Anadyrsk", "unprinted")])
+    error, = E.misnamed_unprinted(book)
+    assert "river:lena: Anadyrsk is `unprinted`" in error and f"{REF} prints it" in error
+    assert main(["entity", "check", "--root", str(book)]) == 1
+
+
+def test_a_spelling_on_no_page_is_listed_with_what_was_counted(book, capsys):
+    from harness.cli import main
+    entry(book, "place:markova", aliases=[("Markova", True), ("Markovo", "no"),
+                                          ("Марково", "unprinted")])
+    assert main(["entity", "occurrences", "place:markova", "--json", "--root", str(book)]) == 0
+    said = capsys.readouterr().out
+    assert said.count('"form": "Markovo"') == 1 and '"form": "Марково"' not in said
+    assert "spellings no page has" in said
+
+
 def test_a_spelling_taken_off_unlinks_its_pages(book):
     assert saved(book, spellings=[])["pages"] == [REF]
     assert "<name" not in page(book)

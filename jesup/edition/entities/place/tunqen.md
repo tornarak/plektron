@@ -19,5 +19,4 @@
 
 ## gloss
 
-chukchi-1-052: 4 houses, against the Register's 2 (17 inhabitants) and
-Nordquist's 5.
+(unwritten)

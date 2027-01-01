@@ -20,7 +20,4 @@
 
 ## gloss
 
-The book's Kamchatka reaches well north of the peninsula, which ends at the isthmus:
-chukchi-1-359's own section heading is "Northern Kamchatka and Adjacent Pacific Shore",
-and Bogoras puts {=Tiličiki}, Olyutorka and the Olyutorsky capes under it. The outline
-on the map is the peninsula alone.
+Bogoras's Kamchatka reaches well north of the peninsula, to {=Tiličiki}, Olyutorka and the Olyutorsky capes. The outline on the map is the peninsula alone.

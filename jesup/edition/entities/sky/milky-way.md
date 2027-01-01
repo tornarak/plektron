@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q321
+- link: wikipedia:Milky_Way
 
 ## aliases
 

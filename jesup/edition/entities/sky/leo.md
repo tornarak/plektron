@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q8853
+- link: wikipedia:Leo_(constellation)
 
 ## aliases
 

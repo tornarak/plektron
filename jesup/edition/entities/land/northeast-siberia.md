@@ -31,14 +31,4 @@
 
 ## gloss
 
-**The book's own unit of comparison.** Bogoras reaches for it whenever a
-Chukchee practice is not only Chukchee — "all the tribes of northeastern
-Siberia" drink tea after the meal (chukchi-1-255), share one cut of glove (chukchi-1-308), one
-diaper of moss (chukchi-1-324), one bow (chukchi-1-194), one dog-sledge (chukchi-1-136). It is also
-what he measures loss against: the decrease of the native tribes (chukchi-1-057), the
-smallpox (chukchi-1-062), the liquor trade (chukchi-1-263).
-
-He never draws it. The one edge he gives is administrative and eastward — Yakutsk
-province ran "as far as [[water:chaunskaya-bay]]" (chukchi-1-079). The map shows the
-country from the [[river:yana]] to [[place:cape-prince-of-wales]], and from
-[[land:wrangel-island]] to the southern tip of [[land:kamchatka]].
+Bogoras never draws its bounds. The map shows the country from the [[river:yana]] to [[place:cape-prince-of-wales]], and from [[land:wrangel-island]] to the southern tip of [[land:kamchatka]].

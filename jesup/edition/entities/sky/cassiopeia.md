@@ -2,6 +2,8 @@
 
 - by: unrecorded
 - review: ed
+- link: wikidata:Q10464
+- link: wikipedia:Cassiopeia_(constellation)
 
 ## aliases
 

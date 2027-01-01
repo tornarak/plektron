@@ -16,13 +16,17 @@ from ..entities import (
     DISAMBIG,
     ENTDIR,
     ENTITY_CLASSES,
+    UNPRINTED,
     Malformed,
+    alias_index,
     approved,
     cards,
     check,
     load,
+    misnamed_unprinted,
     occurrences,
     path_for,
+    seen,
     spell_geo,
     split_id,
     written_by,
@@ -125,12 +129,13 @@ def register(cli):
         help="the language the form is a name in, from `harness/langs.py`. "
              "Omitted means *unstated*, which most of the store says and which "
              "is a different claim from a wrong code")
-    opt(p, "--auto", type=click.Choice(["yes", "once", "no"]), default="no",
+    opt(p, "--auto", type=click.Choice(["yes", "once", "no", "unprinted"]), default="no",
         show_default=True,
         help="how widely a rule may link the form. `yes` every occurrence; "
              "`once` the first on each page and the rest bare, which is what a "
              "name the book sets thousands of times wants; `no` never, and a "
-             "reader is asked on every hit. **`auto` is the author's "
+             "reader is asked on every hit; `unprinted` is a name no book here "
+             "prints, never looked for. **`auto` is the author's "
              "declaration**, so the default is the one that claims least. "
              "`yes` and `once` license a link, at `#llm` until the editor has "
              "approved the row, and the pages it is on are built again")
@@ -156,6 +161,14 @@ def register(cli):
     by(p)
     opt(p, "--round", "round_", default="", metavar="ID",
         help="the round this batch belongs to, which `ruling queue` opened [none]")
+    opt(p, "--commit", is_flag=True, help="write it; report otherwise")
+
+    p = action(g, "describe", run_describe,
+               help="give many entries the descriptions a table has for them, all or none, and "
+               "print each old beside new. An entry keeps its marks, so the table is what the "
+               "editor has seen and agreed to. Report by default\n\nFILE: a table of `entry | "
+               "description`, a blank cell for none.")
+    arg(p, "tables", nargs=-1, required=True, metavar="FILE...")
     opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
     p = action(g, "open", run_open,
@@ -383,6 +396,9 @@ def run_check(a) -> int:
     except (Malformed, ValueError) as e:
         out(a, [{"error": str(e)}], "errors", heading=True)
         return verdict(a, 1, "the store does not parse")
+    with progress("looking for what no book prints") as tick:
+        r["errors"] += misnamed_unprinted(a.root, tick)
+    r["ok"] = not r["errors"]
     out(a, {k: v for k, v in r.items()
             if k not in ("collisions", "picture_rows", "doubtful", "errors", "ok")})
     if r["collisions"]:
@@ -546,6 +562,15 @@ def run_add(a) -> int:
     return 1 if rep["errors"] else 0
 
 
+def run_describe(a) -> int:
+    from ..entity_edit import describe
+    rows, errors = describe([Path(t) for t in a.tables], a.root, a.commit)
+    out(a, rows, "descriptions")
+    if errors:
+        out(a, [{"error": e} for e in errors], "errors", heading=True)
+    return 1 if errors else 0
+
+
 def run_open(a) -> int:
     from .. import lacks
     got = lacks.ask(a.root)
@@ -606,6 +631,14 @@ def run_occurrences(a) -> int:
     out(a, [{"id": i, "linked": len(got[i]["linked"]),
              "unlinked": len(got[i]["unlinked"]),
              "review": store[i]["review"]} for i in ids])
+    there, claims = seen(got, store), alias_index(store)
+    # A name two entries have links to their card, which is neither's.
+    if never := [{"id": i, "form": keyed(t["form"], a.root), "lang": t["lang"],
+                  "every_book": not t["text"], "note": t["note"]}
+                 for i in ids for t in store[i]["aliases"]
+                 if not (t["word"] or t["of"] or t["scope"] == UNPRINTED
+                         or t["form"] in there[i] or len(claims[t["form"]]) > 1)]:
+        out(a, never, "spellings no page has, but inside a longer name", heading=True)
     for kind in ("linked", "unlinked"):
         rows = [r for i in ids for r in got[i][kind]]
         if rows:

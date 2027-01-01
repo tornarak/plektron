@@ -8,8 +8,9 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Гора Обром | ru | unprinted | | ed | ed |
 
 ## aliases: chukchi
 
@@ -19,5 +20,4 @@
 
 ## gloss
 
-Гора Обром, on the Dry Anui ([[river:maliy-anyuy]]) — one of the places the Anui
-fair was held before it settled at [[place:ostrovnoye]] (chukchi-1-078).
+The Anui fair was sometimes held near it (chukchi-1-078).

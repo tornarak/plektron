@@ -4,6 +4,8 @@
 - review: ed
 - within: land:northeast-siberia
 - geo: watershed:yana
+- link: wikidata:Q78861
+- link: wikipedia:Yana_(river)
 
 ## aliases
 

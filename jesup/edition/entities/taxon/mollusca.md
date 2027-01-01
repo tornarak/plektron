@@ -36,9 +36,4 @@
 
 ## gloss
 
-The shellfish of both books, called *oysters*, *mussels* and *shells*. None is named to
-a species.
-
-*Oysters* on chukchi-1-249 is probably a loose word for some other shellfish: the
-native oyster of the Asian Pacific coast is not known north of Sakhalin, far south
-of the Chukchee shore.
+None is named to a species. Oysters on chukchi-1-249 is probably a loose word for some other shellfish: the native oyster of the Asian Pacific coast is not known north of Sakhalin.
