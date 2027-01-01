@@ -43,7 +43,7 @@
       "text": "are almost wholly unknown."
     },
     "13": {
-      "text": "MEDICINES.—Natural diseases were generally cured by the use of certain"
+      "text": "MEDICINES. — Natural diseases were generally cured by the use of certain"
     },
     "14": {
       "text": "medicines, a number of which are enumerated in the following list."
@@ -100,6 +100,16 @@
       },
       "doubt": {
         "Medicine.": "two readings differ here"
+      },
+      "second": {
+        "11": {
+          "read": "Medicine.—",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "Medicine.—",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "31": {
@@ -139,6 +149,12 @@
       "text": "For Blood-spitting. — Decoction of root of Arctostaphylos Uva-ursi Spreng.; decoction of",
       "doubt": {
         "Blood-spitting.": "two readings differ here"
+      },
+      "second": {
+        "13": {
+          "read": "Blood-spitting.—",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "43": {
@@ -148,15 +164,21 @@
       "text": "For Cold and Chill. — A strong decoction, drunk hot, of the dried leaves, stems, and flowers of"
     },
     "45": {
-      "text": "ʟaʼqo (wild celery).",
-      "native": "ʟaʼqo",
-      "resolved": "ʟ = U+029F | ʼ = U+02BC",
+      "text": "ʟaˊqo (wild celery).",
+      "native": "ʟaˊqo",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA",
       "meaning": {
-        "ʟaʼqo": "wild celery"
+        "ʟaˊqo": "wild celery"
       },
-      "doubt": {
-        "ʟaʼqo": "two readings differ here",
-        "(wild celery).": "a native word, read once"
+      "second": {
+        "12": {
+          "read": "ʟaˊqo",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "65": {
+          "read": "(wild celery).",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "46": {

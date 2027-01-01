@@ -14,8 +14,11 @@
     },
     "3": {
       "text": "cricket’s chirp. The cricket is supposed to say, “Mend the fire,” or “Put fuel",
-      "doubt": {
-        "“Put": "two readings differ here"
+      "second": {
+        "91": {
+          "read": "or “Put fuel",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "4": {
@@ -25,11 +28,14 @@
       "text": "DANCING. — Some of their dances are described on p. 352. Dances also"
     },
     "6": {
-      "text": "take place at potlatches and other festivals. One or more (generally women, per-",
+      "text": "take -place at potlatches and other festivals. One or more (generally women, per-",
       "note": "dark round speck between 'take' and 'place'; not a printed letter or hyphen",
       "class": "artifact",
-      "doubt": {
-        "place": "two readings differ here"
+      "second": {
+        "9": {
+          "read": "-place",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "7": {

@@ -49,6 +49,12 @@
       "text": "were made in red paint, and represented the sun, the stars, the coyote, wolf, grisly",
       "as_printed": {
         "grisly": "grisly"
+      },
+      "second": {
+        "96": {
+          "read": "grisly",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "15": {
@@ -62,8 +68,11 @@
       "native": "Nᴇqaˊumîn",
       "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | î = i+U+0302",
       "as_typed": "the place. Another painting of this description was above {Ne_qa'umi+n} Waterfall,",
-      "doubt": {
-        "Nᴇqaˊumîn": "two readings differ here"
+      "second": {
+        "80": {
+          "read": "Nᴇqaˊumîn",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "18": {
@@ -77,8 +86,15 @@
       "as_printed": {
         "Kwîltcaˊna": "K with vertical stem and two diagonals; the scan prints K, not Q"
       },
-      "doubt": {
-        "Kwîltcaˊna.": "two readings differ here"
+      "second": {
+        "22": {
+          "read": "Kwîltcaˊna.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "23": {
+          "read": "Kwîltcaˊna.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "20": {

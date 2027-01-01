@@ -14,8 +14,11 @@
   },
   "3": {
    "text": "O Fir-branches, with your power!”",
-   "doubt": {
-    "power!”": "two readings differ here"
+   "second": {
+    "89": {
+     "read": "power!”",
+     "by": "model:claude-sonnet-5-6"
+    }
    }
   },
   "4": {
@@ -87,11 +90,14 @@
    "text": "of water, she blew it four times through her tube over the tops of her fingers,"
   },
   "26": {
-   "text": "each time beseeching the Dawn to make her taller. If she considered herself, tall",
+   "text": "each time beseeching the Dawn to make her taller. If she considered herself tall",
    "note": "a comma-like mark, about half the height of the page's commas and set at x-height, is printed between ‘herself’ and ‘tall’, as keyed; the draft put its comma after ‘tall’",
    "class": "print",
-   "doubt": {
-    "herself,": "two readings differ here"
+   "second": {
+    "88": {
+     "read": "herself",
+     "by": "model:claude-sonnet-5-6"
+    }
    }
   },
   "27": {

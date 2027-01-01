@@ -11,9 +11,15 @@
     },
     "2": {
       "text": "Height of basket, 11 inches; 1 inch = 7 stitches, 4 coils. Cat. No. 16/5907.",
-      "doubt": {
-        "=": "two readings differ here",
-        "16/5907.": "two readings differ here"
+      "second": {
+        "48": {
+          "read": "= 7",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "16/5907.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "3": {
@@ -23,27 +29,57 @@
       "text": "an arrow, deer, man and dogs, flies, etc. Tribe, Lillooet. Height of basket, 13½",
       "doubt": {
         "13½": "two readings differ here"
+      },
+      "second": {
+        "98": {
+          "read": "13½",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "5": {
       "text": "inches; 1 inch = 6 stitches, 3½ coils. Cat. No. 16/6930.",
       "doubt": {
-        "=": "two readings differ here",
-        "3½": "two readings differ here",
-        "16/6930.": "two readings differ here"
+        "3½": "two readings differ here"
+      },
+      "second": {
+        "27": {
+          "read": "; 1 inch = 6",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "53": {
+          "read": "stitches, 3½ coils.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Cat. No. 16/6930.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "6": {
       "text": "FIG. 3. — Bag with design representing birds, men, etc. Tribe, Yakima. Height of bag, 8½ inches;",
       "doubt": {
         "8½": "two readings differ here"
+      },
+      "second": {
+        "90": {
+          "read": "8½",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "7": {
       "text": "1 inch = 8 stitches, 12 rows. Cat. No. 16/4964.",
-      "doubt": {
-        "=": "two readings differ here",
-        "16/4964.": "two readings differ here"
+      "second": {
+        "16": {
+          "read": "1 inch = 8",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "Cat. No. 16/4964.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "8": {
@@ -55,12 +91,29 @@
         "8½": "two readings differ here",
         "= 7½": "two readings differ here",
         "3½": "two readings differ here"
+      },
+      "second": {
+        "38": {
+          "read": "basket, 8½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "1 inch = 7½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "3½ coils.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "10": {
       "text": "No. 16/4613.",
-      "doubt": {
-        "16/4613.": "two readings differ here"
+      "second": {
+        "66": {
+          "read": "16/4613.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "11": {
@@ -69,15 +122,33 @@
     "12": {
       "text": "end a ladder (?). Tribe, Lillooet. Height of basket, 8¾ inches; 1 inch = 8 stitches,",
       "doubt": {
-        "8¾": "two readings differ here",
-        "=": "two readings differ here"
+        "8¾": "two readings differ here"
+      },
+      "second": {
+        "64": {
+          "read": "basket, 8¾ inches",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "; 1 inch = 8",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "13": {
       "text": "5½ coils. Cat. No. 16/6933.",
       "doubt": {
-        "5½": "two readings differ here",
-        "16/6933.": "two readings differ here"
+        "5½": "two readings differ here"
+      },
+      "second": {
+        "4": {
+          "read": "5½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "16/6933.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "14": {
@@ -85,9 +156,15 @@
     },
     "15": {
       "text": "inches; 1 inch = 7 stitches, 4 coils. Cat. No. 16/4624.",
-      "doubt": {
-        "=": "two readings differ here",
-        "16/4624.": "two readings differ here"
+      "second": {
+        "28": {
+          "read": "; 1 inch = 7",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Cat. No. 16/4624.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "16": {
@@ -97,8 +174,21 @@
       "text": "Height of basket, 9 inches; 1 inch = 5½ stitches, 3½ coils. Cat. No. 16/5887.",
       "doubt": {
         "= 5½": "two readings differ here",
-        "3½": "two readings differ here",
-        "16/5887.": "two readings differ here"
+        "3½": "two readings differ here"
+      },
+      "second": {
+        "48": {
+          "read": "; 1 inch = 5½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "66": {
+          "read": "stitches, 3½ coils.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "Cat. No. 16/5887.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "18": {
@@ -107,9 +197,21 @@
     "19": {
       "text": "basket, 6½ inches; 1 inch = 7 stitches, 4 coils. Cat. No. 16/4621.",
       "doubt": {
-        "6½": "two readings differ here",
-        "=": "two readings differ here",
-        "16/4621.": "two readings differ here"
+        "6½": "two readings differ here"
+      },
+      "second": {
+        "14": {
+          "read": "6½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "40": {
+          "read": "= 7",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "16/4621.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "20": {
@@ -120,12 +222,25 @@
       "doubt": {
         "11½": "two readings differ here",
         "= 6½": "two readings differ here"
+      },
+      "second": {
+        "43": {
+          "read": "of basket, 11½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "68": {
+          "read": "; 1 inch = 6½",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "22": {
       "text": "No. 16/4612.",
-      "doubt": {
-        "16/4612.": "two readings differ here"
+      "second": {
+        "66": {
+          "read": "16/4612.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "23": {
@@ -135,9 +250,25 @@
       "text": "Height of basket, 6¾ inches; 1 inch = 7 stitches, 4½ coils. Cat No. 16/4606.",
       "doubt": {
         "6¾": "two readings differ here",
-        "=": "two readings differ here",
-        "4½": "two readings differ here",
-        "16/4606.": "two readings differ here"
+        "4½": "two readings differ here"
+      },
+      "second": {
+        "25": {
+          "read": "6¾",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "48": {
+          "read": "= 7",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "4½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "16/4606.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "25": {
@@ -146,33 +277,63 @@
     "26": {
       "text": "Height of basket, 14 inches; 1 inch = 6½ stitches, 4 coils. Cat. No. 16/4638.",
       "doubt": {
-        "= 6½": "two readings differ here",
-        "16/4638.": "two readings differ here"
+        "= 6½": "two readings differ here"
+      },
+      "second": {
+        "49": {
+          "read": "; 1 inch = 6½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "Cat. No. 16/4638.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "27": {
       "text": "FIG. 12. — Basket with design representing stone hammer, side view. Tribe, Lower Thompson.",
       "doubt": {
         "FIG. 12.": "two readings differ here"
+      },
+      "second": {
+        "4": {
+          "read": "Fig. 12. —",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "28": {
       "text": "(See Fig. 4.) Cat. No. 16/4613.",
-      "doubt": {
-        "16/4613.": "two readings differ here"
+      "second": {
+        "87": {
+          "read": "16/4613.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "29": {
       "text": "FIG. 13. — Basket with design representing fish-net. Tribe, Quinault. Height of basket, 7½ inches;",
       "doubt": {
         "7½": "two readings differ here"
+      },
+      "second": {
+        "90": {
+          "read": "basket, 7½ inches;",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "30": {
       "text": "1 inch = 5 stitches, 8 rows. Cat. No. 16/4893.",
-      "doubt": {
-        "= 5": "two readings differ here",
-        "16/4893.": "two readings differ here"
+      "second": {
+        "18": {
+          "read": "= 5",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "16/4893.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "31": {
@@ -184,8 +345,21 @@
       "text": "inches; 1 inch = 7½ stitches, 3½ coils. Cat. No. 16/4608.",
       "doubt": {
         "= 7½": "two readings differ here",
-        "3½": "two readings differ here",
-        "16/4608.": "two readings differ here"
+        "3½": "two readings differ here"
+      },
+      "second": {
+        "30": {
+          "read": "1 inch = 7½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "54": {
+          "read": "stitches, 3½ coils.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Cat. No. 16/4608.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     }
   }

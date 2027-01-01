@@ -5,12 +5,15 @@
   "lines": {
     "0": {
       "text": "XII. — RELIGION.",
-      "doubt": {
-        "— RELIGION.": "two readings differ here"
+      "second": {
+        "65": {
+          "read": "— RELIGION.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "1": {
-      "text": "CONCEPTION OF THE WORLD.—The earth is believed to be square, the corners"
+      "text": "CONCEPTION OF THE WORLD. — The earth is believed to be square, the corners"
     },
     "2": {
       "text": "directed toward the points of the compass. Some believe it to be nearly circular."
@@ -58,19 +61,25 @@
       "text": "Man” to put the world in order. At the same time three brothers named"
     },
     "17": {
-      "text": "Qoāʼqʟqaʟ travelled all over the country, working miracles. There lived still",
-      "native": "Qoāʼqʟqaʟ",
-      "resolved": "ā = a+U+0304 | ʼ = U+02BC | ʟ = U+029F",
-      "doubt": {
-        "Qoāʼqʟqaʟ": "two readings differ here"
+      "text": "Qoāˊqʟqaʟ travelled all over the country, working miracles. There lived still",
+      "native": "Qoāˊqʟqaʟ",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "6": {
+          "read": "Qoāˊqʟqaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "18": {
-      "text": "another transformer, whose name was Kokwēʼla (Peucedanum macrocarpum",
-      "native": "Kokwēʼla",
-      "resolved": "ē = e+U+0304 | ʼ = U+02BC",
-      "doubt": {
-        "Kokwēʼla": "two readings differ here"
+      "text": "another transformer, whose name was Kokwēˊla (Peucedanum macrocarpum",
+      "native": "Kokwēˊla",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "58": {
+          "read": "Kokwēˊla",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "19": {
@@ -83,11 +92,14 @@
       "text": "the country. The beings who inhabited the world during the mythological age,"
     },
     "22": {
-      "text": "until the time of the transformers, were called spêtāʼkʟ. They were men with",
-      "native": "spêtāʼkʟ",
-      "resolved": "ê = e+U+0302 | ā = a+U+0304 | ʼ = U+02BC | ʟ = U+029F",
-      "doubt": {
-        "spêtāʼkʟ.": "two readings differ here"
+      "text": "until the time of the transformers, were called spêtāˊkʟ. They were men with",
+      "native": "spêtāˊkʟ",
+      "resolved": "ê = e+U+0302 | ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "69": {
+          "read": "spêtāˊkʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "23": {
@@ -110,19 +122,25 @@
     },
     "29": {
       "text": "These are called “the privates of the Coyote and of the Coyote’s wife, and their",
-      "doubt": {
-        "“the": "two readings differ here"
+      "second": {
+        "24": {
+          "read": "“the",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "30": {
       "text": "basket kettle” (Plate XIX, Fig. 2). It is said that the Coyote and his wife were"
     },
     "31": {
-      "text": "cooking a meal at this place when the Qoāʼqʟqaʟ passed along. They tried to kill",
-      "native": "Qoāʼqʟqaʟ",
-      "resolved": "ā = a+U+0304 | ʼ = U+02BC | ʟ = U+029F",
-      "doubt": {
-        "Qoāʼqʟqaʟ": "two readings differ here"
+      "text": "cooking a meal at this place when the Qoāˊqʟqaʟ passed along. They tried to kill",
+      "native": "Qoāˊqʟqaʟ",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "53": {
+          "read": "Qoāˊqʟqaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "32": {

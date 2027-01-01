@@ -7,8 +7,11 @@
       "text": "358",
       "note": "small speck after 358; draft read it as 3",
       "class": "artifact",
-      "doubt": {
-        "358": "two readings differ here"
+      "second": {
+        "50": {
+          "read": "358",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "1": {
@@ -43,8 +46,15 @@
       "as_printed": {
         "invisible": "n printed after i; scan reads invisible, draft has ivisible"
       },
-      "doubt": {
-        "invisible,": "two readings differ here"
+      "second": {
+        "50": {
+          "read": "invisible,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "51": {
+          "read": "invisible,",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "11": {
@@ -63,10 +73,17 @@
       "text": "any one hears ghosts singing or shouting, he should imitate them, else they might"
     },
     "16": {
-      "text": "come to him. A horseshoe nailed above the door or in the house, or carried on",
+      "text": "comè to him. A horseshoe nailed above the door or in the house, or carried on",
       "doubt": {
-        "come": "e has a grave-like diagonal stroke above it; unlisted mark, may be stray or misprinted accent"
-      }
+        "comè": "e has a grave-like diagonal stroke above it; unlisted mark, may be stray or misprinted accent"
+      },
+      "second": {
+        "3": {
+          "read": "comè",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "resolved": "è = e+U+0300"
     },
     "17": {
       "text": "the person, keeps away ghosts. If a man rides a horse with shoes on, or wears"
@@ -145,8 +162,11 @@
     },
     "42": {
       "text": "the Indians say, “An unseen spirit or ghost may be near him.”",
-      "doubt": {
-        "him.”": "two readings differ here"
+      "second": {
+        "95": {
+          "read": "near him.”",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "43": {

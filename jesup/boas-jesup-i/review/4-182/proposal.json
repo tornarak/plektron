@@ -115,6 +115,12 @@
       "text": "giants are very powerful, and can carry a grisly bear or an elk on their backs with",
       "as_printed": {
         "grisly": "grisly (i, not zz)"
+      },
+      "second": {
+        "54": {
+          "read": "grisly",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "37": {

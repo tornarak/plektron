@@ -22,8 +22,11 @@
     },
     "5": {
       "text": "did four times, and then addressed the Dawn of the Day as follows: “O Day-",
-      "doubt": {
-        "“O": "two readings differ here"
+      "second": {
+        "92": {
+          "read": "“O Day-",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "6": {
@@ -31,8 +34,11 @@
     },
     "7": {
       "text": "move thou the swelling of thy child. Pity thou him, Day-dawn!”",
-      "doubt": {
-        "Day-dawn!”": "two readings differ here"
+      "second": {
+        "91": {
+          "read": "Day-dawn!”",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "8": {
@@ -54,13 +60,13 @@
       "text": "arrows. — During a heavy thunderstorm the men bit their dogs’ ears, so as to"
     },
     "14": {
-      "text": "make them howl. This was believed to drive the thunder away.—To kill a frog"
+      "text": "make them howl. This was believed to drive the thunder away. — To kill a frog"
     },
     "15": {
-      "text": "may cause rain.—The death of a grisly bear, black bear, or big-horn sheep, may"
+      "text": "may cause rain. — The death of a grisly bear, black bear, or big-horn sheep, may"
     },
     "16": {
-      "text": "cause a change in the weather.—The Indians were afraid to point at the rainbow,"
+      "text": "cause a change in the weather. — The Indians were afraid to point at the rainbow,"
     },
     "17": {
       "text": "because, if they did, their fingers would become covered with sores. If they"

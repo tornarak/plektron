@@ -50,8 +50,11 @@
     },
     "14": {
       "text": "die soon.” — On the trail up Salmon River there is a rock called “The Marmot,”",
-      "doubt": {
-        "Marmot,”": "two readings differ here"
+      "second": {
+        "94": {
+          "read": "Marmot,”",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "15": {
@@ -76,13 +79,19 @@
       "text": "A buckskin thong around the neck ought not to be cut by the parson",
       "doubt": {
         "parson": "second letter heavily inked; may be æ"
+      },
+      "second": {
+        "95": {
+          "read": "person",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "22": {
       "text": "wearing it, because this would be symbolic of cutting one’s own throat, and the"
     },
     "23": {
-      "text": "person would meet with a violent death.—The ends of all thongs worn as neck-"
+      "text": "person would meet with a violent death. — The ends of all thongs worn as neck-"
     },
     "24": {
       "text": "laces, wristlets, etc., are tied, with the exception of those used as anklets. The"

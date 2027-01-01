@@ -68,8 +68,11 @@
     },
     "21": {
       "text": "the season, addressed a prayer to the Sunflower-Root: “I inform thee that I in-",
-      "doubt": {
-        "“I inform": "two readings differ here"
+      "second": {
+        "74": {
+          "read": "ot: “I inform",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "22": {

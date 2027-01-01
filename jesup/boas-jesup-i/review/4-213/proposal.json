@@ -10,9 +10,12 @@
       "text": "371"
     },
     "2": {
-      "text": "CHARMS, — The fool-hen’s head was used as a charm by hunters who could",
-      "as_printed": {
-        "CHARMS,": "a comma"
+      "text": "CHARMS. — The fool-hen’s head was used as a charm by hunters who could",
+      "second": {
+        "5": {
+          "read": "Charms. —",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "3": {
@@ -139,6 +142,12 @@
       "text": "sack, and worn on the person. This charm is used by young people of both.",
       "as_printed": {
         "both.": "a full stop"
+      },
+      "second": {
+        "96": {
+          "read": "both.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "44": {

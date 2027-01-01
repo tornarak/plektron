@@ -28,11 +28,14 @@
       "text": "an increase of her menstrual flow."
     },
     "8": {
-      "text": "— In pitching lodges, the doors were always so placed that women going for",
+      "text": "In pitching lodges, the doors were always so placed that women going for",
       "note": "leading dash printed outside the line box (hpos 749, vpos 2201); keyed with this line",
       "class": "layout",
-      "doubt": {
-        "— In": "two readings differ here"
+      "second": {
+        "3": {
+          "read": "In pitching",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "9": {
@@ -42,9 +45,12 @@
       "text": "when they slept. The doors were generally toward the watering-places."
     },
     "11": {
-      "text": "— The women accompanying a hunting-party were forbidden to smoke while",
-      "doubt": {
-        "— The": "two readings differ here"
+      "text": "The women accompanying a hunting-party were forbidden to smoke while",
+      "second": {
+        "4": {
+          "read": "The",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "12": {
@@ -64,8 +70,11 @@
     },
     "17": {
       "text": "washed it at once in “medicine,” or struck the woman with it once on each prin-",
-      "doubt": {
-        "“medicine,”": "two readings differ here"
+      "second": {
+        "33": {
+          "read": "“medicine,”",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "18": {

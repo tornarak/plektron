@@ -14,8 +14,11 @@
       "as_printed": {
         "Quinaults": "Q printed with tail"
       },
-      "doubt": {
-        "Quinaults,": "two readings differ here"
+      "second": {
+        "6": {
+          "read": "Quinaults,",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "3": {
@@ -80,8 +83,11 @@
     },
     "23": {
       "text": "Thompson Indians, though not obtained from the Quinaults, is the fly pattern",
-      "doubt": {
-        "from the": "two readings differ here"
+      "second": {
+        "55": {
+          "read": "from the",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "24": {

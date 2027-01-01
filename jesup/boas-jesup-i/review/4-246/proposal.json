@@ -13,6 +13,16 @@
       },
       "doubt": {
         "“THE": "two readings differ here"
+      },
+      "second": {
+        "33": {
+          "read": "a Bowlder",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "50": {
+          "read": "“The",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "2": {

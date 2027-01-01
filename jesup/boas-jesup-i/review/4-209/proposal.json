@@ -1,36 +1,109 @@
 {
-  "contamination": {"blind": true},
+  "contamination": {
+    "blind": true
+  },
   "lines": {
-    "0": {"text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."},
-    "1": {"text": "367"},
-    "2": {"text": "People will dislike you and laugh at you if you cannot do what you say. Men"},
-    "3": {"text": "versed in mystery may test you and kill you. People will call you “coyote,” or"},
-    "4": {"text": "will say you are “proud of yourself,” or “vain.”— It is bad to be cowardly."},
-    "5": {"text": "People will laugh at you, insult you, and mock you. They will point their fingers"},
-    "6": {"text": "at you. They will impose on you. They will trade with you without paying."},
-    "7": {"text": "No one will honor you or be afraid of you. They will call you “woman” and"},
-    "8": {"text": "“coward.” Women will not want you. — It is bad to borrow often. People will"},
-    "9": {"text": "laugh at and gossip about you. They will get tired of you. They will say you"},
-    "10": {"text": "are indigent or poor. They will say you have nothing. They will laugh at"},
-    "11": {"text": "your wife for staying with you. They will find fault with you. They will call"},
-    "12": {"text": "you “pauper.”— It is bad to be inhospitable or stingy. People will be stingy to"},
-    "13": {"text": "you, will shun you, and will not visit you. They will gossip about you, and"},
-    "14": {"text": "call you “stingy.” You will be poor. — It is bad to be quarrelsome. People will"},
-    "15": {"text": "not deal with you. They will avoid you. They will dislike you. Your wives"},
-    "16": {"text": "will dislike or leave you. You will be called “bad,” “family quarreller,” “angry"},
-    "17": {"text": "one,” etc."},
-    "18": {"text": "It is good to be pure, cleanly, honest, truthful, brave, friendly, hospitable,"},
-    "19": {"text": "energetic, bold, virtuous, liberal, kind-hearted to friends, diligent, independent,"},
-    "20": {"text": "modest, affable, social, charitable, religious or worshipful, warlike, honorable,"},
-    "21": {"text": "stout-hearted, grateful, faithful, revengeful to enemies, industrious."},
-    "22": {"text": "Some elderly man of a household, or some chief, would often speak to the"},
-    "23": {"text": "people until late at night, admonishing and advising them, especially the young"},
-    "24": {"text": "of both sexes, how to act and live with one another; telling them the benefits of"},
-    "25": {"text": "being good and the results of being evil, also giving his ideas of the future life,"},
-    "26": {"text": "etc.; thus teaching them and guiding them by his knowledge and experience."},
-    "27": {"text": "In winter many nights were spent in speech-making of this kind, in relating"},
-    "28": {"text": "stories of war, hunting, and other experiences, and telling mythological stories."},
-    "29": {"text": "The old people often took turns at telling myths and legends after all went to"},
-    "30": {"text": "bed, and staid up until all fell asleep.", "as_printed": {"staid": "staid"}}
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "367"
+    },
+    "2": {
+      "text": "People will dislike you and laugh at you if you cannot do what you say. Men"
+    },
+    "3": {
+      "text": "versed in mystery may test you and kill you. People will call you “coyote,” or"
+    },
+    "4": {
+      "text": "will say you are “proud of yourself,” or “vain.”— It is bad to be cowardly."
+    },
+    "5": {
+      "text": "People will laugh at you, insult you, and mock you. They will point their fingers"
+    },
+    "6": {
+      "text": "at you. They will impose on you. They will trade with you without paying."
+    },
+    "7": {
+      "text": "No one will honor you or be afraid of you. They will call you “woman” and"
+    },
+    "8": {
+      "text": "“coward.” Women will not want you. — It is bad to borrow often. People will"
+    },
+    "9": {
+      "text": "laugh at and gossip about you. They will get tired of you. They will say you"
+    },
+    "10": {
+      "text": "are indigent or poor. They will say you have nothing. They will laugh at"
+    },
+    "11": {
+      "text": "your wife for staying with you. They will find fault with you. They will call"
+    },
+    "12": {
+      "text": "you “pauper.”— It is bad to be inhospitable or stingy. People will be stingy to"
+    },
+    "13": {
+      "text": "you, will shun you, and will not visit you. They will gossip about you, and"
+    },
+    "14": {
+      "text": "call you “stingy.” You will be poor. — It is bad to be quarrelsome. People will"
+    },
+    "15": {
+      "text": "not deal with you. They will avoid you. They will dislike you. Your wives"
+    },
+    "16": {
+      "text": "will dislike or leave you. You will be called “bad,” “family quarreller,” “angry"
+    },
+    "17": {
+      "text": "one,” etc."
+    },
+    "18": {
+      "text": "It is good to be pure, cleanly, honest, truthful, brave, friendly, hospitable,"
+    },
+    "19": {
+      "text": "energetic, bold, virtuous, liberal, kind-hearted to friends, diligent, independent,"
+    },
+    "20": {
+      "text": "modest, affable, social, charitable, religious or worshipful, warlike, honorable,"
+    },
+    "21": {
+      "text": "stout-hearted, grateful, faithful, revengeful to enemies, industrious."
+    },
+    "22": {
+      "text": "Some elderly man of a household, or some chief, would often speak to the"
+    },
+    "23": {
+      "text": "people until late at night, admonishing and advising them, especially the young"
+    },
+    "24": {
+      "text": "of both sexes, how to act and live with one another; telling them the benefits of"
+    },
+    "25": {
+      "text": "being good and the results of being evil, also giving his ideas of the future life,"
+    },
+    "26": {
+      "text": "etc.; thus teaching them and guiding them by his knowledge and experience."
+    },
+    "27": {
+      "text": "In winter many nights were spent in speech-making of this kind, in relating"
+    },
+    "28": {
+      "text": "stories of war, hunting, and other experiences, and telling mythological stories."
+    },
+    "29": {
+      "text": "The old people often took turns at telling myths and legends after all went to"
+    },
+    "30": {
+      "text": "bed, and staid up until all fell asleep.",
+      "as_printed": {
+        "staid": "staid"
+      },
+      "second": {
+        "28": {
+          "read": "staid",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
   }
 }

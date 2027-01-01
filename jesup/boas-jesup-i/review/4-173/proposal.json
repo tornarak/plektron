@@ -57,9 +57,12 @@
       "text": "to them; but a present, generally a buckskin, was sometimes given to the assem-"
     },
     "17": {
-      "text": "bled people “to wipe away their tears.” The people then cut this skin into small,",
-      "as_printed": {
-        "small,": "a comma"
+      "text": "bled people “to wipe away their tears.” The people then cut this skin into small",
+      "second": {
+        "96": {
+          "read": "small",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "18": {
@@ -142,8 +145,11 @@
     },
     "44": {
       "text": "shallow graves, and placed a large heap of stones on the top (see Part VI of this volume). It is said that the Shuswap",
-      "doubt": {
-        "VI of": "two readings differ here"
+      "second": {
+        "62": {
+          "read": "VI of",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "45": {

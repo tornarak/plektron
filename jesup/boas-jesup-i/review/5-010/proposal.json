@@ -75,8 +75,11 @@
    "meaning": {
     "tsanim": "a fern-like plant"
    },
-   "doubt": {
-    "“tsanim,”": "a native word, read once"
+   "second": {
+    "88": {
+     "read": "as “tsanim,”",
+     "by": "model:claude-sonnet-5-6"
+    }
    }
   },
   "22": {

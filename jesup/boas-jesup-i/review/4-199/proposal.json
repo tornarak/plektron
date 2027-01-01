@@ -19,8 +19,11 @@
     },
     "4": {
       "text": "“horns” (see p. 226), their hair, their belt, and their weapons. Scalps were",
-      "doubt": {
-        "“horns”": "two readings differ here"
+      "second": {
+        "5": {
+          "read": "“horns”",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "5": {
@@ -111,7 +114,7 @@
       "text": "the man was bullet or arrow proof."
     },
     "34": {
-      "text": "SOUL.— Every living person has a soul. All animals and everything that"
+      "text": "SOUL. — Every living person has a soul. All animals and everything that"
     },
     "35": {
       "text": "grows, such as trees and herbs, and even rocks, fire, and water, are believed to"

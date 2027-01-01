@@ -1,0 +1,183 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "lines": {
+    "0": {
+      "text": "392"
+    },
+    "1": {
+      "text": "FARRAND, BASKETRY DESIGNS OF THE SALISH INDIANS."
+    },
+    "2": {
+      "text": "exclusive use in that region of animal motives in design, and called attention to"
+    },
+    "3": {
+      "text": "the fact that the tendency is not to the development of geometric forms, but"
+    },
+    "4": {
+      "text": "that conventionalization has followed a unique line in the direction of dissection"
+    },
+    "5": {
+      "text": "and distortion, depending particularly upon the shape, use, and material of the"
+    },
+    "6": {
+      "text": "object to be decorated. Among the Salish tribes under discussion, on the other"
+    },
+    "7": {
+      "text": "hand, the conventionalizing tendency is wholly in the direction of extreme geo-"
+    },
+    "8": {
+      "text": "metric patterns, while the use of animal motives is by no means predominant."
+    },
+    "9": {
+      "text": "This geometric trend is, of course, much more in accordance with the general"
+    },
+    "10": {
+      "text": "principles of design among primitive peoples in other parts of the world, and, in"
+    },
+    "11": {
+      "text": "the case of basketry, is rather what one might expect from the materials and"
+    },
+    "12": {
+      "text": "method of manufacture.¹"
+    },
+    "13": {
+      "text": "In the case of certain designs figured below, steps in the development can be"
+    },
+    "14": {
+      "text": "shown; in others, the intermediate forms, if they ever existed, have disappeared,"
+    },
+    "15": {
+      "text": "and nothing but the geometric figure remains."
+    },
+    "16": {
+      "text": "It should be noted that most of the designs show variants, and also that what",
+      "note": "dropped ink band at hpos 1162, vpos 2891 (79x71) is a small speck in the left margin left of the paragraph indent; no letterform",
+      "class": "artifact"
+    },
+    "17": {
+      "text": "were originally representations of very dissimilar objects have converged in their"
+    },
+    "18": {
+      "text": "evolution until the same figure does duty for both, — conditions which result in"
+    },
+    "19": {
+      "text": "uncertainty and difference of opinion among native connoisseurs, and conse-"
+    },
+    "20": {
+      "text": "quently in the conclusions of the ethnologist. Nevertheless the great majority"
+    },
+    "21": {
+      "text": "of the patterns are well recognized under specific names. There are, of course,"
+    },
+    "22": {
+      "text": "geometric designs which, so far as all obtainable information goes, are used simply"
+    },
+    "23": {
+      "text": "for the decorative value of their lines and angles; but such patterns are usually"
+    },
+    "24": {
+      "text": "of great age, and it is quite possible that their representative meaning is lost in"
+    },
+    "25": {
+      "text": "antiquity or has only baffled the diligence of the inquirer. The well-known con-"
+    },
+    "26": {
+      "text": "servatism of the Indian insures the relative permanence of a design, even when"
+    },
+    "27": {
+      "text": "its meaning is not recognized. A design of this character is shown on the Qui-"
+    },
+    "28": {
+      "text": "nault basket in Plate XXIII, Fig. 9. It is a favorite pattern in the tribe, but not"
+    },
+    "29": {
+      "text": "the slightest cue to its meaning could be obtained. Its name signifies “standing"
+    },
+    "30": {
+      "text": "in the corners of the house,” and refers to the fact that in the old days large"
+    },
+    "31": {
+      "text": "baskets with this design stood in the corners for the reception of household odds"
+    },
+    "32": {
+      "text": "and ends. All informants agreed as to its great antiquity, as well as to the fact"
+    },
+    "33": {
+      "text": "that it had doubtless had a meaning at one time, but no amount of inquiry could"
+    },
+    "34": {
+      "text": "discover it."
+    },
+    "35": {
+      "text": "It is true that with changing conditions some old designs have fallen into"
+    },
+    "36": {
+      "text": "disuse, but the majority are preserved. A few new patterns are introduced from"
+    },
+    "37": {
+      "text": "time to time, sometimes copied from the work of the whites, sometimes the result"
+    },
+    "38": {
+      "text": "of inspiration on the part of the artist, but the greater number in use are old."
+    },
+    "39": {
+      "text": "The following recognized names of patterns were obtained from the Lower"
+    },
+    "40": {
+      "text": "Thompson Indians by Mr. Teit. The suffix-äist, which is found in all of them,",
+      "native": "suffix-äist",
+      "resolved": "ä = a+U+0308",
+      "language": {
+        "suffix-äist": "thp"
+      }
+    },
+    "41": {
+      "text": "is the compound form of the word tcutcuäʼistᴇn, meaning “pattern.”",
+      "native": "tcutcuäʼistᴇn",
+      "resolved": "ä = a+U+0308 | ʼ = U+02BC | ᴇ = U+1D07",
+      "meaning": {
+        "tcutcuäʼistᴇn": "pattern"
+      },
+      "language": {
+        "tcutcuäʼistᴇn": "thp"
+      }
+    },
+    "42": {
+      "text": "tatazaäʼst (from tataʼza, “arrow-head”), arrow-head pattern.",
+      "native": "tatazaäʼst tataʼza",
+      "resolved": "ä = a+U+0308 | ʼ = U+02BC",
+      "meaning": {
+        "tatazaäʼst": "arrow-head pattern",
+        "tataʼza": "arrow-head"
+      },
+      "breakdown": {
+        "tatazaäʼst": "from tataʼza"
+      },
+      "language": {
+        "tatazaäʼst": "thp",
+        "tataʼza": "thp"
+      }
+    },
+    "43": {
+      "text": "mulaäʼst (from muʼla, “a variety of root”), root pattern.",
+      "native": "mulaäʼst muʼla",
+      "resolved": "ä = a+U+0308 | ʼ = U+02BC",
+      "meaning": {
+        "mulaäʼst": "root pattern",
+        "muʼla": "a variety of root"
+      },
+      "breakdown": {
+        "mulaäʼst": "from muʼla"
+      },
+      "language": {
+        "mulaäʼst": "thp",
+        "muʼla": "thp"
+      }
+    },
+    "44": {
+      "text": "¹ For a description of methods of manufacture and application of designs, see Part IV of this volume, p. 188."
+    }
+  }
+}

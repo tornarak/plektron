@@ -72,8 +72,11 @@
     },
     "21": {
       "text": "neighbors to a feast, which lasted all day. She said to them, “Our son-in-law is",
-      "doubt": {
-        "“Our": "two readings differ here"
+      "second": {
+        "80": {
+          "read": "“Our son",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "22": {
@@ -89,7 +92,7 @@
       "text": "afterward wore a breech-cloth."
     },
     "26": {
-      "text": "CUSTOMS REGARDING WOMEN.— Every woman of the tribe had to isolate"
+      "text": "CUSTOMS REGARDING WOMEN. — Every woman of the tribe had to isolate"
     },
     "27": {
       "text": "herself from the rest of the people during every recurring period of menstruation,"
@@ -113,6 +116,12 @@
       "text": "her clothes, and wash several times in clear water. The clothes worn during her",
       "as_printed": {
         "several": "v printed, draft read y"
+      },
+      "second": {
+        "32": {
+          "read": "several",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "34": {

@@ -16,8 +16,11 @@
       "text": "that of a Lower Thompson chief, called Pêˊlak, who travelled through the tribe",
       "native": "Pêˊlak",
       "resolved": "ê = e+U+0302 | ˊ = U+02CA",
-      "doubt": {
-        "Pêˊlak,": "a native word, read once"
+      "second": {
+        "54": {
+          "read": "Pêˊlak,",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "4": {
@@ -39,8 +42,11 @@
       "text": "he had met. Pêˊlak was also a worker of miracles, for near Thompson Siding he",
       "native": "Pêˊlak",
       "resolved": "ê = e+U+0302 | ˊ = U+02CA",
-      "doubt": {
-        "Pêˊlak": "a native word, read once"
+      "second": {
+        "19": {
+          "read": "Pêˊlak",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "10": {
@@ -123,8 +129,11 @@
     },
     "36": {
       "text": "poor. They will call you “foolish.”— It is bad to lie. People will laugh at",
-      "doubt": {
-        "“foolish.”—": "two readings differ here"
+      "second": {
+        "40": {
+          "read": "“foolish.”—",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "37": {

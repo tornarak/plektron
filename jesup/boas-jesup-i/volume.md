@@ -119,12 +119,11 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 
 380 pages are in the text, and all 451 are zoned. Left of the reading, in order:
 
-1. **The third round**: the 64 pages in `scratch/jesup-i/h3home.lst` are read and marked, and seven blind readers were sent
-   (the prompts are in `scratch/jesup-i/settle3.err` and `settle3.out`). When all have answered: `reading settle REFS --take --commit`, look at
-   what is left, `--seen`, the sweep for the shared habits, `reading accept`.
-2. **To be read again**: 4-022 (its rules are now ruled out as ink), 4-212 (came back with 41 of 47 lines empty), 4-071 (queued, never sent), and
-   5-006 and 5-007 if the last batch did not bring them home. Then settled like the rest.
-3. **The second readings**: 22 pages drawn, all sent to Claude readers. `reading twice --commit` brings them home, and says what they differ on.
+1. **The third round**, 64 pages (`scratch/jesup-i/h3home.lst`): settled, and 47 places wait for a look at the scan. They are in
+   `scratch/jesup-i/l3.tsv`, drawn in `l3-*.png`. Some 40 are fractions of 5-016 and 5-020, keyed `3½` where the rule is `3 1/2`.
+   Then `--seen`, the sweep for the shared habits, `reading accept`.
+2. **Read and not yet settled**: 4-022, 4-212, 5-006, 5-007. **Queued, never sent**: 4-071.
+3. **The second readings** are home: 22 pages, 974 lines, 20 read two ways (`reading doubts --all`), 7 of them on 4-103. To be looked at.
 4. Then the plates (bd `plektron-xyr`), `/rule-pages`, entries, `tei generate`.
 
 The disk had under 2 GB free: DeepSeek's copies of the pictures it is shown (`~/.dsh/attachments`, 4 GB) are what grows.

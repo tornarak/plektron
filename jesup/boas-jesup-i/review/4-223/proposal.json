@@ -116,8 +116,11 @@
     },
     "37": {
       "text": "Thompson Indians.",
-      "doubt": {
-        "Indians.": "two readings differ here"
+      "second": {
+        "76": {
+          "read": "Indians.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "38": {

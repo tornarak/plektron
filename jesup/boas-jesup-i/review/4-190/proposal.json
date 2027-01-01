@@ -74,9 +74,12 @@
       "text": "The following may also be considered as expressions of respect for"
     },
     "22": {
-      "text": "animals:— A man should not talk lightly, or make fun, of any animal he intends",
-      "doubt": {
-        "animals:—": "two readings differ here"
+      "text": "animals: — A man should not talk lightly, or make fun, of any animal he intends",
+      "second": {
+        "6": {
+          "read": "animals:—",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "23": {
@@ -128,10 +131,10 @@
       "text": "said that the lizard will always turn back from fire, of which it has a great dread."
     },
     "39": {
-      "text": "In this connection may be mentioned a few taboos:— It is forbidden to"
+      "text": "In this connection may be mentioned a few taboos: — It is forbidden to"
     },
     "40": {
-      "text": "eat coyote-liver. To eat it would cause a swelling of the face or eyes. —Coyote,"
+      "text": "eat coyote-liver. To eat it would cause a swelling of the face or eyes. — Coyote,"
     },
     "41": {
       "text": "plover, ptarmigan, red-winged flicker, and robin are eaten by old people"

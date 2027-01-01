@@ -16,11 +16,17 @@
       "text": "leaves of Artemisia tridentata Nutt., also bunches of the stems and leaves, or leaves only, may be"
     },
     "4": {
-      "text": "tied to the nostrils; dried stems of zoūʼt (Okanagon scent) may be placed to the nose, or chewed,",
-      "native": "zoūʼt",
-      "resolved": "ū = u+U+0304 | ʼ = U+02BC",
+      "text": "tied to the nostrils; dried stems of zoūˊt (Okanagon scent) may be placed to the nose, or chewed,",
+      "native": "zoūˊt",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
       "doubt": {
-        "zoūʼt": "the mark after ū may be the stress ˊ"
+        "zoūˊt": "the mark after ū may be the stress ˊ"
+      },
+      "second": {
+        "41": {
+          "read": "of zoūˊt",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "5": {
@@ -28,8 +34,11 @@
     },
     "6": {
       "text": "For Cold and Sore Throat. — Decoction of leaves and stems of Ribes Hudsonianum (?) Rich.",
-      "doubt": {
-        "Hudsonianum": "two readings differ here"
+      "second": {
+        "82": {
+          "read": "Hudsonianum (",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "7": {
@@ -48,13 +57,25 @@
       "text": "shoots and sometimes bark of Abies grandis Lindl.; decoction of stems of Symphoricarpos racemo-"
     },
     "12": {
-      "text": "sus Michx.; decoction of roots of Kaʼluwat; decoction of roots of Kazaxîn.",
-      "native": "Kaʼluwat Kazaxîn",
-      "resolved": "ʼ = U+02BC | î = i+U+0302",
+      "text": "sus Michx.; decoction of roots of Kaˊluwat; decoction of roots of Kazaxîn.",
+      "native": "Kaˊluwat Kazaxîn",
+      "resolved": "ˊ = U+02CA | î = i+U+0302",
       "doubt": {
-        "Kaʼluwat": "the mark after a may be the stress ˊ",
-        "Kaʼluwat;": "two readings differ here",
-        "Kazaxîn.": "two readings differ here"
+        "Kaˊluwat": "the mark after a may be the stress ˊ"
+      },
+      "second": {
+        "51": {
+          "read": "of Kaˊluwat;",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "52": {
+          "read": "of Kaˊluwat;",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "of Kazaxîn.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "13": {
@@ -116,8 +137,11 @@
     },
     "32": {
       "text": "wound, and, when the region is swollen nearly to bursting, they are unfastened, and tied tightly four",
-      "doubt": {
-        "four": "two readings differ here"
+      "second": {
+        "98": {
+          "read": "four",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "33": {
@@ -163,12 +187,17 @@
       "text": "Wash. — Plant of Fragaria Californica Cham. and Schlecht, boiled slightly; decoction of"
     },
     "47": {
-      "text": "Populus tremuloides Michx.; decoction of Canothus velutinus Dougl.; decoction of root of Tsöʼxsatn.",
-      "native": "Tsöʼxsatn",
-      "resolved": "ö = o+U+0308 | ʼ = U+02BC",
+      "text": "Populus tremuloides Michx.; decoction of Canothus velutinus Dougl.; decoction of root of Tsöˊxsatn.",
+      "native": "Tsöˊxsatn",
+      "resolved": "ˊ = U+02CA",
       "doubt": {
-        "Tsöʼxsatn": "the mark after ö may be the stress ˊ",
-        "Tsöʼxsatn.": "two readings differ here"
+        "Tsöˊxsatn": "the mark after ö may be the stress ˊ"
+      },
+      "second": {
+        "94": {
+          "read": "of Tsöˊxsatn.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "48": {

@@ -71,8 +71,11 @@
     },
     "22": {
       "text": "Sun-dogs are called “throwing away his children.” When the Sun gets tired",
-      "doubt": {
-        "“throwing": "two readings differ here"
+      "second": {
+        "33": {
+          "read": "“throwing a",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "23": {

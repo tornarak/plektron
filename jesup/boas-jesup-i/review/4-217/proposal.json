@@ -30,6 +30,12 @@
       },
       "doubt": {
         "tsaɪtsêɪᴇnwaʼuɪᴇn": "two readings differ here"
+      },
+      "second": {
+        "89": {
+          "read": "tsaꞁtsêꞁᴇnwaˊuꞁᴇn",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "7": {
@@ -43,8 +49,11 @@
     },
     "10": {
       "text": "Occasionally, when it snows, some of the Indians will be heard to say, “The",
-      "doubt": {
-        "“The": "two readings differ here"
+      "second": {
+        "97": {
+          "read": "“The",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "11": {
@@ -52,9 +61,15 @@
     },
     "12": {
       "text": "“Your Grandmother urinates,” or “The Coyote urinates.”",
-      "doubt": {
-        "“Your": "two readings differ here",
-        "urinates.”": "two readings differ here"
+      "second": {
+        "5": {
+          "read": "“Your",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "urinates.”",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "13": {

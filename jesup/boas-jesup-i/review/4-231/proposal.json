@@ -117,6 +117,12 @@
       "text": "importations from the coast region. Ornaments made of dentalia and abelone",
       "as_printed": {
         "abelone": "abelone"
+      },
+      "second": {
+        "95": {
+          "read": "abelone",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "37": {

@@ -68,14 +68,20 @@
     },
     "21": {
       "text": "trap, the curved",
-      "doubt": {
-        "trap,": "two readings differ here"
+      "second": {
+        "16": {
+          "read": "trap,",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "22": {
       "text": "lines representing",
-      "doubt": {
-        "lines": "two readings differ here"
+      "second": {
+        "14": {
+          "read": "lines",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "23": {
@@ -147,8 +153,11 @@
       "meaning": {
         "lehal": "game"
       },
-      "doubt": {
-        "lehal;": "a native word, read once"
+      "second": {
+        "68": {
+          "read": "ame lehal; an",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     }
   }
