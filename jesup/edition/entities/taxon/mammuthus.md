@@ -24,6 +24,12 @@
 |---|---|---|---|---|---|
 | mammoth | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| mammoth | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

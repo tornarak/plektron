@@ -27,6 +27,14 @@
 | россомаха | ru | yes | | | |
 | россомашій | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| wolverene | | yes | | model:claude-opus-5-6 | mz |
+| wolverenes | | yes | | model:claude-opus-5-6 | mz |
+| {eskimo:qa'ps*ik} | ypk | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

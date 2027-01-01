@@ -18,6 +18,12 @@
 | {Kuva'r} | ypk | yes | | | |
 | {Ku'var} | ypk | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Kuva'r} | ypk | no | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 An Asiatic Eskimo of [[place:chaplino]] (Indian Point, Yupik Ungaziq), “the

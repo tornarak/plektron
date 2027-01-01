@@ -16,3 +16,5 @@
 {"action": "zoom", "zoom": 4, "only": "14@93", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[14, 1878, 1480, 2233, 1565]], "reason": "the breve letter against plain ones"}
 {"action": "zoom", "zoom": 4, "only": "17@22", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[17, 622, 1615, 1232, 1710]], "reason": "a plain small capital i on the same page"}
 {"action": "zoom", "zoom": 4, "only": "17@80", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[17, 1490, 1615, 1979, 1710]], "reason": "one mark another reader saw differently"}
+{"action": "zoom", "zoom": 2, "only": "38@0", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 714, 5728, 1994, 5882]], "reason": "is there a dot under the r of taru"}
+{"action": "blind", "images": 1, "boxes": [["1-042", 38, 1029, 5728, 1224, 5882, 4]], "labels": ["38@21"]}

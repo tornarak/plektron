@@ -28,6 +28,12 @@
 |---|---|---|---|---|---|
 | Great-Russians | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Russian | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+
 ## gloss
 
 (unwritten)

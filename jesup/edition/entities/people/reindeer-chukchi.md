@@ -29,6 +29,12 @@
 | чаучу | ckt | yes | | | |
 | {chukchi-materials:c_1a'uc_1u} | | yes | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Reindeer-men | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+
 ## gloss
 
 The inland, reindeer-breeding division of the [[people:chukchi]], as against the

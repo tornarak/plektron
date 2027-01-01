@@ -30,6 +30,13 @@
 | {Yu'i_t} | ypk | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | {Yu-pi'i_t} | ypk | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {eskimo:Ai'vane+n} | ckt | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Asiatic Eskimo | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The book's "Asiatic Eskimo", the Yupik of the Asian shore, as against the

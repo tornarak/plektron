@@ -25,6 +25,12 @@
 | горностай | ru | yes | | | |
 | горностаеву | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| ermine | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 **Trapped as vermin, invoked as a guardian.** The white winter coat, the speed, and the mouse-killing are all one animal.

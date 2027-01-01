@@ -16,6 +16,12 @@
 |---|---|---|---|
 | measles | en | once | |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| measles | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The epidemic Bogoras watched. Brought from Vladivostok by a Russian trader in

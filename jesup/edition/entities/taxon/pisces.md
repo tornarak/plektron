@@ -28,6 +28,12 @@
 | рыбка | ru | once | | model:claude-opus-5-6/reads | mz |
 | рыбина | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| fish | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

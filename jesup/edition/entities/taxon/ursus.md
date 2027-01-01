@@ -27,6 +27,13 @@
 | медвѣдь | ru | once | | | |
 | медвѣжій | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| bear | | once | | model:claude-opus-5-6 | mz |
+| bears | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The book names two bears: [[taxon:ursus-arctos]], the bear of the forest border, which

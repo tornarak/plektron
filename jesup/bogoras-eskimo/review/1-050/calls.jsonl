@@ -13,3 +13,5 @@
 {"action": "pairs", "images": 1, "boxes": [["1-050", 3, 844, 508, 1484, 568, 2], ["1-050", 3, 1033, 508, 1656, 568, 2], ["1-050", 5, 1581, 595, 2251, 672, 2], ["1-050", 15, 527, 1004, 1189, 1085, 2]], "labels": ["3", "3", "5", "15"]}
 {"action": "zoom", "zoom": 4, "only": "15@80", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[15, 1760, 1004, 2278, 1085]], "reason": "the editor's review of an open question"}
 {"action": "sheets", "only": "12,22", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[12, 497, 869, 1372, 952], [22, 398, 1429, 2275, 1508]]}
+{"action": "zoom", "zoom": 2, "only": "18@100", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[18, 1834, 2298, 2512, 2476]], "reason": "is it tako or toko, on his dying"}
+{"action": "blind", "images": 1, "boxes": [["1-050", 18, 1935, 2298, 2446, 2476, 2]], "labels": ["18@83"]}

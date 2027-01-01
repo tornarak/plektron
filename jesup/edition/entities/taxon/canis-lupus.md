@@ -27,6 +27,13 @@
 | волчій | ru | once | | model:claude-opus-5-6/reads | mz |
 | волчище | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| wolf | | once | | model:claude-opus-5-6 | mz |
+| wolves | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "35@46", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[35, 1112, 2420, 1722, 2509]], "reason": "u or small capital u in Nui'ak"}
 {"action": "sheets", "only": "39", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[39, 355, 2661, 2243, 2745]]}
 {"action": "zoom", "zoom": 4, "only": "39@62", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[39, 1309, 2661, 1919, 2745]], "reason": "the editor's review of an open question"}
+{"action": "zoom", "zoom": 2, "only": "35", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[35, 928, 4840, 4486, 5018]], "reason": "Nui'ak or Nu'yak"}

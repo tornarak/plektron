@@ -28,6 +28,13 @@
 | нерпа | ru | yes | | | |
 | нерпичій | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| ringed-seal | | yes | | model:claude-opus-5-6 | mz |
+| ringed-seals | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The ringed seal.

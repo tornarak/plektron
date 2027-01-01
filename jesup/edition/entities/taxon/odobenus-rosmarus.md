@@ -26,6 +26,12 @@
 | моржовый | ru | once | | model:claude-opus-5-6/reads | mz |
 | моржеваго | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| walrus | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

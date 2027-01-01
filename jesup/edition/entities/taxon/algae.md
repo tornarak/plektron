@@ -17,6 +17,12 @@
 |---|---|---|---|
 | seaweed | en | once | |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| seaweed | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 *Seaweed* is not a clade: the red, brown and green algae are three lineages that

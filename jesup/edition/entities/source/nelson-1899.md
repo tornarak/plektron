@@ -15,6 +15,14 @@
 |---|---|---|---|
 | Nelson | | yes | |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| 18th Annual Report of the Bureau of American Ethnology | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| The Eskimo about Bering Strait | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Nelson | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

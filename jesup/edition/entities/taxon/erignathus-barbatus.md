@@ -28,6 +28,13 @@
 | Phoca barbata | la | yes | | | |
 | лахтачный | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| thong-seal | | yes | | model:claude-opus-5-6 | mz |
+| thong-seals | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -17,6 +17,12 @@
 |---|---|---|---|
 | Empetrum nigrum | la | yes | |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Empetrum nigrum | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

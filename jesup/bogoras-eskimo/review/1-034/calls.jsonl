@@ -19,3 +19,5 @@
 {"action": "sheets", "only": "1", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[1, 392, 385, 2275, 472]]}
 {"action": "zoom", "zoom": 4, "only": "6@12", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[6, 546, 622, 1156, 715]], "reason": "the editor's review of an open question"}
 {"action": "zoom", "zoom": 4, "only": "1@15", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[1, 494, 385, 1104, 472]], "reason": "the editor's review of an open question"}
+{"action": "zoom", "zoom": 2, "only": "11", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[11, 906, 1902, 4474, 2068]], "reason": "last letter of the word glossed with one not married: i or small-capital i"}
+{"action": "zoom", "zoom": 2, "only": "10", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 780, 1776, 4550, 1966]], "reason": "last letter of the word glossed with one not married: i or small-capital i"}

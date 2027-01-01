@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The structure of band mz_1-035_l2…mz_1-035_l8 on 1-035. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-035` checks it, and with its commit flag installs it. -->
-<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-035" first="mz_1-035_l2" last="mz_1-035_l8" seen="d022afc8e3" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-035" first="mz_1-035_l2" last="mz_1-035_l8" seen="d022afc8e3" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan; where the song stands in two dialects, the Uñiˊsak word and its English are both under the word of Nɪbuˊkak">
   <lg type="interlinear">
-    <l><seg>iˊma</seg> <seg>itkuwaˊṛmun</seg> <seg>nᴀṛiˊlʻana,</seg> <seg>yaˊñaka.</seg> <seg>Uˊkiṛalwam-ɪtkuˊwaka</seg> <seg>anoˊwaka,</seg></l>
-    <l><seg xml:id="w7">iˊma</seg> <seg xml:id="w8">lʻkwaˊṛmɪ</seg> <seg xml:id="w9">nᴀˊṛlaña,</seg> <seg xml:id="w10">yaˊñaka.</seg> <seg xml:id="w11">Ukiṛaluˊwam-lʻkwaˊṛa</seg> <seg xml:id="w12">noˊxtoka,</seg></l>
-    <l><seg corresp="#w7">even</seg> <seg corresp="#w8">of seaweed</seg> <seg corresp="#w9">I will eat,</seg> <seg corresp="#w10">yaˊñaka.</seg> <seg corresp="#w11">Of the cape of seaweed its</seg> <seg corresp="#w12">I missed it,</seg></l>
-    <l><seg corresp="#w11">Ukiˊṛalwak</seg></l>
-    <l><seg>añayaˊña</seg> <seg>iyañaˊ.</seg> <seg>Cakmaˊñaka</seg> <seg>pekpektuˊṛaka.</seg></l>
-    <l><seg xml:id="w17">añayaˊna</seg> <seg xml:id="w18">iyañaˊ.</seg> <seg xml:id="w19">Čamaˊbuk</seg> <seg xml:id="w20">awaˊxkaka.</seg></l>
-    <l><seg corresp="#w17">añayaˊña</seg> <seg corresp="#w18">iyañaˊ.</seg> <seg corresp="#w19">Yonder (below)</seg> <seg corresp="#w20">I tried to come.</seg></l>
+    <l><seg xml:id="n7">iˊma</seg> <seg xml:id="n8">itkuwaˊṛmun</seg> <seg xml:id="n9">nᴀṛiˊlʻana,</seg> <seg xml:id="n10">yaˊñaka.</seg> <seg xml:id="n11">Uˊkiṛalwam-ɪtkuˊwaka</seg> <seg xml:id="n12">anoˊwaka,</seg></l>
+    <l><seg corresp="#n7">iˊma</seg> <seg corresp="#n8">lʻkwaˊṛmɪ</seg> <seg corresp="#n9">nᴀˊṛlaña,</seg> <seg corresp="#n10">yaˊñaka.</seg> <seg corresp="#n11">Ukiṛaluˊwam-lʻkwaˊṛa</seg> <seg corresp="#n12">noˊxtoka,</seg></l>
+    <l><seg corresp="#n7">even</seg> <seg corresp="#n8">of seaweed</seg> <seg corresp="#n9">I will eat,</seg> <seg corresp="#n10">yaˊñaka.</seg> <seg corresp="#n11">Of the cape of seaweed its</seg> <seg corresp="#n12">I missed it,</seg></l>
+    <l><seg corresp="#n11">Ukiˊṛalwak</seg></l>
+    <l><seg xml:id="n17">añayaˊña</seg> <seg xml:id="n18">iyañaˊ.</seg> <seg xml:id="n19">Cakmaˊñaka</seg> <seg xml:id="n20">pekpektuˊṛaka.</seg></l>
+    <l><seg corresp="#n17">añayaˊna</seg> <seg corresp="#n18">iyañaˊ.</seg> <seg corresp="#n19">Čamaˊbuk</seg> <seg corresp="#n20">awaˊxkaka.</seg></l>
+    <l><seg corresp="#n17">añayaˊña</seg> <seg corresp="#n18">iyañaˊ.</seg> <seg corresp="#n19">Yonder (below)</seg> <seg corresp="#n20">I tried to come.</seg></l>
   </lg>
 </patch>

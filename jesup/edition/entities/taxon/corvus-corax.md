@@ -18,6 +18,14 @@
 | raven | en | yes | | | |
 | ravens | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {eskimo:mi_'taxluk} | ypk | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| raven | | yes | | model:claude-opus-5-6 | mz |
+| ravens | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

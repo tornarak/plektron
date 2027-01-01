@@ -24,6 +24,12 @@
 |---|---|---|---|
 | выдра | ru | once | |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| otter | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

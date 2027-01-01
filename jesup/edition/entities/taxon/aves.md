@@ -31,6 +31,12 @@
 | орлица | ru | once | | model:claude-opus-5-6/reads | mz |
 | орлу | ru | once | the dative | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| eagle | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The birds. Two of the book's English names stand for no single group of them.

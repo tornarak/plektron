@@ -23,6 +23,14 @@
 |---|---|---|---|
 | тунгусъ | ru | yes | |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Tungus | | once | | model:claude-opus-5-6 | mz |
+| {eskimo:Qa'a-ra'mkin} | ckt | yes | | model:claude-opus-5-6 | mz |
+| {eskimo:Kaara'mkak} | und | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -28,6 +28,13 @@
 | мышиный | ru | once | | model:claude-opus-5-6/reads | mz |
 | мышка | ru | no | also «подъ мышкой», under the arm: ruled by line | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| mouse | | once | | model:claude-opus-5-6 | mz |
+| mice | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The book's *mice* are those of chukchi-1-250, where the herdsmen of the {Telqa:'p} are

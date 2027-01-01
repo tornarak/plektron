@@ -17,6 +17,13 @@
 |---|---|---|---|
 | Anser albifrons | la | yes | the white-fronted goose |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| geese | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| Anser albifrons | | yes | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

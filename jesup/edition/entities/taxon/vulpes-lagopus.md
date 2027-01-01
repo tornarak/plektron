@@ -33,6 +33,12 @@
 | песцомъ | ru | once | | | |
 | песцовый | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| polar foxes | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The book says *white fox* and never *arctic fox*, and sets no binomial for it.

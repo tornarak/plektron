@@ -125,10 +125,31 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   `yuwuˊs˙ika`, set against "usual speech".
 - All 39 pages generate and pass.
 
+- **Entries**, 2026-12-31: 114 names, seven Sonnet agents, every row read over by Opus. Nine new entries,
+  eight once two villages were made one (two villages and a cape, Sea-God, Sedna, the jellyfish, the king
+  eider, *Chukchee Mythology*) and some fifty spellings on entries there already, most of them animals.
+  The rest earn none: figures of tales, words of English. `seals` is no spelling here: it stands only in
+  "ringed-seals" and in a "thong-seals" broken over a row. A village named inside an inflected word
+  (`Uñaˊzimun`) is not linked: that wants its case named in the dictionary, and this book does not settle
+  its endings.
+- **The song in two dialects** (1-034, 1-035) is set three rows deep, the word of Uñiˊsak and its English
+  under the word of Nɪbuˊkak.
+- **Proofread**, 2026-12-31, by Opus: the links as a list, then all 39 pages beside their scans. 26
+  issues, two of them the coordinator's; nine went to the editor. Eight words the readers doubted went to
+  a blind reader, and our text was right in every one: the slips are the print's. The lexicon was not
+  gone over as a list, each word having been ruled twice, and no pages were read a second time to
+  measure what this pass misses.
+- **The editor's answers to those issues**, the same day: misprints on 1-017 ("last son"), 1-032, 1-035,
+  1-042, 1-046, 1-047 ("thin", no part of Nelson's title) and 1-050. `awalaˊxpiya` stays as printed, with
+  a note. `Nuiˊak` and `Nuˊyak` are one entry, `place:nuyak`, and the new entries are approved. Which
+  village it is stays open: Nook, on the spit at Port Clarence, is the nearest name in D. J. Ray, "Eskimo
+  Place-Names in Bering Strait and Vicinity", where *nuk* and *nuwak* are words for a point of land;
+  nothing in the book ties the tales to it.
+- `-[x]lua` (1-048, note 1) is not marked as Eskimo: its brackets part the word.
+
 ## Waiting on the editor
 
-- Filed as issues: "Bering Strait thin" (1-047), and `awalaˊxpiya` (1-049), glossed "the one nearest to
-  him" where `awalaˊxpiyan` is twice "the one farthest from him".
+- The note on `awalaˊxpiya` (1-049), which a model worded.
+- The spellings added to older entries, at `#llm` until approved.
 - The 50 glossed blocks and the Contents table (1-007), proposed in `tei/patches/`.
-- What readers doubted or read two ways: `reading doubts --all`.
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-005, 1-009 and 1-011.

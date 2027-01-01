@@ -26,6 +26,13 @@
 | китовый | ru | once | | model:claude-opus-5-6/reads | mz |
 | китище | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| whale | | once | | model:claude-opus-5-6 | mz |
+| whales | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

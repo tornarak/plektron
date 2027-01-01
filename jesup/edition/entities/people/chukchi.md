@@ -38,6 +38,12 @@
 | Чукотскои | ru | yes | | model:claude-opus-5-6/reads | mz |
 | Чюкотскаго | ru | yes | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Chukchee | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The people this book is about, in the book’s own spelling. Bogoras divides them

@@ -27,6 +27,13 @@
 | лисичка | ru | once | | model:claude-opus-5-6/reads | mz |
 | лисице | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| fox | | once | | model:claude-opus-5-6 | mz |
+| foxes | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The foxes. The book names two species and colours them in English —

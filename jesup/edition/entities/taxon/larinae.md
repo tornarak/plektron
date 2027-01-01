@@ -27,6 +27,13 @@
 | gulls | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | sea-gulls | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| gull | | once | | model:claude-opus-5-6 | mz |
+| gulls | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 (unwritten)

@@ -26,6 +26,14 @@
 |---|---|---|---|
 | ракушекъ | ru | once | |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| oysters | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| shell | | once | | model:claude-opus-5-6 | mz |
+| shells | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The shellfish of both books, called *oysters*, *mussels* and *shells*. None is named to

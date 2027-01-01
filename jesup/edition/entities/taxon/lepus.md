@@ -29,6 +29,12 @@
 | зайчикъ | ru | once | | model:claude-opus-5-6/reads | mz |
 | зайцевъ | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| hare | | once | | model:claude-opus-5-6 | mz |
+
 ## gloss
 
 The book says *hare* and gives no Latin name, so which hare it means is not certain.

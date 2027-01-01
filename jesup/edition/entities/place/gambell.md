@@ -21,6 +21,12 @@
 | Gambell | | yes | the modern name; Bogoras never uses it |
 | {=Čibukak} | | yes | GeoNames 5862664 heads the village under this spelling |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {eskimo:Cibu'kak} | ypk | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+
 ## gloss
 
 The Yupik village on the northwest cape of [[land:st-lawrence-island]], and the modern

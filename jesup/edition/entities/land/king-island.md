@@ -24,6 +24,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | {eskimo:Uki'bak} | ypk | yes | | model:claude-opus-5-6 | ed |
+| King Island | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
 
 ## gloss
 
