@@ -33,12 +33,22 @@ texts the same way.
   `MainZone-Other` band**, from under the rule to the last row of gloss, one band for each song or
   saying. An indented row of Chukchee opens no band.
 - **The English over the rule is ordinary paragraphs**, `MainZone-P` and `MainZone-Continued`.
+- **A song whose English is printed as verse is `MainZone-Other`** (the editor, 2027-01-01): each line of it ends
+  where the verse does, short of the margin (1-141, song 3). One band for the song's English, and the
+  Chukchee under the rule is another. English that runs to the margin is a paragraph, though the page calls
+  it a song (1-141, song 4).
 - **Each printed row is one line**, a row of gloss included, however wide its gaps. A second row
   of gloss is a line of its own.
 - The numbers 1, 5, 10 in the right margin count the rows of Chukchee. They stay as the machine has
   them, in the row's line or a line of their own.
 - **The English over a song opens on this page if the song's number does**: it is `MainZone-P`, never
   `MainZone-Continued`, though its first line is flush and the rest set in.
+
+## The key to the letters (1-005, 1-006)
+
+- **The key is one `MainZone-Other` band on each page** (the editor, 2027-01-01), its heads, its tables and the sentences set
+  inside it together: on 1-005 from `VOWELS.` to the last row of consonants, on 1-006 from the top to the
+  last symbol. The prose before and after it is paragraphs.
 
 ## Every page
 

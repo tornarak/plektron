@@ -1,0 +1,132 @@
+{
+ "what": "How each page's first prose line sits, measured off the raster by `harness zones opens`; the seam's ink witness, read by `tei generate`.",
+ "producer": {
+  "step": "harness zones opens",
+  "kind": "rule",
+  "indent_px": 80,
+  "speck_max_w": 4,
+  "speck_min_gap": 70
+ },
+ "pages": {
+  "1-005": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "65c5428e0d80d63d"
+  },
+  "1-007": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "e679d50a5b985ff6"
+  },
+  "1-009": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "c9f51f89de5d88bb"
+  },
+  "1-027": {
+   "opens": "flush to the measure",
+   "indent": 16,
+   "welded": false,
+   "zones": "3c3b7cb6ff22ed28"
+  },
+  "1-036": {
+   "opens": "flush to the measure",
+   "indent": -9,
+   "welded": false,
+   "zones": "b84bff8c44551d00"
+  },
+  "1-051": {
+   "opens": "flush to the measure",
+   "indent": 12,
+   "welded": false,
+   "zones": "bca025a13fd8784e"
+  },
+  "1-066": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "d6bf1d180b891a4e"
+  },
+  "1-067": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "8157de421c8debbe"
+  },
+  "1-085": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "d8ac9236d1378a40"
+  },
+  "1-104": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "9767736bda770404"
+  },
+  "1-114": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "8524a979000300eb"
+  },
+  "1-129": {
+   "opens": "flush to the measure",
+   "indent": -4,
+   "welded": false,
+   "zones": "fafd15f00916db3f"
+  },
+  "1-134": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "8b172a8f970cee39"
+  },
+  "1-139": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "483ae8c1a7eb3fa0"
+  },
+  "1-141": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "848a58ca476f5dd4"
+  },
+  "1-144": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "2ea089edb7aaf69f"
+  },
+  "1-148": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "2378be5a14dcce15"
+  },
+  "1-153": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "c04d876eca14c571"
+  },
+  "1-177": {
+   "opens": "indented",
+   "indent": 217,
+   "welded": false,
+   "zones": "6a1c318f8460f0ae"
+  },
+  "1-184": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "df6dc1fe40ce2832"
+  }
+ }
+}

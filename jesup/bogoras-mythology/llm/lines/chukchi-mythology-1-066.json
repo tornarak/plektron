@@ -1,0 +1,7 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [1860, 1554, 3400, 1648], "note": "in the row boxed whole at line 6", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [3619, 1551, 4637, 1645], "note": "in the row boxed whole at line 6", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [2585, 1754, 4038, 1829], "note": "in the row boxed whole at line 10", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1226, 1554, 1605, 1645], "to": [1226, 1551, 4637, 1648], "note": "one printed row of gloss is one line", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1175, 1758, 2354, 1852], "to": [1175, 1754, 4038, 1852], "note": "one printed row of gloss is one line", "by": "model:deepseek-v4p1-flash-1214"}
+]}

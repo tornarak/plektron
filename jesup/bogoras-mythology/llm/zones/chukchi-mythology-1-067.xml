@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>chukchi-mythology-1-067.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/chukchi-mythology-1-067.xml; in.bands_sha256: bef4c0c9934c5097fb74e983ab251efabd4cef4293ca7555f99f664ed8706c73; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-067/zones.json; in.verdict_sha256: bd53f91f89013e6bb15259cab16207c9943b34751dff8e9a44c8b16ded4aef24; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7050">
+        <TextBlock HPOS="597" VPOS="705" WIDTH="3545" HEIGHT="188" ID="dp_1-067_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="597 705 4142 705 4142 893 597 893"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="597" VPOS="956" WIDTH="3545" HEIGHT="5044" ID="dp_1-067_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="597 956 4142 956 4142 6000 597 6000"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

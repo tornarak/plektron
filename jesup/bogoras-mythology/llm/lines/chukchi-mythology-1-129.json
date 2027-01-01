@@ -1,0 +1,12 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [1750, 1539, 1966, 1637], "note": "second number on the gloss row already boxed whole at line 6", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [2060, 1535, 4093, 1641], "note": "third number on the gloss row already boxed whole at line 6", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [2083, 1817, 4108, 1915], "note": "second number on the gloss row already boxed whole at line 11", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [3333, 1880, 3580, 1985], "note": "second number on the gloss row already boxed whole at line 13", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [2694, 2095, 3313, 2169], "note": "second number on the gloss row already boxed whole at line 16", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [3537, 2095, 3917, 2173], "note": "third number on the gloss row already boxed whole at line 16", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [638, 1543, 1700, 1633], "to": [630, 1535, 4100, 1641], "note": "lines 6, 7 and 8 are three boxes over one printed row of gloss; the conventions make each printed row one line, however wide its gaps: one box round the whole row", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [697, 1821, 2040, 1915], "to": [690, 1817, 4115, 1915], "note": "lines 11 and 12 are two boxes over one printed row of gloss; one printed row is one line: one box round the whole row", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [2154, 1883, 2483, 1981], "to": [2145, 1880, 3720, 1985], "note": "lines 13 and 14 are two boxes over the second row of gloss of that Chukchee row; a second row of gloss is a line of its own, so one box round the whole of it", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [748, 2095, 2553, 2189], "to": [740, 2095, 3925, 2189], "note": "lines 16, 17 and 18 are three boxes over one printed row of gloss; one printed row is one line: one box round the whole row", "by": "model:deepseek-v4p1-flash-1214"}
+]}

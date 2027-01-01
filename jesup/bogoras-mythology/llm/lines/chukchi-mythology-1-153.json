@@ -1,0 +1,4 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [575, 3325, 638, 3407], "note": "line 12 is only the leading dash of the same printed line as line 13 (same baseline: a second number on one printed line); its type is taken in by the box on line 13.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [665, 3301, 4085, 3407], "to": [560, 3295, 4092, 3412], "note": "line 13's box starts at its quote (hpos 665) and leaves out the dialogue dash at the head of the same printed row (line 12's box, hpos 575); two boxes cover one printed line, so one box round the whole row.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

@@ -1,0 +1,19 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [1367, 4762, 1786, 4860], "note": "line 28 is a second number on the same printed row as line 27; each row of the diphthong list is one line and line 27 now carries the whole row.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [2236, 5440, 2330, 5542], "note": "in the row boxed whole beside it", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [2448, 5448, 2538, 5530], "note": "in the row boxed whole beside it", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [2444, 5726, 2530, 5820], "note": "in the row boxed whole beside it", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [1805, 5800, 1899, 5894], "note": "in the row boxed whole beside it", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [697, 4754, 1323, 4852], "to": [690, 4754, 1800, 4860], "note": "the single printed row 'ei ..... \" ei \" vein.' was cut into two boxes (27 and 28); line 27's box is only round the head of the row, so box it round the whole row.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [701, 5244, 1257, 5361], "to": [690, 5262, 1895, 5364], "note": "each printed row of the table is one line", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [685, 5334, 1147, 5440], "to": [690, 5355, 2538, 5436], "note": "each printed row of the table is one line", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [685, 5452, 1308, 5530], "to": [690, 5448, 2752, 5542], "note": "each printed row of the table is one line", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [2644, 5651, 2738, 5690], "to": [1218, 5637, 2728, 5713], "note": "each printed row of the table is one line", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [685, 5702, 1312, 5808], "to": [690, 5724, 2928, 5820], "note": "each printed row of the table is one line", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [685, 5820, 1304, 5906], "to": [690, 5822, 2924, 5912], "note": "each printed row of the table is one line", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [1850, 3462, 2762, 3545], "id": "corr_1-005-3462", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [1878, 3576, 3043, 3638], "id": "corr_1-005-3576", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [1877, 3655, 3043, 3732], "id": "corr_1-005-3655", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [1618, 5546, 2728, 5634], "id": "corr_1-005-5546", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [1628, 5930, 2112, 6008], "id": "corr_1-005-5930", "by": "model:deepseek-v4p1-flash-1214"}
+]}

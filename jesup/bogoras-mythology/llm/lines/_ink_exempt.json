@@ -1,0 +1,87 @@
+{
+ "_about": "Bands of ink that a human has ruled are not a dropped line, in a zone or beside one. Three dispositions: without `covered_by` the ruling says the ink is not type — a printed rule, a footnote separator, a smudge the zoning covers. With `covered_by: N` it says the ink IS type and IS keyed, in line N, whose box strangled it; a clipped folio is the standing case. With `untranscribed` it says the ink IS type and is deliberately NOT keyed, and `x0`/`x1` name its column: the Chukchi column of a parallel text (`1-203`). Each carries the reason it was ruled so, and each is scoped to its own band: exempting a whole page would hide the next dropped line on it. A matched band still reports, flagged `exempted` and carrying its note. This is the *line* layer; a ruling made during zoning lives in gt/zones/_ink_exempt.json. Keyed PP-NNN. On a page in no text yet a line is named by its box, `line`, not its number.",
+ "1-066": [
+  {
+   "x0": 2926,
+   "y0": 3086,
+   "x1": 2952,
+   "y1": 4809,
+   "note": "the vertical column rule printed between the English and Chukchee columns (a printed rule), the ink the unlined row falls on: the two-column stretch has a rule in that strip and no type there; every printed character of the two columns is held by lines 14-60",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-067": [
+  {
+   "x0": 2291,
+   "y0": 2825,
+   "x1": 2399,
+   "y1": 6200,
+   "note": "the printed vertical rule between the two columns (seen at lines 2, 25, 45 and 78), a printed rule and no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 4200,
+   "y0": 3456,
+   "x1": 4268,
+   "y1": 3554,
+   "note": "a solid ink blot in the right margin with no letterform (read '3'); it is no type and every row count of Chukchee rows 5, 10, 15, 20, 25, 30 is already present, so it is a smudge",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-085": [
+  {
+   "x0": 2422,
+   "y0": 954,
+   "x1": 2572,
+   "y1": 2797,
+   "note": "printed vertical rule between the two columns, ink that is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2424,
+   "y0": 3772,
+   "x1": 2519,
+   "y1": 4501,
+   "note": "printed vertical rule between the two columns, ink that is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-114": [
+  {
+   "x0": 2694,
+   "y0": 4511,
+   "x1": 2733,
+   "y1": 5476,
+   "note": "printed vertical rule dividing the two columns (seen in zoom at line 47@100, 54@0, 61@100), not type; the unlined box's left edge overlaps the tails of the left-column line boxes, so omitted clear of them",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-129": [
+  {
+   "x0": 2326,
+   "y0": 2879,
+   "x1": 2396,
+   "y1": 5297,
+   "note": "printed vertical rule between the two columns, ink that is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2245,
+   "y0": 5332,
+   "x1": 2611,
+   "y1": 5621,
+   "note": "printed vertical rule between the two columns at the bottom rows, ink that is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-134": [
+  {
+   "x0": 2711,
+   "y0": 4417,
+   "x1": 2881,
+   "y1": 5385,
+   "note": "the vertical printed rule between the two text columns; it is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ]
+}

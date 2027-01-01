@@ -70,11 +70,12 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 - **DeepSeek trial**, 2027-01-01: twenty unlike pages, $0.41, two cents a page (the estimate was $0.14). All twenty were looked at.
   - Right as they came: the six pages in two columns, the four glossed, 1-129, 1-007, 1-177 and 1-184.
   - Put right by hand: 1-148 and 1-153, a part's title called the running title; 1-144, the English of a song called a
-    continuation; 1-066, rows of gloss left in pieces. `config/zoning.md` now says each of these.
-  - The reviews are in `review/`, not yet accepted. **The rest waits for the editor's word on the trial.**
+    continuation; 1-066, rows of gloss left in pieces; 1-005, where it called the table's last row, `w y`, a smudge. That one
+    was missed on the first look. `zones check` now lists such places (`called_dirt`).
+  - 1-005 and 1-141 follow two rulings of the editor: the key to the letters is one band, and a song's English set as verse is
+    `MainZone-Other`. `config/zoning.md` has both, and a line for each mistake.
+  - All twenty are in `llm/zones/`. The editor has approved sending the rest (2027-01-01).
 
 ## Waiting on the editor
 
 - The header's publication details, a model's reading of the cover and the Contents.
-- **Songs set as verse** (1-141, song 3): the English stands line by line. As a paragraph its lines run together.
-- **The key on 1-005**: two sentences inside the list of vowels are paragraphs of their own in the review.
