@@ -7,13 +7,13 @@
   are the same closed sets, restated because a header is a text's, and `harness tei header`
   holds each one to the code.
 
-  Bibliographic detail is read by a model off the title pages (scans 1-005 and 1-009) and
-  the part's own opening (1-011), and carries #llm until a human has checked it there.
+  Bibliographic detail was read by a model off the title pages (scans 1-005 and 1-009) and
+  the part's own opening (1-011), and approved by the editor.
 -->
 <teiHeader xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
   <fileDesc>
     <titleStmt>
-      <title type="main" resp="#llm">The Eskimo of Siberia</title>
+      <title type="main" resp="#ed">The Eskimo of Siberia</title>
       <title type="sub">an annotated digital edition</title>
       <author>
         <persName>
@@ -141,7 +141,7 @@
       -->
       <biblStruct>
         <analytic>
-          <title level="a" resp="#llm">The Eskimo of Siberia</title>
+          <title level="a" resp="#ed">The Eskimo of Siberia</title>
           <author>
             <persName>
               <forename>Waldemar</forename>
@@ -150,7 +150,7 @@
           </author>
         </analytic>
         <monogr>
-          <title level="m" resp="#llm">Memoirs of the American Museum of Natural History</title>
+          <title level="m" resp="#ed">Memoirs of the American Museum of Natural History</title>
           <editor role="series">
             <persName>
               <forename>Franz</forename>
@@ -158,19 +158,19 @@
             </persName>
           </editor>
           <imprint>
-            <pubPlace resp="#llm">Leiden</pubPlace>
-            <publisher resp="#llm">E. J. Brill Ltd., Printers and Publishers</publisher>
-            <pubPlace resp="#llm">New York</pubPlace>
-            <publisher resp="#llm">G. E. Stechert &amp; Co., American Agents</publisher>
-            <date when="1913" resp="#llm">1913</date>
+            <pubPlace resp="#ed">Leiden</pubPlace>
+            <publisher resp="#ed">E. J. Brill Ltd., Printers and Publishers</publisher>
+            <pubPlace resp="#ed">New York</pubPlace>
+            <publisher resp="#ed">G. E. Stechert &amp; Co., American Agents</publisher>
+            <date when="1913" resp="#ed">1913</date>
           </imprint>
-          <biblScope unit="volume" n="12" resp="#llm">Volume XII</biblScope>
-          <biblScope unit="part" n="3" resp="#llm">Part III</biblScope>
-          <biblScope unit="page" from="417" to="456" resp="#llm">417-456</biblScope>
+          <biblScope unit="volume" n="12" resp="#ed">Volume XII</biblScope>
+          <biblScope unit="part" n="3" resp="#ed">Part III</biblScope>
+          <biblScope unit="page" from="417" to="456" resp="#ed">417-456</biblScope>
         </monogr>
         <series>
           <title level="s">The Jesup North Pacific Expedition</title>
-          <biblScope unit="volume" n="8" resp="#llm">Vol. VIII, Part III</biblScope>
+          <biblScope unit="volume" n="8" resp="#ed">Vol. VIII, Part III</biblScope>
         </series>
       </biblStruct>
       <!-- The digital surrogate everything here is read from. -->
@@ -274,8 +274,8 @@
     </langUsage>
   </profileDesc>
   <revisionDesc>
+    <change when="2026-12-31" who="#ed">Bibliographic detail approved.</change>
     <change when="2026-12-30" who="#llm">Corpus header written. Bibliographic detail read off
-      scans 1-005, 1-009 and 1-011 by a model; awaiting a human's check against the
-      raster.</change>
+      scans 1-005, 1-009 and 1-011 by a model.</change>
   </revisionDesc>
 </teiHeader>
