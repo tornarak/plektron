@@ -3,6 +3,7 @@
 - by: unrecorded
 - review: ed
 - authority: nelson1899
+- link: url:https://archive.org/details/eskimoberingstrait00nelsrich
 
 ## aliases
 

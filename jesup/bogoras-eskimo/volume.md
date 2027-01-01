@@ -145,6 +145,13 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   village it is stays open: Nook, on the spit at Port Clarence, is the nearest name in D. J. Ray, "Eskimo
   Place-Names in Bering Strait and Vicinity", where *nuk* and *nuwak* are words for a point of land;
   nothing in the book ties the tales to it.
+- **Pictures**, 2026-12-31, the editor's choice from the American Museum's Jesup photographs: the boat under
+  sail for the book and its cover (AN1128975), the inside of a house for the tales (AN1128977), the drummers
+  for the songs (AN1128976), a house on St. Lawrence Island for the text (AN1123680): the tale is of a man
+  who finds no food, and that island starved in 1879-80 (Nelson 1899, p. 269). The book prints none.
+- **The text's original** is in Nelson 1899, pp. 474-479, from St. Michael: his English, then his Eskimo with
+  the English under each word, which Bogoras had put into the speech of Uñiˊsak. Nelson's page and line
+  numbers stand in the margin. It settled `awalaˊxpiya` on 1-049: Nelson has "nearest" there.
 - `-[x]lua` (1-048, note 1) is not marked as Eskimo: its brackets part the word.
 
 ## Waiting on the editor

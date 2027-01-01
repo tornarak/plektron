@@ -1,0 +1,21 @@
+{
+  "what": "The picture that heads each part of the book and stands for it in a link preview, keyed by ToC id. The book prints no pictures, so each is a `file:` from outside it, kept under edition/images/, with the `image-source` it was taken from; `image-caption` is the museum's title, shortened, and its credit.",
+  "why": "An editor's choice, as project.json's `image` is, so it is declared and nothing infers one.",
+  "images": {
+    "secI": {
+      "image": "file:edition/images/amnh-AN1128977.jpg",
+      "image-source": "https://digitalcollections.amnh.org/asset-management/2URM1TH02XJZ",
+      "image-caption": "Inside Eskimo house, Siberia, 1901. American Museum of Natural History Library, image AN1128977."
+    },
+    "secII": {
+      "image": "file:edition/images/amnh-AN1128976.jpg",
+      "image-source": "https://digitalcollections.amnh.org/asset-management/2URM1TH02Z9M",
+      "image-caption": "Yupik group singing with instruments in the inner room of a house. American Museum of Natural History Library, image AN1128976."
+    },
+    "secIII": {
+      "image": "file:edition/images/amnh-AN1123680.jpg",
+      "image-source": "https://digitalcollections.amnh.org/asset-management/2URM1THZV0MH",
+      "image-caption": "Yupik house, St. Lawrence Island, 1901. American Museum of Natural History Library, image AN1123680."
+    }
+  }
+}
