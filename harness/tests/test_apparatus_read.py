@@ -392,6 +392,25 @@ def test_the_contents_store(root):
     assert toc_title_resp(root) == "#llm" and len(load_toc(root)) == 7
 
 
+def test_a_heading_that_is_a_part_of_the_book_is_no_entry(root):
+    """Its chapters are level 1 as in any book, each with its part, and no id moves."""
+    from test_chapters import _titled
+
+    from harness.state import load_toc
+    es = [entry("I", "Myths", None, level=1), entry("I", "Feasts", "13"),
+          entry(None, "Whales", "14", level=3),
+          entry("II", "Life", None, "1-012", level=1), entry("I", "Houses", "20", "1-012")]
+    _titled(root, "Myths", "Life")
+    two(root, es)
+    A.accept("contents", root, commit=True)
+    assert [(e["id"], e["level"], e["chapter"], e["part"]) for e in store(root)["entries"]] == [
+        ("secI.I", 1, "I", 1), ("secI.I.1", 2, "I", 1), ("secII.I", 1, "I", 2)]
+    assert [e["counted_in"] for e in load_toc(root)] == [1, 1, 2]
+    assert "counted_in" not in store(root)["entries"][0]
+    _titled(root, "Myths", "Other Things")          # a heading the header does not know
+    assert [e["level"] for e in A._toc(es, root)["entries"]] == [1, 2, 3, 1, 2]
+
+
 def test_an_entry_with_no_number_is_counted_among_its_sisters(root):
     two(root, [entry("III", "Text", "453", level=1),
                entry(None, "The-One-who-finds-Nothing", "453", "1-012")])

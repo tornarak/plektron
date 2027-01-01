@@ -14,13 +14,14 @@ the server's caches.
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import addresses, figrefs
+from . import addresses, figrefs, folios
 from .reference_patterns import Patterns
-from .refs import norm_ref
+from .refs import norm_ref, parse_ref
 
 #: What became of a reference to a picture, in the order a reader meets the states: it
 #: points at one, or one of the three things that stopped it.
@@ -146,8 +147,8 @@ class Targets:
         return None, (f"page {n} is claimed by "
                       + " and ".join(w["ref"] for w in hits))
 
-    def chapter(self, roman: str) -> dict | None:
-        return chapter_entry(self.toc(), roman)
+    def chapter(self, roman: str, part: int | None = None) -> dict | None:
+        return chapter_entry(self.toc(), roman, part)
 
     def text(self, n: str) -> dict | None:
         return text_entry(self.toc(), n, self.level)
@@ -168,7 +169,7 @@ class Targets:
             leaf, why = self.folio(n)
             return (leaf_id(leaf), "") if leaf else ("", why)
         if kind == "chapter":
-            e = self.chapter(n)
+            e = self.chapter(n, cited_part(h, ref))
             return (e["id"], "") if e else ("", f"the Contents has no chapter {n}")
         if kind in ("text", "commentary"):
             t = h.get("text") or n
@@ -192,10 +193,34 @@ def at_folio(index: dict, n: int | str) -> list[dict]:
     return [w for w in hits if w["witness"] == hits[0]["witness"]]
 
 
-def chapter_entry(toc: list[dict], roman: str) -> dict | None:
-    """The ToC entry of the chapter the prose calls by its roman, in either case."""
-    return next((e for e in toc if (e.get("chapter") or "").lower() == roman.lower()
-                 and e.get("level") == CHAPTER and e.get("id")), None)
+def cited_part(h: dict, ref: str) -> int:
+    """The part a chapter cited on page `ref` is in: the one the print names (`Part I,
+    Chapter V`), else the page's own."""
+    return folios.value(h["part"].lower()) if h.get("part") else parse_ref(norm_ref(ref))[0]
+
+
+def chapter_entry(toc: list[dict], roman: str, part: int | None = None) -> dict | None:
+    """The ToC entry of the chapter the prose calls by its roman, in either case.
+
+    `part` counts only where the numbers begin again in each (`counted_in`): a chapter
+    numbered through the book is found from any. With no `part`, a number two of them have
+    names neither."""
+    found = [e for e in toc if (e.get("chapter") or "").lower() == roman.lower()
+             and e.get("level") == CHAPTER and e.get("id")
+             and (part is None or e.get("counted_in") in (None, part))]
+    return found[0] if len(found) == 1 else None
+
+
+_PART = re.compile(r"part-([0-9]+)")
+
+
+def addressed(toc: list[dict], first: str, second: str = "") -> dict | None:
+    """The chapter at `/chapter/FIRST/SECOND`: `xii/religious-ideas` by its roman, and
+    `part-2/xiv-history` by its part and the roman the second half opens with. The title is
+    not looked at, since it may have been amended."""
+    if m := _PART.fullmatch(first.lower()):
+        return chapter_entry(toc, second.partition("-")[0], int(m[1]))
+    return chapter_entry(toc, first)
 
 
 def text_entry(toc: list[dict], n: str, level: int) -> dict | None:

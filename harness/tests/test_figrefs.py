@@ -439,6 +439,22 @@ def test_a_chapter_reference():
     assert _printed("See Chapter VI, section on armor.") == ["chapter::VI"]
 
 
+def test_a_chapter_is_scoped_to_the_part_named_before_it():
+    """*The Koryak*, 2-017."""
+    from harness.reference_patterns import Patterns, incomplete
+    rows = [("chapter", "opens", r"Chapters? "), ("chapter", "number", r"([IVXLC]+)\b"),
+            ("chapter", "joins", r" and ")]
+    assert not incomplete((k, n) for k, n, _ in rows)
+    pats = Patterns([*rows, ("chapter", "within", r"Part ([IVXLC]+), ")])
+    near, far = figrefs.scan("See Chapter IV, and in Part I, Chapter V, the feasts.", pats)
+    assert "part" not in near and (far["part"], far["number"]) == ("I", "V")
+    assert figrefs.mark(far) == ' type="chapter" n="V" cRef="Part I"'
+    assert figrefs.label(far) == "Part I, Chapter V"
+    assert figrefs.unmark("chapter", "V", "Part I") == {
+        "kind": "chapter", "number": "V", "plate": "", "part": "I"}
+    assert figrefs.unmark("page", "5", "Part I") is None
+
+
 def test_a_chapter_reference_tolerates_the_stop_the_page_sets():
     """`2-004` prints `Compare Chapter. XIII.`"""
     assert _printed("Compare Chapter. XIII.") == ["chapter::XIII"]

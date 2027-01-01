@@ -154,7 +154,37 @@ def slugify(text: str) -> str:
     return "-".join(_WORD.findall(s))
 
 
+def part_titles(root: Path) -> dict[int, str]:
+    """`{1: "Religion and Myths"}`: what the book's parts are called, off its header's
+    `<listBibl type="parts">`."""
+    p = Path(root) / "tei" / "corpus-header.xml"
+    return titles_in(etree.parse(str(p))) if p.exists() else {}
+
+
+def titles_in(doc) -> dict[int, str]:
+    """`part_titles` of a document that holds the header, the joined book."""
+    ns = {"t": TEI_NS}
+    return {int(b.get("n")): " ".join("".join(t.itertext()).split())
+            for b in doc.iterfind(".//t:listBibl[@type='parts']/t:bibl[@n]", ns)
+            if (t := b.find("t:title", ns)) is not None}
+
+
+def part_name(titles: dict[int, str], n: int) -> str:
+    """A part as a heading: `Part II. Religion`, or `Part II` where it has no title."""
+    from .folios import roman
+    title = titles.get(n, "")
+    return f"Part {roman(n).upper()}" + (f". {title}" if title else "")
+
+
+def part_said(root: Path, n: int) -> str:
+    return part_name(part_titles(root), n)
+
+
 def _parts(entry: dict) -> tuple[str, ...]:
+    # A number that begins again in each part names a chapter only with its part.
+    if entry.get("counted_in"):
+        return (f"part-{entry['counted_in']}",
+                slugify(f"{entry.get('chapter') or ''} {entry.get('title') or ''}"))
     # Below a chapter, the entry's own printed number leads the title: the 1900
     # *Materials* titles nos. 4 and 5 both «Разсказъ.». A chapter's is in the roman.
     title = entry.get("title") or ""
@@ -170,7 +200,8 @@ def slug(entry: dict) -> str:
 
     **The roman is a segment of its own**, the half that does not move: `toc.json` is
     amended apparatus, so a title can change under a link, and the route resolves on the
-    roman and sends any other spelling to this one.
+    roman and sends any other spelling to this one. Where the numbers begin again in each
+    part the path is `part-2/xiv-history`, and the half that does not move `part-2/xiv`.
     """
     return "/".join(_parts(entry))
 

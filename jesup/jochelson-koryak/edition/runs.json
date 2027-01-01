@@ -1,5 +1,13 @@
 {
   "_about": "Spans of leaves the edition serves as one document. The shape is jesup/bogoras-chukchee/edition/runs.json's `_shape`.",
+  "_text_runs": "Runs of text no milestone opens; The Chukchee's runs.json says what one is.",
+  "text_runs": [
+    {"id": "episodes", "title": "List of Episodes of Koryak Tales compared with Similar or Identical Elements of Other Mythologies", "toc_id": "front.list-of-episodes-of-koryak-tales-compared-with-similar-or-identical-elements-of-other-mythologies", "under": "part-1", "refs": ["1-407", "1-408", "1-409", "1-410", "1-411", "1-412", "1-413", "1-414", "1-415", "1-416", "1-417", "1-418", "1-419", "1-420", "1-421", "1-422", "1-423", "1-424", "1-425", "1-426"], "_why": "The printed Contents lists it beside the chapters, under no number."},
+    {"id": "place-names", "title": "Place Names", "under": "part-1", "refs": ["1-427"], "_why": "The map's explanatory note, lists of its names with their Russian equivalents, as in The Chukchee (the editor's title there)."},
+    {"id": "map", "title": "Map", "under": "part-1", "refs": ["1-429"], "_why": "The folded map, apart from its note, as in The Chukchee."},
+    {"id": "names", "title": "List of Koryak and Allied Names", "under": "part-2", "refs": ["2-485", "2-486", "2-487", "2-488"], "_why": "Bound after the last chapter, and in no list of the printed Contents."},
+    {"id": "index", "title": "Index to Volume VI", "under": "part-2", "refs": ["2-489", "2-490", "2-491", "2-492", "2-493", "2-494", "2-495", "2-496", "2-497", "2-498", "2-499", "2-500", "2-501", "2-502", "2-503", "2-504", "2-505", "2-506", "2-507", "2-508", "2-509", "2-510", "2-511", "2-512", "2-513", "2-514"], "_why": "Leaves of apparatus, not transcribed: one entry in the Contents, and each leaf its scan."}
+  ],
   "runs": [
     {
       "id": "contents",
@@ -43,7 +51,8 @@
         "1-028",
         "1-029"
       ],
-      "source": "edition/authorities.json"
+      "source": "edition/authorities.json",
+      "toc_id": "front.authorities-quoted"
     },
     {
       "id": "alphabet",
@@ -52,7 +61,8 @@
       "refs": [
         "1-030"
       ],
-      "source": "edition/alphabet.json"
+      "source": "edition/alphabet.json",
+      "toc_id": "front.alphabet"
     }
   ]
 }

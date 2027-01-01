@@ -629,7 +629,30 @@ def _toc(es: list[dict], root: Path) -> dict:
             row["id"] += f"-{n}" if n > 1 else ""
     if twice := sorted({r["id"] for r in out if [x["id"] for x in out].count(r["id"]) > 1}):
         raise ValueError(f"two entries would both be {', '.join(twice)}: look at their numbers")
-    return {"entries": out}
+    return {"entries": _by_part(out, root)}
+
+
+def _by_part(rows: list[dict], root: Path) -> list[dict]:
+    """The rows with the headings that are the book's parts taken out: a chapter is level 1
+    in every book, and says its `part`. A heading is a part's where its number and title are
+    those the corpus header gives one; where any of level 1 is not, all of it stays."""
+    from .chapters import part_titles
+    titles = {n: _norm(t) for n, t in part_titles(root).items()}
+    heads = [r for r in rows if r["level"] == 1]
+    part = {r["id"]: folios.value(k) for r in heads if (k := folios.key(r["number"]))}
+    if not heads or not all(r["id"] in part and titles.get(part[r["id"]]) == _norm(r["title"])
+                            for r in heads):
+        return rows
+    out, at, chapter = [], None, None
+    for r in rows:
+        if r["level"] == 1:
+            at = part[r["id"]]
+        elif r["level"] == 0:
+            out.append(r)
+        else:
+            chapter = r["number"] if r["level"] == 2 else chapter
+            out.append({**r, "level": r["level"] - 1, "chapter": chapter, "part": at})
+    return out
 
 
 def _loi(es: list[dict], root: Path) -> dict:

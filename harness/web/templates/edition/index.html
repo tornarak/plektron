@@ -68,7 +68,7 @@
 <ul class='outline'>
 {% for row in rows %}
 {% if row.kind == 'part' %}
-  <li class='ol-part'><h4>Part {{ row.n }}</h4></li>
+  <li class='ol-part'><h4>{{ row.said }}</h4></li>
 {% elif row.kind == 'run' %}
   <li class='ol-run'>
     {% for n in row.nodes %}{{ division(n, row.url) }}{% else

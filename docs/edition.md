@@ -694,6 +694,30 @@ redirect route goes through it: `/edition/page/{ref}`, `/edition/folio/{n}`,
 the anchor is the heading's own fragment (below), inside whichever run holds it —
 and through its folio only where no page has opened it yet.
 
+### Parts, and chapter numbers that begin again
+
+**A chapter is level 1 in `edition/toc.json` in every book**, and a part is no level over it.
+What a part is called is in `tei/corpus-header.xml` (`<listBibl type="parts">`), whether the
+Contents prints it (*The Koryak*) or only the title pages do (*The Chukchee*), and the listing
+heads each part with it, as the sidebar and the EPUB's Contents and menu do. The front matter
+stands before Part I: it is the whole book's. Where the Contents prints the parts, `apparatus accept` takes those
+headings out and each entry says its `part`.
+
+**Whether the numbers begin again is read off the numbers** (`state.restarts`) and declared
+nowhere: *The Chukchee* counts I to XXIII through three parts, *The Koryak* from I in each. Where
+they do, `load_toc` gives each entry `counted_in`, and a number names a chapter only with its part:
+
+| | through the book | in each part |
+|---|---|---|
+| address | `/chapter/xii/religious-ideas` | `/chapter/part-2/xii-family-life` |
+| said | Chapter XII | Part II, Chapter XII |
+| `See Chapter XII` | the one chapter XII | the citing page's own part's |
+| `Part I, Chapter V` | the one chapter V | Part I's: `<ref cRef="Part I">`, by the pattern `chapter`/`within` |
+
+A number two parts have, asked for with neither, is refused. An entry's `id` is never read for
+its part. `chapter_level` (`docs/multitext.md`) is something else: a book read by units smaller
+than a chapter.
+
 ### A chapter's address is its name
 
 A chapter is served at `/chapter/xii/religious-ideas`: `chapters.slug`, the roman

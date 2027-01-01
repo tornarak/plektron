@@ -11,6 +11,7 @@
 {% set errata = items | map(attribute='entry') | select | selectattr('page_printed', 'defined') | list %}
 <ul class='toc'>
 {% for it in items %}
+  {% if it.entry and it.entry.part_head %}<li class='toc-part'>{{ it.entry.part_head }}</li>{% endif %}
   <li class='toc-l{{ it.entry.level or 0 if it.entry else 0 }}{{
     ' leaf-only' if not it.entry }}'{% if it.entry and it.entry.id
     %} id='{{ it.entry.anchor }}'{% endif %}>

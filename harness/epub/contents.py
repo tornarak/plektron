@@ -13,6 +13,7 @@ import re
 
 from lxml import etree
 
+from .. import chapters
 from ..ns import TEI_NS, XML_ID, XML_LANG
 from .xhtml import Part, name_of
 
@@ -54,6 +55,20 @@ def _bound_in(part: Part) -> str:
     return ""
 
 
+def in_parts(parts: list[Part], doc) -> dict[int, str]:
+    """`{id(file): "Part II. Religion"}` for the files of a book in several parts. The front
+    matter is in none: it is the whole book's."""
+    front = {d.get(XML_ID) for d in doc.iterfind(f"{_T}text/{_T}front//{_T}div")}
+    out, now = {}, ""
+    for p in parts:
+        if p.kind not in ADDED and p.el.get(XML_ID) not in front and (
+                now := _bound_in(p) or (now if p.kind == "chapter" else "")):
+            out[id(p)] = now
+    titles = chapters.titles_in(doc)
+    return ({k: chapters.part_name(titles, int(n)) for k, n in out.items()}
+            if len(set(out.values())) > 1 else {})
+
+
 def complete(parts: list[Part], doc) -> None:
     """Add to the Contents page among `parts` what its print leaves out. A book without one
     is left alone."""
@@ -70,11 +85,13 @@ def complete(parts: list[Part], doc) -> None:
             ref.addnext(seg)
             ref.tail, seg.tail = " ", None
 
+    for item in top.findall(f"{_T}item[@rend='part']"):     # the print's own, said again below
+        top.remove(item)
     listed = {ref.get("target"): item for item in top.iterfind(_T + "item")
               if (ref := item.find(_T + "ref")) is not None}
     own = [p for p in parts if p is not page and p.kind not in ADDED
            and p.el.get(XML_ID) in pages]
-    several = len({n for p in own if (n := _bound_in(p))}) > 1
+    within = in_parts(parts, doc)
     last, bound = None, ""
     for part in own:
         target = f"#{part.el.get(XML_ID)}"
@@ -84,8 +101,8 @@ def complete(parts: list[Part], doc) -> None:
                 top.insert(0, item)
             else:
                 last.addnext(item)
-        if several and (now := _bound_in(part)) and now != bound:
-            head = _item(f"Part {now}", english=True)
+        if (now := within.get(id(part), "")) and now != bound:
+            head = _item(now, english=True)
             head.set("type", "part")
             item.addprevious(head)
             bound = now

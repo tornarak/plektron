@@ -48,7 +48,8 @@ def scan(text: str, pats: Patterns) -> list[dict]:
     Returns `{start, end, kind, number, plate}` per **linkable numeral**: `kind` is one
     of `KINDS`, `number` is what the page prints, and `plate` is the roman of the plate a
     figure number is scoped to, or `""`. A commentary note adds `text`, the number of the
-    text it is scoped to. `start`/`end` bound the numeral alone, never the `Fig.` or the
+    text it is scoped to, and a chapter `part`, the roman of the part named before it.
+    `start`/`end` bound the numeral alone, never the `Fig.` or the
     `See p.` before it.
 
     A page reference must prove itself here (its `opens` holds the cue). The others are
@@ -73,8 +74,11 @@ def scan(text: str, pats: Patterns) -> list[dict]:
                 if before is not None and pats.at("figure", "attached").fullmatch(
                         text, before.end(1), m.start()):
                     scope = before.group(1)
+            within = (pats.at(kind, "within") if kind == "chapter" else None)
+            part = next((p.group(1) for p in within.finditer(text, 0, m.start())
+                         if p.end() == m.start()), "") if within else ""
             for n in _run(text, m.end(), kind, pats):
-                add(n, kind, scope)
+                add(n, kind, scope, **({"part": part} if part else {}))
                 if kind == "plate":
                     plates.append(n)
 
@@ -114,6 +118,9 @@ _CREF = re.compile(r"^Plate ([IVXLC]+)$")
 #: The text a commentary note hangs off, `№ 4`, on the plate's terms.
 _TREF = re.compile(r"^№ (\d+)$")
 
+#: The part a chapter's number is scoped to, `Part I`, on the plate's terms.
+_PREF = re.compile(r"^Part ([IVXLC]+)$")
+
 #: What a `<ref>` may be. Only `figure` and `plate` go through `resolve`. A `page` is an
 #: address, sent to `/folio/{n}`, whose refusal page answers a folio with no witness.
 #: `chapter` resolves at serve time through `edition/toc.json` and the folio index.
@@ -137,6 +144,8 @@ def mark(span: dict) -> str:
         out += f' cRef="Plate {span["plate"]}"'
     if span.get("text"):
         out += f' cRef="№ {span["text"]}"'
+    if span.get("part"):
+        out += f' cRef="Part {span["part"]}"'
     return out
 
 
@@ -148,6 +157,8 @@ def label(span: dict) -> str:
         return (f"Plate {span['plate']}, " if span.get("plate") else "") + f"Fig. {n}"
     if kind == "commentary":
         return f"№ {span['text']}, note {n}"
+    if span.get("part"):
+        return f"Part {span['part']}, Chapter {n}"
     return {"plate": "Plate ", "page": "p. ", "chapter": "Chapter ",
             "text": "№ "}.get(kind, f"{kind} ") + n
 
@@ -165,24 +176,30 @@ def unmark(kind: str | None, n: str | None, cref: str | None) -> dict | None:
     """One marked reference read back as a scan span, or `None` if it is not one.
 
     The inverse of `mark`. `None` means the attributes do not spell a reference (a
-    `@type` outside `KINDS`, a missing `@n`, a `@cRef` neither plate nor text), and every
+    `@type` outside `KINDS`, a missing `@n`, a `@cRef` neither plate, text nor part), and every
     caller must treat that as an error, not as an absence.
     """
     if kind not in KINDS or not n:
         return None
-    plate = text = ""
+    plate = text = part = ""
     if cref is not None:
         if (m := _CREF.match(cref)) is not None:
             plate = m.group(1)
         elif (m := _TREF.match(cref)) is not None:
             text = m.group(1)
+        elif (m := _PREF.match(cref)) is not None:
+            part = m.group(1)
         else:
             return None
     if plate and kind != "figure":
         return None                 # only a figure is scoped to a plate
     if bool(text) != (kind == "commentary"):
         return None                 # a note always names its text, nothing else does
+    if part and kind != "chapter":
+        return None                 # only a chapter is scoped to a part
     out = {"kind": kind, "number": n, "plate": plate}
+    if part:
+        out["part"] = part
     if text:
         out["text"] = text
     return out

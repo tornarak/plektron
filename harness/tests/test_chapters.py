@@ -783,9 +783,84 @@ def test_the_outline_heads_each_part(tmp_path, client):
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "2-003", _opens("chII"))
     body = client().get("/edition/").text
-    assert "<h4>Part 1</h4>" in body and "<h4>Part 2</h4>" in body
-    assert body.index("Part 1") < body.index("Chapter I<") \
-        < body.index("Part 2") < body.index("Chapter II")
+    assert body.index("<h4>Part I</h4>") < body.index("Chapter I<") \
+        < body.index("<h4>Part II</h4>") < body.index("Chapter II")
+
+
+def _titled(root: Path, *titles: str) -> None:
+    (root / "tei").mkdir(exist_ok=True)
+    (root / "tei" / "corpus-header.xml").write_text(
+        '<teiHeader xmlns="http://www.tei-c.org/ns/1.0"><listBibl type="parts">'
+        + "".join(f'<bibl n="{n}"><title level="a">{t}</title></bibl>'
+                  for n, t in enumerate(titles, 1))
+        + "</listBibl></teiHeader>", encoding="utf-8")
+
+
+def _restarting(root: Path) -> None:
+    """Two parts, each with a chapter I."""
+    _titled(root, "Myths", "Life")
+    (root / "edition").mkdir(parents=True, exist_ok=True)
+    (root / "edition" / "toc.json").write_text(json.dumps({"entries": [
+        {"level": 1, "chapter": "I", "number": "I", "title": f"Chapter of {n}", "part": n,
+         "page_start": 10 * n, "id": f"sec{n}.I"} for n in (1, 2)]}), encoding="utf-8")
+    page(root, "1-003", _opens("sec1.I"))
+    page(root, "2-003", _opens("sec2.I")
+         + '<p>See Chapter <ref type="chapter" n="I" resp="#mz">I</ref> and Part I, Chapter '
+           '<ref type="chapter" n="I" cRef="Part I" resp="#mz">I</ref>.</p>')
+
+
+def test_numbers_that_begin_again_name_a_chapter_with_its_part(tmp_path, client):
+    _restarting(tmp_path)
+    assert [r["slug"] for r in chapters.runs(tmp_path)] == [
+        "part-1/i-chapter-of-1", "part-2/i-chapter-of-2"]
+    c = client()
+    for name, goes_to in (("part-2/i", "part-2/i-chapter-of-2"),
+                          ("part-1/i-a-title-since-amended", "part-1/i-chapter-of-1")):
+        r = c.get(f"/edition/chapter/{name}", follow_redirects=False)
+        assert r.headers["location"].startswith(f"/edition/chapter/{goes_to}#"), name
+    for name in ("i", "part-3/i", "part-1", "part-1/ii"):
+        assert c.get(f"/edition/chapter/{name}", follow_redirects=False).status_code == 404, name
+
+
+def test_a_cited_chapter_is_the_pages_own_parts_unless_the_print_says(tmp_path, client):
+    _restarting(tmp_path)
+    body = client().get("/edition/chapter/part-2/i-chapter-of-2").text
+    assert re.findall(r'class="chapref"[^>]*href="([^"]+)"', body) == [
+        "/edition/chapter/part-2/i", "/edition/chapter/part-1/i"]
+
+
+def test_each_part_is_headed_by_its_title_and_the_panel_tells_two_chapters_apart(
+        tmp_path, client):
+    _restarting(tmp_path)
+    c = client()
+    body = c.get("/edition/").text
+    assert "<h4>Part I. Myths</h4>" in body and "<h4>Part II. Life</h4>" in body
+    panel = c.get("/edition/chapter/part-2/i-chapter-of-2").text
+    assert "<li class='toc-part'>Part I. Myths</li>" in panel
+    assert "<li class='toc-part'>Part II. Life</li>" in panel
+
+
+def test_the_panel_heads_the_parts_of_a_book_whose_contents_do_not_print_them(
+        tmp_path, client):
+    _toc(tmp_path, "chI", "chII")
+    _titled(tmp_path, "Life", "Religion")
+    page(tmp_path, "1-003", _opens("chI"))
+    page(tmp_path, "2-003", _opens("chII"))
+    panel = client().get("/edition/chapter/i/chapter-i").text
+    assert panel.index("<li class='toc-part'>Part I. Life</li>") \
+        < panel.index("<li class='toc-part'>Part II. Religion</li>")
+
+
+def test_a_part_alone_does_not_change_a_chapters_address(tmp_path):
+    """Numbered through the book: the Contents may say the parts, and no address does."""
+    _toc(tmp_path, "chI", "chII")
+    p = tmp_path / "edition" / "toc.json"
+    doc = json.loads(p.read_text())
+    for n, e in enumerate(doc["entries"], 1):
+        e["part"] = n
+    p.write_text(json.dumps(doc))
+    assert [chapters.slug(e) for e in chapters.load_toc(tmp_path)] == [
+        "i/chapter-i", "ii/chapter-ii"]
 
 
 # ---------------------------------------------------------- the outline's rows

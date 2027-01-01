@@ -1281,7 +1281,7 @@ def _header(root: Path):
 
 
 def _contents(toc: list[dict], title: str, lang: str, ids: set[str], marks: dict[str, object],
-              folios: dict[str, str]):
+              folios: dict[str, str], said_of: Callable[[int], str] = "Part {}".format):
     """The book's Contents as a list, each entry pointing at its division. **Its leaves'
     page marks (`marks`, by leaf) move into it**, as the other printed lists' do."""
     div = _make("div", type="contents", id="contents")
@@ -1292,8 +1292,13 @@ def _contents(toc: list[dict], title: str, lang: str, ids: set[str], marks: dict
     top = _make("list")
     div.append(top)
     stack: list[tuple] = [(0, top)]
+    part = None
     for e in toc:
         depth = max(e.get("level") or 0, 1)
+        if e.get("part") not in (None, part):
+            part = e["part"]
+            stack = [(0, top)]
+            top.append(_make("item", said_of(part), rend="part"))
         while stack[-1][0] >= depth:
             stack.pop()
         into = stack[-1][1]
@@ -1597,8 +1602,10 @@ def _front_parts(root: Path, toc: list[dict], leaves: list[Leaf]) -> dict[str, d
         for b in leaf.blocks:
             if _name(b) == "pb" and b.get("n"):
                 folios.setdefault(b.get("n"), []).append(b.get(_ID))
+    # A printed list is set out of its store, and has its own division (`printed_lists`).
+    lists = {r.get("toc_id") for r in apparatus.load_runs(root)}
     out = {at[0]: e for e in toc if (e.get("level") or 0) == 0 and e.get("id")
-           and len(at := folios.get(str(e.get("page_start")), [])) == 1}
+           and e["id"] not in lists and len(at := folios.get(str(e.get("page_start")), [])) == 1}
     # A leaf that is only a picture, the folded map, would head an empty division.
     text = {leaf.ref for leaf in leaves if len(leaf.blocks) > 1}
     for r in chapters.declared(root):
@@ -1654,7 +1661,8 @@ def build(root: Path, tick: Callable | None = None) -> Book:
             place = front.index(marks[min(marks)])
         source = apparatus.store_for(run, root).get("source") or {}
         front.insert(place, _contents(toc, run.get("title") or "Contents", lang, ids, marks,
-                                      _folios(refs, source)))
+                                      _folios(refs, source),
+                                      lambda n: chapters.part_said(root, n)))
     pages.english.lay(text, toc, lang)
     doc = etree.Element(_T + "TEI", nsmap={None: TEI_NS})
     doc.append(_header(root))

@@ -734,14 +734,17 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
                     f"cross-reference here. Re-run `harness tei generate` for "
                     f'this page, or judge the span yourself and set '
                     f'resp="{PROPOSED}"')
-            elif (hit["kind"], hit["number"], hit["plate"], hit.get("text", "")) != (
+            elif (hit["kind"], hit["number"], hit["plate"], hit.get("text", ""),
+                  hit.get("part", "")) != (
                     handle["kind"], handle["number"], handle["plate"],
-                    handle.get("text", "")):
+                    handle.get("text", ""), handle.get("part", "")):
                 says = f"{hit['kind']} {hit['number']}"
                 if hit["plate"]:
                     says += f", on Plate {hit['plate']}"
                 if hit.get("text"):
                     says += f", of № {hit['text']}"
+                if hit.get("part"):
+                    says += f", of Part {hit['part']}"
                 r.errors.append(
                     f'<ref n={el.get("n")!r} resp="{RULED}"> — the page prints '
                     f"{says} here. A rule-applied mark that disagrees with the "
@@ -754,6 +757,8 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
                 printed += f" (Plate {s['plate']})"
             if s.get("text"):
                 printed += f" (№ {s['text']})"
+            if s.get("part"):
+                printed += f" (Part {s['part']})"
             r.worklist.append(
                 f"{printed} is printed here and carries no <ref> mark: the page was "
                 f"generated before the rule found it — `harness tei generate`")

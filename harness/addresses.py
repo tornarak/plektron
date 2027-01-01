@@ -125,10 +125,11 @@ def cover(toc_id: str = "") -> str:
     return f"cover/{toc_id.lower()}" if toc_id else "cover"
 
 
-def chapter_ref(roman: str) -> str:
+def chapter_ref(roman: str, part: int | None = None) -> str:
     """`See Chapter XII.` → `chapter/xii`. The route forwards a number to its named
-    chapter; the printed case is not part of the address."""
-    return f"chapter/{roman.lower()}"
+    chapter; the printed case is not part of the address. `part` where the numbers begin
+    again in each."""
+    return f"chapter/part-{part}/{roman.lower()}" if part else f"chapter/{roman.lower()}"
 
 
 def form_hash(form: str) -> str:

@@ -68,7 +68,7 @@ a { color:var(--accent) }
    that can hold the book's text: `.location`, the contents panel, a card, a search hit,
    a tree row. */
 #bar .site-title a:not(:first-of-type), #site-foot .refs a, .draft-tag, .run-tag,
-.leaf-tag, .pill, .alpha-sorts .g-key, .outline .ol-part h4, .alpha-sorts th,
+.leaf-tag, .pill, .alpha-sorts .g-key, .alpha-sorts th,
 .run .page-no .opp, ul.tree code.cls {
   font-variant-caps:all-small-caps; letter-spacing:.05em }
 /* The board: the two bands the page sits between. Green on kraft is about 2.5:1, so
@@ -1119,6 +1119,12 @@ html.copying .leaf-at { display:none }
 .run .toc-l0 { margin-top:.8rem; font-weight:600 }
 .run .toc-l1 { margin-top:.9rem; font-size:1.05rem; font-weight:600 }
 .run .toc-l2 { margin-top:.35rem }
+/* A part of the book, over its chapters: as the outline heads one (`.ol-part`). */
+.run .toc .toc-part, #panel-contents .toc-part {
+  margin:1.1rem 0 .25rem; color:var(--dim); border-bottom:1px solid var(--rule) }
+#panel-contents li.toc-part:first-child { margin-top:.2rem }
+/* A chapter with no sections is one all the same. */
+#panel-contents .toc-part ~ .toc-d1 > .toc-title { font-weight:600 }
 .run .toc-l3 { font-size:.92rem }
 .run .toc-l4 { font-size:.88rem; color:var(--dim); font-style: italic; }
 
@@ -1194,7 +1200,7 @@ html.copying .leaf-at { display:none }
 .outline > li { margin:.3rem 0; line-height:1.5; display:flow-root }
 .outline .ol-part { margin-top:1.6rem }
 .outline .ol-part:first-child { margin-top:.4rem }
-.outline .ol-part h4 { margin:0 0 .3rem; font-size:1rem; letter-spacing:.08em;
+.outline .ol-part h4 { margin:0 0 .3rem; font-size:1rem; font-weight:400;
   color:var(--dim); border-bottom:1px solid var(--rule);
   padding-bottom:.15rem }
 .outline .ol-toc { margin-top:.9rem }

@@ -279,14 +279,33 @@ def toc_title_resp(root: Path = Path(".")) -> str | None:
     return ((doc.get("source") or {}).get("resp") or {}).get("title")
 
 
+def restarts(toc: list[dict]) -> bool:
+    """Do the chapter numbers begin again in each part, as *The Koryak*'s do? Read off the
+    numbers: one that two parts both have."""
+    parts: dict[str, set] = {}
+    for e in toc:
+        if e.get("level") == 1 and e.get("part") and e.get("chapter"):
+            parts.setdefault(e["chapter"].lower(), set()).add(e["part"])
+    return any(len(p) > 1 for p in parts.values())
+
+
 def load_toc(root: Path = Path(".")) -> list[dict]:
     """The ToC entries, from either of the file's two top-level shapes: a bare list
-    (which has nowhere to put provenance), or `{"source": …, "entries": […]}`."""
+    (which has nowhere to put provenance), or `{"source": …, "entries": […]}`.
+
+    `part` is the part an entry stands in, where the Contents says. `counted_in` is added
+    here and stored nowhere: the same number, where the chapters of each part are numbered
+    from I. A chapter with none is numbered through the book."""
     p = root / "edition/toc.json"
     if not p.exists():
         return []
     doc = json.loads(p.read_text(encoding="utf-8"))
-    return doc if isinstance(doc, list) else doc.get("entries", [])
+    toc = doc if isinstance(doc, list) else doc.get("entries", [])
+    if restarts(toc):
+        for e in toc:
+            if e.get("part"):
+                e["counted_in"] = e["part"]
+    return toc
 
 
 #: A word is a run of ASCII letters and digits **or Cyrillic letters** (the 1900

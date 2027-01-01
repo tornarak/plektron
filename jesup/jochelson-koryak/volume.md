@@ -164,6 +164,11 @@ How far each page has got is `harness corpus state --all --tally --root jesup/jo
 - **`Ɵ` is a letter of this book**, the capital of `ɵ` (1-285, 2-487); the small capital N that ends `Kičhɪn` on 2-228 is the
   printer's slip, keyed `n` (the editor, 2026-12-31).
 - **Cover**, the editor's choice, 2026-12-31: Plate XII, Fig. 1, the village guardian among sacrificed antlers (1-137).
+- **The contents page**, 2026-12-31: the two parts were stored as entries over the chapters, so no chapter was
+  found and the page listed bare numbers. Chapters are level 1 now and say their `part`, whose titles are in
+  `tei/corpus-header.xml`. Their numbers begin again in Part II (`docs/edition.md`). The List of Episodes, the
+  note on the map's names, the map, the list of names and the Index are `text_runs`. The numbers printed on the
+  front matter and the Index are in `llm/zones/_folios.json`, read off the leaves.
 
 ## Waiting on the editor
 

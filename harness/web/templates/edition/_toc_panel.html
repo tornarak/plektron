@@ -34,6 +34,7 @@
 {% macro rows(nodes) %}
 <ul>
 {% for n in nodes %}
+  {% if n.part_head %}<li class='toc-part'>{{ n.part_head }}</li>{% endif %}
   <li class='toc-d{{ n.depth }}{{ ' here' if n.here }}{{ ' shut' if n.children and not n.open }}'{% if n.id %} data-toc='{{ n.id }}'{% endif %}>
   {% if n.children and n.open %}
     <details open>

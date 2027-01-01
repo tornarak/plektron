@@ -319,13 +319,16 @@ def _outline(request: Request) -> list[dict]:
     walk = tei_html._sorted_refs([*refs, *at.values()])
     rows: list[dict] = []
     part = None
+    # The front matter is the whole book's: the first part begins with its first chapter.
+    begins = next((r for r in walk if any(n.get("level") for n in placed_at.get(r, []))),
+                  walk[0] if walk else "")
     k = 0           # the next top-level division not yet emitted, in ToC order
     # A text bound in one volume (the 1900 *Materials*) gets no part heading.
     several = len({parse_ref(r)[0] for r in walk}) > 1
     for ref in walk:
         p = parse_ref(ref)[0]
-        if p != part and several:
-            rows.append({"kind": "part", "n": p})
+        if p != part and several and (part is not None or ref == begins):
+            rows.append({"kind": "part", "said": chapters.part_said(root, p)})
             part = p
         here = placed_at.get(ref, [])
         if here:
@@ -935,6 +938,16 @@ def _run_items(leaves: list[dict]) -> list[dict]:
     return items
 
 
+def _part_heads(rows: list[dict], root: Path, key: str) -> None:
+    """Mark the first row of each part with the heading it stands under (`part_head`), where
+    the rows say one by `key`."""
+    part = None
+    for r in rows:
+        if (r or {}).get(key) not in (None, part):
+            part = r[key]
+            r["part_head"] = chapters.part_said(root, part)
+
+
 def _folio_url(folio, index: dict, base: str = ui.BASE) -> str:
     """A link to a folio where something witnesses it, else `""`."""
     f = apparatus._as_folio(folio)
@@ -1124,6 +1137,13 @@ def _toc_panel(root: Path, folios: list,
             tally[tid] = tally.get(tid, 0) + n
 
     _mark_tree(tree, here, tally)
+    opened = stores.heads(root)
+    for node in tree:           # the Contents' word for its part, else where it opens
+        at = opened.get(node.get("id")) or []
+        if node.get("level"):
+            node["in_part"] = node.get("part") or (
+                parse_ref(at[0]["ref"])[0] if len(at) == 1 else None)
+    several = len({n.get("in_part") for n in tree} - {None}) > 1
     # Where an entry is talked about, only the rows with a count and the path to each.
     if tally:
         tree = _sparse(tree)
@@ -1140,6 +1160,9 @@ def _toc_panel(root: Path, folios: list,
             if node["children"]:
                 node["open"] = True
                 _unroll(node["children"])
+
+    if several:
+        _part_heads(tree, root, "in_part")
 
     marked = bool(here or tally)
     # The empty answer is said out loud, in the caller's words (`absent`) for `hits`. A
@@ -1189,12 +1212,14 @@ def run_page(request: Request, run_id: str):
     head = ui.norm_ref((run.get("refs") or [""])[0])
     prev, next_ = _neighbours(request, run=run)
     leaves, tail = _run_leaves(run, root, _base(request))
+    items = _run_items(leaves)
+    _part_heads([i["entry"] for i in items], root, "part")
     # The alphabet run is the one whose page is not a list: its chart joins the store's
     # grids to `ipa.RULES`, `ipa.MODERN` and the corpus's own attestation counts.
     return templates.TemplateResponse(
         request,
         "edition/run.html",
-        _ctx(request, run=run, leaves=leaves, items=_run_items(leaves),
+        _ctx(request, run=run, leaves=leaves, items=items,
              tail_items=_run_items(tail),
              chart=stores.alphabet_chart(root) if run.get("kind") == "alphabet" else None,
              here=run["title"],
@@ -1977,16 +2002,17 @@ def chapter(request: Request, roman: str, title: str):
                     and r.get("slug") == f"{roman}/{title}"), None)
         if run is not None:
             return _chapter_page(request, run, root)
-    entry = targets.chapter_entry(load_toc(root), roman)
+    said = f"{roman}/{title}" if roman.lower().startswith("part-") else roman
+    entry = targets.addressed(load_toc(root), roman, title)
     if entry is None:
-        return _refusal(request, {"nearest": []}, f"Chapter {roman}")
+        return _refusal(request, {"nearest": []}, f"Chapter {said}")
     run = next((r for r in stores.runs(root)
                 if r.get("kind") == chapters.KIND and r.get("toc_id") == entry["id"]),
                None)
     if run is not None and title and f"{roman}/{title}" == run["slug"]:
         return _chapter_page(request, run, root)
     out = apparatus.locate(root, toc_id=entry["id"], **_located(request))
-    return _resolved(request, out) or _refusal(request, out, f"Chapter {roman}")
+    return _resolved(request, out) or _refusal(request, out, f"Chapter {said}")
 
 
 @router.get("/toc/{toc_id}")

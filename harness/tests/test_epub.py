@@ -808,7 +808,7 @@ def _outlined():
 def test_the_contents_have_the_parts_the_pages_and_what_the_printed_list_leaves_out(picture):
     page = _xml(_build(picture, _outlined()), "contents.xhtml")
     rows = [_said(li) for li in _all(page, "//h:section/h:ul/h:li")]
-    assert rows[:5] == ["Part 1", "I. Of names 16Of the people 16", "Place Names", "Part 2",
+    assert rows[:5] == ["Part I", "I. Of names 16Of the people 16", "Place Names", "Part II",
                         "II. Of beliefs 277"]
     link, = _all(page, "//h:a[.='Place Names']")
     assert link.get("href") == "place-names.xhtml#place-names"
@@ -839,7 +839,20 @@ def test_a_printed_heading_stands_under_the_one_the_edition_gives(picture):
 
 def test_a_book_in_one_part_has_no_part_heading(picture):
     page = _xml(_build(picture), "contents.xhtml")
-    assert "Part 1" not in _said(page)
+    assert "Part I" not in _said(page)
+
+
+def test_the_menu_has_the_chapters_under_their_parts(picture):
+    doc = _outlined()
+    doc.find(f".//{{{TEI_NS}}}teiHeader").append(etree.fromstring(
+        f'<listBibl xmlns="{TEI_NS}" type="parts"><bibl n="1"><title>Names</title></bibl>'
+        '<bibl n="2"><title>Beliefs</title></bibl></listBibl>'))
+    toc, = _all(_xml(_build(picture, doc), "nav.xhtml"), "//h:nav[@epub:type='toc']")
+    over = {_said(li.find("{*}a")): [_said(a) for a in _all(li, "./h:ol/h:li/h:a")]
+            for li in _all(toc, "./h:ol/h:li")}
+    assert over["Part I. Names"] == ["I. Of names", "Place Names"]
+    assert over["Part II. Beliefs"] == ["II. Of beliefs"]
+    assert list(over)[:3] == ["Title page", "Contents", "Part I. Names"]
 
 
 def test_the_menu_calls_a_list_what_the_edition_does(picture):

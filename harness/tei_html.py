@@ -34,6 +34,7 @@ from .layout import DEFAULT_LANG, native_langs, page_files, ref_of, stem_for
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .refs import norm_ref, ref_in
 from .seam import OPENS_MEANS, part_bearer
+from .targets import cited_part
 from .tei_text import reads
 
 _TAGS = re.compile(r"<[^>]+>")
@@ -576,6 +577,8 @@ class Renderer:
         self.commented: set[str] = set()
         #: `{reference: the note it means}`, this page's rows of `rulings/reference_here`.
         self.means: dict[str, str] = {}
+        #: Chapter numbers begin again in each part (`state.restarts`).
+        self.restarts = False
         #: Inside an erratum's printed reading, whose references are not the text's.
         self.in_sic = False
         #: Notes `_english_noted` took out of the paragraph it is setting, for
@@ -735,7 +738,8 @@ class Renderer:
             # Lowercased (`addresses.chapter_ref`): the roman as printed is not
             # part of the address, and `XII` beside the named chapter's `xii` is
             # two files a folding disk would merge.
-            href = f"{self.base}/{addresses.chapter_ref(handle['number'])}"
+            part = cited_part(handle, self.ref) if self.restarts else None
+            href = f"{self.base}/{addresses.chapter_ref(handle['number'], part)}"
             return f'<a class="chapref" target="_blank" href="{escape(href)}">{body}</a>'
         # A numbered text, and a note of one, the chapter's way: `/text/{n}`
         # looks the number up in `edition/toc.json` and goes to its run. The
@@ -1811,10 +1815,12 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     if text_root is not None:
         from .marks import stem
         from .rulings import references_here
+        from .state import load_toc, restarts
         from .translation import plain
         r.stem = lambda t: stem(t, text_root)
         r.plain = lambda t: plain(t, text_root)
         r.native = native_langs(text_root)
+        r.restarts = restarts(load_toc(text_root))
         r.means = {label: means for (page, label), means
                    in references_here(text_root).items() if page == ref}
     for tr in body.iter(f"{{{TEI_NS}}}transpose"):

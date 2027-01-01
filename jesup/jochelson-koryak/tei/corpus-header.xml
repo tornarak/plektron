@@ -178,6 +178,20 @@
           <biblScope unit="volume" n="6" resp="#llm">Volume VI</biblScope>
         </series>
       </biblStruct>
+      <!-- The parts, titled as the Contents titles them (1-007, 1-011). -->
+      <listBibl type="parts">
+        <bibl n="1">
+          <biblScope unit="part" n="1">Part I</biblScope>
+          <title level="a" resp="#llm">Religion and Myths</title>
+          <date resp="#llm" when="1905">1905</date>
+          <extent>scans 1-001 to 1-430</extent>
+        </bibl>
+        <bibl n="2">
+          <biblScope unit="part" n="2">Part II</biblScope>
+          <title level="a" resp="#llm">Material Culture and Social Organization</title>
+          <extent>scans 2-001 to 2-514</extent>
+        </bibl>
+      </listBibl>
       <!-- The digital surrogate everything here is read from. -->
       <bibl type="surrogate" xml:id="amnh-dl">
         <title>The Koryak. Memoirs of the AMNH ; v. 10, pt.1-2; Publications of the Jesup North

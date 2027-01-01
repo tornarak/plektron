@@ -240,8 +240,10 @@ def _nested(printed, places: xhtml.Places) -> dict[str, tuple[str, str]]:
 _GROUPS = contents.ADDED
 
 
-def _nav(parts: list[Part], places: xhtml.Places, title: str) -> bytes:
-    """The contents, as the book's own nests; the printed page numbers; where things are."""
+def _nav(parts: list[Part], places: xhtml.Places, title: str,
+         within: dict[int, str]) -> bytes:
+    """The contents, as the book's own nests, under its parts (`contents.in_parts`); the
+    printed page numbers; where things are."""
     under = _nested(next((p for p in parts if p.kind == "contents"), None), places)
     rows, group = [], {}
     for part in parts:
@@ -252,6 +254,11 @@ def _nav(parts: list[Part], places: xhtml.Places, title: str) -> bytes:
                 group[under_one] = len(rows)
                 rows.append([f'<a href="{part.name}">{under_one}</a>', ""])
             rows[group[under_one]][1] += f"<li>{link}</li>"
+        elif over := within.get(id(part)):
+            if over not in group:
+                group[over] = len(rows)
+                rows.append([f'<a href="{part.name}">{escape(over)}</a>', ""])
+            rows[group[over]][1] += f"<li>{link}{f'<ol>{nested}</ol>' if nested else ''}</li>"
         else:
             rows.append([link, nested])
     toc = "".join(f"<li>{a}{f'<ol>{sub}</ol>' if sub else ''}</li>" for a, sub in rows)
@@ -447,6 +454,7 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
                        numbers=next(doc.iter(_T + "num"), None) is not None)]
     for p in parts:
         p.lang = "" if id(p) in own else "en"
+    within = contents.in_parts(parts, doc)
     contents.complete(parts, doc)
     places = xhtml.Places(parts, doc)
     files = {p.name: etree.tostring(xhtml.render(p, places), encoding="utf-8",
@@ -456,7 +464,7 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
     if cover is not None:
         # Declared and on no page: a reader app shows it, and Kindle would show it twice.
         files["img/cover.jpg"] = cover
-    files["nav.xhtml"] = _nav(parts, places, book["title"])
+    files["nav.xhtml"] = _nav(parts, places, book["title"], within)
     files[xhtml.CSS] = (_HERE / xhtml.CSS).read_bytes()
     for face in FONTS:
         files[f"fonts/charissil-{face.lower()}.ttf"] = (

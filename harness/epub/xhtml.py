@@ -116,6 +116,10 @@ def split(doc) -> list[Part]:
             elif box.get("type") != "lexicon":        # `back.lexicon_parts` cuts that
                 raise Unknown(f"no rule for back matter of the type {box.get('type')}", box)
     names = [p.name for p in parts]
+    for p in parts:             # a number two parts of the book both have: by its id
+        if p.kind == "chapter" and names.count(p.name) > 1:
+            p.name = file_name(p.el.get(XML_ID))
+    names = [p.name for p in parts]
     if twice := {n for n in names if names.count(n) > 1}:
         raise ValueError(f"two parts of the book would be {', '.join(sorted(twice))}")
     return parts

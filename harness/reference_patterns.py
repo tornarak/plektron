@@ -30,7 +30,9 @@ NAMES: dict[str, dict[str, int]] = {
     "figure": {"opens": 0, "number": 1, "joins": 0, "locants": 0, "attached": 0},
     #: `continues`: a plate run that goes on past a figure, tried before `joins`.
     "plate": {"opens": 0, "number": 1, "joins": 0, "continues": 0},
-    "chapter": {"opens": 0, "number": 1, "joins": 0},
+    #: `within`, which a book may do without (`OPTIONAL`): the part named before it, whose
+    #: number is captured, ending where `opens` begins (`Part I, ` of `Part I, Chapter V`).
+    "chapter": {"opens": 0, "number": 1, "joins": 0, "within": 1},
     #: `opens` holds the cue (`See p.`): a bare page number may be any book's.
     "page": {"opens": 0, "number": 1, "joins": 0},
     #: `issue`, `heading`: what, ending where the sign begins, says it is no reference.
@@ -45,6 +47,10 @@ NAMES: dict[str, dict[str, int]] = {
     #: that author's. `ibid`: what stands for the work last cited.
     "cited": {"locator": 0, "gap": 0, "volume": 0, "run": 0, "furniture": 0, "ibid": 0},
 }
+
+
+#: Rows a kind is whole without.
+OPTIONAL = {("chapter", "within")}
 
 
 def why_not(kind: str, name: str, pattern: str) -> str:
@@ -70,8 +76,8 @@ def incomplete(names: Iterable[tuple[str, str]]) -> str:
     have = set(names)
     out = []
     for kind, rows in NAMES.items():
-        lacks = [n for n in rows if (kind, n) not in have]
-        if lacks and len(lacks) < len(rows):
+        lacks = [n for n in rows if (kind, n) not in have | OPTIONAL]
+        if lacks and any((kind, n) in have for n in rows):
             out.append(f"{kind} has no {', '.join(lacks)}")
     if ("commentary", "opens") in have and ("text", "opens") not in have:
         out.append("commentary has no text to be a note of")

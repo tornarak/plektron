@@ -49,6 +49,19 @@ def test_a_chapter_is_found_by_its_roman_in_any_case_and_never_a_section():
     assert _targets().chapter("XL") is None
 
 
+def test_a_number_two_parts_have_is_the_citing_pages_or_the_part_named():
+    toc = [{"id": f"p{n}", "level": 1, "chapter": "V", "part": n, "counted_in": n}
+           for n in (1, 2)]
+    t = _targets(toc=lambda: toc)
+    assert t.where(_h("chapter", "V"), "2-017") == ("p2", "")
+    assert t.where(_h("chapter", "V", part="I"), "2-017") == ("p1", "")
+    assert t.chapter("V") is None
+
+
+def test_a_chapter_numbered_through_the_book_is_found_from_any_part():
+    assert _targets().where(_h("chapter", "VI"), "3-017") == ("chVI", "")
+
+
 def test_a_text_is_found_by_the_number_the_book_prints_at_the_run_level():
     assert _targets().text("4")["id"] == "n4"
     assert _targets(level=1).text("4") is None

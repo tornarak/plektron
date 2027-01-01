@@ -1061,6 +1061,14 @@ def test_the_contents_points_at_the_printed_lists(listed):
         "#front.authorities", "#chI"]
 
 
+def test_a_list_whose_leaf_has_its_page_number_recorded_is_still_one_division(listed):
+    """*The Koryak*'s works cited, on the page the Contents gives them: once, as the list."""
+    (listed / "gt" / "zones" / "_folios.json").write_text(
+        json.dumps({"1-016": {"n": "3", "printed": True}}))
+    ids = _whole(listed).doc.xpath("//t:div/@xml:id", namespaces=NS)
+    assert ids.count("front.authorities") == 1
+
+
 def test_the_alphabet_is_page_tens_and_not_the_other_volumes(listed):
     """Nor the edition's own account of a letter the page gives no line to. Each sign has the
     edition's IPA, by rule; those with none stay together, as printed."""

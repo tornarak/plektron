@@ -134,6 +134,8 @@ def places(root: Path) -> list[list[str]]:
         kind = ("part" if not e.get("level") or deep < level else "section" if deep > level
                 else "chapter" if level == 1 else "text")
         note = next((under[d] for d in sorted(under, reverse=True) if d < deep), "")
+        if not note and e.get("counted_in"):        # two chapters have its number
+            note = chapters.part_said(root, e["counted_in"])
         run = opened.get(e["id"])
         # A chapter is asked for in either numbering, and the alphabet as the bar calls it.
         number = folios.key(n)

@@ -118,7 +118,7 @@ def test_small_capitals_stay_off_what_can_hold_the_books_text():
     rules = re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", EDITION, flags=re.S))
     capped = " ".join(sel for sel, body in rules if "small-caps" in body)
     assert "draft-tag" in capped          # the search below is looking in the right place
-    for holder in (".location", "#panel-contents", ".card", ".hits", ".tier1", ".lex"):
+    for holder in (".location", "#panel-contents", ".ol-part", ".toc-part", ".card", ".hits", ".tier1", ".lex"):
         assert holder not in capped
 
 
