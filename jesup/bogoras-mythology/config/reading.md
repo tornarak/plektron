@@ -29,6 +29,8 @@ but where they say so.
 - **`˙` is a raised dot after its letter**, and part of the word: `ᴇn˙qaˊm`, `ñeˊus˙qät`.
 - **`ˊ` is a straight stroke leaning right**, and marks stress. A curled comma inside a Chukchee word is a
   slip of the printer's for it: key `ˊ`, and say so in a `doubt`. `Ya’nɵt` on 1-101 is the one known (the editor).
+- **The pause between two vowels is `'`**, the plain apostrophe, whatever its curl on the scan (the editor): `yiñe'a`,
+  in the key on 1-006. It is rare; a mark that leans straight is the stress.
 - **`ᵋ`** is small and raised, and may stand before the stress: `luᵋˊnin`.
 - **A roof, `ê`, or a bowl, `ŭ` `ĭ`**, over the letter. A bowl stands on `e` and `ᴇ` too (`aaˊlomkᴇlên`
   on 1-085), and waits for the editor: key the letter bare, and give the word

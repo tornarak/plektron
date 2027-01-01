@@ -1,0 +1,219 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "10 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "He ate again. “Now we are going to leave you. As soon as we shall see"
+  },
+  "2": {
+   "text": "a floe of sea-ice, though a small one, we shall leave you on it.” Then they"
+  },
+  "3": {
+   "text": "saw one. “Well, your people will be here this [dawn] morning. We are"
+  },
+  "4": {
+   "text": "beginning to feel afraid.” They put him on the ice. “Oh, what are you"
+  },
+  "5": {
+   "text": "doing, you are leaving me alone.” — “It is quite certain, that they will come.”"
+  },
+  "6": {
+   "text": "Then he was told by the walrus, “When you are overtaken by sleep,"
+  },
+  "7": {
+   "text": "roar like a walrus, when you are going to sleep.” Then the walrus dashed on,"
+  },
+  "8": {
+   "text": "plunging on the way. They went away, very far to the open sea. Soon after"
+  },
+  "9": {
+   "text": "that he began to be overtaken by sleep. So he roared like a walrus and"
+  },
+  "10": {
+   "text": "immediately turned into one."
+  },
+  "11": {
+   "text": "When the dawn of the day came, some people approached in a boat and"
+  },
+  "12": {
+   "text": "began to move along towards him. Before they were too near, he awoke."
+  },
+  "13": {
+   "text": "Just when the bowman was going to throw the harpoon, he said, “Oh, what"
+  },
+  "14": {
+   "text": "are you going to do unto me?” — “Oh, dear! Is it not wonderful? You"
+  },
+  "15": {
+   "text": "have become a walrus, and we came near killing you. Oh, whence did you"
+  },
+  "16": {
+   "text": "come back?” — “Truly, it is bad. We come from a settlement of men."
+  },
+  "17": {
+   "text": "Neˊme čipeˊtyiᵋ; ᴇnřaˊq euleteˊlŭm vaˊlɪt temuˊnet. Neˊme qamɪˊtva. “G̣ɪk 1",
+   "native": "Neˊme čipeˊtyiᵋ ᴇnřaˊq euleteˊlŭm vaˊlɪt temuˊnet Neˊme qamɪˊtva G̣ɪk",
+   "doubt": {
+    "Neˊme": "the first one on the line: its stress stroke has a hook at the top, maybe another mark or a damaged sort"
+   },
+   "as_printed": {
+    "vaˊlɪt": "ends in a t on the scan, v a stress l ɪ t"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | č = c+U+030C | ř = r+U+030C | G̣ = G+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "second": {
+    "51": {
+     "read": "vaˊlɪt",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "3": {
+     "read": "Neˊme",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "Again he plunged; this time the oblong formed shells. Again he ate. “Oh,"
+  },
+  "19": {
+   "text": "ᴇʟoˊn, mɪrrapêlaˊño-g̣ɪt. Miteliˊi g̣iˊlg̣ilqäi mɪrreˊluᵋñɪn nŭpluˊqin, ᴇˊn˙kɪ mɪrra-",
+   "native": "ᴇʟoˊn mɪrrapêlaˊño-g̣ɪt Miteliˊi g̣iˊlg̣ilqäi mɪrreˊluᵋñɪn nŭpluˊqin ᴇˊn˙kɪ mɪrra-",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "20": {
+   "text": "there, we are going to leave As soon as a sea-ice- we shall see a small one, there we will"
+  },
+  "21": {
+   "text": "thee. floe"
+  },
+  "22": {
+   "text": "pêlaˊ-g̣ɪt.” G̣uq, qailhɪnaˊn˙g̣êt ŭm neˊluᵋn. “G̣uq, aˊmᴇn ŭm ᴇʟoˊn woˊtɪn-",
+   "native": "pêlaˊ-g̣ɪt G̣uq qailhɪnaˊn˙g̣êt ŭm neˊluᵋn G̣uq aˊmᴇn ŭm ᴇʟoˊn woˊtɪn-",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ŭ = u+U+0306 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "23": {
+   "text": "leave thee.” Oh, indeed they saw it. “Oh, well there on this"
+  },
+  "24": {
+   "text": "ɪrg̣ɪroˊk tuˊrg̣in reˊmkɪn qäˊiñun reˊlqɪä, mɪtaqalêñoˊtɪ.” G̣uq, eˊnmen ñeiˊpeäᵋn.",
+   "native": "ɪrg̣ɪroˊk tuˊrg̣in reˊmkɪn qäˊiñun reˊlqɪä mɪtaqalêñoˊtɪ G̣uq eˊnmen ñeiˊpeäᵋn",
+   "as_printed": {
+    "tuˊrg̣in": "begins with a t on the scan, dot under the g"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᵋ = U+1D4B",
+   "second": {
+    "15": {
+     "read": "tuˊrg̣in",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "dawn your people it seems will come we begin to be Oh, then they put him"
+  },
+  "26": {
+   "text": "(on the water), afraid.” on."
+  },
+  "27": {
+   "text": "“G̣uq, tɪteˊñet-tuˊri, ênapêlarkɪnêˊtɪk.” — “G̣uq, aˊmᴇn ŭm g̣uˊnä, reˊpkirg̣äᵋ.” 5",
+   "native": "G̣uq tɪteˊñet-tuˊri ênapêlarkɪnêˊtɪk G̣uq aˊmᴇn ŭm g̣uˊnä reˊpkirg̣äᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | G̣ = G+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "28": {
+   "text": "“Oh, wonder you are, you are leaving me.” — “Oh, however certainly, they will come.”"
+  },
+  "29": {
+   "text": "Eˊur rɪrkaˊta iˊunin, “Eˊur yɪˊlqä narayoᵋˊ-g̣it, muruˊwmil qaiñeˊi yɪˊlqaññok.”",
+   "native": "Eˊur rɪrkaˊta iˊunin Eˊur yɪˊlqä narayoᵋˊ-g̣it muruˊwmil qaiñeˊi yɪˊlqaññok",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "30": {
+   "text": "And by the he was “And by the wilt be thou in our likeness roar going to sleep.”"
+  },
+  "31": {
+   "text": "walrus told, when sleep overtaken"
+  },
+  "32": {
+   "text": "Eˊnmen piuˊriiᵋ, g̣āˊnqan, g̣ɪnoˊnêtɪ rɪˊrkɪ newkweˊtqin. Eˊnmen yiˊlqä nayoᵋˊñ-",
+   "native": "Eˊnmen piuˊriiᵋ g̣āˊnqan g̣ɪnoˊnêtɪ rɪˊrkɪ newkweˊtqin Eˊnmen yiˊlqä nayoᵋˊñ-",
+   "doubt": {
+    "g̣āˊnqan": "g̣äˊnqan, if the flat bar over the first a is two dots run together"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ā = a+U+0304 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "second": {
+    "26": {
+     "read": "g̣āˊnqan,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "Then he dashed there (very to the middle the go away. Then by the he began to"
+  },
+  "34": {
+   "text": "on plunging far), walrus sleep be"
+  },
+  "35": {
+   "text": "ñoêᵋ, rɪrkaˊmêl eiñeˊiᵋ, yɪlqäˊtyiᵋ, luˊur rɪrkaˊnɵ g̣eneˊʟ̣in.",
+   "native": "ñoêᵋ rɪrkaˊmêl eiñeˊiᵋ yɪlqäˊtyiᵋ luˊur rɪrkaˊnɵ g̣eneˊʟ̣in",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "36": {
+   "text": "over- in the walrus’ he roared, he slept, and to the walrus’ he became."
+  },
+  "37": {
+   "text": "taken, likeness only"
+  },
+  "38": {
+   "text": "Eˊur g̣ɪrg̣ɪrontaˊʟên, aᵋˊttwɪlä nɪčamɪtaqên. Eˊčhi eimeˊwkwäᵋt, kɪyeˊwkwɪᵋ.",
+   "native": "Eˊur g̣ɪrg̣ɪrontaˊʟên aᵋˊttwɪlä nɪčamɪtaqên Eˊčhi eimeˊwkwäᵋt kɪyeˊwkwɪᵋ",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "39": {
+   "text": "Then it went to the dawn, by the boat’s he was crept along Before they approached, he awoke."
+  },
+  "40": {
+   "text": "men to.",
+   "as_printed": {
+    "to.": "a full stop after to on the scan"
+   },
+   "second": {
+    "78": {
+     "read": "to.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "Eˊnmen eˊčhi reᵋˊrɪlä teˊg̣rɪrkɪnin, luˊur iˊwkwiᵋ, “G̣uq, inenreqeurkɪniˊtɪk?” — 10",
+   "native": "Eˊnmen eˊčhi reᵋˊrɪlä teˊg̣rɪrkɪnin luˊur iˊwkwiᵋ G̣uq inenreqeurkɪniˊtɪk",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "42": {
+   "text": "Then before by the bow- he was flung at, then he said, “Oh, what are you going to do"
+  },
+  "43": {
+   "text": "man (with the harpoon), only with me?” —"
+  },
+  "44": {
+   "text": "“G̣uk, ɪnaˊnkên, ŭm kɪmeˊk. Tɪteˊñet-i-g̣ɪt, rɪrkaˊnɵ nɪneˊl-i-g̣ɪt. Kɪmeˊk",
+   "native": "G̣uk ɪnaˊnkên ŭm kɪmeˊk Tɪteˊñet-i-g̣ɪt rɪrkaˊnɵ nɪneˊl-i-g̣ɪt Kɪmeˊk",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | G̣ = G+U+0323"
+  },
+  "45": {
+   "text": "“Oh, [surprise] almost. Wonder art thou, to the walrus become art thou. Almost"
+  },
+  "46": {
+   "text": "mɪtɪˊnmuut. G̣u, mêˊñko lŭˊmña pɪˊntɪqätyiᵋ?” — “Eᵋˊtqi, iᵋˊtɪk ŭm qaiˊvᴇ nɪm-",
+   "native": "mɪtɪˊnmuut G̣u mêˊñko lŭˊmña pɪˊntɪqätyiᵋ Eᵋˊtqi iᵋˊtɪk ŭm qaiˊvᴇ nɪm-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | G̣ = G+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "47": {
+   "text": "we killed thee. Oh, whence again thou appearest?” — “It is bad, well indeed"
+  }
+ }
+}

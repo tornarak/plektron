@@ -1,0 +1,252 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 17"
+  },
+  "1": {
+   "text": "[himself] flew up and just went up clattering. The shaman from St. Lawrence"
+  },
+  "2": {
+   "text": "Island said to the other one, “Well, now it is your turn.” He gave him the"
+  },
+  "3": {
+   "text": "wrist-bands. “You will fly up, then you will fall down again and plunge into"
+  },
+  "4": {
+   "text": "the ground.” Then the western shaman flew up. Slowly moving he fell"
+  },
+  "5": {
+   "text": "down. Then he plunged into the ground and was submerged as in water."
+  },
+  "6": {
+   "text": "After a while he re-appeared. He said, “Oh, oh, indeed; Keˊmneku is talked",
+   "native": "Keˊmneku",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "about. How is it now? I am unable (to pursue him). Still before this in"
+  },
+  "8": {
+   "text": "my own mind I thought I could hardly be pursued by anyone. Oh, oh, truly;"
+  },
+  "9": {
+   "text": "Keˊmneku has been talked about. How is it now? You have vanquished",
+   "native": "Keˊmneku",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "me. Oh, let us go away!” Then the western shaman flew up. They were"
+  },
+  "11": {
+   "text": "travelling at night. In one night they travelled flying through every land."
+  },
+  "12": {
+   "text": "Keˊmneku said. “I am going away.”",
+   "native": "Keˊmneku",
+   "as_printed": {
+    "said.": "a full stop is printed after said, not a comma"
+   },
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "35": {
+     "read": "said.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "The western shaman came home. He said to his companions, “I saw a"
+  },
+  "14": {
+   "text": "shaman from St. Lawrence Island. I was unable to follow him.” — “You"
+  },
+  "15": {
+   "text": "lie.” — “Indeed, it is true.” — “Well then, what kind (of a shaman) was he?”"
+  },
+  "16": {
+   "text": "He showed the necklace. “This is his necklace.” — “You lie. You have"
+  },
+  "17": {
+   "text": "Eˊnmen liˊen wŭrg̣ɪrg̣eˊtyiᵋ. Eiwhueˊlä iˊunin qol, “G̣ɪ, g̣ɪnřaˊq!” Mɪng̣êˊlg̣ɪt 1",
+   "native": "Eˊnmen liˊen wŭrg̣ɪrg̣eˊtyiᵋ Eiwhueˊlä iˊunin qol G̣ɪ g̣ɪnřaˊq Mɪng̣êˊlg̣ɪt",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | g̣ = g+U+0323 | ᵋ = U+1D4B | ä = a+U+0308 | G̣ = G+U+0323 | ř = r+U+030C | ê = e+U+0302"
+  },
+  "18": {
+   "text": "And only he clattered. By that of he was the “Oh, thou now!” Wrist-bands"
+  },
+  "19": {
+   "text": "St. Lawrence spoken to other one,"
+  },
+  "20": {
+   "text": "yɪˊlninet. “G̣ɪk, reriˊñeäᵋ, neˊme qereˊtyiᵋ, notaˊs˙qêtɪ qäčɪpeˊtyiᵋ.” Eˊnmen",
+   "native": "yɪˊlninet G̣ɪk reriˊñeäᵋ neˊme qereˊtyiᵋ notaˊs˙qêtɪ qäčɪpeˊtyiᵋ Eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | G̣ = G+U+0323 | ñ = n+U+0303 | ä = a+U+0308 | ᵋ = U+1D4B | ˙ = U+02D9 | ê = e+U+0302 | č = c+U+030C"
+  },
+  "21": {
+   "text": "he gave them. “Oh, (when) thou again fall dawn, into the ground plunge down.” Then",
+   "misprint": {
+    "dawn": "down"
+   }
+  },
+  "22": {
+   "text": "wilt fly up,"
+  },
+  "23": {
+   "text": "riñeˊiᵋ eig̣ɪˊs˙q-eñeˊñɪlɪn. Eˊnmen aˊun-tɪlaˊg̣tɪ-m ereˊtyiᵋ. Eˊnmen čipeˊtyiᵋ,",
+   "native": "riñeˊiᵋ eig̣ɪˊs˙q-eñeˊñɪlɪn Eˊnmen aˊun-tɪlaˊg̣tɪ-m ereˊtyiᵋ Eˊnmen čipeˊtyiᵋ",
+   "note": "a small mark under the last ɪ of eig̣ɪˊs˙q-eñeˊñɪlɪn is a speck",
+   "class": "artifact",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | č = c+U+030C"
+  },
+  "24": {
+   "text": "flew up western shaman. Then with slow motion he fell down. Then he plunged in,"
+  },
+  "25": {
+   "text": "naqaˊm lŭˊmña qänuˊr mêmlɪčɪkouˊtɪ erg̣eweˊtyiᵋ. Pɪˊntɪqätyiᵋ. Iˊwkwiᵋ ᴇnñoˊt,",
+   "native": "naqaˊm lŭˊmña qänuˊr mêmlɪčɪkouˊtɪ erg̣eweˊtyiᵋ Pɪˊntɪqätyiᵋ Iˊwkwiᵋ ᴇnñoˊt",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ñ = n+U+0303 | ä = a+U+0308 | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B | ᴇ = U+1D07",
+   "as_printed": {
+    "naqaˊm": "the stress stands after the second a",
+    "ᴇnñoˊt": "the stress stands after the o, none after the small capital ᴇ"
+   },
+   "second": {
+    "4": {
+     "read": "naqaˊm",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "ᴇnñoˊt,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "but again like into the water he was submerged. He appeared. He said so,"
+  },
+  "27": {
+   "text": "“Kaˊko, Keˊmneku, qailhɪnaˊn˙g̣êt nɪˊrg̣ɪpatqên. Reᵋˊqu lŭˊmña? Kɪleuˊ mɪl- 5",
+   "native": "Kaˊko Keˊmneku qailhɪnaˊn˙g̣êt nɪˊrg̣ɪpatqên Reᵋˊqu lŭˊmña Kɪleuˊ mɪl-",
+   "note": "a dot below the hyphen of mɪl- is a speck",
+   "class": "artifact",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9 | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B | ŭ = u+U+0306 | ñ = n+U+0303"
+  },
+  "28": {
+   "text": "“Oho, Keˊmneku, indeed he was talked about. How is it now? To follow I",
+   "native": "Keˊmneku",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "vaˊwkwaᵋn. Aˊmᴇn čit gŭmuˊw-čiˊmg̣utä aᵋqaˊ-rkɪla g̣eneˊl-i-ŭm. Kaˊko, qail-",
+   "native": "vaˊwkwaᵋn Aˊmᴇn čit gŭmuˊw-čiˊmg̣utä aᵋqaˊ-rkɪla g̣eneˊl-i-ŭm Kaˊko qail-",
+   "as_printed": {
+    "gŭmuˊw-čiˊmg̣utä": "no dot under the first g, looked at twice; the second g has one"
+   },
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ᴇ = U+1D07 | č = c+U+030C | ŭ = u+U+0306 | g̣ = g+U+0323 | ä = a+U+0308 | ɪ = U+026A",
+   "second": {
+    "38": {
+     "read": "gŭmuˊw-čiˊmg̣utä",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "would not be But before in my own mind hardly to be I have become. Oho,"
+  },
+  "31": {
+   "text": "able. this pursued",
+   "as_printed": {
+    "this": "t, h, i with its dot, s; no second t"
+   },
+   "second": {
+    "44": {
+     "read": "this",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "hɪnaˊn˙g̣êt nɪrg̣ɪpaˊtqên, Keˊmneku. Reᵋˊqu lŭˊmña? ineteñɪnpiˊlkuun. G̣uq,",
+   "native": "hɪnaˊn˙g̣êt nɪrg̣ɪpaˊtqên Keˊmneku Reᵋˊqu lŭˊmña ineteñɪnpiˊlkuun G̣uq",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | g̣ = g+U+0323 | ê = e+U+0302 | ᵋ = U+1D4B | ŭ = u+U+0306 | ñ = n+U+0303 | G̣ = G+U+0323"
+  },
+  "33": {
+   "text": "indeed he was talked about, Keˊmneku. How is it now? thou hast well van- Oh,",
+   "native": "Keˊmneku",
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "quished me."
+  },
+  "35": {
+   "text": "aˊmᴇn ŭm mneˊwkwenmɪk!” Eˊnmen riñeˊiᵋ eig̣ɪˊs˙q-eñeˊñɪlɪn. Nɪkiˊtä vai",
+   "native": "aˊmᴇn ŭm mneˊwkwenmɪk Eˊnmen riñeˊiᵋ eig̣ɪˊs˙q-eñeˊñɪlɪn Nɪkiˊtä vai",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ɪ = U+026A | ñ = n+U+0303 | ᵋ = U+1D4B | g̣ = g+U+0323 | ˙ = U+02D9 | ä = a+U+0308"
+  },
+  "36": {
+   "text": "however, let us go away!” Then flew up western shaman. In the night-"
+  },
+  "37": {
+   "text": "time"
+  },
+  "38": {
+   "text": "eˊnmen nɪleiˊvuqinet. ᴇnneˊn˙-nɪkiˊtä g̣aˊmg̣a-notaiˊpŭ nɪleiˊvuqinet riñeˊtä. G̣ɪk,",
+   "native": "eˊnmen nɪleiˊvuqinet ᴇnneˊn˙-nɪkiˊtä g̣aˊmg̣a-notaiˊpŭ nɪleiˊvuqinet riñeˊtä G̣ɪk",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ä = a+U+0308 | g̣ = g+U+0323 | ŭ = u+U+0306 | ñ = n+U+0303 | G̣ = G+U+0323"
+  },
+  "39": {
+   "text": "then they are travelling. In one night through every land they travelled flying. Oh,"
+  },
+  "40": {
+   "text": "Keˊmneku iˊwkwiᵋ, “G̣ɪk, aˊmᴇn ŭm mewkweˊtyäᵋk.” 10",
+   "native": "Keˊmneku iˊwkwiᵋ G̣ɪk aˊmᴇn ŭm mewkweˊtyäᵋk",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | G̣ = G+U+0323 | ɪ = U+026A | ᴇ = U+1D07 | ŭ = u+U+0306 | ä = a+U+0308"
+  },
+  "41": {
+   "text": "Keˊmneku said, “Oh, but I will depart.”",
+   "native": "Keˊmneku",
+   "resolved": "ˊ = U+02CA"
+  },
+  "42": {
+   "text": "Pŭkiˊrg̣iᵋ eig̣ɪˊs˙q-eñeˊñɪlɪn. Niniˊuqinet tuˊmg̣ɪt, “Eiwhueˊ-eñeˊñɪlɪn tɪluᵋˊäᵋn,",
+   "native": "Pŭkiˊrg̣iᵋ eig̣ɪˊs˙q-eñeˊñɪlɪn Niniˊuqinet tuˊmg̣ɪt Eiwhueˊ-eñeˊñɪlɪn tɪluᵋˊäᵋn",
+   "note": "a small mark under the second ñ of Eiwhueˊ-eñeˊñɪlɪn is a speck",
+   "class": "artifact",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | ɪ = U+026A | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308"
+  },
+  "43": {
+   "text": "Came (home) western shaman. He said to them to the “St. Lawrence shaman, I saw him,"
+  },
+  "44": {
+   "text": "companions,"
+  },
+  "45": {
+   "text": "kɪleuˊ tɪmeteˊwkwäᵋn.” — “Näᵋˊr-i-g̣it!” — “Qaiˊvᴇ.” — “Kɪtauˊ qun, miˊñkri",
+   "native": "kɪleuˊ tɪmeteˊwkwäᵋn Näᵋˊr-i-g̣it Qaiˊvᴇ Kɪtauˊ qun miˊñkri",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323 | ᴇ = U+1D07 | ñ = n+U+0303"
+  },
+  "46": {
+   "text": "pursue I could him not.” — “Lying art thou!” — “Indeed.” — “Well then, how"
+  },
+  "47": {
+   "text": "niˊtqin?” Êᵋˊnnɪčhɪn rɪkalêrouˊnên. “Eˊnmen ŭm vai ᴇniˊn êᵋˊnnɪčhɪt.” —",
+   "native": "niˊtqin Êᵋˊnnɪčhɪn rɪkalêrouˊnên Eˊnmen ŭm vai ᴇniˊn êᵋˊnnɪčhɪt",
+   "resolved": "ˊ = U+02CA | Ê = E+U+0302 | ᵋ = U+1D4B | ɪ = U+026A | č = c+U+030C | ê = e+U+0302 | ŭ = u+U+0306 | ᴇ = U+1D07",
+   "as_printed": {
+    "niˊtqin": "a t after the stressed i, and no u"
+   },
+   "second": {
+    "5": {
+     "read": "niˊtqin?”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "48": {
+   "text": "was he?” Necklace he showed it. “And this his necklace.” —"
+  }
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "8 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "the strangers, they took captive those two men. They bound the shaman, the"
+  },
+  "2": {
+   "text": "other one they killed with a drill, having perforated his head at the crown."
+  },
+  "3": {
+   "text": "After that they set free the shaman, intending to keep him as a slave."
+  },
+  "4": {
+   "text": "He passed there only one night. When they were about to go to sleep,"
+  },
+  "5": {
+   "text": "he went out and shouted toward the sea, calling the walrus spirit. Immediately"
+  },
+  "6": {
+   "text": "from afar came the walrus. Oh, oh, the walrus came. Indeed, they were"
+  },
+  "7": {
+   "text": "(as numerous) as sand. He walked along over their heads and went away."
+  },
+  "8": {
+   "text": "Then also the walrus which he had passed would come up in front. An old"
+  },
+  "9": {
+   "text": "male walrus said, “Oh, now we are nearing the land. Your people are eager"
+  },
+  "10": {
+   "text": "to pursue us. Oh, therefore some of us are going away. It seems that your"
+  },
+  "11": {
+   "text": "people are bad.” Oh, he said to two walrus, two year old ones, “Let us"
+  },
+  "12": {
+   "text": "carry away our guest.” By one of them he was made to sit on its body,"
+  },
+  "13": {
+   "text": "and it dashed on, plunging along. The old walrus, the one that was most"
+  },
+  "14": {
+   "text": "clever, followed it (like a leader). When one walrus got tired, he was made"
+  },
+  "15": {
+   "text": "to sit on the other one."
+  },
+  "16": {
+   "text": "When night came, they found a floe of sea-ice. The old walrus said,"
+  },
+  "17": {
+   "text": "oraˊwêʟ̣at. Eñeˊñɪlɪn nelpiniˊtyäᵋn, qol ŭm naˊnmɪrkɪn, eˊnmen räˊyipä lautêˊpŭ 1",
+   "native": "oraˊwêʟ̣at Eñeˊñɪlɪn nelpiniˊtyäᵋn qol ŭm naˊnmɪrkɪn eˊnmen räˊyipä lautêˊpŭ",
+   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B",
+   "as_printed": {
+    "oraˊwêʟ̣at": "scan shows ʟ with a dot under it and a final t",
+    "Eñeˊñɪlɪn": "scan shows two barred small capital i and a final n"
+   },
+   "second": {
+    "6": {
+     "read": "oraˊwêʟ̣at.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "19": {
+     "read": "Eñeˊñɪlɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "men. Shaman they bound, the other one they killed, then with a drill on head"
+  },
+  "19": {
+   "text": "kanoˊtkɪng̣ŭpŭ naˊnmuaᵋn. ᴇn˙qaˊm eñeˊñɪlɪn ŭm nerriˊlhäᵋn, puˊrelu nal-",
+   "native": "kanoˊtkɪng̣ŭpŭ naˊnmuaᵋn ᴇn˙qaˊm eñeˊñɪlɪn ŭm nerriˊlhäᵋn puˊrelu nal-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "20": {
+   "text": "on crown’s top they killed him. Then shaman they set him free, for a slave they"
+  },
+  "21": {
+   "text": "hɪññoˊaᵋn.",
+   "native": "hɪññoˊaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "22": {
+   "text": "began to have him."
+  },
+  "23": {
+   "text": "Liˊen quneˊče kiˊwkwiᵋ. Eˊčhi yɪlqäˊtyät, g̣antoˊlên, rɪˊrka-kaˊla eiñeuˊnin,",
+   "native": "Liˊen quneˊče kiˊwkwiᵋ Eˊčhi yɪlqäˊtyät g̣antoˊlên rɪˊrka-kaˊla eiñeuˊnin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "kiˊwkwiᵋ": "scan shows lower-case k first, then dotted i with the stress",
+    "rɪˊrka-kaˊla": "scan shows a lower-case a at the end"
+   },
+   "note": "curved speck above the k of rɪˊrka, not type",
+   "class": "artifact",
+   "second": {
+    "23": {
+     "read": "kiˊwkwiᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "77": {
+     "read": "rɪˊrka-kaˊla",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "Only one time he passed a Before they slept, he has gone walrus-spirit he called him,"
+  },
+  "25": {
+   "text": "night. out,"
+  },
+  "26": {
+   "text": "añqaˊg̣tɪ eiñeˊutkuiᵋ. Eˊnmen luˊur yaaiˊpŭ yeˊtyiᵋ riˊrkɪ. Kaˊko, kaˊko, eˊnmen 5",
+   "native": "añqaˊg̣tɪ eiñeˊutkuiᵋ Eˊnmen luˊur yaaiˊpŭ yeˊtyiᵋ riˊrkɪ Kaˊko kaˊko eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "27": {
+   "text": "to the sea he called. Then even from afar came walrus. Oho, oho, then"
+  },
+  "28": {
+   "text": "riˊrkɪ g̣eˊpkiʟ̣in. Eˊnmen aˊnɪ qänuˊr qun nuteˊs˙qän. Eˊnmen lautɪtkɪnaˊta",
+   "native": "riˊrkɪ g̣eˊpkiʟ̣in Eˊnmen aˊnɪ qänuˊr qun nuteˊs˙qän Eˊnmen lautɪtkɪnaˊta",
+   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "29": {
+   "text": "walrus came. Then certainly like just earth. Then on the heads-top"
+  },
+  "30": {
+   "text": "čeiˊwutkuiᵋ, ewkweˊtyiᵋ. Eˊnmen eˊur pêlaˊyo riˊrkɪ aᵋttoˊoča nineˊlqin. Kɪtveˊ-",
+   "native": "čeiˊwutkuiᵋ ewkweˊtyiᵋ Eˊnmen eˊur pêlaˊyo riˊrkɪ aᵋttoˊoča nineˊlqin Kɪtveˊ-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "31": {
+   "text": "he walked, he went away. Then also the left walrus in the front became. By an old"
+  },
+  "32": {
+   "text": "yuta iˊunin: “G̣ɪk, aˊmᴇn ŭm ᴇʟoˊn, notas˙qaˊwkwêᵋ. Tuˊrg̣ɪn ŭm reˊmkɪn",
+   "native": "yuta iˊunin G̣ɪk aˊmᴇn ŭm ᴇʟoˊn notas˙qaˊwkwêᵋ Tuˊrg̣ɪn ŭm reˊmkɪn",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ŭ = u+U+0306 | G̣ = G+U+0323 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "33": {
+   "text": "walrus he was told: “Oh, however, land approached. Your people"
+  },
+  "34": {
+   "text": "nɪg̣g̣iˊnqin mɵrêqaˊg̣tɪ. G̣uq, aˊmên ŭm ᴇʟoˊn, čɪˊmqŭk pêlaˊarkɪn, qäˊiñun",
+   "native": "nɪg̣g̣iˊnqin mɵrêqaˊg̣tɪ G̣uq aˊmên ŭm ᴇʟoˊn čɪˊmqŭk pêlaˊarkɪn qäˊiñun",
+   "resolved": "ɪ = U+026A | ɵ = U+0275 | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | G̣ = G+U+0323 | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "35": {
+   "text": "are eager for us. Oh, however, some are leaving, it seems"
+  },
+  "36": {
+   "text": "tuˊrg̣in reˊmkɪn eᵋˊtqi.” G̣uq, paˊnvar-rɪˊrkat ñiˊräq iˊuninet: “G̣uq, aˊmᴇn ŭm, 10",
+   "native": "tuˊrg̣in reˊmkɪn eᵋˊtqi G̣uq paˊnvar-rɪˊrkat ñiˊräq iˊuninet G̣uq aˊmᴇn ŭm",
+   "note": "speck before the first word, not type",
+   "class": "artifact",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | G̣ = G+U+0323 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "tuˊrg̣in": "scan shows a dotted i after the g, and t at the head"
+   },
+   "second": {
+    "4": {
+     "read": "tuˊrg̣in",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "your people bad.” Oh, two-year-old walrus two he said to them: “Oh, however,"
+  },
+  "38": {
+   "text": "mɪnɪnleˊäᵋn reˊmkɪlɪn.” Quttiˊinä uwêkêˊtkɪnɪk rɪñelkiweˊnnin, ᴇn˙ñiˊn˙ ŭm ñan",
+   "native": "mɪnɪnleˊäᵋn reˊmkɪlɪn Quttiˊinä uwêkêˊtkɪnɪk rɪñelkiweˊnnin ᴇn˙ñiˊn˙ ŭm ñan",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "39": {
+   "text": "let us carry away the guest.” By one of on the body he was made to sit thus that"
+  },
+  "40": {
+   "text": "them upon,"
+  },
+  "41": {
+   "text": "nɪpiuˊriqin. ᴇn˙qaˊm ᴇnqaˊn kitveˊyu g̣ɪtteˊpɪčɪn liˊen nɪlŭmñênaˊqên. Qol ŭm",
+   "native": "nɪpiuˊriqin ᴇn˙qaˊm ᴇnqaˊn kitveˊyu g̣ɪtteˊpɪčɪn liˊen nɪlŭmñênaˊqên Qol ŭm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "42": {
+   "text": "dashed on Then that old walrus the most clever only followed. One"
+  },
+  "43": {
+   "text": "plunging."
+  },
+  "44": {
+   "text": "nɪpeˊñetqin, ᴇnraˊq quttiˊinä nɪñeˊlqiuqin.",
+   "native": "nɪpeˊñetqin ᴇnraˊq quttiˊinä nɪñeˊlqiuqin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ᴇ = U+1D07",
+   "as_printed": {
+    "ᴇnraˊq": "scan shows a plain r with no mark over it"
+   },
+   "second": {
+    "37": {
+     "read": "ᴇnraˊq",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "is tired, then upon the other the sits upon."
+  },
+  "46": {
+   "text": "Nɪkiˊtä, g̣uq g̣iˊlg̣il neˊluᵋn. Kɪtveˊyu iˊwkwiᵋ, “G̣u, reˊmkɪn ičičiˊwkwiᵋ.",
+   "native": "Nɪkiˊtä g̣uq g̣iˊlg̣il neˊluᵋn Kɪtveˊyu iˊwkwiᵋ G̣u reˊmkɪn ičičiˊwkwiᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | G̣ = G+U+0323 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "47": {
+   "text": "It is night, oh, a piece they found Old walrus spoke, “Oh, the people are tired."
+  },
+  "48": {
+   "text": "of sea-ice it."
+  }
+ }
+}

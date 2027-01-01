@@ -1,0 +1,207 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 9"
+  },
+  "1": {
+   "text": "“Oh, all the people are tired. Let the people go to sleep.” They put the"
+  },
+  "2": {
+   "text": "man on [the surface of] the sea-ice. The old walrus said to the man, “Oh,"
+  },
+  "3": {
+   "text": "you may sleep on [the surface of] the sea-ice. We will sleep by your side"
+  },
+  "4": {
+   "text": "on the water.” They inflated the crops on their throats and floated on the"
+  },
+  "5": {
+   "text": "water like bladders. In due time the old walrus awoke. “Now let the people"
+  },
+  "6": {
+   "text": "go along. Oh, my! you must be hungry.” — “Oh yes!” said the man. It"
+  },
+  "7": {
+   "text": "was still dark. The old walrus dived to the bottom of the sea and saw"
+  },
+  "8": {
+   "text": "something like the [motionless star] Polar Star. He bent over it and it proved"
+  },
+  "9": {
+   "text": "to be a shellfish. The little man was fed with those shellfish. They were"
+  },
+  "10": {
+   "text": "quite warm and even hot. Probably the walrus cook them secretly, therefore"
+  },
+  "11": {
+   "text": "they may have been hot."
+  },
+  "12": {
+   "text": "They set off and moved on till midnight. The old walrus said, “It seems"
+  },
+  "13": {
+   "text": "we are nearing land.” They moved on, and before the land was near, the"
+  },
+  "14": {
+   "text": "dawn came. “Oh, you must be hungry again.” — “Oh yes!” The walrus"
+  },
+  "15": {
+   "text": "again plunged down. This time he brought some shellfish of oblong shape."
+  },
+  "16": {
+   "text": "Reˊmkɪn nɪyɪˊlqätyäᵋn.” G̣êlɪˊtkɪnɪk oraˊwêʟ̣an neiñeˊäᵋn. Rɪˊrkɪ ᴇn˙qaˊm 1",
+   "native": "Reˊmkɪn nɪyɪˊlqätyäᵋn G̣êlɪˊtkɪnɪk oraˊwêʟ̣an neiñeˊäᵋn Rɪˊrkɪ ᴇn˙qaˊm",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | G̣ = G+U+0323 | ʟ̣ = U+029F+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "17": {
+   "text": "The people let them sleep.” On the sea-ice top the man they put upon. The walrus then"
+  },
+  "18": {
+   "text": "enqaˊn, kɪtveˊyu iˊunin qlaˊul, “G̣uk, g̣ɪt ŭm gêlɪˊtkɪnɪk qäyɪˊlqätyiᵋ, eˊur muˊri",
+   "native": "enqaˊn kɪtveˊyu iˊunin qlaˊul G̣uk g̣ɪt ŭm gêlɪˊtkɪnɪk qäyɪˊlqätyiᵋ eˊur muˊri",
+   "doubt": {
+    "gêlɪˊtkɪnɪk": "g̣êlɪˊtkɪnɪk; no dot is printed under this g, checked at 4x, though line 16 has one"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | G̣ = G+U+0323 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "enqaˊn": "a lower-case e at its head, not a small capital, seen against ᴇnqaˊn"
+   },
+   "second": {
+    "4": {
+     "read": "enqaˊn,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "62": {
+     "read": "gêlɪˊtkɪnɪk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "that old walrus said to the man, “Oh, thou on the sea-ice thou sleep, and we"
+  },
+  "20": {
+   "text": "him top"
+  },
+  "21": {
+   "text": "vai g̣ɪnɪkqaˊč mɪrreyɪˊlqätyäᵋ mêmlɪˊtkɪnɪk.” Pag̣g̣oˊlhɪt ŭm nettuˊnet piˊlhɪkin,",
+   "native": "vai g̣ɪnɪkqaˊč mɪrreyɪˊlqätyäᵋ mêmlɪˊtkɪnɪk Pag̣g̣oˊlhɪt ŭm nettuˊnet piˊlhɪkin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "22": {
+   "text": "by thy side we will sleep on the water’s top.” The crops they inflated of the throat,"
+  },
+  "23": {
+   "text": "them"
+  },
+  "24": {
+   "text": "ᴇn˙ñiˊn˙ liˊen čêk g̣ɪrg̣oˊl g̣eneˊʟ̣inet, qänuˊr peˊwelti. Kɪtveˊyun kɪyeˊwkwiᵋ.",
+   "native": "ᴇn˙ñiˊn˙ liˊen čêk g̣ɪrg̣oˊl g̣eneˊʟ̣inet qänuˊr peˊwelti Kɪtveˊyun kɪyeˊwkwiᵋ",
+   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "25": {
+   "text": "thus even quite on high they became, like bladders. Old walrus awoke."
+  },
+  "26": {
+   "text": "“Aˊmᴇn ŭm reˊmkɪn newkweˊtyäᵋn. G̣uq, ɪnaˊnkên ŭm g̣ɪtteˊwkwiᵋ?” — “G̣uq, 5",
+   "native": "Aˊmᴇn ŭm reˊmkɪn newkweˊtyäᵋn G̣uq ɪnaˊnkên ŭm g̣ɪtteˊwkwiᵋ G̣uq",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | G̣ = G+U+0323 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "27": {
+   "text": "“However people let them go away. Oh, my! thou art hungry?” — “Oh,"
+  },
+  "28": {
+   "text": "ɪ!” Qlaˊulqai iˊwkwiᵋ. Wus˙qŭˊmčɪku. Rɪrkanpɪnaˊčhɪn kɪtveˊyun eˊnmen",
+   "native": "ɪ Qlaˊulqai iˊwkwiᵋ Wus˙qŭˊmčɪku Rɪrkanpɪnaˊčhɪn kɪtveˊyun eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ŭ = u+U+0306 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "29": {
+   "text": "yes!” The little man said. In the dark. Walrus old man old walrus then"
+  },
+  "30": {
+   "text": "pɪlqäˊerkɪn, kaltêˊtɪ, iluˊkäl-añaˊʟɪñɪn g̣iteˊnin, teˊqäiᵋ, — eˊnmen tamonaˊlhɪn",
+   "native": "pɪlqäˊerkɪn kaltêˊtɪ iluˊkäl-añaˊʟɪñɪn g̣iteˊnin teˊqäiᵋ eˊnmen tamonaˊlhɪn",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "31": {
+   "text": "dived to the motionless star he saw it, he bent then a bivalve shell"
+  },
+  "32": {
+   "text": "bottom over it, —"
+  },
+  "33": {
+   "text": "rɪpɪntɪkeuˊnin. Eˊnmen qlaˊulqai rɪqamɪtvaˊurkɪnên temuˊnetä; eˊnmen qänuˊr",
+   "native": "rɪpɪntɪkeuˊnin Eˊnmen qlaˊulqai rɪqamɪtvaˊurkɪnên temuˊnetä eˊnmen qänuˊr",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308"
+  },
+  "34": {
+   "text": "he made appear. Then little man was made to eat with shellfish; then as if"
+  },
+  "35": {
+   "text": "qun nɪciiteˊruqin, nɪthɪˊlqinet yaᵋˊrat. Eˊtɪm vai nɪpaˊtqênat vên˙vaˊkɪ rɪˊrkata,",
+   "native": "qun nɪciiteˊruqin nɪthɪˊlqinet yaᵋˊrat Eˊtɪm vai nɪpaˊtqênat vên˙vaˊkɪ rɪˊrkata",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "36": {
+   "text": "they warmed, hot ones very. Probably they cooked them secretly by the"
+  },
+  "37": {
+   "text": "were walrus,"
+  },
+  "38": {
+   "text": "qänuˊr qun nɪthɪˊlqinet. 10",
+   "native": "qänuˊr qun nɪthɪˊlqinet",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308"
+  },
+  "39": {
+   "text": "as if hot ones."
+  },
+  "40": {
+   "text": "G̣ɪk ewkweˊtyäᵋt. Em-g̣ɪnuˊn-nɪkiˊtä neˊlyiᵋ. Kɪtveˊvun iˊwkwi, “Eˊtɪm",
+   "native": "G̣ɪk ewkweˊtyäᵋt Em-g̣ɪnuˊn-nɪkiˊtä neˊlyiᵋ Kɪtveˊvun iˊwkwi Eˊtɪm",
+   "doubt": {
+    "Kɪtveˊvun": "Kɪtveˊyun; the letter printed is v"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | G̣ = G+U+0323 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "iˊwkwi": "a comma follows the i, no ᵋ is printed after it"
+   },
+   "second": {
+    "84": {
+     "read": "iˊwkwi,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "71": {
+     "read": "Kɪtveˊvun",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "On they went away. Midnight it became. Old walrus said, “It seems"
+  },
+  "42": {
+   "text": "nuˊtenut mɪnneiˊmeukwäᵋn.” G̣uq, eˊnmen ŭm tɪleˊäᵋt, eˊčhi eimeˊwkwiᵋ,",
+   "native": "nuˊtenut mɪnneiˊmeukwäᵋn G̣uq eˊnmen ŭm tɪleˊäᵋt eˊčhi eimeˊwkwiᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "43": {
+   "text": "to the earth we are approaching.” Oh, then they before it approached"
+  },
+  "44": {
+   "text": "moved on,"
+  },
+  "45": {
+   "text": "ɪrg̣ɪroˊññoi. “G̣uq, aˊmᴇn ŭm yakaˊn˙-kɪn neˊme g̣ɪtteˊwkwiᵋ?” — “G̣uq, ɪ!”",
+   "native": "ɪrg̣ɪroˊññoi G̣uq aˊmᴇn ŭm yakaˊn˙-kɪn neˊme g̣ɪtteˊwkwiᵋ G̣uq ɪ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306 | G̣ = G+U+0323 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "46": {
+   "text": "dawn began. “Oh, however, probably again thou art hungry?” — “Oh, yes!”"
+  }
+ }
+}

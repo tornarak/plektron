@@ -1,0 +1,212 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "12 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "roared like walrus. Then the old man, one of the boat’s crew, said again,"
+  },
+  "2": {
+   "text": "“Oh, where are you? Now they have become our quarry.”"
+  },
+  "3": {
+   "text": "The larger part, those who had landed in the rear (of the houses), were"
+  },
+  "4": {
+   "text": "still unknown to the St. Lawrence people. Those from St. Lawrence island"
+  },
+  "5": {
+   "text": "hid by the seashore. But those from the boats attacked them from the rear"
+  },
+  "6": {
+   "text": "and a slaughter ensued. The St. Lawrence women were already strangling"
+  },
+  "7": {
+   "text": "themselves from mere fright. The others, at the same time, were mincing a"
+  },
+  "8": {
+   "text": "large quantity of walrus blubber with their kitchen-knives, (preparing a meal"
+  },
+  "9": {
+   "text": "for the victors). It was a great slaughter. Many St. Lawrence women were"
+  },
+  "10": {
+   "text": "put on board the boats and brought over here."
+  },
+  "11": {
+   "text": "Some years passed. The fourth year, the St. Lawrence people went to"
+  },
+  "12": {
+   "text": "war. They landed in the night-time and found the people sleeping. So they"
+  },
+  "13": {
+   "text": "started to murder them, thrusting their spears from outside under the outer"
+  },
+  "14": {
+   "text": "tent-cover, all around the sleeping-room, and stabbing the sleepers. A small"
+  },
+  "15": {
+   "text": "orphan child hid himself somewhere near the house, while they were still killing"
+  },
+  "16": {
+   "text": "Eˊnmen rɪrkaˊmêl eiñeˊäᵋt. Eˊnmen aᵋttwɪleˊkin ɪnpɪnaˊčhɪn iˊwkwiᵋ, “G̣u, 1",
+   "native": "Eˊnmen rɪrkaˊmêl eiñeˊäᵋt Eˊnmen aᵋttwɪleˊkin ɪnpɪnaˊčhɪn iˊwkwiᵋ G̣u",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "17": {
+   "text": "Then walrus-like they roared. Then from the boats . old man said, “Oh,",
+   "as_printed": {
+    ".": "a round dot on the baseline before old, the size of a period"
+   },
+   "second": {
+    "41": {
+     "read": "d. Then",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "meˊñkɪ nit-turi? ᴇʟoˊn g̣ɪnniˊku neˊlyäᵋt.”",
+   "native": "meˊñkɪ nit-turi ᴇʟoˊn g̣ɪnniˊku neˊlyäᵋt",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "19": {
+   "text": "where are you? Now to the quarry they became.”"
+  },
+  "20": {
+   "text": "Iˊppe yaˊalɪñqač ñɪpeˊlin Eiwhueˊlä g̣eˊmu n˙iˊlhäqin mŭˊkɪčɪn. Eˊnmen",
+   "native": "Iˊppe yaˊalɪñqač ñɪpeˊlin Eiwhueˊlä g̣eˊmu n˙iˊlhäqin mŭˊkɪčɪn Eˊnmen",
+   "doubt": {
+    "n˙iˊlhäqin": "niˊlhäqin with a speck, or nïˊlhäqin: a solid dot over the right side of the n, level with the dot of the i"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323",
+   "second": {
+    "68": {
+     "read": "ṅiˊlhäqin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "Actually (from) the rear landing one by the St. without were held more numerous. Then"
+  },
+  "22": {
+   "text": "side Lawrence knowledge"
+  },
+  "23": {
+   "text": "people"
+  },
+  "24": {
+   "text": "aˊñqa-čoˊrmɪ g̣anaˊččalên Eiwhueˊ-oraˊwêʟ̣an. Aᵋˊttwɪlä yaalɪnqačaiˊpŭ g̣apêˊnřɪlên",
+   "native": "aˊñqa-čoˊrmɪ g̣anaˊččalên Eiwhueˊ-oraˊwêʟ̣an Aᵋˊttwɪlä yaalɪnqačaiˊpŭ g̣apêˊnřɪlên",
+   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | ř = r+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "25": {
+   "text": "by the sea-shore hid themselves St. Lawrence men. By the boats- from the rear side they were"
+  },
+  "26": {
+   "text": "men assaulted"
+  },
+  "27": {
+   "text": "naˊqam, g̣anmɪtkoiˊvulên. Eiwhueˊ-ñeˊut nɪlhiˊpqinet am-aˊyɪlha, eˊnmen quˊtti 5",
+   "native": "naˊqam g̣anmɪtkoiˊvulên Eiwhueˊ-ñeˊut nɪlhiˊpqinet am-aˊyɪlha eˊnmen quˊtti",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323"
+  },
+  "28": {
+   "text": "however, they were slaughtered. St. Lawrence-women they strangle from mere fright, and others"
+  },
+  "29": {
+   "text": "themselves"
+  },
+  "30": {
+   "text": "kopaˊlhɪn naalaˊtkoqênat. Eˊnmen nanmɪtkoiˊvun. Kaˊko ñeˊus˙qät g̣eiñeˊlin",
+   "native": "kopaˊlhɪn naalaˊtkoqênat Eˊnmen nanmɪtkoiˊvun Kaˊko ñeˊus˙qät g̣eiñeˊlin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "31": {
+   "text": "walrus- are mincing with knives. Then slaughter. Oho, women have been"
+  },
+  "32": {
+   "text": "blubber loaded (on"
+  },
+  "33": {
+   "text": "the boats)"
+  },
+  "34": {
+   "text": "nŭˊmkäqin, Eiwhueˊ-ñeˊut ñaˊnko g̣ereˊʟ̣inet.",
+   "native": "nŭˊmkäqin Eiwhueˊ-ñeˊut ñaˊnko g̣ereˊʟ̣inet",
+   "resolved": "ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323"
+  },
+  "35": {
+   "text": "numerous St. Lawrence women here have been brought."
+  },
+  "36": {
+   "text": "Neˊme teˊče-ñ g̣iiwiˊiᵋ, ñɪraˊča g̣iwiˊkinek Eiwhueˊlɪn g̣arɪˊnnolên. Eˊnmen",
+   "native": "Neˊme teˊče-ñ g̣iiwiˊiᵋ ñɪraˊča g̣iwiˊkinek Eiwhueˊlɪn g̣arɪˊnnolên Eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "Eiwhueˊlɪn": "the scan shows a final n, two stems joined at the top, no t"
+   },
+   "second": {
+    "65": {
+     "read": "Eiwhueˊlɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "Again how many a year on the year’s passing St. Lawrence went to war. Then"
+  },
+  "38": {
+   "text": "times passed, fourth people"
+  },
+  "39": {
+   "text": "nɪkiˊtä g̣empeˊlin. Yɪˊlqälɪn g̣ayoᵋˊlên reˊmkɪn. Eˊnmen vai poiˊg̣a ronmêˊpŭ",
+   "native": "nɪkiˊtä g̣empeˊlin Yɪˊlqälɪn g̣ayoᵋˊlên reˊmkɪn Eˊnmen vai poiˊg̣a ronmêˊpŭ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "40": {
+   "text": "in the they landed. Sleeping they found the people. Then with the from under"
+  },
+  "41": {
+   "text": "night-time spear the outer"
+  },
+  "42": {
+   "text": "tent cover"
+  },
+  "43": {
+   "text": "liˊen nɪtɪnpɪčêˊtqênat yorouˊtɪ-kamlêˊlɪ ñarg̣ɪnoiˊpŭ. ᴇn˙qaˊm yeiˊvelqäi eˊčhi 10",
+   "native": "liˊen nɪtɪnpɪčêˊtqênat yorouˊtɪ-kamlêˊlɪ ñarg̣ɪnoiˊpŭ ᴇn˙qaˊm yeiˊvelqäi eˊčhi",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "44": {
+   "text": "only they stabbed them sleeping- all around from without. Then orphan small before"
+  },
+  "45": {
+   "text": "room"
+  },
+  "46": {
+   "text": "qolê-raˊg̣tɪ qäˊtyäᵋt, čɪˊmqŭk, eˊčhi ᴇnqaˊn nɪˊnmŭqên oraˊwêʟ̣an yɪˊlqälɪn Eiw-",
+   "native": "qolê-raˊg̣tɪ qäˊtyäᵋt čɪˊmqŭk eˊčhi ᴇnqaˊn nɪˊnmŭqên oraˊwêʟ̣an yɪˊlqälɪn Eiw-",
+   "resolved": "ɪ = U+026A | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "47": {
+   "text": "to another house they went, some before there were killed men sleeping by"
+  },
+  "48": {
+   "text": "hueˊlä, eˊnmen niˊkek g̣aˊtčɪlên, raˊg̣-čoˊrmɪk, ɪnaaˊlɪt ŭm g̣enɪg̣g̣ewg̣uˊulinet.",
+   "native": "hueˊlä eˊnmen niˊkek g̣aˊtčɪlên raˊg̣-čoˊrmɪk ɪnaaˊlɪt ŭm g̣enɪg̣g̣ewg̣uˊulinet",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "49": {
+   "text": "St. Lawrence then somewhere he concealed on the house- neighbors he awakened them all."
+  },
+  "50": {
+   "text": "people, himself, border,"
+  }
+ }
+}

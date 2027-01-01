@@ -1,0 +1,142 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 5"
+  },
+  "1": {
+   "text": "reluᵋˊñɪtkɪ, in accordance with the rule that terminal l before r changes to r.",
+   "native": "reluᵋˊñɪtkɪ",
+   "resolved": "ᵋ = U+1D4B; ˊ = U+02CA; ñ = n+U+0303; ɪ = U+026A",
+   "as_typed": "{relue_1'n~i_tki_}, in accordance with the rule that terminal l before r changes to r."
+  },
+  "2": {
+   "text": "But in another case I have left mêˊmɪl raˊnmŭg̣nên.",
+   "native": "mêˊmɪl raˊnmŭg̣nên",
+   "resolved": "ê = e+U+0302; ˊ = U+02CA; ɪ = U+026A; ŭ = u+U+0306; g̣ = g+U+0323",
+   "as_typed": "But in another case I have left {?me+'mi_l} {?ra'nmu)g.ne+n}."
+  },
+  "3": {
+   "text": "In contrast to the Koryak, the Chukchee language has hardly any dialects"
+  },
+  "4": {
+   "text": "to speak of. This is probably due to the mobility of the tribe and to the"
+  },
+  "5": {
+   "text": "frequent intermarriages between the Reindeer and Maritime branches of the"
+  },
+  "6": {
+   "text": "tribe. Among the Koryak such intermarriages are quite rare. There exist"
+  },
+  "7": {
+   "text": "some differences in the vocabularies of the Kolyma and Pacific coast regions."
+  },
+  "8": {
+   "text": "Several words that are used on the Pacific coast, — particularly south of the"
+  },
+  "9": {
+   "text": "Anadyr River, — are found also in the Koryak language. The Reindeer"
+  },
+  "10": {
+   "text": "people of the Kolyma know their meaning, but usually employ other words,"
+  },
+  "11": {
+   "text": "which are in turn known, though not commonly used, on the Pacific coast."
+  },
+  "12": {
+   "text": "The people of the Arctic villages speak faster and harsher than the Reindeer"
+  },
+  "13": {
+   "text": "Chukchee of the inland."
+  },
+  "14": {
+   "text": "The pronunciation of women differs from that of the men. They use"
+  },
+  "15": {
+   "text": "in most cases instead of č an s˙, and instead of r (particularly after soft",
+   "resolved": "č = c+U+030C; ˙ = U+02D9"
+  },
+  "16": {
+   "text": "vowels) š. They also use instead of rk and čh the double šš. Contracted",
+   "resolved": "š = s+U+030C; č = c+U+030C"
+  },
+  "17": {
+   "text": "forms of words are never used by women. Men, for instance, say nɪtvaˊqenat,",
+   "native": "nɪtvaˊqenat",
+   "resolved": "ɪ = U+026A; ˊ = U+02CA",
+   "as_typed": "forms of words are never used by women. Men, for instance, say {?ni_tva'qenat},"
+  },
+  "18": {
+   "text": "or nɪtvaˊqaat. Women say only nɪtvaˊqênat. The sounds č and r are of",
+   "native": "nɪtvaˊqaat nɪtvaˊqênat",
+   "resolved": "ɪ = U+026A; ˊ = U+02CA; ê = e+U+0302; č = c+U+030C",
+   "as_typed": "or {?ni_tva'qaat}. Women say only {?ni_tva'qe+nat}. The sounds č and r are of"
+  },
+  "19": {
+   "text": "frequent occurrence in Chukchee, so that the female speech with its recurrent"
+  },
+  "20": {
+   "text": "š sounds quite peculiar, and is not easily understood by an inexperienced ear.",
+   "resolved": "š = s+U+030C",
+   "note": "specks over the n of “and” and of “inexperienced”; not type",
+   "class": "artifact"
+  },
+  "21": {
+   "text": "The women are not by any means unable to pronounce č and r like men;",
+   "resolved": "č = c+U+030C"
+  },
+  "22": {
+   "text": "and in tales, when quoting a man’s words they use the male pronunciation."
+  },
+  "23": {
+   "text": "But in ordinary conversation the male pronunciation is considered as unbe-"
+  },
+  "24": {
+   "text": "coming a woman.",
+   "note": "a thin slanting tick before the w of “woman”; a speck, not a quotation mark",
+   "class": "artifact"
+  },
+  "25": {
+   "text": "Specimens of female pronunciation will be found in a few songs of the"
+  },
+  "26": {
+   "text": "Reindeer Chukchee of the Kolyma, all of which belong to women."
+  },
+  "27": {
+   "text": "A few songs, proverbs and word games (“fast speeches”), taken down"
+  },
+  "28": {
+   "text": "among the Reindeer Chukchee of the Kolyma¹ have been incorporated in this"
+  },
+  "29": {
+   "text": "collection. These songs are not mere improvisations, like most of the songs"
+  },
+  "30": {
+   "text": "of the Reindeer Chukchee, since I heard some of the words repeated many"
+  },
+  "31": {
+   "text": "times without change."
+  },
+  "32": {
+   "text": "Proverbs are quite few and undeveloped. I am not sure even that these"
+  },
+  "33": {
+   "text": "phrases are proverbs in the strict sense of the term, though they are fairly"
+  },
+  "34": {
+   "text": "generally known and used in stereotyped form. Word games are in use"
+  },
+  "35": {
+   "text": "among children, just as those of Europe. Those given here are well known"
+  },
+  "36": {
+   "text": "also on the Pacific coast."
+  },
+  "37": {
+   "text": "¹ See Bogoras, Chukchee Materials pp. 144-146."
+  }
+ }
+}

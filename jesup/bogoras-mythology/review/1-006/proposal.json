@@ -1,0 +1,180 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "4 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "l as in German."
+  },
+  "2": {
+   "text": "ʟ posterior palatal l, surd and exploded, the tip of the tongue touching the alveoli of",
+   "resolved": "ʟ = U+029F"
+  },
+  "3": {
+   "text": "the upper jaw, and the back of the tongue pressed against the hard palate."
+  },
+  "4": {
+   "text": "ʟ̣ posterior palatal l, like ʟ, but sonant.",
+   "resolved": "ʟ̣ = U+029F+U+0323 | ʟ = U+029F"
+  },
+  "5": {
+   "text": "r as in French."
+  },
+  "6": {
+   "text": "ř dental with slight trill.",
+   "resolved": "ř = r+U+030C"
+  },
+  "7": {
+   "text": "m, n as in English."
+  },
+  "8": {
+   "text": "n˙ palatized n (almost like ny with consonantic y).",
+   "resolved": "˙ = U+02D9"
+  },
+  "9": {
+   "text": "ñ nasal consonant, with k position of tongue.",
+   "resolved": "ñ = n+U+0303"
+  },
+  "10": {
+   "text": "b, p as in English."
+  },
+  "11": {
+   "text": "v bilabial."
+  },
+  "12": {
+   "text": "ᵋ a glottal stop.",
+   "resolved": "ᵋ = U+1D4B"
+  },
+  "13": {
+   "text": "g̣ velar g.",
+   "resolved": "g̣ = g+U+0323"
+  },
+  "14": {
+   "text": "h as in English (used after č, t, l).",
+   "resolved": "č = c+U+030C"
+  },
+  "15": {
+   "text": "k as in English."
+  },
+  "16": {
+   "text": "q velar k."
+  },
+  "17": {
+   "text": "d, t as in English."
+  },
+  "18": {
+   "text": "d˙, t˙ palatized (similar to dy and ty with consonantic y).",
+   "resolved": "˙ = U+02D9"
+  },
+  "19": {
+   "text": "s as in English."
+  },
+  "20": {
+   "text": "s˙ palatized (similar to sy with consonantic y).",
+   "resolved": "˙ = U+02D9"
+  },
+  "21": {
+   "text": "č like English ch.",
+   "resolved": "č = c+U+030C"
+  },
+  "22": {
+   "text": "ǰ like English j in joy.",
+   "resolved": "ǰ = j+U+030C"
+  },
+  "23": {
+   "text": "č˙ strongly palatized č, intermediate between t˙ and č, but weaker than either.",
+   "resolved": "č = c+U+030C | ˙ = U+02D9"
+  },
+  "24": {
+   "text": "ǰ˙ strongly palatized ǰ.",
+   "resolved": "ǰ = j+U+030C | ˙ = U+02D9"
+  },
+  "25": {
+   "text": "y, w always consonantic."
+  },
+  "26": {
+   "text": "The following additional symbols have been used: —"
+  },
+  "27": {
+   "text": "! designates increased stress of articulation of the preceding consonant."
+  },
+  "28": {
+   "text": "' designates a full pause between two vowels: yiñe'a.",
+   "native": "yiñe'a",
+   "resolved": "ñ = n+U+0303",
+   "note": "the pause mark is curled on the scan; it is keyed as the editor ruled",
+   "class": "print",
+   "as_printed": {
+    "yiñe'a": "the book's sign for a pause between two vowels, in its own key; keyed as the editor ruled",
+    "'": "the book's sign for a pause between two vowels, in its own key; keyed as the editor ruled"
+   }
+  },
+  "29": {
+   "text": "- is used to connect parts of compound words."
+  },
+  "30": {
+   "text": "wkw (before and after u, — kw) is pronounced as a compound sound."
+  },
+  "31": {
+   "text": "The lips are placed in u position, while k is formed by the back of the tongue."
+  },
+  "32": {
+   "text": "In a similar way g̣u and g̣o are often pronounced with a faint w sound",
+   "resolved": "g̣ = g+U+0323"
+  },
+  "33": {
+   "text": "between consonant and vowel."
+  },
+  "34": {
+   "text": "ɪ terminal and unaccented is often pronounced with a slight nasal sound.",
+   "resolved": "ɪ = U+026A"
+  },
+  "35": {
+   "text": "In a few cases w in the beginning of the word is also pronounced with"
+  },
+  "36": {
+   "text": "a nasal sound. No additional signs have been used to indicate the nasal"
+  },
+  "37": {
+   "text": "character of these sounds."
+  },
+  "38": {
+   "text": "i (consonantic y) between vowels is generally omitted or pronounced"
+  },
+  "39": {
+   "text": "very faintly."
+  },
+  "40": {
+   "text": "yɪ when preceded by the vowels e and i almost always loses its consonantic",
+   "resolved": "ɪ = U+026A"
+  },
+  "41": {
+   "text": "character and becomes i. For instance: g̣eiˊlqäʟin instead of g̣e-yɪˊlqäʟin.",
+   "native": "g̣eiˊlqäʟin g̣e-yɪˊlqäʟin",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ʟ = U+029F | ɪ = U+026A"
+  },
+  "42": {
+   "text": "The terminal sound is often modified by the initial sound of the following"
+  },
+  "43": {
+   "text": "word, according to certain phonetic rules. These will be given in a discussion"
+  },
+  "44": {
+   "text": "of the Chukchee grammar. Owing to the slowness of speech necessary for"
+  },
+  "45": {
+   "text": "writing from dictation many such changes have disappeared in the texts as"
+  },
+  "46": {
+   "text": "taken down by me. I have thought it advisable to leave these cases uncor-"
+  },
+  "47": {
+   "text": "rected. I have written for instance correctly: uˊñer reluᵋˊñɪtkɪ, instead of uˊñel",
+   "native": "uˊñer reluᵋˊñɪtkɪ uˊñel",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | ɪ = U+026A"
+  }
+ }
+}

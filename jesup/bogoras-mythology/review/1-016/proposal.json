@@ -1,0 +1,233 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "14 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "wooden vessels, walrus hides, everything they had. They landed and the"
+  },
+  "2": {
+   "text": "people became friends. So they distributed their vessels among our people."
+  },
+  "3": {
+   "text": "An old man from this side said, “Indeed, what will you give as return presents?”"
+  },
+  "4": {
+   "text": "The visitors were clothed in bird skins. “What kind of skins are these?” —"
+  },
+  "5": {
+   "text": "“Reindeer-skins.” — “And what is a reindeer?” Then they showed them the"
+  },
+  "6": {
+   "text": "reindeer-muzzles. They examined them. They said, “Oh, thus they are; like"
+  },
+  "7": {
+   "text": "the holes in a boat cover,¹ (namely in the walrus-hide cover, all along the"
+  },
+  "8": {
+   "text": "border). Now then, eat some of the meat!” They cooked fat meat. “Oh,"
+  },
+  "9": {
+   "text": "just like blubber!” They ate of it. “Oh, oh, quite exquisite!”"
+  },
+  "10": {
+   "text": "After that they went away. One man was left. He was a shaman, and"
+  },
+  "11": {
+   "text": "he was treated just like the former one (i. e. he was bound). When winter came,"
+  },
+  "12": {
+   "text": "they set him free. The shaman had a sledge. So he departed in the night-"
+  },
+  "13": {
+   "text": "time. He was hauling the sledge loaded with walrus-blubber. He moved on"
+  },
+  "14": {
+   "text": "until he felt tired. It was full moon. At that time he was overtaken by"
+  },
+  "15": {
+   "text": "another shaman, one from the western country. That shaman also was hauling"
+  },
+  "16": {
+   "text": "a sledge. The former heard only a noise above; that western shaman was",
+   "doubt": {
+    "above": "the last letter looks like c: no whole crossbar, only a flat underside on the upper right terminal; a broken e or a c, abovc"
+   },
+   "second": {
+    "61": {
+     "read": "above;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "G̣ɪk, eˊnmen ñɪpeˊäᵋt. ᴇʟoˊn reˊmkɪn tumg̣eˊwkwiᵋ. Aˊnɪ, g̣eilɪtkoiˊvulin uˊkkäm. 1",
+   "native": "G̣ɪk eˊnmen ñɪpeˊäᵋt ᴇʟoˊn reˊmkɪn tumg̣eˊwkwiᵋ Aˊnɪ g̣eilɪtkoiˊvulin uˊkkäm",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "ñɪpeˊäᵋt": "a raised small open e stands between ä and t"
+   },
+   "second": {
+    "20": {
+     "read": "ñɪpeˊäᵋt.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "Oh, then they landed. Then the people became friendly. So, they distributed vessels."
+  },
+  "19": {
+   "text": "Wotɪnqaˊtkên ɪnpɪnaˊčhɪn iˊwkwiᵋ, “G̣ɪk, qailoˊkɪm reˊqaᵋˊ qätaˊʟɪñɪtkɪ?” Eˊnmen",
+   "native": "Wotɪnqaˊtkên ɪnpɪnaˊčhɪn iˊwkwiᵋ G̣ɪk qailoˊkɪm reˊqaᵋˊ qätaˊʟɪñɪtkɪ Eˊnmen",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "20": {
+   "text": "From this side old man said, “Oh, really with what will you answer?” Then"
+  },
+  "21": {
+   "text": "g̣aˊlhên iˊrɪn. Neˊlhä nɪlpɪˊnřɪqênat. Eˊnmen g̣iˊu nɪˊlhäqinet neˊlhɪt. “Räᵋno-",
+   "native": "g̣aˊlhên iˊrɪn Neˊlhä nɪlpɪˊnřɪqênat Eˊnmen g̣iˊu nɪˊlhäqinet neˊlhɪt Räᵋno-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ř = r+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "iˊrɪn": "the last letter is n, two stems joined by a shoulder"
+   },
+   "second": {
+    "13": {
+     "read": "iˊrɪn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "bird (skin) clothes. Skins they gave them. Then unknown they had the skins. “What"
+  },
+  "23": {
+   "text": "taˊčhɪt lŭˊmña?” — “Qoˊrên neˊlhɪn.” — “Miˊñkri vaˊlɪt qaˊat?” Qänveˊr,",
+   "native": "taˊčhɪt lŭˊmña Qoˊrên neˊlhɪn Miˊñkri vaˊlɪt qaˊat Qänveˊr",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C",
+   "as_printed": {
+    "vaˊlɪt": "the last letter is t, with crossbar and curved foot"
+   },
+   "second": {
+    "72": {
+     "read": "vaˊlɪt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "are (these) again?” — “Reindeer skins.” — “How being reindeer?” After that"
+  },
+  "25": {
+   "text": "vamɪlqaˊlhɪn nankalêroˊwkwaᵋn. Eˊnmen nɪnčičeč˙uˊuqin. Niˊuqinet, “Kaˊko 5",
+   "native": "vamɪlqaˊlhɪn nankalêroˊwkwaᵋn Eˊnmen nɪnčičeč˙uˊuqin Niˊuqinet Kaˊko",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "26": {
+   "text": "(reindeer) lip they showed it. Then they were inspecting it. They said, “Oho,"
+  },
+  "27": {
+   "text": "mei! miˊñkri vaˊlɪt. Qänuˊr aᵋˊttwukin puˊttɪñet.”¹ — “Aˊnɪ quˊnum, teˊkičhɪn",
+   "native": "mei miˊñkri vaˊlɪt Qänuˊr aᵋˊttwukin puˊttɪñet Aˊnɪ quˊnum teˊkičhɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "28": {
+   "text": "there! how being ones. Like boat’s holes.” — “Now then, meat"
+  },
+  "29": {
+   "text": "qänuˊutkɪ.” Eˊnmen načɪpaˊtɪnat. “Kaˊko mei! qänuˊr mɪtkɪˊyñit.” Eˊnmen",
+   "native": "qänuˊutkɪ Eˊnmen načɪpaˊtɪnat Kaˊko mei qänuˊr mɪtkɪˊyñit Eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C"
+  },
+  "30": {
+   "text": "eat it.” And they cooked fat. “Oho there! like blubber big.” Then"
+  },
+  "31": {
+   "text": "nenuˊnet. “Kaˊko mei, yaᵋˊrat niteˊnqinet.”",
+   "native": "nenuˊnet Kaˊko mei yaᵋˊrat niteˊnqinet",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "32": {
+   "text": "they ate it. “Oho there, very good ones.”"
+  },
+  "33": {
+   "text": "ᴇn˙qaˊm ewkweˊtyäᵋt. Qol g̣apêlaˊlên eñeˊñɪlɪn ᴇrɪˊwmil. Eˊnmen läᵋlenruˊiᵋ,",
+   "native": "ᴇn˙qaˊm ewkweˊtyäᵋt Qol g̣apêlaˊlên eñeˊñɪlɪn ᴇrɪˊwmil Eˊnmen läᵋlenruˊiᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
+   "as_printed": {
+    "eñeˊñɪlɪn": "the last letter is n"
+   },
+   "second": {
+    "54": {
+     "read": "eñeˊñɪlɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "Then they went away. Some- has been left shaman to their(former) Then winter came,"
+  },
+  "35": {
+   "text": "one likeness."
+  },
+  "36": {
+   "text": "nerriˊlhäᵋn. Eñeˊñɪlɪn, naqaˊm g̣oˊrg̣ulên. Eˊnmen newkweˊtqin nɪkiˊtä. Oˊrg̣oor 10",
+   "native": "nerriˊlhäᵋn Eñeˊñɪlɪn naqaˊm g̣oˊrg̣ulên Eˊnmen newkweˊtqin nɪkiˊtä Oˊrg̣oor",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "naqaˊm": "the stress stroke stands after the second a, before m"
+   },
+   "second": {
+    "34": {
+     "read": "naqaˊm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "they set him free. Shaman, however, with a sledge. Then he went away in the night. Sledge"
+  },
+  "38": {
+   "text": "nineˊmetqin kopaˊlha g̣etiˊneñelin. Eˊnmen nɪleˊqin nɪlvauˊqên ᴇrg̣ɪp-yaˊlhêti.",
+   "native": "nineˊmetqin kopaˊlha g̣etiˊneñelin Eˊnmen nɪleˊqin nɪlvauˊqên ᴇrg̣ɪp-yaˊlhêti",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07",
+   "as_printed": {
+    "nɪlvauˊqên": "a roof stands over the e"
+   },
+   "second": {
+    "73": {
+     "read": "nɪlvauˊqên",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "he is hauling with walrus loaded. Then he moved, he was tired with the bright"
+  },
+  "40": {
+   "text": "blubber moon."
+  },
+  "41": {
+   "text": "Eˊnmen eig̣ɪˊs˙q-eñeˊñila g̣aˊyoᵋlên qolê-notaiˊpu. Neˊmäqäi ᴇnqaˊn eñeˊñɪlɪn",
+   "native": "Eˊnmen eig̣ɪˊs˙q-eñeˊñila g̣aˊyoᵋlên qolê-notaiˊpu Neˊmäqäi ᴇnqaˊn eñeˊñɪlɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "42": {
+   "text": "Then by a western shaman he was over- from another land. Also that shaman"
+  },
+  "43": {
+   "text": "taken"
+  },
+  "44": {
+   "text": "¹ The skin of a reindeer-head with its eye-holes and nostrils resembles in a way the walrus-hide covering"
+  },
+  "45": {
+   "text": "of the skin-boat, with its holes around the edge. The resemblance lies in the appearance of the holes."
+  }
+ }
+}

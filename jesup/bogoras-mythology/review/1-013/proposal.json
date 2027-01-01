@@ -1,0 +1,209 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 11"
+  },
+  "1": {
+   "text": "My companion, however, is not with me. Those people are wrong-doers."
+  },
+  "2": {
+   "text": "They drilled through his head and killed him.” He entered the house. “Oh,"
+  },
+  "3": {
+   "text": "what news? — “Truly, it is pitiful. Evil-doers are those people.”",
+   "misprint": {
+    "news?": "news?”"
+   }
+  },
+  "4": {
+   "text": "The summer came. They went to war, the men of Uñiˊsak, and probably",
+   "native": "Uñiˊsak",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "5": {
+   "text": "from every neighboring settlement a number of boats assembled. Then a"
+  },
+  "6": {
+   "text": "large company of boats set off. All boats were overloaded (with warriors)."
+  },
+  "7": {
+   "text": "Before they were too near, they saw a cluster of houses of the St. Lawrence"
+  },
+  "8": {
+   "text": "people standing on the seashore. In the rear of the houses was a bay of"
+  },
+  "9": {
+   "text": "St. Lawrence Island; there actually a large part of the boatsmen went"
+  },
+  "10": {
+   "text": "ashore. They walked along in the fog from the rear, just out of sight of the"
+  },
+  "11": {
+   "text": "islanders. Then an old man, one of the crew said, “Oh, howl like wolves!”"
+  },
+  "12": {
+   "text": "They had not been seen by the St. Lawrence people and they were not"
+  },
+  "13": {
+   "text": "expected by them. Now, when they uttered their howls, another old man,"
+  },
+  "14": {
+   "text": "one from St. Lawrence Island, said, “Oh, now they are coming.” The young"
+  },
+  "15": {
+   "text": "men said, “But we are on an island.” — “Give answer to them!” So they"
+  },
+  "16": {
+   "text": "nɪˊmg̣ŭpŭ nɪˊpkir-muˊri. Êˊwkurg̣a tuˊmg̣ɪtum uiˊñä. Eᵋˊtqi, nɪleuˊleuqin. 1",
+   "native": "nɪˊmg̣ŭpŭ nɪˊpkir-muˊri Êˊwkurg̣a tuˊmg̣ɪtum uiˊñä Eᵋˊtqi nɪleuˊleuqin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | Ê = E+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "17": {
+   "text": "from came here we. However companion is not. It is bad, wrongful."
+  },
+  "18": {
+   "text": "a settlement"
+  },
+  "19": {
+   "text": "Eᵋˊtqi em-leuˊtɪk räˊyipä naˊnmuaᵋn.” Eˊnmen res˙qiˊwkwiᵋ. “G̣ɪk, raᵋ-pɪˊñɪl?” —",
+   "native": "Eᵋˊtqi em-leuˊtɪk räˊyipä naˊnmuaᵋn Eˊnmen res˙qiˊwkwiᵋ G̣ɪk raᵋ-pɪˊñɪl",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | G̣ = G+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "res˙qiˊwkwiᵋ": "no Q before the r on this line, a raised dot after s"
+   },
+   "second": {
+    "64": {
+     "read": "res˙qiˊwkwiᵋ̣",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "It is bad upon the head with a they killed him.” Then he entered “Oh, what tidings?” —"
+  },
+  "21": {
+   "text": "drill"
+  },
+  "22": {
+   "text": "“Liˊen ŭm iᵋˊtɪk eᵋˊtqi, lɪmvɪttêˊɪrg̣ɪn. Eᵋˊtqi, nɪteˊrmečɪnqin ramkɪˊyñɪn.”",
+   "native": "Liˊen ŭm iᵋˊtɪk eᵋˊtqi lɪmvɪttêˊɪrg̣ɪn Eᵋˊtqi nɪteˊrmečɪnqin ramkɪˊyñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "23": {
+   "text": "“Only indeed it is bad, object of com- It is bad doing violence people big.”"
+  },
+  "24": {
+   "text": "passion."
+  },
+  "25": {
+   "text": "Eˊnmen eˊlerui, eˊnmen rɪnnoˊrkɪn, meˊñin ñan, uñɪˊɪlɪn ŭm, eˊtɪm am",
+   "native": "Eˊnmen eˊlerui eˊnmen rɪnnoˊrkɪn meˊñin ñan uñɪˊɪlɪn ŭm eˊtɪm am",
+   "note": "a small low speck between meˊ and ñin, not a raised dot",
+   "class": "artifact",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306"
+  },
+  "26": {
+   "text": "Then summer then go to war, who now, people of Uñiˊsak, probably",
+   "native": "Uñiˊsak",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "27": {
+   "text": "came,"
+  },
+  "28": {
+   "text": "g̣eˊmg̣e-nuteˊqin aᵋˊttwɪlɪn g̣enumekeuˊlin. Eˊnmen aᵋttwɪlɪˊmkɪčhɪn qätiˊ. Eˊnmen 5",
+   "native": "g̣eˊmg̣e-nuteˊqin aᵋˊttwɪlɪn g̣enumekeuˊlin Eˊnmen aᵋttwɪlɪˊmkɪčhɪn qätiˊ Eˊnmen",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "29": {
+   "text": "from every land boatsmen gathered. Then boatsmen large went. And"
+  },
+  "30": {
+   "text": "gathering"
+  },
+  "31": {
+   "text": "g̣eiñeˊrulin. Eˊčhi eˊnmen eimeˊwkwäᵋt, Eiwhueˊn aˊñqa-čoˊrmɪ-vaˊlɪn yaraˊwkun.",
+   "native": "g̣eiñeˊrulin Eˊčhi eˊnmen eimeˊwkwäᵋt Eiwhueˊn aˊñqa-čoˊrmɪ-vaˊlɪn yaraˊwkun",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "32": {
+   "text": "(the boats) were Before then they approached, St. Lawrence (on the) sea-shore being houses cluster."
+  },
+  "33": {
+   "text": "overloaded (with"
+  },
+  "34": {
+   "text": "people)."
+  },
+  "35": {
+   "text": "Eˊnmen yarauˊ-lɪhaˊnlɪnqač-vaˊlɪn keˊñɪčvɪn Eiwhueˊkin, ᴇn˙qaˊm iˊppe mŭkɪčɪˊyñɪn",
+   "native": "Eˊnmen yarauˊ-lɪhaˊnlɪnqač-vaˊlɪn keˊñɪčvɪn Eiwhueˊkin ᴇn˙qaˊm iˊppe mŭkɪčɪˊyñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C | ᴇ = U+1D07"
+  },
+  "36": {
+   "text": "Then (to the) (from) the other being bay of St. Lawrence then actually more numerous"
+  },
+  "37": {
+   "text": "houses side Island, one"
+  },
+  "38": {
+   "text": "aᵋˊttwɪlɪn ŭm qaˊptenqač g̣ataˊlên yiñeˊik lileˊ-čuˊrmitä. ɪnpɪnaˊčhɪn iˊwkwiᵋ",
+   "native": "aᵋˊttwɪlɪn ŭm qaˊptenqač g̣ataˊlên yiñeˊik lileˊ-čuˊrmitä ɪnpɪnaˊčhɪn iˊwkwiᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "as_printed": {
+    "yiñeˊik": "a k after the dotted i on the scan"
+   },
+   "second": {
+    "49": {
+     "read": "yiñeˊik",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "boatsmen (from) the rear they moved in the fog (on the) sight- Old man said"
+  },
+  "40": {
+   "text": "border."
+  },
+  "41": {
+   "text": "aᵋttwɪleˊkin, “G̣uq, eiᵋˊmil qaqoᵋlaˊtɪk!” Luñ-luᵋˊtä eˊnmen nɪˊntäqinet, rat˙hemaˊun",
+   "native": "aᵋttwɪleˊkin G̣uq eiᵋˊmil qaqoᵋlaˊtɪk Luñ-luᵋˊtä eˊnmen nɪˊntäqinet rat˙hemaˊun",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "42": {
+   "text": "from the boats “Oh, wolf-like howl!” Not seen then they had them, unknown"
+  },
+  "43": {
+   "text": "one,"
+  },
+  "44": {
+   "text": "Eiwhueˊlä. Eˊur ŭm qoᵋlaroˊaᵋt, Aiwhuanpɪnaˊčhäqai g̣iˊulin, “G̣ɪk, rɪpeˊt ŭm 10",
+   "native": "Eiwhueˊlä Eˊur ŭm qoᵋlaroˊaᵋt Aiwhuanpɪnaˊčhäqai g̣iˊulin G̣ɪk rɪpeˊt ŭm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "45": {
+   "text": "by the St. Law- Then they howled St. Lawrence old man small said, “Oh, even",
+   "note": "a blot between Then and they",
+   "class": "artifact"
+  },
+  "46": {
+   "text": "rence people. aloud,"
+  },
+  "47": {
+   "text": "eˊun.” Aaˊčekɪt g̣iˊulinet, “G̣u, čeˊñet ŭm iliˊʟ̣ä-muˊri.” — “Qätaˊʟɪñg̣ɪtkɪ!”",
+   "native": "eˊun Aaˊčekɪt g̣iˊulinet G̣u čeˊñet ŭm iliˊʟ̣ä-muˊri Qätaˊʟɪñg̣ɪtkɪ",
+   "resolved": "ɪ = U+026A | ʟ = U+029F | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ʟ̣ = ʟ+U+0323"
+  },
+  "48": {
+   "text": "now.” Young men said, “Oh since, islanders are we.” — “Give answer!”"
+  },
+  "49": {
+   "text": "2—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "I. — INTRODUCTION."
+  },
+  "1": {
+   "text": "The following series of texts was recorded by me during the years 1900"
+  },
+  "2": {
+   "text": "and 1901 in various villages on the Pacific Coast of the Chukchee Peninsula,"
+  },
+  "3": {
+   "text": "between Mariinsky Post and Uñiˊsak. A number of tales are here given with",
+   "native": "Uñiˊsak",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "4": {
+   "text": "interlinear translation and free translation. The attempt has been made to"
+  },
+  "5": {
+   "text": "render the texts as accurately as possible, but it has been found necessary to"
+  },
+  "6": {
+   "text": "omit in the translations many of the conjuctions and interjections which are",
+   "misprint": {
+    "conjuctions": "conjunctions"
+   }
+  },
+  "7": {
+   "text": "quite numerous in Chukchee and which often appear in extended groups."
+  },
+  "8": {
+   "text": "Most of the tales have no native names. For these, titles indicating the"
+  },
+  "9": {
+   "text": "contents have been added. All such titles are placed in parentheses. Only a"
+  },
+  "10": {
+   "text": "few tales are named, like “The Raven-Tale,” “The Polygamist-Tale” and others."
+  },
+  "11": {
+   "text": "Words added in the translations for the sake of clearness are placed in"
+  },
+  "12": {
+   "text": "parentheses. Literal translation of Chukchee words or phrases are enclosed"
+  },
+  "13": {
+   "text": "in brackets."
+  },
+  "14": {
+   "text": "The following alphabet has been used for transcribing Chukchee sounds: —"
+  },
+  "15": {
+   "text": "VOWELS."
+  },
+  "16": {
+   "text": "ᵉi ê ä ɵ",
+   "resolved": "ᵉ = U+1D49 | ê = e+U+0302 | ä = a+U+0308 | ɵ = U+0275"
+  },
+  "17": {
+   "text": "i e a o u"
+  },
+  "18": {
+   "text": "ɪ ᴇ ᴀ ŭ",
+   "resolved": "ɪ = U+026A | ᴇ = U+1D07 | ᴀ = U+1D00 | ŭ = u+U+0306"
+  },
+  "19": {
+   "text": "a, e, i, u have their continental sounds (always long)."
+  },
+  "20": {
+   "text": "o like o in nor."
+  },
+  "21": {
+   "text": "ä obscure vowel (long).",
+   "resolved": "ä = a+U+0308"
+  },
+  "22": {
+   "text": "ᴀ, ᴇ, ɪ obscure vowels (short).",
+   "resolved": "ᴀ = U+1D00 | ᴇ = U+1D07 | ɪ = U+026A"
+  },
+  "23": {
+   "text": "ê like e in bell, but prolonged.",
+   "resolved": "ê = e+U+0302"
+  },
+  "24": {
+   "text": "ᵉi a diphtong with an accent on i. It always has a laryngeal intonation, ᵉiᵋ.",
+   "resolved": "ᵉ = U+1D49 | ᵋ = U+1D4B",
+   "misprint": {
+    "diphtong": "diphthong"
+   },
+   "note": "a small dot before It, low on the line, taken as a speck and not keyed",
+   "class": "artifact"
+  },
+  "25": {
+   "text": "ɵ between o and u, long.",
+   "resolved": "ɵ = U+0275"
+  },
+  "26": {
+   "text": "ŭ posterior part of mouth in i position, lips in u position (short).",
+   "resolved": "ŭ = u+U+0306"
+  },
+  "27": {
+   "text": "Very long and very short vowels are indicated by the macron and breve respectively."
+  },
+  "28": {
+   "text": "The diphthongs are formed by combining any of the vowels with i and u. Thus:"
+  },
+  "29": {
+   "text": "ai like i in hide."
+  },
+  "30": {
+   "text": "ei “ ei “ vein.",
+   "as_printed": {
+    "vein.": "a full stop, plain on the strip; the draft of this line is only er"
+   },
+   "second": {
+    "83": {
+     "read": "“ ei “ vein.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "oi “ oi “ choice."
+  },
+  "32": {
+   "text": "au “ ow “ how."
+  },
+  "33": {
+   "text": "CONSONANTS."
+  },
+  "34": {
+   "text": "Glottal ᵋ",
+   "resolved": "ᵋ = U+1D4B"
+  },
+  "35": {
+   "text": "Velar g̣ h q",
+   "resolved": "g̣ = g+U+0323"
+  },
+  "36": {
+   "text": "Palatal k ñ",
+   "resolved": "ñ = n+U+0303"
+  },
+  "37": {
+   "text": "Alveolar d˙ ǰ˙ t˙ č˙ s˙ n˙",
+   "resolved": "˙ = U+02D9 | ǰ = j+U+030C | č = c+U+030C"
+  },
+  "38": {
+   "text": "ǰ č ř",
+   "resolved": "ǰ = j+U+030C | č = c+U+030C | ř = r+U+030C"
+  },
+  "39": {
+   "text": "d t s n r"
+  },
+  "40": {
+   "text": "Labial b p m v"
+  },
+  "41": {
+   "text": "Lateral ʟ̣ ʟ l",
+   "resolved": "ʟ̣ = ʟ+U+0323 | ʟ = U+029F"
+  },
+  "42": {
+   "text": "w y"
+  },
+  "43": {
+   "text": "[3]"
+  },
+  "44": {
+   "text": "1—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}

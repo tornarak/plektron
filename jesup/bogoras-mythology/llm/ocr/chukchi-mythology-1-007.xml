@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>chukchi-mythology-1-007.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/chukchi-mythology-1-007.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7050">
+                <TextBlock ID="text_1-007" HPOS="689" VPOS="767" WIDTH="3564" HEIGHT="4673"><TextLine ID="mz_1-007_l1" HPOS="1809" VPOS="767" WIDTH="2456" HEIGHT="102" BASELINE="1809 830 4265 830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1809 767 4265 767 4265 869 1809 869"/>
+                        </Shape>
+                        <String CONTENT="BOGORAS, CHUKCHEE TEXTS. 5"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l2" HPOS="689" VPOS="963" WIDTH="3541" HEIGHT="121" BASELINE="693 1053 4230 1045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 990 689 1018 693 1053 693 1084 4226 1084 4230 1045 4222 987 3039 963 3035 963 3031 963 2980 983 2914 963 2910 963 2906 963 2675 983 2522 963 2518 963 2514 963 2455 987 2405 967 2401 967 2397 967 2275 987 1931 967 1927 967 1660 987 1594 967 1590 967 1586 967 1280 987 1214 967 1210 967 1206 967 1202 967 1132 987 795 967 791 967 787 967 740 975 728 990"/>
+                        </Shape>
+                        <String CONTENT="reluᵋˊñɪtkɪ, in accordance with the rule that terminal l before r changes to r."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l3" HPOS="693" VPOS="1084" WIDTH="2381" HEIGHT="118" BASELINE="697 1175 3074 1163" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 1175 697 1202 3070 1190 3074 1163 3067 1108 2961 1084 2957 1084 2953 1084 2949 1084 2918 1104 2624 1084 2620 1084 2506 1104 2487 1088 2487 1084 2483 1084 2479 1084 2283 1084 2279 1084 2275 1084 2189 1108 1997 1088 1993 1088 1989 1088 1985 1088 1985 1092 1966 1112 1797 1112 1747 1088 1743 1088 1739 1088 1735 1088 1731 1088 1731 1092 1711 1108 1652 1088 1649 1088 1645 1088 1641 1088 1637 1088 1637 1092 1617 1112 1464 1116 1284 1116 1265 1096 1265 1092 1261 1092 1257 1092 1253 1092 1249 1092 1175 1112 947 1092 944 1092 693 1108 697 1175"/>
+                        </Shape>
+                        <String CONTENT="But in another case I have left mêˊmɪl raˊnmŭg̣nên."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l4" HPOS="904" VPOS="1202" WIDTH="3338" HEIGHT="133" BASELINE="908 1296 4242 1284" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="908 1296 908 1323 3125 1335 3129 1335 3133 1335 3196 1316 4238 1316 4242 1284 4234 1225 3936 1202 3932 1202 3928 1202 3924 1202 3893 1225 3674 1225 3568 1202 3564 1202 3560 1202 3494 1222 3403 1202 3400 1202 3282 1222 3227 1202 3223 1202 3219 1202 3082 1225 2334 1206 2330 1206 2326 1206 2275 1225 2173 1206 2170 1206 2166 1206 2087 1225 2025 1206 2021 1206 2017 1206 1888 1229 1844 1210 1841 1210 1837 1210 1719 1229 1641 1210 1637 1210 1633 1210 1629 1210 1558 1233 1022 1233 979 1210 975 1210 971 1210 967 1210 904 1225 908 1296"/>
+                        </Shape>
+                        <String CONTENT="In contrast to the Koryak, the Chukchee language has hardly any dialects"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l5" HPOS="693" VPOS="1323" WIDTH="3549" HEIGHT="118" BASELINE="697 1417 4242 1406" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 1417 697 1441 4238 1433 4242 1406 4238 1351 4144 1323 4140 1323 4136 1323 4132 1323 4073 1351 3940 1351 3901 1323 3897 1323 3893 1323 3889 1323 3885 1323 3787 1347 3611 1323 3607 1323 3478 1347 3360 1323 3356 1323 3172 1347 2902 1327 2898 1327 2894 1327 2890 1327 2851 1351 2647 1327 2644 1327 2640 1327 2573 1351 2264 1327 2260 1327 2256 1327 2185 1351 2134 1327 2130 1327 1938 1327 1935 1327 1790 1355 1692 1331 1688 1331 1684 1331 1680 1331 1602 1355 1566 1331 1562 1331 1558 1331 1398 1331 1394 1331 1390 1331 1323 1355 1245 1331 1241 1331 1237 1331 1128 1355 1053 1331 1049 1331 1045 1331 861 1355 728 1339 724 1339 720 1339 716 1339 693 1351 697 1417"/>
+                        </Shape>
+                        <String CONTENT="to speak of. This is probably due to the mobility of the tribe and to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l6" HPOS="689" VPOS="1445" WIDTH="3553" HEIGHT="117" BASELINE="693 1531 4242 1523" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 1531 693 1562 4238 1554 4242 1523 4238 1468 4152 1445 4148 1445 4144 1445 4140 1445 4081 1464 4054 1445 4050 1445 4046 1445 4042 1445 4038 1445 3960 1464 3764 1445 3760 1445 3580 1464 3529 1445 3525 1445 3521 1445 3384 1464 3258 1445 3255 1445 3251 1445 3247 1445 3215 1464 3004 1445 3000 1445 2734 1464 2467 1445 2463 1445 2459 1445 2397 1468 2303 1449 2299 1449 2295 1449 2228 1472 1876 1472 1825 1449 1821 1449 1817 1449 1813 1449 1809 1449 1778 1472 1598 1472 1535 1449 1531 1449 1527 1449 1406 1468 1135 1449 1132 1449 1128 1449 1124 1449 1092 1472 822 1472 728 1449 724 1449 720 1449 716 1449 689 1464 693 1531"/>
+                        </Shape>
+                        <String CONTENT="frequent intermarriages between the Reindeer and Maritime branches of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l7" HPOS="689" VPOS="1562" WIDTH="3557" HEIGHT="122" BASELINE="693 1660 4246 1645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 1660 693 1684 4242 1668 4246 1645 4242 1590 4148 1562 4144 1562 4140 1562 4136 1562 4069 1586 3725 1562 3721 1562 3717 1562 3713 1562 3674 1590 3321 1590 3266 1566 3262 1566 3258 1566 3255 1566 3153 1590 2291 1570 2287 1570 2283 1570 2279 1570 2248 1594 2201 1570 2197 1570 2193 1570 1985 1594 1950 1570 1946 1570 1942 1570 1633 1570 1629 1570 1625 1570 1570 1598 1508 1574 1504 1574 1500 1574 1496 1574 1410 1598 1061 1574 1057 1574 920 1598 728 1574 724 1574 720 1574 716 1574 689 1594 693 1660"/>
+                        </Shape>
+                        <String CONTENT="tribe. Among the Koryak such intermarriages are quite rare. There exist"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l8" HPOS="693" VPOS="1684" WIDTH="3545" HEIGHT="117" BASELINE="697 1770 4238 1762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 1770 697 1801 4234 1797 4238 1762 4230 1707 4054 1684 4050 1684 4046 1684 3979 1703 3215 1684 3211 1684 2976 1703 2698 1684 2694 1684 2691 1684 2636 1703 2467 1684 2463 1684 2459 1684 2381 1707 2244 1688 2240 1688 2236 1688 2177 1707 2134 1688 2130 1688 2126 1688 1707 1707 1652 1688 1649 1688 1645 1688 1641 1688 1558 1707 1484 1688 1480 1688 1476 1688 1472 1688 1468 1688 1437 1711 1253 1711 1010 1688 1006 1688 1002 1688 998 1688 967 1711 693 1711 697 1770"/>
+                        </Shape>
+                        <String CONTENT="some differences in the vocabularies of the Kolyma and Pacific coast regions."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l9" HPOS="689" VPOS="1805" WIDTH="3557" HEIGHT="118" BASELINE="693 1895 4246 1883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 1895 693 1923 4242 1911 4246 1883 4238 1829 4034 1805 4030 1805 3920 1825 3866 1805 3862 1805 3858 1805 3631 1825 3564 1805 3560 1805 3556 1805 3552 1805 3548 1805 3521 1825 3450 1805 3447 1805 3443 1805 3439 1805 3400 1825 3333 1805 3329 1805 3325 1805 3051 1829 2381 1809 2377 1809 2373 1809 2334 1829 2220 1809 2217 1809 2032 1829 1962 1809 1958 1809 1954 1809 1790 1833 1449 1813 1445 1813 1441 1813 1374 1833 1308 1813 1304 1813 1300 1813 689 1829 693 1895"/>
+                        </Shape>
+                        <String CONTENT="Several words that are used on the Pacific coast, — particularly south of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l10" HPOS="693" VPOS="1919" WIDTH="3553" HEIGHT="141" BASELINE="697 2017 4246 2001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2017 697 2040 1374 2060 1378 2060 1382 2060 1386 2060 1417 2040 2369 2052 2373 2052 2675 2032 2949 2052 2953 2052 3063 2032 3090 2052 3094 2052 3098 2052 3102 2056 3356 2056 3356 2052 3525 2028 4202 2048 4206 2048 4210 2048 4214 2048 4246 2024 4246 2001 4238 1946 4081 1919 4077 1919 4073 1919 4069 1919 4030 1942 3975 1919 3971 1919 3967 1919 3964 1919 3960 1919 3928 1942 3854 1919 3850 1919 3846 1919 3842 1919 3740 1942 3619 1919 3615 1919 3611 1919 3607 1919 3568 1946 3329 1946 2694 1923 2691 1923 2687 1923 2620 1946 2522 1923 2518 1923 2514 1923 2510 1923 2459 1950 2369 1927 2365 1927 2361 1927 2358 1927 2295 1950 2146 1927 2142 1927 2138 1927 2068 1950 2036 1927 2032 1927 2029 1927 2025 1927 1872 1946 1805 1927 1801 1927 1797 1927 1794 1927 1790 1927 1754 1954 1578 1954 1218 1930 1214 1930 846 1950 740 1930 736 1930 732 1930 728 1930 693 1950 697 2017"/>
+                        </Shape>
+                        <String CONTENT="Anadyr River, — are found also in the Koryak language. The Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l11" HPOS="693" VPOS="2048" WIDTH="3545" HEIGHT="133" BASELINE="697 2134 4238 2126" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2134 697 2181 1006 2162 1551 2181 1555 2181 1762 2162 4230 2169 4238 2126 4234 2071 4163 2048 4159 2048 4155 2048 4061 2068 3490 2048 3486 2048 3262 2068 3145 2048 3141 2048 2922 2068 2761 2048 2757 2048 2632 2068 2553 2048 2550 2048 2546 2048 2405 2071 2244 2052 2240 2052 1696 2071 1394 2052 1390 2052 1386 2052 1382 2052 1351 2071 1128 2052 1124 2052 998 2071 912 2052 908 2052 904 2052 693 2075 697 2134"/>
+                        </Shape>
+                        <String CONTENT="people of the Kolyma know their meaning, but usually employ other words,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l12" HPOS="701" VPOS="2173" WIDTH="3541" HEIGHT="110" BASELINE="701 2252 4242 2252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 2252 701 2283 4242 2283 4242 2252 4242 2193 4183 2173 4179 2173 4175 2173 3979 2193 3897 2173 3893 2173 3642 2173 3638 2173 3635 2173 3631 2173 3603 2193 3537 2173 3533 2173 3529 2173 3525 2173 3447 2193 2894 2173 2890 2173 2886 2173 2800 2197 2326 2197 2295 2173 2291 2173 2287 2173 2029 2173 2025 2173 2021 2173 2017 2173 1982 2197 1739 2197 1625 2173 1621 2173 1617 2173 1613 2173 1582 2197 1312 2197 1241 2173 1237 2173 1233 2173 1229 2173 1226 2173 1194 2197 971 2197 783 2173 779 2173 775 2173 701 2193 701 2252"/>
+                        </Shape>
+                        <String CONTENT="which are in turn known, though not commonly used, on the Pacific coast."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l13" HPOS="701" VPOS="2279" WIDTH="3545" HEIGHT="129" BASELINE="705 2377 4246 2361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="705 2377 705 2408 4242 2393 4246 2361 4238 2303 3858 2279 3854 2279 3748 2299 3705 2279 3701 2279 3697 2279 3521 2299 3470 2279 3466 2279 3462 2279 3352 2303 3274 2283 3270 2283 3266 2283 3262 2283 3219 2303 3090 2283 3086 2283 2969 2306 2667 2306 2636 2283 2632 2283 2628 2283 2624 2283 2620 2283 2542 2303 2483 2283 2479 2283 2475 2283 2471 2283 2467 2283 2424 2310 2091 2310 2056 2287 2052 2287 2048 2287 2044 2287 1727 2306 1625 2287 1621 2287 1617 2287 1613 2287 1578 2310 1476 2291 1472 2291 1288 2310 1182 2291 1179 2291 1175 2291 1096 2310 701 2303 705 2377"/>
+                        </Shape>
+                        <String CONTENT="The people of the Arctic villages speak faster and harsher than the Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l14" HPOS="693" VPOS="2404" WIDTH="1120" HEIGHT="134" BASELINE="697 2487 1813 2494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2487 693 2514 732 2534 736 2534 740 2534 1186 2518 1249 2538 1253 2538 1257 2538 1809 2518 1813 2494 1813 2428 1782 2408 1778 2408 1774 2408 1770 2408 1766 2408 1715 2428 1625 2408 1621 2408 1496 2428 1382 2408 1378 2408 1374 2408 1327 2428 1296 2408 1292 2408 1288 2408 1284 2408 1041 2424 1022 2408 1022 2404 1018 2404 1014 2404 1010 2404 1006 2404 967 2424 916 2404 912 2404 908 2404 904 2404 900 2404 869 2424 810 2404 806 2404 802 2404 697 2420 697 2487"/>
+                        </Shape>
+                        <String CONTENT="Chukchee of the inland."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l15" HPOS="916" VPOS="2522" WIDTH="3330" HEIGHT="117" BASELINE="920 2612 4246 2600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="920 2612 920 2639 4242 2632 4246 2600 4238 2545 3819 2522 3815 2522 3811 2522 3807 2522 3776 2545 3403 2545 3243 2522 3239 2522 3125 2545 3000 2526 2996 2526 2992 2526 2933 2545 2722 2526 2718 2526 2714 2526 2651 2545 2506 2526 2502 2526 2330 2545 916 2545 920 2612"/>
+                        </Shape>
+                        <String CONTENT="The pronunciation of women differs from that of the men. They use"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l16" HPOS="693" VPOS="2643" WIDTH="3557" HEIGHT="118" BASELINE="697 2737 4250 2726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2737 697 2761 4246 2749 4250 2726 4246 2663 4214 2643 4210 2643 4206 2643 4202 2643 4199 2643 4120 2663 3454 2643 3450 2643 3337 2663 3278 2643 3274 2643 3270 2643 3129 2663 3070 2643 3067 2643 3063 2643 3059 2643 3004 2667 2933 2647 2929 2647 2926 2647 2922 2647 2859 2667 2655 2647 2651 2647 2647 2647 2593 2667 2565 2647 2561 2647 2557 2647 2553 2647 2444 2671 2032 2671 2001 2647 1997 2647 1993 2647 1989 2647 1805 2671 1731 2651 1727 2651 1723 2651 1621 2671 1461 2651 1457 2651 1453 2651 1390 2671 693 2667 697 2737"/>
+                        </Shape>
+                        <String CONTENT="in most cases instead of č an s˙, and instead of r (particularly after soft"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l17" HPOS="697" VPOS="2761" WIDTH="3553" HEIGHT="117" BASELINE="701 2855 4250 2843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 2855 701 2878 4246 2870 4250 2843 4238 2776 3866 2780 3787 2761 3783 2761 3779 2761 3658 2780 3572 2761 3568 2761 3564 2761 3560 2761 3494 2780 3372 2761 3368 2761 3364 2761 3309 2780 3247 2761 3243 2761 3239 2761 3110 2780 3070 2761 3067 2761 3063 2761 3059 2761 3004 2784 2957 2765 2953 2765 2949 2765 2636 2784 2573 2765 2569 2765 2565 2765 2561 2765 2502 2784 2432 2765 2428 2765 2424 2765 2334 2784 2271 2765 2267 2765 2264 2765 2072 2784 2001 2765 1997 2765 1993 2765 1989 2765 1985 2765 1954 2784 1245 2769 1241 2769 1237 2769 1155 2788 1096 2769 1092 2769 1088 2769 1085 2769 1081 2769 1053 2788 924 2769 920 2769 697 2792 701 2855"/>
+                        </Shape>
+                        <String CONTENT="vowels) š. They also use instead of rk and čh the double šš. Contracted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l18" HPOS="693" VPOS="2894" WIDTH="3553" HEIGHT="114" BASELINE="697 2976 4246 2964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2976 697 3004 4238 3008 4246 2964 4238 2906 720 2894 716 2894 712 2894 708 2894 693 2902 697 2976"/>
+                        </Shape>
+                        <String CONTENT="forms of words are never used by women. Men, for instance, say nɪtvaˊqenat,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l19" HPOS="697" VPOS="3004" WIDTH="3556" HEIGHT="137" BASELINE="701 3094 4253 3078" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 3094 701 3117 1194 3141 1198 3141 1790 3117 1919 3137 1923 3137 1927 3137 2005 3117 2220 3137 2224 3137 2228 3137 2232 3137 2264 3117 2620 3133 2624 3133 2820 3113 3090 3133 3094 3133 3098 3133 3153 3113 3356 3133 3360 3133 3482 3109 3537 3129 3541 3129 3544 3129 3548 3129 3591 3109 3642 3129 3646 3129 3650 3129 3815 3109 3854 3129 3858 3129 3862 3129 3866 3129 3870 3129 3901 3109 4214 3129 4218 3129 4222 3129 4226 3129 4253 3105 4253 3078 4238 3004 4155 3027 3826 3027 3768 3004 3764 3004 3760 3004 3603 3023 3548 3004 3544 3004 3541 3004 3537 3004 3466 3023 3400 3004 3396 3004 3392 3004 3388 3004 3313 3031 3074 3031 3043 3008 3039 3008 3035 3008 3031 3008 2299 3031 2193 3011 2189 3011 2060 3031 1433 3015 1429 3015 1425 3015 1421 3015 1390 3035 975 3015 971 3015 697 3039 701 3094"/>
+                        </Shape>
+                        <String CONTENT="or nɪtvaˊqaat. Women say only nɪtvaˊqênat. The sounds č and r are of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l20" HPOS="697" VPOS="3129" WIDTH="3553" HEIGHT="110" BASELINE="701 3211 4250 3203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 3211 701 3239 4250 3231 4250 3203 4242 3149 2647 3129 2644 3129 2389 3152 697 3152 701 3211"/>
+                        </Shape>
+                        <String CONTENT="frequent occurrence in Chukchee, so that the female speech with its recurrent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l21" HPOS="697" VPOS="3246" WIDTH="3443" HEIGHT="122" BASELINE="701 3337 4140 3325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 3337 701 3368 4136 3356 4140 3325 4132 3266 2992 3246 2988 3246 2984 3246 2910 3266 1903 3250 1899 3250 1895 3250 1833 3274 697 3274 701 3337"/>
+                        </Shape>
+                        <String CONTENT="š sounds quite peculiar, and is not easily understood by an inexperienced ear."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l22" HPOS="920" VPOS="3368" WIDTH="3326" HEIGHT="121" BASELINE="924 3454 4246 3446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="924 3454 924 3481 4238 3489 4246 3446 4238 3391 3928 3391 3897 3368 3893 3368 3889 3368 3885 3368 3725 3387 3685 3368 3682 3368 3678 3368 3576 3387 3490 3368 3486 3368 3482 3368 3478 3368 3423 3391 2792 3391 2757 3368 2753 3368 2749 3368 2745 3368 2499 3391 920 3380 924 3454"/>
+                        </Shape>
+                        <String CONTENT="The women are not by any means unable to pronounce č and r like men;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l23" HPOS="697" VPOS="3485" WIDTH="3545" HEIGHT="118" BASELINE="701 3572 4242 3560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 3572 701 3603 4238 3591 4242 3560 4234 3509 3960 3485 3956 3485 3952 3485 3948 3485 3917 3509 3568 3509 3490 3485 3486 3485 3482 3485 3309 3505 3204 3485 3200 3485 3004 3509 2624 3489 2620 3489 2405 3509 2326 3489 2322 3489 2318 3489 1997 3509 1880 3489 1876 3489 1652 3513 830 3493 826 3493 697 3517 701 3572"/>
+                        </Shape>
+                        <String CONTENT="and in tales, when quoting a man’s words they use the male pronunciation."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l24" HPOS="697" VPOS="3603" WIDTH="3545" HEIGHT="121" BASELINE="701 3693 4242 3681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 3693 701 3724 4238 3713 4242 3681 4234 3626 4116 3603 4112 3603 4108 3603 4050 3626 3834 3626 3799 3603 3795 3603 3791 3603 3787 3603 3783 3603 3736 3622 3615 3603 3611 3603 3114 3622 3067 3603 3063 3603 3059 3603 3055 3603 2996 3626 2969 3607 2965 3607 2961 3607 2957 3607 2953 3607 2890 3630 2522 3630 2479 3607 2475 3607 2471 3607 2311 3626 2177 3607 2173 3607 2170 3607 2095 3626 1950 3607 1946 3607 1605 3630 697 3622 701 3693"/>
+                        </Shape>
+                        <String CONTENT="But in ordinary conversation the male pronunciation is considered as unbe-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l25" HPOS="697" VPOS="3748" WIDTH="830" HEIGHT="106" BASELINE="701 3807 1527 3814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 3807 697 3838 724 3854 728 3854 732 3854 736 3854 1523 3838 1527 3814 1523 3756 701 3748 701 3807"/>
+                        </Shape>
+                        <String CONTENT="coming a woman."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l26" HPOS="920" VPOS="3846" WIDTH="3326" HEIGHT="113" BASELINE="920 3928 4246 3928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="920 3928 920 3959 4246 3959 4246 3928 4246 3865 4159 3846 4155 3846 4152 3846 3956 3865 3513 3846 3509 3846 3505 3846 3443 3865 3258 3846 3255 3846 3074 3865 2988 3846 2984 3846 2980 3846 2976 3846 2914 3865 2812 3846 2808 3846 2577 3865 2424 3846 2420 3846 2416 3846 2358 3865 2326 3846 2322 3846 2318 3846 2314 3846 2311 3846 2256 3869 1888 3869 1852 3846 1848 3846 1844 3846 1841 3846 1837 3846 1762 3865 1649 3846 1645 3846 1641 3846 1590 3865 1558 3846 1555 3846 1551 3846 1547 3846 1543 3846 1457 3869 1210 3869 1175 3846 1171 3846 1167 3846 1163 3846 920 3861 920 3928"/>
+                        </Shape>
+                        <String CONTENT="Specimens of female pronunciation will be found in a few songs of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l27" HPOS="701" VPOS="3959" WIDTH="3078" HEIGHT="122" BASELINE="705 4053 3779 4045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="705 4053 705 4081 3776 4073 3779 4045 3772 3987 3125 3987 3090 3959 3086 3959 3082 3959 3078 3959 3074 3959 3031 3983 2992 3959 2988 3959 2984 3959 2980 3959 2976 3959 2929 3983 2882 3959 2879 3959 2875 3959 2659 3983 2628 3959 2624 3959 2620 3959 2616 3959 2612 3959 2534 3983 2420 3959 2416 3959 2236 3987 2115 3963 1958 3963 1954 3963 1950 3963 1946 3963 1919 3987 1821 3963 1817 3963 1813 3963 1809 3963 1758 3987 1727 3963 1723 3963 1719 3963 1715 3963 1711 3963 1637 3991 1492 3991 1461 3963 1457 3963 1453 3963 1449 3963 1445 3963 1390 3987 1363 3963 1359 3963 1355 3963 1351 3963 1347 3963 1304 3983 1257 3963 1253 3963 1249 3963 1135 3987 971 3963 967 3963 701 3979 705 4053"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Chukchee of the Kolyma, all of which belong to women."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l28" HPOS="916" VPOS="4085" WIDTH="3330" HEIGHT="117" BASELINE="920 4175 4246 4163" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="920 4175 920 4202 4242 4190 4246 4163 4238 4108 3415 4085 3411 4085 3407 4085 3403 4085 3372 4104 2914 4089 2910 4089 2906 4089 2902 4089 2875 4112 2565 4112 2487 4089 2483 4089 2479 4089 2283 4108 2209 4089 2205 4089 2201 4089 2021 4112 1958 4092 1954 4092 1950 4092 1253 4112 1092 4092 1088 4092 1085 4092 1034 4112 955 4092 951 4092 947 4092 944 4092 940 4092 916 4108 920 4175"/>
+                        </Shape>
+                        <String CONTENT="A few songs, proverbs and word games (“fast speeches”), taken down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l29" HPOS="697" VPOS="4206" WIDTH="3549" HEIGHT="118" BASELINE="701 4292 4246 4280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 4292 701 4324 4242 4312 4246 4280 4238 4222 1884 4206 1880 4206 1876 4206 1821 4226 1085 4210 1081 4210 697 4230 701 4292"/>
+                        </Shape>
+                        <String CONTENT="among the Reindeer Chukchee of the Kolyma¹ have been incorporated in this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l30" HPOS="697" VPOS="4324" WIDTH="3545" HEIGHT="117" BASELINE="701 4414 4242 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 4414 701 4441 4238 4429 4242 4402 4234 4347 3732 4324 3729 4324 3725 4324 3678 4347 3321 4347 3204 4324 3200 4324 3031 4347 2988 4327 2984 4327 2980 4327 2620 4347 2514 4327 2510 4327 2506 4327 2502 4327 2471 4347 1245 4331 1241 4331 1120 4351 802 4331 799 4331 795 4331 697 4355 701 4414"/>
+                        </Shape>
+                        <String CONTENT="collection. These songs are not mere improvisations, like most of the songs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l31" HPOS="697" VPOS="4441" WIDTH="3545" HEIGHT="121" BASELINE="701 4531 4242 4519" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 4531 701 4562 4238 4559 4242 4519 4234 4465 3913 4441 3909 4441 3905 4441 3850 4465 3521 4465 3454 4441 3450 4441 3447 4441 3180 4461 3117 4441 3114 4441 3110 4441 2953 4465 2295 4445 2291 4445 2154 4465 2076 4445 2072 4445 2068 4445 2064 4445 2060 4445 2029 4465 1073 4449 1069 4449 1065 4449 1002 4468 771 4449 767 4449 763 4449 697 4472 701 4531"/>
+                        </Shape>
+                        <String CONTENT="of the Reindeer Chukchee, since I heard some of the words repeated many"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l32" HPOS="697" VPOS="4566" WIDTH="1010" HEIGHT="126" BASELINE="701 4653 1707 4645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="701 4653 701 4676 1684 4692 1688 4692 1692 4692 1696 4692 1696 4688 1700 4688 1707 4676 1707 4645 1700 4590 1402 4566 1398 4566 1394 4566 1390 4566 1359 4586 1061 4570 1057 4570 857 4590 732 4570 728 4570 724 4570 720 4570 697 4586 701 4653"/>
+                        </Shape>
+                        <String CONTENT="times without change."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l33" HPOS="912" VPOS="4680" WIDTH="3338" HEIGHT="117" BASELINE="916 4774 4250 4758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="916 4774 916 4797 4246 4786 4250 4758 4242 4700 3823 4680 3819 4680 3396 4703 912 4703 916 4774"/>
+                        </Shape>
+                        <String CONTENT="Proverbs are quite few and undeveloped. I am not sure even that these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l34" HPOS="705" VPOS="4809" WIDTH="3541" HEIGHT="129" BASELINE="708 4895 4246 4880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="708 4895 708 4938 1049 4919 1257 4919 1288 4938 1292 4938 1296 4938 1300 4938 1703 4915 4238 4915 4246 4880 4238 4821 1594 4809 1590 4809 1312 4829 755 4813 752 4813 748 4813 705 4829 708 4895"/>
+                        </Shape>
+                        <String CONTENT="phrases are proverbs in the strict sense of the term, though they are fairly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l35" HPOS="701" VPOS="4923" WIDTH="3545" HEIGHT="129" BASELINE="705 5013 4246 5001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="705 5013 705 5052 4242 5029 4246 5001 4238 4946 3952 4923 3948 4923 3944 4923 3940 4923 3909 4946 3380 4946 3305 4923 3302 4923 3298 4923 3294 4923 3239 4942 3078 4923 3074 4923 3070 4923 3067 4923 3035 4946 1915 4927 1911 4927 1754 4950 1700 4931 1696 4931 1692 4931 1461 4950 1171 4931 1167 4931 1163 4931 1159 4931 1132 4950 998 4931 994 4931 701 4954 705 5013"/>
+                        </Shape>
+                        <String CONTENT="generally known and used in stereotyped form. Word games are in use"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l36" HPOS="701" VPOS="5040" WIDTH="3541" HEIGHT="122" BASELINE="705 5130 4242 5119" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="705 5130 705 5162 4238 5158 4242 5119 4234 5064 3298 5040 3294 5040 3153 5060 3070 5040 3067 5040 3063 5040 3059 5040 3055 5040 3012 5064 2177 5044 2173 5044 1978 5064 1884 5044 1880 5044 1876 5044 1825 5068 1116 5048 1112 5048 1108 5048 1104 5048 1073 5072 701 5072 705 5130"/>
+                        </Shape>
+                        <String CONTENT="among children, just as those of Europe. Those given here are well known"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l37" HPOS="701" VPOS="5166" WIDTH="1175" HEIGHT="129" BASELINE="705 5244 1876 5252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="705 5244 701 5283 716 5295 720 5295 724 5295 728 5295 1872 5279 1876 5252 1876 5193 1821 5170 1817 5170 1813 5170 1562 5189 1437 5170 1433 5170 1429 5170 1390 5189 1292 5166 1288 5166 1284 5166 1280 5166 1276 5166 1253 5185 1159 5166 1155 5166 1151 5166 1088 5189 842 5189 810 5166 806 5166 802 5166 799 5166 705 5181 705 5244"/>
+                        </Shape>
+                        <String CONTENT="also on the Pacific coast."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l38" HPOS="1700" VPOS="5354" WIDTH="1562" HEIGHT="86" BASELINE="1703 5408 3262 5401" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1700 5393 1703 5408 1703 5440 3258 5436 3262 5401 3251 5354 1707 5358 1700 5393"/>
+                        </Shape>
+                        <String CONTENT="¹ See Bogoras, Chukchee Materials pp. 144-146."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>
