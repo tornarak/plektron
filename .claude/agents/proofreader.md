@@ -62,7 +62,7 @@ scan. Leaves with no text (plates, blanks) are not among them.
 2. **Then open the page's scan once**, as it is, and set the page beside it: is every paragraph,
    note, caption and table there, in its order? Is a list a list, a quotation a quotation?
 3. **Look closer only where something seems wrong**: `reading zoom PP-NNN LINE --store gt
-   --reason '…'`.
+   --reason '…'` (`--store mz` for a page a model read).
 
 # Filing
 

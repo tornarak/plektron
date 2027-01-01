@@ -197,6 +197,13 @@ def test_a_line_break_before_a_marker_is_not_eaten(tmp_path):
     assert 'the albino\n<ref type="note" n="1" resp="#mz">¹</ref> was taken.' in doc
 
 
+def test_a_note_whose_first_line_the_editor_answered_for_shows_its_number_once():
+    body = ["<p>a tale.¹</p>"]
+    _, _, notes = gen._mark_notes(body, [(4, "¹ The shaman.")],
+                                lambda rows: '<lb resp="#ed"/>' + rows[0][1], pats=None)
+    assert [n[:2] for n in notes] == [("1", '<lb resp="#ed"/>The shaman.')]
+
+
 def test_several_notes_in_one_zone_become_several_notes(tmp_path):
     """`MarginTextZone-Notes` is one zone for all of a page's notes."""
     blocks = [("MainZone-P", lines_at(["One¹ and two² here."])),

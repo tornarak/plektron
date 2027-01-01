@@ -343,7 +343,7 @@ beside it.
 
 **An entry says who wrote it and who has read it**, in the rulings' words: `- by:` is `ed`, `model:NAME`, or `unrecorded` for what stood here before anything said; `- review:` is `mz` where nobody has read it over, `model:NAME`, or `ed`, the editor's yes. A spelling stands at its entry's marks, unless its row has its own in two more columns, `by` and `review`: a model may add a spelling to an entry the editor approved. A link rests on both: it is `#mz` once the spelling and its entry are approved, and `#llm` till then.
 
-**What a form means is a fact about a book**, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, whose rows the others never see. A new text starts with only the shared forms. `entity approve` run from a text approves the entry and the spellings that text sees, and leaves another's as they stood. A form stands in one table of a card: a form two texts share is one row, in `## aliases`.
+**What a form means is a fact about a book**, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, whose rows the others never see. A new text starts with only the shared forms. `entity approve` run from a text approves the entry and the spellings that text sees, and leaves another's as they stood. Two texts may each list a form in their own tables, each with its own mode and approval: *walrus* approved for *The Chukchee* is not thereby approved for another book. A form in `## aliases` stands in no other table.
 
 The coordinator reads proposals **against each other**: two proposals meeting
 the same man on two pages mint two slugs for him. Merge before approving, never

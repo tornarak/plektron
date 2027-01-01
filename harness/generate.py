@@ -349,6 +349,9 @@ def captions_marked(ref: str, root: Path = Path("."),
             for z, c in book(root).captions(ref).items()}
 
 
+_LINE_OPENS = re.compile(r"<lb\b[^>]*/>")
+
+
 def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
                 pats: Patterns, paren: bool = False
                 ) -> tuple[int, int, list[tuple[str, str, list[tuple[int, str]]]]]:
@@ -376,12 +379,16 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
         text = rendered(note_rows)
         # The marker comes off the *note's* head, where the renderer draws it from `@n`.
         # Stripped from the rendered string and not the row, because the Tier-1 spans
-        # are offsets into the row's own text.
+        # are offsets into the row's own text. A line the editor answered for opens with its
+        # `<lb/>` (`_line_marks`), which stays.
+        lead = m[0] if (m := _LINE_OPENS.match(text)) else ""
+        text = text[len(lead):]
         if marker and text.startswith(marker):
             text = text[len(marker):].lstrip()
         elif marker and paren and (m := _PAREN_OPENER.match(text)) \
                 and NOTE_MARKERS[int(m.group(1))] == marker:
             text = text[m.end():].lstrip()
+        text = lead + text
         if not marker:
             notes.append(("", text, note_rows))
             continue

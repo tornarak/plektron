@@ -1635,7 +1635,13 @@ class Renderer:
                                 for g in glosses)
                 out.append(f'<span class="il-col"><span class="il-src">'
                            f'{self.inline(src)}</span>{under}</span>')
-            return f'<div class="lg interlinear">{"".join(out)}</div>'
+            html = f'<div class="lg interlinear">{"".join(out)}</div>'
+            if not self.block_notes:
+                return html
+            # A note names a printed line, and no line is set here: all of them go below.
+            for line in el.iter(f"{{{TEI_NS}}}l"):
+                self._english_noted(self._with_notes(line, ""))
+            return html + self._notes_after()
         lines = "".join(self.element(k) for k in el if isinstance(k.tag, str))
         return f'<div class="lg">{lines}</div>'
 

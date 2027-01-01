@@ -1135,20 +1135,21 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
     if resp != RULED:
         return 0
     form = " ".join(span.split())
+    # A form the card has in the case printed is that one, never its lower case besides.
+    said = [form] if form in held["forms"] else [
+        f for f in held["forms"] if f.casefold() == form.casefold()]
     why = ""
-    if form.casefold() not in {f.casefold() for f in held["forms"]}:
+    if not said:
         why = (f"{form!r} is not one of the contested spellings "
                f"({', '.join(held['forms'])}) — the text was edited after the "
                f"link was made")
-    elif not all(c["approved"] for f in held["forms"]
-                 if f.casefold() == form.casefold() for c in standing(idx.get(f, []))):
+    elif not all(c["approved"] for f in said for c in standing(idx.get(f, []))):
         # **The claims of the spelling the page prints**, as the generator reads
         # them (`entities.match`), not every claimant the card lists: a card
         # can join spellings whose claims differ, as a card file's form does a
         # member's own alias in another case (`Raven`, `raven`). A card file's
         # claims stand at the card's approval (`entities.card_claims`).
-        claimants = sorted({c["id"] for f in held["forms"]
-                            if f.casefold() == form.casefold() for c in idx.get(f, [])})
+        claimants = sorted({c["id"] for f in said for c in idx.get(f, [])})
         why = (f"not every claimant of {form!r} is approved "
                f"({', '.join(claimants)}), and a rule may only apply what is")
     elif f"{ref}\t{form.casefold()}" in spent:

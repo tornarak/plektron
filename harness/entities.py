@@ -467,9 +467,9 @@ def parse(text: str, where: str = "", root: Path = Path(".")) -> dict:
             f"note")
 
     aliases = []
-    seen = set()
-    # `## aliases` is every text's; `## aliases: STEM` is one text's. A form stands in one
-    # table of a card: a row two texts share belongs in `## aliases`.
+    seen: dict[str, set[str]] = {}
+    # `## aliases` is every text's; `## aliases: STEM` is one text's. Two texts may each list
+    # a form, with a mode and marks of their own; none may see it twice.
     tables = [("", sections.get(ALIASES, ""))]
     for name, body in sections.items():
         t = _TEXT_TABLE.match(name)
@@ -492,10 +492,10 @@ def parse(text: str, where: str = "", root: Path = Path(".")) -> dict:
             if len(cells) < 3 or cells[0].lower() == "form":
                 continue              # the header row's own labels
             form = " ".join(cells[0].split())
-            if form in seen:
-                raise Malformed(f"{at}alias {form!r} listed twice in one file — a row two "
-                                f"texts share is one row, in `## {ALIASES}`")
-            seen.add(form)
+            if (had := seen.get(form)) and (not text_stem or had & {"", text_stem}):
+                raise Malformed(f"{at}alias {form!r} listed twice for one text: once in "
+                                f"`## {ALIASES}`, which every text reads, or once in its own table")
+            seen.setdefault(form, set()).add(text_stem)
             # Blank is unstated, which is allowed.
             lang = cells[1].strip()
             if lang and not is_known(lang):

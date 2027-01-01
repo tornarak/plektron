@@ -313,6 +313,24 @@ def test_approving_from_one_book_leaves_anothers_spellings_as_they_stood(tmp_pat
         "Kolyma": ("model:a", "ed"), "Kalyma": ("ed", "ed"), "Колыма": ("model:a", "mz")}
 
 
+def test_two_books_may_each_list_a_spelling_and_neither_sees_the_others(tmp_path):
+    root = write_project(tmp_path / "repo")
+    row = "| Колыма | ru | yes | |"
+    assert row in TWO_TEXTS
+    head, _, tail = TWO_TEXTS.partition("## gloss")
+    both = (head + "## aliases: koryak\n\n| form | lang | auto | note | by | review |\n"
+            "|---|---|---|---|---|---|\n| Kalyma | | no | | model:b | mz |\n\n## gloss" + tail)
+    rows = [(t["text"], t["auto"], t["by"]) for t in E.parse(both)["aliases"]
+            if t["form"] == "Kalyma"]
+    assert len(rows) == 2 and ("koryak", False, "model:b") in rows
+    # What the editor approves from one book is that book's row alone.
+    rec = E.parse(approve_text(both, root))
+    assert {t["review"] for t in rec["aliases"] if t["text"] == "koryak"} == {"mz"}
+    # A row every text reads stands in no other table.
+    with pytest.raises(E.Malformed, match="listed twice for one text"):
+        E.parse(both.replace("| Kalyma | | no |", "| Kolyma | | no |"))
+
+
 @pytest.mark.parametrize("head, says", [
     ("- by: Bob\n- review: ed", "who wrote it"), ("- by: ed\n- review: ratified", "who has read"),
     ("- review: ed", "who wrote it"), ("- status: ratified", "unknown field")])

@@ -207,6 +207,16 @@ def test_a_word_card_link_rests_on_the_cards_approval(tmp_path):
                gate(tmp_path, body=body))
 
 
+def test_a_word_card_form_is_not_judged_by_its_lower_case(tmp_path):
+    """`Raven` is the card's, at the card's approval, whatever a member's `raven` stands at."""
+    from test_entities import _word
+
+    entry(tmp_path, "being:raven")
+    entry(tmp_path, "taxon:corvus-corax", review="mz", aliases=[("raven", True)])
+    _word(tmp_path, "raven", "being:raven taxon:corvus-corax", [("Raven", "")])
+    assert not gate(tmp_path, body='<p><rs ref="disambig:raven" resp="#mz">Raven</rs></p>')
+
+
 def test_a_ruled_disambiguation_is_once_a_page(tmp_path):
     _two_markovas(tmp_path)
     body = ('<p><rs ref="disambig:markova" resp="#mz">Markova</rs> and '

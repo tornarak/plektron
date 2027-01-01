@@ -60,7 +60,8 @@ every word, look at the letter on each line given:
 
     uv run harness reading zoom 1-163 12@40 --store gt --reason "ӈ or н" --root ROOT
 
-with the places as the list gives them, a page's together in one call.
+with the places as the list gives them, a page's together in one call (`--store mz` for a page a
+model read).
 
 - **The scan has the letter our text has**: write the word into the file named under `write`, by
   its key in braces. That is what most of them are. It is then not asked about again.

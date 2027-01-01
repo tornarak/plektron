@@ -358,6 +358,20 @@ def test_text_outside_a_seg_renders_the_lines_and_loses_only_the_alignment():
     assert _interlinear(lg) is None
 
 
+def test_an_editors_note_on_a_line_of_an_interlinear_text_is_set_below_it(tmp_path):
+    """No line is set there as one, so its note was filed and never shown. `eskimo-1-049`."""
+    from harness import tei_html, translation
+    from harness.editorial import Note
+    p = tmp_path / "tei" / "eskimo-1-049.xml"
+    p.parent.mkdir(parents=True)
+    p.write_text(f'<TEI xmlns="{TEI}"><teiHeader/><text xml:lang="en"><body><pb n="6"/>'
+                 '<lg type="interlinear"><l><seg xml:id="a">xwa</seg></l>'
+                 '<l><seg corresp="#a">now</seg></l></lg></body></text></TEI>', encoding="utf-8")
+    src = translation.key(translation.blocks(p)[0])
+    html = tei_html.render(p, notes={src: [Note(src, "xwa", "ratified", "ed", "a slip")]})["html"]
+    assert html.index('class="lg interlinear"') < html.index("a slip")
+
+
 def test_a_closer_sets_the_signature_and_the_date_with_their_english(tmp_path):
     """`<signed>` and `<dateline>` are each a translation unit with the digest the line
     had as a paragraph, so English made before the patch still matches. `1-016`."""

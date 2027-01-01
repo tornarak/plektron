@@ -52,9 +52,10 @@ def with_spelling(root: Path, store: dict, ident: str, form: str, by: str, lang:
     rec = store[ident]
     p = Path(rec["path"])
     text = p.read_text(encoding="utf-8")
-    # Against every table of the file, not the rows this text sees: a form in
-    # another text's table is still a form the file lists.
-    if form in {t["form"] for t in E.parse(text, where=str(p), root=root)["aliases"]}:
+    # Another text's row is no bar to this text's own, but it is to one every text reads.
+    own = ("", stem(root))
+    if form in {t["form"] for t in E.parse(text, where=str(p), root=root)["aliases"]
+                if shared or t["text"] in own}:
         raise ValueError(f"{ident}: already lists {form!r}. `parse` refuses a "
                          f"form twice, so this would break the file it wrote")
     e = EntryFile.read(text)
