@@ -30,8 +30,9 @@ but where they say so.
 - **`ˊ` is a straight stroke leaning right**, and marks stress. A curled comma inside a Chukchee word is a
   slip of the printer's for it: key `ˊ`, and say so in a `doubt`. `Ya’nɵt` on 1-101 is the one known (the editor).
 - **`ᵋ`** is small and raised, and may stand before the stress: `luᵋˊnin`.
-- **A roof, `ê`, or a bowl, `ŭ` `ĭ`**, over the letter. A bowl stands on `e` and `ᴇ` too (1-064, 1-085, 1-101): whether
-  it may be keyed there waits for the editor. No letter here has the accent of `é`.
+- **A roof, `ê`, or a bowl, `ŭ` `ĭ`**, over the letter. A bowl stands on `e` and `ᴇ` too (`aaˊlomkᴇlên`
+  on 1-085), and waits for the editor: key the letter bare, and give the word
+  the `doubt` `aaˊlomkᴇlên => a bowl over the ᴇ`, every time. No letter here has the accent of `é`.
 - **`š`** is in the speech of women, in some songs.
 - A name keeps its stress before an English ending: `Uˊmqäqäi’s`.
 - **Any letter keyed because it is the usual one gets a `doubt`**, with no exception.
