@@ -21,6 +21,7 @@ from harness.layout import (
     project,
     project_root,
     px,
+    recorded,
     ref_of,
     refuse_another_texts,
     repo_root,
@@ -72,6 +73,15 @@ def test_a_workspace_is_found_above_a_text_and_is_optional(tmp_path):
     assert workspace_root(text) is None
     (tmp_path / "ws" / "workspace.json").write_text("{}", encoding="utf-8")
     assert workspace_root(text) == (tmp_path / "ws").resolve()
+
+
+def test_a_recorded_path_never_carries_this_machines_directories(tmp_path):
+    text = write_project(tmp_path / "ws" / "text")
+    (tmp_path / "ws" / "workspace.json").write_text("{}", encoding="utf-8")
+    assert recorded(text, "models/a.mlmodel") == "models/a.mlmodel"
+    assert recorded(text, text / "models/a.mlmodel") == "models/a.mlmodel"
+    assert recorded(text, tmp_path / "ws/other/models/a.mlmodel") == "../other/models/a.mlmodel"
+    assert recorded(text, tmp_path / "elsewhere/a.mlmodel") == "a.mlmodel"
 
 
 def test_the_cli_exits_2_outside_a_text_and_the_repo_groups_still_answer(capsys):

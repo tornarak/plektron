@@ -53,6 +53,7 @@ from . import zones_config as zc
 from .layout import (
     page_files,
     px,
+    recorded,
     ref_of,
     refuse_another_texts,
     shared,
@@ -2039,7 +2040,7 @@ def predict_dp(ref: str, root: Path = Path("."), net=None, sha: str = "",
         step="harness zones predict --decode dp",
         label="region segmentation",
         kind="model", version=provenance.kraken_version(),
-        model=str(model_path), sha256=sha, device=device,
+        model=recorded(root, model_path), sha256=sha, device=device,
         inputs={"decoder": "segmental-dp + paragraph-split",
                 "paragraph_cuts": split_added,
                 "raster": f"{BLOTDIR}/{stem_for(ref, root)}.png"})
@@ -2110,7 +2111,7 @@ def predict(ref: str, root: Path = Path("."), net=None, sha: str = "",
         step="harness zones predict --decode raw",
         label="region segmentation",
         kind="model", version=provenance.kraken_version(),
-        model=str(model_path), sha256=sha, device=device,
+        model=recorded(root, model_path), sha256=sha, device=device,
         inputs={"raster": f"{BLOTDIR}/{stem_for(ref, root)}.png"})
     xml = serialization.serialize(
         seg, image_size=size, template="alto",

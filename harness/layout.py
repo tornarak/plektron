@@ -509,6 +509,21 @@ def shared_rel(root: Path, rel: str | Path) -> str:
     return os.path.relpath(shared(root, rel), root)
 
 
+def recorded(root: Path, path: str | Path) -> str:
+    """`path` as a tracked file may hold it: free of this machine's directories.
+
+    A relative path stands as given. An absolute one is spelled relative to the text, or
+    by its name alone where it is outside the repository.
+    """
+    if not Path(path).is_absolute():
+        return str(path)
+    p = Path(os.path.abspath(path))
+    if not p.is_relative_to(workspace_root(root) or Path(root).resolve()) \
+            and not p.is_relative_to(repo_root()):
+        return p.name
+    return os.path.relpath(p, Path(root).resolve())
+
+
 def refuse_another_texts(manifest: Path, root: Path, verb: str = "install over") -> None:
     """Refuse to install over, or score, a workspace model fitted to another text.
 

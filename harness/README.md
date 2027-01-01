@@ -1591,6 +1591,10 @@ columns and neither has to say so. Four properties bind callers:
 
 ## Invariants that bind callers
 
+- **Nothing tracked holds an absolute path, or a person's own folder spelled `~/…`**: the
+  repository is public. Spell a path from the repository or the text, and a file outside
+  both by its name. Code that writes a tracked file puts a path it was handed through
+  `layout.recorded`, and takes them out of an error it logs (`test_no_machine_paths.py`).
 - **Dedupe by real path when walking stores.** Wherever two globs can reach one
   file — the farms are links into the stores — a naive walk sees it twice, and a
   writer meets it again under the second name, finds it already done, and skips

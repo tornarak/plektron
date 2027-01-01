@@ -34,6 +34,7 @@ from .corrections import read_rulings
 from .layout import (
     page_files,
     px,
+    recorded,
     ref_of,
     refuse_another_texts,
     shared,
@@ -783,7 +784,7 @@ def _predict_one(ref, root, net, dev, model_path, sha, dest) -> dict:
     desc.append(provenance.alto_processing(provenance.Producer(
         step="harness leaf predict", label="figure segmentation",
         kind="model", version=provenance.kraken_version(),
-        model=str(model_path), sha256=sha, device=dev,
+        model=recorded(root, model_path), sha256=sha, device=dev,
         # The raw scan; the zone segmenter's input is the blot.
         inputs={"raster": f"scans/{stem_for(ref, root)}.png"})))
     tmp = tmp_for(dest)

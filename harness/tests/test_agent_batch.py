@@ -120,6 +120,13 @@ def test_a_whole_file_of_a_session_cut_off_does_not_come_home(book, monkeypatch)
     assert waiting(book) == ["1-003"]
 
 
+def test_an_errors_paths_are_recorded_without_this_machines_directories(book):
+    batch = B.Batch("zones", book, 1, ahead=0)
+    batch.made = {"contract": "c"}
+    batch._record("1-002", D.Session(), f"{REPO}/scratch/a.json is damaged: {Path.home()}/c/b")
+    assert B.runs(book)[-1]["why"] == "scratch/a.json is damaged: b"
+
+
 def test_a_page_that_failed_once_is_sent_again(book, monkeypatch):
     got = send(book, monkeypatch, jobs=2, **{"r1_002": "once"})
     assert set(got["by"].values()) == {"home"}

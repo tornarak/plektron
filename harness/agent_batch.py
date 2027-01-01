@@ -711,6 +711,9 @@ class Batch:
         self.mean = estimate(name, 1, self.root)["a_page"] or 0.0
 
     def _record(self, ref: str, s: D.Session, why: str) -> None:
+        # The record is tracked, so an error's paths are written free of this machine's.
+        why = re.sub(rf"{re.escape(str(Path.home()))}/(?:[^/\s]+/)*", "",
+                     why.replace(f"{repo_root()}/", ""))
         row = {"at": datetime.now().astimezone().isoformat(timespec="seconds"),
                "pass": self.p.name, "ref": ref, "model": D.short(self.cfg["model"]),
                "effort": self.cfg["effort"], "contract": self.made["contract"], "session": s.id,

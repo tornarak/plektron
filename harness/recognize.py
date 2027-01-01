@@ -42,6 +42,7 @@ from .atomic import tmp_for
 from .layout import (
     page_files,
     px,
+    recorded,
     ref_of,
     shared,
     shared_rel,
@@ -449,7 +450,7 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     steps = [
         provenance.kraken_step(provenance.Producer(
             step="harness lines predict", label="baseline segmentation",
-            kind="model", version=kv, model=str(seg_model), sha256=seg_sha,
+            kind="model", version=kv, model=recorded(root, seg_model), sha256=seg_sha,
             device=dev,
             inputs={"raster": f"{Z.BLOTDIR}/{stem_for(ref, root)}.png"}),
             ident="harness-ocr-predict-lines"),
@@ -464,7 +465,7 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
             ident="harness-ocr-predict-rows")]),
         provenance.kraken_step(provenance.Producer(
             step="harness lines predict", label=REC_LABEL,
-            kind="model", version=kv, model=str(rec_model), sha256=rec_sha,
+            kind="model", version=kv, model=recorded(root, rec_model), sha256=rec_sha,
             device=dev), ident="harness-ocr-predict-text"),
     ]
     # **`sub_line_segmentation=False` because this store must be shaped like `gt/ocr/`**,
