@@ -349,11 +349,21 @@ def prompts(pages: list[tuple[str, list[dict], list[Path]]], root: Path) -> str:
     from .marks import handle_table
     letters = " ".join(f"{'◌' * bool(unicodedata.combining(c))}{c}={t}"
                        for c, t in handle_table(root).tokens.items())
-    one = norm_ref(pages[0][0]) if len(pages) == 1 else "REF"
+    refs = [norm_ref(ref) for ref, *_ in pages]
+    one = refs[0] if len(refs) == 1 else "REF"
+    places = [" ".join(dict.fromkeys(w["place"] for w in words)) for _, words, _ in pages]
+    if len(pages) == 1:
+        asked = [f"Page {one}, root {root}. Look at: " + ", ".join(map(str, pages[0][2])),
+                 f"Places: {places[0]}"]
+    else:
+        # The folder once: a coordinator types each prompt out, and the paths were most of it.
+        folder = str(blind_dir(refs[0], root)).replace(refs[0], "REF")
+        asked = [f"Root {root}. A page's pictures are in {folder}/. Each line is a page's REF, "
+                 "the pictures to look at, and after the bar the places on them:",
+                 *(f"{r}: {', '.join(s.name for s in sheets)} | {at}"
+                   for r, (_, _, sheets), at in zip(refs, pages, places, strict=True))]
     return "\n".join([
-        *(line for ref, words, sheets in pages for line in (
-            f"Page {norm_ref(ref)}, root {root}. Look at: " + ", ".join(map(str, sheets)),
-            "Places: " + " ".join(dict.fromkeys(w["place"] for w in words)))),
+        *asked,
         f"Letters and marks this book uses, each with its key spelling: {letters}",
         f"Answer each place: uv run harness reading blind {one} PLACE "
         f"--value 'WHAT YOU READ' --by model:NAME --root {root}",

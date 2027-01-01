@@ -62,9 +62,12 @@ from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
 from .seam import PART_OF_BITS
 from .state import (
     MILESTONE_UNITS,
+    NOTE_MARK,
     NOTE_MARKERS,
     heads_on,
     load_toc,
+    note_mark,
+    note_n,
     printed_head,
     toc_starts,
     toc_title_resp,
@@ -159,7 +162,6 @@ OTHER_ZONE = "MainZone-Other"
 #: `@n` is the digit, not the raised glyph: `validate` warns on a non-integer marker,
 #: and `.noteref` raises whatever `@n` holds. Never reached through NFKC, which destroys
 #: two inventory glyphs.
-NOTE_N = {m: str(i) for i, m in enumerate(NOTE_MARKERS)}
 
 
 def gen_dir(root: Path = Path(".")) -> Path:
@@ -191,18 +193,18 @@ def _split_notes(rows: list[tuple[int, str]], paren: bool = False) \
     out: list[tuple[str, list[tuple[int, str]]]] = []
     for idx, text in rows:
         head = text.lstrip()
-        if head and head[0] in NOTE_MARKERS:
-            out.append((head[0], []))
+        if m := NOTE_MARK.match(head):
+            out.append((m[0], []))
         elif paren and (m := _PAREN_OPENER.match(head)):
             # Kept as the raised marker it answers, so the prose's `¹` is found
             # by the same search a raised opener uses.
-            out.append((NOTE_MARKERS[int(m.group(1))], []))
+            out.append((note_mark(m.group(1)), []))
         elif not out:
             out.append(("", []))
         pos = 0
         while (cut := _run_on_note(text, pos, out[-1][0])) is not None:
             out[-1][1].append((idx, text[pos:cut].rstrip()))
-            out.append((text[cut], []))
+            out.append((NOTE_MARK.match(text, cut)[0], []))
             pos = cut
         out[-1][1].append((idx, text[pos:]))
     return out
@@ -210,7 +212,7 @@ def _split_notes(rows: list[tuple[int, str]], paren: bool = False) \
 
 #: A note marker the printer set inside a line rather than at its head. After space
 #: or a closing mark and before space, which is what a figure's locant never has.
-_RUN_ON = re.compile(rf"(?<=[\s.,;:)”])([{NOTE_MARKERS}])(?=\s)")
+_RUN_ON = re.compile(rf"(?<=[\s.,;:)”])([{NOTE_MARKERS}]+)(?=\s)")
 
 
 def _run_on_note(text: str, pos: int, open_marker: str) -> int | None:
@@ -221,11 +223,9 @@ def _run_on_note(text: str, pos: int, open_marker: str) -> int | None:
     """
     if not open_marker:
         return None
-    want = int(NOTE_N[open_marker]) + 1
-    if want >= len(NOTE_MARKERS):
-        return None
+    want = note_mark(int(note_n(open_marker)) + 1)
     for m in _RUN_ON.finditer(text, pos):
-        if m.group(1) == NOTE_MARKERS[want]:
+        if m.group(1) == want:
             return m.start()
     return None
 
@@ -386,15 +386,16 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
         if marker and text.startswith(marker):
             text = text[len(marker):].lstrip()
         elif marker and paren and (m := _PAREN_OPENER.match(text)) \
-                and NOTE_MARKERS[int(m.group(1))] == marker:
+                and note_mark(m.group(1)) == marker:
             text = text[m.end():].lstrip()
         text = lead + text
         if not marker:
             notes.append(("", text, note_rows))
             continue
-        n = NOTE_N[marker]
+        n = note_n(marker)
         notes.append((n, text, note_rows))
-        sites = _marker_sites(body, marker, pats)
+        # Two notes of one number (*The Koryak* 2-305, the printer's): the mark is the first's.
+        sites = [] if any(x[0] == n for x in notes[:-1]) else _marker_sites(body, marker, pats)
         if sites:
             marked += 1
             refs += len(sites)
@@ -415,7 +416,7 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
 
 def _marker_sites(body: list[str], marker: str, pats: Patterns) -> list[tuple[int, int]]:
     """Where this marker occurs in the prose already emitted: `(block, offset)`,
-    the offset being just past the character.
+    the offset being just past the mark.
 
     Comments are skipped because the generator's own quote page text. Figures are skipped
     because a `<figDesc>` is another store's text (`gt/fig/`), which this page's
@@ -427,11 +428,9 @@ def _marker_sites(body: list[str], marker: str, pats: Patterns) -> list[tuple[in
         if head.startswith("<!--") or head.startswith("<figure"):
             continue
         skip = _locant_spans(block, pats)
-        at = block.find(marker)
-        while at != -1:
-            if not any(a <= at < b for a, b in skip):
-                out.append((i, at + len(marker)))
-            at = block.find(marker, at + 1)
+        # A mark whole: the `¹` of `¹⁰` is not note 1.
+        out += [(i, m.end()) for m in NOTE_MARK.finditer(block)
+                if m[0] == marker and not any(a <= m.start() < b for a, b in skip)]
     return out
 
 

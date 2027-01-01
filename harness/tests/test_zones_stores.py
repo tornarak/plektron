@@ -517,6 +517,20 @@ def test_score_never_blends_the_splits(tmp_path):
         assert by[("eval", counting)]["recall"] == 0.0
 
 
+def test_pages_only_agents_zoned_are_scored_when_asked_for(tmp_path):
+    truth = [("RunningTitleZone", 600, 700), ("MainZone-P", 720, 1500)]
+    for ref in ("1-048", "1-052"):
+        multi_page(tmp_path, ref, zn.MZDIR, truth)
+        multi_page(tmp_path, ref, zn.AGENTS, truth)
+    frozen_split(tmp_path, ["1-048"], ["1-052"])
+    assert zn.score(tmp_path, CFG)["pages_compared"] == 0
+    rep = zn.score(tmp_path, CFG, unreviewed=True)
+    by = {(r["split"], r["counting"]): r for r in rep["splits"]}
+    assert rep["pages_compared"] == 2 and rep["unreviewed"] == 2
+    assert by[("eval", "as emitted")]["recall"] == 100.0
+    assert rep["permutation"]["holds_out"] == 100.0
+
+
 def test_an_exempt_page_is_not_scored(tmp_path):
     """It has no correct segmentation, so every region drawn there would count as
     spurious and pull precision down."""
@@ -630,6 +644,27 @@ def test_remap_refuses_when_the_evidence_is_thin(tmp_path):
     frozen_split(tmp_path, ["1-048"], [])
     with pytest.raises(ValueError, match="refusing to rewrite"):
         zn.remap_model(tmp_path, zn.DEFAULT_MODEL, commit=False, cfg=CFG)
+
+
+def test_remap_measures_the_checkpoint_it_is_given(tmp_path, monkeypatch):
+    """`mz/zones/` holds the installed model's work: agreeing with the truth there, it had a
+    shuffled checkpoint refused as sound."""
+    truth = [("RunningTitleZone", 600, 700), ("MainZone-P", 720, 1500)]
+    for r in ("1-048", "1-052"):
+        multi_page(tmp_path, r, zn.ZONEDIR, truth)
+        multi_page(tmp_path, r, zn.MZDIR, truth)
+    frozen_split(tmp_path, ["1-048"], ["1-052"])
+    seen = []
+
+    def predicted(refs, root, cfg, model_path, *a, **k):
+        seen.append(model_path)
+        return {r: zn.read_zones(r, root, store=zn.MZDIR) for r in refs}
+
+    monkeypatch.setattr(zn, "predicted_zones", predicted)
+    for model, measured in ((zn.DEFAULT_MODEL, None), ("run/best.safetensors",) * 2):
+        with pytest.raises(ValueError, match="identity"):
+            zn.remap_model(tmp_path, model, cfg=CFG)
+        assert seen.pop() == measured
 
 
 # ------------------------------------------------------------ un-keying a page

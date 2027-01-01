@@ -51,7 +51,6 @@ from .detectors import (
     written_names,
 )
 from .generate import (
-    NOTE_MARKERS,
     NOTES_ZONE,
     OTHER_ZONE,
     PROSE,
@@ -61,6 +60,7 @@ from .generate import (
     _split_notes,
     flow_starts,
     margin_numbers,
+    note_n,
     seam_verdict,
 )
 from .glossed import native_rows
@@ -293,7 +293,7 @@ class Book:
                 pos[k] = i + len(piece)
                 rows.append(_tokens(r["line_id"], piece, at + i))
             out.append({"kind": "note", "label": NOTES_ZONE, "runs_on": False,
-                        "n": str(NOTE_MARKERS.index(marker)) if marker else "",
+                        "n": note_n(marker),
                         "rows": rows})
             if not marker and (ref, rs[part[0][0]][0]["line_id"]) in self.runovers:
                 out[-1]["continues"] = True

@@ -390,3 +390,17 @@ def test_a_stale_verdict_is_reported_and_never_applied(root):
     assert st["store"] == "mz" and st["llm_stale"]
     pinned = ui.page_state(REF, root, cfg, store="llm")
     assert pinned["shown"] == "" and pinned["zones"] == []
+
+
+def test_a_copy_that_links_its_machine_files_names_its_own(tmp_path):
+    """The live book's path, printed in a second reviewer's copy, led reviewers to the first
+    review."""
+    live, copy = tmp_path / "live", tmp_path / "copy"
+    (live / "mz/zones").mkdir(parents=True)
+    (live / "mz/zones/a.xml").touch()
+    copy.mkdir()
+    (copy / "mz").symlink_to(live / "mz")
+    assert zones_review._rel(copy / "mz/zones/a.xml", copy) == "mz/zones/a.xml"
+    linked = tmp_path / "linked"
+    linked.symlink_to(live)
+    assert zones_review._rel(live / "mz/zones/a.xml", linked) == "mz/zones/a.xml"

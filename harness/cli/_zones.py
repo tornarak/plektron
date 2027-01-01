@@ -712,7 +712,8 @@ def run_score(a) -> int:
     # bar strands the frame.
     with progress("scoring") as tick:
         rep = zmod.score(a.root, model_path=a.model, decode=a.decode,
-                         device=a.device, tick=tick, jobs=a.jobs)
+                         device=a.device, tick=tick, jobs=a.jobs,
+                         unreviewed=a.unreviewed)
     conf = rep.pop("confusion")
     scored = rep.pop("scored_refs")
     out(a, rep)
@@ -749,14 +750,18 @@ def run_install(a) -> int:
     with progress("scoring") as tick:
         rep = zmod.install_model(a.checkpoint, a.root, name=a.name,
                                  cfg=load_config(a.root), commit=a.commit,
-                                 device=a.device, tick=tick, jobs=a.jobs)
+                                 device=a.device, tick=tick, jobs=a.jobs,
+                                 unreviewed=a.unreviewed)
     out(a, rep)
     return 0
 
 
 def run_remap(a) -> int:
     zmod, _ = _mod()
-    rep = zmod.remap_model(a.root, a.model or zmod.DEFAULT_MODEL, commit=a.commit)
+    with progress("scoring") as tick:
+        rep = zmod.remap_model(a.root, a.model or zmod.DEFAULT_MODEL, commit=a.commit,
+                               unreviewed=a.unreviewed, device=a.device, tick=tick,
+                               jobs=a.jobs)
     ch = rep.pop("channels")
     out(a, rep)
     out(a, ch)

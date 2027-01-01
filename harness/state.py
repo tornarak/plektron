@@ -348,6 +348,21 @@ MILESTONE_UNITS = {1: "chapter", 2: "section", 3: "subsection", 4: "subsubsectio
 #: The printed footnote markers. Superscript digits and nothing else: the generated corpus
 #: has no `*`, `†`, `‡` or `§`.
 NOTE_MARKERS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+#: One mark, whole: *The Koryak* runs to nineteen notes on a page (`1-397`).
+NOTE_MARK = re.compile(f"[{NOTE_MARKERS}]+")
+_RAISE = str.maketrans("0123456789", NOTE_MARKERS)
+_LOWER = str.maketrans(NOTE_MARKERS, "0123456789")
+
+
+def note_mark(n: int | str) -> str:
+    """The mark note `n` is printed with: 10 is `¹⁰`."""
+    return str(n).translate(_RAISE)
+
+
+def note_n(mark: str) -> str:
+    """The number of the note a printed mark names."""
+    return mark.translate(_LOWER)
+
 
 #: Where a printed head stops and the prose begins. The book sets a run-in head as
 #: `TITLE. — ` and a head standing alone on its line as `TITLE.`. The period is optional

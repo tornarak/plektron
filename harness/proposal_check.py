@@ -1298,9 +1298,12 @@ def _footnote_issues(data: dict, paren_opener: bool = False) -> list[dict]:
     `detail` behind `explained:` rather than deleting the issue, so it still reaches the
     adjudicator.
     """
-    texts = [rec.get("text", "") for _, rec in
-             sorted(data.get("lines", {}).items(), key=key_order)]
+    recs = [rec for _, rec in sorted(data.get("lines", {}).items(), key=key_order)]
+    texts = [rec.get("text", "") for rec in recs]
     rep = footnote_report(texts, paren_opener)
+    # "2 rubles" at the head of a wrapped line: the reader has looked, and says it is a figure.
+    rep["ascii_openers"] = [op for op in rep["ascii_openers"] if not any(
+        texts[op["line"]].startswith(k) for k in recs[op["line"]].get("as_printed") or {})]
     problems = []
     if rep["gaps"]:
         problems.append(f"marker run has gaps: missing {rep['gaps']} from 1..{max(rep['counts'])}")
@@ -1308,12 +1311,13 @@ def _footnote_issues(data: dict, paren_opener: bool = False) -> list[dict]:
         problems.append(f"marker(s) {rep['singletons']} occur once; each is printed "
                         "twice (body reference + note opener)")
     # A broken pairing can be the print's, so the reader discharges it by saying why. A
-    # bare ASCII opener is always the keying's, and only the superscript remedies it.
+    # bare ASCII opener is the keying's, unless the line's `as_printed` keeps it as a figure.
     pairing_only = not rep["ascii_openers"]
     for op in rep["ascii_openers"]:
         problems.append(f"line {op['line']} opens with bare ASCII {op['digit']!r} — "
                         f"footnote markers are keyed as the superscript digit, never "
-                        f"the plain one: {op['text']!r}")
+                        f"the plain one: {op['text']!r}; a figure of the text's own is kept "
+                        "with `as_printed` on its line")
     # The locants the pairing arms ignore. A locant is unpaired by nature, so this must not
     # gate: a reader would pass it by mis-keying `a¹` as `a1` (`1-137`). It is reported
     # because a genuine marker of the same shape would otherwise drop out in silence.

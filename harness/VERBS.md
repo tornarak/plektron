@@ -163,11 +163,11 @@ Threads on the raster sweeps — `zones check`, `zones doubts`, `zones paragraph
 `lines gaps`, `lines blot`, `views build`, `scans info`, `scans census`,
 `scans check` — where the per-page cost is a PNG decode and the
 inflate releases the GIL. **Processes** on the model sweeps — `lines predict`, `lines reread`,
-`train score`, `train install` — and on `scans extract`, `lines strokes`, `edition build` and
+`train score`, `train install`, `train remap` — and on `scans extract`, `lines strokes`, `edition build` and
 `site build`, where the work is single-core CPU-bound inside scipy, shapely, mupdf
 or the renderer's own Python; the model sweeps cap on free VRAM as well as cores,
 `scans extract`, `lines strokes`, `edition build` and `site build` on cores alone.
-On the two `train` actions the flag is **zones only**, since only that track
+On the three `train` actions the flag is **zones only**, since only that track
 segments a checkpoint in memory; naming it on another track exits 2.
 `--jobs 1` is the control arm everywhere and builds no pool at all.
 `test_the_progress_paragraph_names_every_pooled_action` holds that list against
@@ -3136,6 +3136,8 @@ CHECKPOINT   the .safetensors a run wrote — `best_<score>.safetensors` in the
 --device DEV torch device [auto]
 --jobs N     worker **processes** for the scoring pass; 1 keeps the
              single-process path [cores, capped by free VRAM]
+--unreviewed  *zones only* — score the pages only agents have zoned as well, against
+             llm/zones/, and say so in the manifest. For a model trained on them [off]
 --commit     copy the checkpoint and its split into models/; preview otherwise
 --root --json --toon --pager
 ```
@@ -3162,6 +3164,7 @@ TRACK              which model. One of: zones, fig
 --device DEV       torch device [auto]
 --jobs N           *zones only* — worker **processes** for the segmentation; 1 keeps the single-process path [cores, capped by free VRAM]
 --min-iou F        *fig only* — area overlap at which a predicted box counts as found [0.5]
+--unreviewed       *zones only* — score the pages only agents have zoned as well, against llm/zones/ [off]
 --root --json --toon --pager
 ```
 
@@ -3172,7 +3175,11 @@ TRACK              which model. One of: zones, fig
 **Exit** *zones* — always 0.
 ```
 TRACK         which model. One of: zones
---model PATH  *zones only* — [models/zones-seg/zones-seg.safetensors]
+--model PATH  *zones only* — the model to repair. One named here is measured itself, in
+              memory, and not by mz/zones/, another model's work [models/zones-seg/zones-seg.safetensors]
+--device DEV  torch device [auto]
+--jobs N      worker **processes** for the measuring; 1 keeps the single-process path [cores, capped by free VRAM]
+--unreviewed  *zones only* — measure on the pages only agents have zoned as well, against llm/zones/ [off]
 --commit      rewrite the class map [off — previews]
 --root --json --toon --pager
 ```

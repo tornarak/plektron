@@ -3274,8 +3274,10 @@ def predicted_zones(refs: list[str], root: Path = Path("."),
 
 def score(root: Path = Path("."), cfg: dict | None = None,
           model_path: str | Path | None = None, decode: str = "dp",
-          device: str = "auto", tick=None, jobs: int | None = None) -> dict:
-    """Compare predictions, `model_path`'s or `mz/zones/`, against `gt/zones/`.
+          device: str = "auto", tick=None, jobs: int | None = None,
+          unreviewed: bool = False) -> dict:
+    """Compare predictions, `model_path`'s or `mz/zones/`, against `gt/zones/`, and with
+    `unreviewed` against `llm/zones/` for the pages no human has saved.
 
     Zones are a vertical partition, so a prediction is matched to the ground truth it
     **overlaps most in y**, which separates a region misnamed from a region missed.
@@ -3306,9 +3308,11 @@ def score(root: Path = Path("."), cfg: dict | None = None,
 
     man = load_manifest(model_path, root) if model_path else None
     moved = bool(man and man.get("corpus_digest")
-                 and man["corpus_digest"] != corpus_digest(root))
+                 and man["corpus_digest"] != _digest_of(root, bool(man.get("unreviewed"))))
 
     gt_refs = set(zone_refs(root, ZONEDIR))
+    agents = set(zone_refs(root, AGENTS)) - gt_refs if unreviewed else set()
+    gt_refs |= agents
     mz_refs = set(zone_refs(root, MZDIR))
     # **A ruled leaf is not scored.** It has no correct segmentation, so every region drawn
     # there would count as spurious and pull the precision down.
@@ -3326,7 +3330,7 @@ def score(root: Path = Path("."), cfg: dict | None = None,
 
     confusion: dict[tuple[str, str], int] = {}
     for ref in both:
-        truth = read_zones(ref, root, store=ZONEDIR)
+        truth = _truth(ref, root)
         pred = preds[ref]
         for t in truth:
             best, best_ov = None, 0
@@ -3355,6 +3359,7 @@ def score(root: Path = Path("."), cfg: dict | None = None,
     conf = [{"truth": t, "predicted": p or "(unmatched)", "n": n}
             for (t, p), n in sorted(confusion.items(), key=lambda kv: -kv[1])]
     return {"pages_compared": len(both),
+            "unreviewed": len(agents & set(both)),
             "predictions_cached": pred_stats.get("cached", 0),
             # The exact set scored, for the independence report printed beside this. The
             # CLI pops it before printing.
@@ -3374,6 +3379,18 @@ def score(root: Path = Path("."), cfg: dict | None = None,
             "permutation": _permutation_test(both, frozen, root, preds)}
 
 
+def _truth(ref: str, root: Path) -> list[dict]:
+    """What a prediction is scored against: the human's zones, else the agents'."""
+    store = ZONEDIR if alto_for(ref, root).exists() else AGENTS
+    return read_zones(ref, root, store=store)
+
+
+def _digest_of(root: Path, unreviewed: bool) -> str:
+    """The digest of what a run trained on: `gt/zones/`, and `llm/zones/` where it took that."""
+    own = corpus_digest(root)
+    return f"{own}+{corpus_digest(root, AGENTS)}" if unreviewed else own
+
+
 def _recall_precision(refs: list[str], root: Path = Path("."),
                       floor: int = 0, preds: dict | None = None) -> dict:
     """Agreement in both directions, over predictions at least `floor` px tall.
@@ -3391,7 +3408,7 @@ def _recall_precision(refs: list[str], root: Path = Path("."),
     missed = spurious = 0
     edges: list[int] = []
     for ref in refs:
-        truth = read_zones(ref, root, store=ZONEDIR)
+        truth = _truth(ref, root)
         src = preds[ref] if preds is not None else read_zones(ref, root, store=MZDIR)
         pred = [p for p in src if p["y1"] - p["y0"] >= floor]
         gt_n += len(truth)
@@ -3443,7 +3460,7 @@ def _permutation_test(refs: list[str], frozen: dict[str, str],
     held: list[tuple[str, str]] = []
     for ref in refs:
         split = frozen.get(ref)
-        truth = read_zones(ref, root, store=ZONEDIR)
+        truth = _truth(ref, root)
         pred = preds[ref] if preds is not None else read_zones(ref, root, store=MZDIR)
         for t in truth:
             best, best_ov = None, 0
@@ -3481,7 +3498,8 @@ def _permutation_test(refs: list[str], frozen: dict[str, str],
 def install_model(checkpoint: str | Path, root: Path = Path("."),
                   name: str = "zones-seg", cfg: dict | None = None,
                   commit: bool = False, device: str = "auto", tick=None,
-                  jobs: int | None = None, decode: str = "dp") -> dict:
+                  jobs: int | None = None, decode: str = "dp",
+                  unreviewed: bool = False) -> dict:
     """Score a checkpoint, refuse it if its class map is permuted, and install it.
 
     1. score it in memory against `gt/zones/`;
@@ -3502,7 +3520,7 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
     # the score. `decode` is passed and not left to a default, so the manifest's numbers
     # are the ones `harness train score zones` shows.
     rep = score(root, cfg, model_path=checkpoint, device=device, tick=tick,
-                jobs=jobs, decode=decode)
+                jobs=jobs, decode=decode, unreviewed=unreviewed)
     perm = rep["permutation"]
     if perm["bijective"] and not perm["is_identity"] and perm["holds_out"] >= 90:
         raise ValueError(
@@ -3516,7 +3534,9 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
     dest_dir = shared(root, MODELDIR)
     refuse_another_texts(dest_dir / f"{name}.json", root)
     rel = f"{MODELDIR}/{name}.safetensors"
-    dest = shared(root, rel)
+    # Beside the manifest that was asked about, never by a lookup of its own: the file is
+    # not there yet, and `shared` would answer with the workspace's.
+    dest = dest_dir / f"{name}.safetensors"
     kept = {f"{r['split']}/{r['counting']}":
             {"pages": r["pages"], "recall": r["recall"],
              "precision": r["precision"]}
@@ -3539,7 +3559,8 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
         "sha256": _model_sha256(src),
         "train_merges": zc.train_merges(cfg),
         "text": stem(root),
-        "corpus_digest": corpus_digest(root),
+        "corpus_digest": _digest_of(root, unreviewed),
+        "unreviewed": unreviewed,
         "kraken": _kraken_version(),
         # Which decoder the score below was taken with: the two differ by ~30 points of
         # precision on the same weights.
@@ -3560,8 +3581,8 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
     dest_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy(src, dest)
     for s, p in lists.items():
-        shutil.copy(p, model_split_path(rel, s, root))
-    manifest_path(rel, root).write_text(
+        shutil.copy(p, model_split_path(dest, s, root))
+    manifest_path(dest, root).write_text(
         json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     out["wrote"] = (f"{rel}, {name}.json, {name}.train.lst, {name}.eval.lst")
     return out
@@ -3579,13 +3600,18 @@ MIN_HOLDOUT = 80.0
 
 
 def remap_model(root: Path = Path("."), model_path: str | Path = DEFAULT_MODEL,
-                commit: bool = False, cfg: dict | None = None) -> dict:
+                commit: bool = False, cfg: dict | None = None,
+                unreviewed: bool = False, device: str = "auto", tick=None,
+                jobs: int | None = None) -> dict:
     """Put the learned names back on the model's output channels.
 
-    Both `ketos segtrain --resize` branches assign new class indices by iterating a **set
-    difference** (`kraken/train/blla.py:531` and `:574`), and Python randomises string
-    hashing per process, so a run can store a `class_mapping` that does not match what the
-    channels learned. The symptom is agreement far below chance on the training data (0.2%
+    A run can store a `class_mapping` that does not match what the channels learned, in
+    two ways. Both `ketos segtrain --resize` branches assign new class indices by iterating
+    a **set difference** (`kraken/train/blla.py:531` and `:574`), and Python randomises
+    string hashing per process. And **without `--resize`** the targets are numbered in the
+    order the training pages first show each class (`BaselineSet.add`), before the base
+    model's numbering is laid over the dataset's and stored: the log's "Training Class
+    Summary" has the numbers the channels learned. The symptom is agreement far below chance on the training data (0.2%
     where guessing among seven classes gives ~14%), and `score`'s `permutation` measures
     it. The repair is a rename and not a retrain, which could come out permuted again.
 
@@ -3597,11 +3623,17 @@ def remap_model(root: Path = Path("."), model_path: str | Path = DEFAULT_MODEL,
     covers every class the model declares: renaming two classes the model cannot separate
     would bury a real defect. `commit` is required to write, and the original is kept
     beside it as `.bak`.
+
+    A checkpoint named by `model_path` is measured itself, in memory. Only the default
+    model is measured by `mz/zones/`, which are its own predictions; they say nothing of
+    another.
     """
     from kraken.models.loaders import load_models
     from kraken.models.writers import write_safetensors
 
-    rep = score(root, cfg)
+    named = None if Path(model_path) == Path(DEFAULT_MODEL) else model_path
+    rep = score(root, cfg, model_path=named, device=device, tick=tick, jobs=jobs,
+                unreviewed=unreviewed)
     perm_rep = rep["permutation"]
     perm = dict(p.split("->") for p in perm_rep["map"].split() if "->" in p)
 

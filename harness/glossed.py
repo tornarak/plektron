@@ -6,7 +6,7 @@ printed under. A gloss may run on into a second small row, and a long one stands
 word on either side, so **each piece goes to the word it is nearest to, and this is evidence for
 whoever rules the word, never a ruling**.
 
-Only for a book whose manifest says `interlinear` (`layout.interlinear`).
+Only for a book, or the pages of one, whose manifest says `interlinear` (`layout.interlinear`).
 """
 from __future__ import annotations
 
@@ -102,7 +102,7 @@ def _rows(root: Path, ref: str) -> list[tuple[dict, str | None]]:
     in it has no rows here."""
     from .lines import page_lines
     from .readings import text_source
-    if not interlinear(root):
+    if not interlinear(root, ref):
         return []
     path = text_source(ref, root)[0]
     if not path.exists():

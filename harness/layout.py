@@ -126,9 +126,11 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
     if "zones_publish" in rec:
         _refuse(p, "`zones_publish` is retired: agents' zones go in with `harness zones "
                    "accept`, and the share reviewed twice is `read_twice`")
-    if not isinstance(rec.get("interlinear", False), bool):
-        _refuse(p, "`interlinear` is true where the book glosses its texts word by word, or "
-                   f"absent; got {rec['interlinear']!r}")
+    rows = rec.get("interlinear", False)
+    if not isinstance(rows, bool) and not (isinstance(rows, list) and rows and all(
+            isinstance(r, str) and REF_RE.match(r) for r in rows)):
+        _refuse(p, "`interlinear` is true where the book glosses its texts word by word, the "
+                   f"pages that do where few of them do, or absent; got {rows!r}")
     again = rec.get("read_twice", DEFAULT_READ_TWICE)
     if isinstance(again, bool) or not isinstance(again, (int, float)) or not 0 <= again <= 1:
         _refuse(p, "`read_twice` is the share of the pages a model reads that a second reader "
@@ -242,10 +244,13 @@ def hyphen_leads(root: Path) -> bool:
     return project(root).get("hyphen_leads", False)
 
 
-def interlinear(root: Path) -> bool:
-    """Does this book set a native text with its translation in small type under each word
-    (`glossed.under`)? Declared, because rows of gloss look like any others to a rule."""
-    return project(root).get("interlinear", False)
+def interlinear(root: Path, ref: str = "") -> bool:
+    """Does this book, or this page of it, set a native text with its translation in small type
+    under each word (`glossed.under`)? Declared, because rows of gloss look like any others to
+    a rule: it takes an English line of a list of names for the gloss of the name above it, so
+    a book with a few glossed pages names them."""
+    pages = project(root).get("interlinear", False)
+    return bool(pages) if pages is True or not pages or not ref else ref in pages
 
 
 def reader(root: Path) -> str:

@@ -78,7 +78,13 @@ def lines_digest(lines: list[dict]) -> str:
 
 
 def _rel(p: Path, root: Path) -> str:
-    r, p = Path(root).resolve(), Path(p).resolve()
+    """`p` from `root`, as it is named there. **A link is not followed**: a copy of a book for a
+    second reviewer reaches `mz/` by one, and the live book's path sent reviewers into it, where
+    the first review lies."""
+    r, p = Path(root).absolute(), Path(p).absolute()
+    if p.is_relative_to(r):
+        return str(p.relative_to(r))
+    r, p = r.resolve(), p.resolve()
     return str(p.relative_to(r)) if p.is_relative_to(r) else str(p)
 
 

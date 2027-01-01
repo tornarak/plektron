@@ -452,6 +452,14 @@ def test_the_prompt_for_issues_is_one_for_several_pages(book, capsys):  # noqa: 
     assert err.count("PROMPT for one blind-reader") == 1 and "Places: 0@" in err
 
 
+def test_a_prompt_for_several_pages_names_their_folder_once(book):  # noqa: F811
+    sheet = lambda r: book / f"review/{r}/blind/strips-{r}.png"
+    said = strips.prompts([(r, [{"place": "0@5"}, {"place": "2@9"}], [sheet(r)])
+                           for r in ("1-021", "1-022")], book)
+    assert said.count(f"{book}/review/REF/blind/") == 1
+    assert "1-022: strips-1-022.png | 0@5 2@9" in said and "reading blind REF PLACE" in said
+
+
 # --- the coordinator ------------------------------------------------------------------------
 
 def test_a_coordinator_is_handed_what_others_filed_and_who_settles_it(book, capsys):  # noqa: F811

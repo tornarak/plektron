@@ -110,6 +110,9 @@ def register(cli):
              "it: a default path that changes every retrain is a default nobody "
              "can use")
     opt(p, "--device", default="auto", help=DEVICE_HELP)
+    opt(p, "--unreviewed", is_flag=True,
+        help="zones only: score the pages only agents have zoned as well, against "
+             "llm/zones/. For a model trained on them")
     opt(p, "--commit", is_flag=True,
         help="copy the checkpoint and its split into models/; preview otherwise")
     _add_jobs(p, processes=True)
@@ -129,6 +132,9 @@ def register(cli):
     opt(p, "--min-iou", type=float, default=None, metavar="F",
         help=f"fig only: area overlap at which a predicted box counts as "
              f"found [{T.MIN_IOU}]")
+    opt(p, "--unreviewed", is_flag=True,
+        help="zones only: score the pages only agents have zoned as well, against "
+             "llm/zones/. For a model trained on them")
     _add_jobs(p, processes=True)
 
     p = action(g, "remap", run_remap, pageable=False,
@@ -138,9 +144,16 @@ def register(cli):
                "refuses unless it is 1-1 and holds out; the original is kept "
                "as .bak")
     _track_arg(p, T.REMAPPABLE)
-    opt(p, "--model", default=None, help=MODEL_HELP)
+    opt(p, "--model", default=None,
+        help=f"{MODEL_HELP}. Given, it is measured itself, in memory, and not by "
+             "mz/zones/")
+    opt(p, "--device", default="auto", help=DEVICE_HELP)
+    opt(p, "--unreviewed", is_flag=True,
+        help="measure on the pages only agents have zoned as well, against "
+             "llm/zones/. For a model trained on them")
     opt(p, "--commit", is_flag=True,
         help="rewrite the model's class map; preview otherwise")
+    _add_jobs(p, processes=True)
 
 
 def _track_arg(p, pool):
@@ -263,7 +276,8 @@ def run_assemble(a) -> int:
 
 
 def run_install(a) -> int:
-    _track_only(a, {"jobs": ("--jobs", "zones")})
+    _track_only(a, {"jobs": ("--jobs", "zones"),
+                    "unreviewed": ("--unreviewed", "zones")})
     a = _fill(a, name=T.BY_NAME[a.track].model_name)
     if a.track == "zones":
         from ._zones import run_install as delegate
@@ -274,6 +288,7 @@ def run_install(a) -> int:
 
 def run_score(a) -> int:
     _track_only(a, {"model": ("--model", "zones"),
+                    "unreviewed": ("--unreviewed", "zones"),
                     "decode": ("--decode", "zones"),
                     "jobs": ("--jobs", "zones"),
                     "min_iou": ("--min-iou", "fig")})

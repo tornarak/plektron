@@ -455,6 +455,33 @@ def test_the_manifest_records_which_decoder_scored_the_model(tmp_path,
     assert man["decode"] == "dp"
 
 
+def test_a_books_first_model_of_its_own_leaves_the_workspaces_alone(tmp_path, monkeypatch):
+    from conftest import write_project
+    monkeypatch.setattr(zn, "score", lambda *a, **k: {
+        "permutation": {"bijective": False, "is_identity": True, "holds_out": 0},
+        "splits": [], "pages_compared": 0})
+    (tmp_path / "workspace.json").write_text("{}")
+    theirs = tmp_path / "models/zones-seg/zones-seg.safetensors"
+    theirs.parent.mkdir(parents=True)
+    theirs.write_bytes(b"the workspace's")
+    theirs.with_suffix(".json").write_text('{"text": "chukchi"}')
+    book = write_project(tmp_path / "book", "koryak")
+    (book / zn.DATADIR).mkdir(parents=True)
+    for split in ("train", "eval"):
+        (book / zn.DATADIR / f"{split}.lst").write_text("x.xml\n")
+    ckpt = book / "best.safetensors"
+    ckpt.write_bytes(b"the book's")
+    with pytest.raises(ValueError, match="fitted to"):
+        zn.install_model(ckpt, book, cfg={"min_zone_h_px": 30}, commit=True)
+    (book / "models/zones-seg").mkdir(parents=True)
+    zn.install_model(ckpt, book, cfg={"min_zone_h_px": 30}, commit=True)
+    assert theirs.read_bytes() == b"the workspace's"
+    own = book / "models/zones-seg"
+    assert (own / "zones-seg.safetensors").read_bytes() == b"the book's"
+    assert sorted(p.name for p in own.iterdir()) == [
+        "zones-seg.eval.lst", "zones-seg.json", "zones-seg.safetensors", "zones-seg.train.lst"]
+
+
 def test_the_store_branch_takes_no_tick_and_wants_none(tmp_path):
     """Deliberate: reading `mz/zones/` takes ~0.1 s over the whole corpus."""
     tick = Recorder()

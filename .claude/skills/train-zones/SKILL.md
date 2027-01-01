@@ -71,7 +71,7 @@ training, and in the whole-book pass an editor retyped every remaining instance 
 `MainZone-Other` — the distinction not being worth drawing. So `train_merges`'
 entry for it is now a **no-op**, and the live consequence is good: the store's
 class set is exactly the six the installed model carries, so `assemble` reports
-`resize: (none needed)` and the permutation lottery is off by construction.
+`resize: (none needed)`. **That does not rule out a permuted map** (next section).
 
 ## What the tooling refuses, so you need not check
 
@@ -80,7 +80,11 @@ class set is exactly the six the installed model carries, so `assemble` reports
   whose stored names do not match what its channels learned. The first one did: 0.2%
   agreement on its own training data, far below the ~14% of guessing among seven
   classes. `train remap zones --commit` repairs it; `train install zones` will not accept it
-  otherwise.
+  otherwise. **It happens without `--resize` too**: kraken numbers each page's zones in the order
+  the training pages first show a class, then stores the base model's numbers. *The Koryak*'s
+  first run came out so (2026-12-31), and the log's "Training Class Summary" had the true
+  numbers. A checkpoint is repaired before it is installed, with `train remap zones --model CKPT`,
+  and `--unreviewed` where agents zoned the pages.
 - **A model cannot be installed without its split.** The `train.lst`/`eval.lst` it
   trained on are copied beside the weights, so `train score zones --model X` reads *X's*
   split and cannot be handed whatever was last laid out.
@@ -392,8 +396,7 @@ working perfectly.
 - **Do not fine-tune from a checkpoint in `train/`.** Use the installed model, or
   stock blla, or `--scratch`. A raw checkpoint's class map is unverified, and
   `--resize` deleting the wrong channel is how you lose a class you meant to keep.
-- **Do not add `--resize` when `assemble` says none is needed.** That is what took
-  the permutation lottery off the table for run 3, and the store's class set now
+- **Do not add `--resize` when `assemble` says none is needed.** The store's class set
   matches the installed model's exactly, so it should stay unneeded.
 - **Do not train on plates.** `assemble` already excludes every page carrying a
   leaf kind; a plate is neither an example of the layout nor a fair test of it.

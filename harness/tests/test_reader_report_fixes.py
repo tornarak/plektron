@@ -14,6 +14,7 @@ from conftest import jesup_rules
 from harness import tei_html
 from harness.detectors import _fold, resolve_break_hyphens
 from harness.generate import _split_notes
+from harness.state import note_mark
 from harness.web.edition import _pooled_notes
 
 R = jesup_rules()
@@ -134,3 +135,54 @@ def test_a_note_the_turn_cut_is_one_note_in_the_chapter():
     assert got[0]["notes"][0]["html"] == "hands were too sinful to take part in the holy act"
     assert [n["n"] for n in got[1]["notes"]] == ["1"]
     assert leaves[0]["doc"]["notes"][0]["html"] == "hands were too sinful to take"
+
+
+# --- ten notes and more on a page: The Koryak 1-035 runs to ten, 1-397 to nineteen ------------
+
+def test_a_note_of_two_digits_is_one_note():
+    rows = [(0, "⁹ Ibid. ¹⁰ Bogoras, p. 640."), (1, "¹¹ Tale 21.")]
+    assert [m for m, _ in _split_notes(rows)] == ["⁹", "¹⁰", "¹¹"]
+
+
+def test_a_mark_of_two_digits_is_found_whole_and_not_as_its_first():
+    from conftest import patterns_of
+
+    from harness import generate as gen
+    pats = patterns_of("bogoras-chukchee")
+    body = ["<p>Quiˊkɪl¹ and the Creator.”¹⁰ This</p>"]
+    assert gen._marker_sites(body, "¹", pats) == [(0, body[0].index("¹") + 1)]
+    assert gen._marker_sites(body, "¹⁰", pats) == [(0, body[0].index("¹⁰") + 2)]
+    assert gen._marker_sites(body, "⁰", pats) == []
+
+
+def test_ten_notes_count_one_to_ten():
+    from harness.detectors import footnote_report
+    marks = [note_mark(n) for n in range(1, 11)]
+    rep = footnote_report([f"word.{m}" for m in marks] + [f"{m} Ibid." for m in marks])
+    assert rep["counts"] == dict.fromkeys(range(1, 11), 2) and not rep["gaps"] + rep["singletons"]
+
+
+# --- a wrapped line that opens with a figure: The Koryak 2-443, "2 rubles" ---------------------
+
+def test_a_figure_at_a_lines_head_is_answered_as_printed():
+    from harness.proposal_check import _footnote_issues
+    page = {"lines": {"0": {"text": "of it.¹"}, "1": {"text": "2 rubles. Besides, the"},
+                      "2": {"text": "¹ See Part I."}}}
+    assert [x["severity"] for x in _footnote_issues(page)] == ["defect"]
+    page["lines"]["1"]["as_printed"] = {"Besides": "so"}
+    assert _footnote_issues(page), "a note on another word answers nothing"
+    page["lines"]["1"]["as_printed"] = {"2 rubles": "the price, full size on the line"}
+    assert not _footnote_issues(page)
+
+
+def test_two_notes_of_one_number_mark_the_text_once():
+    """The Koryak 2-305 prints ¹, ² and ¹ again at its foot."""
+    from conftest import patterns_of
+
+    from harness.generate import _mark_notes
+    body = ["<p>by Bogoras.¹ In a myth² it</p>"]
+    rows = [(0, "¹ See Bogoras."), (1, "² See Part I."), (2, "¹ See Steller.")]
+    marked, refs, notes = _mark_notes(body, rows, lambda r: " ".join(t for _, t in r),
+                                      patterns_of("bogoras-chukchee"))
+    assert (marked, refs, len(notes)) == (2, 2, 3)
+    assert body[0].count('<ref type="note" n="1"') == 1 and body[0].endswith("it</p>")

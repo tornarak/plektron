@@ -40,14 +40,13 @@ from .entities import (
     split_id,
     standing,
 )
-from .generate import NOTE_MARKERS
 from .langs import LANGS, base, is_tier1
 from .layout import DEFAULT_LANG, native_langs, unlisted_langs
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .readings import GT_RANK, checked, text_source, zone_source
 from .reference_patterns import Patterns
 from .rulings import reference_patterns, references_here
-from .state import load_toc, toc_starts
+from .state import load_toc, note_mark, toc_starts
 from .tei_text import printed as _printed
 from .tei_text import reads
 
@@ -695,9 +694,7 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
         for start, end, el in marks:
             if el.get("type") == "note":
                 n, span = el.get("n"), "".join(el.itertext())
-                want_char = (NOTE_MARKERS[int(n)]
-                             if n and n.isdigit() and int(n) < len(NOTE_MARKERS)
-                             else None)
+                want_char = note_mark(n) if n and n.isdigit() else None
                 if span != want_char:
                     r.errors.append(
                         f"<ref type='note' n={n!r}> wraps {span!r}, which is not "

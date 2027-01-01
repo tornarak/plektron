@@ -236,6 +236,14 @@ and notes. **Read `left_out.tsv`, and look at a sample of the outlines, before a
 - **A second book's model goes in its own `models/text-rec/`**, which that book finds before the
   workspace's. In the workspace's it would replace *The Chukchee*'s.
 
+## A model of several books
+
+`train assemble ocr --also BOOK=SHARE --unreviewed`, on 2026-12-31: *The Koryak*, *The Eskimo of
+Siberia* and 0.4 of *The Chukchee*, 14,924 lines, 21 minutes a pass at 30 W. A few lines of another book teach its
+letters: 159 `ʻ` in the training set, and the model has 16 of 18 where *The Chukchee*'s had none. It lost a little on
+*The Chukchee* (77 errors to 117), so **score it on every book's held-out pages**, and install it only where it gains.
+A line with no text in the set is a cell of leader dots, and is right: 26 there.
+
 The *Materials*' own was installed on 2026-12-30: three epochs from *The Chukchee*'s, 18 minutes,
 236 of 89,176 characters wrong on its 45 held-out pages (99.74%). Of 475 of the notation's
 letters it had 473. No comma was added, and the three full stops added are specks. A third of

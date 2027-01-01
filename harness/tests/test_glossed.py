@@ -164,3 +164,21 @@ def test_a_stop_standing_off_its_word_is_no_word(monkeypatch):
         want.append((start, x - 4))
         x += 15
     assert glossed._fitted(img, ["women!", "here", "together,", "do"]) == want
+
+
+def test_a_book_with_a_few_glossed_pages_names_them(page):
+    """*The Koryak* glosses nine pages, and its list of names is no glossed text."""
+    from harness import layout
+    f = page / "project.json"
+
+    def say(v):
+        f.write_text(json.dumps({"stem": "chukchi", "native_langs": ["ypk"], "interlinear": v}))
+        for c in (layout._project, glossed._paged, glossed._places_of):
+            c.cache_clear()
+    say([PAGE])
+    assert glossed.under(page, f"mz_{PAGE}_l0", "Kaiuk") == "boat"
+    say(["1-002"])
+    assert glossed.under(page, f"mz_{PAGE}_l0", "Kaiuk") == "" and layout.interlinear(page)
+    say("1-002")
+    with pytest.raises(layout.ProjectError):
+        layout.interlinear(page)

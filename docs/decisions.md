@@ -2511,3 +2511,36 @@ readings, so what both missed counts for Claude.
 - **A page's groundwork put in the first message saved nothing.** On `1-039` and `1-147` of *The
   Chukchee*, three readings each way, it cost 35% and 84% more: the reader thought through the
   whole page before its first look, and zoomed as often after. No gain in the text was seen.
+
+## Two readings that share a start share its mistakes (2026-12-31)
+
+*The Koryak* was the book the cheap reader wants: of its letters the recognizer of *The Chukchee* lacks
+one, `ʻ`, and that is rare. DeepSeek read 102 unlike pages, 4,160 lines, 97 of them in 33 minutes, 32 at
+once. Where it and the draft parted, or it had a doubt, a Claude reader was shown the word and nothing
+else, 434 places, and two of the three decided, letter by letter. It was right 292 times and the
+draft 28.
+
+- **Agreement is weak where one started from the other.** On 1-088 three native words were wrong in
+  both, and nobody was asked. So every native word was then read blind, but for a form on four lines
+  or more: 331 strips, 320 the same, two corrected. That page was the worst, and the check is cheap.
+- **Told of a letter, it finds it.** The brief named `ʻ` and it reported four. Two are apostrophes, one
+  is Cyrillic, and the last nobody can tell. The draft cannot write the letter, so each was a
+  difference and was asked about.
+- **A blind reader is not told the rules**, so on a minus sign, a range or small capitals its answer is
+  no vote: two ranges and a note's number had gone wrong by it before that was seen. What a rule
+  settles is taken out before anyone is asked.
+- **A strip is cut by the text's spaces**, and in a row of gloss, whose gaps are wide, it lands a word off.
+  Such an answer matches neither reading, and is looked at on the scan. One hid a dropped word.
+- **A copy's readings go home with `review/PP-NNN/lines.json`**, the numbers they are keyed by. Without it
+  43 of 102 pages were refused, some because two lines had changed places.
+
+- **It reviews zones as well as Claude does**, 22 of 30 pages alike and the rest nearly all convention, and
+  its reasons are worth nothing: it reported indents that are not there and a zoom that showed them.
+  What geometry can test is tested by geometry, on every page and not on those it changed.
+- **A copy that links to the live book leads back to it.** `zones bands` printed the resolved path of a linked
+  file, 17 of 30 reviewers followed it, and one read the answer it was being tested against. A copy's
+  machine files are real files, a guard refuses any path outside, and the verb now names its own.
+- **A reader cut short may leave an empty verdict, and an empty verdict is a sound one** to the gate. Its
+  work counts only where its session ended by itself.
+
+The scripts are still outside git (`scratch/dsh/`: `batch.py`, `settle.py`, `native.py`, `zones/`).

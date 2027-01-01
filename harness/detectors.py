@@ -24,6 +24,7 @@ from .keying import Rules
 from .layout import stem_for
 from .parallel import ptrack
 from .russian import lemma
+from .state import NOTE_MARK, note_n
 
 # **The tables this module reads are data**: a text's `keying.Rules`, composed from its
 # workspace's `config/keying.json` and its own (`keying.py`). Why each is shaped as it is:
@@ -717,11 +718,10 @@ def footnote_report(texts: list[str], paren_opener: bool = False) -> dict:
         if paren_opener and raised and (m := PAREN_FOOTNOTE_OPENER.match(text)):
             n = int(m.group(1))
             counts[n] = counts.get(n, 0) + 1
-        for ch in text:
-            n = SUPERSCRIPT_DIGITS.get(ch)
-            if n is not None:
-                counts[n] = counts.get(n, 0) + 1
-                raised = True
+        for m in NOTE_MARK.finditer(text):
+            n = int(note_n(m[0]))
+            counts[n] = counts.get(n, 0) + 1
+            raised = True
     gaps = sorted(set(range(1, max(counts) + 1)) - set(counts)) if counts else []
     singletons = sorted(n for n, c in counts.items() if c < 2)
 
