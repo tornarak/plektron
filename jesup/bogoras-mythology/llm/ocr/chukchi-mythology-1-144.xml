@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>chukchi-mythology-1-144.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/chukchi-mythology-1-144.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-rows">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>rows joined, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: rule; step: harness lines predict; label: rows joined; version: 1; in.lines_found: 42; in.words_missed: 0; in.lines_joined: 41</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7050">
+                <TextBlock ID="text_1-144" HPOS="971" VPOS="708" WIDTH="3549" HEIGHT="5249"><TextLine ID="mz_1-144_l1" HPOS="1006" VPOS="708" WIDTH="2397" HEIGHT="122" BASELINE="1006 783 1194 783 2103 771 3403 779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3356 708 3317 708 3278 708 3239 708 3200 708 3161 708 3121 708 3082 708 3043 708 3004 708 2965 708 2926 708 2886 708 2847 708 2808 708 2769 708 2730 708 2691 708 2651 708 2612 708 2573 708 2534 708 2495 708 2455 708 2416 708 2377 708 2338 708 2299 708 2260 708 2220 708 2181 708 2142 708 2103 716 2103 757 1191 765 1190 755 1163 724 1014 724 1006 736 1006 783 1006 806 1077 830 1081 830 1085 830 1194 806 1194 783 1192 771 2103 763 2103 771 2099 802 3396 810 3403 779 3396 736 3356 708"/>
+                        </Shape>
+                        <String CONTENT="142 BOGORAS, CHUKCHEE TEXTS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l2" HPOS="2691" VPOS="979" WIDTH="113" HEIGHT="113" BASELINE="2694 1057 2804 1053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 979 2694 1057 2694 1092 2800 1092 2804 1053 2796 990 2698 979 2691 979"/>
+                        </Shape>
+                        <String CONTENT="13.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l3" HPOS="991" VPOS="1124" WIDTH="3525" HEIGHT="109" BASELINE="991 1206 4516 1206" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4398 1139 4359 1139 4320 1135 4281 1135 4242 1135 4202 1135 4163 1131 4140 1131 4081 1143 4011 1131 4007 1131 3967 1128 3940 1128 3889 1143 3776 1124 3772 1124 3678 1143 3470 1124 3466 1124 3360 1143 3180 1124 3176 1124 2992 1143 2914 1124 2910 1124 2906 1124 2902 1124 2832 1143 2722 1124 2718 1124 2714 1124 2647 1143 2475 1124 2471 1124 2467 1124 2397 1143 2189 1124 2185 1124 2181 1124 2107 1143 2044 1124 2040 1124 2036 1124 1014 1135 991 1163 991 1206 991 1229 4512 1233 4516 1206 4516 1147 4406 1139 4398 1139"/>
+                        </Shape>
+                        <String CONTENT="By whom was I born? I was born by the little mother. But for what was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l4" HPOS="1202" VPOS="1233" WIDTH="376" HEIGHT="133" BASELINE="1206 1323 1578 1319" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1206 1323 1206 1343 1496 1366 1500 1366 1504 1366 1578 1339 1578 1319 1574 1257 1547 1233 1543 1233 1539 1233 1535 1233 1531 1233 1527 1233 1492 1261 1367 1261 1316 1233 1312 1233 1308 1233 1304 1233 1300 1233 1300 1237 1280 1257 1226 1233 1222 1233 1218 1233 1214 1233 1210 1233 1210 1237 1206 1237 1202 1241 1206 1323"/>
+                        </Shape>
+                        <String CONTENT="I born?"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l5" HPOS="1316" VPOS="1425" WIDTH="2836" HEIGHT="118" BASELINE="1316 1507 4152 1507" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4097 1437 4058 1433 4022 1429 3905 1453 3607 1453 3556 1425 3552 1425 3548 1425 3411 1449 3286 1425 3282 1425 3278 1425 3204 1453 2969 1453 2902 1425 2898 1425 2894 1425 2679 1453 2522 1453 2491 1425 2487 1425 2483 1425 2479 1425 2322 1453 2095 1453 2032 1425 2029 1425 2025 1425 1707 1449 1641 1425 1637 1425 1633 1425 1316 1433 1316 1507 1316 1543 4152 1543 4152 1507 4152 1449 4101 1437 4097 1437"/>
+                        </Shape>
+                        <String CONTENT="Miˊkinä g̣antoˊlên, ᴇʟaqaiˊa g̣antoˊlên, naqaˊm reᵋˊqu g̣antoˊlên."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l6" HPOS="1323" VPOS="1547" WIDTH="2817" HEIGHT="109" BASELINE="1327 1601 4140 1609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1327 1601 1323 1621 1374 1648 1378 1648 1382 1648 1386 1648 1445 1629 1676 1629 1700 1648 1703 1648 1707 1648 1711 1648 1715 1648 1778 1629 1884 1648 1888 1648 2561 1629 2612 1648 2616 1648 2620 1648 2624 1648 2667 1629 2765 1652 2769 1652 2773 1656 2996 1656 2996 1652 3000 1652 3004 1652 3027 1633 3689 1633 3713 1652 3717 1652 3721 1652 3725 1652 3729 1652 3803 1633 3928 1652 3932 1652 3936 1652 3940 1652 3964 1633 4136 1633 4140 1609 4136 1554 1327 1547 1327 1601"/>
+                        </Shape>
+                        <String CONTENT="By whom (I was) born, by the mother (I was) born, but what for (I was) born."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l7" HPOS="2318" VPOS="1746" WIDTH="890" HEIGHT="118" BASELINE="2318 1833 3208 1833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2318 1833 2318 1864 3208 1864 3208 1833 3208 1774 2683 1746 2679 1746 2675 1746 2624 1774 2455 1774 2432 1750 2432 1746 2428 1746 2424 1746 2346 1746 2342 1746 2338 1746 2334 1746 2334 1750 2318 1766 2318 1833"/>
+                        </Shape>
+                        <String CONTENT="Shamanistic Songs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l8" HPOS="1190" VPOS="1958" WIDTH="3322" HEIGHT="129" BASELINE="1194 2040 4512 2048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4485 1985 4445 1985 4406 1981 4367 1981 4328 1981 4289 1977 4285 1977 4261 1985 3956 1985 3924 1966 3897 1966 3881 1962 3725 1981 3525 1962 3521 1962 3517 1962 3462 1981 3149 1962 3145 1962 2663 1977 2600 1958 2597 1958 2593 1958 2589 1958 2522 1977 2408 1958 2405 1958 2220 1981 1927 1981 1895 1958 1891 1958 1888 1958 1884 1958 1880 1958 1829 1977 1758 1958 1754 1958 1750 1958 1747 1958 1676 1977 1457 1958 1453 1958 1194 1970 1194 2040 1190 2064 1468 2087 1472 2087 4508 2071 4512 2048 4508 1985 4485 1985"/>
+                        </Shape>
+                        <String CONTENT="Half-improvised songs of the character of the two shamanistic songs given"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l9" HPOS="983" VPOS="2087" WIDTH="3529" HEIGHT="106" BASELINE="987 2158 4512 2165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="987 2158 983 2185 4504 2193 4512 2165 4508 2107 987 2087 987 2158"/>
+                        </Shape>
+                        <String CONTENT="below are rare among the Chukchee, and more frequent among the Eskimo."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l10" HPOS="983" VPOS="2205" WIDTH="3125" HEIGHT="121" BASELINE="987 2279 4108 2287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="987 2279 983 2306 998 2322 998 2326 1002 2326 1006 2326 1010 2326 4105 2310 4108 2287 4108 2228 4050 2205 4046 2205 4042 2205 4038 2205 3952 2228 3670 2228 3642 2205 3638 2205 3635 2205 3631 2205 3627 2205 3544 2224 3431 2205 3427 2205 3423 2205 3349 2228 3188 2228 3161 2205 3157 2205 3153 2205 3149 2205 2910 2228 2683 2228 2651 2205 2647 2205 2644 2205 2640 2205 2636 2205 2557 2224 987 2209 987 2279"/>
+                        </Shape>
+                        <String CONTENT="Both of the following songs were also recorded on the phonograph."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l11" HPOS="1202" VPOS="2318" WIDTH="3314" HEIGHT="118" BASELINE="1206 2408 4516 2397" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1206 2408 1206 2436 4512 2428 4516 2397 4512 2342 4422 2318 4418 2318 4414 2318 4410 2318 4359 2338 4336 2318 4332 2318 4328 2318 4324 2318 4320 2318 4273 2338 4089 2318 4085 2318 3964 2342 3713 2342 3678 2318 3674 2318 3670 2318 3666 2318 3180 2342 2965 2322 2961 2322 2839 2342 2546 2322 2542 2322 2420 2342 2311 2322 2307 2322 2303 2322 2240 2346 2087 2326 2083 2326 2079 2326 2005 2346 1938 2326 1935 2326 1931 2326 1927 2326 1868 2346 1202 2334 1206 2408"/>
+                        </Shape>
+                        <String CONTENT="The first song is that of a shaman, Nourootaˊg̣ɪn. He complains of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l12" HPOS="979" VPOS="2444" WIDTH="3537" HEIGHT="109" BASELINE="979 2522 4516 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 2522 979 2553 4512 2553 4516 2522 4512 2467 4214 2444 4210 2444 4206 2444 4144 2463 4065 2444 4061 2444 4058 2444 3944 2467 3709 2467 3678 2444 3674 2444 3670 2444 3666 2444 3572 2463 3447 2444 3443 2444 3106 2463 2906 2444 2902 2444 2765 2463 2644 2444 2640 2444 2448 2463 2228 2444 2224 2444 2032 2463 979 2455 979 2522"/>
+                        </Shape>
+                        <String CONTENT="impudence of women and boys of the village of Čeˊčin, who use his shaman-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l13" HPOS="975" VPOS="2557" WIDTH="3537" HEIGHT="129" BASELINE="979 2639 4512 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 2639 975 2663 1222 2686 1226 2686 4508 2682 4512 2647 4508 2585 4355 2561 4061 2561 4058 2561 4054 2561 4050 2561 4022 2581 3944 2561 3940 2561 3936 2561 3932 2561 3866 2585 3537 2585 3482 2561 3478 2561 3474 2561 3470 2561 3466 2561 3431 2585 3078 2585 2957 2561 2953 2561 2949 2561 2882 2581 2741 2557 2738 2557 2734 2557 2691 2577 2577 2557 2573 2557 2420 2577 2295 2557 2291 2557 2287 2557 2205 2581 1868 2581 1837 2557 1833 2557 1829 2557 1825 2557 1821 2557 1766 2577 1676 2557 1672 2557 1578 2577 1515 2557 1511 2557 1508 2557 1504 2557 1457 2577 979 2573 979 2639"/>
+                        </Shape>
+                        <String CONTENT="istic songs in his absence. Complaints like this are usual among the Chukchee,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l14" HPOS="983" VPOS="2682" WIDTH="3537" HEIGHT="110" BASELINE="983 2761 4520 2761" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="983 2761 983 2792 4516 2792 4520 2761 4520 2706 4461 2682 4457 2682 4453 2682 4277 2702 3674 2682 3670 2682 3666 2682 3619 2706 2945 2706 2781 2682 2777 2682 2773 2682 2691 2702 2506 2682 2502 2682 2499 2682 2440 2706 2087 2706 1982 2682 1978 2682 1974 2682 1970 2682 1942 2702 1876 2682 1872 2682 1868 2682 1649 2702 1453 2682 1449 2682 1445 2682 1441 2682 1410 2706 1175 2706 1065 2682 1061 2682 1057 2682 983 2702 983 2761"/>
+                        </Shape>
+                        <String CONTENT="who are jealous of the tunes which they use at ceremonials or shamanistic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l15" HPOS="979" VPOS="2800" WIDTH="3533" HEIGHT="129" BASELINE="979 2882 4512 2882" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 2882 979 2929 4512 2929 4512 2882 4512 2820 3967 2800 3964 2800 3960 2800 3956 2800 3928 2820 3866 2800 3862 2800 3858 2800 3635 2820 3584 2800 3580 2800 3576 2800 3572 2800 3521 2820 3466 2800 3462 2800 3458 2800 3454 2800 3372 2820 3294 2800 3290 2800 3286 2800 3282 2800 3278 2800 3247 2823 2804 2823 2624 2800 2620 2800 2616 2800 2612 2800 2581 2820 2522 2800 2518 2800 2514 2800 2510 2800 2432 2820 2342 2800 2338 2800 2213 2820 2154 2800 2150 2800 2146 2800 1978 2820 1919 2800 1915 2800 1911 2800 1907 2800 1821 2820 1719 2800 1715 2800 1711 2800 1707 2800 1676 2823 1218 2823 1151 2800 1147 2800 1143 2800 979 2820 979 2882"/>
+                        </Shape>
+                        <String CONTENT="performances. On the other hand, listeners to a “real shaman” (liˊi-eñeˊñɪlɪn)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l16" HPOS="979" VPOS="2945" WIDTH="3533" HEIGHT="86" BASELINE="979 3004 4512 3004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 3004 979 3027 4508 3031 4512 3004 4512 2945 979 2945 979 3004"/>
+                        </Shape>
+                        <String CONTENT="are inclined afterwards to appropriate his songs and tunes for their own use."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l17" HPOS="983" VPOS="3043" WIDTH="3533" HEIGHT="125" BASELINE="983 3121 4516 3121" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="983 3121 983 3145 1406 3168 1410 3168 1586 3149 2471 3168 2475 3168 2612 3149 3607 3168 3611 3168 3736 3149 4308 3168 4312 3168 4516 3149 4516 3121 4516 3062 4430 3043 4426 3043 4422 3043 4418 3043 4355 3062 4148 3043 4144 3043 4140 3043 4081 3062 3967 3043 3964 3043 3960 3043 3893 3062 3588 3043 3341 3043 3337 3043 3333 3043 3329 3043 3298 3062 3047 3043 3043 3043 3039 3043 2976 3062 2910 3043 2906 3043 2659 3043 2655 3043 2651 3043 2647 3043 2620 3062 2448 3043 2444 3043 2307 3062 2181 3043 2177 3043 2173 3043 2107 3062 983 3051 983 3121"/>
+                        </Shape>
+                        <String CONTENT="Nourootaˊg̣ɪn comes to the village for his drum. Rattling on the drum, he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l18" HPOS="979" VPOS="3160" WIDTH="3537" HEIGHT="110" BASELINE="979 3243 4516 3243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 3243 979 3270 4512 3270 4516 3243 4512 3184 4179 3160 4175 3160 4018 3180 3960 3160 3956 3160 3952 3160 3760 3180 3693 3160 3689 3160 3685 3160 3682 3160 3638 3180 3529 3160 3525 3160 3411 3180 3317 3160 3313 3160 3309 3160 3266 3180 3215 3160 3211 3160 3208 3160 3114 3180 2980 3160 2976 3160 2882 3180 2828 3160 2824 3160 2820 3160 2502 3180 2436 3160 2432 3160 2428 3160 2252 3180 2189 3160 2185 3160 2181 3160 2177 3160 2126 3180 2025 3160 2021 3160 1915 3180 1813 3160 1809 3160 1805 3160 1762 3180 1711 3160 1707 3160 1703 3160 1700 3160 1645 3180 1547 3160 1543 3160 1449 3180 1335 3160 1331 3160 1194 3180 1073 3160 1069 3160 979 3180 979 3243"/>
+                        </Shape>
+                        <String CONTENT="talks with the keˊlᴇ who is underground. The keˊlᴇ will draw the offenders"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l19" HPOS="983" VPOS="3278" WIDTH="1331" HEIGHT="113" BASELINE="983 3360 2314 3360" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="983 3360 983 3391 2314 3391 2314 3360 2314 3297 2244 3278 2240 3278 2236 3278 1942 3297 1829 3278 1825 3278 1821 3278 1766 3297 1664 3278 1660 3278 1562 3297 1515 3278 1511 3278 1508 3278 1504 3278 1500 3278 1500 3282 1480 3301 1202 3301 1135 3278 1132 3278 1128 3278 983 3297 983 3360"/>
+                        </Shape>
+                        <String CONTENT="underground with his breath."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l20" HPOS="1202" VPOS="3399" WIDTH="3314" HEIGHT="114" BASELINE="1202 3481 4516 3481" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1202 3481 1202 3513 4516 3513 4516 3481 4516 3423 4222 3423 4179 3399 4175 3399 4171 3399 4167 3399 4108 3419 4030 3399 4026 3399 4022 3399 3897 3423 3713 3423 3682 3399 3678 3399 3674 3399 3670 3399 3666 3399 3615 3419 3588 3399 3584 3399 3580 3399 3392 3399 3388 3399 3384 3399 3380 3399 3352 3423 3117 3423 3074 3399 3070 3399 3067 3399 3063 3399 3008 3419 2953 3399 2949 3399 2945 3399 2941 3399 2863 3419 1202 3407 1202 3481"/>
+                        </Shape>
+                        <String CONTENT="The words of the second song are only in part Chukchee. The last two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l21" HPOS="971" VPOS="3528" WIDTH="3541" HEIGHT="102" BASELINE="975 3603 4512 3591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 3603 975 3630 4508 3619 4512 3591 4504 3532 971 3528 975 3603"/>
+                        </Shape>
+                        <String CONTENT="lines, from the word “kaiuˊhruta” on, are Aiˊwan Eskimo. Eiˊmui, a member"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l22" HPOS="975" VPOS="3634" WIDTH="3537" HEIGHT="114" BASELINE="979 3724 4512 3716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 3724 979 3748 4508 3744 4512 3716 4508 3658 4445 3634 4441 3634 4438 3634 4332 3654 3392 3634 3388 3634 3384 3634 3337 3654 3278 3634 3274 3634 3270 3634 3004 3654 2906 3634 2902 3634 2898 3634 2894 3634 2867 3654 2808 3634 2804 3634 2800 3634 2616 3658 2510 3638 2506 3638 2502 3638 2448 3658 2158 3638 2154 3638 2032 3658 1954 3638 1950 3638 1946 3638 1942 3638 1895 3662 1555 3662 1343 3638 1339 3638 1139 3658 1053 3638 1049 3638 1045 3638 1041 3638 975 3662 979 3724"/>
+                        </Shape>
+                        <String CONTENT="of a mixed community, began in Chukchee, and finished in Eskimo. He"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l23" HPOS="979" VPOS="3760" WIDTH="3533" HEIGHT="109" BASELINE="979 3842 4512 3842" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 3842 979 3869 4512 3869 4512 3842 4512 3783 4426 3760 4422 3760 4418 3760 4414 3760 4344 3783 4312 3760 4308 3760 4304 3760 4300 3760 4297 3760 4206 3783 3521 3760 3517 3760 3513 3760 3509 3760 3470 3787 3153 3787 3121 3763 3117 3763 3114 3763 3110 3763 2698 3783 2663 3760 2659 3760 2655 3760 2506 3760 2502 3760 2499 3760 2428 3783 2314 3760 2311 3760 2307 3760 2303 3760 2264 3787 2107 3787 1884 3760 1880 3760 1876 3760 1790 3783 1715 3760 1711 3760 1707 3760 1703 3760 1649 3783 1496 3760 1492 3760 1488 3760 1441 3783 1410 3760 1406 3760 1402 3760 1398 3760 1296 3779 1143 3760 1139 3760 979 3783 979 3842"/>
+                        </Shape>
+                        <String CONTENT="explained that in doing so he feels more at ease. Indeed, many of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l24" HPOS="971" VPOS="3889" WIDTH="3541" HEIGHT="121" BASELINE="975 3963 4512 3955" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 3963 975 3991 2107 4010 2111 4010 2115 4010 2185 3991 2283 4010 2287 4010 2459 3991 3752 4006 3756 4006 4085 3987 4453 4006 4457 4006 4461 4006 4512 3983 4512 3955 4504 3893 971 3889 975 3963"/>
+                        </Shape>
+                        <String CONTENT="inhabitants of that village speak in the same way, beginning in one language"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l25" HPOS="979" VPOS="3998" WIDTH="1132" HEIGHT="114" BASELINE="979 4081 2111 4081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 4026 979 4081 979 4112 2111 4112 2111 4081 2111 4022 1222 3998 1218 3998 1214 3998 1171 4018 1128 3998 1124 3998 1120 3998 979 4018 979 4026"/>
+                        </Shape>
+                        <String CONTENT="and finishing in another."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l26" HPOS="1190" VPOS="4116" WIDTH="3326" HEIGHT="114" BASELINE="1194 4202 4516 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1194 4202 1194 4230 4512 4222 4516 4194 4512 4139 4438 4116 4434 4116 4430 4116 3541 4136 3431 4116 3427 4116 3423 4116 3360 4136 3208 4116 3204 4116 3200 4116 3129 4136 3000 4116 2996 4116 2792 4139 2659 4120 2655 4120 2651 4120 2569 4139 2224 4120 2220 4120 2036 4139 1747 4120 1743 4120 1739 4120 1688 4139 1574 4120 1570 4120 1566 4120 1562 4120 1531 4143 1339 4143 1233 4120 1229 4120 1226 4120 1222 4120 1190 4136 1194 4202"/>
+                        </Shape>
+                        <String CONTENT="As to the language, I must also mention that the proper names Teˊčɪ-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l27" HPOS="971" VPOS="4233" WIDTH="3541" HEIGHT="118" BASELINE="975 4324 4512 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 4324 975 4351 4508 4343 4512 4316 4504 4253 4234 4233 4230 4233 4226 4233 4222 4233 4191 4257 4014 4257 3967 4233 3964 4233 3960 4233 3803 4253 3756 4233 3752 4233 3748 4233 3744 4233 3662 4253 3607 4233 3603 4233 3599 4233 3290 4253 3188 4233 3184 4233 3180 4233 3102 4253 3035 4233 3031 4233 3027 4233 3023 4233 2969 4253 2824 4233 2820 4233 2726 4253 2318 4237 2314 4237 2311 4237 2240 4257 1214 4237 1210 4237 1206 4237 1151 4257 1006 4237 1002 4237 998 4237 994 4237 971 4249 975 4324"/>
+                        </Shape>
+                        <String CONTENT="ñiˊnqäiä in the first song, and Wukwataˊg̣ɪn in the second, though used in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l28" HPOS="975" VPOS="4351" WIDTH="3533" HEIGHT="117" BASELINE="979 4441 4508 4433" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 4441 979 4468 4504 4461 4508 4433 4504 4374 4461 4351 4457 4351 4453 4351 4449 4351 4175 4374 4140 4351 4136 4351 4132 4351 3991 4351 3987 4351 3983 4351 3889 4374 3842 4351 3838 4351 3834 4351 3830 4351 3826 4351 3787 4378 3662 4378 3533 4351 3529 4351 3525 4351 3521 4351 3482 4378 3349 4378 3270 4351 3266 4351 3262 4351 3114 4371 2992 4351 2988 4351 2984 4351 2980 4351 2945 4374 2918 4359 2914 4359 2910 4359 2726 4378 2506 4355 2502 4355 2499 4355 2428 4382 1915 4382 1786 4355 1782 4355 1417 4378 1014 4355 1010 4355 1006 4355 1002 4355 975 4371 979 4441"/>
+                        </Shape>
+                        <String CONTENT="Chukchee connection, are not quite correct Chukchee. They should be Čeˊči-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l29" HPOS="979" VPOS="4476" WIDTH="3533" HEIGHT="130" BASELINE="979 4559 4512 4559" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 4559 979 4582 1155 4606 1159 4606 1370 4586 2029 4606 2032 4606 2232 4586 2726 4606 2730 4606 2863 4586 4116 4606 4120 4606 4512 4582 4512 4559 4512 4500 4414 4476 4410 4476 4406 4476 4347 4496 4108 4476 4105 4476 3964 4496 3936 4476 3932 4476 3928 4476 3924 4476 3823 4496 3415 4476 3411 4476 2961 4496 2906 4476 2902 4476 2898 4476 2894 4476 2890 4476 2859 4500 2683 4500 2589 4476 2585 4476 2448 4496 2326 4476 2322 4476 2177 4496 2032 4476 2029 4476 1829 4496 1801 4476 1797 4476 1794 4476 1531 4476 1527 4476 1367 4496 1253 4476 1249 4476 1143 4496 1014 4476 1010 4476 1006 4476 1002 4476 979 4492 979 4559"/>
+                        </Shape>
+                        <String CONTENT="ñiˊnqäiˊä and Wukwuteˊg̣ɪn. The change is more or less in conformity to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l30" HPOS="975" VPOS="4586" WIDTH="3533" HEIGHT="121" BASELINE="979 4680 4508 4672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 4680 979 4707 4504 4703 4508 4672 4504 4609 4430 4586 4426 4586 4422 4586 4304 4609 3932 4586 3928 4586 3803 4609 3764 4586 3760 4586 3756 4586 3548 4586 3544 4586 3541 4586 3490 4609 3435 4586 3431 4586 3427 4586 3423 4586 3325 4609 3251 4586 3247 4586 3243 4586 3031 4606 2988 4586 2984 4586 2980 4586 2976 4586 2973 4586 2945 4606 2812 4586 2808 4586 2651 4613 2530 4590 2526 4590 2522 4590 2467 4617 2173 4617 2138 4590 2134 4590 2130 4590 2126 4590 1974 4613 1821 4590 1817 4590 1649 4617 1257 4617 1186 4590 1182 4590 1179 4590 975 4606 979 4680"/>
+                        </Shape>
+                        <String CONTENT="Eskimo pronunciation of these words. Teˊsik is Eskimo for Čeˊčin. Wukwuteˊg̣in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l31" HPOS="975" VPOS="4707" WIDTH="3529" HEIGHT="122" BASELINE="979 4801 4504 4790" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 4801 979 4825 4496 4829 4504 4790 4496 4731 4402 4711 4398 4711 4394 4711 4391 4711 4359 4731 4324 4707 4320 4707 4316 4707 4312 4707 4308 4707 4304 4707 4265 4735 3995 4735 3960 4707 3956 4707 3952 4707 3826 4707 3823 4707 3819 4707 3756 4731 3725 4707 3721 4707 3717 4707 3603 4707 3599 4707 3595 4707 3556 4727 3466 4707 3462 4707 3458 4707 3454 4707 3415 4731 3364 4707 3360 4707 3356 4707 3352 4707 3349 4707 3309 4735 3219 4711 3215 4711 3211 4711 3208 4711 3153 4735 2996 4711 2992 4711 2843 4731 2718 4711 2714 4711 2710 4711 2706 4711 2675 4735 2600 4711 2597 4711 2593 4711 2589 4711 2526 4739 2240 4739 2205 4711 2201 4711 2197 4711 2193 4711 2189 4711 2087 4743 1617 4743 1558 4715 1555 4715 1551 4715 975 4727 979 4801"/>
+                        </Shape>
+                        <String CONTENT="is a Chukchee name, and means in Chukchee “rock limit.” When used by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l32" HPOS="971" VPOS="4829" WIDTH="1739" HEIGHT="133" BASELINE="975 4911 2710 4919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 4911 971 4942 991 4958 994 4958 998 4958 1002 4958 1707 4942 1848 4962 1852 4962 2706 4942 2710 4919 2710 4860 2644 4833 2640 4833 2636 4833 2420 4852 2260 4833 2256 4833 2252 4833 2248 4833 2220 4852 2099 4833 2095 4833 2091 4833 2040 4856 1985 4833 1982 4833 1978 4833 1974 4833 1970 4833 1970 4837 1946 4860 1848 4860 1770 4829 1766 4829 1762 4829 1758 4829 1707 4852 1602 4829 1598 4829 1441 4852 1402 4829 1398 4829 1394 4829 1390 4829 1261 4848 1186 4829 1182 4829 1179 4829 1175 4829 1171 4829 1171 4833 1147 4856 1077 4856 1041 4829 1038 4829 1034 4829 1030 4829 1026 4829 975 4848 975 4911"/>
+                        </Shape>
+                        <String CONTENT="the Eskimo, its form is Wukwataˊhik."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l33" HPOS="1186" VPOS="4954" WIDTH="3318" HEIGHT="114" BASELINE="1190 5044 4504 5036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1190 5044 1190 5068 4500 5064 4504 5036 4496 4978 4316 4954 4312 4954 4308 4954 4250 4978 4011 4978 3983 4954 3979 4954 3975 4954 3971 4954 3823 4974 3670 4954 3666 4954 3356 4974 3184 4954 3180 4954 2792 4958 2788 4958 2785 4958 2761 4978 2694 4958 2691 4958 2687 4958 2683 4958 2620 4978 2350 4958 2346 4958 2342 4958 2279 4982 1895 4982 1864 4958 1860 4958 1856 4958 1852 4958 1186 4970 1190 5044"/>
+                        </Shape>
+                        <String CONTENT="In the second song a shaman is described as travelling with two dogs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l34" HPOS="971" VPOS="5076" WIDTH="3537" HEIGHT="109" BASELINE="975 5162 4508 5154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 5162 975 5185 4504 5177 4508 5154 4500 5099 4171 5076 4167 5076 4163 5076 4097 5095 3944 5076 3940 5076 3815 5099 3580 5099 3548 5076 3544 5076 3541 5076 3537 5076 3435 5095 3329 5076 3325 5076 3125 5095 3082 5076 3078 5076 3074 5076 3070 5076 2992 5095 2675 5079 2671 5079 2667 5079 2663 5079 2632 5099 2428 5079 2424 5079 2420 5079 2350 5103 1985 5103 1954 5079 1950 5079 1946 5079 1750 5079 1747 5079 1743 5079 1739 5079 1707 5099 971 5095 975 5162"/>
+                        </Shape>
+                        <String CONTENT="He came to a land near a large lake. A keˊlᴇ of a mocking character"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l35" HPOS="975" VPOS="5197" WIDTH="3533" HEIGHT="110" BASELINE="975 5279 4508 5279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 5279 975 5303 4504 5307 4508 5279 4508 5220 4445 5197 4441 5197 4438 5197 4202 5220 3787 5197 3783 5197 3779 5197 3725 5220 3611 5197 3607 5197 3603 5197 3599 5197 3560 5224 3251 5224 2957 5197 2953 5197 2949 5197 2867 5220 2597 5197 2593 5197 2463 5220 2150 5197 2146 5197 2142 5197 2138 5197 2103 5224 1935 5224 1731 5197 1727 5197 1723 5197 1719 5197 1688 5220 1590 5201 1586 5201 1582 5201 1504 5220 1437 5197 1433 5197 1429 5197 1308 5217 1253 5197 1249 5197 1245 5197 975 5220 975 5279"/>
+                        </Shape>
+                        <String CONTENT="caused him to have a delusion. When driving upon the ice of a certain"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l36" HPOS="975" VPOS="5318" WIDTH="3529" HEIGHT="110" BASELINE="975 5397 4504 5397" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 5397 975 5424 4500 5428 4504 5397 4500 5326 3039 5338 2914 5318 2910 5318 2906 5318 2847 5338 2730 5318 2726 5318 2722 5318 2651 5338 2502 5318 2499 5318 2397 5338 2244 5318 2240 5318 2056 5338 1989 5318 1985 5318 1982 5318 1649 5338 1578 5318 1574 5318 1570 5318 1566 5318 1488 5338 1316 5318 1312 5318 1308 5318 1253 5338 1155 5318 1151 5318 975 5338 975 5397"/>
+                        </Shape>
+                        <String CONTENT="small river, it seemed to him that the ice was cracked, so that he could"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l37" HPOS="1186" VPOS="5522" WIDTH="3318" HEIGHT="94" BASELINE="1190 5577 4504 5585" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1190 5577 1186 5604 4496 5616 4504 5585 4500 5530 1190 5522 1190 5577"/>
+                        </Shape>
+                        <String CONTENT="¹ Tag̣raˊtirg̣ɪn, named Nikon in Russian, a River Chukchee from the Middle Anadyr, who sang this song"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l38" HPOS="971" VPOS="5604" WIDTH="3529" HEIGHT="98" BASELINE="975 5667 4500 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 5667 975 5702 4496 5702 4500 5663 4488 5604 971 5616 975 5667"/>
+                        </Shape>
+                        <String CONTENT="for me, was to a certain degree Russianized, and spoke Russian fluently. Perhaps his song bore traces of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l39" HPOS="975" VPOS="5694" WIDTH="3525" HEIGHT="90" BASELINE="979 5753 4500 5745" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 5753 979 5784 4496 5777 4500 5745 4488 5694 975 5694 979 5753"/>
+                        </Shape>
+                        <String CONTENT="Russian influence, though I am not sure of it. The tune was quite Chukchee in character, and he used to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l40" HPOS="979" VPOS="5788" WIDTH="3525" HEIGHT="83" BASELINE="979 5839 4504 5839" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 5839 979 5871 4504 5871 4504 5839 4504 5788 979 5788 979 5839"/>
+                        </Shape>
+                        <String CONTENT="sing this song when under the influence of fly-agaric, of which he was very fond and a great consumer. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-144_l41" HPOS="975" VPOS="5863" WIDTH="3227" HEIGHT="94" BASELINE="979 5922 4202 5914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 5922 979 5957 4202 5949 4202 5914 4191 5863 975 5863 979 5922"/>
+                        </Shape>
+                        <String CONTENT="song was written down at a night camp, when travelling from the mouth of the Anadyr to Markova."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

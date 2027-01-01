@@ -1,0 +1,199 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOGORAS, CHUKCHEE TALES."
+    },
+    "1": {
+      "text": "185"
+    },
+    "2": {
+      "text": "3. (War with the Taˊn˙ñɪt.)",
+      "native": "Taˊn˙ñɪt",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+    },
+    "3": {
+      "text": "There lived two brothers, Čɪntoˊurg̣ɪn and Añqaˊlqan. Their houses were",
+      "native": "Čɪntoˊurg̣ɪn Añqaˊlqan",
+      "resolved": "Č = C+U+030C | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303"
+    },
+    "4": {
+      "text": "very poor. Some Taˊn˙ñɪt warriors came, ten in number, all driving reindeer,",
+      "native": "Taˊn˙ñɪt",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+    },
+    "5": {
+      "text": "and also all able-bodied. They murdered all the people near the lake."
+    },
+    "6": {
+      "text": "Čɪntoˊurg̣ɪn and Añqaˊlqan were both absent, hunting reindeer. The Taˊn˙ñɪt",
+      "native": "Čɪntoˊurg̣ɪn Añqaˊlqan Taˊn˙ñɪt",
+      "resolved": "Č = C+U+030C | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303 | ˙ = U+02D9"
+    },
+    "7": {
+      "text": "began to kill their house-mates. At that time both came back. Ten Taˊn˙ñɪt",
+      "native": "Taˊn˙ñɪt",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+    },
+    "8": {
+      "text": "warriors were standing side by side. The two on the ends were quite weak."
+    },
+    "9": {
+      "text": "The fifth, the middle one, was the strongest of all. The one on the left end"
+    },
+    "10": {
+      "text": "said, “How shall we kill them?” That on the right end said, “Let it be by"
+    },
+    "11": {
+      "text": "shooting!” The strong one said, “You are a weakling. I am able to bind"
+    },
+    "12": {
+      "text": "them hand and foot, and then to take them alive to the Taˊnñɪn women.”",
+      "native": "Taˊnñɪn",
+      "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+      "doubt": {
+        "Taˊnñɪn": "raised dot after first n absent; cf. Taˊn˙ñɪn"
+      },
+      "as_printed": {
+        "Taˊnñɪn": "no raised dot between the two n’s"
+      }
+    },
+    "13": {
+      "text": "Añqaˊlqan said, “We shall see!” They fought. One warrior struck",
+      "native": "Añqaˊlqan",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+    },
+    "14": {
+      "text": "Añqaˊlqan upon the breast with his spear. He hit his armor of thong-seal-",
+      "native": "Añqaˊlqan",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+    },
+    "15": {
+      "text": "hide. Añqaˊlqan fell down. “G̣a, g̣a, g̣a!” cried all the Taˊn˙ñɪt. “Not yet,”",
+      "native": "Añqaˊlqan G̣a g̣a g̣a Taˊn˙ñɪt",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ˙ = U+02D9 | ɪ = U+026A | g̣ = g+U+0323 | G̣ = G+U+0323"
+    },
+    "16": {
+      "text": "said Añqaˊlqan, “I am still alive. My hands are not bound, nor my feet",
+      "native": "Añqaˊlqan",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+    },
+    "17": {
+      "text": "either.” Lying down, he made a thrust with his long spear. His spear-head"
+    },
+    "18": {
+      "text": "was much stronger than that of the Taˊn˙ñɪn. He pierced the Taˊn˙ñɪn all",
+      "native": "Taˊn˙ñɪn Taˊn˙ñɪn",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+    },
+    "19": {
+      "text": "through, and killed him. His companion was still more active. Even before"
+    },
+    "20": {
+      "text": "Añqaˊlqan had killed his adversary, he had killed those on the right and on",
+      "native": "Añqaˊlqan",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+    },
+    "21": {
+      "text": "the left side, and destroyed them all. They gathered the reindeer, and took"
+    },
+    "22": {
+      "text": "all the belongings of those killed."
+    },
+    "23": {
+      "text": "Then they went home, and found their house-mates half starving.¹ They"
+    },
+    "24": {
+      "text": "slaughtered reindeer and gave their friends to eat. The next year ten other"
+    },
+    "25": {
+      "text": "Taˊn˙ñɪn warriors came again. Añqaˊlqan went to meet them, driving a single",
+      "native": "Taˊn˙ñɪn Añqaˊlqan",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+    },
+    "26": {
+      "text": "reindeer. Then he said, “Can I save myself with the help of this single"
+    },
+    "27": {
+      "text": "reindeer? I will rather be wholly without reindeer!” So he stabbed the"
+    },
+    "28": {
+      "text": "animal with his knife. The reindeer rushed forward, broke through the Tan˙ñɪn",
+      "native": "Tan˙ñɪn",
+      "resolved": "˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A",
+      "doubt": {
+        "Tan˙ñɪn": "stress mark ˊ absent after a; cf. Taˊn˙ñɪn"
+      },
+      "as_printed": {
+        "Tan˙ñɪn": "no stress mark after a"
+      }
+    },
+    "29": {
+      "text": "file, then fell down. They fought. Añqaˊlqan killed all the Taˊnñɪt, but he was",
+      "native": "Añqaˊlqan Taˊnñɪt",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A",
+      "doubt": {
+        "Taˊnñɪt": "raised dot after first n absent; cf. Taˊn˙ñɪt"
+      },
+      "as_printed": {
+        "Taˊnñɪt": "no raised dot between the two n’s"
+      }
+    },
+    "30": {
+      "text": "also mortally wounded by them. While he was lying there, Kereˊtkun² came",
+      "native": "Kereˊtkun",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Kereˊtkun": "Benevolent spirit"
+      }
+    },
+    "31": {
+      "text": "to him and said, “I am sorry for you! I may bring you back to life!” — “Do"
+    },
+    "32": {
+      "text": "it,” said the corpse. “If you will promise to follow my orders, I will make"
+    },
+    "33": {
+      "text": "you alive, as before.” — “I promise to do so.” — “Then listen! A Taˊn˙ñɪn",
+      "native": "Taˊn˙ñɪn",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+    },
+    "34": {
+      "text": "will pass by, driving a reindeer-team. That is the object of your thanksgiving"
+    },
+    "35": {
+      "text": "ceremonial. Over him and his reindeer carefully celebrate it!” — “All right!”"
+    },
+    "36": {
+      "text": "He made him alive. A Taˊn˙ñɪn passed by, driving a reindeer-team. He struck",
+      "native": "Taˊn˙ñɪn",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+    },
+    "37": {
+      "text": "him with a spear and killed him, and carried the body home. Upon this, he"
+    },
+    "38": {
+      "text": "celebrated the thanksgiving ceremonial. His head was the object of the cere-"
+    },
+    "39": {
+      "text": "monial, and also his two reindeer. Thus he was restored to life. The end."
+    },
+    "40": {
+      "text": "Told by Pañaˊnto, a Maritime Chukchee man, at Mariinsky Post, October, 1900.",
+      "native": "Pañaˊnto",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+    },
+    "41": {
+      "text": "¹ From what was told before, one would suppose that the fight was near the houses. Discrepancies of"
+    },
+    "42": {
+      "text": "this kind are not rare in Chukchee stories."
+    },
+    "43": {
+      "text": "² Benevolent spirit (cf. Vol. VII of this series, p. 316)."
+    }
+  }
+}

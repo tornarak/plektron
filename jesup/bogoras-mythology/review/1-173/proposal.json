@@ -1,0 +1,155 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOGORAS, CHUKCHEE TALES."
+    },
+    "1": {
+      "text": "171"
+    },
+    "2": {
+      "text": "a Loˊlhɪlɪn. The brothers landed, and looked around for him. They could",
+      "native": "Loˊlhɪlɪn",
+      "resolved": "ˊ = U+02CA | ɪ = U+026A"
+    },
+    "3": {
+      "text": "not find him, and called out his name. Then he came, took them up, boat"
+    },
+    "4": {
+      "text": "and all, and put all this high up on a cliff. Even now they are still there."
+    },
+    "5": {
+      "text": "Told by Iˊrmɪ, a Maritime Chukchee man, at Mariinsky Post, October, 1900.",
+      "native": "Iˊrmɪ",
+      "resolved": "ˊ = U+02CA | ɪ = U+026A"
+    },
+    "6": {
+      "text": "9. (Sacrifice to the Sea.)"
+    },
+    "7": {
+      "text": "There lived one time a Maritime man. He had eight children. The"
+    },
+    "8": {
+      "text": "youngest was a girl. One day he went to hunt walrus. A storm came up,"
+    },
+    "9": {
+      "text": "and he was carried out to sea. He was tossed about and nearly drowned."
+    },
+    "10": {
+      "text": "Then he said to the sea, “Oh sea! calm yourself! Do so, that I may still"
+    },
+    "11": {
+      "text": "look upon the world! I will give you the best that I have, the nearest to"
+    },
+    "12": {
+      "text": "my heart, the foremost dog, the leader of the team, one with a spotted skin"
+    },
+    "13": {
+      "text": "I will give you.” The sea did not calm itself. “Oh, then, my youngest"
+    },
+    "14": {
+      "text": "daughter, unmarried, a good one, clad in spotted skins! I will give her to"
+    },
+    "15": {
+      "text": "you!” After that the sea smoothed down. He landed on the shore. Then"
+    },
+    "16": {
+      "text": "he went up the shore, and entered the house. All the children were with"
+    },
+    "17": {
+      "text": "him except the daughter, who still remained on the shore. The mother came"
+    },
+    "18": {
+      "text": "out from the house. “Oh, oh, my child! you have roughed the storm!” She"
+    },
+    "19": {
+      "text": "was quite sad. She looked down at the ground, and said, “Yes!” — “Come"
+    },
+    "20": {
+      "text": "in, change your clothes, put on some dry ones.” She entered, downcast, as"
+    },
+    "21": {
+      "text": "before. Just as she changed her clothes, the father entered. He took her"
+    },
+    "22": {
+      "text": "by the hand, took his spear, and went to the seashore. Then he turned to"
+    },
+    "23": {
+      "text": "the sea, and said, “O sea! do not be angry. That which I promised, I give"
+    },
+    "24": {
+      "text": "you now.” He pierced her with the spear, and left the body lying there on"
+    },
+    "25": {
+      "text": "the shore. An abundance of blood covered the whole beach. It grew dark."
+    },
+    "26": {
+      "text": "She is lying on the sand lifeless. A certain man, a kind of Sea-Being (Aˊñqa-",
+      "native": "Aˊñqa-",
+      "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+      "meaning": {
+        "Aˊñqa-": "a kind of Sea-Being"
+      },
+      "as_printed": {
+        "Aˊñqavaˊɪrg̣ɪn": "lowercase v after the compound hyphen (Aˊñqa-vaˊɪrg̣ɪn), as printed; book elsewhere has capital V"
+      }
+    },
+    "27": {
+      "text": "vaˊɪrg̣ɪn¹) came to her and pushed her lightly with his toe. “Halloo! Get up!",
+      "native": "vaˊɪrg̣ɪn",
+      "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323"
+    },
+    "28": {
+      "text": "Let us go home!” Then after a little while, again, “Halloo! Get up! Let"
+    },
+    "29": {
+      "text": "us go home!” At last she awoke and sat up: “Eg̣eg̣eg̣eg̣eiˊ. I have slept",
+      "native": "Eg̣eg̣eg̣eg̣eiˊ",
+      "resolved": "g̣ = g+U+0323 | ˊ = U+02CA"
+    },
+    "30": {
+      "text": "quite long.” He took her to his house and married her. They lived quite"
+    },
+    "31": {
+      "text": "well and contented. They had a large reindeer-herd."
+    },
+    "32": {
+      "text": "The daughter, of course, did not return home. Since the father said"
+    },
+    "33": {
+      "text": "nothing, her mother thought, “Let me go and look for her! Where may"
+    },
+    "34": {
+      "text": "she be?” She arrived at the place. The blood-stains were on the ground,"
+    },
+    "35": {
+      "text": "but the body had disappeared. She found and followed some footprints along"
+    },
+    "36": {
+      "text": "the seashore. At last she came to a cliff. The tracks ran upward to the"
+    },
+    "37": {
+      "text": "very top. She climbed up, and found a settlement on the very top. Her"
+    },
+    "38": {
+      "text": "daughter was busy scraping skins. “Oh, it is here you are staying?” —"
+    },
+    "39": {
+      "text": "“Yes.” She lived for some time with her daughter; then the daughter said,"
+    },
+    "40": {
+      "text": "“Go and fetch father. I should like to see him also.” The old man was"
+    },
+    "41": {
+      "text": "¹ Compare Vol. VII of this series, p. 315.",
+      "note": "the note's own mark 1 is not printed; supplied to match the mark on line 27",
+      "class": "print"
+    },
+    "42": {
+      "text": "22—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+    }
+  }
+}

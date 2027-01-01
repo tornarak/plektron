@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "4@20,4@38,29@94,36@11,26@52", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[4, 1481, 1405, 2151, 1579], [4, 2031, 1405, 2701, 1579], [26, 2410, 4213, 3690, 4387], [29, 3913, 4566, 4620, 4743], [36, 1128, 5502, 2408, 5652]], "reason": "dots under g and L, i or small capital I"}
 {"action": "zoom", "zoom": 2, "only": "2@55,25@30", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 2593, 1104, 3873, 1269], [25, 1794, 4096, 3074, 4266]], "reason": "dot after by and after language: type or speck"}
 {"action": "pairs", "images": 1, "boxes": [["1-144", 36, 1148, 5502, 1659, 5652, 2], ["1-130", 38, 2333, 3458, 2878, 3643, 2]], "labels": ["36", "1-130"]}
+{"action": "blind", "images": 1, "boxes": [["1-144", 29, 3912, 4566, 4564, 4743, 2], ["1-144", 36, 1148, 5502, 1659, 5652, 2]], "labels": ["29@92", "36@8"]}

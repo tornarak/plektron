@@ -76,7 +76,18 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
     `MainZone-Other`. `config/zoning.md` has both, and a line for each mistake.
   - All twenty are in `llm/zones/`. The editor has approved sending the rest (2027-01-01).
 - **Reading: by Claude, not by DeepSeek** (the editor, 2027-01-01): the book is too dense for it. `page-reader` is the agent, and
-  `config/reading.md` is written. DeepSeek does the zone review only.
+  `config/reading.md` is written. That holds for the pages with Chukchee text. The 45 pages in English alone went to DeepSeek.
+- **The English pages, 1-154 to 1-199, read by DeepSeek** (the editor, 2027-01-01), $0.73 for 45 pages, all home. No blind reader was sent:
+  the coordinator looked at the scan at each place it and the draft differ, and at every distinct Chukchee word, and read seven pages whole.
+  - Six things put right: `G̣a, g̣a, g̣a!` without its dots (1-187), which the draft lacks as well; `Riteˊg̣reu` for `Rɪteˊg̣reu` (1-183); `I.` for
+    the figure `1.` (1-188); `golder`, its n cut by the scan's edge (1-199); a speck taken for an apostrophe (1-193); a note's mark supplied
+    and not said so (1-173).
+  - Every `g` in the large type was measured for its dot, on lines with no Chukchee marked too: that is what found 1-187.
+  - Seven speeches lack a quotation mark in print: 1-163, 1-167, 1-174, 1-179, 1-181, 1-184, 1-195. They are typed as printed.
+- **DeepSeek is no blind reader here** (2027-01-01). Given 184 words already settled, as pictures alone, it had 73 right, where Claude's had 170. It
+  writes `i` for `ɪ`, drops dots, and takes `ᵋ` for `ᵉ`. With a draft before it, it does well. $1.14; do not try it again.
+- **The recognizer and the dots**, on 132 finished pages: it finds 92 in 100 of those under `g`, 93 under `G`, 82 under `ʟ`, and adds about 100 that are not
+  printed. It drops them mostly in cries (`“G̣o,`, `“Ug̣ug̣ug̣ug̣u!`).
 - **Reading, the first six pages** (2027-01-01; 1-009, 1-067, 1-104, 1-129, 1-141, 1-177), by `page-reader`. The coordinator set each
   line holding Chukchee letters beside the scan on the first five and found no misreading; blind readers agreed on all 13 words asked.
   The recognizer's drafts scored against them: Chukchee 99.80% of characters, English 99.86%, gloss 99.19%; *The Koryak*'s got the
@@ -114,5 +125,6 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 - **The eighth batch, 1-119 to 1-135**, by the same test: three dots under `g` wrong in 467, put right before it went in (1-120, 1-121, 1-135); none under
   `G` or `ʟ`; no other mark wrong. 1-135's note 4 lacks its own mark in print: supplied, and the file says so.
 - **The ninth batch, 1-136 to 1-151 and 1-153**, is read and passes `reading check`, and the same test finds no dot and no other mark wrong.
-  **It is not in the text**: no blind reader has gone over it. The editor stopped new page readers on 2027-01-01, near the usage limit.
-  Next: `reading blind` on those sixteen pages, `reading accept`, then the English pages from 1-154.
+  The coordinator looked at all 93 words its readers kept or doubted, in place of blind readers, knowing what was typed: all stand as typed.
+  It is in the text. Open: 1-153 line 24, `Oh;` or `Oh,` with a speck over it.
+- **All 193 pages are in the text** (2027-01-01). Next: `reading twice`, the editor's list (`reading doubts --all`), then the rulings.

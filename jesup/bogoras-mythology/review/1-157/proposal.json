@@ -1,0 +1,170 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOGORAS, CHUKCHEE TALES."
+    },
+    "1": {
+      "text": "155"
+    },
+    "2": {
+      "text": "that you were self-created. And now it appears that you are the son of the"
+    },
+    "3": {
+      "text": "nɪˊg̣lon, you are one of mine, created by me, you liar!” The end.",
+      "native": "nɪˊg̣lon",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323",
+      "as_typed": "{?ni_'g.lon}, you are one of mine, created by me, you liar!” The end."
+    },
+    "4": {
+      "text": "Told by Rɪkeˊwg̣i, a Maritime Chukchee man, at Mariinsky Post, October, 1900.",
+      "native": "Rɪkeˊwg̣i",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323",
+      "as_typed": "Told by {Ri_ke'wg.i}, a Maritime Chukchee man, at Mariinsky Post, October, 1900."
+    },
+    "5": {
+      "text": "(Third Version.)"
+    },
+    "6": {
+      "text": "When Raven was arranging the earth, one time he carried in his lap"
+    },
+    "7": {
+      "text": "a heap of stones. He felt fatigued, and threw down the stones one by one."
+    },
+    "8": {
+      "text": "The stones turned into islands and cliffs on the main shore. Then he set"
+    },
+    "9": {
+      "text": "his stone house in the western part of Mɪˊs˙qᴀn Bay (Holy Cross Bay) and",
+      "native": "Mɪˊs˙qᴀn",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ᴀ = U+1D00",
+      "meaning": {
+        "Mɪˊs˙qᴀn": "Holy Cross Bay"
+      },
+      "as_typed": "his stone house in the western part of {Mi_'s*qa_n} Bay (Holy Cross Bay) and"
+    },
+    "10": {
+      "text": "crossed to Kɪˊɪmɪn (Cape Prince of Wales on the American shore).",
+      "native": "Kɪˊɪmɪn",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA",
+      "meaning": {
+        "Kɪˊɪmɪn": "Cape Prince of Wales on the American shore"
+      },
+      "as_typed": "crossed to {?Ki_'i_mi_n} (Cape Prince of Wales on the American shore)."
+    },
+    "11": {
+      "text": "Told by Vaˊlᴇ, a Maritime Chukchee man, at Mariinsky Post, October, 1900.",
+      "native": "Vaˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "Told by {Va'le_}, a Maritime Chukchee man, at Mariinsky Post, October, 1900."
+    },
+    "12": {
+      "text": "2. The Hare Tale."
+    },
+    "13": {
+      "text": "In the olden time it was dark on the earth. The keˊlet stole the sun",
+      "native": "keˊlet",
+      "resolved": "ˊ = U+02CA",
+      "as_typed": "In the olden time it was dark on the earth. The {ke'let} stole the sun"
+    },
+    "14": {
+      "text": "and took it away to their house. There they played ball with it. Hare said,"
+    },
+    "15": {
+      "text": "“Let me get back the sun!” He climbed up on the tent of the keˊlet and",
+      "native": "keˊlet",
+      "resolved": "ˊ = U+02CA",
+      "as_typed": "“Let me get back the sun!” He climbed up on the tent of the {ke'let} and"
+    },
+    "16": {
+      "text": "looked in. They were playing ball with the sun. He dropped from above"
+    },
+    "17": {
+      "text": "down into the tent. “Oh, oh! we have found a fat little hare!” — “Do not"
+    },
+    "18": {
+      "text": "hurt me! I will give you plenty of oil.” — “Oh, will you?” — “How many"
+    },
+    "19": {
+      "text": "kettles have you?” — “Two kettles.” He kicked the sun with his toe, and"
+    },
+    "20": {
+      "text": "nearly made it jump out of the vent-hole. Then he jumped up himself and"
+    },
+    "21": {
+      "text": "almost did the same. Still he fell down again. “Oh, oh, we have found a"
+    },
+    "22": {
+      "text": "fat little hare!” — “Do not hurt me! I will fill you up with oil.” — “Oh,"
+    },
+    "23": {
+      "text": "will you?” — “How many kettles have you?” — “Three kettles.” He kicked"
+    },
+    "24": {
+      "text": "the sun, and it bounded upwards out of the vent-hole, shot high into the air,"
+    },
+    "25": {
+      "text": "and stuck to the sky. Before this it had been loose. Then he jumped up"
+    },
+    "26": {
+      "text": "himself, got out, and fled away. The keˊlᴇ gave chase.",
+      "native": "keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "himself, got out, and fled away. The {ke'le_} gave chase."
+    },
+    "27": {
+      "text": "The little Hare came to the Eagle. “Oh, oh, hide me! A keˊlᴇ is",
+      "native": "keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "The little Hare came to the Eagle. “Oh, oh, hide me! A {ke'le_} is"
+    },
+    "28": {
+      "text": "pursuing me!” — “All right!” The Eagle hid him in his right arm-pit. Then"
+    },
+    "29": {
+      "text": "the keˊlᴇ came. “Have you not seen my little Hare?” — “Yes, I saw him.",
+      "native": "keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "the {ke'le_} came. “Have you not seen my little Hare?” — “Yes, I saw him."
+    },
+    "30": {
+      "text": "He climbed upwards straight to the zenith.” — “Oh, how can I follow him"
+    },
+    "31": {
+      "text": "there!” — “Well, mount upon my back, I will take you up!”"
+    },
+    "32": {
+      "text": "He carried the keˊlᴇ upwards. After a long while he said, “Look down",
+      "native": "keˊlᴇ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "He carried the {ke'le_} upwards. After a long while he said, “Look down"
+    },
+    "33": {
+      "text": "upon the earth! What size does it appear to be?” — “The size of a big"
+    },
+    "34": {
+      "text": "lake!” — “Oh, let us fly still higher up!” They flew. “Look down again!"
+    },
+    "35": {
+      "text": "What size has the earth now?” — “The size of a small lake.” — “Oh, let"
+    },
+    "36": {
+      "text": "us fly still higher up! — Look down on the earth! What size has it"
+    },
+    "37": {
+      "text": "now?” — “The size of a spread tent-cover.” — “Oh, let us fly still higher"
+    },
+    "38": {
+      "text": "up! — What size has the earth now?” — “The size of a thong-seal hide!” —"
+    },
+    "39": {
+      "text": "“Oh, let us fly still higher up! — What size has the earth now?” — “The"
+    },
+    "40": {
+      "text": "20—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+    }
+  }
+}

@@ -1,0 +1,380 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>chukchi-mythology-1-142.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/chukchi-mythology-1-142.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-rows">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>rows joined, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: rule; step: harness lines predict; label: rows joined; version: 1; in.lines_found: 53; in.words_missed: 2; in.lines_joined: 42</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7050">
+                <TextBlock ID="text_1-142" HPOS="916" VPOS="716" WIDTH="3525" HEIGHT="5233"><TextLine ID="mz_1-142_l1" HPOS="924" VPOS="716" WIDTH="2409" HEIGHT="126" BASELINE="928 791 1120 799 2025 783 3333 783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1120 764 1120 736 944 728 928 744 928 791 924 810 1018 842 1022 842 1026 842 1030 842 1116 818 1120 799 1120 770 2025 761 2025 783 2025 822 3333 822 3333 783 3333 716 2036 716 2025 720 2025 755 1120 764"/>
+                        </Shape>
+                        <String CONTENT="140 BOGORAS, CHUKCHEE TEXTS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l2" HPOS="2633" VPOS="951" WIDTH="69" HEIGHT="104" BASELINE="2633 1047 2702 1047">
+                        <Shape>
+                            <Polygon POINTS="2633 951 2702 951 2702 1055 2633 1055 2633 951"/>
+                        </Shape>
+                        <String CONTENT="5."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l3" HPOS="2091" VPOS="1077" WIDTH="1085" HEIGHT="129" BASELINE="2091 1163 3176 1163" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2091 1163 2091 1182 2146 1206 2150 1206 2154 1206 2158 1206 2162 1206 2197 1186 3145 1206 3149 1206 3153 1206 3157 1206 3176 1186 3176 1163 3176 1088 3141 1077 3137 1077 3133 1077 3129 1077 3059 1100 2988 1077 2984 1077 2980 1077 2976 1077 2973 1077 2933 1104 2757 1104 2565 1077 2561 1077 2557 1077 2553 1077 2553 1081 2534 1100 2209 1100 2134 1077 2130 1077 2126 1077 2123 1077 2119 1077 2091 1092 2091 1163"/>
+                        </Shape>
+                        <String CONTENT="O women! let us sing!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l4" HPOS="916" VPOS="1202" WIDTH="3381" HEIGHT="110" BASELINE="916 1284 4297 1284" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="916 1284 916 1312 4297 1312 4297 1284 4297 1214 3697 1202 3693 1202 3689 1202 3627 1222 3439 1202 3435 1202 3262 1222 3200 1202 3196 1202 3192 1202 2859 1222 2734 1202 2730 1202 2726 1202 2722 1202 2691 1225 2436 1225 2244 1202 2240 1202 2236 1202 2177 1222 2150 1202 2146 1202 2142 1202 1950 1202 1946 1202 1942 1202 1938 1202 1911 1225 1735 1225 1605 1202 1602 1202 1598 1202 1594 1202 1566 1225 936 1225 916 1284"/>
+                        </Shape>
+                        <String CONTENT="From memory let us sing! This song let us use! — You, boys, dance!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l5" HPOS="1762" VPOS="1374" WIDTH="1688" HEIGHT="145" BASELINE="1766 1464 1844 1468 1911 1468 3450 1457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1844 1437 1844 1417 1766 1413 1766 1464 1762 1484 1841 1476 1844 1468 1844 1443 1910 1442 1911 1468 1911 1500 2416 1519 2420 1519 2424 1519 2428 1519 2428 1515 2452 1496 2918 1515 2922 1515 2926 1515 2929 1515 2929 1511 2933 1511 2949 1492 3008 1511 3012 1511 3016 1511 3447 1488 3450 1457 3439 1378 3051 1394 2988 1374 2984 1374 2980 1374 2976 1374 2926 1398 2847 1378 2843 1378 2839 1378 2835 1378 2832 1378 2796 1398 2381 1382 2377 1382 2220 1402 1946 1382 1942 1382 1938 1382 1935 1382 1907 1398 1909 1436 1844 1437"/>
+                        </Shape>
+                        <String CONTENT="Neˊus˙qätti, mɪnɪgreˊp, iˊya-ñaˊia!¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l6" HPOS="2060" VPOS="1500" WIDTH="815" HEIGHT="105" BASELINE="2064 1562 2397 1558 2463 1562 2875 1554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2395 1547 2389 1511 2060 1511 2064 1562 2064 1582 2322 1605 2326 1605 2330 1605 2397 1578 2397 1558 2396 1553 2462 1548 2463 1562 2463 1582 2659 1601 2663 1601 2667 1601 2671 1601 2702 1582 2785 1605 2788 1605 2792 1605 2875 1586 2875 1554 2863 1500 2459 1511 2461 1542 2395 1547"/>
+                        </Shape>
+                        <String CONTENT="Women, let us sing!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l7" HPOS="916" VPOS="1578" WIDTH="3518" HEIGHT="129" BASELINE="916 1672 4434 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4418 1598 4359 1578 4355 1578 4351 1578 4347 1578 4344 1578 4308 1598 3866 1578 3862 1578 3764 1598 3736 1578 3732 1578 3729 1578 3725 1578 3591 1598 3439 1578 3435 1578 3243 1598 3184 1578 3180 1578 3176 1578 3172 1578 3121 1598 3067 1578 3063 1578 3059 1578 3055 1578 3004 1601 2667 1601 2585 1582 2581 1582 2577 1582 2573 1582 2514 1601 2260 1582 2256 1582 2252 1582 2173 1601 2052 1582 2048 1582 2044 1582 1989 1601 1848 1582 1844 1582 1688 1605 1488 1605 1457 1582 1453 1582 1449 1582 1445 1582 1441 1582 1359 1601 1214 1582 1210 1582 920 1598 916 1672 916 1707 4430 1707 4434 1664 4430 1613 4418 1598"/>
+                        </Shape>
+                        <String CONTENT="Em-čiˊmg̣utä mɪnɪg̣reˊmmɪk. G̣rep woˊtqan mɪnyaˊaaᵋn. — Ñiˊnqäi-tuˊri qiluleˊtɪtɪk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l8" HPOS="944" VPOS="1699" WIDTH="3431" HEIGHT="118" BASELINE="947 1762 1527 1770 1582 1770 2029 1770 2193 1770 2416 1770 2522 1770 2730 1766 2800 1766 4375 1766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2029 1742 2029 1719 1582 1719 1582 1750 1526 1752 1523 1719 947 1711 947 1762 944 1793 971 1813 975 1813 979 1813 983 1813 1523 1793 1527 1770 1526 1758 1582 1756 1582 1770 1582 1789 1907 1813 1911 1813 2029 1789 2029 1770 2029 1748 2193 1748 2193 1770 2193 1789 2326 1817 2330 1817 2334 1817 2416 1789 2416 1770 2416 1747 2520 1746 2522 1770 2522 1782 2647 1805 2651 1805 2655 1805 2730 1778 2730 1766 2727 1749 2800 1751 2800 1766 2800 1782 2867 1809 2871 1809 2875 1809 2879 1809 2957 1789 2980 1809 2984 1809 2988 1809 2992 1809 2996 1809 3059 1789 3180 1809 3184 1809 3188 1809 3192 1809 3192 1805 3215 1786 3458 1786 3482 1805 3482 1809 3486 1809 3490 1809 3494 1813 3662 1813 3662 1809 3666 1809 3670 1809 3670 1805 3693 1786 3764 1809 3768 1809 3772 1813 3889 1813 3889 1809 3893 1809 3897 1809 3897 1805 3920 1786 3991 1786 4014 1805 4014 1809 4018 1809 4022 1809 4026 1809 4375 1789 4375 1766 4375 1719 2800 1719 2800 1745 2726 1743 2722 1719 2561 1699 2557 1699 2553 1699 2518 1715 2520 1740 2416 1741 2416 1719 2193 1719 2193 1742 2029 1742"/>
+                        </Shape>
+                        <String CONTENT="Only from mind let us sing. Song this let us use. — Boys, you be moving."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l9" HPOS="2577" VPOS="1829" WIDTH="1625" HEIGHT="90" BASELINE="2577 1883 4202 1883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2577 1883 2577 1919 4202 1919 4202 1883 4202 1829 2577 1829 2577 1883"/>
+                        </Shape>
+                        <String CONTENT="From Qoˊtirg̣ɪn, at Indian Point, May, 1901."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l10" HPOS="2624" VPOS="1981" WIDTH="78" HEIGHT="118" BASELINE="2632 2064 2702 2060" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2632 2064 2632 2095 2698 2099 2702 2060 2691 1981 2624 1981 2632 2064"/>
+                        </Shape>
+                        <String CONTENT="6.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l11" HPOS="1880" VPOS="2154" WIDTH="1531" HEIGHT="94" BASELINE="1880 2220 3411 2220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1880 2220 1880 2248 3411 2248 3411 2220 3411 2154 1880 2154 1880 2220"/>
+                        </Shape>
+                        <String CONTENT="Let me use the tune of Uñiˊsak!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l12" HPOS="1876" VPOS="2275" WIDTH="1480" HEIGHT="94" BASELINE="1880 2346 3356 2334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1880 2346 1880 2369 3352 2357 3356 2334 3349 2275 1876 2275 1880 2346"/>
+                        </Shape>
+                        <String CONTENT="From mere envy let me use it!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l13" HPOS="1668" VPOS="2451" WIDTH="1998" HEIGHT="102" BASELINE="1672 2518 3666 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1672 2518 1668 2545 3658 2553 3666 2526 3662 2463 1672 2451 1672 2518"/>
+                        </Shape>
+                        <String CONTENT="Uñiˊilin mɪnyaˊaaᵋn, em-venneˊtä mɪnyaˊaaᵋn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l14" HPOS="1711" VPOS="2565" WIDTH="1912" HEIGHT="82" BASELINE="1711 2620 3623 2620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1711 2620 1711 2647 3623 2647 3623 2620 3623 2573 1711 2565 1711 2620"/>
+                        </Shape>
+                        <String CONTENT="That of let me use it, from mere envy let me use it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l15" HPOS="1719" VPOS="2635" WIDTH="251" HEIGHT="94" BASELINE="1719 2694 1970 2694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1719 2694 1719 2729 1970 2729 1970 2694 1970 2635 1719 2635 1719 2694"/>
+                        </Shape>
+                        <String CONTENT="Uñiˊsak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l16" HPOS="2820" VPOS="2714" WIDTH="1618" HEIGHT="117" BASELINE="2824 2796 4438 2788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4426 2784 4402 2729 3627 2714 3623 2714 3619 2714 3615 2714 3615 2718 3611 2718 3599 2733 2839 2718 2835 2718 2832 2718 2828 2718 2828 2722 2824 2722 2820 2722 2824 2796 2824 2831 4434 2823 4438 2788 4430 2733 4426 2729 4426 2784"/>
+                        </Shape>
+                        <String CONTENT="From Qoˊtirg̣ɪn, at Indian Point, May, 1901."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l17" HPOS="2850" VPOS="2917" WIDTH="72" HEIGHT="106" BASELINE="2850 3015 2922 3015">
+                        <Shape>
+                            <Polygon POINTS="2850 2917 2922 2917 2922 3023 2850 3023 2850 2917"/>
+                        </Shape>
+                        <String CONTENT="7."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l18" HPOS="1888" VPOS="3035" WIDTH="1598" HEIGHT="125" BASELINE="1891 3133 3486 3121" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1891 3133 1891 3160 3482 3149 3486 3121 3482 3058 3450 3035 3447 3035 3443 3035 3439 3035 3435 3035 3431 3035 3431 3039 3407 3058 3325 3035 3321 3035 3317 3035 3313 3035 3251 3062 3012 3062 2961 3035 2957 3035 2953 3035 2949 3035 2902 3058 2828 3039 2824 3039 2820 3039 2816 3039 2812 3039 2812 3043 2792 3062 2730 3039 2726 3039 2722 3039 2608 3062 1888 3055 1891 3133"/>
+                        </Shape>
+                        <String CONTENT="Whence comes this little traveller?"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l19" HPOS="1884" VPOS="3164" WIDTH="1927" HEIGHT="133" BASELINE="1884 3250 3811 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3803 3231 3783 3180 3732 3164 3729 3164 3725 3164 3721 3164 3638 3188 3227 3164 3223 3164 3219 3164 3215 3164 3184 3188 3055 3164 3051 3164 3047 3164 2957 3188 2906 3164 2902 3164 2898 3164 2894 3164 2890 3164 2859 3188 2804 3164 2800 3164 2796 3164 2792 3164 2738 3192 2479 3192 2420 3164 2416 3164 2412 3164 2408 3164 2361 3188 2307 3164 2303 3164 2299 3164 2295 3164 2291 3164 2291 3168 2267 3192 2166 3192 2123 3164 2119 3164 2115 3164 2111 3164 2107 3164 2025 3188 1931 3164 1927 3164 1923 3164 1919 3164 1915 3164 1884 3184 1884 3250 1884 3274 2025 3297 2029 3297 2032 3297 2083 3278 3447 3278 3466 3293 3466 3297 3470 3297 3474 3297 3478 3297 3811 3274 3811 3250 3811 3188 3803 3188 3803 3231"/>
+                        </Shape>
+                        <String CONTENT="Ah, but it is one of the Maritime people."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l20" HPOS="1880" VPOS="3282" WIDTH="1398" HEIGHT="117" BASELINE="1884 3372 3278 3364" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1884 3372 1884 3399 3274 3399 3278 3364 3266 3286 3168 3305 3035 3282 3031 3282 3027 3282 3023 3282 2988 3309 2659 3309 2604 3282 2600 3282 2597 3282 2593 3282 2589 3282 2557 3309 2499 3286 2495 3286 2491 3286 2487 3286 2483 3286 2483 3290 2463 3309 2256 3309 2130 3286 2126 3286 2123 3286 2036 3309 2013 3290 2013 3286 2009 3286 2005 3286 1903 3286 1899 3286 1895 3286 1891 3286 1891 3290 1888 3290 1880 3297 1884 3372"/>
+                        </Shape>
+                        <String CONTENT="Oh, dear me! the poor thing!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l21" HPOS="1884" VPOS="3407" WIDTH="1621" HEIGHT="129" BASELINE="1888 3481 3505 3489" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1888 3481 1884 3517 1903 3532 1907 3532 1911 3532 1915 3536 2060 3536 2060 3532 2064 3532 2068 3532 2068 3528 2087 3513 2287 3532 2291 3532 2295 3532 2358 3513 2714 3536 2718 3536 2722 3536 2765 3517 2941 3517 2961 3532 2961 3536 2965 3536 2969 3536 2973 3536 3176 3517 3443 3536 3447 3536 3450 3536 3501 3513 3505 3489 3501 3407 1888 3407 1888 3481"/>
+                        </Shape>
+                        <String CONTENT="The little traveller, the poor thing!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l22" HPOS="2040" VPOS="3595" WIDTH="1203" HEIGHT="137" BASELINE="2044 3685 3243 3677" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2044 3685 2044 3713 2636 3732 2640 3732 2644 3732 2647 3732 2647 3728 2671 3709 2828 3728 2832 3728 3239 3705 3243 3677 3235 3615 2980 3595 2976 3595 2973 3595 2969 3595 2949 3615 2898 3595 2894 3595 2890 3595 2612 3619 2581 3599 2577 3599 2573 3599 2569 3599 2565 3599 2561 3599 2561 3603 2542 3619 2491 3599 2487 3599 2483 3599 2479 3599 2416 3619 2291 3599 2287 3599 2134 3619 2087 3599 2083 3599 2079 3599 2076 3599 2072 3599 2040 3615 2044 3685"/>
+                        </Shape>
+                        <String CONTENT="A mênkoˊkên mag̣laˊlɪqai?"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l23" HPOS="2040" VPOS="3724" WIDTH="1191" HEIGHT="86" BASELINE="2044 3783 3231 3775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2044 3783 2044 3810 3227 3803 3231 3775 3219 3724 2040 3728 2044 3783"/>
+                        </Shape>
+                        <String CONTENT="Ah, from where being traveller little?"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l24" HPOS="2044" VPOS="3807" WIDTH="1183" HEIGHT="117" BASELINE="2044 3889 3227 3889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2044 3889 2044 3920 3223 3924 3227 3889 3227 3826 3188 3807 3184 3807 3180 3807 2597 3826 2502 3807 2499 3807 2495 3807 2416 3826 2342 3807 2338 3807 2334 3807 2330 3807 2264 3826 2197 3807 2193 3807 2189 3807 2044 3826 2044 3889"/>
+                        </Shape>
+                        <String CONTENT="ɪnaˊnqên ŭm, ramaˊg̣läqai,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l25" HPOS="2095" VPOS="3928" WIDTH="1163" HEIGHT="102" BASELINE="2095 3983 2440 3983 2640 3987 3258 3979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2640 4014 3255 4018 3258 3979 3247 3928 2636 3932 2639 3969 2440 3980 2440 3936 2095 3936 2095 3983 2095 4002 2193 4030 2197 4030 2201 4030 2440 4002 2440 3986 2639 3975 2640 3987 2640 4014"/>
+                        </Shape>
+                        <String CONTENT="Oh, my! Maritime man little,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l26" HPOS="2036" VPOS="4006" WIDTH="1187" HEIGHT="137" BASELINE="2040 4085 3223 4092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2040 4085 2036 4124 2052 4136 2056 4136 2060 4136 2275 4139 2279 4139 2428 4120 2600 4139 2604 4139 2608 4139 2647 4124 2663 4139 2663 4143 2667 4143 2671 4143 2675 4143 3219 4124 3223 4092 3219 4034 2781 4010 2777 4010 2636 4030 2510 4006 2506 4006 2502 4006 2455 4026 2354 4006 2350 4006 2346 4006 2307 4026 2213 4006 2209 4006 2040 4022 2040 4085"/>
+                        </Shape>
+                        <String CONTENT="ɪnaˊnqên ŭm, yaivaˊčɪrg̣ɪn,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l27" HPOS="2095" VPOS="4132" WIDTH="1101" HEIGHT="101" BASELINE="2095 4190 2424 4190 2694 4186 3196 4190" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2424 4161 2424 4139 2095 4139 2095 4190 2095 4210 2197 4233 2201 4233 2424 4210 2424 4190 2424 4167 2694 4165 2694 4186 2691 4210 2785 4233 2788 4233 3192 4214 3196 4190 3192 4136 2694 4132 2694 4159 2424 4161"/>
+                        </Shape>
+                        <String CONTENT="Oh, my! object of pity,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l28" HPOS="2044" VPOS="4222" WIDTH="1117" HEIGHT="129" BASELINE="2048 4296 3161 4288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2048 4296 2048 4324 2193 4351 2197 4351 2338 4331 2471 4351 2475 4351 2479 4351 2561 4327 2589 4351 2593 4351 2597 4351 2600 4351 2828 4324 3008 4347 3012 4347 3161 4316 3161 4288 3149 4222 2044 4226 2048 4296"/>
+                        </Shape>
+                        <String CONTENT="Mag̣laˊlɪqai yaivaˊčɪrg̣ɪn.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l29" HPOS="2060" VPOS="4339" WIDTH="1046" HEIGHT="98" BASELINE="2064 4394 3106 4386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2064 4394 2064 4418 3059 4437 3063 4437 3067 4437 3106 4414 3106 4386 3094 4339 2060 4343 2064 4394"/>
+                        </Shape>
+                        <String CONTENT="Traveller little object of pity."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l30" HPOS="2816" VPOS="4429" WIDTH="1625" HEIGHT="114" BASELINE="2820 4512 4441 4504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2820 4512 2820 4543 4438 4535 4441 4504 4434 4449 3627 4429 3623 4429 3619 4429 3615 4429 3615 4433 3595 4449 2839 4433 2835 4433 2832 4433 2828 4433 2828 4437 2816 4445 2820 4512"/>
+                        </Shape>
+                        <String CONTENT="From Qoˊtirg̣ɪn, at Indian Point, May, 1901."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l31" HPOS="2644" VPOS="4598" WIDTH="66" HEIGHT="109" BASELINE="2644 4672 2710 4672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2644 4672 2644 4703 2706 4707 2710 4672 2710 4602 2644 4598 2644 4672"/>
+                        </Shape>
+                        <String CONTENT="8."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l32" HPOS="916" VPOS="4727" WIDTH="3525" HEIGHT="133" BASELINE="920 4821 4441 4813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4426 4743 4379 4727 4375 4727 4234 4727 4230 4727 4226 4727 4222 4727 4187 4754 3877 4754 3811 4727 3807 4727 3803 4727 3799 4727 3736 4754 3505 4754 3466 4727 3462 4727 3458 4727 3305 4727 3302 4727 3298 4727 3255 4750 3215 4727 3211 4727 3208 4727 3059 4727 3055 4727 3051 4727 3047 4727 3016 4750 2847 4727 2843 4727 2839 4727 2769 4750 2683 4727 2679 4727 2675 4727 2671 4727 2616 4758 2181 4758 2138 4731 2134 4731 2130 4731 1989 4731 1985 4731 1982 4731 1978 4731 1946 4754 1790 4731 1786 4731 1782 4731 1703 4754 1590 4731 1586 4731 1582 4731 1504 4754 1296 4731 1292 4731 1128 4750 1061 4731 1057 4731 1053 4731 1049 4731 1045 4731 1010 4754 916 4739 920 4821 920 4844 4406 4860 4410 4860 4414 4860 4418 4860 4441 4841 4441 4813 4438 4782 4426 4743"/>
+                        </Shape>
+                        <String CONTENT="I feel lazy, the dear little woman, the dear little bad one, the pretty little"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l33" HPOS="1132" VPOS="4856" WIDTH="1578" HEIGHT="110" BASELINE="1132 4935 2710 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1132 4935 1132 4962 2706 4966 2710 4935 2706 4860 2597 4880 2232 4856 2228 4856 2224 4856 2220 4856 2185 4884 1935 4884 1821 4856 1817 4856 1813 4856 1758 4880 1723 4856 1719 4856 1715 4856 1558 4856 1555 4856 1551 4856 1468 4880 1410 4856 1406 4856 1402 4856 1398 4856 1394 4856 1363 4884 1132 4884 1132 4935"/>
+                        </Shape>
+                        <String CONTENT="one, the little fat one, the scamp!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l34" HPOS="924" VPOS="5029" WIDTH="3514" HEIGHT="141" BASELINE="928 5119 4438 5126" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="928 5119 924 5146 1112 5170 1116 5170 4434 5166 4438 5126 4438 5052 4402 5032 4398 5032 4394 5032 4391 5032 4285 5052 4222 5032 4218 5032 4214 5032 4042 5052 3948 5032 3944 5032 3834 5052 3721 5032 3717 5032 3529 5052 2781 5032 2777 5032 2773 5032 2722 5052 2687 5029 2683 5029 2679 5029 2675 5029 2671 5029 2667 5029 2636 5048 2577 5029 2573 5029 2569 5029 2565 5029 2526 5048 2436 5029 2432 5029 2428 5029 2389 5048 2228 5029 2224 5029 2009 5048 928 5040 928 5119"/>
+                        </Shape>
+                        <String CONTENT="Tɪteqärrɪñɪrkoˊn! ñaus˙qaloᵋˊčhäqai tɪlv-ᵋatkêñloᵋˊchäqai, nɪteˊñqineqäi, eˊčeläqäi,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l35" HPOS="1096" VPOS="5166" WIDTH="3267" HEIGHT="105" BASELINE="1096 5220 1531 5220 1797 5220 2405 5220 2589 5220 3349 5220 3447 5220 3983 5220 3991 5220 4363 5217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2589 5198 2589 5220 2589 5248 3349 5248 3349 5220 3349 5217 3447 5222 3447 5244 3494 5267 3497 5267 3501 5271 3670 5271 3670 5267 3674 5267 3678 5267 3678 5264 3701 5244 3873 5267 3877 5267 3881 5267 3885 5267 3885 5264 3909 5244 3983 5244 3983 5220 3983 5211 3990 5211 3991 5220 3991 5240 4355 5264 4363 5217 4351 5166 3987 5166 3990 5205 3983 5205 3983 5170 3447 5170 3447 5216 3349 5211 3349 5170 2589 5170 2589 5192 2405 5192 2405 5170 1797 5170 1797 5192 1531 5192 1531 5170 1096 5170 1096 5220 1096 5244 1531 5244 1531 5220 1531 5198 1797 5198 1797 5220 1797 5252 2405 5252 2405 5220 2405 5198 2589 5198"/>
+                        </Shape>
+                        <String CONTENT="I feel lazy! woman dear little quite bad dear little, pretty little, fat little,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l36" HPOS="1132" VPOS="5264" WIDTH="524" HEIGHT="97" BASELINE="1132 5326 1656 5326" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1132 5326 1132 5361 1656 5361 1656 5326 1656 5264 1132 5264 1132 5326"/>
+                        </Shape>
+                        <String CONTENT="tineˊnenqä!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l37" HPOS="1226" VPOS="5365" WIDTH="266" HEIGHT="106" BASELINE="1229 5416 1492 5424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 5416 1226 5440 1386 5471 1390 5471 1488 5448 1492 5424 1488 5373 1229 5365 1229 5416"/>
+                        </Shape>
+                        <String CONTENT="scamp!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l38" HPOS="2597" VPOS="5448" WIDTH="1602" HEIGHT="105" BASELINE="2600 5506 4199 5518" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2600 5506 2597 5538 2616 5553 2620 5553 2624 5553 2628 5553 4195 5542 4199 5518 4199 5459 2600 5448 2600 5506"/>
+                        </Shape>
+                        <String CONTENT="From Qoˊtirg̣ɪn at Indian Point, May, 1901."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l39" HPOS="1135" VPOS="5608" WIDTH="1747" HEIGHT="86" BASELINE="1135 5659 2882 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5659 1135 5694 2882 5694 2882 5659 2882 5608 1135 5608 1135 5659"/>
+                        </Shape>
+                        <String CONTENT="¹ Iˊya-ñaˊia is an Eskimo refrain, without any meaning."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l40" HPOS="1139" VPOS="5690" WIDTH="3302" HEIGHT="94" BASELINE="1139 5745 4441 5745" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 5745 1139 5784 4441 5784 4441 5745 4441 5694 1139 5690 1139 5745"/>
+                        </Shape>
+                        <String CONTENT="² The tune of this song is Eskimo, from the village of Uñiˊsak. It was used by the singer of Uweˊlen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l41" HPOS="916" VPOS="5773" WIDTH="1395" HEIGHT="90" BASELINE="920 5824 2311 5835" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="920 5808 920 5824 916 5851 2303 5863 2311 5835 2307 5784 936 5773 920 5808"/>
+                        </Shape>
+                        <String CONTENT="“from mere envy,” as is stated in the song."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l42" HPOS="1132" VPOS="5855" WIDTH="1002" HEIGHT="94" BASELINE="1135 5906 2134 5914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5906 1132 5941 2126 5949 2134 5914 2130 5863 1135 5855 1135 5906"/>
+                        </Shape>
+                        <String CONTENT="³ This song is also rhythmical."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

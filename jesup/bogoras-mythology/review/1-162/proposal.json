@@ -1,0 +1,160 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "160"
+    },
+    "1": {
+      "text": "BOGORAS, CHUKCHEE TALES."
+    },
+    "2": {
+      "text": "2. The Reˊkkᴇñ.",
+      "native": "Reˊkkᴇñ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ñ = n+U+0303"
+    },
+    "3": {
+      "text": "There lived once a people that were Reˊkkᴇñ.¹ They were rich in rein-",
+      "native": "Reˊkkᴇñ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ñ = n+U+0303",
+      "meaning": {
+        "Reˊkkᴇñ": "Evil spirits"
+      }
+    },
+    "4": {
+      "text": "deer and had a large herd. One of them wanted to visit men. He said to"
+    },
+    "5": {
+      "text": "his wife, “Let us go toward men!” The weather was cold. The wife answered,"
+    },
+    "6": {
+      "text": "“It is too cold (to travel).” He said, “That is nothing. Let us go, if we"
+    },
+    "7": {
+      "text": "are really hunters! Of course, we shall leave the herd and the herdsmen here,"
+    },
+    "8": {
+      "text": "also the heavy tent. We shall go alone with a light tent to visit them.”"
+    },
+    "9": {
+      "text": "Then they went. The Upper Being² saw their moving train of sledges, which"
+    },
+    "10": {
+      "text": "was very long. He said, “Oh, how wonderful! They are again at it! They"
+    },
+    "11": {
+      "text": "are exterminating mankind. The people are all the time asking me for help,"
+    },
+    "12": {
+      "text": "but still they are being exterminated. I am sorry for it. Therefore I want to"
+    },
+    "13": {
+      "text": "give a lesson, at least to this one; and so I want to make his mind broader"
+    },
+    "14": {
+      "text": "than it is at present.” He took his staff and went away. The Reˊkkᴇñ and",
+      "native": "Reˊkkᴇñ",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ñ = n+U+0303"
+    },
+    "15": {
+      "text": "his wife were sleeping while on the way. He came to a covered sledge and"
+    },
+    "16": {
+      "text": "lifted the cover. A little infant was sleeping there, one year old, in a little"
+    },
+    "17": {
+      "text": "cap. On the top of the cap was fastened a tassel made of human fingers. He"
+    },
+    "18": {
+      "text": "touched the tassel with his staff. The fingers stuck to the staff. He drew"
+    },
+    "19": {
+      "text": "the child out of the covered sledge, and took it away from there. He took"
+    },
+    "20": {
+      "text": "it to his wife. “There, I have brought it.” — “All right!” — “But what is to"
+    },
+    "21": {
+      "text": "be done with it?” — “I do not know. I never had any children.” — “I had"
+    },
+    "22": {
+      "text": "better go to Killer-Whale.³ Perhaps he knows.” Killer-Whale and his wife"
+    },
+    "23": {
+      "text": "live in a big stone house. They too are childless. The Upper Being came,"
+    },
+    "24": {
+      "text": "put the child near the entrance, and then went away. After a while the"
+    },
+    "25": {
+      "text": "husband said to the wife, “I want to make water. I will go out.” He went"
+    },
+    "26": {
+      "text": "out, and saw the infant. It was still sleeping. He was very glad. He called"
+    },
+    "27": {
+      "text": "to his wife, “I have found an assistant! We have an assistant! Now we"
+    },
+    "28": {
+      "text": "shall not be lonesome in our old age. Let us try and raise this child.” —"
+    },
+    "29": {
+      "text": "“All right!”"
+    },
+    "30": {
+      "text": "The keˊlet are going back. They found people, killed many of them,",
+      "native": "keˊlet",
+      "resolved": "ˊ = U+02CA"
+    },
+    "31": {
+      "text": "and are carrying the game home. They arrived home. The tent was put"
+    },
+    "32": {
+      "text": "up, and the woman started to put up the sleeping-room. The husband said,"
+    },
+    "33": {
+      "text": "“I will look at the infant.” He opened the covered sledge. Only then did"
+    },
+    "34": {
+      "text": "they discover that it was not there. The husband said, “Halloo!” — “Halloo!”",
+      "note": "stray comma-like speck between “there.” and “The”",
+      "class": "artifact"
+    },
+    "35": {
+      "text": "— “Where is the child? Have you carried it into the tent.” — “No, it is",
+      "note": "stray tick-like speck between “the” and “child”",
+      "class": "artifact"
+    },
+    "36": {
+      "text": "in the sledge.” — “I say it is not here!” — “Where is it, then? Perhaps"
+    },
+    "37": {
+      "text": "the neighbors have taken it. But why should they take the infant child of"
+    },
+    "38": {
+      "text": "other people? No, somebody else has played this trick upon us while we were"
+    },
+    "39": {
+      "text": "sleeping. What for! Oh, oh!”"
+    },
+    "40": {
+      "text": "The woman sought the shaman. He was a Raven. The Raven asked,"
+    },
+    "41": {
+      "text": "¹ Evil spirits (cf. Vol. VII of this series, p. 296)."
+    },
+    "42": {
+      "text": "² Ibid.,, p. 314.",
+      "misprint": {
+        "Ibid.,,": "Ibid.,"
+      },
+      "note": "stray speck before “314”",
+      "class": "artifact"
+    },
+    "43": {
+      "text": "³ Ibid., p. 323."
+    }
+  }
+}

@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "4@78", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[4, 2701, 1476, 3311, 1637]], "reason": "is the fourth h closed at the foot as a b"}
 {"action": "pairs", "images": 1, "boxes": [["1-143", 4, 2575, 1476, 3258, 1637, 2]], "labels": ["4"]}
 {"action": "pairs", "images": 1, "boxes": [["1-143", 4, 2575, 1476, 3258, 1637, 2]], "labels": ["4"]}
+{"action": "blind", "images": 1, "boxes": [["1-143", 26, 906, 4495, 1469, 4665, 2], ["1-143", 29, 2488, 4911, 2968, 5072, 2]], "labels": ["26@13", "29@66"]}
