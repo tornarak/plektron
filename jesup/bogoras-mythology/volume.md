@@ -95,12 +95,12 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 - **A raised `3` for `ᵋ`** is a wrong sort, 1-075 line 14 and 1-109 line 22: typed `ᵋ`, with a note of what is printed (the editor, 2027-01-01).
   A `³` there is taken for a note's number.
 - **The capital of `ɵ` is `Ɵ`**, U+019F, as in *The Koryak* (the editor, 2027-01-01): 1-149 line 29, `Ɵttɪraˊn`.
+- The header's publication details are confirmed (the editor, 2027-01-01). "Volume XII, Part I" of the Memoirs is not on the cover; it is from
+  the volume's own title page, bound with *The Eskimo of Siberia* (its scans 1-005, 1-007).
 - **`reading queue --order` lists nothing here**: it knows only books zoned by hand. Read in page order.
 
 ## Waiting on the editor
 
-- **The header's publication details**, `#llm`: each set beside the cover again on 2027-01-01 and right. "Volume XII, Part I" of the Memoirs is
-  not on the cover; it is from the volume's own title page, bound with *The Eskimo of Siberia* (its scans 1-005, 1-007). The editor's yes makes them `#ed`.
 - **1-085 line 45**: the stroke before `Teiuˊäᵋk` is the broken arm of the T, not a stress.
 - **The sixth batch, 1-086 to 1-101**: one dot missed, 1-101 line 67 `g̣eu`, put right before it went in.
 - **Every mark tested against the scan by its shape** (2027-01-01, the 116 pages read, by a program that knows neither the draft nor the
