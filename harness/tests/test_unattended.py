@@ -323,3 +323,33 @@ def test_a_page_the_pdf_does_not_give_is_refused_not_a_traceback(
         pdf.write_bytes(b"cut short")
     assert main(["lines", "import", ref, "--root", str(tmp_path)]) == 1
     assert ref in capsys.readouterr().out
+
+
+def test_a_page_waits_for_room_on_the_card_and_is_not_failed():
+    """Another program's pages filled it, and 238 of ours failed in a row."""
+    import torch
+    asked = []
+
+    def page():
+        asked.append(1)
+        if len(asked) < 3:
+            raise torch.OutOfMemoryError("CUDA out of memory")
+        return "read"
+    assert recognize._when_there_is_room(page, tries=3, wait=0) == "read" and len(asked) == 3
+
+
+def test_a_card_that_stays_full_is_said_and_any_other_error_is_not_waited_on():
+    import torch
+
+    def full():
+        raise torch.OutOfMemoryError("CUDA out of memory")
+
+    def broken():
+        asked.append(1)
+        raise ValueError("no such page")
+    asked: list[int] = []
+    with pytest.raises(torch.OutOfMemoryError):
+        recognize._when_there_is_room(full, tries=2, wait=0)
+    with pytest.raises(ValueError, match="no such page"):
+        recognize._when_there_is_room(broken, tries=2, wait=0)
+    assert len(asked) == 1

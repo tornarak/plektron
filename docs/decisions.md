@@ -2460,8 +2460,8 @@ What went wrong in the setting up, each of it silent:
 model's dated name; none of these was accepted into the text. The blind readers stay on
 another model than the reader, since two of one model share what they cannot see.
 
-The scripts are a prototype, outside git (`scratch/dsh/`); a verb for a batch and one for
-settling the differences wait on a book worth them. *The Eskimo of Siberia* was tried and is
+The scripts were a prototype, outside git; they are `agents batch` and `reading settle` now
+(2027-01-01, below). *The Eskimo of Siberia* was tried and is
 not one (below).
 
 ## It cannot see a letter the recognizer does not know (2026-12-31)
@@ -2543,4 +2543,21 @@ draft 28.
 - **A reader cut short may leave an empty verdict, and an empty verdict is a sound one** to the gate. Its
   work counts only where its session ended by itself.
 
-The scripts are still outside git (`scratch/dsh/`: `batch.py`, `settle.py`, `native.py`, `zones/`).
+## DeepSeek is a sender, and nothing else is new (2027-01-01)
+
+Three books were read by scripts in `scratch/`. They are `agents batch`, `agents spent` and `reading
+settle` now, on what the three taught, and these were chosen on the way:
+
+- **The queue is Claude's own.** A page sent is claimed on it and a page failed is put back, so "what is
+  left" is no list anyone must carry over, and running out of money needs no plan.
+- **A page comes home as it ends**, not with its batch: a crash costs the pages that were out.
+- **How a session ended is asked before what it left.** 214 sessions of *The Koryak* had been cut off and
+  nowhere written down; `data/agent_runs.jsonl` has every one, with what it cost.
+- **An estimate is by the mean, not the middle page.** The dearest tenth of readings cost twice the
+  middle one and more, and failed tries are paid for.
+- **A native word on four lines or more is asked about once**, where the scripts passed it over: a letter
+  misread everywhere would have been agreed on everywhere.
+- **Indents are measured**, on every page (`zones indents`). It flagged two of 250 finished pages of *The
+  Koryak*, both beside pictures, and 67 of 250 of Volume I as the machine left them.
+- **The first batch**: 20 unlike pages of Jesup Volume I. 19 came back, for 20 cents; 18 were looked at, and none
+  was wrong. The table of letters (1-026) ran out of calls, and the limit went from 60 to 100.

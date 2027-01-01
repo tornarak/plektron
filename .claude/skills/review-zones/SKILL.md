@@ -24,12 +24,16 @@ text whose PDF carries a good text layer and whose config has a `text_rule` bloc
 
     uv run harness zones predict --all          bands off the scan
     uv run harness lines predict --all            numbered lines off the scan
+    uv run harness zones heads --all --commit   the running heads, by their words, where the
+                                                book lists them (`running_heads`)
     uv run harness zones queue --all            validates, writes the queue, prints
                                                 THE prompt
     …spawn ceil(n/8) zones-reviewer agents with that prompt, unedited and
-      identical, staggering the first launch about ten seconds…
+      identical, staggering the first launch about ten seconds; or send the queue
+      to DeepSeek (below)…
     uv run harness zones reconcile PP-NNN ...   what came back
     uv run harness zones check --all            the gate, every verdict
+    uv run harness zones indents PP-NNN ...     paragraphs against where their lines start
 
     uv run harness zones accept --all           draws each page a review changed
     …look at every page it names (`review/PP-NNN/reviewed.png`); put a wrong
@@ -62,6 +66,24 @@ listed; a named page refuses the batch. **Every page is reviewed**: a flag is a 
 Chukchee*; another layout may start worse.
 A convention the editor settles goes in `config/zoning.md` (`zones settle` writes it), never in
 the agent.
+
+## Sending the queue to DeepSeek
+
+    uv run harness agents batch zones             what it should cost; sends nothing
+    uv run harness agents batch zones --commit    sends it, and brings each page home
+    uv run harness agents spent                   what it has cost
+
+In place of spawning agents, after `zones queue`. The same contract, guard and gate; one page to a
+reviewer, 48 at once, half a cent to a cent a page. Run it in the background. Everything after it is
+as above: **look at every page a review changed**, and `--by model:deepseek-v4p1-flash-1214`.
+
+- **On a new book, twenty unlike pages first**, and look at all of them, the unchanged ones too.
+- **What it says it saw is no evidence.** It "confirmed in zoom" indents that are not there. `zones indents`
+  tests every page by the lines' boxes: run it before `zones accept`, and look at what it lists.
+- **A page left over is on the queue still**: send Claude reviewers for those, with the prompt `zones queue`
+  printed. So too when the account or the book's limit runs out (`config/deepseek.json`): do not wait.
+- A dense page, a table of letters or a long list, can reach the limit of calls twice. Give it to Claude.
+- Two books may be out at once, each in its own copy; one book sends one batch of a pass at a time.
 
 ## After the batch
 

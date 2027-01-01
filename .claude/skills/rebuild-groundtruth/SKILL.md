@@ -42,6 +42,18 @@ every change to the prompt or the guard is an experiment whose control arm was
 the batch before it. `dispatch.md`'s "Profile the batch" section names the five
 rows worth reading and what a rise in each one means.
 
+**A queue may go to DeepSeek instead**, where the recognizer writes the book's letters: `agents batch
+reading` says what it should cost, and with `--commit` sends it. Then, before `reading accept`:
+
+    uv run harness reading settle PP-NNN ... --commit          marks what to ask, prints the prompts
+    …send each prompt to one blind-reader, unedited…
+    uv run harness reading settle PP-NNN ... --take --commit   lays in what two of three saw
+
+and look on the scan at every place it lists as `left`. It asks where the reading and the draft differ,
+and every native word, since the reader starts from the draft and keeps its mistakes. **It does not see a
+letter the recognizer lacks** (`docs/decisions.md`): on a new book read twenty unlike pages both ways
+first. What is not read stays on the queue for Claude's readers.
+
 **The prompt names no page.** Each reader runs `reading claim`, which takes the next ref
 off the queue atomically and prints that page's survey. Identity of the first turn
 is what caches, so a ref written into a prompt costs every sibling the whole shared

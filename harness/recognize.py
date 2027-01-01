@@ -611,11 +611,34 @@ def _worker_init(root: Path, seg_model, rec_model, device: str,
                    seg_model=seg_model, rec_model=rec_model)
 
 
+#: How often a page is tried again where the card was full, and the seconds between.
+FULL = (20, 15)
+
+
+def _when_there_is_room(page, tries: int = FULL[0], wait: float = FULL[1]):
+    """`page()`, tried again where the graphics card was full. That is no fault of the page's:
+    another program has the card, and a run that went on failed 238 pages in a row in the time
+    it takes to read two (2027-01-01). What torch keeps for itself goes back after every page,
+    or the one who waits is waiting for us."""
+    import time
+
+    import torch
+    for left in range(tries, -1, -1):
+        try:
+            return page()
+        except torch.OutOfMemoryError:
+            if not left:
+                raise
+        finally:
+            torch.cuda.empty_cache()                    # nothing, where there is no card
+        time.sleep(wait)
+
+
 def _worker_predict(ref: str) -> dict:
     w = _WORKER
-    return predict(ref, w["root"], w["seg_net"], w["seg_sha"],
-                   w["rec_net"], w["rec_sha"], w["seg_model"], w["rec_model"],
-                   w["dev"])
+    return _when_there_is_room(lambda: predict(
+        ref, w["root"], w["seg_net"], w["seg_sha"], w["rec_net"], w["rec_sha"],
+        w["seg_model"], w["rec_model"], w["dev"]))
 
 
 def _predict_pool(todo, n, root, seg_model, rec_model, device,

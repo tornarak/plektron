@@ -209,6 +209,12 @@ regions carry semantic value**, which is the difference from the old pipeline: a
 small set of declared types, a vertical partition of a measured column. The LADaS regions
 they replaced had none and existed only to impose a reading order.
 
+**Either pass of agents may be DeepSeek's** (`agents batch zones`, `agents batch reading`), which takes the
+same queue under the same contract and guard for cents a page, and leaves what it did not finish for
+Claude's. What it reads is checked by something that did not read it: zones by where the lines stand
+(`zones indents`) and a look at each page changed, readings by a third reader of each place they part
+from the draft (`reading settle`). How: `/review-zones` and `/rebuild-groundtruth`.
+
 ### 6. Reading
 
 **By hand** `reading edit PP-NNN`, every line beside its cut of the scan, from the recognizer's
