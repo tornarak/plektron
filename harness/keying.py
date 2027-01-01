@@ -56,7 +56,8 @@ WORD = re.compile(r"(?:[^\W\d_]|[̀-ͯ])+")
 #: Jesup small capitals, its g̣, its stress mark), so a text whose book prints none of them
 #: deletes the switch. Closed: `_check` refuses a name the code does not know.
 DETECTORS = frozenset({"word_medial_caps", "dot_above_g", "suffix_mark_drop",
-                       "apostrophe_unlicensed", "footnote_paren_opener"})
+                       "apostrophe_unlicensed", "apostrophe_hiatus",
+                       "footnote_paren_opener"})
 
 #: Scripts by ISO 15924 code, as codepoint ranges: Unicode's facts, not a notation's, so
 #: they are code.

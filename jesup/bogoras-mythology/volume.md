@@ -47,7 +47,7 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   - Contents (1-003, 1-004), 68 entries, the same in both, read against the scan, and approved by the editor. One misprint,
     `Incantion`.
   - Letters (1-005, 1-006), 49, the same characters in both, ruled by the editor and in force. They are the key that *The Chukchee*'s
-    `edition/alphabet.json` already held from this volume (`myth`), one for one, so this book has no `config/keying.json`. The full
+    `edition/alphabet.json` already held from this volume (`myth`), one for one. What this book adds is in `config/keying.json`. The full
     pause is `'` (U+0027), as in *The Koryak*.
   - **The pause mark is not used in the texts**, 2027-01-01: every mark between two letters on 1-009 to 1-151 was sorted by its
     shape on the scan, and the 246 in the Chukchee parts that could be a comma were looked at. One is, `Ya’nɵt` (1-101, line 25), before
@@ -86,35 +86,29 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   every page, the thirty it left alone too. Put right by hand: an empty band on 1-029 and 1-057, a title cut in half on 1-149 and
   1-151, and a number or a mark outside its line on 1-007, 1-018, 1-035, 1-041, 1-053. `zones check` and `zones doubts` are clean but
   for one question of the whole book: is *Free Translation.* under a tale's title (1-044) a band of its own? It is zoned as one.
-- **A bowl over `e` or `ᴇ`**: readers key the letter bare and flag the word. Hold such a page back from `reading accept` until the
-  editor rules.
+- **A breve stands on `e`, `ᴇ` and `a` here** (the editor, 2027-01-01; `config/keying.json`), nearly always on the `ᴇ` of `-kᴇ̆l-`. It was put into
+  37 words on 21 pages; the 19 that were held for it went in, and 1-138 waits with its batch. 1-064 line 18 is corrected, `euˊrrekĕlin`.
+- **The pause mark `'` is allowed between two vowels** in this book (the editor, 2027-01-01), and alone as the sign: 1-006. Beside a consonant
+  it is still refused, as a stress keyed wrong. One between two vowels passes the gate unasked, so look for it: 1-006 has the only ones.
+- **The raised `ⁱ` of 1-046 line 39 is the printer's error** (the editor, 2027-01-01): `ⁱeᵋˊnnepita`, kept as printed, a misprint for `ᵉiᵋˊnnepita`.
+  *Jesup Volume I* has the letter in its key (1-026); this book does not.
 - **`reading queue --order` lists nothing here**: it knows only books zoned by hand. Read in page order.
 
 ## Waiting on the editor
 
 - The header's publication details, a model's reading of the cover and the Contents.
-- **A bowl over `e` and over `ᴇ`**: printed clearly in `euˊrrek·lin` (1-064), `Aaˊlomk·lên` (1-101), and with the small capital in
-  `aaˊlomk·lên` (1-085), where the dot here stands for the letter in question. The book's key says very short vowels take
-  the breve. The notation licenses it on `i` and `u` alone, and *The Chukchee*'s one `e` with a bowl was ruled a misprint. Proposed: license
-  both for this book. **No page that has one can go into the text until then.**
-- **A raised i, `ⁱ`**, 1-046 line 39, `ⁱeᵋˊnnepita`: plain at any size, and not in the key, which has `ᵉi`. The printer's slip, or a letter?
-- **The pause mark on 1-006**: the editor ruled `'`, and the gate of every book refuses one inside a native word. Two places, both there.
-- **Read, and held from the text**: 1-006, 1-046, and every page whose reading flags a bowl over `ᴇ` (`grep -l "bowl over the ᴇ" review/*/proposal.json`).
-- **1-064 is in the text with a bowl over `e` keyed bare**, line 18, `euˊrrekelin`: it was to be held, and the filter missed it. Its
-  doubt is open; correct it when the breve is ruled.
+- **1-075 line 14**, `nɪreᵋˊuqin`, prints what looks like a raised `3` for `ᵋ`, as 1-109 line 22 does. Keyed `ᵋ` with a doubt, since the check
+  takes a `³` for a note's number; 1-109 has the `³`. They should be made alike.
+- **The capital of `ɵ`**, 1-149 line 29, `Ɵttɪraˊn`: the key has only the small letter. Keyed U+019F, as the editor ruled for *The Koryak*.
 - **1-063 line 14**: the text has `Plägiˊ!`, and the scan has a dot under the g, `Pläg̣iˊ!`. The blind reader found it and the coordinator
   sees it too. The editor's to confirm.
-- **Where the breve over `ᴇ` stands**: nearly always in `-kᴇ̆l-`, mostly in words glossed "not …": 1-022, 1-028, 1-030, 1-047, 1-049, 1-056 (eight times), 1-058, 1-059.
 - **The dot under g, counted** (2027-01-01, 84 pages read): of about 2,100 native `g`s, every one typed bare was looked at on the scan
   (50), and every one the line draft disputes (172). Five dots were missed: 1-080 and 1-083, put right before they went in; **1-045
   lines 19 and 22, `Egeiˊ` for `Eg̣eiˊ`, and 1-063 line 14, in the text, for the editor to confirm**. No dot was typed that the scan lacks.
   The coordinator's comparison pictures cut this dot off the typed line, so the earlier spot checks never covered it. Look at the bare
   `g`s of each batch before accepting it.
 - **1-085 line 45**: the stroke before `Teiuˊäᵋk` is the broken arm of the T, not a stress.
-- **Held for the breve over `ᴇ`, besides those above**: 1-075, 1-083, 1-085.
-- **1-096 line 51 has a breve over `a`**, `Ilukăl-Eñeˊr`, clear on the scan; held with the others. 1-094 held for `kᴇ̆l-`.
-- **The sixth batch, 1-086 to 1-101**: one dot missed, 1-101 line 67 `g̣eu`, put right before it went in. Held for a breve: 1-089, 1-094,
-  1-101 over `e` or `ᴇ`; 1-096 and 1-097 over `a`, both in `Iluˊkăl-Eñeˊr`.
+- **The sixth batch, 1-086 to 1-101**: one dot missed, 1-101 line 67 `g̣eu`, put right before it went in.
 - **Every mark tested against the scan by its shape** (2027-01-01, the 116 pages read, by a program that knows neither the draft nor the
   text). This replaces the count above, whose second witness made the readers' own mistake.
   - Dot under `g`: 21 typed where none is printed, and 4 left out besides the 3 already found. `G̣` and `ʟ̣`: one wrong in 1,103.
@@ -125,6 +119,9 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
     L78 `geˊlhɪlin`, 1-076 L55 `ᴇʟɪˊgä`, 1-081 L25 `Pŭkiˊrgäᵋt`, 1-087 L35 `tɪgtɪˊg̣ɪt`, 1-091 L22 `geˊtčɪg̣ɪt`, 1-092 L25 `mɪˊg-` and L26
     `gɪtokalêˊqai`. A dot is printed: 1-045 L19 and L22 `Eg̣eiˊ`, 1-063 L14 `Pläg̣iˊ`.
   - Put right before they went in: 1-059, 1-094, 1-103, 1-107, 1-114, 1-115, 1-118.
-- **1-109 line 22** prints a raised `3` for `ᵋ`, `res˙qiˊwkwi³`: kept, and marked a misprint. Held for a breve: 1-103 (`ᴇ`), 1-116 (`ᴇ` and `a`).
+- **1-109 line 22** prints a raised `3` for `ᵋ`, `res˙qiˊwkwi³`: kept, and marked a misprint.
 - **The eighth batch, 1-119 to 1-135**, by the same test: three dots under `g` wrong in 467, put right before it went in (1-120, 1-121, 1-135); none under
   `G` or `ʟ`; no other mark wrong. 1-135's note 4 lacks its own mark in print: supplied, and the file says so.
+- **The ninth batch, 1-136 to 1-151 and 1-153**, is read and passes `reading check`, and the same test finds no dot and no other mark wrong.
+  **It is not in the text**: no blind reader has gone over it. The editor stopped new page readers on 2027-01-01, near the usage limit.
+  Next: `reading blind` on those sixteen pages, `reading accept`, then the English pages from 1-154.

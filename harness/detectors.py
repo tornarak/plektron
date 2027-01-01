@@ -89,8 +89,27 @@ def unlicensed_marks(text: str, rules: Rules) -> list[dict]:
     return out
 
 
-def apostrophe_licensing(text: str) -> list[dict]:
+#: The vowels a pause mark stands between, `apostrophe_hiatus`: each by its letter, whatever
+#: mark it carries.
+_HIATUS = frozenset("aeiouᴀᴇɪɵᴏᴜ")
+
+
+def hiatus(text: str, i: int) -> bool:
+    """Does `text[i]` (NFD) stand between two vowels, or alone as the sign itself?"""
+    j = i - 1
+    while j >= 0 and unicodedata.combining(text[j]):
+        j -= 1
+    before, after = text[j:j + 1] if j >= 0 else "", text[i + 1:i + 2]
+    return (before.lower() in _HIATUS and after.lower() in _HIATUS if before.strip() and after.strip()
+            else not before.strip() and not after.strip())
+
+
+def apostrophe_licensing(text: str, rules: Rules | None = None) -> list[dict]:
     """Every U+0027 in `text`, each reported as 'unlicensed' with its context.
+
+    A book whose key gives the mark to a pause between two vowels switches
+    `apostrophe_hiatus` on, and there it is licensed, and nowhere else: before or after a
+    consonant it is a mistyped stress in that book too.
 
     No position inside a Tier-1 span licenses it, the p. 10 key's spirant environment
     (after b/p/d/t/g/k) included: those marks have never been seen in the corpus, and a
@@ -98,7 +117,8 @@ def apostrophe_licensing(text: str) -> list[dict]:
     """
     nfd = unicodedata.normalize("NFD", text)
     return [{"kind": "unlicensed", "context": nfd[max(0, i - 10):i + 10]}
-            for i, ch in enumerate(nfd) if ch == "'"]
+            for i, ch in enumerate(nfd) if ch == "'"
+            and not (rules and rules.on("apostrophe_hiatus") and hiatus(nfd, i))]
 
 
 # No SMART_QUOTES detector: English prose reproduces the print's curly quotes (keying
@@ -614,10 +634,12 @@ def apostrophe_flags(text: str, rules: Rules) -> list[dict]:
         if not jesup:
             out.append({"token": tok, "kind": "prose"})
             continue
+        if not (wrong := apostrophe_licensing(tok, rules)):
+            continue
         if not any(c in rules.inventory for c in tok):
             out.append({"token": tok, "kind": "english"})
             continue
-        for hit in apostrophe_licensing(tok):
+        for hit in wrong:
             out.append({"token": tok, **hit})
     return out
 
@@ -796,7 +818,7 @@ def detect_all(lines: list[str], root: Path = Path("."),
             if rules.on("word_medial_caps") and (rules.medial_caps.search(tok) or (
                     "inventory_glyph" in hits and rules.hyphen_medial_caps.search(tok))):
                 hits.append("word_medial_caps")
-            if (rules.on("apostrophe_unlicensed") and "'" in tok
+            if (rules.on("apostrophe_unlicensed") and apostrophe_licensing(tok, rules)
                     and "inventory_glyph" in hits):
                 hits.append("apostrophe_unlicensed")
             for h in hits:

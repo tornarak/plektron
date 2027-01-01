@@ -1,0 +1,19 @@
+{
+ "_about": "This book's own keying rules, laid over the workspace's (jesup/config/keying.json) by harness/keying.py. Only what this book prints differently is here; every leaf carries its attestation in _why.",
+ "mark_license": {
+  "\u0306": {
+   "e": "\u0115, a bowl over e in a native word",
+   "\u1d07": "\u1d07\u0306, a bowl over \u1d07, mostly in the ending -k\u1d07\u0306l-",
+   "a": "\u0103, a bowl over a in a native word"
+  }
+ },
+ "detectors": {
+  "apostrophe_hiatus": "U+0027 is the book's sign for a full pause between two vowels: it stands there and alone, nowhere else"
+ },
+ "_why": {
+  "mark_license.\u0306.\u1d07": "1-056 L26 anto\u02cak\u1d07\u0306l\u00ean and seven more on that page; also 1-028, 1-030, 1-036, 1-047, 1-058, 1-059, 1-075, 1-083, 1-085, 1-089, 1-094, 1-103, 1-116. Licensed by the editor, 2027-01-01",
+  "mark_license.\u0306.e": "1-064 L18 eu\u02carrek\u0115lin; 1-101 L68 Aa\u02calomk\u0115l\u00ean. Licensed by the editor, 2027-01-01",
+  "mark_license.\u0306.a": "1-096 L51 Iluk\u0103l-E\u00f1e\u02car; 1-097 L53 Ilu\u02cak\u0103l-E\u00f1e\u02car\u00e4; 1-116 L67. Licensed by the editor, 2027-01-01",
+  "detectors.apostrophe_hiatus": "1-006 L28, the book's key: \"' designates a full pause between two vowels: yi\u00f1e'a.\" Ruled by the editor, 2027-01-01"
+ }
+}

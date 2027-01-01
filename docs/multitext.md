@@ -792,7 +792,8 @@ Three tables hold rules rather than characters. **`detectors`** names the checks
 notation runs, from the closed set `keying.DETECTORS`: word-medial `[AEIL]`,
 dot-above-g, the bare-g suffix and the straight apostrophe as a mistyped stress
 are each one notation's facts, so a book that prints none of them deletes the
-switch. **`tier2_scripts`** names scripts no token of which is Tier-1: *The
+switch. `apostrophe_hiatus` is the other way about: a book whose key gives `'` to a pause
+between two vowels (the *Mythology*) switches it on, and the mark is licensed there alone. **`tier2_scripts`** names scripts no token of which is Tier-1: *The
 Chukchee*'s Russian is Tier-2 prose, so `Cyrl` is there in the workspace, and the
 1900 book, which prints its Chukchi in Cyrillic, deletes it. **`prose_alphabet`**
 names a script's prose letters; in a token of that script any other letter or

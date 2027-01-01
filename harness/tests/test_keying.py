@@ -135,7 +135,7 @@ def test_the_chukchee_adds_one_letter_to_the_workspace_rules():
     a = keying.rules(JESUP / "bogoras-chukchee")
     assert {p for p, t in a.origin.items() if t != "workspace"} == {
         ("mark_license", BREVE, "e")}
-    assert a.detectors == keying.DETECTORS - {"footnote_paren_opener"}
+    assert a.detectors == keying.DETECTORS - {"footnote_paren_opener", "apostrophe_hiatus"}
     assert a.tier2_scripts == {"Cyrl"}
     assert not a.prose_alphabet
 
@@ -210,6 +210,23 @@ def test_a_book_that_prints_the_apostrophe_calls_a_straight_one_a_slip():
     assert [h["kind"] for h in apostrophe_flags("Ајңанват'омъ", b)] == ["prose"]
     assert b.tier1_traps["'"] == "’"
     assert [h["kind"] for h in apostrophe_flags("kaˊle'", a)] == ["unlicensed"]
+
+
+def test_a_book_whose_key_has_the_pause_mark_licenses_it_between_vowels_only():
+    import unicodedata
+
+    from harness.detectors import apostrophe_flags as flags
+
+    def apostrophe_flags(text, rules):
+        return flags(unicodedata.normalize("NFD", text), rules)
+
+    a = keying.rules(JESUP / "bogoras-chukchee")
+    m = keying.rules(JESUP / "bogoras-mythology")
+    assert apostrophe_flags("' designates a full pause: yiñe'a, kᴇ̆'ä.", m) == []
+    assert [h["kind"] for h in apostrophe_flags("yiñe'a", a)] == ["unlicensed"]
+    for slip in ("kaˊle'", "e'nmen", "lu'ᵋñɪn", "'ᴇnqaˊn"):        # a stress keyed wrong
+        assert len(apostrophe_flags(slip, m)) == 1, slip
+    assert [h["kind"] for h in apostrophe_flags("don't", m)] == ["english"]
 
 
 def test_the_1900_text_folds_its_ruled_sorts_and_the_chukchee_folds_nothing():

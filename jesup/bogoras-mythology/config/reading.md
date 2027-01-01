@@ -32,12 +32,10 @@ but where they say so.
 - **The pause between two vowels is `'`**, the plain apostrophe, whatever its curl on the scan (the editor): `yiñe'a`,
   in the key on 1-006. It is rare; a mark that leans straight is the stress.
 - **`ᵋ`** is small and raised, and may stand before the stress: `luᵋˊnin`.
-- **A raised `e`, `ᵉ`, stands before `i`**: `ᵉi`. 1-046 prints a raised i, `ⁱ`, which the book's key does not have: key a plain `i`
-  and give the word a `doubt`, `a raised i`. It waits for the editor.
-- **A roof, `ê`, or a bowl, `ŭ` `ĭ`**, over the letter. A bowl stands on `e` and `ᴇ` too (`aaˊlomkᴇlên`
-  on 1-085), and waits for the editor: key the letter bare, and give the word
-  the `doubt` `aaˊlomkᴇlên => a bowl over the ᴇ`, every time. **Over an `i`
-  of either shape it is `ĭ`**, never `ɪ` with a bowl, and wants no `doubt`: `ñĭroˊq`, `kĭmeˊk` (the editor). No letter here has the accent of `é`.
+- **A raised `e`, `ᵉ`, stands before `i`**: `ᵉi`. The raised i, `ⁱ`, on 1-046 is the printer's error for it (the editor): key `ⁱ` with a `misprint`.
+- **A roof, `ê`, or a bowl, `ŭ` `ĭ` `ĕ` `ᴇ̆` `ă`**, over the letter (the editor). The bowl over `ᴇ` is nearly always in `-kᴇ̆l-`: `aaˊlomkᴇ̆lên`
+  on 1-085. Key it only where you see it: 1-015 and 1-017 print `kᴇl` bare. **Over an `i` of either shape it is `ĭ`**, never `ɪ` with a
+  bowl: `ñĭroˊq`, `kĭmeˊk` (the editor). No letter here has the accent of `é`.
 - **`š`** is in the speech of women, in some songs.
 - A name keeps its stress before an English ending: `Uˊmqäqäi’s`.
 - **Any letter keyed because it is the usual one gets a `doubt`**, with no exception.
@@ -62,7 +60,6 @@ but where they say so.
 - A letter cited on its own as a sound, `š` or `č`, goes in `resolved` and not in `native`.
 - **`reading sheets --out` needs the whole path**, from `/` down to `jesup/bogoras-mythology/review/PP-NNN/…`: a short one lands outside the book.
 - **A raised dot or other native mark never goes on an English word**: a stray dot beside one is a speck.
-- **A bowl over an `a`** (1-096, `Ilukal-Eñeˊr`) goes as one over `e` does: the letter bare, and the `doubt` "a bowl over the a".
 - **`as_printed` on a word broken over a line end** is keyed as `reading check` names the word: mostly the two halves joined, without the
   line-end hyphen. Where `check` answers that the line does not print it, key the half the line has.
 - **The printer often leaves the dot off a `g`**: 3 or 4 in 100 stand bare in native words. Readers typed the dot the word usually has at 21 of these
