@@ -63,8 +63,8 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   - Looked at on nine drafted pages. One opening is missed, on 1-134, and its pair is right all the same. No page has gone through
     reading and `tei generate` yet.
   - It reads `scans/`, so a clone without them would join words across the columns of these pages.
-- **Cover**, 2027-01-01, the editor's choice for now: two of the expedition at lunch on a sled, Chukchi Peninsula (AMNH
-  AN1127396). The cover leaves out the negative's edge and the numbers written along its top.
+- **Cover**, 2027-01-01, the editor's choice: men dragging a white whale to the shore, *The Chukchee*, Plate X, Fig. 4
+  (`fig:chukchi-1-161/001`). It took the place of AMNH AN1127396. The crop leaves out the plate's ragged edges.
 - **Zone review: by DeepSeek, its work checked** (the editor, 2027-01-01). On *The Koryak* it reported indents that are not
   there, so `zones indents` is run on every page, and every page it changed is looked at.
 - **DeepSeek trial**, 2027-01-01: twenty unlike pages, $0.41, two cents a page (the estimate was $0.14). All twenty were looked at.
