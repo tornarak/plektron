@@ -343,6 +343,15 @@ def prompt(ref: str, root: Path, words: list[dict], sheets: list[Path]) -> str:
     return prompts([(ref, words, sheets)], root)
 
 
+def _names(sheets: list[Path]) -> str:
+    """`strips-46f3.png, strips-46f3-b.png`, or of more `strips-46f3.png, and the same with -b -c
+    before .png`."""
+    first, *rest = [s.stem for s in sheets]
+    if len(rest) < 2 or not all(r.startswith(first + "-") for r in rest):
+        return ", ".join(s.name for s in sheets)
+    return f"{first}.png, and the same with {' '.join(r.removeprefix(first) for r in rest)} before .png"
+
+
 def prompts(pages: list[tuple[str, list[dict], list[Path]]], root: Path) -> str:
     """All a second reader is told: the pictures, the places on them, the characters the book
     is set in and the command to answer with. Never a word anyone has read there."""
@@ -352,15 +361,17 @@ def prompts(pages: list[tuple[str, list[dict], list[Path]]], root: Path) -> str:
     refs = [norm_ref(ref) for ref, *_ in pages]
     one = refs[0] if len(refs) == 1 else "REF"
     places = [" ".join(dict.fromkeys(w["place"] for w in words)) for _, words, _ in pages]
+    # The folder once, and a name's shared part: a coordinator types each prompt out, and the
+    # paths were most of it.
+    folder = blind_dir(refs[0], root)
     if len(pages) == 1:
-        asked = [f"Page {one}, root {root}. Look at: " + ", ".join(map(str, pages[0][2])),
+        asked = [f"Page {one}, root {root}. Its pictures are in {folder}/: {_names(pages[0][2])}",
                  f"Places: {places[0]}"]
     else:
-        # The folder once: a coordinator types each prompt out, and the paths were most of it.
-        folder = str(blind_dir(refs[0], root)).replace(refs[0], "REF")
-        asked = [f"Root {root}. A page's pictures are in {folder}/. Each line is a page's REF, "
-                 "the pictures to look at, and after the bar the places on them:",
-                 *(f"{r}: {', '.join(s.name for s in sheets)} | {at}"
+        asked = [f"Root {root}. A page's pictures are in {str(folder).replace(refs[0], 'REF')}/. "
+                 "Each line is a page's REF, the pictures to look at, and after the bar the places "
+                 "on them:",
+                 *(f"{r}: {_names(sheets)} | {at}"
                    for r, (_, _, sheets), at in zip(refs, pages, places, strict=True))]
     return "\n".join([
         *asked,

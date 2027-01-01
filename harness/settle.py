@@ -80,10 +80,17 @@ def _curled(s: str) -> str:
     return re.sub(r"(\w[\u0300-\u036f˙ˊ]*)’(?=\w)", "\\1ʼ", s)
 
 
+def _ligature(s: str) -> str:
+    return re.sub("Æ|AE", "E", re.sub("æ|ae", "e", s))
+
+
 def ruled(mine: list[str], theirs: list[str]) -> bool:
     """Whether the two differ only in what a rule of the keying settles."""
     a, b = " ".join(mine), " ".join(theirs)
     if a.translate(QUOTES) == b.translate(QUOTES) or ("ʼ" in a and a == _curled(b)):
+        return True
+    # No recognizer here has the letter, and each writes the nearest: `ARCHEOLOGY` in every head.
+    if re.search("[Ææ]", a) and not re.search("[Ææ]", b) and _ligature(a) == _ligature(b):
         return True
     if re.search(r"\d", a) and a.translate(DASHES) == b.translate(DASHES):
         return True

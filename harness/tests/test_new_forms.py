@@ -165,7 +165,8 @@ def test_a_kept_word_is_cut_for_a_reader_who_is_told_nothing(scanned, capsys):
     assert run(scanned, "blind", "1-060") == 0
     said = capsys.readouterr()
     sheets = list((scanned / "review/1-060/blind").glob("*.png"))
-    assert len(sheets) == 1 and str(sheets[0]) in said.out + said.err
+    assert len(sheets) == 1
+    assert f"{sheets[0].parent}/: {sheets[0].name}\n" in said.out + said.err
     prompt = (said.out + said.err).split("PROMPT")[1]
     assert SLIP not in prompt and KNOWN not in prompt
 

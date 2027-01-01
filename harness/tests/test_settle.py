@@ -82,12 +82,12 @@ def test_a_word_asked_where_it_first_stands_is_asked_nowhere_else_the_next_time(
 def test_of_a_running_head_only_the_number_is_asked(book, monkeypatch):
     root, page = book
     monkeypatch.setattr(S, "heads", lambda ref, root: {0, 1})
-    page(A, ("SMITH, ARCHEOLOGY OF LYTTON", "SMITH, ARCHÆOLOGY OF LYTTON"), ("145", "146"),
-         ("the archeology of it", "the archæology of it"))
+    page(A, ("SMITH, ARCHEOLOGY OF LYTTON", "SMITH, ARCHEOLOGV OF LYTTON"), ("145", "146"),
+         ("the geology of it", "the gcology of it"))
     S.marks([A], root, commit=True)
     assert "doubt" not in line(root, 0)
     assert line(root, 1)["doubt"] == {"146": S.DIFFER}
-    assert line(root, 2)["doubt"] == {nfd("archæology"): S.DIFFER}
+    assert line(root, 2)["doubt"] == {"gcology": S.DIFFER}
 
 
 def test_a_word_printed_twice_is_asked_with_its_neighbour(book):
@@ -204,6 +204,12 @@ def test_the_curled_mark_is_one_mark_however_the_draft_writes_it():
     assert not S.ruled([nfd("Skʼaˊg")], [nfd("Skˊaˊg")])
     assert not S.ruled([nfd("Skʼaˊg")], [nfd("Skaˊg")])
     assert not S.ruled([nfd("Skʼāˊg")], [nfd("Sk’aˊg")])
+
+
+def test_a_ligature_the_recognizer_has_not_is_not_asked():
+    assert S.ruled(["ARCHÆOLOGY"], ["ARCHEOLOGY"]) and S.ruled(["vertebræ"], ["vertebrae"])
+    assert not S.ruled(["ARCHÆOLOGY"], ["ARCHEOLOGV"])
+    assert not S.ruled(["ARCHEOLOGY"], ["ARCHÆOLOGY"])
 
 
 def test_small_capitals_are_keyed_as_capitals():
