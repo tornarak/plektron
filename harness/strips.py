@@ -333,7 +333,7 @@ def record(ref: str, root: Path, at: str, read: str, by: str) -> None:
     line, where = at.split("@")
     path = proposal_path(ref, root)
     # Read and written under one lock: an agent sends its 25 answers at once, and of two that
-    # each read the file before the other wrote, the first was lost (2-033 of Jesup Volume I).
+    # each read the file before the other wrote, the first would be lost.
     # On the blind folder, since the file itself is replaced at each write.
     blind_dir(ref, root).mkdir(parents=True, exist_ok=True)
     fd = os.open(blind_dir(ref, root), os.O_RDONLY)
