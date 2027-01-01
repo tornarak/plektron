@@ -196,6 +196,16 @@ def test_what_a_rule_settles_since_it_was_asked_is_cleared(book):
     assert S.take([A], root, commit=True) == ({}, []) and "doubt" not in line(root, 0)
 
 
+def test_the_curled_mark_is_one_mark_however_the_draft_writes_it():
+    """Both saw a curl; a stroke, or a mark left out, is another thing."""
+    assert S.ruled([nfd("Skʼaˊg˙nas")], [nfd("Sk’aˊg˙nas")])
+    assert S.ruled([nfd("G˙itʼinaˊ.)")], [nfd("G˙it’inaˊ.)")])
+    assert S.ruled([nfd("K˙ʼiūˊstʼa")], [nfd("K˙’iūˊst’a")])
+    assert not S.ruled([nfd("Skʼaˊg")], [nfd("Skˊaˊg")])
+    assert not S.ruled([nfd("Skʼaˊg")], [nfd("Skaˊg")])
+    assert not S.ruled([nfd("Skʼāˊg")], [nfd("Sk’aˊg")])
+
+
 def test_small_capitals_are_keyed_as_capitals():
     assert S.ruled(["XIV"], ["XɪV"]) and S.ruled(["NOTE"], ["NOTE"])
     assert not S.ruled(["tribe"], ["tribc"])

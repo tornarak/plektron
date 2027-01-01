@@ -129,6 +129,33 @@ def test_no_page_is_sent_to_an_account_with_nothing_left(book, monkeypatch):
     assert not (book / "review/1-003/zones.json").exists()
 
 
+def test_no_more_agents_are_out_than_the_machine_has_memory_for(book, monkeypatch):
+    """Two batches at once took it all, and the kernel killed what else was open."""
+    most, out, real = [], [], D.session
+
+    def session(*a, **k):
+        out.append(1)
+        most.append(len(out))
+        try:
+            return real(*a, **k)
+        finally:
+            out.pop()
+    monkeypatch.setattr(D, "session", session)
+    monkeypatch.setattr(B, "free_gb", lambda: B.SPARE)      # none to spare: one at a time
+    assert set(send(book, monkeypatch, jobs=3)["by"].values()) == {"home"}
+    assert max(most) == 1
+
+
+def test_an_agent_just_started_is_counted_before_it_has_grown(book, monkeypatch):
+    monkeypatch.setattr(B, "free_gb", lambda: B.SPARE + 2.5 * B.AN_AGENT)
+    b = B.Batch("zones", book)
+    assert b._room()
+    b.started = [B.time.time()] * 2
+    assert not b._room()
+    b.started = [B.time.time() - B.YOUNG - 1] * 2
+    assert b._room()
+
+
 def test_with_no_limit_set_every_page_is_sent(book, monkeypatch):
     """The account is prepaid, and stops by itself (`test_no_page_is_sent_to_an_account…`)."""
     limit(book, None)

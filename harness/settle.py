@@ -74,10 +74,16 @@ def places(mine: str, theirs: str) -> list[tuple[list[str], list[str], int]]:
     return out
 
 
+def _curled(s: str) -> str:
+    """`Sk’aˊg` as `Skʼaˊg`: inside a word the curled mark is the letter (the editor, of Jesup
+    Volume I), and a draft by a recognizer that has no such letter writes the quotation mark."""
+    return re.sub(r"(\w[\u0300-\u036f˙ˊ]*)’(?=\w)", "\\1ʼ", s)
+
+
 def ruled(mine: list[str], theirs: list[str]) -> bool:
     """Whether the two differ only in what a rule of the keying settles."""
     a, b = " ".join(mine), " ".join(theirs)
-    if a.translate(QUOTES) == b.translate(QUOTES):
+    if a.translate(QUOTES) == b.translate(QUOTES) or ("ʼ" in a and a == _curled(b)):
         return True
     if re.search(r"\d", a) and a.translate(DASHES) == b.translate(DASHES):
         return True

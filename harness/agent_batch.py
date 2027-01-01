@@ -49,6 +49,12 @@ TRIES = 2
 HOPELESS = 6
 #: Pages made ready at once: that is this machine's work, and the reading is not.
 PACKING = 6
+#: Memory left to everybody else, and what one agent's program grows to, in GB: 584 MB at the mean
+#: of 46, 744 at the most. Two batches of 48 at once took all 62 GB of the machine, and the
+#: kernel killed the editor's own programs for it (2027-01-01).
+SPARE, AN_AGENT = 12.0, 0.75
+#: Seconds in which a program just started has not yet taken what it will.
+YOUNG = 60
 #: The record's `ref` of the session that tries the guard: paid for, and no page.
 GUARD = "guard"
 LEAF = ("leaf.json", "leaf_second.json", "leaf_answers.json")
@@ -335,6 +341,15 @@ def costs(root: Path) -> list[dict]:
 # ------------------------------------------------------------ the sending
 
 
+def free_gb() -> float:
+    """What memory the machine has to give, or plenty where it does not say."""
+    try:
+        said = Path("/proc/meminfo").read_text(encoding="ascii")
+        return int(re.search(r"^MemAvailable:\s+(\d+) kB", said, re.M)[1]) / 1024 ** 2
+    except (OSError, TypeError):
+        return float("inf")
+
+
 def to_send(p: Pass, root: Path) -> dict[str, str]:
     """The queue's pages nobody has taken and nobody has done, each with its note."""
     track = p.track(root)
@@ -366,6 +381,7 @@ class Batch:
         self.ends: Counter = Counter()
         self.out: dict[str, str] = {}
         self.running, self.stopped = 0, ""
+        self.started: list[float] = []
         self.cost = spent(self.root)
         self.mean = estimate(name, 1, self.root)["a_page"] or 0.0
 
@@ -406,7 +422,7 @@ class Batch:
     def _next(self) -> str | None:
         """A page to send, or None when no more will be: one that is out may fail and come back."""
         with self.lock:
-            while self.running and not self.todo and not self.stopped:
+            while self.running and not self.stopped and (not self.todo or not self._room()):
                 self.lock.wait(1)
             if (not self.stopped and self.limit is not None
                     and self.cost + (self.running + 1) * self.mean > self.limit):
@@ -416,7 +432,15 @@ class Batch:
             if self.stopped or not self.todo:
                 return None
             self.running += 1
+            self.started.append(time.time())
             return self.todo.pop(0)
+
+    def _room(self) -> bool:
+        """Whether one more agent leaves the rest of the machine its memory. Asked of the machine and
+        not of this batch, since another's agents take as much. One is always let run."""
+        now = time.time()
+        self.started = [t for t in self.started if now - t < YOUNG]
+        return free_gb() - AN_AGENT * (len(self.started) + 1) >= SPARE
 
     def _page(self, ref: str) -> None:
         mark = dispatch.claims_dir(self.root, self.track) / ref

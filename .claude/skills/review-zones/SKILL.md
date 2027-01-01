@@ -85,7 +85,8 @@ as above: **look at every page a review changed**, and `--by model:deepseek-v4p1
 - **A page left over is on the queue still**: send Claude reviewers for those, with the prompt `zones queue`
   printed. So too when the account runs out, which stops the batch: do not wait.
 - A dense page, a table of letters or a long list, can reach the limit of calls twice. Give it to Claude.
-- Two books may be out at once, each in its own copy; one book sends one batch of a pass at a time.
+- **An agent's program takes 600 MB**, so 48 are most of 30 GB. A batch sends no more while the machine has under 12 GB
+  to spare, whoever's agents have it, so two batches at once go slower and no faster.
 
 ## After the batch
 
