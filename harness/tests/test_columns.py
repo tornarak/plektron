@@ -63,6 +63,27 @@ def test_a_row_the_printed_line_stops_short_of_is_in_the_columns(root, words, he
     assert (columns.stretches(PAGE, root)[0].foot >= 750) is held
 
 
+def test_a_note_under_its_own_line_is_not_in_the_columns(root):
+    scan = root / "scans" / f"chukchi-{PAGE}.png"
+    with Image.open(scan) as img:
+        d = ImageDraw.Draw(img)
+        d.rectangle([100, 712, 880, 714], fill=0)
+        for a, b in ((100, 470), (520, 880)):
+            d.rectangle([a, 725, b, 750], fill=0)
+        img.save(scan)
+    assert columns.stretches(PAGE, root)[0].foot < 712
+
+
+def test_a_row_the_printed_line_begins_short_of_is_in_the_columns(root):
+    scan = root / "scans" / f"chukchi-{PAGE}.png"
+    with Image.open(scan) as img:
+        d = ImageDraw.Draw(img)
+        for a, b in ((100, 470), (520, 880)):
+            d.rectangle([a, 955, b, 980], fill=0)
+        img.save(scan)
+    assert columns.stretches(PAGE, root)[1].top <= 955
+
+
 @pytest.mark.parametrize("high, held", [(52, True), (40, False)])
 def test_a_broken_piece_at_the_lines_end_is_the_line_and_a_letter_is_not(root, high, held):
     scan = root / "scans" / f"chukchi-{PAGE}.png"

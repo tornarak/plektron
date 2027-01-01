@@ -32,10 +32,13 @@ BREAK = 150
 #: How far past the line's own ends a row's middle may still stand.
 REACH = 25
 #: The same of a broken piece at the end of a line already found: still taller than a letter.
-PIECE = 48
+PIECE = 42
 #: How much bare paper a row has on either side of where the line would stand, where the line
 #: stops short of it: twice what parts two words. And how far below the line's end it may begin.
-GUTTER, SHORT = 10, 40
+GUTTER, SHORT = 10, 55
+#: The least height of a row of type, and the most ink, in dots, that the worn line leaves in the
+#: bare paper beside it.
+ROW, WORN = 18, 12
 #: A line this far over the printed line on both sides is two lines misread as one.
 OVER = 12
 #: How far in from its column's edge a paragraph opens.
@@ -115,7 +118,9 @@ def _stretches(scan: str, _now: int, scale: float) -> tuple[Stretch, ...]:
     for r in runs:
         top, foot = r[0][0] - step // 2, r[-1][0] + step // 2
         # Upside down, the page's top is its foot.
-        top = len(ink) - _on(ink[::-1], len(ink) - top, r[0][1] - lo, scale)
+        up, x = ink[::-1], r[0][1] - lo
+        top = _on(up, len(ink) - top, x, scale)
+        top = len(ink) - max(top, _row_below(up, top, x, scale))
         foot = _on(ink, foot, r[-1][1] - lo, scale)
         out.append(Stretch(top, max(foot, _row_below(ink, foot, r[-1][1] - lo, scale)), tuple(r)))
     return tuple(out)
@@ -135,20 +140,23 @@ def _on(ink, foot: int, x: float, scale: float) -> int:
 
 def _row_below(ink, foot: int, x: float, scale: float) -> int:
     """The foot of the row that stands under the printed line's end in two columns still
-    (`1-104`), or 0: bare paper where the line would be, and words on both sides of it."""
+    (`1-115`, and over its head on `1-099`), or 0: bare paper where the line would be, and words on both sides of it."""
     import numpy as np
     clear, near = round(GUTTER * scale), round(SHORT * scale)
     x = round(x)
     rows = np.flatnonzero(np.diff(np.r_[False, ink[foot:foot + 4 * near].sum(axis=1) > 2, False]))
     for top, end in zip(rows[::2], rows[1::2], strict=True):
         # What the row at the line's end reaches below it, or a speck, is no row.
-        if top == 0 or end - top < near / 2:
-            continue
         row = ink[foot + top:foot + end]
-        if top > near or row[:, x - clear:x + clear].any() \
-                or not (row[:, :x].any() and row[:, x:].any()):
+        if top == 0 or end - top < ROW * scale:
+            if top and row.any(axis=0).mean() > 0.5:        # the line over the notes, and all below is theirs
+                return 0
+            continue
+        if top > near or row[:, x - clear:x + clear].sum() > WORN * scale ** 2 \
+                or not (row[:, :x - clear].any() and row[:, x + clear:].any()):
             return 0
-        return foot + int(end)
+        # And the next, where the line is worn away for more than one (`1-115`).
+        return max(foot + int(end), _row_below(ink, foot + int(end), x, scale))
     return 0
 
 
