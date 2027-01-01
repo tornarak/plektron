@@ -265,7 +265,7 @@ def test_answers_that_come_at_once_all_stand(book):
 
 
 @pytest.mark.parametrize("mine,theirs,saw,now", [
-    ("7 1/2", "7]", "stitches, 7½ rows.", "7 1/2"),
+    ("7 1/2", "7]", "the 7½ of", "7 1/2"),
     ("16/2501-16/2511.", "2481-245r.", "16/2501—16/2511.", "16/2501-16/2511."),
     ("SNĒNĒʼÎQ.", "SNENEˊlO.", "Snēnēˊîq.", "SNĒNĒˊÎQ."),
     ("Tʼōtqoaʼya.", "Tˊōtqoaˊya.", "T’ōtqoaˊya.", "Tʼōtqoaˊya.")])
@@ -301,3 +301,13 @@ def test_a_dash_after_a_stop_is_spaced_by_the_rule_and_no_other(book, had, now):
 def test_how_such_a_dash_is_spaced_is_not_asked():
     assert S.ruled(["13.", "—Arm"], ["13.", "—", "Arm"])
     assert not S.ruled(["home,—the"], ["home,", "—", "the"])
+
+
+def test_a_figure_the_reader_dropped_is_left_to_a_look(book):
+    root, page = book
+    page(A, ("1895.", "1895"))
+    S.marks([A], root, commit=True)
+    answer(root, {"1895": "1895 4"})
+    _, left = S.take([A], root, commit=True)
+    assert left[0]["blind"] == "1895 4" and "doubt" in line(root, 0)
+    assert not S.more("than Qamaˊits, his", "stronger than Qamāʼits, his foe")

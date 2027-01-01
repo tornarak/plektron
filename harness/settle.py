@@ -257,6 +257,18 @@ def _keyed(read: str) -> str:
     return _curled(re.sub(r"(?<=\d) ?[–—] ?(?=\d)", "-", read))
 
 
+def _plain(s: str) -> str:
+    return re.sub("[^0-9a-z]", "", re.sub("[\u0300-\u036f]", "", _nfd(s).translate(SMALL).casefold()))
+
+
+def more(read: str, line: str) -> bool:
+    """Whether the blind reader saw a word the line has nowhere. It is shown the words beside the
+    one asked about too: `1895 4` for a line read `1895` is a figure its reader dropped
+    (4-233 of Jesup Volume I)."""
+    have = "".join(map(_plain, line.split()))
+    return any((p := _plain(w)) and p not in have for w in read.split())
+
+
 def _has(read: str, words: list[str]) -> bool:
     r, w = read.translate(QUOTES).split(), [x.translate(QUOTES) for x in words]
     return bool(w) and any(r[i:i + len(w)] == w for i in range(len(r) - len(w) + 1))
@@ -350,6 +362,8 @@ def take(refs: list[str], root: Path, commit: bool = False, tick=None
                     a = True
                 elif mix:
                     b = True
+                if (a or b) and more(read, f"{text} {' '.join(mix or theirs)}"):
+                    a = b = False
                 how = ("unread" if read is None else "reading" if a else
                        "draft" if b and not mix else "two of three" if b else "neither")
                 n[how] += 1
