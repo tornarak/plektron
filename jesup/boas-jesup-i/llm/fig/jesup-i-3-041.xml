@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-041.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 61179c2ff18eaa6d; in.verdict: review/3-041/leaf.json; in.verdict_sha256: 6baa7f48452ad59618cc79c41d9cfaa68b393bef69474483ce356ff5d3535174</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6278" HEIGHT="8078" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6278" HEIGHT="8078">
+        <TextBlock HPOS="1143" VPOS="807" WIDTH="3800" HEIGHT="2956" ID="fig_3-041_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1143 807 4943 807 4943 3763 1143 3763"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2898" VPOS="3825" WIDTH="272" HEIGHT="107" ID="fig_3-041_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2898 3825 3170 3825 3170 3932 2898 3932"/>
+          </Shape>
+          <TextLine ID="fig_3-041_002_l1" HPOS="2898" VPOS="3825" WIDTH="272" HEIGHT="107">
+            <String CONTENT="Fig. 1."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1134" VPOS="4028" WIDTH="3771" HEIGHT="3029" ID="fig_3-041_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1134 4028 4905 4028 4905 7057 1134 7057"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2918" VPOS="7142" WIDTH="267" HEIGHT="108" ID="fig_3-041_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2918 7142 3185 7142 3185 7250 2918 7250"/>
+          </Shape>
+          <TextLine ID="fig_3-041_004_l1" HPOS="2918" VPOS="7142" WIDTH="267" HEIGHT="108">
+            <String CONTENT="Fig. 2."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2015" VPOS="7350" WIDTH="2067" HEIGHT="130" ID="fig_3-041_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2015 7350 4082 7350 4082 7480 2015 7480"/>
+          </Shape>
+          <TextLine ID="fig_3-041_005_l1" HPOS="2015" VPOS="7350" WIDTH="2067" HEIGHT="130">
+            <String CONTENT="Archæology of Lytton, British Columbia."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

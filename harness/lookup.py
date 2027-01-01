@@ -45,11 +45,11 @@ from .marks import (
 # table's output alphabet — ASCII alphanumerics, what the tables pass through
 # (U+002D, and The Chukchee's U+0021), `_`, and `marks.MARK_TOKENS` — so a brace
 # holding anything else was never a handle and is reported as the stray brace it is.
-HANDLE = re.compile(r"\{([A-Za-z0-9!\-_'.:~)=^*+]+)\}")
+HANDLE = re.compile(r"\{([A-Za-z0-9!\-_'.:~)=^*+%]+)\}")
 
 # `{?key}`: a word the reader spells itself, in the same alphabet. The table decodes it and
 # the corpus is not asked, so it is never a claim that the corpus supplied the form.
-SPELLED = re.compile(r"\{\?([A-Za-z0-9!\-_'.:~)=^*+]+)\}")
+SPELLED = re.compile(r"\{\?([A-Za-z0-9!\-_'.:~)=^*+%]+)\}")
 
 
 def norm_form(form: str) -> str:

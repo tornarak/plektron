@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-020.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: d247c3b399439f37; in.verdict: review/3-020/leaf.json; in.verdict_sha256: 97a438250864b5da62cf8528eb9aa8e7375dab168a2f6033ee7cad27949e7383</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="3790" VPOS="2500" WIDTH="410" HEIGHT="650" ID="fig_3-020_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3790 2500 4200 2500 4200 3150 3790 3150"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3765" VPOS="3180" WIDTH="440" HEIGHT="1825" ID="fig_3-020_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3765 3180 4205 3180 4205 5005 3765 5005"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3298" VPOS="3307" WIDTH="217" HEIGHT="1892" ID="fig_3-020_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3298 3307 3515 3307 3515 5199 3298 5199"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="882" VPOS="3327" WIDTH="203" HEIGHT="872" ID="fig_3-020_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="882 3327 1085 3327 1085 4199 882 4199"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="760" VPOS="4210" WIDTH="460" HEIGHT="340" ID="fig_3-020_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="760 4210 1220 4210 1220 4550 760 4550"/>
+          </Shape>
+          <TextLine ID="fig_3-020_005_l1" HPOS="760" VPOS="4210" WIDTH="460" HEIGHT="340">
+            <String CONTENT="Fig. 49 (??/????)."/>
+            <String CONTENT="Knife-Blade"/>
+            <String CONTENT="made from a"/>
+            <String CONTENT="Beaver-Tooth."/>
+            <String CONTENT="Found on sur-"/>
+            <String CONTENT="face. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3680" VPOS="5010" WIDTH="600" HEIGHT="250" ID="fig_3-020_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3680 5010 4280 5010 4280 5260 3680 5260"/>
+          </Shape>
+          <TextLine ID="fig_3-020_006_l1" HPOS="3680" VPOS="5010" WIDTH="600" HEIGHT="250">
+            <String CONTENT="Fig. 50 (??/????)."/>
+            <String CONTENT="Knife-Handle made"/>
+            <String CONTENT="of Bone. Found in"/>
+            <String CONTENT="grave. ⅔ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3160" VPOS="5215" WIDTH="460" HEIGHT="285" ID="fig_3-020_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3160 5215 3620 5215 3620 5500 3160 5500"/>
+          </Shape>
+          <TextLine ID="fig_3-020_007_l1" HPOS="3160" VPOS="5215" WIDTH="460" HEIGHT="285">
+            <String CONTENT="Fig. 48 (??/????A)."/>
+            <String CONTENT="Whetstone."/>
+            <String CONTENT="Found in cache"/>
+            <String CONTENT="in grave. ½ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3680" VPOS="5225" WIDTH="600" HEIGHT="295" ID="fig_3-020_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3680 5225 4280 5225 4280 5520 3680 5520"/>
+          </Shape>
+          <TextLine ID="fig_3-020_008_l1" HPOS="3680" VPOS="5225" WIDTH="600" HEIGHT="295">
+            <String CONTENT="Fig. 50a (??/????B)."/>
+            <String CONTENT="Point for a Knife, or"/>
+            <String CONTENT="Arrow-Point. Found"/>
+            <String CONTENT="on surface. ⅔ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

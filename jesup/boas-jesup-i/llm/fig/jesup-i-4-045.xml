@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-045.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: bc7705360f4a07d8; in.verdict: review/4-045/leaf.json; in.verdict_sha256: 5e3b21738c4adfe9399171cebe7c9b4c4b404e011e2c395e35632f6bab0af62f</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="672" VPOS="2836" WIDTH="1350" HEIGHT="2449" ID="fig_4-045_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="672 2836 2022 2836 2022 5285 672 5285"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2572" VPOS="3184" WIDTH="1582" HEIGHT="2107" ID="fig_4-045_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2572 3184 4154 3184 4154 5291 2572 5291"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="652" VPOS="5308" WIDTH="1410" HEIGHT="100" ID="fig_4-045_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="652 5308 2062 5308 2062 5408 652 5408"/>
+          </Shape>
+          <TextLine ID="fig_4-045_003_l1" HPOS="652" VPOS="5308" WIDTH="1410" HEIGHT="100">
+            <String CONTENT="Fig. 151 (??/????). Bag made of Hide. Width, 15 inches."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2885" VPOS="5308" WIDTH="943" HEIGHT="102" ID="fig_4-045_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2885 5308 3828 5308 3828 5410 2885 5410"/>
+          </Shape>
+          <TextLine ID="fig_4-045_004_l1" HPOS="2885" VPOS="5308" WIDTH="943" HEIGHT="102">
+            <String CONTENT="Fig. 152 (??/????). Pouch. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

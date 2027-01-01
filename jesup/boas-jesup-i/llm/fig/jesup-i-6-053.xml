@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-053.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: fa2d0846f1a3dd5f; in.verdict: review/6-053/leaf.json; in.verdict_sha256: a06c6b615c8e23264db6e48b673504a25856ba95076462937543bbb237aa6bde</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="486" VPOS="633" WIDTH="4083" HEIGHT="3069" ID="fig_6-053_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="486 633 4569 633 4569 3702 486 3702"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1450" VPOS="3725" WIDTH="2145" HEIGHT="110" ID="fig_6-053_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1450 3725 3595 3725 3595 3835 1450 3835"/>
+          </Shape>
+          <TextLine ID="fig_6-053_002_l1" HPOS="1450" VPOS="3725" WIDTH="2145" HEIGHT="110">
+            <String CONTENT="Fig. 1. View of Grave on Government Hill, Kamloops."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="492" VPOS="3952" WIDTH="4077" HEIGHT="3011" ID="fig_6-053_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="492 3952 4569 3952 4569 6963 492 6963"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1745" VPOS="6998" WIDTH="1545" HEIGHT="117" ID="fig_6-053_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1745 6998 3290 6998 3290 7115 1745 7115"/>
+          </Shape>
+          <TextLine ID="fig_6-053_004_l1" HPOS="1745" VPOS="6998" WIDTH="1545" HEIGHT="117">
+            <String CONTENT="Fig. 2. View of the Same Grave, Open."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

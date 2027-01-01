@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-031.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 3b1b0cbf266c5145; in.verdict: review/4-031/leaf.json; in.verdict_sha256: 0486252383473e67587ef9c2a6842760ed77a27b0dc6e49e477b456390359b8b</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="597" VPOS="1041" WIDTH="3540" HEIGHT="5360" ID="fig_4-031_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="597 1041 4137 1041 4137 6401 597 6401"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="570" VPOS="6420" WIDTH="3590" HEIGHT="275" ID="fig_4-031_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="570 6420 4160 6420 4160 6695 570 6695"/>
+          </Shape>
+          <TextLine ID="fig_4-031_002_l1" HPOS="570" VPOS="6420" WIDTH="3590" HEIGHT="275">
+            <String CONTENT="Fig. 131. Details of Weaving."/>
+            <String CONTENT="a (??/????), Coiled Basket, nat. size; b (??/????), Open-work Basket, nat. size; c (??/????), Rush Mat, ½ nat. size; d (??/????), Grass Mat, nat. size; e (??/????),"/>
+            <String CONTENT="Small Rush Mat, ½ nat. size; f (??/????), Rush Mat, ½ nat. size; g (??/????), Skin Blanket, ½ nat. size; h (??/????), Square Bag, ½ nat. size;"/>
+            <String CONTENT="i (??/????), Round Bag, ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

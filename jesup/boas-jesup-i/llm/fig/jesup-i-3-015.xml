@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-015.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 3a2f9b155f65486b; in.verdict: review/3-015/leaf.json; in.verdict_sha256: 9479d9924999163585cc533990bf4277f48b62a085cc9d0e7769ee3c9ba6264d</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="2215" VPOS="2019" WIDTH="1538" HEIGHT="1271" ID="fig_3-015_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2215 2019 3753 2019 3753 3290 2215 3290"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2155" VPOS="3290" WIDTH="1575" HEIGHT="145" ID="fig_3-015_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2155 3290 3730 3290 3730 3435 2155 3435"/>
+          </Shape>
+          <TextLine ID="fig_3-015_002_l1" HPOS="2155" VPOS="3290" WIDTH="1575" HEIGHT="145">
+            <String CONTENT="Fig. 32 (??/????). Mortar or Anvil. Found on surface. ¼ nat"/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="271" VPOS="3936" WIDTH="2393" HEIGHT="1361" ID="fig_3-015_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="271 3936 2664 3936 2664 5297 271 5297"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="480" VPOS="5320" WIDTH="2010" HEIGHT="100" ID="fig_3-015_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="480 5320 2490 5320 2490 5420 480 5420"/>
+          </Shape>
+          <TextLine ID="fig_3-015_004_l1" HPOS="480" VPOS="5320" WIDTH="2010" HEIGHT="100">
+            <String CONTENT="Fig. 33 (??/????). Rubbed Sandstone Slab. Found on surface. About ⅙ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

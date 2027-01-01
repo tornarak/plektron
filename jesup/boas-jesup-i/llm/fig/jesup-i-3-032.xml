@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-032.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: e5c776b74b0534e1; in.verdict: review/3-032/leaf.json; in.verdict_sha256: a9bfd269a53aa607a3507e46436610891777c15e84026da9f78590b66c83e2e1</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="4035" VPOS="1240" WIDTH="188" HEIGHT="1613" ID="fig_3-032_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="4035 1240 4223 1240 4223 2853 4035 2853"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="931" VPOS="1254" WIDTH="185" HEIGHT="1686" ID="fig_3-032_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="931 1254 1116 1254 1116 2940 931 2940"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3915" VPOS="2865" WIDTH="453" HEIGHT="343" ID="fig_3-032_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3915 2865 4368 2865 4368 3208 3915 3208"/>
+          </Shape>
+          <TextLine ID="fig_3-032_003_l1" HPOS="3915" VPOS="2865" WIDTH="453" HEIGHT="343">
+            <String CONTENT="Fig. 108 (??/????)."/>
+            <String CONTENT="Bone Awl dec-"/>
+            <String CONTENT="orated with In-"/>
+            <String CONTENT="cised Lines."/>
+            <String CONTENT="Found on sur-"/>
+            <String CONTENT="face. ¾ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="808" VPOS="2942" WIDTH="450" HEIGHT="300" ID="fig_3-032_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="808 2942 1258 2942 1258 3242 808 3242"/>
+          </Shape>
+          <TextLine ID="fig_3-032_004_l1" HPOS="808" VPOS="2942" WIDTH="450" HEIGHT="300">
+            <String CONTENT="Fig. 107 (??/????)."/>
+            <String CONTENT="Implement"/>
+            <String CONTENT="made of Antler."/>
+            <String CONTENT="Found in grave."/>
+            <String CONTENT="½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2508" VPOS="3385" WIDTH="705" HEIGHT="2503" ID="fig_3-032_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2508 3385 3213 3385 3213 5888 2508 5888"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3529" VPOS="3418" WIDTH="740" HEIGHT="2465" ID="fig_3-032_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3529 3418 4269 3418 4269 5883 3529 5883"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2456" VPOS="5880" WIDTH="1859" HEIGHT="106" ID="fig_3-032_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2456 5880 4315 5880 4315 5986 2456 5986"/>
+          </Shape>
+          <TextLine ID="fig_3-032_007_l1" HPOS="2456" VPOS="5880" WIDTH="1859" HEIGHT="106">
+            <String CONTENT="Fig. 109 (??/????). Implement made of Antler. Found in grave. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2456" VPOS="5948" WIDTH="794" HEIGHT="102" ID="fig_3-032_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2456 5948 3250 5948 3250 6050 2456 6050"/>
+          </Shape>
+          <TextLine ID="fig_3-032_008_l1" HPOS="2456" VPOS="5948" WIDTH="794" HEIGHT="102">
+            <String CONTENT="Fig. 110. Reverse of Fig. 109."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

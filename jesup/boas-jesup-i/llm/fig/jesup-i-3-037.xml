@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-037.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: f014db48defd8f50; in.verdict: review/3-037/leaf.json; in.verdict_sha256: aff971211b1706363209397bbae45db152c4dd405fb0a9e5959274c8875dce15</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="3277" VPOS="1761" WIDTH="428" HEIGHT="1206" ID="fig_3-037_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3277 1761 3705 1761 3705 2967 3277 2967"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3155" VPOS="2990" WIDTH="615" HEIGHT="245" ID="fig_3-037_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3155 2990 3770 2990 3770 3235 3155 3235"/>
+          </Shape>
+          <TextLine ID="fig_3-037_002_l1" HPOS="3155" VPOS="2990" WIDTH="615" HEIGHT="245">
+            <String CONTENT="Fig. 117 (??/????). Roll"/>
+            <String CONTENT="of Birch-Bark. Found"/>
+            <String CONTENT="in excavating. ½ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

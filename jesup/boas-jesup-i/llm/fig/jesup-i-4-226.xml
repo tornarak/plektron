@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-226.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 51c44e15b5167f9c; in.verdict: review/4-226/leaf.json; in.verdict_sha256: af0c02c92553d19b9884c23fa4648e0c4a4ef46f2e778dedf558a23d22428d7f</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1269" VPOS="1518" WIDTH="1316" HEIGHT="1877" ID="fig_4-226_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1269 1518 2585 1518 2585 3395 1269 3395"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2737" VPOS="1675" WIDTH="1141" HEIGHT="1708" ID="fig_4-226_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2737 1675 3878 1675 3878 3383 2737 3383"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2720" VPOS="3430" WIDTH="1190" HEIGHT="150" ID="fig_4-226_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2720 3430 3910 3430 3910 3580 2720 3580"/>
+          </Shape>
+          <TextLine ID="fig_4-226_003_l1" HPOS="2720" VPOS="3430" WIDTH="1190" HEIGHT="150">
+            <String CONTENT="Fig. 311 (??/????). Arrow Designs on Carrying-"/>
+            <String CONTENT="straps. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1265" VPOS="3435" WIDTH="1330" HEIGHT="150" ID="fig_4-226_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1265 3435 2595 3435 2595 3585 1265 3585"/>
+          </Shape>
+          <TextLine ID="fig_4-226_004_l1" HPOS="1265" VPOS="3435" WIDTH="1330" HEIGHT="150">
+            <String CONTENT="Fig. 310 (??/????). Tobacco-pouch with Design of"/>
+            <String CONTENT="Lizard. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1273" VPOS="3631" WIDTH="2623" HEIGHT="251" ID="fig_4-226_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1273 3631 3896 3631 3896 3882 1273 3882"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1700" VPOS="3905" WIDTH="1705" HEIGHT="110" ID="fig_4-226_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1700 3905 3405 3905 3405 4015 1700 4015"/>
+          </Shape>
+          <TextLine ID="fig_4-226_006_l1" HPOS="1700" VPOS="3905" WIDTH="1705" HEIGHT="110">
+            <String CONTENT="Fig. 312 (??/????). Beaded Necklace with Snake Design. ⅕ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3474" VPOS="4369" WIDTH="1299" HEIGHT="1396" ID="fig_4-226_007" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3474 4369 4773 4369 4773 5765 3474 5765"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3445" VPOS="5770" WIDTH="1370" HEIGHT="150" ID="fig_4-226_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3445 5770 4815 5770 4815 5920 3445 5920"/>
+          </Shape>
+          <TextLine ID="fig_4-226_008_l1" HPOS="3445" VPOS="5770" WIDTH="1370" HEIGHT="150">
+            <String CONTENT="Fig. 313 (??/????). Fringe showing Rhythmic Repe-"/>
+            <String CONTENT="tition of Five Elements. ⅓ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

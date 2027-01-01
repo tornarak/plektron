@@ -1024,6 +1024,9 @@ exemptions, `validate_page`/`validate_corpus`, the blot sweep, the segtrain
 assembly and the predictor. **Errors are mechanical and set the exit code;
 the ordering assumptions are warnings.**
 
+**`zones_heads.py`** — `zones heads`: one running-head band where the machine's bands over a page's
+head are wrong, the head known by the book's own words (`running_heads`).
+
 **`zones_rule.py`** — `zones propose`: a page's zones by rule off its text
 layer's rows and the scan, for a text whose config carries a `text_rule` block.
 `derive` is pure (rows and a mask in, bands out); `propose` refuses a ruled leaf,

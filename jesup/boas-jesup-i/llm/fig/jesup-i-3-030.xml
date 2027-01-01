@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-030.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 086ff160f2354d8f; in.verdict: review/3-030/leaf.json; in.verdict_sha256: 158e36d1daa7c5f7a960cc7a8a8ba89418e390ea6e3ef7a02084c28727a85b77</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="3907" VPOS="1392" WIDTH="265" HEIGHT="1935" ID="fig_3-030_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3907 1392 4172 1392 4172 3327 3907 3327"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="832" VPOS="1756" WIDTH="653" HEIGHT="913" ID="fig_3-030_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="832 1756 1485 1756 1485 2669 832 2669"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="783" VPOS="2678" WIDTH="755" HEIGHT="192" ID="fig_3-030_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="783 2678 1538 2678 1538 2870 783 2870"/>
+          </Shape>
+          <TextLine ID="fig_3-030_003_l1" HPOS="783" VPOS="2678" WIDTH="755" HEIGHT="192">
+            <String CONTENT="Fig. 101 (??/????A). Astraga-"/>
+            <String CONTENT="lus Bone. Found in excavat-"/>
+            <String CONTENT="ing. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="810" VPOS="3250" WIDTH="438" HEIGHT="2522" ID="fig_3-030_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="810 3250 1248 3250 1248 5772 810 5772"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3810" VPOS="3315" WIDTH="432" HEIGHT="247" ID="fig_3-030_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3810 3315 4242 3315 4242 3562 3810 3562"/>
+          </Shape>
+          <TextLine ID="fig_3-030_005_l1" HPOS="3810" VPOS="3315" WIDTH="432" HEIGHT="247">
+            <String CONTENT="Fig. 102 (??/????)."/>
+            <String CONTENT="Bone Tube."/>
+            <String CONTENT="Found on sur-"/>
+            <String CONTENT="face. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3286" VPOS="3900" WIDTH="412" HEIGHT="1721" ID="fig_3-030_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3286 3900 3698 3900 3698 5621 3286 5621"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3835" VPOS="3919" WIDTH="400" HEIGHT="1091" ID="fig_3-030_007" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3835 3919 4235 3919 4235 5010 3835 5010"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3770" VPOS="5055" WIDTH="435" HEIGHT="100" ID="fig_3-030_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3770 5055 4205 5055 4205 5155 3770 5155"/>
+          </Shape>
+          <TextLine ID="fig_3-030_008_l1" HPOS="3770" VPOS="5055" WIDTH="435" HEIGHT="100">
+            <String CONTENT="Fig. 105 (394A)"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3285" VPOS="5618" WIDTH="420" HEIGHT="97" ID="fig_3-030_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3285 5618 3705 5618 3705 5715 3285 5715"/>
+          </Shape>
+          <TextLine ID="fig_3-030_009_l1" HPOS="3285" VPOS="5618" WIDTH="420" HEIGHT="97">
+            <String CONTENT="Fig. 104 (3090)"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3225" VPOS="5725" WIDTH="1047" HEIGHT="290" ID="fig_3-030_010" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3225 5725 4272 5725 4272 6015 3225 6015"/>
+          </Shape>
+          <TextLine ID="fig_3-030_010_l1" HPOS="3225" VPOS="5725" WIDTH="1047" HEIGHT="290">
+            <String CONTENT="Pipes made of Steatite or nearly Al-"/>
+            <String CONTENT="lied Material. Lytton, B. C. ⅔ nat. size."/>
+            <String CONTENT="(Drawn from a photograph of specimens"/>
+            <String CONTENT="in the Museum of the Geol. Surv. of"/>
+            <String CONTENT="Canada.)"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="712" VPOS="5790" WIDTH="618" HEIGHT="242" ID="fig_3-030_011" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="712 5790 1330 5790 1330 6032 712 6032"/>
+          </Shape>
+          <TextLine ID="fig_3-030_011_l1" HPOS="712" VPOS="5790" WIDTH="618" HEIGHT="242">
+            <String CONTENT="Fig. 103 (??/????). Frag-"/>
+            <String CONTENT="ment of a Steatite Pipe."/>
+            <String CONTENT="Found in grave. ¾ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

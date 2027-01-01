@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-1-049.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: b2680f2d8c1a1655; in.verdict: review/1-049/leaf.json; in.verdict_sha256: 66c8384eaba049a1f655491ccc82644390b084bb3e1d20bcd226cd0f788709bb</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6417" HEIGHT="8309" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6417" HEIGHT="8309">
+        <TextBlock HPOS="666" VPOS="576" WIDTH="4710" HEIGHT="6613" ID="fig_1-049_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="666 576 5376 576 5376 7189 666 7189"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1470" VPOS="7370" WIDTH="3110" HEIGHT="135" ID="fig_1-049_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1470 7370 4580 7370 4580 7505 1470 7505"/>
+          </Shape>
+          <TextLine ID="fig_1-049_002_l1" HPOS="1470" VPOS="7370" WIDTH="3110" HEIGHT="135">
+            <String CONTENT="Facial Paintings of the Indians of Northern British Columbia."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

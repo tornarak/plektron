@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-237.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: e10915b78facee7f; in.verdict: review/4-237/leaf.json; in.verdict_sha256: e77eb2ab50559f9abf5c435f476729b62892a75ea77ba6d039736924ae014e27</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="603" VPOS="580" WIDTH="4070" HEIGHT="3002" ID="fig_4-237_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="603 580 4673 580 4673 3582 603 3582"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2110" VPOS="3650" WIDTH="1110" HEIGHT="115" ID="fig_4-237_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2110 3650 3220 3650 3220 3765 2110 3765"/>
+          </Shape>
+          <TextLine ID="fig_4-237_002_l1" HPOS="2110" VPOS="3650" WIDTH="1110" HEIGHT="115">
+            <String CONTENT="Fig 1. Underground House."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="604" VPOS="3864" WIDTH="4060" HEIGHT="3005" ID="fig_4-237_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="604 3864 4664 3864 4664 6869 604 6869"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1905" VPOS="6950" WIDTH="1540" HEIGHT="115" ID="fig_4-237_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1905 6950 3445 6950 3445 7065 1905 7065"/>
+          </Shape>
+          <TextLine ID="fig_4-237_004_l1" HPOS="1905" VPOS="6950" WIDTH="1540" HEIGHT="115">
+            <String CONTENT="Fig. 2. Interior of Underground House."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

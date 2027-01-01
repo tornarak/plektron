@@ -1,0 +1,16 @@
+{
+  "stem": "jesup-i",
+  "prose_langs": ["en", "la"],
+  "native_langs": ["blc", "thp", "hai", "tsi", "lil"],
+  "dpi": 600,
+  "parts": [
+    {"n": 1, "pdf": "M02Pt01"},
+    {"n": 2, "pdf": "M02Pt02"},
+    {"n": 3, "pdf": "M02Pt03"},
+    {"n": 4, "pdf": "M02Pt04"},
+    {"n": 5, "pdf": "M02Pt05"},
+    {"n": 6, "pdf": "M02Pt06"}
+  ],
+  "masterless": ["1-001", "3-001", "3-043", "4-001", "4-253", "5-001", "6-001"],
+  "reader": "page-reader"
+}

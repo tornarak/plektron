@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-012.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c5e3b8db7521bb9f; in.verdict: review/3-012/leaf.json; in.verdict_sha256: 10b0fd4e2d250b330fab1a17f135f6ee3c10761c1be8e38957f4466d0af5edcb</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="898" VPOS="1297" WIDTH="1150" HEIGHT="1148" ID="fig_3-012_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="898 1297 2048 1297 2048 2445 898 2445"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="855" VPOS="2435" WIDTH="1260" HEIGHT="380" ID="fig_3-012_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="855 2435 2115 2435 2115 2815 855 2815"/>
+          </Shape>
+          <TextLine ID="fig_3-012_002_l1" HPOS="855" VPOS="2435" WIDTH="1260" HEIGHT="380">
+            <String CONTENT="Fig. 6 Fig. 7"/>
+            <String CONTENT="Chipped Points of Glassy Basalt. ⅘ nat. size."/>
+            <String CONTENT="Fig. 6 (??/????a). Found in grave."/>
+            <String CONTENT="Fig. 7 (??/????a). Found on surface, in unfin-"/>
+            <String CONTENT="ished state."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1089" VPOS="3184" WIDTH="3110" HEIGHT="877" ID="fig_3-012_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1089 3184 4199 3184 4199 4061 1089 4061"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1220" VPOS="4050" WIDTH="2630" HEIGHT="335" ID="fig_3-012_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1220 4050 3850 4050 3850 4385 1220 4385"/>
+          </Shape>
+          <TextLine ID="fig_3-012_004_l1" HPOS="1220" VPOS="4050" WIDTH="2630" HEIGHT="335">
+            <String CONTENT="Fig. 8 Fig. 9 Fig. 10 Fig. 11 Fig. 12 Fig. 13"/>
+            <String CONTENT="Fantastic Forms chipped from Glassy Basalt. Nat. size."/>
+            <String CONTENT="Fig. 8 (??/????). Daubed with red ochre. Found on surface."/>
+            <String CONTENT="Fig. 9 (??/????a), Fig. 10 (??/????), Fig. 11 (??/????), Fig. 12 (??/????), Fig. 13 (??/????). Found in excavating."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1149" VPOS="4371" WIDTH="2928" HEIGHT="1044" ID="fig_3-012_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1149 4371 4077 4371 4077 5415 1149 5415"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1160" VPOS="5415" WIDTH="2920" HEIGHT="260" ID="fig_3-012_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1160 5415 4080 5415 4080 5675 1160 5675"/>
+          </Shape>
+          <TextLine ID="fig_3-012_006_l1" HPOS="1160" VPOS="5415" WIDTH="2920" HEIGHT="260">
+            <String CONTENT="Fig. 14 (981) Fig. 15 (976) Fig. 16 (990) Fig. 17 (989) Fig. 18 (986) Fig. 19 (984)"/>
+            <String CONTENT="Fantastic Forms chipped from Glassy Basalt. ⅘ nat. size. Lytton or Kamloops."/>
+            <String CONTENT="(From drawings, by Miss E. H. Woods, of specimens in the Provincial Museum, Victoria, B. C.)"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

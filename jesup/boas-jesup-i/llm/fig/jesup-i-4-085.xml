@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-085.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 9e6f6e81d0c2d062; in.verdict: review/4-085/leaf.json; in.verdict_sha256: 081154adef3a322a449973b5ed9197cad149d4362eb475ef3fd425b1ad93bd3a</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="681" VPOS="2112" WIDTH="2399" HEIGHT="1872" ID="fig_4-085_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="681 2112 3080 2112 3080 3984 681 3984"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1555" VPOS="3980" WIDTH="660" HEIGHT="95" ID="fig_4-085_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1555 3980 2215 3980 2215 4075 1555 4075"/>
+          </Shape>
+          <TextLine ID="fig_4-085_002_l1" HPOS="1555" VPOS="3980" WIDTH="660" HEIGHT="95">
+            <String CONTENT="Fig. 223 (??/????). Quiver."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1957" VPOS="4815" WIDTH="2242" HEIGHT="1557" ID="fig_4-085_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1957 4815 4199 4815 4199 6372 1957 6372"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2600" VPOS="6360" WIDTH="920" HEIGHT="100" ID="fig_4-085_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2600 6360 3520 6360 3520 6460 2600 6460"/>
+          </Shape>
+          <TextLine ID="fig_4-085_004_l1" HPOS="2600" VPOS="6360" WIDTH="920" HEIGHT="100">
+            <String CONTENT="Fig. 224 (??/????). Sagebrush Quiver."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

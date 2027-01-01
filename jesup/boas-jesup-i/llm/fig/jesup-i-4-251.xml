@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-251.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 9f4f39cac1b2b379; in.verdict: review/4-251/leaf.json; in.verdict_sha256: b9ecbb54faa12f7fba91da993d6fdc46df99684bec90c046242f102f7d8fa23f</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="444" VPOS="777" WIDTH="4160" HEIGHT="5948" ID="fig_4-251_001" TAGREFS="BT1" ROTATION="90">
+          <Shape>
+            <Polygon POINTS="444 777 4604 777 4604 6725 444 6725"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4670" VPOS="3360" WIDTH="120" HEIGHT="740" ID="fig_4-251_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="4670 3360 4790 3360 4790 4100 4670 4100"/>
+          </Shape>
+          <TextLine ID="fig_4-251_002_l1" HPOS="4670" VPOS="3360" WIDTH="120" HEIGHT="740">
+            <String CONTENT="Rock-Paintings."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

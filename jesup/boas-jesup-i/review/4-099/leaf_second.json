@@ -1,0 +1,11 @@
+{"ref": "4-099", "kind": "text", "boxes_sha256": "052c3b4d94745af2",
+ "pictures": [{"keep": "P1"}, {"keep": "P2"}, {"keep": "P3"}],
+ "captions": [
+  {"of": [1], "box": [895, 4730, 1115, 4785], "lines": ["Fig. 240."]},
+  {"of": [2], "box": [1905, 4730, 2120, 4785], "lines": ["Fig. 241."]},
+  {"of": [3], "box": [3185, 4725, 3405, 4785], "lines": ["Fig. 242."]},
+  {"of": [1, 2, 3], "box": [1300, 4810, 3325, 4940],
+   "lines": ["Figs. 240 (??/????), 241 (??/????). Snowshoes, “Stuwiˊxamux Sole” Type. ⅒ nat. size.",
+             "Fig. 242 (??/????). Ordinary Snowshoe. 1/? nat. size."]}
+ ],
+ "notes": ["Fig. 242 caption: the denominator of the scale before 'nat. size' cannot be read at scan size; written 1/?."]}

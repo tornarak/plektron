@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-143.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 03fd4a7ee6b7afe0; in.verdict: review/4-143/leaf.json; in.verdict_sha256: c3cda8e9bc54c4f668af12c3e1fdc0f71f5bfb2e1b5ee82192de8aafebaf35b2</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="750" VPOS="1762" WIDTH="2618" HEIGHT="783" ID="fig_4-143_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="750 1762 3368 1762 3368 2545 750 2545"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3610" VPOS="1800" WIDTH="560" HEIGHT="808" ID="fig_4-143_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3610 1800 4170 1800 4170 2608 3610 2608"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3780" VPOS="2613" WIDTH="255" HEIGHT="95" ID="fig_4-143_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3780 2613 4035 2613 4035 2708 3780 2708"/>
+          </Shape>
+          <TextLine ID="fig_4-143_003_l1" HPOS="3780" VPOS="2613" WIDTH="255" HEIGHT="95">
+            <String CONTENT="Fig. 272."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1890" VPOS="2623" WIDTH="255" HEIGHT="92" ID="fig_4-143_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1890 2623 2145 2623 2145 2715 1890 2715"/>
+          </Shape>
+          <TextLine ID="fig_4-143_004_l1" HPOS="1890" VPOS="2623" WIDTH="255" HEIGHT="92">
+            <String CONTENT="Fig. 271."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3272" VPOS="3015" WIDTH="916" HEIGHT="1225" ID="fig_4-143_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3272 3015 4188 3015 4188 4240 3272 4240"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="742" VPOS="3130" WIDTH="2203" HEIGHT="1058" ID="fig_4-143_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="742 3130 2945 3130 2945 4188 742 4188"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3630" VPOS="4275" WIDTH="260" HEIGHT="95" ID="fig_4-143_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3630 4275 3890 4275 3890 4370 3630 4370"/>
+          </Shape>
+          <TextLine ID="fig_4-143_007_l1" HPOS="3630" VPOS="4275" WIDTH="260" HEIGHT="95">
+            <String CONTENT="Fig. 274."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1690" VPOS="4278" WIDTH="265" HEIGHT="97" ID="fig_4-143_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1690 4278 1955 4278 1955 4375 1690 4375"/>
+          </Shape>
+          <TextLine ID="fig_4-143_008_l1" HPOS="1690" VPOS="4278" WIDTH="265" HEIGHT="97">
+            <String CONTENT="Fig. 273."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="758" VPOS="4742" WIDTH="397" HEIGHT="694" ID="fig_4-143_009" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="758 4742 1155 4742 1155 5436 758 5436"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1430" VPOS="4768" WIDTH="2762" HEIGHT="685" ID="fig_4-143_010" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1430 4768 4192 4768 4192 5453 1430 5453"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2652" VPOS="5460" WIDTH="258" HEIGHT="97" ID="fig_4-143_011" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2652 5460 2910 5460 2910 5557 2652 5557"/>
+          </Shape>
+          <TextLine ID="fig_4-143_011_l1" HPOS="2652" VPOS="5460" WIDTH="258" HEIGHT="97">
+            <String CONTENT="Fig. 276."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="805" VPOS="5462" WIDTH="255" HEIGHT="103" ID="fig_4-143_012" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="805 5462 1060 5462 1060 5565 805 5565"/>
+          </Shape>
+          <TextLine ID="fig_4-143_012_l1" HPOS="805" VPOS="5462" WIDTH="255" HEIGHT="103">
+            <String CONTENT="Fig. 275."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1058" VPOS="5912" WIDTH="2820" HEIGHT="640" ID="fig_4-143_013" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1058 5912 3878 5912 3878 6552 1058 6552"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2495" VPOS="6555" WIDTH="250" HEIGHT="101" ID="fig_4-143_014" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2495 6555 2745 6555 2745 6656 2495 6656"/>
+          </Shape>
+          <TextLine ID="fig_4-143_014_l1" HPOS="2495" VPOS="6555" WIDTH="250" HEIGHT="101">
+            <String CONTENT="Fig. 277."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="780" VPOS="6672" WIDTH="3375" HEIGHT="116" ID="fig_4-143_015" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="780 6672 4155 6672 4155 6788 780 6788"/>
+          </Shape>
+          <TextLine ID="fig_4-143_015_l1" HPOS="780" VPOS="6672" WIDTH="3375" HEIGHT="116">
+            <String CONTENT="Figs. 271 (??/????), 272 (??/????), 273 (??/????), 274 (??/????), 275 (??/????), 276 (??/???? A), 277 (??/????). Pipes. Fig. 276, ⅓ nat. size; others, ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

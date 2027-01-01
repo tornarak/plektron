@@ -1,0 +1,80 @@
+{
+  "_about": "Page-zone segmentation, this volume's tier: its column and tolerances, laid key by key over the workspace's ../config/zones.json (types, keys, actions, figure track). The book is at 600 dpi. The values measured here say so in _provenance; the rest are The Koryak's.",
+  "_provenance": {
+    "measure": "3548 px: the ink's own width, 3504 px, with the pads below. The median of 127 pages of text with no picture, one in three of them (2027-01-01): 3493 to 3510 in every part, and nine pages in ten within 15 px of it. Narrower are the explanations of the plates, 2902 to 3196.",
+    "fallback_x0": "Each part's median left edge of the ink, less the pad. The edge itself wanders by up to 1,600 px in a part, so every page is measured.",
+    "unmeasured": "The pads, the anchor's other fields, the view, the paragraph split and the three tolerances are The Koryak's."
+  },
+  "view": {
+    "column_margin": 0.15,
+    "edge_band_px": 80,
+    "edge_overlap_px": 140,
+    "content_pad_px": 110,
+    "content_ink_fraction": 0.004
+  },
+  "columns": {
+    "parts": {
+      "1": {
+        "measure": 3548,
+        "fallback_x0": 803
+      },
+      "2": {
+        "measure": 3548,
+        "fallback_x0": 1378
+      },
+      "3": {
+        "measure": 3548,
+        "fallback_x0": 908
+      },
+      "4": {
+        "measure": 3548,
+        "fallback_x0": 1127
+      },
+      "5": {
+        "measure": 3548,
+        "fallback_x0": 1086
+      },
+      "6": {
+        "measure": 3548,
+        "fallback_x0": 902
+      }
+    },
+    "anchor": {
+      "band_top": 0.12,
+      "band_bottom": 0.88,
+      "ink_row_share": 0.02,
+      "max_run_gap_px": 60,
+      "min_run_px": 80,
+      "min_run_share": 0.6,
+      "ink_pad_left": 28,
+      "ink_pad_right": 16
+    }
+  },
+  "paragraph_split": {
+    "indent_px": 80,
+    "labels": [
+      "MainZone-P"
+    ],
+    "min_line_h_px": 12,
+    "min_line_w_px": 100,
+    "margin_pct": 25,
+    "consolidate": "down"
+  },
+  "width_tolerance_px": 80,
+  "min_zone_h_px": 60,
+  "max_overlap_px": 16,
+  "running_heads": [
+    "INTRODUCTION.",
+    "OPERATIONS OF THE EXPEDITION IN 1897.",
+    "BOAS, FACIAL PAINTINGS OF THE INDIANS",
+    "OF NORTHERN BRITISH COLUMBIA.",
+    "BOAS, FACIAL PAINTINGS, ETC.",
+    "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS.",
+    "SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+    "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA.",
+    "FARRAND, BASKETRY DESIGNS OF THE SALISH INDIANS.",
+    "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+    "CONTENTS.",
+    "APPENDIX."
+  ]
+}

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-219.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 78fdf2d0cfb4c0ad; in.verdict: review/4-219/leaf.json; in.verdict_sha256: 394d5223359018463d76067a11ca520e98da93fcfd1c24af96f083b7b021d170</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="2820" VPOS="1906" WIDTH="1157" HEIGHT="2422" ID="fig_4-219_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2820 1906 3977 1906 3977 4328 2820 4328"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2778" VPOS="4328" WIDTH="1245" HEIGHT="150" ID="fig_4-219_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2778 4328 4023 4328 4023 4478 2778 4478"/>
+          </Shape>
+          <TextLine ID="fig_4-219_002_l1" HPOS="2778" VPOS="4328" WIDTH="1245" HEIGHT="150">
+            <String CONTENT="Fig. 297 (??/????). House Ornament represent-"/>
+            <String CONTENT="ing a Man. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

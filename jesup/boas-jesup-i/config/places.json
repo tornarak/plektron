@@ -1,0 +1,20 @@
+{
+  "_about": "Where this book's drafts are known to go wrong, as places for a reader to look at (harness/brief.py). `find` is matched in each native word of the draft, NFD. `ask` names every letter it may be and never which: two readers given an answer would give it back.",
+  "places": [
+    {
+      "find": "(?<=[kgxqptcsKGXQPTCS˙])[lɪ](?=[a-zᴀᴇɪʟˊ˙]|$)",
+      "ask": "An `l`, `ɪ` or `!` after a consonant. Which is it? Look at the foot: a `!` has a dot under a gap.",
+      "_why": "The recognizer writes this book's `!` as `l` or `ɪ`: 2-009 k˙!x˙iʟōˊʟsux came out k˙lx˙i…, 2-040 Sat!iˊla came out Satlɪˊla (2027-01-01)."
+    },
+    {
+      "find": "[’‘ˊ-](?=[a-zA-Zᴀᴇɪʟ])",
+      "ask": "A mark inside the word. Is it the stroke of stress `ˊ`, the curled letter `ʼ`, a raised dot `˙`, a hyphen `-`, or a dot and a comma both?",
+      "_why": "2-040 prints one name five times with a raised dot and a comma after its k, and the draft has it four ways (read at 600 dpi, 2027-01-01)."
+    },
+    {
+      "find": "i(?![̂̄̈̆])(?=[a-zˊ˙ʟ]*$)",
+      "ask": "An `i` near the end of the word. Is it `i` with its dot, or `î` with a roof, perhaps half worn away?",
+      "_why": "2-040 L9 and L14 print a roof the draft leaves out, and on its last line the roof is worn to one stroke (read at 600 dpi, 2027-01-01)."
+    }
+  ]
+}

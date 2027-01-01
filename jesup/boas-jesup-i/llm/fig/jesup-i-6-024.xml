@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-024.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 20553823569ef6af; in.verdict: review/6-024/leaf.json; in.verdict_sha256: 9cd33dfac4ac757d222afbbf118e86f9de627edf1edde0e8849df900e56c4700</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="1056" VPOS="2143" WIDTH="473" HEIGHT="2243" ID="fig_6-024_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1056 2143 1529 2143 1529 4386 1056 4386"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2653" VPOS="2770" WIDTH="1862" HEIGHT="1624" ID="fig_6-024_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2653 2770 4515 2770 4515 4394 2653 4394"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="995" VPOS="4378" WIDTH="560" HEIGHT="262" ID="fig_6-024_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="995 4378 1555 4378 1555 4640 995 4640"/>
+          </Shape>
+          <TextLine ID="fig_6-024_003_l1" HPOS="995" VPOS="4378" WIDTH="560" HEIGHT="262">
+            <String CONTENT="Fig. 356 (??/????)."/>
+            <String CONTENT="Scraper made of a"/>
+            <String CONTENT="Scapula. Spences"/>
+            <String CONTENT="Bridge. ½ nat. size"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2820" VPOS="4405" WIDTH="1520" HEIGHT="185" ID="fig_6-024_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2820 4405 4340 4405 4340 4590 2820 4590"/>
+          </Shape>
+          <TextLine ID="fig_6-024_004_l1" HPOS="2820" VPOS="4405" WIDTH="1520" HEIGHT="185">
+            <String CONTENT="Fig. 357. Awls. Kamloops. ½ nat. size."/>
+            <String CONTENT="a (??/????), b (??/????), c (??/????), Bone Awls; d (??/????), Iron Awl."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-025.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 41392bb602fe18d3; in.verdict: review/6-025/leaf.json; in.verdict_sha256: 72da4b9fb3a463c449e4aa8f229675fe7822f26b77dbc3b9abfa5851866389bb</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="2812" VPOS="2020" WIDTH="1601" HEIGHT="3229" ID="fig_6-025_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2812 2020 4413 2020 4413 5249 2812 5249"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2790" VPOS="5265" WIDTH="1650" HEIGHT="225" ID="fig_6-025_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2790 5265 4440 5265 4440 5490 2790 5490"/>
+          </Shape>
+          <TextLine ID="fig_6-025_002_l1" HPOS="2790" VPOS="5265" WIDTH="1650" HEIGHT="225">
+            <String CONTENT="Fig. 358. Bone Needles. ½ nat. size."/>
+            <String CONTENT="a (??/????), b (??/????), Nicola Lake; c (??/????a), d (??/????a), e (??/????),"/>
+            <String CONTENT="f (??/????), g (??/????), Kamloops."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

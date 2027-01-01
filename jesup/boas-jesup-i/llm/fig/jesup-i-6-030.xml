@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-030.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 4daa3cb66c91f227; in.verdict: review/6-030/leaf.json; in.verdict_sha256: b33306d698f0fb7b959fb6a0201312d870d10fcce0ad34578a62fa0ff47249ff</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="2025" VPOS="1915" WIDTH="235" HEIGHT="810" ID="fig_6-030_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2025 1915 2260 1915 2260 2725 2025 2725"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1075" VPOS="2075" WIDTH="660" HEIGHT="650" ID="fig_6-030_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1075 2075 1735 2075 1735 2725 1075 2725"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2515" VPOS="2105" WIDTH="225" HEIGHT="620" ID="fig_6-030_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2515 2105 2740 2105 2740 2725 2515 2725"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2925" VPOS="2260" WIDTH="235" HEIGHT="465" ID="fig_6-030_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2925 2260 3160 2260 3160 2725 2925 2725"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1215" VPOS="2762" WIDTH="1455" HEIGHT="100" ID="fig_6-030_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1215 2762 2670 2762 2670 2862 1215 2862"/>
+          </Shape>
+          <TextLine ID="fig_6-030_005_l1" HPOS="1215" VPOS="2762" WIDTH="1455" HEIGHT="100">
+            <String CONTENT="Fig. 367 (??/????). Bone Pendant. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1215" VPOS="2845" WIDTH="1835" HEIGHT="100" ID="fig_6-030_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1215 2845 3050 2845 3050 2945 1215 2945"/>
+          </Shape>
+          <TextLine ID="fig_6-030_006_l1" HPOS="1215" VPOS="2845" WIDTH="1835" HEIGHT="100">
+            <String CONTENT="Fig. 368 (??/????). Pendant made of Bear’s Claw. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1215" VPOS="2928" WIDTH="1920" HEIGHT="102" ID="fig_6-030_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1215 2928 3135 2928 3135 3030 1215 3030"/>
+          </Shape>
+          <TextLine ID="fig_6-030_007_l1" HPOS="1215" VPOS="2928" WIDTH="1920" HEIGHT="102">
+            <String CONTENT="Fig. 369 (??/????). Pendant made of Incisor of Deer. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1215" VPOS="3012" WIDTH="1380" HEIGHT="100" ID="fig_6-030_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1215 3012 2595 3012 2595 3112 1215 3112"/>
+          </Shape>
+          <TextLine ID="fig_6-030_008_l1" HPOS="1215" VPOS="3012" WIDTH="1380" HEIGHT="100">
+            <String CONTENT="Fig. 370 (??/????a). Bone Bead. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

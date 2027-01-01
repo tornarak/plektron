@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-046.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 31f20f735829e969; in.verdict: review/4-046/leaf.json; in.verdict_sha256: 58c5df6aa030dd4fa6c70b4f8e5a9beaeec8836c39e55c6896c4d347166de7f7</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1185" VPOS="1540" WIDTH="1520" HEIGHT="1095" ID="fig_4-046_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1185 1540 2705 1540 2705 2635 1185 2635"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2740" VPOS="2030" WIDTH="2050" HEIGHT="610" ID="fig_4-046_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2740 2030 4790 2030 4790 2640 2740 2640"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1745" VPOS="2645" WIDTH="2475" HEIGHT="290" ID="fig_4-046_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1745 2645 4220 2645 4220 2935 1745 2935"/>
+          </Shape>
+          <TextLine ID="fig_4-046_003_l1" HPOS="1745" VPOS="2645" WIDTH="2475" HEIGHT="290">
+            <String CONTENT="Fig. 153. Fig. 154."/>
+            <String CONTENT="Fig. 153 (??/????). Stone Vessel representing a Frog. Length, 13 inches."/>
+            <String CONTENT="Fig. 154 (??/????). Stone Vessel representing a Cup with Snake coiled around it. Length, 17 inches."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1805" VPOS="3365" WIDTH="2355" HEIGHT="355" ID="fig_4-046_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1805 3365 4160 3365 4160 3720 1805 3720"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2320" VPOS="3750" WIDTH="1350" HEIGHT="110" ID="fig_4-046_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2320 3750 3670 3750 3670 3860 2320 3860"/>
+          </Shape>
+          <TextLine ID="fig_4-046_005_l1" HPOS="2320" VPOS="3750" WIDTH="1350" HEIGHT="110">
+            <String CONTENT="Fig. 155 (??/????). Wooden Tray. Length, 24½ inches."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1190" VPOS="4285" WIDTH="2600" HEIGHT="2110" ID="fig_4-046_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1190 4285 3790 4285 3790 6395 1190 6395"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3920" VPOS="4545" WIDTH="845" HEIGHT="1745" ID="fig_4-046_007" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3920 4545 4765 4545 4765 6290 3920 6290"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3890" VPOS="6320" WIDTH="905" HEIGHT="195" ID="fig_4-046_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3890 6320 4795 6320 4795 6515 3890 6515"/>
+          </Shape>
+          <TextLine ID="fig_4-046_008_l1" HPOS="3890" VPOS="6320" WIDTH="905" HEIGHT="195">
+            <String CONTENT="Fig. 158 (??/????). Spoon made of"/>
+            <String CONTENT="the Skull-Cap of a Deer. ½ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1515" VPOS="6380" WIDTH="1995" HEIGHT="125" ID="fig_4-046_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1515 6380 3510 6380 3510 6505 1515 6505"/>
+          </Shape>
+          <TextLine ID="fig_4-046_009_l1" HPOS="1515" VPOS="6380" WIDTH="1995" HEIGHT="125">
+            <String CONTENT="Figs. 156 (??/????), 157 (??/????). Wooden Spoons. Lengths, 18 inches and 9 inches."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -51,6 +51,13 @@ LANGS: dict[str, str] = {
     "evn": "Evenki (the book's “Tungus”)",
     "niv": "Nivkh (the book's “Gilyak”)",
     "sah": "Sakha (Yakut)",
+    # The coast and plateau of British Columbia, as the Jesup volumes' first gives their words
+    # (the editor, 2027-01-01). A language of Volume I not here has given no word yet.
+    "blc": "Nuxalk (the book's “Bella Coola”)",
+    "thp": "Nlaka’pamux (the book's “Thompson”)",
+    "lil": "St’át’imcets (the book's “Lillooet”)",
+    "hai": "Haida",
+    "tsi": "Tsimshian",
     # What the books are written and cited in: `edition/authorities.json` attests all but
     # `la`, the binomials.
     "da": "Danish",

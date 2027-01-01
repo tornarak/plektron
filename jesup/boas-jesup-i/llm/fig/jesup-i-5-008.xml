@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-5-008.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: f9b8f121ceb389fb; in.verdict: review/5-008/leaf.json; in.verdict_sha256: 82fab9691a1b65f8948b2c60f6b084cd5e8806a0208699286c40a6b6de4a8231</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="985" VPOS="1603" WIDTH="1915" HEIGHT="1185" ID="fig_5-008_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="985 1603 2900 1603 2900 2788 985 2788"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3015" VPOS="1705" WIDTH="1425" HEIGHT="1063" ID="fig_5-008_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3015 1705 4440 1705 4440 2768 3015 2768"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3270" VPOS="2770" WIDTH="955" HEIGHT="108" ID="fig_5-008_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3270 2770 4225 2770 4225 2878 3270 2878"/>
+          </Shape>
+          <TextLine ID="fig_5-008_003_l1" HPOS="3270" VPOS="2770" WIDTH="955" HEIGHT="108">
+            <String CONTENT="Fig. 318 (??/????). Flying-bird Design."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1465" VPOS="2775" WIDTH="965" HEIGHT="107" ID="fig_5-008_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1465 2775 2430 2775 2430 2882 1465 2882"/>
+          </Shape>
+          <TextLine ID="fig_5-008_004_l1" HPOS="1465" VPOS="2775" WIDTH="965" HEIGHT="107">
+            <String CONTENT="Fig. 317 (??/????). Flying-bird Pattern."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3661" VPOS="3228" WIDTH="875" HEIGHT="2409" ID="fig_5-008_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3661 3228 4536 3228 4536 5637 3661 5637"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="993" VPOS="3297" WIDTH="749" HEIGHT="2745" ID="fig_5-008_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="993 3297 1742 3297 1742 6042 993 6042"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3700" VPOS="5660" WIDTH="840" HEIGHT="105" ID="fig_5-008_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3700 5660 4540 5660 4540 5765 3700 5765"/>
+          </Shape>
+          <TextLine ID="fig_5-008_007_l1" HPOS="3700" VPOS="5660" WIDTH="840" HEIGHT="105">
+            <String CONTENT="Fig. 320 (??/????). Snake Pattern."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="980" VPOS="6035" WIDTH="805" HEIGHT="115" ID="fig_5-008_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="980 6035 1785 6035 1785 6150 980 6150"/>
+          </Shape>
+          <TextLine ID="fig_5-008_008_l1" HPOS="980" VPOS="6035" WIDTH="805" HEIGHT="115">
+            <String CONTENT="Fig. 319 (??/????). Snake Pattern."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

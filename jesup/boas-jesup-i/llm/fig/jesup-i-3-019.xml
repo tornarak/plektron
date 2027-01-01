@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-019.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: ececc2a184adfe96; in.verdict: review/3-019/leaf.json; in.verdict_sha256: f64b367bf79634ba094e934b1fbafb6d188ffa50479d91d5b78dde266420b646</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="901" VPOS="1509" WIDTH="2293" HEIGHT="714" ID="fig_3-019_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="901 1509 3194 1509 3194 2223 901 2223"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="930" VPOS="2245" WIDTH="2250" HEIGHT="165" ID="fig_3-019_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="930 2245 3180 2245 3180 2410 930 2410"/>
+          </Shape>
+          <TextLine ID="fig_3-019_002_l1" HPOS="930" VPOS="2245" WIDTH="2250" HEIGHT="165">
+            <String CONTENT="Fig. 44 (??/????). Serpentine Bowlder from which Pieces have been detached. Found on"/>
+            <String CONTENT="surface. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2370" VPOS="3721" WIDTH="1403" HEIGHT="251" ID="fig_3-019_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2370 3721 3773 3721 3773 3972 2370 3972"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="373" VPOS="4000" WIDTH="1790" HEIGHT="1282" ID="fig_3-019_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="373 4000 2163 4000 2163 5282 373 5282"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2335" VPOS="4015" WIDTH="1475" HEIGHT="155" ID="fig_3-019_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2335 4015 3810 4015 3810 4170 2335 4170"/>
+          </Shape>
+          <TextLine ID="fig_3-019_005_l1" HPOS="2335" VPOS="4015" WIDTH="1475" HEIGHT="155">
+            <String CONTENT="Fig. 46 (??/????). Nephrite cut from a Bowlder. Found"/>
+            <String CONTENT="in grave. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2517" VPOS="4171" WIDTH="1182" HEIGHT="1081" ID="fig_3-019_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2517 4171 3699 4171 3699 5252 2517 5252"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2485" VPOS="5315" WIDTH="1280" HEIGHT="155" ID="fig_3-019_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2485 5315 3765 5315 3765 5470 2485 5470"/>
+          </Shape>
+          <TextLine ID="fig_3-019_007_l1" HPOS="2485" VPOS="5315" WIDTH="1280" HEIGHT="155">
+            <String CONTENT="Fig. 47 (??/????A). Grinding-Stone. Found on"/>
+            <String CONTENT="surface. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="435" VPOS="5330" WIDTH="1740" HEIGHT="160" ID="fig_3-019_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="435 5330 2175 5330 2175 5490 435 5490"/>
+          </Shape>
+          <TextLine ID="fig_3-019_008_l1" HPOS="435" VPOS="5330" WIDTH="1740" HEIGHT="160">
+            <String CONTENT="Fig. 45 (??/????). Serpentine Bowlder from which Pieces have been"/>
+            <String CONTENT="detached. Found on surface. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

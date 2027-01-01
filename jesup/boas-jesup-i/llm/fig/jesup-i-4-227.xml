@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-227.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: a9377e6bedc9855f; in.verdict: review/4-227/leaf.json; in.verdict_sha256: f27b114b9c25aa3f50f3b6e68a7c72c66d1eb14f3b2ea3f763d8d0ed89f00e2d</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1465" VPOS="2195" WIDTH="2480" HEIGHT="1700" ID="fig_4-227_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1465 2195 3945 2195 3945 3895 1465 3895"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="285" VPOS="2295" WIDTH="1180" HEIGHT="955" ID="fig_4-227_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="285 2295 1465 2295 1465 3250 285 3250"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="290" VPOS="3250" WIDTH="1000" HEIGHT="500" ID="fig_4-227_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="290 3250 1290 3250 1290 3750 290 3750"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1310" VPOS="3250" WIDTH="155" HEIGHT="550" ID="fig_4-227_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1310 3250 1465 3250 1465 3800 1310 3800"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1615" VPOS="3895" WIDTH="2055" HEIGHT="103" ID="fig_4-227_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1615 3895 3670 3895 3670 3998 1615 3998"/>
+          </Shape>
+          <TextLine ID="fig_4-227_005_l1" HPOS="1615" VPOS="3895" WIDTH="2055" HEIGHT="103">
+            <String CONTENT="Fig. 315, a (??/???? A), Drum (diam., 16 in.); b (??/???? B), Drumstick (length, 11 in.)."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="335" VPOS="3900" WIDTH="1135" HEIGHT="100" ID="fig_4-227_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="335 3900 1470 3900 1470 4000 335 4000"/>
+          </Shape>
+          <TextLine ID="fig_4-227_006_l1" HPOS="335" VPOS="3900" WIDTH="1135" HEIGHT="100">
+            <String CONTENT="Fig. 314 (??/????). Drum. Length of side, 16 in."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-108.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 7f699b98093c9158; in.verdict: review/4-108/leaf.json; in.verdict_sha256: 1bee48aa008332186b529f2342eb72bbcb7f51439daabe8ad3edcf50eb27c26d</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1210" VPOS="2124" WIDTH="2297" HEIGHT="1164" ID="fig_4-108_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1210 2124 3507 2124 3507 3288 1210 3288"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2032" VPOS="3312" WIDTH="660" HEIGHT="100" ID="fig_4-108_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2032 3312 2692 3312 2692 3412 2032 3412"/>
+          </Shape>
+          <TextLine ID="fig_4-108_002_l1" HPOS="2032" VPOS="3312" WIDTH="660" HEIGHT="100">
+            <String CONTENT="Fig. 253 (??/????). Armor."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1309" VPOS="3546" WIDTH="2195" HEIGHT="1154" ID="fig_4-108_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1309 3546 3504 3546 3504 4700 1309 4700"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2075" VPOS="4720" WIDTH="657" HEIGHT="95" ID="fig_4-108_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2075 4720 2732 4720 2732 4815 2075 4815"/>
+          </Shape>
+          <TextLine ID="fig_4-108_004_l1" HPOS="2075" VPOS="4720" WIDTH="657" HEIGHT="95">
+            <String CONTENT="Fig. 254 (??/????). Armor."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1213" VPOS="4962" WIDTH="2341" HEIGHT="1173" ID="fig_4-108_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1213 4962 3554 4962 3554 6135 1213 6135"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1830" VPOS="6125" WIDTH="1145" HEIGHT="95" ID="fig_4-108_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1830 6125 2975 6125 2975 6220 1830 6220"/>
+          </Shape>
+          <TextLine ID="fig_4-108_006_l1" HPOS="1830" VPOS="6125" WIDTH="1145" HEIGHT="95">
+            <String CONTENT="Fig. 255 (??/????). Hide Shield. ¹/₁₂ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -161,6 +161,13 @@ def register(cli):
                    help="replace a page's existing mz/zones/ file, whichever "
                         "producer wrote it")
 
+    p = action(g, "heads", run_heads, help="make one running head of the bands over a "
+            "page's head, known by its words: `running_heads` in config/zones.json and the "
+            "first lines of mz/ocr/. The machine store, by rule; a page already reviewed is "
+            "left alone")
+    refs_arg(p, all_="every page with a file in mz/zones/")
+    opt(p, "--commit", is_flag=True, help="write mz/zones/; report only otherwise")
+
     p = action(g, "bands", run_bands, section="The review pass",
                help="one page's mz/zones/ file as the review pass edits it: its "
                "digest and flags, each band numbered with the line indices whose "
@@ -462,6 +469,24 @@ def run_propose(a) -> int:
     out(a, rows, name="pages")
     if unzoned:
         out(a, unzoned, name="unzoned", heading=True)
+    return 0
+
+
+def run_heads(a) -> int:
+    from .. import zones_heads
+    from ..paths import all_refs
+    from ..zones_config import ConfigError
+
+    zmod, _ = _mod()
+    refs = page_refs(a) or all_refs(a.root, zmod.MZDIR)
+    try:
+        with progress("finding the heads") as tick:
+            rows = zones_heads.settle_many(refs, a.root, commit=a.commit, tick=tick)
+    except ConfigError as e:
+        raise click.UsageError(str(e)) from None
+    out(a, {"pages": len(rows), "changed": sum(bool(r["now"]) for r in rows),
+            "skipped": sum(bool(r["skipped"]) for r in rows)}, name="heads")
+    out(a, [r for r in rows if r["now"] or r["skipped"]], name="pages", heading=True)
     return 0
 
 

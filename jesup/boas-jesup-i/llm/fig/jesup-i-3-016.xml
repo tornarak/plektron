@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-016.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: b2f3b1b6d525717c; in.verdict: review/3-016/leaf.json; in.verdict_sha256: a74e9c01a0ee256bbe478b79a75474baee93cd00eeaba343fc6d771ee73a6872</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="3655" VPOS="1495" WIDTH="577" HEIGHT="1234" ID="fig_3-016_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3655 1495 4232 1495 4232 2729 3655 2729"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="804" VPOS="1539" WIDTH="1412" HEIGHT="1223" ID="fig_3-016_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="804 1539 2216 1539 2216 2762 804 2762"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3555" VPOS="2740" WIDTH="750" HEIGHT="195" ID="fig_3-016_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3555 2740 4305 2740 4305 2935 3555 2935"/>
+          </Shape>
+          <TextLine ID="fig_3-016_003_l1" HPOS="3555" VPOS="2740" WIDTH="750" HEIGHT="195">
+            <String CONTENT="Fig. 35 (??/????). Clam-shell"/>
+            <String CONTENT="Spoon, daubed with Gum."/>
+            <String CONTENT="Found in grave. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="755" VPOS="2785" WIDTH="1545" HEIGHT="150" ID="fig_3-016_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="755 2785 2300 2785 2300 2935 755 2935"/>
+          </Shape>
+          <TextLine ID="fig_3-016_004_l1" HPOS="755" VPOS="2785" WIDTH="1545" HEIGHT="150">
+            <String CONTENT="Fig. 34 (??/????). Slate Fish-Knife. Found in cache in grave,"/>
+            <String CONTENT="1½ feet deep. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

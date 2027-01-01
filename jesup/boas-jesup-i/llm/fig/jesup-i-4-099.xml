@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-099.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 052c3b4d94745af2; in.verdict: review/4-099/leaf.json; in.verdict_sha256: 1e613b147deb773dc948657cab2b137d300bad3fe169b77f88b0366ea52b41e4</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="549" VPOS="2431" WIDTH="902" HEIGHT="2294" ID="fig_4-099_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="549 2431 1451 2431 1451 4725 549 4725"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1564" VPOS="2535" WIDTH="910" HEIGHT="2171" ID="fig_4-099_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1564 2535 2474 2535 2474 4706 1564 4706"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2626" VPOS="2619" WIDTH="1402" HEIGHT="2099" ID="fig_4-099_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2626 2619 4028 2619 4028 4718 2626 4718"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="875" VPOS="4705" WIDTH="2550" HEIGHT="245" ID="fig_4-099_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="875 4705 3425 4705 3425 4950 875 4950"/>
+          </Shape>
+          <TextLine ID="fig_4-099_004_l1" HPOS="875" VPOS="4705" WIDTH="2550" HEIGHT="245">
+            <String CONTENT="Fig. 240. Fig. 241. Fig. 242."/>
+            <String CONTENT="Figs. 240 (??/????), 241 (??/????). Snowshoes, “Stuwiˊxamux Sole” Type. ⅒ nat. size."/>
+            <String CONTENT="Fig. 242 (??/????). Ordinary Snowshoe. 1/? nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-024.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 4e6b595d3f0843b6; in.verdict: review/4-024/leaf.json; in.verdict_sha256: 6ce8812e8690379b61fc38617d572f5735102aec9638fd8f9784cafde1b0e4e3</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1161" VPOS="2784" WIDTH="1010" HEIGHT="2364" ID="fig_4-024_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1161 2784 2171 2784 2171 5148 1161 5148"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3825" VPOS="3261" WIDTH="843" HEIGHT="1800" ID="fig_4-024_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3825 3261 4668 3261 4668 5061 3825 5061"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3805" VPOS="5060" WIDTH="900" HEIGHT="160" ID="fig_4-024_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3805 5060 4705 5060 4705 5220 3805 5220"/>
+          </Shape>
+          <TextLine ID="fig_4-024_003_l1" HPOS="3805" VPOS="5060" WIDTH="900" HEIGHT="160">
+            <String CONTENT="Fig. 119 (??/????). Wedge made of"/>
+            <String CONTENT="Antler. ⅓ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1160" VPOS="5130" WIDTH="1100" HEIGHT="100" ID="fig_4-024_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1160 5130 2260 5130 2260 5230 1160 5230"/>
+          </Shape>
+          <TextLine ID="fig_4-024_004_l1" HPOS="1160" VPOS="5130" WIDTH="1100" HEIGHT="100">
+            <String CONTENT="Fig. 118 (??/????). Arrow-Flaker. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

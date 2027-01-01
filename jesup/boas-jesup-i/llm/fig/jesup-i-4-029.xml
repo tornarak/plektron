@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-029.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 4f53cda18c2baa0c; in.verdict: review/4-029/leaf.json; in.verdict_sha256: 92cc7375574f7c28f57cf1d639c8afe8f6da36d33a7b799cbf29a71d0878f853</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="2610" VPOS="2815" WIDTH="1525" HEIGHT="2015" ID="fig_4-029_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2610 2815 4135 2815 4135 4830 2610 4830"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2760" VPOS="4830" WIDTH="1215" HEIGHT="100" ID="fig_4-029_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2760 4830 3975 4830 3975 4930 2760 4930"/>
+          </Shape>
+          <TextLine ID="fig_4-029_002_l1" HPOS="2760" VPOS="4830" WIDTH="1215" HEIGHT="100">
+            <String CONTENT="Fig. 130 (??/????). Pattern for Birch-bark Basket."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

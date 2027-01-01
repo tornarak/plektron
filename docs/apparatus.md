@@ -684,6 +684,12 @@ pass is `/read-apparatus`; this is the shape of a draft, `review/_apparatus/LIST
 | `works` | `ref`, `text` (the entry whole), `translation` (the book's own, printed under it), and out of them `lang`, `author`, `title`, `year`, `place`, `cited_as` |
 | `alphabet` | `ref`, `printed`, `codepoints`, `gloss`, `box`; the draft also has `says`, each sentence of the key that explains no one letter |
 
+**A Contents entry may give several pages** (`83, 86, 87, 88`, a tale told in four places): the first is
+`page_start`, and `pages` holds them all. **A part that prints a Contents of its own**, on a leaf of that
+part, has it set under its heading in the book's (`_under_parts`), what stands outside its numbered chapters
+being a chapter of that part; a part with no chapters is one itself (Jesup Volume I: six papers, two with a
+Contents).
+
 Any entry may have `misprint`, `printed => right`: a reader never mends the print, and the mark is
 what lets a page number stand out of order. Two readings are matched entry by entry
 (`apparatus_read.pairs`), so that one a reader left out is one difference and those after it still

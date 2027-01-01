@@ -157,5 +157,5 @@ def _differ(ref: str, root: Path) -> bool:
         return bool(a["errors"]) != bool(b["errors"])
     said: list = []
     mine = {str(i): dict(x, lines=x.get("lines") or []) for i, x in enumerate(a["blocks"])}
-    L.apart(lambda *q: said.append(q), mine, b["blocks"], [])
+    L.apart(lambda *q, **_: said.append(q), mine, b["blocks"], [])
     return a["verdict"]["kind"] != b["verdict"]["kind"] or bool(said)

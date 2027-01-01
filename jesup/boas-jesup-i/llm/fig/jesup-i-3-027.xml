@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-027.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: e4332f69a0d90236; in.verdict: review/3-027/leaf.json; in.verdict_sha256: e3779960c5c0351d32cf30d6d50cc2742d940ee34b59207da9e326d73a8beb2d</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="2700" VPOS="2712" WIDTH="685" HEIGHT="518" ID="fig_3-027_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2700 2712 3385 2712 3385 3230 2700 3230"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="920" VPOS="2715" WIDTH="620" HEIGHT="560" ID="fig_3-027_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="920 2715 1540 2715 1540 3275 920 3275"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1805" VPOS="2775" WIDTH="645" HEIGHT="435" ID="fig_3-027_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1805 2775 2450 2775 2450 3210 1805 3210"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2810" VPOS="3260" WIDTH="405" HEIGHT="105" ID="fig_3-027_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2810 3260 3215 3260 3215 3365 2810 3365"/>
+          </Shape>
+          <TextLine ID="fig_3-027_004_l1" HPOS="2810" VPOS="3260" WIDTH="405" HEIGHT="105">
+            <String CONTENT="Fig. 89 (??/????C)"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1910" VPOS="3262" WIDTH="425" HEIGHT="106" ID="fig_3-027_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1910 3262 2335 3262 2335 3368 1910 3368"/>
+          </Shape>
+          <TextLine ID="fig_3-027_005_l1" HPOS="1910" VPOS="3262" WIDTH="425" HEIGHT="106">
+            <String CONTENT="Fig. 88 (??/????B)"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1020" VPOS="3265" WIDTH="420" HEIGHT="105" ID="fig_3-027_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1020 3265 1440 3265 1440 3370 1020 3370"/>
+          </Shape>
+          <TextLine ID="fig_3-027_006_l1" HPOS="1020" VPOS="3265" WIDTH="420" HEIGHT="105">
+            <String CONTENT="Fig. 87 (??/????A)"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1460" VPOS="3348" WIDTH="1385" HEIGHT="102" ID="fig_3-027_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1460 3348 2845 3348 2845 3450 1460 3450"/>
+          </Shape>
+          <TextLine ID="fig_3-027_007_l1" HPOS="1460" VPOS="3348" WIDTH="1385" HEIGHT="102">
+            <String CONTENT="Copper Ornaments. Found in excavating. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

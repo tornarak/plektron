@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The corpus teiHeader of the fifth text: Volume I of the Jesup North Pacific Expedition,
+  edited by Franz Boas, 1898-1900. One volume in six parts by four authors, with one Contents,
+  one list of illustrations, one key to its letters and one index.
+
+  What a page file defers, it defers here, as the first text's do to
+  jesup/bogoras-chukchee/tei/corpus-header.xml. The four ranks and the prefix definitions
+  are the same closed sets, restated because a header is a text's, and `harness tei header`
+  holds each one to the code.
+
+  Bibliographic detail is read by a model off the covers of the six parts (1-001, 2-001, 3-001,
+  4-001, 5-001, 6-001), the volume's title page (1-003) and its Contents (1-005), and carries
+  #llm until a human has checked it there.
+-->
+<teiHeader xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+  <fileDesc>
+    <titleStmt>
+      <title type="main" resp="#llm">The Jesup North Pacific Expedition, Volume I</title>
+      <title type="sub">an annotated digital edition</title>
+      <editor resp="#llm">
+        <persName>
+          <forename>Franz</forename>
+          <surname>Boas</surname>
+        </persName>
+      </editor>
+      <respStmt xml:id="ed">
+        <resp>a human's own act — keyed, confirmed against the page, or promoted
+          from a model's proposal, by a human editor</resp>
+        <orgName>Plectrum Press</orgName>
+      </respStmt>
+      <respStmt xml:id="gt">
+        <resp>machine-read, human-ratified — transcluded whole out of adjudicated
+          ground truth, where a human settled every mark at the raster. Verified on
+          every run against the ground truth it came from, so it fails rather than
+          going stale if that is later corrected.</resp>
+        <name type="role">human editor, at the raster</name>
+      </respStmt>
+      <respStmt xml:id="llm">
+        <resp>a model's work — read off the page image, or translated, by a
+          language model. Carries no authority over glyph identity; a reading
+          awaiting ratification.</resp>
+        <name type="role">language model</name>
+      </respStmt>
+      <respStmt xml:id="mz">
+        <resp>mechanical — derived by rule from a store a human keyed, re-derived
+          against that store on every validation run, so it fails rather than
+          going stale. Asserts nothing of its own.</resp>
+        <name type="role">a rule, applied over a keyed store</name>
+      </respStmt>
+    </titleStmt>
+    <publicationStmt>
+      <!--
+        The same two licences as the first text, and for its reasons: a transcription of a
+        public-domain book attracts no fresh right, and the apparatus is editorial work.
+        The words below are printed by the site and the books, so they are written for a
+        reader and name no file. What each source of geodata obliges is in
+        edition/geo/SOURCES.md.
+      -->
+      <authority>Plectrum Press</authority>
+      <ptr target="https://plectrum.press/"/>
+      <availability status="free">
+        <licence target="https://creativecommons.org/publicdomain/zero/1.0/">
+          <p><hi rend="bold">CC0 1.0 Universal</hi>. The words of the book, as they are
+            transcribed here, are free for any use. The book is in the public domain, and
+            this edition claims no right over it.</p>
+        </licence>
+        <licence target="https://creativecommons.org/licenses/by/4.0/">
+          <p><hi rend="bold">Creative Commons Attribution 4.0 International</hi>. What this edition
+            adds is free for anyone who credits it: the encyclopedia, the lexicon, the
+            indices, the links and the mark-up. Where the two cannot be told apart, credit
+            the edition.</p>
+        </licence>
+        <p>
+          <bibl><title>The Jesup North Pacific Expedition, Volume I</title> was read from the
+          American Museum of Natural History Digital Library's scans,
+          <ref target="https://digitallibrary.amnh.org/">digitallibrary.amnh.org</ref>.</bibl>
+        </p>
+        <p>The maps, the positions of places and the encyclopedia's pictures come from the
+          sources below, each on its own terms.</p>
+        <p>
+          <bibl><title>Atlas of the World's Languages</title>, 2nd edn., ed.
+          <author>R. E. Asher</author> and <author>Christopher J. Moseley</author>,
+          Routledge <date>2007</date>, by way of Glottography's
+          <ref target="https://github.com/Glottography/asher2007world">asher2007world</ref>: where each
+          language is spoken.
+          <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>GeoNames</title>,
+          <ref target="https://www.geonames.org/">geonames.org</ref>: positions of places.
+          <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Global Watersheds</title>,
+          <ref target="https://mghydro.com/">mghydro.com</ref>, made from MERIT-Hydro and
+          HydroSHEDS: the basins of the rivers. <hi rend="bold"><ref target="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</ref></hi>, and the basins as this
+          edition has them are offered under the same licence, not under CC BY.</bibl>
+        </p>
+        <p>
+          <bibl><title>OpenStreetMap</title>,
+          <ref target="https://www.openstreetmap.org/">openstreetmap.org</ref>,
+          © OpenStreetMap contributors: a check on positions found by hand.
+          <hi rend="bold"><ref target="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Wikidata</title>,
+          <ref target="https://www.wikidata.org/">wikidata.org</ref>: positions of places, and
+          which picture goes with an entry.
+          <hi rend="bold"><ref target="https://creativecommons.org/publicdomain/zero/1.0/">CC0
+          1.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Wikimedia Commons</title>,
+          <ref target="https://commons.wikimedia.org/">commons.wikimedia.org</ref>: the
+          encyclopedia's pictures, which are not part of this edition. Each has its own
+          licence, given with its author beneath the picture.</bibl>
+        </p>
+        <p>
+          <bibl><title>Operational Navigation Charts</title>, US Defense Mapping
+          Agency, sheets C-7, C-8, D-8, D-9, D-10 and E-10, as scanned by the
+          Perry-Castañeda Library Map Collection, University of Texas,
+          <ref target="https://maps.lib.utexas.edu/maps/onc/">maps.lib.utexas.edu/maps/onc/</ref>:
+          positions read off by hand. A work of the United States Government,
+          <hi rend="bold">not under copyright</hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Natural Earth</title>,
+          <ref target="https://www.naturalearthdata.com/">naturalearthdata.com</ref>: coastlines,
+          regions and seas. <hi rend="bold">Public domain</hi>.</bibl>
+        </p>
+      </availability>
+    </publicationStmt>
+    <sourceDesc>
+      <!--
+        The title page (1-003) gives both counts: "Whole Series, Vol. II", "Anthropology, Vol. I",
+        and "Publications of the Jesup North Pacific Expedition, Volume I, 1898-1900". Each part
+        came out on its own, with the date on its cover.
+      -->
+      <biblStruct>
+        <monogr>
+          <title level="m" resp="#llm">Memoirs of the American Museum of Natural History</title>
+          <editor>
+            <persName>
+              <forename>Franz</forename>
+              <surname>Boas</surname>
+            </persName>
+          </editor>
+          <imprint>
+            <pubPlace resp="#llm">New York</pubPlace>
+            <publisher resp="#llm">Published by Order of the Trustees</publisher>
+            <date from="1898" to="1900" resp="#llm">1898-1900</date>
+          </imprint>
+          <biblScope unit="volume" n="2">Volume II</biblScope>
+          <biblScope unit="page" from="1" to="454" resp="#llm">1-454</biblScope>
+        </monogr>
+        <series>
+          <title level="s">The Jesup North Pacific Expedition</title>
+          <biblScope unit="volume" n="1" resp="#llm">Volume I</biblScope>
+        </series>
+      </biblStruct>
+      <!-- The parts, titled as the Contents titles them (1-005); dates off their covers. -->
+      <listBibl type="parts">
+        <bibl n="1">
+          <biblScope unit="part" n="1">Part I</biblScope>
+          <title level="a" resp="#llm">Facial Paintings of the Indians of Northern British Columbia</title>
+          <author resp="#llm">Franz Boas</author>
+          <date resp="#llm" when="1898-06-16">June 16, 1898</date>
+          <extent>scans 1-001 to 1-062</extent>
+        </bibl>
+        <bibl n="2">
+          <biblScope unit="part" n="2">Part II</biblScope>
+          <title level="a" resp="#llm">The Mythology of the Bella Coola Indians</title>
+          <author resp="#llm">Franz Boas</author>
+          <date resp="#llm" when="1898-11">November, 1898</date>
+          <extent>scans 2-001 to 2-132</extent>
+        </bibl>
+        <bibl n="3">
+          <biblScope unit="part" n="3">Part III</biblScope>
+          <title level="a" resp="#llm">Archæology of Lytton</title>
+          <author resp="#llm">Harlan I. Smith</author>
+          <date resp="#llm" when="1899-05-25">May 25, 1899</date>
+          <extent>scans 3-001 to 3-044</extent>
+        </bibl>
+        <bibl n="4">
+          <biblScope unit="part" n="4">Part IV</biblScope>
+          <title level="a" resp="#llm">The Thompson Indians of British Columbia</title>
+          <author resp="#llm">James Teit</author>
+          <date resp="#llm" when="1900-04">April, 1900</date>
+          <extent>scans 4-001 to 4-254</extent>
+        </bibl>
+        <bibl n="5">
+          <biblScope unit="part" n="5">Part V</biblScope>
+          <title level="a" resp="#llm">Basketry Designs of the Salish Indians</title>
+          <author resp="#llm">Livingston Farrand</author>
+          <date resp="#llm" when="1900">1900</date>
+          <extent>scans 5-001 to 5-026</extent>
+        </bibl>
+        <bibl n="6">
+          <biblScope unit="part" n="6">Part VI</biblScope>
+          <title level="a" resp="#llm">Archæology of the Thompson River Region, British Columbia</title>
+          <author resp="#llm">Harlan I. Smith</author>
+          <date resp="#llm" when="1900-05">May, 1900</date>
+          <extent>scans 6-001 to 6-066</extent>
+        </bibl>
+      </listBibl>
+      <!-- The digital surrogate everything here is read from. -->
+      <bibl type="surrogate" xml:id="amnh-dl">
+        <title>Memoirs of the American Museum of Natural History, v. 2, pts. 1-6</title>
+        <ref target="https://digitallibrary.amnh.org/">AMNH Digital Library</ref>
+        <note>Six PDFs, one for each part, scanned at 600 dpi with the photographs at 400. The
+          library's own record of each is not cited yet: its catalogue was not answering on
+          2027-01-01. The rasters are cut from the PDFs' own layers and are derived, not
+          source.</note>
+      </bibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <listPrefixDef>
+      <prefixDef ident="person" matchPattern="(.+)" replacementPattern="edition/entities/person/$1.md"/>
+      <prefixDef ident="people" matchPattern="(.+)" replacementPattern="edition/entities/people/$1.md"/>
+      <prefixDef ident="place" matchPattern="(.+)" replacementPattern="edition/entities/place/$1.md"/>
+      <prefixDef ident="land" matchPattern="(.+)" replacementPattern="edition/entities/land/$1.md"/>
+      <prefixDef ident="water" matchPattern="(.+)" replacementPattern="edition/entities/water/$1.md"/>
+      <prefixDef ident="river" matchPattern="(.+)" replacementPattern="edition/entities/river/$1.md"/>
+      <prefixDef ident="animal" matchPattern="(.+)" replacementPattern="edition/entities/animal/$1.md"/>
+      <prefixDef ident="being" matchPattern="(.+)" replacementPattern="edition/entities/being/$1.md"/>
+      <prefixDef ident="event" matchPattern="(.+)" replacementPattern="edition/entities/event/$1.md"/>
+      <prefixDef ident="sky" matchPattern="(.+)" replacementPattern="edition/entities/sky/$1.md"/>
+      <prefixDef ident="taxon" matchPattern="(.+)" replacementPattern="edition/entities/taxon/$1.md"/>
+      <prefixDef ident="institution" matchPattern="(.+)" replacementPattern="edition/entities/institution/$1.md"/>
+      <prefixDef ident="source" matchPattern="(.+)" replacementPattern="edition/entities/source/$1.md"/>
+      <prefixDef ident="disambig" matchPattern="(.+)" replacementPattern="edition/entities/disambig/$1.md"/>
+    </listPrefixDef>
+    <projectDesc>
+      <p>A proof of concept for an open ethnographic-atlas effort: web and epub
+        editions of public-domain ethnographies with annotated entities, indices
+        for toponyms, species and transcribed forms, and linkage to D-PLACE.</p>
+      <p>The failure mode this edition is organised against is fluent nonsense —
+        plausible output carrying no error signal. Hence mechanical, auditable
+        rules over judgement; "unresolved" in preference to a confident guess; and
+        two independent witnesses to one confident one wherever a second is
+        cheap.</p>
+    </projectDesc>
+    <editorialDecl>
+      <normalization method="markup">
+        <p>Unicode Normalization Form D (NFD), corpus-wide. Never NFKC.</p>
+      </normalization>
+      <correction>
+        <p>Nothing the page prints is corrected silently: the print stands in sic beside any
+          correction. Forms in the languages the book transcribes are keyed
+          character by character as printed, and corrected only by the editor, a whole word at
+          a time.</p>
+      </correction>
+    </editorialDecl>
+    <appInfo>
+      <application ident="kraken" version="7.0.3">
+        <label>kraken</label>
+        <desc>Layout segmentation and text recognition. Produces ALTO in mz/; none
+        of it enters the TEI until a model or a human has read it against the
+        raster, and @resp says which.</desc>
+      </application>
+      <application ident="catmus-print" version="0">
+        <label>CATMuS print</label>
+        <desc>Recognition model, stock and unmodified — upstream ships no version
+          number, and <att>version</att> is required here and must be a version
+          number, so the identifying witness is the sha256 each ALTO records in
+          its <gi>Processing</gi> block rather than this attribute. It reads
+          none of the Americanist inventory, so it is a witness to line geometry and
+          to English and to nothing else.</desc>
+      </application>
+      <application ident="harness" version="0">
+        <label>harness</label>
+        <desc>The project toolchain. `harness tei validate` is the gate on page files;
+          `harness corpus normalize` is the gate on encoding.</desc>
+      </application>
+    </appInfo>
+  </encodingDesc>
+  <profileDesc>
+    <!-- What a library or a shop shows of the edition: the EPUB's description and subjects. -->
+    <abstract>
+      <p>The first volume of the Jesup North Pacific Expedition, edited by Franz Boas and issued in
+        six parts between 1898 and 1900. Boas writes on the painted faces of the northern coast and
+        on the mythology of the Bella Coola, Harlan I. Smith on what he dug up at Lytton and along
+        the Thompson River, James Teit on the Thompson Indians among whom he lived, and Livingston
+        Farrand on the designs of Salish baskets.</p>
+    </abstract>
+    <textClass>
+      <keywords>
+        <term>Indians of North America</term>
+        <term>British Columbia</term>
+        <term>Ethnology</term>
+        <term>Mythology</term>
+        <term>Archaeology</term>
+        <term>Bella Coola</term>
+        <term>Thompson Indians</term>
+      </keywords>
+    </textClass>
+    <langUsage>
+      <language ident="en">English — the text as printed.</language>
+      <language ident="la">Latin, in the names of animals and plants.</language>
+      <language ident="blc">Nuxalk (the book's "Bella Coola"). Tier-1: keyed character by character,
+        never normalized, always carrying a rank in @resp.</language>
+      <language ident="thp">Nlaka'pamux (the book's "Thompson"). Tier-1, as above.</language>
+      <language ident="hai">Haida. Tier-1, as above.</language>
+      <language ident="tsi">Tsimshian. Tier-1, as above.</language>
+      <language ident="lil">St'át'imcets (the book's "Lillooet"). Tier-1, as above.</language>
+    </langUsage>
+  </profileDesc>
+  <revisionDesc>
+    <change when="2027-01-01" who="#llm">Corpus header written. Bibliographic detail read off
+      the covers, the title page and the Contents by a model; awaiting a human's check against
+      the raster. The languages declared are those the editor let in on that day; more are added as their words are found.</change>
+  </revisionDesc>
+</teiHeader>

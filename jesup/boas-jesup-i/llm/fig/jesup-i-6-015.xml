@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-015.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 92c66b21b9d070e3; in.verdict: review/6-015/leaf.json; in.verdict_sha256: 5619f531fcd748a41fb37831d70d944396e59ad0c86a6558cdda4838e8adb972</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="2934" VPOS="2574" WIDTH="1524" HEIGHT="2387" ID="fig_6-015_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2934 2574 4458 2574 4458 4961 2934 4961"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2825" VPOS="4968" WIDTH="1643" HEIGHT="137" ID="fig_6-015_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2825 4968 4468 4968 4468 5105 2825 5105"/>
+          </Shape>
+          <TextLine ID="fig_6-015_002_l1" HPOS="2825" VPOS="4968" WIDTH="1643" HEIGHT="137">
+            <String CONTENT="Fig. 339, a (??/????), b (??/????). Sap-scrapers. Kamloops. ½ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

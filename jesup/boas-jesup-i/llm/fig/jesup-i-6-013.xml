@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-013.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: f71e555f80653d2b; in.verdict: review/6-013/leaf.json; in.verdict_sha256: 465c69214c2680df5b6d3b233b262f2e6a5962d836ca127524c5c5f9afd606bd</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="2937" VPOS="1146" WIDTH="1445" HEIGHT="2087" ID="fig_6-013_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2937 1146 4382 1146 4382 3233 2937 3233"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="703" VPOS="1573" WIDTH="2173" HEIGHT="1234" ID="fig_6-013_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="703 1573 2876 1573 2876 2807 703 2807"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="865" VPOS="2788" WIDTH="2135" HEIGHT="230" ID="fig_6-013_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="865 2788 3000 2788 3000 3018 865 3018"/>
+          </Shape>
+          <TextLine ID="fig_6-013_003_l1" HPOS="865" VPOS="2788" WIDTH="2135" HEIGHT="230">
+            <String CONTENT="Fig. 332. Chipped Points of Glassy Basalt. ½ nat. size."/>
+            <String CONTENT="a (??/????), b (??/????a), c (??/????a), d (??/????a), f (??/????), g (??/????), i (??/????a), j (??/????b),"/>
+            <String CONTENT="Kamloops ; e (??/????), h (??/????a), Spences Bridge."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2920" VPOS="3245" WIDTH="1545" HEIGHT="200" ID="fig_6-013_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2920 3245 4465 3245 4465 3445 2920 3445"/>
+          </Shape>
+          <TextLine ID="fig_6-013_004_l1" HPOS="2920" VPOS="3245" WIDTH="1545" HEIGHT="200">
+            <String CONTENT="Fig. 333, a (??/????), b (??/????), c (??/????), d (??/????a). Chipped"/>
+            <String CONTENT="Points made of Chalcedony and Chert. Kamloops. ½ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2465" VPOS="4120" WIDTH="570" HEIGHT="945" ID="fig_6-013_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2465 4120 3035 4120 3035 5065 2465 5065"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="880" VPOS="4200" WIDTH="1440" HEIGHT="865" ID="fig_6-013_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="880 4200 2320 4200 2320 5065 880 5065"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="865" VPOS="5070" WIDTH="2150" HEIGHT="138" ID="fig_6-013_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="865 5070 3015 5070 3015 5208 865 5208"/>
+          </Shape>
+          <TextLine ID="fig_6-013_007_l1" HPOS="865" VPOS="5070" WIDTH="2150" HEIGHT="138">
+            <String CONTENT="Fig. 334. Complex Chipped Points of Glassy Basalt. a (??/????), Spences Bridge ;"/>
+            <String CONTENT="b (??/????e), c (??/???? b), d (??/????c), e (??/????a), Nicola Lake. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="865" VPOS="5192" WIDTH="2150" HEIGHT="146" ID="fig_6-013_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="865 5192 3015 5192 3015 5338 865 5338"/>
+          </Shape>
+          <TextLine ID="fig_6-013_008_l1" HPOS="865" VPOS="5192" WIDTH="2150" HEIGHT="146">
+            <String CONTENT="Fig. 335. Rubbed Points made of Slate. a (??/????), Kamloops ; b (??/????a), Spences"/>
+            <String CONTENT="Bridge. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

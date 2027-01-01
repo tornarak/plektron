@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-082.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 55c921dcd1a5c71f; in.verdict: review/4-082/leaf.json; in.verdict_sha256: f2b5ed07ee04585c8429d04d5e55b726c149da81fc37f4b92b6457fdc687db04</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="740" VPOS="1732" WIDTH="4385" HEIGHT="923" ID="fig_4-082_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="740 1732 5125 1732 5125 2655 740 2655"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2300" VPOS="2662" WIDTH="1265" HEIGHT="186" ID="fig_4-082_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2300 2662 3565 2662 3565 2848 2300 2848"/>
+          </Shape>
+          <TextLine ID="fig_4-082_002_l1" HPOS="2300" VPOS="2662" WIDTH="1265" HEIGHT="186">
+            <String CONTENT="Fig. 216 (??/????). Sinew-backed Bow. ⅙ nat. size."/>
+            <String CONTENT="a, Side view; b, Front view; c, Cross-section."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="970" VPOS="3075" WIDTH="3940" HEIGHT="263" ID="fig_4-082_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="970 3075 4910 3075 4910 3338 970 3338"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2235" VPOS="3348" WIDTH="1330" HEIGHT="94" ID="fig_4-082_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2235 3348 3565 3348 3565 3442 2235 3442"/>
+          </Shape>
+          <TextLine ID="fig_4-082_004_l1" HPOS="2235" VPOS="3348" WIDTH="1330" HEIGHT="94">
+            <String CONTENT="Fig. 217 (??/????). Bow wound with Bark. ⅙ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="740" VPOS="3710" WIDTH="4385" HEIGHT="1002" ID="fig_4-082_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="740 3710 5125 3710 5125 4712 740 4712"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2108" VPOS="4718" WIDTH="1667" HEIGHT="177" ID="fig_4-082_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2108 4718 3775 4718 3775 4895 2108 4895"/>
+          </Shape>
+          <TextLine ID="fig_4-082_006_l1" HPOS="2108" VPOS="4718" WIDTH="1667" HEIGHT="177">
+            <String CONTENT="Fig. 218 (??/????). Bow covered with Snakeskin."/>
+            <String CONTENT="a, Side view, and b, Front view, ⅙ nat. size; c, d, Ends, ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="930" VPOS="5190" WIDTH="4015" HEIGHT="408" ID="fig_4-082_007" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="930 5190 4945 5190 4945 5598 930 5598"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1942" VPOS="5610" WIDTH="1998" HEIGHT="102" ID="fig_4-082_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1942 5610 3940 5610 3940 5712 1942 5712"/>
+          </Shape>
+          <TextLine ID="fig_4-082_008_l1" HPOS="1942" VPOS="5610" WIDTH="1998" HEIGHT="102">
+            <String CONTENT="Fig. 219 (??/????). Bow wound with Bark. ⅙ nat. size. Cross-section, ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1130" VPOS="5940" WIDTH="3525" HEIGHT="720" ID="fig_4-082_009" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1130 5940 4655 5940 4655 6660 1130 6660"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2445" VPOS="6652" WIDTH="900" HEIGHT="100" ID="fig_4-082_010" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2445 6652 3345 6652 3345 6752 2445 6752"/>
+          </Shape>
+          <TextLine ID="fig_4-082_010_l1" HPOS="2445" VPOS="6652" WIDTH="900" HEIGHT="100">
+            <String CONTENT="Fig. 220 (??/????). Bow. ⅙ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

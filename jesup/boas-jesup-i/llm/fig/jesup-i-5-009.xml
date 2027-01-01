@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-5-009.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 8f9567fa3edad8f9; in.verdict: review/5-009/leaf.json; in.verdict_sha256: 80432f30c2635adb81a41a0af0d403cda2293dd31d7716c8e39b39e9add7327c</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="2317" VPOS="1821" WIDTH="1684" HEIGHT="870" ID="fig_5-009_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2317 1821 4001 1821 4001 2691 2317 2691"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2668" VPOS="2748" WIDTH="994" HEIGHT="92" ID="fig_5-009_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2668 2748 3662 2748 3662 2840 2668 2840"/>
+          </Shape>
+          <TextLine ID="fig_5-009_002_l1" HPOS="2668" VPOS="2748" WIDTH="994" HEIGHT="92">
+            <String CONTENT="Fig. 321 (??/????). Grouse-track Pattern."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="499" VPOS="3781" WIDTH="838" HEIGHT="1304" ID="fig_5-009_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="499 3781 1337 3781 1337 5085 499 5085"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="560" VPOS="5095" WIDTH="765" HEIGHT="97" ID="fig_5-009_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="560 5095 1325 5095 1325 5192 560 5192"/>
+          </Shape>
+          <TextLine ID="fig_5-009_004_l1" HPOS="560" VPOS="5095" WIDTH="765" HEIGHT="97">
+            <String CONTENT="Fig. 322 (??/????). Fly Pattern."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

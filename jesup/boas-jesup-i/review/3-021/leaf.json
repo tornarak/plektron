@@ -1,0 +1,14 @@
+{"ref": "3-021", "kind": "text", "boxes_sha256": "268c6293f346d860",
+ "pictures": [{"keep": "P1"}, {"keep": "P5"}, {"keep": "P6"}, {"keep": "P3"}, {"keep": "P2"}, {"keep": "P4"}],
+ "captions": [
+  {"of": [1], "box": [430, 4905, 600, 4960], "lines": ["Fig. 51"]},
+  {"of": [2], "box": [1050, 4900, 1225, 4955], "lines": ["Fig. 52"]},
+  {"of": [3], "box": [1510, 4898, 1685, 4955], "lines": ["Fig. 53"]},
+  {"of": [1, 2, 3], "box": [480, 4968, 1615, 5180], "lines": ["Objects made of Antler. ½ nat. size.", "Fig. 51 (??/????), Fig. 53 (??/????). Found in grave.", "Fig. 52 (??/????). Found on surface."]},
+  {"of": [4], "box": [2055, 4865, 2565, 5168], "lines": ["Fig. 54 (??/????). Adze", "or Chisel made of", "the Anterior Meta-", "podial of an Elk (?).", "Found in grave. ½", "nat. size."]},
+  {"of": [5], "box": [2955, 4798, 3135, 4855], "lines": ["Fig. 55"]},
+  {"of": [5], "box": [2805, 4875, 3765, 5028], "lines": ["Fig. 55 (??/????). Spatulate Object", "made of Antler. Found in grave. ½", "nat. size."]},
+  {"of": [6], "box": [3465, 4628, 3640, 4682], "lines": ["Fig. 56"]},
+  {"of": [6], "box": [2805, 5062, 3770, 5162], "lines": ["Fig. 56 (??/????). Object made of Ant-", "ler. Found in grave. ½ nat. size."]}
+ ],
+ "notes": []}

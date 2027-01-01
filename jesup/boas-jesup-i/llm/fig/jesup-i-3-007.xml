@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-007.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 37bd82f652843043; in.verdict: review/3-007/leaf.json; in.verdict_sha256: 8a50cecebe0457510756f4d9fc0de4d734eb423f24e0ad9bfe389d05d9fc635b</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="3484" VPOS="1275" WIDTH="380" HEIGHT="822" ID="fig_3-007_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3484 1275 3864 1275 3864 2097 3484 2097"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3400" VPOS="2135" WIDTH="555" HEIGHT="245" ID="fig_3-007_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3400 2135 3955 2135 3955 2380 3400 2380"/>
+          </Shape>
+          <TextLine ID="fig_3-007_002_l1" HPOS="3400" VPOS="2135" WIDTH="555" HEIGHT="245">
+            <String CONTENT="Fig. 1 (??/????). Stone"/>
+            <String CONTENT="Object. Found on"/>
+            <String CONTENT="surface, 2d site. Nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

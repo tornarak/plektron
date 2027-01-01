@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-064.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 44cc4b060a30930e; in.verdict: review/4-064/leaf.json; in.verdict_sha256: 2a0f0a2984aa2292a668f111c2f828b39719a192e8e5ceba42b8a5d068c88c5a</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="3732" VPOS="3402" WIDTH="936" HEIGHT="2955" ID="fig_4-064_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3732 3402 4668 3402 4668 6357 3732 6357"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1209" VPOS="4207" WIDTH="354" HEIGHT="1295" ID="fig_4-064_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1209 4207 1563 4207 1563 5502 1209 5502"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1180" VPOS="5535" WIDTH="455" HEIGHT="147" ID="fig_4-064_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1180 5535 1635 5535 1635 5682 1180 5682"/>
+          </Shape>
+          <TextLine ID="fig_4-064_003_l1" HPOS="1180" VPOS="5535" WIDTH="455" HEIGHT="147">
+            <String CONTENT="Fig. 195 (??/????)."/>
+            <String CONTENT="Ear-ornament."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3708" VPOS="6360" WIDTH="1004" HEIGHT="150" ID="fig_4-064_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3708 6360 4712 6360 4712 6510 3708 6510"/>
+          </Shape>
+          <TextLine ID="fig_4-064_004_l1" HPOS="3708" VPOS="6360" WIDTH="1004" HEIGHT="150">
+            <String CONTENT="Fig. 196 (??/????). Woman’s Ear-orna-"/>
+            <String CONTENT="ment."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

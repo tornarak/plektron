@@ -411,6 +411,41 @@ def test_a_heading_that_is_a_part_of_the_book_is_no_entry(root):
     assert [e["level"] for e in A._toc(es, root)["entries"]] == [1, 2, 3, 1, 2]
 
 
+def test_a_parts_own_contents_stands_under_its_heading(root):
+    """A volume whose parts are papers: its Contents names the parts, and a part prints its own."""
+    (root / "tei").mkdir(exist_ok=True)
+    (root / "tei/corpus-header.xml").write_text(
+        '<teiHeader xmlns="http://www.tei-c.org/ns/1.0"><listBibl type="parts">'
+        '<bibl n="1"><title>Faces</title></bibl><bibl n="2"><title>Myths</title></bibl>'
+        '</listBibl></teiHeader>')
+    es = [entry(None, "Introduction", "3", level=0),
+          entry("I", "Faces. By A. Boas", "13", level=1),
+          entry("II", "Myths. By A. Boas", "25", level=1),
+          entry(None, "Index", "443", level=0),
+          entry(None, "Editor’s Note", "26", "2-005", level=0),
+          entry("I", "The Tribe", "27", "2-005", level=2),
+          entry(None, "The Salmon", "83, 86, 88", "2-005", level=3)]
+    got = A._toc(es, root)["entries"]
+    assert [(e["id"], e["level"], e["number"], e.get("part")) for e in got] == [
+        ("front.introduction", 0, None, None), ("secI", 1, None, 1), ("secII.1", 1, None, 2),
+        ("secII.I", 1, "I", 2), ("secII.I.1", 2, None, 2), ("front.index", 0, None, None)]
+    assert got[4]["page_start"] == 83 and got[4]["pages"] == [83, 86, 88]
+    assert "pages" not in got[3]
+
+
+def test_the_pages_of_a_parts_own_contents_begin_again(root):
+    es = [(1, entry("II", "Myths", "443")), (2, entry("I", "The Tribe", "26", "2-005")),
+          (3, entry("II", "Literature", "25", "2-005"))]
+    assert [x[:7] for x in A._disordered(es)] == ["entry 3"]
+
+
+def test_an_entry_may_give_several_pages(root):
+    put(root, draft([entry("1", "The Salmon", "83, 86, 88"), entry("2", "The Raven", "90", "1-012")]))
+    assert not [e for e in A.issues("contents", root)["errors"] if "page" in str(e)]
+    put(root, draft([entry("1", "The Salmon", "83, ?"), entry("2", "The Raven", "90", "1-012")]))
+    assert "is no page number" in str(A.issues("contents", root)["errors"])
+
+
 def test_an_entry_with_no_number_is_counted_among_its_sisters(root):
     two(root, [entry("III", "Text", "453", level=1),
                entry(None, "The-One-who-finds-Nothing", "453", "1-012")])

@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-5-021.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 5479f10a83358afe; in.verdict: review/5-021/leaf.json; in.verdict_sha256: f45b1cb8db9413faa22a401b57a772297dd943234168f8afa09b5414e7740e31</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="135" VPOS="255" WIDTH="4536" HEIGHT="6225" ID="fig_5-021_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="135 255 4671 255 4671 6480 135 6480"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1390" VPOS="6562" WIDTH="2000" HEIGHT="152" ID="fig_5-021_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1390 6562 3390 6562 3390 6714 1390 6714"/>
+          </Shape>
+          <TextLine ID="fig_5-021_002_l1" HPOS="1390" VPOS="6562" WIDTH="2000" HEIGHT="152">
+            <String CONTENT="Basketry Designs of the Salish Indians."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

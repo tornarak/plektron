@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-023.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 05dd7c97c59036f4; in.verdict: review/3-023/leaf.json; in.verdict_sha256: 7a79b3cd13353f3fdc37260e8a5ac02f46b702cba3f1ca31fe7712751344e35d</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="267" VPOS="1090" WIDTH="1844" HEIGHT="733" ID="fig_3-023_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="267 1090 2111 1090 2111 1823 267 1823"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="300" VPOS="1840" WIDTH="1815" HEIGHT="395" ID="fig_3-023_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="300 1840 2115 1840 2115 2235 300 2235"/>
+          </Shape>
+          <TextLine ID="fig_3-023_002_l1" HPOS="300" VPOS="1840" WIDTH="1815" HEIGHT="395">
+            <String CONTENT="Fig. 60 Fig. 61 Fig. 62 Fig. 63"/>
+            <String CONTENT="Stages of Manufacture of Skin-Scraper. Found on surface. ¼ nat. size."/>
+            <String CONTENT="Fig. 60 (??/????A). Quartzite Pebble."/>
+            <String CONTENT="Fig. 61 (??/????A), Fig. 62 (??/????A). Flakes from Quartzite Pebble."/>
+            <String CONTENT="Fig. 63 (??/????A). Skin-Scraper made from Quartzite Pebble."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="346" VPOS="2361" WIDTH="394" HEIGHT="2997" ID="fig_3-023_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="346 2361 740 2361 740 5358 346 5358"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3172" VPOS="2602" WIDTH="484" HEIGHT="1286" ID="fig_3-023_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3172 2602 3656 2602 3656 3888 3172 3888"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="997" VPOS="3052" WIDTH="380" HEIGHT="1690" ID="fig_3-023_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="997 3052 1377 3052 1377 4742 997 4742"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3135" VPOS="3885" WIDTH="570" HEIGHT="350" ID="fig_3-023_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3135 3885 3705 3885 3705 4235 3135 4235"/>
+          </Shape>
+          <TextLine ID="fig_3-023_006_l1" HPOS="3135" VPOS="3885" WIDTH="570" HEIGHT="350">
+            <String CONTENT="Fig. 64 (??/????). Skin-"/>
+            <String CONTENT="Scraper, hafted in a"/>
+            <String CONTENT="Wooden Handle."/>
+            <String CONTENT="Shuswap Indians,"/>
+            <String CONTENT="Kamloops, B. C. ¼"/>
+            <String CONTENT="nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1110" VPOS="4750" WIDTH="220" HEIGHT="100" ID="fig_3-023_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1110 4750 1330 4750 1330 4850 1110 4850"/>
+          </Shape>
+          <TextLine ID="fig_3-023_007_l1" HPOS="1110" VPOS="4750" WIDTH="220" HEIGHT="100">
+            <String CONTENT="Fig. 66"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="235" VPOS="5365" WIDTH="1215" HEIGHT="440" ID="fig_3-023_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="235 5365 1450 5365 1450 5805 235 5805"/>
+          </Shape>
+          <TextLine ID="fig_3-023_008_l1" HPOS="235" VPOS="5365" WIDTH="1215" HEIGHT="440">
+            <String CONTENT="Fig. 65"/>
+            <String CONTENT="Scrapers. ½ nat. size."/>
+            <String CONTENT="Fig. 65 (??/????A). Made of Posterior Meta-"/>
+            <String CONTENT="podial of a Deer. Found on surface."/>
+            <String CONTENT="Fig. 66 (??/????). Made of a Scapula. Found"/>
+            <String CONTENT="in grave."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

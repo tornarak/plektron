@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-025.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: ee3ed54d4d9a3340; in.verdict: review/4-025/leaf.json; in.verdict_sha256: 8d936984d182f7c7611930c7ab878b491b69e42d7d536ad5715ab473328ab1e9</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="3546" VPOS="1773" WIDTH="521" HEIGHT="1761" ID="fig_4-025_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3546 1773 4067 1773 4067 3534 3546 3534"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="590" VPOS="1840" WIDTH="615" HEIGHT="1168" ID="fig_4-025_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="590 1840 1205 1840 1205 3008 590 3008"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1400" VPOS="1885" WIDTH="622" HEIGHT="1123" ID="fig_4-025_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1400 1885 2022 1885 2022 3008 1400 3008"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="575" VPOS="3075" WIDTH="1500" HEIGHT="110" ID="fig_4-025_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="575 3075 2075 3075 2075 3185 575 3185"/>
+          </Shape>
+          <TextLine ID="fig_4-025_004_l1" HPOS="575" VPOS="3075" WIDTH="1500" HEIGHT="110">
+            <String CONTENT="Figs. 120 (??/????a), 121 (??/????). Stone Hammers. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3500" VPOS="3530" WIDTH="595" HEIGHT="148" ID="fig_4-025_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3500 3530 4095 3530 4095 3678 3500 3678"/>
+          </Shape>
+          <TextLine ID="fig_4-025_005_l1" HPOS="3500" VPOS="3530" WIDTH="595" HEIGHT="148">
+            <String CONTENT="Fig. 122 (??/????). Stone"/>
+            <String CONTENT="Axe. ⅓ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3249" VPOS="4246" WIDTH="810" HEIGHT="1565" ID="fig_4-025_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3249 4246 4059 4246 4059 5811 3249 5811"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="574" VPOS="4617" WIDTH="1327" HEIGHT="1301" ID="fig_4-025_007" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="574 4617 1901 4617 1901 5918 574 5918"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3192" VPOS="5835" WIDTH="896" HEIGHT="150" ID="fig_4-025_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3192 5835 4088 5835 4088 5985 3192 5985"/>
+          </Shape>
+          <TextLine ID="fig_4-025_008_l1" HPOS="3192" VPOS="5835" WIDTH="896" HEIGHT="150">
+            <String CONTENT="Fig. 124 (??/????). Handle of Adze."/>
+            <String CONTENT="⅓ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="700" VPOS="5900" WIDTH="1080" HEIGHT="112" ID="fig_4-025_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="700 5900 1780 5900 1780 6012 700 6012"/>
+          </Shape>
+          <TextLine ID="fig_4-025_009_l1" HPOS="700" VPOS="5900" WIDTH="1080" HEIGHT="112">
+            <String CONTENT="Fig. 123 (??/????). Stone Adze. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

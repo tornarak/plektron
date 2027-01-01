@@ -1,0 +1,1241 @@
+{
+  "store": {
+    "source": {
+      "what": "Contents, read off the leaves",
+      "read_from": "the scans, by two readers",
+      "refs": [
+        "1-005",
+        "2-005",
+        "4-005",
+        "4-006"
+      ],
+      "resp": {
+        "title": "#llm"
+      }
+    },
+    "entries": [
+      {
+        "level": 0,
+        "chapter": null,
+        "number": null,
+        "title": "List of Illustrations",
+        "page_start": "V",
+        "id": "front.list-of-illustrations",
+        "ref": "1-005"
+      },
+      {
+        "level": 0,
+        "chapter": null,
+        "number": null,
+        "title": "Introduction",
+        "page_start": 3,
+        "id": "front.introduction",
+        "ref": "1-005"
+      },
+      {
+        "level": 0,
+        "chapter": null,
+        "number": null,
+        "title": "Operations of the Expedition in 1897",
+        "page_start": 7,
+        "id": "front.operations-of-the-expedition-in-1897",
+        "ref": "1-005"
+      },
+      {
+        "level": 1,
+        "chapter": null,
+        "number": null,
+        "title": "Facial Paintings of the Indians of Northern British Columbia. By Franz Boas",
+        "page_start": 13,
+        "id": "secI",
+        "ref": "1-005",
+        "part": 1
+      },
+      {
+        "level": 1,
+        "chapter": "I",
+        "number": "I",
+        "title": "Location of the Tribe",
+        "page_start": 26,
+        "id": "secII.I",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 1,
+        "chapter": "II",
+        "number": "II",
+        "title": "Literature",
+        "page_start": 26,
+        "id": "secII.II",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 1,
+        "chapter": "III",
+        "number": "III",
+        "title": "General Description of the Mythology of the Bella Coola:",
+        "page_start": null,
+        "id": "secII.III",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "The Upper Heaven",
+        "page_start": 28,
+        "id": "secII.III.1",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "The Lower Heaven",
+        "page_start": 28,
+        "id": "secII.III.2",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "The Earth",
+        "page_start": 37,
+        "id": "secII.III.3",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "The Lower Worlds",
+        "page_start": 37,
+        "id": "secII.III.4",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "The Country of the Salmon; and the Origin of the Salmon",
+        "page_start": 38,
+        "id": "secII.III.5",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "The Canoes of the Salmon and of the Winter Ceremonial",
+        "page_start": 40,
+        "id": "secII.III.6",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "The Calendar",
+        "page_start": 41,
+        "id": "secII.III.7",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "Anaūlikuts’aiˊx˙",
+        "page_start": 41,
+        "id": "secII.III.8",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "Protectors of the Shaman",
+        "page_start": 42,
+        "id": "secII.III.9",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "Toāˊlaʟ’it, the Protector of the Mountain-goat Hunter",
+        "page_start": 45,
+        "id": "secII.III.10",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 1,
+        "chapter": "IV",
+        "number": "IV",
+        "title": "Village Communities and their Traditions:",
+        "page_start": null,
+        "id": "secII.IV",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "List of Villages",
+        "page_start": 48,
+        "id": "secII.IV.1",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Sᴇˊʟia",
+        "page_start": 50,
+        "id": "secII.IV.2",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Nusxēˊq!",
+        "page_start": 53,
+        "id": "secII.IV.3",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Aʟqlaˊxʟ",
+        "page_start": 59,
+        "id": "secII.IV.4",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Stsk˙ēˊiʟ",
+        "page_start": 60,
+        "id": "secII.IV.5",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Nusēˊêx",
+        "page_start": 61,
+        "id": "secII.IV.6",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Sᴇnxʟ",
+        "page_start": 62,
+        "id": "secII.IV.7",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Nuk˙īˊts",
+        "page_start": 63,
+        "id": "secII.IV.8",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Nusq!ᴇˊlst",
+        "page_start": 64,
+        "id": "secII.IV.9",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Nuʟʟēˊix",
+        "page_start": 64,
+        "id": "secII.IV.10",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Stuˊîx˙",
+        "page_start": 65,
+        "id": "secII.IV.11",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Sōtsʟ",
+        "page_start": 65,
+        "id": "secII.IV.12",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Sātsq",
+        "page_start": 67,
+        "id": "secII.IV.13",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Another Village",
+        "page_start": 68,
+        "id": "secII.IV.14",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Nusqaˊpts",
+        "page_start": 69,
+        "id": "secII.IV.15",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Tradition of Naˊus",
+        "page_start": 70,
+        "id": "secII.IV.16",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 1,
+        "chapter": "V",
+        "number": "V",
+        "title": "Miscellaneous Traditions:",
+        "page_start": null,
+        "id": "secII.V",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Salmon",
+        "page_start": 73,
+        "id": "secII.V.1",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Snēnēˊîq",
+        "page_start": 83,
+        "id": "secII.V.2",
+        "ref": "2-005",
+        "pages": [
+          83,
+          86,
+          87,
+          88
+        ],
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Raven",
+        "page_start": 90,
+        "id": "secII.V.3",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Mink",
+        "page_start": 95,
+        "id": "secII.V.4",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Deer",
+        "page_start": 97,
+        "id": "secII.V.5",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Hauˊhau",
+        "page_start": 100,
+        "id": "secII.V.6",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Woman who married the Stump",
+        "page_start": 100,
+        "id": "secII.V.7",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Wolves",
+        "page_start": 103,
+        "id": "secII.V.8",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "Tradition from Snūˊʟlaʟ",
+        "page_start": 108,
+        "id": "secII.V.9",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Glacier",
+        "page_start": 109,
+        "id": "secII.V.10",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "The Black Bear",
+        "page_start": 111,
+        "id": "secII.V.11",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 1,
+        "chapter": "VI",
+        "number": "VI",
+        "title": "Remarks on the Kūˊsiut and Sisauˊk˙",
+        "page_start": 114,
+        "id": "secII.VI",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 1,
+        "chapter": "VII",
+        "number": "VII",
+        "title": "Development of the Mythology of the Bella Coola",
+        "page_start": 120,
+        "id": "secII.VII",
+        "ref": "2-005",
+        "part": 2
+      },
+      {
+        "level": 1,
+        "chapter": null,
+        "number": null,
+        "title": "Archæology of Lytton. By Harlan I. Smith",
+        "page_start": 129,
+        "id": "secIII",
+        "ref": "1-005",
+        "part": 3
+      },
+      {
+        "level": 1,
+        "chapter": null,
+        "number": null,
+        "title": "Editor’s Note",
+        "page_start": 165,
+        "id": "secIV.1",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "I",
+        "number": "I",
+        "title": "Introduction, Historical and Geographical",
+        "page_start": 167,
+        "id": "secIV.I",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": null,
+        "title": "Name of the Tribe",
+        "page_start": 167,
+        "id": "secIV.I.1",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": null,
+        "title": "Habitat",
+        "page_start": 167,
+        "id": "secIV.I.2",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": null,
+        "title": "Divisions of the Tribe",
+        "page_start": 168,
+        "id": "secIV.I.3",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": null,
+        "title": "Population",
+        "page_start": 175,
+        "id": "secIV.I.4",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": null,
+        "title": "Migrations and Intercourse",
+        "page_start": 178,
+        "id": "secIV.I.5",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": null,
+        "title": "Mental Traits",
+        "page_start": 180,
+        "id": "secIV.I.6",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "II",
+        "number": "II",
+        "title": "Manufactures",
+        "page_start": 182,
+        "id": "secIV.II",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": null,
+        "title": "Work in Stone",
+        "page_start": 182,
+        "id": "secIV.II.1",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": null,
+        "title": "Work in Wood",
+        "page_start": 183,
+        "id": "secIV.II.2",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": null,
+        "title": "Painting",
+        "page_start": 184,
+        "id": "secIV.II.3",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": null,
+        "title": "Preparation of Skins",
+        "page_start": 184,
+        "id": "secIV.II.4",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": null,
+        "title": "Basketry",
+        "page_start": 187,
+        "id": "secIV.II.5",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": null,
+        "title": "Mats",
+        "page_start": 188,
+        "id": "secIV.II.6",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": null,
+        "title": "Weaving and Netting",
+        "page_start": 190,
+        "id": "secIV.II.7",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "III",
+        "number": "III",
+        "title": "House and Household",
+        "page_start": 192,
+        "id": "secIV.III",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "Habitations",
+        "page_start": 192,
+        "id": "secIV.III.1",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "III",
+        "number": null,
+        "title": "House-Furnishings",
+        "page_start": 199,
+        "id": "secIV.III.2",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "IV",
+        "number": "IV",
+        "title": "Clothing and Ornaments",
+        "page_start": 206,
+        "id": "secIV.IV",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Clothing of Upper Thompsons",
+        "page_start": 206,
+        "id": "secIV.IV.1",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Clothing of Lower Thompsons and Upper Fraser Band",
+        "page_start": 220,
+        "id": "secIV.IV.2",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Modern Clothing",
+        "page_start": 220,
+        "id": "secIV.IV.3",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Decoration of Clothing",
+        "page_start": 221,
+        "id": "secIV.IV.4",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "IV",
+        "number": null,
+        "title": "Personal Adornment",
+        "page_start": 222,
+        "id": "secIV.IV.5",
+        "ref": "4-005",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "V",
+        "number": "V",
+        "title": "Subsistence",
+        "page_start": 230,
+        "id": "secIV.V",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "Varieties and Preparation of Food",
+        "page_start": 230,
+        "id": "secIV.V.1",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "Preservation of Staple Foods",
+        "page_start": 234,
+        "id": "secIV.V.2",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "Dishes",
+        "page_start": 236,
+        "id": "secIV.V.3",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "Seasons",
+        "page_start": 237,
+        "id": "secIV.V.4",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "Hunting",
+        "page_start": 239,
+        "id": "secIV.V.5",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "V",
+        "number": null,
+        "title": "Fishing",
+        "page_start": 249,
+        "id": "secIV.V.6",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "VI",
+        "number": "VI",
+        "title": "Travel and Transportation; Trade",
+        "page_start": 255,
+        "id": "secIV.VI",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "VI",
+        "number": null,
+        "title": "Travel and Transportation",
+        "page_start": 255,
+        "id": "secIV.VI.1",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "VI",
+        "number": null,
+        "title": "Trade",
+        "page_start": 258,
+        "id": "secIV.VI.2",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "VII",
+        "number": "VII",
+        "title": "Warfare",
+        "page_start": 263,
+        "id": "secIV.VII",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "VIII",
+        "number": "VIII",
+        "title": "Games and Pastimes",
+        "page_start": 272,
+        "id": "secIV.VIII",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "IX",
+        "number": "IX",
+        "title": "Sign Language",
+        "page_start": 283,
+        "id": "secIV.IX",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "X",
+        "number": "X",
+        "title": "Social Organization and Festivals",
+        "page_start": 289,
+        "id": "secIV.X",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "X",
+        "number": null,
+        "title": "Social Organization",
+        "page_start": 289,
+        "id": "secIV.X.1",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "X",
+        "number": null,
+        "title": "Festivals",
+        "page_start": 296,
+        "id": "secIV.X.2",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "XI",
+        "number": "XI",
+        "title": "Birth, Childhood, Puberty, Marriage, and Death",
+        "page_start": 303,
+        "id": "secIV.XI",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XI",
+        "number": null,
+        "title": "Pregnancy",
+        "page_start": 303,
+        "id": "secIV.XI.1",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XI",
+        "number": null,
+        "title": "Childhood",
+        "page_start": 306,
+        "id": "secIV.XI.2",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XI",
+        "number": null,
+        "title": "Twins",
+        "page_start": 310,
+        "id": "secIV.XI.3",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XI",
+        "number": null,
+        "title": "Puberty",
+        "page_start": 311,
+        "id": "secIV.XI.4",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XI",
+        "number": null,
+        "title": "Marriage",
+        "page_start": 321,
+        "id": "secIV.XI.5",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XI",
+        "number": null,
+        "title": "Customs regarding Women",
+        "page_start": 326,
+        "id": "secIV.XI.6",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XI",
+        "number": null,
+        "title": "Burial Customs of the Upper Thompsons",
+        "page_start": 327,
+        "id": "secIV.XI.7",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XI",
+        "number": null,
+        "title": "Burial Customs of the Lower Thompsons",
+        "page_start": 335,
+        "id": "secIV.XI.8",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "XII",
+        "number": "XII",
+        "title": "Religion",
+        "page_start": 337,
+        "id": "secIV.XII",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XII",
+        "number": null,
+        "title": "Conception of the World",
+        "page_start": 337,
+        "id": "secIV.XII.1",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XII",
+        "number": null,
+        "title": "Prayers and Observances",
+        "page_start": 344,
+        "id": "secIV.XII.2",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XII",
+        "number": null,
+        "title": "Festivals",
+        "page_start": 350,
+        "id": "secIV.XII.3",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XII",
+        "number": null,
+        "title": "Guardian Spirits",
+        "page_start": 354,
+        "id": "secIV.XII.4",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XII",
+        "number": null,
+        "title": "Soul",
+        "page_start": 357,
+        "id": "secIV.XII.5",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XII",
+        "number": null,
+        "title": "Shamanism",
+        "page_start": 360,
+        "id": "secIV.XII.6",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XII",
+        "number": null,
+        "title": "Prophets",
+        "page_start": 365,
+        "id": "secIV.XII.7",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XII",
+        "number": null,
+        "title": "Ethical Concepts and Teachings",
+        "page_start": 366,
+        "id": "secIV.XII.8",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "XIII",
+        "number": "XIII",
+        "title": "Medicine, Charms, Current Beliefs",
+        "page_start": 368,
+        "id": "secIV.XIII",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XIII",
+        "number": null,
+        "title": "Medicines",
+        "page_start": 368,
+        "id": "secIV.XIII.1",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XIII",
+        "number": null,
+        "title": "Surgical Operations",
+        "page_start": 370,
+        "id": "secIV.XIII.2",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XIII",
+        "number": null,
+        "title": "Charms",
+        "page_start": 371,
+        "id": "secIV.XIII.3",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XIII",
+        "number": null,
+        "title": "Current Beliefs",
+        "page_start": 372,
+        "id": "secIV.XIII.4",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "XIV",
+        "number": "XIV",
+        "title": "Art (by Franz Boas)",
+        "page_start": 376,
+        "id": "secIV.XIV",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XIV",
+        "number": null,
+        "title": "Decorative Art",
+        "page_start": 376,
+        "id": "secIV.XIV.1",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XIV",
+        "number": null,
+        "title": "Music",
+        "page_start": 383,
+        "id": "secIV.XIV.2",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 2,
+        "chapter": "XIV",
+        "number": null,
+        "title": "Dancing",
+        "page_start": 385,
+        "id": "secIV.XIV.3",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": "XV",
+        "number": "XV",
+        "title": "Conclusion (by Franz Boas)",
+        "page_start": 387,
+        "id": "secIV.XV",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": null,
+        "number": null,
+        "title": "Appendix",
+        "page_start": 391,
+        "id": "secIV.17",
+        "ref": "4-006",
+        "part": 4
+      },
+      {
+        "level": 1,
+        "chapter": null,
+        "number": null,
+        "title": "Basketry Designs of the Salish Indians. By Livingston Farrand.",
+        "page_start": 391,
+        "id": "secV",
+        "ref": "1-005",
+        "part": 5
+      },
+      {
+        "level": 1,
+        "chapter": null,
+        "number": null,
+        "title": "Archæology of the Thompson River Region, British Columbia. By Harlan I. Smith",
+        "page_start": 401,
+        "id": "secVI",
+        "ref": "1-005",
+        "part": 6
+      },
+      {
+        "level": 0,
+        "chapter": null,
+        "number": null,
+        "title": "Index",
+        "page_start": 443,
+        "id": "front.index",
+        "ref": "1-005"
+      }
+    ]
+  }
+}

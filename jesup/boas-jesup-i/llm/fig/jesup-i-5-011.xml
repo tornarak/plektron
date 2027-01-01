@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-5-011.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: e22fe473d0ade550; in.verdict: review/5-011/leaf.json; in.verdict_sha256: 37f991c162779c670fbe54109956d0fffe26bb669221e67ed516d4940a8cbd92</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="426" VPOS="4195" WIDTH="2087" HEIGHT="1444" ID="fig_5-011_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="426 4195 2513 4195 2513 5639 426 5639"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2619" VPOS="4243" WIDTH="1220" HEIGHT="1397" ID="fig_5-011_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2619 4243 3839 4243 3839 5640 2619 5640"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2845" VPOS="5640" WIDTH="787" HEIGHT="108" ID="fig_5-011_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2845 5640 3632 5640 3632 5748 2845 5748"/>
+          </Shape>
+          <TextLine ID="fig_5-011_003_l1" HPOS="2845" VPOS="5640" WIDTH="787" HEIGHT="108">
+            <String CONTENT="Fig. 327 (??/????). Star Pattern."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="940" VPOS="5642" WIDTH="1030" HEIGHT="108" ID="fig_5-011_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="940 5642 1970 5642 1970 5750 940 5750"/>
+          </Shape>
+          <TextLine ID="fig_5-011_004_l1" HPOS="940" VPOS="5642" WIDTH="1030" HEIGHT="108">
+            <String CONTENT="Fig. 326 (??/????). Stone-hammer Design."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

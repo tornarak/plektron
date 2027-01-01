@@ -268,6 +268,9 @@ def load_config(root: Path = Path(".")) -> dict:
                 raise ConfigError(f"{p}: text_rule.{k} must be a non-negative number")
     _check_generate(cfg.get("generate"), p)
     _check_lines(cfg.get("lines"), p)
+    heads = cfg.get("running_heads", [])
+    if not isinstance(heads, list) or not all(isinstance(h, str) and h.strip() for h in heads):
+        raise ConfigError(f"{p}: running_heads is a list of the heads the book prints over its pages")
     return cfg
 
 

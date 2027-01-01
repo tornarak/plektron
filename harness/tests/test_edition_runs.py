@@ -80,7 +80,8 @@ def book(tmp_path: Path) -> Path:
     _write(tmp_path, "edition/runs.json", json.dumps({"runs": [{
         "id": "illustrations", "kind": "loi", "title": "List of Illustrations",
         "refs": ["1-014", "1-015", "1-016"], "source": "edition/loi.json"}]}))
-    _exempt(tmp_path, "1-013", "1-014", "1-015", "1-016", "1-020")
+    _exempt(tmp_path, "1-014", "1-015", "1-016")
+    _exempt(tmp_path, "1-013", "1-020", kind="plate")
     for ref in ("1-013", "1-014", "1-015", "1-016", "1-020"):
         _scan(tmp_path, ref)
     return tmp_path

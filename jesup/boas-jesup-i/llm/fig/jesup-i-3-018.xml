@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-018.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 5ab457d21621a1a8; in.verdict: review/3-018/leaf.json; in.verdict_sha256: f75dd98ce6e2f0f5f8ee9b6b27f447da4c18cc6517c9030f62c57b7743ffa79a</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="640" VPOS="1985" WIDTH="865" HEIGHT="1237" ID="fig_3-018_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="640 1985 1505 1985 1505 3222 640 3222"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2610" VPOS="2004" WIDTH="1416" HEIGHT="1133" ID="fig_3-018_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2610 2004 4026 2004 4026 3137 2610 3137"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1650" VPOS="2285" WIDTH="510" HEIGHT="735" ID="fig_3-018_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1650 2285 2160 2285 2160 3020 1650 3020"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2675" VPOS="3138" WIDTH="1313" HEIGHT="332" ID="fig_3-018_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2675 3138 3988 3138 3988 3470 2675 3470"/>
+          </Shape>
+          <TextLine ID="fig_3-018_004_l1" HPOS="2675" VPOS="3138" WIDTH="1313" HEIGHT="332">
+            <String CONTENT="Fig. 40 Fig. 41 Fig. 42"/>
+            <String CONTENT="Celts made of Nephrite. ½ nat. size."/>
+            <String CONTENT="Fig. 40 (??/????), Fig. 42 (??/????). Found in grave."/>
+            <String CONTENT="Fig. 41 (??/????). Found in grave, under left knee."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="588" VPOS="3227" WIDTH="1650" HEIGHT="148" ID="fig_3-018_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="588 3227 2238 3227 2238 3375 588 3375"/>
+          </Shape>
+          <TextLine ID="fig_3-018_005_l1" HPOS="588" VPOS="3227" WIDTH="1650" HEIGHT="148">
+            <String CONTENT="Fig. 38 (??/????A). Stone Hammer. Found on surface. ⅖ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="590" VPOS="3345" WIDTH="1648" HEIGHT="153" ID="fig_3-018_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="590 3345 2238 3345 2238 3498 590 3498"/>
+          </Shape>
+          <TextLine ID="fig_3-018_006_l1" HPOS="590" VPOS="3345" WIDTH="1648" HEIGHT="153">
+            <String CONTENT="Fig. 39 (??/????). Grooved Stone Hammer or Club-Head. Found"/>
+            <String CONTENT="on surface. ⅖ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="643" VPOS="3988" WIDTH="1165" HEIGHT="1459" ID="fig_3-018_007" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="643 3988 1808 3988 1808 5447 643 5447"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="602" VPOS="5450" WIDTH="1258" HEIGHT="145" ID="fig_3-018_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="602 5450 1860 5450 1860 5595 602 5595"/>
+          </Shape>
+          <TextLine ID="fig_3-018_008_l1" HPOS="602" VPOS="5450" WIDTH="1258" HEIGHT="145">
+            <String CONTENT="Fig. 43 (??/????). Celt made of a Flake from a"/>
+            <String CONTENT="Nephrite Bowlder. Found on surface. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

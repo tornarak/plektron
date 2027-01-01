@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-017.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 113e9e49f543c6b6; in.verdict: review/3-017/leaf.json; in.verdict_sha256: 29393cd510bab72bb2fb0573d2f88ff1ff83436b6965b10882fb1d4e41b2db96</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="2118" VPOS="3291" WIDTH="1581" HEIGHT="650" ID="fig_3-017_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2118 3291 3699 3291 3699 3941 2118 3941"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2075" VPOS="3970" WIDTH="1670" HEIGHT="165" ID="fig_3-017_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2075 3970 3745 3970 3745 4135 2075 4135"/>
+          </Shape>
+          <TextLine ID="fig_3-017_002_l1" HPOS="2075" VPOS="3970" WIDTH="1670" HEIGHT="165">
+            <String CONTENT="Fig. 36 (??/????A). Wedge made of Antler. Found in excavating."/>
+            <String CONTENT="½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="228" VPOS="4617" WIDTH="2525" HEIGHT="1011" ID="fig_3-017_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="228 4617 2753 4617 2753 5628 228 5628"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="505" VPOS="5650" WIDTH="2020" HEIGHT="115" ID="fig_3-017_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="505 5650 2525 5650 2525 5765 505 5765"/>
+          </Shape>
+          <TextLine ID="fig_3-017_004_l1" HPOS="505" VPOS="5650" WIDTH="2020" HEIGHT="115">
+            <String CONTENT="Fig. 37 (??/????). Curved Wedge made of Antler. Found on surface. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-033.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c7caae17bbf99fb6; in.verdict: review/4-033/leaf.json; in.verdict_sha256: 88925d6519ff59d2453ae9fc41cfdc0b88f4841ea325d5d631fc0255650bf16b</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="3085" VPOS="2277" WIDTH="1090" HEIGHT="825" ID="fig_4-033_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3085 2277 4175 2277 4175 3102 3085 3102"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3055" VPOS="3150" WIDTH="1155" HEIGHT="145" ID="fig_4-033_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3055 3150 4210 3150 4210 3295 3055 3295"/>
+          </Shape>
+          <TextLine ID="fig_4-033_002_l1" HPOS="3055" VPOS="3150" WIDTH="1155" HEIGHT="145">
+            <String CONTENT="Fig. 133 (??/????). Detail of Cedar-bark Mat."/>
+            <String CONTENT="½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="705" VPOS="3523" WIDTH="839" HEIGHT="1231" ID="fig_4-033_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="705 3523 1544 3523 1544 4754 705 4754"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="665" VPOS="4765" WIDTH="910" HEIGHT="150" ID="fig_4-033_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="665 4765 1575 4765 1575 4915 665 4915"/>
+          </Shape>
+          <TextLine ID="fig_4-033_004_l1" HPOS="665" VPOS="4765" WIDTH="910" HEIGHT="150">
+            <String CONTENT="Fig. 134 (??/????). Netting-Stick."/>
+            <String CONTENT="½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

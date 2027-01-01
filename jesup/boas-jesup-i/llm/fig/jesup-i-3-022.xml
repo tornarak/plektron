@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-022.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 21b98164531bc3a3; in.verdict: review/3-022/leaf.json; in.verdict_sha256: b81bc55c3b870870cd896cd971a654f1d5977fcded799dc1ccb97f1120097039</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="909" VPOS="1336" WIDTH="1235" HEIGHT="1651" ID="fig_3-022_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="909 1336 2144 1336 2144 2987 909 2987"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3738" VPOS="2301" WIDTH="543" HEIGHT="615" ID="fig_3-022_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3738 2301 4281 2301 4281 2916 3738 2916"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3675" VPOS="2935" WIDTH="680" HEIGHT="197" ID="fig_3-022_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3675 2935 4355 2935 4355 3132 3675 3132"/>
+          </Shape>
+          <TextLine ID="fig_3-022_003_l1" HPOS="3675" VPOS="2935" WIDTH="680" HEIGHT="197">
+            <String CONTENT="Fig. 58 (??/????). Cross-"/>
+            <String CONTENT="Section of Grooved Stones"/>
+            <String CONTENT="in Fig. 57."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="865" VPOS="2988" WIDTH="1295" HEIGHT="150" ID="fig_3-022_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="865 2988 2160 2988 2160 3138 865 3138"/>
+          </Shape>
+          <TextLine ID="fig_3-022_004_l1" HPOS="865" VPOS="2988" WIDTH="1295" HEIGHT="150">
+            <String CONTENT="Fig. 57 (??/????). Pair of Grooved Stones. Found"/>
+            <String CONTENT="in grave. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3061" VPOS="4231" WIDTH="1235" HEIGHT="1199" ID="fig_3-022_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3061 4231 4296 4231 4296 5430 3061 5430"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3030" VPOS="5448" WIDTH="1348" HEIGHT="247" ID="fig_3-022_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3030 5448 4378 5448 4378 5695 3030 5695"/>
+          </Shape>
+          <TextLine ID="fig_3-022_006_l1" HPOS="3030" VPOS="5448" WIDTH="1348" HEIGHT="247">
+            <String CONTENT="Fig. 59 (455 [123]). Perforated Disk. Found in"/>
+            <String CONTENT="grave at Lytton. ½ nat. size. (From a drawing, by"/>
+            <String CONTENT="Miss E. H. Woods, of a specimen in the Provincial"/>
+            <String CONTENT="Museum, Victoria, B. C.)"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

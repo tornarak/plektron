@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-223.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 7fe6e6115ba6e10d; in.verdict: review/4-223/leaf.json; in.verdict_sha256: 9ed40658bae6e979ed9b4df7f375551e578862db2bc6a4267a8a4c5f51a669f4</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="690" VPOS="2145" WIDTH="1035" HEIGHT="287" ID="fig_4-223_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="690 2145 1725 2145 1725 2432 690 2432"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="690" VPOS="2432" WIDTH="730" HEIGHT="2973" ID="fig_4-223_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="690 2432 1420 2432 1420 5405 690 5405"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2600" VPOS="5005" WIDTH="1570" HEIGHT="553" ID="fig_4-223_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2600 5005 4170 5005 4170 5558 2600 5558"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="642" VPOS="5435" WIDTH="810" HEIGHT="187" ID="fig_4-223_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="642 5435 1452 5435 1452 5622 642 5622"/>
+          </Shape>
+          <TextLine ID="fig_4-223_004_l1" HPOS="642" VPOS="5435" WIDTH="810" HEIGHT="187">
+            <String CONTENT="Fig. 303 (??/????). War-club"/>
+            <String CONTENT="with Design of Sky, Earth, and"/>
+            <String CONTENT="Thunder-bird. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2552" VPOS="5547" WIDTH="1633" HEIGHT="95" ID="fig_4-223_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2552 5547 4185 5547 4185 5642 2552 5642"/>
+          </Shape>
+          <TextLine ID="fig_4-223_005_l1" HPOS="2552" VPOS="5547" WIDTH="1633" HEIGHT="95">
+            <String CONTENT="Fig. 304 (??/????). Painting on Shaman’s Head-band. ¹ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

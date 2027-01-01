@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-239.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 14f5e497a690bd8f; in.verdict: review/4-239/leaf.json; in.verdict_sha256: 22b2e742310c5e3868f6b10cdf301ec0dfe4272cfb45d6f5273eeeeda3db0c81</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="318" VPOS="1566" WIDTH="4614" HEIGHT="2891" ID="fig_4-239_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="318 1566 4932 1566 4932 4457 318 4457"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1995" VPOS="4525" WIDTH="1325" HEIGHT="105" ID="fig_4-239_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1995 4525 3320 4525 3320 4630 1995 4630"/>
+          </Shape>
+          <TextLine ID="fig_4-239_002_l1" HPOS="1995" VPOS="4525" WIDTH="1325" HEIGHT="105">
+            <String CONTENT="Fig. 1. Lodge covered with Mats."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="316" VPOS="4767" WIDTH="2039" HEIGHT="1739" ID="fig_4-239_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="316 4767 2355 4767 2355 6506 316 6506"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2904" VPOS="4770" WIDTH="2030" HEIGHT="1743" ID="fig_4-239_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2904 4770 4934 4770 4934 6513 2904 6513"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="680" VPOS="6570" WIDTH="1435" HEIGHT="110" ID="fig_4-239_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="680 6570 2115 6570 2115 6680 680 6680"/>
+          </Shape>
+          <TextLine ID="fig_4-239_005_l1" HPOS="680" VPOS="6570" WIDTH="1435" HEIGHT="110">
+            <String CONTENT="Fig. 2. Framework of Conical Lodge."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3395" VPOS="6575" WIDTH="1110" HEIGHT="110" ID="fig_4-239_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3395 6575 4505 6575 4505 6685 3395 6685"/>
+          </Shape>
+          <TextLine ID="fig_4-239_006_l1" HPOS="3395" VPOS="6575" WIDTH="1110" HEIGHT="110">
+            <String CONTENT="Fig. 3. Framework of Lodge"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

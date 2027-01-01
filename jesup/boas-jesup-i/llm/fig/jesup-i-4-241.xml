@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-241.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 2f0642c1621de185; in.verdict: review/4-241/leaf.json; in.verdict_sha256: 14992b6defd69dc5f041527c5e03050d94572230206e96b332c971963f8be9f7</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="414" VPOS="648" WIDTH="4457" HEIGHT="3476" ID="fig_4-241_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="414 648 4871 648 4871 4124 414 4124"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2270" VPOS="4185" WIDTH="820" HEIGHT="113" ID="fig_4-241_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2270 4185 3090 4185 3090 4298 2270 4298"/>
+          </Shape>
+          <TextLine ID="fig_4-241_002_l1" HPOS="2270" VPOS="4185" WIDTH="820" HEIGHT="113">
+            <String CONTENT="Fig. 1. Sweat-house."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2883" VPOS="4416" WIDTH="1992" HEIGHT="2343" ID="fig_4-241_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2883 4416 4875 4416 4875 6759 2883 6759"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="426" VPOS="4422" WIDTH="2001" HEIGHT="2342" ID="fig_4-241_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="426 4422 2427 4422 2427 6764 426 6764"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3240" VPOS="6825" WIDTH="1342" HEIGHT="110" ID="fig_4-241_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3240 6825 4582 6825 4582 6935 3240 6935"/>
+          </Shape>
+          <TextLine ID="fig_4-241_005_l1" HPOS="3240" VPOS="6825" WIDTH="1342" HEIGHT="110">
+            <String CONTENT="Fig. 3. Framework of Sweat-house."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="812" VPOS="6830" WIDTH="1343" HEIGHT="110" ID="fig_4-241_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="812 6830 2155 6830 2155 6940 812 6940"/>
+          </Shape>
+          <TextLine ID="fig_4-241_006_l1" HPOS="812" VPOS="6830" WIDTH="1343" HEIGHT="110">
+            <String CONTENT="Fig. 2. Framework of Sweat-house."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

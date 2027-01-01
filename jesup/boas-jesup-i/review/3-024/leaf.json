@@ -1,0 +1,23 @@
+{"ref": "3-024", "kind": "text", "boxes_sha256": "eb2aea844c7ee1ba",
+ "pictures": [{"box": [825, 2695, 935, 3662]}, {"box": [1208, 1975, 1432, 3682]},
+   {"box": [1738, 2278, 1902, 3682]}, {"box": [2200, 2542, 2385, 3682]},
+   {"box": [2598, 3008, 3025, 3672]}, {"box": [3236, 1982, 3408, 3662]},
+   {"box": [3578, 2148, 3745, 3664]}, {"box": [3918, 2374, 4176, 3664]}],
+ "captions": [
+  {"of": [1], "box": [790, 3712, 968, 3780], "lines": ["Fig. 67"]},
+  {"of": [2], "box": [1222, 3712, 1402, 3780], "lines": ["Fig. 68"]},
+  {"of": [3], "box": [1708, 3712, 1886, 3780], "lines": ["Fig. 69"]},
+  {"of": [4], "box": [2178, 3712, 2358, 3780], "lines": ["Fig. 70"]},
+  {"of": [5], "box": [2735, 3712, 2908, 3780], "lines": ["Fig. 71"]},
+  {"of": [6], "box": [3235, 3712, 3414, 3780], "lines": ["Fig. 72"]},
+  {"of": [7], "box": [3527, 3712, 3706, 3780], "lines": ["Fig. 73"]},
+  {"of": [8], "box": [3910, 3712, 4087, 3780], "lines": ["Fig. 74"]},
+  {"of": [1], "box": [1342, 3795, 3300, 3857], "lines": ["Fig. 67 (16/311?). Pointed Object of Steatite. Found in excavating. Nat. size."]},
+  {"of": [2], "box": [1342, 3861, 3375, 3924], "lines": ["Fig. 68 (16/3117). Natural Piece of Chalcedony. Found in excavating. Nat. size."]},
+  {"of": [3], "box": [1342, 3928, 3500, 3991], "lines": ["Fig. 69 (16/310?). Chipped Specimen of Glassy Basalt. Found in excavating. Nat. size."]},
+  {"of": [4], "box": [1342, 3995, 3665, 4058], "lines": ["Fig. 70 (16/3117a). Natural Piece of Opalescent Chalcedony. Found in excavating. Nat. size."]},
+  {"of": [5], "box": [1342, 4062, 3745, 4124], "lines": ["Fig. 71 (16/3101). Chipped Specimen of Opalescent Chalcedony. Found on surface. ¾ nat. size."]},
+  {"of": [6, 7], "box": [1342, 4128, 3180, 4190], "lines": ["Fig. 72 (16/3197), Fig. 73 (16/319?). Bone Awls. Found on surface. ½ nat. size."]},
+  {"of": [8], "box": [1342, 4194, 2760, 4260], "lines": ["Fig. 74 (16/30??). Bone Awl. Found in grave. ½ nat. size."]}
+ ],
+ "notes": []}

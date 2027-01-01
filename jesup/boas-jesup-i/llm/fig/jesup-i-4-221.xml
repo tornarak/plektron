@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-221.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 6a2f62c3648c821e; in.verdict: review/4-221/leaf.json; in.verdict_sha256: bd2c0c54eaa1e422a59d94c6fbc4607f2a92186035726cbe6fd6f2e7ff4b0f24</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="2569" VPOS="1446" WIDTH="1585" HEIGHT="3063" ID="fig_4-221_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2569 1446 4154 1446 4154 4509 2569 4509"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2515" VPOS="4510" WIDTH="1655" HEIGHT="110" ID="fig_4-221_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2515 4510 4170 4510 4170 4620 2515 4620"/>
+          </Shape>
+          <TextLine ID="fig_4-221_002_l1" HPOS="2515" VPOS="4510" WIDTH="1655" HEIGHT="110">
+            <String CONTENT="Fig. 299 (??/????). War-axe representing Woodpecker. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="664" VPOS="4767" WIDTH="926" HEIGHT="1391" ID="fig_4-221_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="664 4767 1590 4767 1590 6158 664 6158"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="615" VPOS="6135" WIDTH="1010" HEIGHT="145" ID="fig_4-221_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="615 6135 1625 6135 1625 6280 615 6280"/>
+          </Shape>
+          <TextLine ID="fig_4-221_004_l1" HPOS="615" VPOS="6135" WIDTH="1010" HEIGHT="145">
+            <String CONTENT="Fig. 300 (??/????). Design on Flap of a"/>
+            <String CONTENT="Pouch. ⅛ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

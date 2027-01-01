@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-222.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: b27bbfab015bf267; in.verdict: review/4-222/leaf.json; in.verdict_sha256: 9fa3cc5a2d7018d8b8dd99624a5b4821aaa8ede7cfc53cf0bf379e10bd43fe56</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1572" VPOS="1830" WIDTH="2118" HEIGHT="1478" ID="fig_4-222_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1572 1830 3690 1830 3690 3308 1572 3308"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1690" VPOS="3312" WIDTH="1898" HEIGHT="104" ID="fig_4-222_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1690 3312 3588 3312 3588 3416 1690 3416"/>
+          </Shape>
+          <TextLine ID="fig_4-222_002_l1" HPOS="1690" VPOS="3312" WIDTH="1898" HEIGHT="104">
+            <String CONTENT="Fig. 301 (??/????). Blanket with Dream Design. Width of upper edge, 5½ ft."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3448" VPOS="4233" WIDTH="1583" HEIGHT="1469" ID="fig_4-222_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3448 4233 5031 4233 5031 5702 3448 5702"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3620" VPOS="5690" WIDTH="1180" HEIGHT="105" ID="fig_4-222_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3620 5690 4800 5690 4800 5795 3620 5795"/>
+          </Shape>
+          <TextLine ID="fig_4-222_004_l1" HPOS="3620" VPOS="5690" WIDTH="1180" HEIGHT="105">
+            <String CONTENT="Fig. 302 (??/????). Painted Apron. ⅒ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

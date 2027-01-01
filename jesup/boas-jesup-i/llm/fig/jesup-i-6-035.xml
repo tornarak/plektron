@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-035.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 1ea517600fec6fc7; in.verdict: review/6-035/leaf.json; in.verdict_sha256: b8a89807e8f584348a2c161f2e658e44ba3e1a7908d2c2979a0159a1d88be605</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="3588" VPOS="1597" WIDTH="786" HEIGHT="2390" ID="fig_6-035_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3588 1597 4374 1597 4374 3987 3588 3987"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="895" VPOS="1670" WIDTH="1695" HEIGHT="620" ID="fig_6-035_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="895 1670 2590 1670 2590 2290 895 2290"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="865" VPOS="2295" WIDTH="1750" HEIGHT="155" ID="fig_6-035_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="865 2295 2615 2295 2615 2450 865 2450"/>
+          </Shape>
+          <TextLine ID="fig_6-035_003_l1" HPOS="865" VPOS="2295" WIDTH="1750" HEIGHT="155">
+            <String CONTENT="Fig. 379 (??/????). Incised Designs from Dentalium Shells. Kam-"/>
+            <String CONTENT="loops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="895" VPOS="3841" WIDTH="793" HEIGHT="199" ID="fig_6-035_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="895 3841 1688 3841 1688 4040 895 4040"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3570" VPOS="4000" WIDTH="820" HEIGHT="340" ID="fig_6-035_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3570 4000 4390 4000 4390 4340 3570 4340"/>
+          </Shape>
+          <TextLine ID="fig_6-035_005_l1" HPOS="3570" VPOS="4000" WIDTH="820" HEIGHT="340">
+            <String CONTENT="Fig. 380 (??/????). Stone Image."/>
+            <String CONTENT="Kamloops. ½ nat. size. (Drawn"/>
+            <String CONTENT="from a cast, original in the"/>
+            <String CONTENT="Provincial Museum, Victoria,"/>
+            <String CONTENT="B. C., formerly owned by Mr."/>
+            <String CONTENT="C. Hill-Tout.)"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="865" VPOS="4075" WIDTH="840" HEIGHT="195" ID="fig_6-035_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="865 4075 1705 4075 1705 4270 865 4270"/>
+          </Shape>
+          <TextLine ID="fig_6-035_006_l1" HPOS="865" VPOS="4075" WIDTH="840" HEIGHT="195">
+            <String CONTENT="Fig. 381 (??/????). Carved Tip"/>
+            <String CONTENT="of Antler. Kamloops. ½ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

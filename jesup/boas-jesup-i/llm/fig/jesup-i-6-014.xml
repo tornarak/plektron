@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-014.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: f9165494dca77ab1; in.verdict: review/6-014/leaf.json; in.verdict_sha256: 546476af9f8c9e0835eefdd6bd8f515c90c11676b8c90b7405c5a4f98eccbbeb</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="1029" VPOS="1027" WIDTH="1350" HEIGHT="1997" ID="fig_6-014_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1029 1027 2379 1027 2379 3024 1029 3024"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1002" VPOS="3025" WIDTH="1453" HEIGHT="207" ID="fig_6-014_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1002 3025 2455 3025 2455 3232 1002 3232"/>
+          </Shape>
+          <TextLine ID="fig_6-014_002_l1" HPOS="1002" VPOS="3025" WIDTH="1453" HEIGHT="207">
+            <String CONTENT="Fig. 336. Bone Points. ½ nat. size."/>
+            <String CONTENT="a (??/????), b (??/????), d, f–h (??/???? a, b, c, d), Kamloops;"/>
+            <String CONTENT="c (??/????), e (??/????a), Spences Bridge."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1042" VPOS="3768" WIDTH="383" HEIGHT="1244" ID="fig_6-014_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1042 3768 1425 3768 1425 5012 1042 5012"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1555" VPOS="4022" WIDTH="2953" HEIGHT="998" ID="fig_6-014_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1555 4022 4508 4022 4508 5020 1555 5020"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1160" VPOS="5032" WIDTH="255" HEIGHT="93" ID="fig_6-014_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1160 5032 1415 5032 1415 5125 1160 5125"/>
+          </Shape>
+          <TextLine ID="fig_6-014_005_l1" HPOS="1160" VPOS="5032" WIDTH="255" HEIGHT="93">
+            <String CONTENT="Fig. 337."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2640" VPOS="5032" WIDTH="258" HEIGHT="93" ID="fig_6-014_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2640 5032 2898 5032 2898 5125 2640 5125"/>
+          </Shape>
+          <TextLine ID="fig_6-014_006_l1" HPOS="2640" VPOS="5032" WIDTH="258" HEIGHT="93">
+            <String CONTENT="Fig. 338."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1730" VPOS="5116" WIDTH="2385" HEIGHT="99" ID="fig_6-014_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1730 5116 4115 5116 4115 5215 1730 5215"/>
+          </Shape>
+          <TextLine ID="fig_6-014_007_l1" HPOS="1730" VPOS="5116" WIDTH="2385" HEIGHT="99">
+            <String CONTENT="Fig. 337, a (??/????), b (??/????), c (??/????a). Harpoon-points made of Bone. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1730" VPOS="5184" WIDTH="2515" HEIGHT="98" ID="fig_6-014_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1730 5184 4245 5184 4245 5282 1730 5282"/>
+          </Shape>
+          <TextLine ID="fig_6-014_008_l1" HPOS="1730" VPOS="5184" WIDTH="2515" HEIGHT="98">
+            <String CONTENT="Fig. 338, a (??/????), Bone object, Kamloops; b (??/????), Wooden object, Spences Bridge. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

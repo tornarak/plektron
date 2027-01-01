@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-106.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 93eb7816a71ba4d6; in.verdict: review/4-106/leaf.json; in.verdict_sha256: 566b19c52e241cdf07c060ff05ad003ecc1217b4c248a4163bfe5a56e85c7de2</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1890" VPOS="2160" WIDTH="1040" HEIGHT="910" ID="fig_4-106_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1890 2160 2930 2160 2930 3070 1890 3070"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1280" VPOS="2530" WIDTH="420" HEIGHT="2890" ID="fig_4-106_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1280 2530 1700 2530 1700 5420 1280 5420"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1890" VPOS="3070" WIDTH="810" HEIGHT="2350" ID="fig_4-106_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1890 3070 2700 3070 2700 5420 1890 5420"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2775" VPOS="3090" WIDTH="470" HEIGHT="2335" ID="fig_4-106_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2775 3090 3245 3090 3245 5425 2775 5425"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3400" VPOS="3345" WIDTH="1320" HEIGHT="2075" ID="fig_4-106_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3400 3345 4720 3345 4720 5420 3400 5420"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3435" VPOS="5425" WIDTH="1300" HEIGHT="147" ID="fig_4-106_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3435 5425 4735 5425 4735 5572 3435 5572"/>
+          </Shape>
+          <TextLine ID="fig_4-106_006_l1" HPOS="3435" VPOS="5425" WIDTH="1300" HEIGHT="147">
+            <String CONTENT="Fig. 250, a (??/????), b (??/????). Short Stone Clubs."/>
+            <String CONTENT="⅓ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2635" VPOS="5435" WIDTH="655" HEIGHT="153" ID="fig_4-106_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2635 5435 3290 5435 3290 5588 2635 5588"/>
+          </Shape>
+          <TextLine ID="fig_4-106_007_l1" HPOS="2635" VPOS="5435" WIDTH="655" HEIGHT="153">
+            <String CONTENT="Fig. 249 (??/????). Stone"/>
+            <String CONTENT="Dagger. Length, 13 in."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1200" VPOS="5450" WIDTH="1325" HEIGHT="148" ID="fig_4-106_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1200 5450 2525 5450 2525 5598 1200 5598"/>
+          </Shape>
+          <TextLine ID="fig_4-106_008_l1" HPOS="1200" VPOS="5450" WIDTH="1325" HEIGHT="148">
+            <String CONTENT="Fig. 247. Fig. 248."/>
+            <String CONTENT="Figs. 247 (??/????), 248 (??/????). War-clubs. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

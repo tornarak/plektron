@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-119.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: d9a3e48a2453b1c1; in.verdict: review/4-119/leaf.json; in.verdict_sha256: 7e68077624277753b79ae9a506f61a918ecc5434120029fd2d5a14eb02e4209a</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="3603" VPOS="2937" WIDTH="614" HEIGHT="2561" ID="fig_4-119_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3603 2937 4217 2937 4217 5498 3603 5498"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="742" VPOS="3048" WIDTH="796" HEIGHT="1356" ID="fig_4-119_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="742 3048 1538 3048 1538 4404 742 4404"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="732" VPOS="4420" WIDTH="843" HEIGHT="135" ID="fig_4-119_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="732 4420 1575 4420 1575 4555 732 4555"/>
+          </Shape>
+          <TextLine ID="fig_4-119_003_l1" HPOS="732" VPOS="4420" WIDTH="843" HEIGHT="135">
+            <String CONTENT="Fig. 265 (??/????). Ball. ½ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3652" VPOS="5500" WIDTH="636" HEIGHT="140" ID="fig_4-119_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3652 5500 4288 5500 4288 5640 3652 5640"/>
+          </Shape>
+          <TextLine ID="fig_4-119_004_l1" HPOS="3652" VPOS="5500" WIDTH="636" HEIGHT="140">
+            <String CONTENT="Fig. 266 (??/????). Bat."/>
+            <String CONTENT="⅙ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

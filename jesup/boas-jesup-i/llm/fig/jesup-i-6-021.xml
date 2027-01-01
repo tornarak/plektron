@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-021.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 0cdd8f873af83d11; in.verdict: review/6-021/leaf.json; in.verdict_sha256: 05cd01b8aeaf3bda499ce910e3c4c202a73a8ad7d4769b612eb86cba5474516a</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="3680" VPOS="2510" WIDTH="675" HEIGHT="790" ID="fig_6-021_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3680 2510 4355 2510 4355 3300 3680 3300"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3665" VPOS="3310" WIDTH="745" HEIGHT="200" ID="fig_6-021_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3665 3310 4410 3310 4410 3510 3665 3510"/>
+          </Shape>
+          <TextLine ID="fig_6-021_002_l1" HPOS="3665" VPOS="3310" WIDTH="745" HEIGHT="200">
+            <String CONTENT="Fig. 350, a (??/????), b (??/????)."/>
+            <String CONTENT="Celts made of Nephrite."/>
+            <String CONTENT="Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="880" VPOS="4355" WIDTH="1105" HEIGHT="1305" ID="fig_6-021_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="880 4355 1985 4355 1985 5660 880 5660"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2075" VPOS="4860" WIDTH="1340" HEIGHT="795" ID="fig_6-021_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2075 4860 3415 4860 3415 5655 2075 5655"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1495" VPOS="5705" WIDTH="1410" HEIGHT="200" ID="fig_6-021_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1495 5705 2905 5705 2905 5905 1495 5905"/>
+          </Shape>
+          <TextLine ID="fig_6-021_005_l1" HPOS="1495" VPOS="5705" WIDTH="1410" HEIGHT="200">
+            <String CONTENT="Fig. 351. Whetstones. ½ nat. size."/>
+            <String CONTENT="a (??/????a), b (??/????), Kamloops; c (??/????), Nicola Valley."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

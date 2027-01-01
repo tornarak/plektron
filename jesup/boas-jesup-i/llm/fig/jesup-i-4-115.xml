@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-115.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 4c64bf27fd1931fe; in.verdict: review/4-115/leaf.json; in.verdict_sha256: f8444761d10b3f269d791d531a5e2b9ebb3522beeb158a177aace630e746c3c1</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1747" VPOS="3253" WIDTH="2461" HEIGHT="1769" ID="fig_4-115_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1747 3253 4208 3253 4208 5022 1747 5022"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1770" VPOS="5015" WIDTH="2390" HEIGHT="230" ID="fig_4-115_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1770 5015 4160 5015 4160 5245 1770 5245"/>
+          </Shape>
+          <TextLine ID="fig_4-115_002_l1" HPOS="1770" VPOS="5015" WIDTH="2390" HEIGHT="230">
+            <String CONTENT="Fig. 259 (??/????). Set of Gambling-sticks. ½ nat. size."/>
+            <String CONTENT="a and f, Skaˊkalamux (“man”); b, Screw of ramrod; c, Snake; d, Wolf; e, Otter; g, Eagle;"/>
+            <String CONTENT="h, Grisly bear; i–u, Sticks without names; v, One of 15 sticks without marks."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

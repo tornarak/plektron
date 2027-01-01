@@ -28,7 +28,7 @@ from .atomic import write_atomic
 from .langs import is_known
 from .layout import px, repo_root, workspace_root
 from .paths import review_dir, scan_for
-from .refs import norm_ref
+from .refs import norm_ref, parse_ref
 from .three_way import merge
 
 LISTS = ("contents", "illustrations", "works", "alphabet")
@@ -155,6 +155,13 @@ def numbers(said: str) -> list[int]:
     return out
 
 
+def pages(said: str | None) -> list[folios.Key]:
+    """The page numbers an entry gives, `83, 86, 87, 88` being four: a tale told in several
+    places. Empty where there is none, or where any of them is no page number."""
+    out = [folios.key(x) for x in (said or "").split(",")]
+    return [k for k in out if k is not None] if None not in out else []
+
+
 def _wrong(name: str, e: dict, refs: list[str], root: Path) -> list[str]:
     """What is wrong with one entry by itself."""
     out = [f"no `{k}`" for k in FIELDS[name] if k not in e]
@@ -168,8 +175,7 @@ def _wrong(name: str, e: dict, refs: list[str], root: Path) -> list[str]:
     if "misprint" in e and not _MISPRINT.fullmatch(str(e["misprint"])):
         out.append("`misprint` is `printed => right`")
     if name in ("contents", "illustrations"):
-        if e["page"] is not None and (not isinstance(e["page"], str)
-                                      or folios.key(e["page"]) is None):
+        if e["page"] is not None and (not isinstance(e["page"], str) or not pages(e["page"])):
             out.append(f"`page` {e['page']!r} is no page number")
         if e["number"] is not None and not isinstance(e["number"], str):
             out.append("`number` is a string, as printed, or null")
@@ -208,12 +214,15 @@ def _wrong_letter(e: dict, root: Path) -> list[str]:
 
 
 def _disordered(entries: list[dict]) -> list[str]:
+    """Where a list's page numbers go back. A Contents a later part of the book prints for
+    itself begins again, `_under_parts`."""
     out, before = [], None
     for i, e in entries:
-        k = folios.key(e["page"])
-        if k is None:
+        if not (k := pages(e["page"])):
             continue
-        if (before and folios.order(k) < folios.order(folios.key(before["page"]))
+        if before and parse_ref(e["ref"])[0] != parse_ref(before["ref"])[0]:
+            before = None
+        if (before and folios.order(k[0]) < folios.order(pages(before["page"])[0])
                 and "misprint" not in e and "misprint" not in before):
             out.append(f"entry {i}: page {e['page']} after page {before['page']}. Look again; "
                        "if it is printed so, say so in `misprint`")
@@ -604,7 +613,7 @@ def _folio(v):
 def _toc(es: list[dict], root: Path) -> dict:
     from .chapters import slugify
     out, above, count = [], {}, {}
-    for e in es:
+    for e in _under_parts(es, root):
         lv, n = e["level"], e["number"]
         for k in [k for k in above if k >= lv]:
             del above[k]
@@ -615,7 +624,11 @@ def _toc(es: list[dict], root: Path) -> dict:
             count[up] = count.get(up, 0) + 1
             ident = f"{up}.{n or count[up]}" if up else f"sec{n or count[up]}"
         row = {"level": lv, "chapter": None, "number": n, "title": e["title"],
-               "page_start": _folio(_right(e, "page")), "id": ident, "ref": e["ref"]}
+               "page_start": None, "id": ident, "ref": e["ref"]}
+        if at := [_folio(k) for k in pages(_right(e, "page"))]:
+            row["page_start"] = at[0]
+            if len(at) > 1:
+                row["pages"] = at
         if lv:
             above[lv] = row
             row["chapter"] = above[min(above)]["number"]
@@ -632,21 +645,56 @@ def _toc(es: list[dict], root: Path) -> dict:
     return {"entries": _by_part(out, root)}
 
 
+def _part_heads(rows: list[dict], root: Path) -> dict[int, dict]:
+    """`{part: its heading}` where every heading of level 1 is one of the book's parts: its
+    number and title are those the corpus header gives one, a `By ...` after the title
+    aside. Empty where any is not."""
+    from .chapters import part_titles
+    titles, out = {n: _norm(t) for n, t in part_titles(root).items()}, {}
+    for r in rows:
+        if r["level"] != 1:
+            continue
+        k, said = folios.key(r["number"]), _norm(r["title"])
+        t = titles.get(folios.value(k)) if k else None
+        if not t or not (said == t or said.startswith(f"{t}. By ")):
+            return {}
+        out[folios.value(k)] = r
+    return out
+
+
+def _under_parts(es: list[dict], root: Path) -> list[dict]:
+    """The entries with a part's own Contents, printed on a leaf of that part, under the
+    part's heading in the book's. What stands outside its numbered chapters, an editor's
+    note, is a chapter of that part and no front matter of the book. A book that prints
+    everything in its first part's leaves is left as it is."""
+    heads = _part_heads(es, root)
+    first = {parse_ref(h["ref"])[0] for h in heads.values()}
+    own: dict[int, list[dict]] = {}
+    rest = []
+    for e in es:
+        p = parse_ref(e["ref"])[0]
+        if p in heads and p not in first and e["level"] != 1:
+            own.setdefault(p, []).append({**e, "level": e["level"] or 2})
+        else:
+            rest.append(e)
+    at = {id(h): n for n, h in heads.items()}
+    return [x for e in rest for x in (e, *own.get(at.get(id(e), 0), ()))]
+
+
 def _by_part(rows: list[dict], root: Path) -> list[dict]:
     """The rows with the headings that are the book's parts taken out: a chapter is level 1
-    in every book, and says its `part`. A heading is a part's where its number and title are
-    those the corpus header gives one; where any of level 1 is not, all of it stays."""
-    from .chapters import part_titles
-    titles = {n: _norm(t) for n, t in part_titles(root).items()}
-    heads = [r for r in rows if r["level"] == 1]
-    part = {r["id"]: folios.value(k) for r in heads if (k := folios.key(r["number"]))}
-    if not heads or not all(r["id"] in part and titles.get(part[r["id"]]) == _norm(r["title"])
-                            for r in heads):
+    in every book, and says its `part`. Where any heading of level 1 is not a part's, all
+    of it stays. A part the Contents gives no chapters is one chapter itself."""
+    heads = _part_heads(rows, root)
+    if not heads:
         return rows
+    part = {h["id"]: n for n, h in heads.items()}
     out, at, chapter = [], None, None
-    for r in rows:
+    for r, after in zip(rows, [*rows[1:], None], strict=True):
         if r["level"] == 1:
             at = part[r["id"]]
+            if after is None or after["level"] < 2:
+                out.append({**r, "number": None, "chapter": None, "part": at})
         elif r["level"] == 0:
             out.append(r)
         else:

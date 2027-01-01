@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-022.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 84aab1d0f975151a; in.verdict: review/6-022/leaf.json; in.verdict_sha256: d3e2f92e61fbd509d7ad34f6a4afa0687ffddb44957ff8a4dc5c9ec881c3542e</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="1434" VPOS="2011" WIDTH="2723" HEIGHT="2428" ID="fig_6-022_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1434 2011 4157 2011 4157 4439 1434 4439"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1375" VPOS="4438" WIDTH="2845" HEIGHT="234" ID="fig_6-022_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1375 4438 4220 4438 4220 4672 1375 4672"/>
+          </Shape>
+          <TextLine ID="fig_6-022_002_l1" HPOS="1375" VPOS="4438" WIDTH="2845" HEIGHT="234">
+            <String CONTENT="Fig. 352. Chipped Stone Implements. Nat. size."/>
+            <String CONTENT="a (??/????), b (??/????a), c (??/????a) Scrapers. Kamloops ; d (??/????), Knife. Kamloops ; e (??/????), f (??/????), Drills."/>
+            <String CONTENT="Kamloops ; g (??/????), Drill. Spences Bridge."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

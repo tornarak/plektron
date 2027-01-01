@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-065.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 9f0b221e00f86a9c; in.verdict: review/4-065/leaf.json; in.verdict_sha256: 798bbf8df6bd1e60b5ae24c32b63da65a4073b4ef56feb0417e58239a6cee919</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="853" VPOS="3606" WIDTH="1111" HEIGHT="224" ID="fig_4-065_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="853 3606 1964 3606 1964 3830 853 3830"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2605" VPOS="3645" WIDTH="1502" HEIGHT="167" ID="fig_4-065_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2605 3645 4107 3645 4107 3812 2605 3812"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1015" VPOS="3858" WIDTH="860" HEIGHT="97" ID="fig_4-065_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1015 3858 1875 3858 1875 3955 1015 3955"/>
+          </Shape>
+          <TextLine ID="fig_4-065_003_l1" HPOS="1015" VPOS="3858" WIDTH="860" HEIGHT="97">
+            <String CONTENT="Fig. 197 (??/????). Nose-ornament."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3028" VPOS="3860" WIDTH="854" HEIGHT="98" ID="fig_4-065_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3028 3860 3882 3860 3882 3958 3028 3958"/>
+          </Shape>
+          <TextLine ID="fig_4-065_004_l1" HPOS="3028" VPOS="3860" WIDTH="854" HEIGHT="98">
+            <String CONTENT="Fig. 198 (??/????). Nose-ornament."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="750" VPOS="3966" WIDTH="1904" HEIGHT="824" ID="fig_4-065_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="750 3966 2654 3966 2654 4790 750 4790"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3235" VPOS="4042" WIDTH="992" HEIGHT="749" ID="fig_4-065_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3235 4042 4227 4042 4227 4791 3235 4791"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="992" VPOS="4778" WIDTH="1410" HEIGHT="97" ID="fig_4-065_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="992 4778 2402 4778 2402 4875 992 4875"/>
+          </Shape>
+          <TextLine ID="fig_4-065_007_l1" HPOS="992" VPOS="4778" WIDTH="1410" HEIGHT="97">
+            <String CONTENT="Fig. 199 (??/????). Necklace made of Beads and Dentalia."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3235" VPOS="4778" WIDTH="913" HEIGHT="95" ID="fig_4-065_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3235 4778 4148 4778 4148 4873 3235 4873"/>
+          </Shape>
+          <TextLine ID="fig_4-065_008_l1" HPOS="3235" VPOS="4778" WIDTH="913" HEIGHT="95">
+            <String CONTENT="Fig. 200 (??/????). Beaded Necklace."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

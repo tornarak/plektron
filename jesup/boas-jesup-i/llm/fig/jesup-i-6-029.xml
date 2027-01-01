@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-029.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 6edefd8588204467; in.verdict: review/6-029/leaf.json; in.verdict_sha256: 9625e104912b11ca2bf198cd4b4059a49ba5f5fa1f6212a597e6b0257049cce2</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="2570" VPOS="2005" WIDTH="1835" HEIGHT="1525" ID="fig_6-029_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2570 2005 4405 2005 4405 3530 2570 3530"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1910" VPOS="2708" WIDTH="540" HEIGHT="797" ID="fig_6-029_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1910 2708 2450 2708 2450 3505 1910 3505"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2050" VPOS="3522" WIDTH="260" HEIGHT="90" ID="fig_6-029_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2050 3522 2310 3522 2310 3612 2050 3612"/>
+          </Shape>
+          <TextLine ID="fig_6-029_003_l1" HPOS="2050" VPOS="3522" WIDTH="260" HEIGHT="90">
+            <String CONTENT="Fig. 365."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3312" VPOS="3525" WIDTH="258" HEIGHT="93" ID="fig_6-029_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3312 3525 3570 3525 3570 3618 3312 3618"/>
+          </Shape>
+          <TextLine ID="fig_6-029_004_l1" HPOS="3312" VPOS="3525" WIDTH="258" HEIGHT="93">
+            <String CONTENT="Fig. 366."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2375" VPOS="3585" WIDTH="1560" HEIGHT="103" ID="fig_6-029_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2375 3585 3935 3585 3935 3688 2375 3688"/>
+          </Shape>
+          <TextLine ID="fig_6-029_005_l1" HPOS="2375" VPOS="3585" WIDTH="1560" HEIGHT="103">
+            <String CONTENT="Fig. 365 (??/????). Copper Pendant. Nicola Lake. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2375" VPOS="3650" WIDTH="1560" HEIGHT="105" ID="fig_6-029_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2375 3650 3935 3650 3935 3755 2375 3755"/>
+          </Shape>
+          <TextLine ID="fig_6-029_006_l1" HPOS="2375" VPOS="3650" WIDTH="1560" HEIGHT="105">
+            <String CONTENT="Fig. 366 (??/????). Necklace. Nicola Lake. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

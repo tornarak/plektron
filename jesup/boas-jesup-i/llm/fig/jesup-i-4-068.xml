@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-068.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 1908d670e15c0a62; in.verdict: review/4-068/leaf.json; in.verdict_sha256: 9960286c7e40ec69656578dbe6029eb25b8ebd284fa5d1ea9ce8317d9bc64fb7</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="3186" VPOS="3220" WIDTH="1365" HEIGHT="2195" ID="fig_4-068_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3186 3220 4551 3220 4551 5415 3186 5415"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1323" VPOS="3531" WIDTH="1647" HEIGHT="1898" ID="fig_4-068_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1323 3531 2970 3531 2970 5429 1323 5429"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2045" VPOS="5425" WIDTH="1965" HEIGHT="175" ID="fig_4-068_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2045 5425 4010 5425 4010 5600 2045 5600"/>
+          </Shape>
+          <TextLine ID="fig_4-068_003_l1" HPOS="2045" VPOS="5425" WIDTH="1965" HEIGHT="175">
+            <String CONTENT="Fig. 206. Fig. 207."/>
+            <String CONTENT="Figs. 206, 207. Styles of Hair-dress of Warriors."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

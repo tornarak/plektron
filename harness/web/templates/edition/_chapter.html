@@ -78,8 +78,8 @@
   {% endfor %}
 {% elif l.leaf_kind == 'map' %}
 {{ whole(l) }}
-{# A blank says nothing; its mark in the margin still reaches the scan. #}
-{% elif l.leaf_kind != 'blank' %}
+{# A blank says nothing, nor a leaf of apparatus; its mark in the margin still reaches the scan. #}
+{% elif l.leaf_kind not in ('blank', 'apparatus') %}
   <p class='leaf-gap'><span class='leaf-tag'>{{ l.leaf_kind or 'not a text page' }}</span>
   <a href='{{ l.page_url }}'>{{ l.name.said }}</a></p>
 {% endif %}

@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-034.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 321d88803a1c392f; in.verdict: review/3-034/leaf.json; in.verdict_sha256: 2186cd639b941ca992fc600c64fb1f27b61a491fce1c95a642eee8dfa25870fd</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="1698" VPOS="1705" WIDTH="2609" HEIGHT="550" ID="fig_3-034_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1698 1705 4307 1705 4307 2255 1698 2255"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1900" VPOS="2275" WIDTH="2200" HEIGHT="100" ID="fig_3-034_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1900 2275 4100 2275 4100 2375 1900 2375"/>
+          </Shape>
+          <TextLine ID="fig_3-034_002_l1" HPOS="1900" VPOS="2275" WIDTH="2200" HEIGHT="100">
+            <String CONTENT="Fig. 113 (??/????). Fragment of a Steatite Pipe. Found on surface, 6th site. ¾ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1267" VPOS="3475" WIDTH="2654" HEIGHT="1166" ID="fig_3-034_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1267 3475 3921 3475 3921 4641 1267 4641"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4111" VPOS="4107" WIDTH="619" HEIGHT="336" ID="fig_3-034_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="4111 4107 4730 4107 4730 4443 4111 4443"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4075" VPOS="4490" WIDTH="720" HEIGHT="295" ID="fig_3-034_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="4075 4490 4795 4490 4795 4785 4075 4785"/>
+          </Shape>
+          <TextLine ID="fig_3-034_005_l1" HPOS="4075" VPOS="4490" WIDTH="720" HEIGHT="295">
+            <String CONTENT="Fig. 115 (??/????). Animal"/>
+            <String CONTENT="Head carved in Antler."/>
+            <String CONTENT="Found in grave with speci-"/>
+            <String CONTENT="men shown in Fig. 114. ⅔"/>
+            <String CONTENT="nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1630" VPOS="4690" WIDTH="1955" HEIGHT="95" ID="fig_3-034_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1630 4690 3585 4690 3585 4785 1630 4785"/>
+          </Shape>
+          <TextLine ID="fig_3-034_006_l1" HPOS="1630" VPOS="4690" WIDTH="1955" HEIGHT="95">
+            <String CONTENT="Fig. 114 (??/????). Animal Form carved in Antler. Found in grave. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

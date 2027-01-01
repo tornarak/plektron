@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-034.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 3c3330f462c78ad1; in.verdict: review/6-034/leaf.json; in.verdict_sha256: b42164b98d78f2117c99f9ac546b8544944fe96e1bc832d04baa28717bdd25ea</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="1965" VPOS="2530" WIDTH="300" HEIGHT="2545" ID="fig_6-034_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1965 2530 2265 2530 2265 5075 1965 5075"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1080" VPOS="3090" WIDTH="725" HEIGHT="310" ID="fig_6-034_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1080 3090 1805 3090 1805 3400 1080 3400"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1370" VPOS="3905" WIDTH="340" HEIGHT="1170" ID="fig_6-034_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1370 3905 1710 3905 1710 5075 1370 5075"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1050" VPOS="5090" WIDTH="1245" HEIGHT="155" ID="fig_6-034_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1050 5090 2295 5090 2295 5245 1050 5245"/>
+          </Shape>
+          <TextLine ID="fig_6-034_004_l1" HPOS="1050" VPOS="5090" WIDTH="1245" HEIGHT="155">
+            <String CONTENT="Fig. 376 (??/????). Bone Object with Incised"/>
+            <String CONTENT="Design. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1050" VPOS="5228" WIDTH="1245" HEIGHT="150" ID="fig_6-034_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1050 5228 2295 5228 2295 5378 1050 5378"/>
+          </Shape>
+          <TextLine ID="fig_6-034_005_l1" HPOS="1050" VPOS="5228" WIDTH="1245" HEIGHT="150">
+            <String CONTENT="Fig. 377 (??/????). Sap-scraper. Spences Bridge."/>
+            <String CONTENT="½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1050" VPOS="5362" WIDTH="1245" HEIGHT="150" ID="fig_6-034_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1050 5362 2295 5362 2295 5512 1050 5512"/>
+          </Shape>
+          <TextLine ID="fig_6-034_006_l1" HPOS="1050" VPOS="5362" WIDTH="1245" HEIGHT="150">
+            <String CONTENT="Fig. 378 (??/????). Dagger with Incised Design."/>
+            <String CONTENT="Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

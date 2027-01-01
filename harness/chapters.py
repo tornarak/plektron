@@ -382,7 +382,7 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
                 # So do leaves the editor has given a page of their own.
                 while (not tail_shared and end > start
                        and ((ref := f"{part}-{end:03d}") in named
-                            or splits.get(ref) in ("cover", "blank"))):
+                            or splits.get(ref) in ("cover", "blank", "apparatus"))):
                     end -= 1
                 if end < start:
                     problems.append({

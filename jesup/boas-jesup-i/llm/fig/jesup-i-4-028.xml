@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-028.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 0c937e26ce5ec7a8; in.verdict: review/4-028/leaf.json; in.verdict_sha256: 33cd98359497fecfce8e2ea612c83b7ed3339939277ff6640ea3180acba257db</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1518" VPOS="2464" WIDTH="2831" HEIGHT="607" ID="fig_4-028_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1518 2464 4349 2464 4349 3071 1518 3071"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2380" VPOS="3110" WIDTH="1100" HEIGHT="102" ID="fig_4-028_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2380 3110 3480 3110 3480 3212 2380 3212"/>
+          </Shape>
+          <TextLine ID="fig_4-028_002_l1" HPOS="2380" VPOS="3110" WIDTH="1100" HEIGHT="102">
+            <String CONTENT="Fig. 128 (??/????). Skin-Scraper. ⅖ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1423" VPOS="4723" WIDTH="3017" HEIGHT="791" ID="fig_4-028_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1423 4723 4440 4723 4440 5514 1423 5514"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2385" VPOS="5515" WIDTH="1100" HEIGHT="103" ID="fig_4-028_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2385 5515 3485 5515 3485 5618 2385 5618"/>
+          </Shape>
+          <TextLine ID="fig_4-028_004_l1" HPOS="2385" VPOS="5515" WIDTH="1100" HEIGHT="103">
+            <String CONTENT="Fig. 129 (??/????). Skin-Scraper. ⅖ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

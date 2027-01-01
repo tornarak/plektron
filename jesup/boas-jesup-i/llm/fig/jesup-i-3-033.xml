@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-033.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 10eaa05d78e8a5ab; in.verdict: review/3-033/leaf.json; in.verdict_sha256: 01f899c2097f72680efe7851912a945aa220c899420390e0ec22d3bc263d4c0f</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="375" VPOS="1944" WIDTH="351" HEIGHT="1296" ID="fig_3-033_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="375 1944 726 1944 726 3240 375 3240"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2527" VPOS="2121" WIDTH="1297" HEIGHT="1476" ID="fig_3-033_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2527 2121 3824 2121 3824 3597 2527 3597"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="312" VPOS="3258" WIDTH="508" HEIGHT="587" ID="fig_3-033_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="312 3258 820 3258 820 3845 312 3845"/>
+          </Shape>
+          <TextLine ID="fig_3-033_003_l1" HPOS="312" VPOS="3258" WIDTH="508" HEIGHT="587">
+            <String CONTENT="Fig. 111 (394)."/>
+            <String CONTENT="Pipe made of Stea-"/>
+            <String CONTENT="tite or nearly Al-"/>
+            <String CONTENT="lied Material."/>
+            <String CONTENT="Found in grave,"/>
+            <String CONTENT="Lytton, B. C."/>
+            <String CONTENT="⅔ nat. size. (From"/>
+            <String CONTENT="a photograph of a"/>
+            <String CONTENT="specimen in the"/>
+            <String CONTENT="Museum of Geol."/>
+            <String CONTENT="Surv., Canada.)"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2492" VPOS="3620" WIDTH="1358" HEIGHT="150" ID="fig_3-033_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2492 3620 3850 3620 3850 3770 2492 3770"/>
+          </Shape>
+          <TextLine ID="fig_3-033_004_l1" HPOS="2492" VPOS="3620" WIDTH="1358" HEIGHT="150">
+            <String CONTENT="Fig. 112. Design on Pipe shown in Fig. 111."/>
+            <String CONTENT="(Drawn by Mr. L M. Lambe.)"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

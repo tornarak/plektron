@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-235.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 58a01cb93bb00fef; in.verdict: review/4-235/leaf.json; in.verdict_sha256: 8c783519550bcc76c5e4fe61e8310fc380eb82dfb5cfc81e65b57d7feaf068e7</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="669" VPOS="819" WIDTH="3851" HEIGHT="2985" ID="fig_4-235_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="669 819 4520 819 4520 3804 669 3804"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2050" VPOS="3865" WIDTH="1150" HEIGHT="115" ID="fig_4-235_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2050 3865 3200 3865 3200 3980 2050 3980"/>
+          </Shape>
+          <TextLine ID="fig_4-235_002_l1" HPOS="2050" VPOS="3865" WIDTH="1150" HEIGHT="115">
+            <String CONTENT="Fig. 1. Preparation of Skins."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="672" VPOS="4251" WIDTH="3863" HEIGHT="2393" ID="fig_4-235_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="672 4251 4535 4251 4535 6644 672 6644"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2240" VPOS="6705" WIDTH="780" HEIGHT="115" ID="fig_4-235_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2240 6705 3020 6705 3020 6820 2240 6820"/>
+          </Shape>
+          <TextLine ID="fig_4-235_004_l1" HPOS="2240" VPOS="6705" WIDTH="780" HEIGHT="115">
+            <String CONTENT="Fig. 2. Storehouse."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

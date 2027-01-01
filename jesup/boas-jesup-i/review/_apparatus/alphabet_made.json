@@ -1,0 +1,739 @@
+{
+  "store": {
+    "source": {
+      "what": "Alphabet, read off the leaves",
+      "read_from": "the scans, by two readers",
+      "refs": [
+        "1-026"
+      ],
+      "resp": {
+        "gloss": "#llm"
+      }
+    },
+    "keys": [
+      {
+        "id": "key",
+        "what": "the key the book prints",
+        "ref": "1-026"
+      }
+    ],
+    "grids": {},
+    "sorts": [
+      {
+        "sort": "a",
+        "codepoint": "U+0061",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "have their continental sounds (short)."
+          }
+        ]
+      },
+      {
+        "sort": "e",
+        "codepoint": "U+0065",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "have their continental sounds (short)."
+          }
+        ]
+      },
+      {
+        "sort": "i",
+        "codepoint": "U+0069",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "have their continental sounds (short)."
+          }
+        ]
+      },
+      {
+        "sort": "o",
+        "codepoint": "U+006F",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "have their continental sounds (short)."
+          }
+        ]
+      },
+      {
+        "sort": "u",
+        "codepoint": "U+0075",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "have their continental sounds (short)."
+          }
+        ]
+      },
+      {
+        "sort": "ā",
+        "codepoint": "U+0061 U+0304",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "long vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ē",
+        "codepoint": "U+0065 U+0304",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "long vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ī",
+        "codepoint": "U+0069 U+0304",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "long vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ō",
+        "codepoint": "U+006F U+0304",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "long vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ū",
+        "codepoint": "U+0075 U+0304",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "long vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ᴀ",
+        "codepoint": "U+1D00",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "obscure vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ᴇ",
+        "codepoint": "U+1D07",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "obscure vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ɪ",
+        "codepoint": "U+026A",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "obscure vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ᴏ",
+        "codepoint": "U+1D0F",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "obscure vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ᴜ",
+        "codepoint": "U+1D1C",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "obscure vowels."
+          }
+        ]
+      },
+      {
+        "sort": "ᵃ",
+        "codepoint": "U+1D43",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "vowels not articulated, but indicated by position of the mouth."
+          }
+        ]
+      },
+      {
+        "sort": "ᵉ",
+        "codepoint": "U+1D49",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "vowels not articulated, but indicated by position of the mouth."
+          }
+        ]
+      },
+      {
+        "sort": "ⁱ",
+        "codepoint": "U+2071",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "vowels not articulated, but indicated by position of the mouth."
+          }
+        ]
+      },
+      {
+        "sort": "ᵒ",
+        "codepoint": "U+1D52",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "vowels not articulated, but indicated by position of the mouth."
+          }
+        ]
+      },
+      {
+        "sort": "ᵘ",
+        "codepoint": "U+1D58",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "vowels not articulated, but indicated by position of the mouth."
+          }
+        ]
+      },
+      {
+        "sort": "ä",
+        "codepoint": "U+0061 U+0308",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "in German Bär."
+          }
+        ]
+      },
+      {
+        "sort": "â",
+        "codepoint": "U+0061 U+0302",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "aw in law."
+          }
+        ]
+      },
+      {
+        "sort": "ô",
+        "codepoint": "U+006F U+0302",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "o in German voll."
+          }
+        ]
+      },
+      {
+        "sort": "ê",
+        "codepoint": "U+0065 U+0302",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "e in bell."
+          }
+        ]
+      },
+      {
+        "sort": "î",
+        "codepoint": "U+0069 U+0302",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "i in hill."
+          }
+        ]
+      },
+      {
+        "sort": "-",
+        "codepoint": "U+002D",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "separates vowels which do not form diphthongs."
+          }
+        ]
+      },
+      {
+        "sort": "ai",
+        "codepoint": "U+0061 U+0069",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "i in island."
+          }
+        ]
+      },
+      {
+        "sort": "au",
+        "codepoint": "U+0061 U+0075",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "ow in how."
+          }
+        ]
+      },
+      {
+        "sort": "l",
+        "codepoint": "U+006C",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "ll",
+        "codepoint": "U+006C U+006C",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "very long, slightly palatized by allowing a greater portion of the back of the tongue to touch the palate."
+          }
+        ]
+      },
+      {
+        "sort": "ꞁ",
+        "codepoint": "U+A781",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "posterior palatal l; the tip of the tongue touches the alveoli of the lower jaw, the back of the tongue is pressed against the hard palate, sonant."
+          }
+        ]
+      },
+      {
+        "sort": "ʟ",
+        "codepoint": "U+029F",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "the same, short and exploded (surd)."
+          }
+        ]
+      },
+      {
+        "sort": "q",
+        "codepoint": "U+0071",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "velar k."
+          }
+        ]
+      },
+      {
+        "sort": "k",
+        "codepoint": "U+006B",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "English k."
+          }
+        ]
+      },
+      {
+        "sort": "k˙",
+        "codepoint": "U+006B U+02D9",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "palatized k, almost ky."
+          }
+        ]
+      },
+      {
+        "sort": "kx",
+        "codepoint": "U+006B U+0078",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "posterior palatal k, between k and k˙."
+          }
+        ]
+      },
+      {
+        "sort": "ᵷ",
+        "codepoint": "U+1D77",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "velar g."
+          }
+        ]
+      },
+      {
+        "sort": "g˙",
+        "codepoint": "U+0067 U+02D9",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "palatized g, almost gy."
+          }
+        ]
+      },
+      {
+        "sort": "x",
+        "codepoint": "U+0078",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "ch in German Bach."
+          }
+        ]
+      },
+      {
+        "sort": "x̣",
+        "codepoint": "U+0078 U+0323",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "x pronounced at posterior border of hard palate."
+          }
+        ]
+      },
+      {
+        "sort": "x˙",
+        "codepoint": "U+0078 U+02D9",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "palatal x as in German ich."
+          }
+        ]
+      },
+      {
+        "sort": "s",
+        "codepoint": "U+0073",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "are evidently the same sound, and might be written s˙ or c˙, both being palatized; c (English sh) is pronounced with open teeth, the tongue almost touching the palate immediately behind the alveoli; s is modified in the same manner."
+          }
+        ]
+      },
+      {
+        "sort": "c",
+        "codepoint": "U+0063",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "are evidently the same sound, and might be written s˙ or c˙, both being palatized; c (English sh) is pronounced with open teeth, the tongue almost touching the palate immediately behind the alveoli; s is modified in the same manner."
+          }
+        ]
+      },
+      {
+        "sort": "ç",
+        "codepoint": "U+0063 U+0327",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "th as in thick."
+          }
+        ]
+      },
+      {
+        "sort": "d",
+        "codepoint": "U+0064",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English, but surd and sonant are difficult to distinguish."
+          }
+        ]
+      },
+      {
+        "sort": "t",
+        "codepoint": "U+0074",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English, but surd and sonant are difficult to distinguish."
+          }
+        ]
+      },
+      {
+        "sort": "b",
+        "codepoint": "U+0062",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English, but surd and sonant are difficult to distinguish."
+          }
+        ]
+      },
+      {
+        "sort": "p",
+        "codepoint": "U+0070",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English, but surd and sonant are difficult to distinguish."
+          }
+        ]
+      },
+      {
+        "sort": "g",
+        "codepoint": "U+0067",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English, but surd and sonant are difficult to distinguish."
+          }
+        ]
+      },
+      {
+        "sort": "k",
+        "codepoint": "U+006B",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English, but surd and sonant are difficult to distinguish."
+          }
+        ]
+      },
+      {
+        "sort": "h",
+        "codepoint": "U+0068",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "y",
+        "codepoint": "U+0079",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in year."
+          }
+        ]
+      },
+      {
+        "sort": "w",
+        "codepoint": "U+0077",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "m",
+        "codepoint": "U+006D",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "n",
+        "codepoint": "U+006E",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "!",
+        "codepoint": "U+0021",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "designates increased stress of articulation."
+          }
+        ]
+      },
+      {
+        "sort": "ᵋ",
+        "codepoint": "U+1D4B",
+        "ref": "1-026",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "is a very deep laryngeal intonation."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "key",
+        "text": "The following method of transcribing Indian words is used in the publications of the Jesup Expedition:"
+      }
+    ],
+    "notes": []
+  },
+  "keying": {
+    "inventory": {
+      "ᴏ": "LATIN LETTER SMALL CAPITAL O",
+      "ᴜ": "LATIN LETTER SMALL CAPITAL U",
+      "ᵃ": "MODIFIER LETTER SMALL A",
+      "ⁱ": "SUPERSCRIPT LATIN SMALL LETTER I",
+      "ᵒ": "MODIFIER LETTER SMALL O",
+      "ᵘ": "MODIFIER LETTER SMALL U",
+      "ꞁ": "LATIN SMALL LETTER TURNED L",
+      "ᵷ": "LATIN SMALL LETTER TURNED G",
+      "̧": "COMBINING CEDILLA"
+    },
+    "_why": {
+      "inventory.ᴏ": "1-026: \"obscure vowels.\", ruled by the editor",
+      "inventory.ᴜ": "1-026: \"obscure vowels.\", ruled by the editor",
+      "inventory.ᵃ": "1-026: \"vowels not articulated, but indicated by position of the mouth.\", ruled by the editor",
+      "inventory.ⁱ": "1-026: \"vowels not articulated, but indicated by position of the mouth.\", ruled by the editor",
+      "inventory.ᵒ": "1-026: \"vowels not articulated, but indicated by position of the mouth.\", ruled by the editor",
+      "inventory.ᵘ": "1-026: \"vowels not articulated, but indicated by position of the mouth.\", ruled by the editor",
+      "inventory.ꞁ": "1-026: \"posterior palatal l; the tip of the tongue touches the alveoli of the lower jaw, the back of the tongue is pressed against the hard palate, sonant.\", ruled by the editor",
+      "inventory.ᵷ": "1-026: \"velar g.\", ruled by the editor",
+      "inventory.̧": "1-026: \"th as in thick.\", ruled by the editor"
+    }
+  }
+}

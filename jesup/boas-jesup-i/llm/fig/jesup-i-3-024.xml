@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-024.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: eb2aea844c7ee1ba; in.verdict: review/3-024/leaf.json; in.verdict_sha256: d3b3cf6f0540ee4d5242f820551c0d60caf5cbb43ffcda37bda9d53abce94221</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="1208" VPOS="1975" WIDTH="224" HEIGHT="1707" ID="fig_3-024_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1208 1975 1432 1975 1432 3682 1208 3682"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3236" VPOS="1982" WIDTH="172" HEIGHT="1680" ID="fig_3-024_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3236 1982 3408 1982 3408 3662 3236 3662"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3578" VPOS="2148" WIDTH="167" HEIGHT="1516" ID="fig_3-024_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3578 2148 3745 2148 3745 3664 3578 3664"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1738" VPOS="2278" WIDTH="164" HEIGHT="1404" ID="fig_3-024_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1738 2278 1902 2278 1902 3682 1738 3682"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3918" VPOS="2374" WIDTH="258" HEIGHT="1290" ID="fig_3-024_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3918 2374 4176 2374 4176 3664 3918 3664"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2200" VPOS="2542" WIDTH="185" HEIGHT="1140" ID="fig_3-024_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2200 2542 2385 2542 2385 3682 2200 3682"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="825" VPOS="2695" WIDTH="110" HEIGHT="967" ID="fig_3-024_007" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="825 2695 935 2695 935 3662 825 3662"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2598" VPOS="3008" WIDTH="427" HEIGHT="664" ID="fig_3-024_008" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2598 3008 3025 3008 3025 3672 2598 3672"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="770" VPOS="3692" WIDTH="218" HEIGHT="108" ID="fig_3-024_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="770 3692 988 3692 988 3800 770 3800"/>
+          </Shape>
+          <TextLine ID="fig_3-024_009_l1" HPOS="770" VPOS="3692" WIDTH="218" HEIGHT="108">
+            <String CONTENT="Fig. 67"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1202" VPOS="3692" WIDTH="220" HEIGHT="108" ID="fig_3-024_010" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1202 3692 1422 3692 1422 3800 1202 3800"/>
+          </Shape>
+          <TextLine ID="fig_3-024_010_l1" HPOS="1202" VPOS="3692" WIDTH="220" HEIGHT="108">
+            <String CONTENT="Fig. 68"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1688" VPOS="3692" WIDTH="218" HEIGHT="108" ID="fig_3-024_011" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1688 3692 1906 3692 1906 3800 1688 3800"/>
+          </Shape>
+          <TextLine ID="fig_3-024_011_l1" HPOS="1688" VPOS="3692" WIDTH="218" HEIGHT="108">
+            <String CONTENT="Fig. 69"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2158" VPOS="3692" WIDTH="220" HEIGHT="108" ID="fig_3-024_012" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2158 3692 2378 3692 2378 3800 2158 3800"/>
+          </Shape>
+          <TextLine ID="fig_3-024_012_l1" HPOS="2158" VPOS="3692" WIDTH="220" HEIGHT="108">
+            <String CONTENT="Fig. 70"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2715" VPOS="3692" WIDTH="213" HEIGHT="108" ID="fig_3-024_013" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2715 3692 2928 3692 2928 3800 2715 3800"/>
+          </Shape>
+          <TextLine ID="fig_3-024_013_l1" HPOS="2715" VPOS="3692" WIDTH="213" HEIGHT="108">
+            <String CONTENT="Fig. 71"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3215" VPOS="3692" WIDTH="219" HEIGHT="108" ID="fig_3-024_014" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3215 3692 3434 3692 3434 3800 3215 3800"/>
+          </Shape>
+          <TextLine ID="fig_3-024_014_l1" HPOS="3215" VPOS="3692" WIDTH="219" HEIGHT="108">
+            <String CONTENT="Fig. 72"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3507" VPOS="3692" WIDTH="219" HEIGHT="108" ID="fig_3-024_015" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3507 3692 3726 3692 3726 3800 3507 3800"/>
+          </Shape>
+          <TextLine ID="fig_3-024_015_l1" HPOS="3507" VPOS="3692" WIDTH="219" HEIGHT="108">
+            <String CONTENT="Fig. 73"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3890" VPOS="3692" WIDTH="217" HEIGHT="108" ID="fig_3-024_016" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3890 3692 4107 3692 4107 3800 3890 3800"/>
+          </Shape>
+          <TextLine ID="fig_3-024_016_l1" HPOS="3890" VPOS="3692" WIDTH="217" HEIGHT="108">
+            <String CONTENT="Fig. 74"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1322" VPOS="3775" WIDTH="1998" HEIGHT="102" ID="fig_3-024_017" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1322 3775 3320 3775 3320 3877 1322 3877"/>
+          </Shape>
+          <TextLine ID="fig_3-024_017_l1" HPOS="1322" VPOS="3775" WIDTH="1998" HEIGHT="102">
+            <String CONTENT="Fig. 67 (??/????). Pointed Object of Steatite. Found in excavating. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1322" VPOS="3841" WIDTH="2073" HEIGHT="103" ID="fig_3-024_018" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1322 3841 3395 3841 3395 3944 1322 3944"/>
+          </Shape>
+          <TextLine ID="fig_3-024_018_l1" HPOS="1322" VPOS="3841" WIDTH="2073" HEIGHT="103">
+            <String CONTENT="Fig. 68 (??/????). Natural Piece of Chalcedony. Found in excavating. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1322" VPOS="3908" WIDTH="2198" HEIGHT="103" ID="fig_3-024_019" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1322 3908 3520 3908 3520 4011 1322 4011"/>
+          </Shape>
+          <TextLine ID="fig_3-024_019_l1" HPOS="1322" VPOS="3908" WIDTH="2198" HEIGHT="103">
+            <String CONTENT="Fig. 69 (??/????). Chipped Specimen of Glassy Basalt. Found in excavating. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1322" VPOS="3975" WIDTH="2363" HEIGHT="103" ID="fig_3-024_020" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1322 3975 3685 3975 3685 4078 1322 4078"/>
+          </Shape>
+          <TextLine ID="fig_3-024_020_l1" HPOS="1322" VPOS="3975" WIDTH="2363" HEIGHT="103">
+            <String CONTENT="Fig. 70 (??/????a). Natural Piece of Opalescent Chalcedony. Found in excavating. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1322" VPOS="4042" WIDTH="2443" HEIGHT="102" ID="fig_3-024_021" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1322 4042 3765 4042 3765 4144 1322 4144"/>
+          </Shape>
+          <TextLine ID="fig_3-024_021_l1" HPOS="1322" VPOS="4042" WIDTH="2443" HEIGHT="102">
+            <String CONTENT="Fig. 71 (??/????). Chipped Specimen of Opalescent Chalcedony. Found on surface. ¾ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1322" VPOS="4108" WIDTH="1878" HEIGHT="102" ID="fig_3-024_022" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1322 4108 3200 4108 3200 4210 1322 4210"/>
+          </Shape>
+          <TextLine ID="fig_3-024_022_l1" HPOS="1322" VPOS="4108" WIDTH="1878" HEIGHT="102">
+            <String CONTENT="Fig. 72 (??/????), Fig. 73 (??/????). Bone Awls. Found on surface. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1322" VPOS="4174" WIDTH="1458" HEIGHT="106" ID="fig_3-024_023" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1322 4174 2780 4174 2780 4280 1322 4280"/>
+          </Shape>
+          <TextLine ID="fig_3-024_023_l1" HPOS="1322" VPOS="4174" WIDTH="1458" HEIGHT="106">
+            <String CONTENT="Fig. 74 (??/????). Bone Awl. Found in grave. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

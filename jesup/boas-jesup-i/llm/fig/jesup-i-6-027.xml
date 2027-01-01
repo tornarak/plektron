@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-027.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 8fca16d860d2e11f; in.verdict: review/6-027/leaf.json; in.verdict_sha256: d1aa82a46fc9bee905d579d4d05e89f022d70548c5cac6ed085150c5b24722f8</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="3624" VPOS="1791" WIDTH="731" HEIGHT="3257" ID="fig_6-027_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3624 1791 4355 1791 4355 5048 3624 5048"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3555" VPOS="5048" WIDTH="870" HEIGHT="227" ID="fig_6-027_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3555 5048 4425 5048 4425 5275 3555 5275"/>
+          </Shape>
+          <TextLine ID="fig_6-027_002_l1" HPOS="3555" VPOS="5048" WIDTH="870" HEIGHT="227">
+            <String CONTENT="Fig. 360. Daggers. ½ nat. size."/>
+            <String CONTENT="a (??/????), Kamloops; b (??/????)."/>
+            <String CONTENT="Nicola Lake."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -899,6 +899,24 @@ def test_a_blank_leaves_the_outline_and_the_walk_and_keeps_its_address(tmp_path,
     assert _walk(blank.text, "next") == _walk(one, "next")
 
 
+def test_a_leaf_of_apparatus_in_no_run_is_passed_over_as_a_blank_is(tmp_path, client):
+    """A bare `PLATE I.` before its plate: no row, no step, no word in the chapter."""
+    _toc(tmp_path, "chI", "chII")
+    page(tmp_path, "1-001", '<pb n="1"/><p>x</p>')
+    _exempt(tmp_path, "1-002", "1-004", "1-006", kind="apparatus")
+    page(tmp_path, "1-003", _opens("chI"))
+    page(tmp_path, "1-005", '<pb n="3"/><p>More.</p>')
+    page(tmp_path, "1-007", _opens("chII"))
+    c = client()
+    assert "1-002" not in c.get("/edition/").text.split("<ul class='outline'>")[1]
+    assert _walk(c.get("/edition/page/1-001").text, "next")[1] == "I. Chapter I →"
+    one = _chapter(c, "i")
+    assert "More." in one and "<span class='leaf-tag'>" not in one
+    assert _at(one, "leaf-1-004") and "leaf-1-006" not in one
+    assert _walk(one, "next")[1] == "II. Chapter II →"
+    assert c.get("/edition/page/1-006", follow_redirects=False).status_code == 200
+
+
 def test_a_blank_with_a_division_on_it_keeps_its_row(tmp_path, client):
     """Dropping it would drop a Contents entry with it."""
     _front(tmp_path, ("Intro", 1))

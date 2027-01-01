@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-225.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 9e224a2fd531e769; in.verdict: review/4-225/leaf.json; in.verdict_sha256: bc07bb88b59df3b5681a165b3768feac4ab2d2e4a5688cad8113c28216c7bc89</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1770" VPOS="2290" WIDTH="1820" HEIGHT="440" ID="fig_4-225_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1770 2290 3590 2290 3590 2730 1770 2730"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3590" VPOS="2290" WIDTH="545" HEIGHT="1040" ID="fig_4-225_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3590 2290 4135 2290 4135 3330 3590 3330"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="640" VPOS="2330" WIDTH="645" HEIGHT="600" ID="fig_4-225_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="640 2330 1285 2330 1285 2930 640 2930"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1285" VPOS="2870" WIDTH="2015" HEIGHT="775" ID="fig_4-225_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1285 2870 3300 2870 3300 3645 1285 3645"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="690" VPOS="2935" WIDTH="595" HEIGHT="710" ID="fig_4-225_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="690 2935 1285 2935 1285 3645 690 3645"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1015" VPOS="3700" WIDTH="2695" HEIGHT="715" ID="fig_4-225_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1015 3700 3710 3700 3710 4415 1015 4415"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="910" VPOS="4442" WIDTH="1470" HEIGHT="108" ID="fig_4-225_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="910 4442 2380 4442 2380 4550 910 4550"/>
+          </Shape>
+          <TextLine ID="fig_4-225_007_l1" HPOS="910" VPOS="4442" WIDTH="1470" HEIGHT="108">
+            <String CONTENT="Fig. 307 (??/????). Pipe with Design of a Man. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="910" VPOS="4511" WIDTH="2935" HEIGHT="106" ID="fig_4-225_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="910 4511 3845 4511 3845 4617 910 4617"/>
+          </Shape>
+          <TextLine ID="fig_4-225_008_l1" HPOS="910" VPOS="4511" WIDTH="2935" HEIGHT="106">
+            <String CONTENT="Fig. 308 (??/????). Pipe with Designs of Otter and Big-horn Sheep. a, Reverse of Bowl ; b, Top of Stem. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="910" VPOS="4578" WIDTH="1435" HEIGHT="104" ID="fig_4-225_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="910 4578 2345 4578 2345 4682 910 4682"/>
+          </Shape>
+          <TextLine ID="fig_4-225_009_l1" HPOS="910" VPOS="4578" WIDTH="1435" HEIGHT="104">
+            <String CONTENT="Fig. 309 (??/????). Pipe with Design of Ribs. ⅓ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

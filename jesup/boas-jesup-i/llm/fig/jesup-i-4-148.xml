@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-148.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 20a78ab9d4a57435; in.verdict: review/4-148/leaf.json; in.verdict_sha256: 7cc1b8ef71c3ca58ba5c59f2bfae73b9f98e1fd3dd92d8670a812df8c91ea0a6</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="2497" VPOS="2107" WIDTH="2201" HEIGHT="232" ID="fig_4-148_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2497 2107 4698 2107 4698 2339 2497 2339"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2895" VPOS="2345" WIDTH="1370" HEIGHT="97" ID="fig_4-148_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2895 2345 4265 2345 4265 2442 2895 2442"/>
+          </Shape>
+          <TextLine ID="fig_4-148_002_l1" HPOS="2895" VPOS="2345" WIDTH="1370" HEIGHT="97">
+            <String CONTENT="Fig. 278 (??/????). Conduit for Cradle of Female Infant."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2787" VPOS="2541" WIDTH="1926" HEIGHT="1559" ID="fig_4-148_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2787 2541 4713 2541 4713 4100 2787 4100"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3130" VPOS="4128" WIDTH="1175" HEIGHT="100" ID="fig_4-148_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3130 4128 4305 4128 4305 4228 3130 4228"/>
+          </Shape>
+          <TextLine ID="fig_4-148_004_l1" HPOS="3130" VPOS="4128" WIDTH="1175" HEIGHT="100">
+            <String CONTENT="Fig. 279 (??/????). Cradle of Lower Thompsons."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1228" VPOS="4564" WIDTH="2383" HEIGHT="1789" ID="fig_4-148_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1228 4564 3611 4564 3611 6353 1228 6353"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1960" VPOS="6358" WIDTH="925" HEIGHT="100" ID="fig_4-148_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1960 6358 2885 6358 2885 6458 1960 6458"/>
+          </Shape>
+          <TextLine ID="fig_4-148_006_l1" HPOS="1960" VPOS="6358" WIDTH="925" HEIGHT="100">
+            <String CONTENT="Fig. 280 (??/????). Birch-bark Cradle."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

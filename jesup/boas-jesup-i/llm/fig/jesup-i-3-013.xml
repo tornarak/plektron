@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-013.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 93a0acc86f364413; in.verdict: review/3-013/leaf.json; in.verdict_sha256: 2d75b90acd9ec5eea1ed8041fdfa5775a7633c4f242e6ffb7419096232855ef0</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="243" VPOS="1813" WIDTH="1836" HEIGHT="245" ID="fig_3-013_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="243 1813 2079 1813 2079 2058 243 2058"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="240" VPOS="2125" WIDTH="1860" HEIGHT="145" ID="fig_3-013_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="240 2125 2100 2125 2100 2270 240 2270"/>
+          </Shape>
+          <TextLine ID="fig_3-013_002_l1" HPOS="240" VPOS="2125" WIDTH="1860" HEIGHT="145">
+            <String CONTENT="Fig. 20 (??/????). Harpoon-Point, made of Antler. Found in excavating."/>
+            <String CONTENT="⅓ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2887" VPOS="2547" WIDTH="796" HEIGHT="2847" ID="fig_3-013_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2887 2547 3683 2547 3683 5394 2887 5394"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2353" VPOS="2553" WIDTH="383" HEIGHT="1343" ID="fig_3-013_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2353 2553 2736 2553 2736 3896 2353 3896"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2440" VPOS="3920" WIDTH="240" HEIGHT="90" ID="fig_3-013_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2440 3920 2680 3920 2680 4010 2440 4010"/>
+          </Shape>
+          <TextLine ID="fig_3-013_005_l1" HPOS="2440" VPOS="3920" WIDTH="240" HEIGHT="90">
+            <String CONTENT="Fig. 21a"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3325" VPOS="5420" WIDTH="200" HEIGHT="90" ID="fig_3-013_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3325 5420 3525 5420 3525 5510 3325 5510"/>
+          </Shape>
+          <TextLine ID="fig_3-013_006_l1" HPOS="3325" VPOS="5420" WIDTH="200" HEIGHT="90">
+            <String CONTENT="Fig. 21"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2685" VPOS="5505" WIDTH="1050" HEIGHT="260" ID="fig_3-013_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2685 5505 3735 5505 3735 5765 2685 5765"/>
+          </Shape>
+          <TextLine ID="fig_3-013_007_l1" HPOS="2685" VPOS="5505" WIDTH="1050" HEIGHT="260">
+            <String CONTENT="Fig. 21 (??/????). Handle of Digging-"/>
+            <String CONTENT="Stick, made of Antler. Found on sur-"/>
+            <String CONTENT="face, 6th site. ½ nat. size."/>
+            <String CONTENT="Fig. 21a. Reverse Side of Tip."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

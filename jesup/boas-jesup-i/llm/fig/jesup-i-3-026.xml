@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-026.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: a040999971e8e60b; in.verdict: review/3-026/leaf.json; in.verdict_sha256: 38ae23ed12283ce5726213f0772a23c5e1f1bfb83b660fc9a26cad3cd5f0d6ad</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="796" VPOS="1824" WIDTH="1027" HEIGHT="2903" ID="fig_3-026_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="796 1824 1823 1824 1823 4727 796 4727"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2064" VPOS="1837" WIDTH="468" HEIGHT="1375" ID="fig_3-026_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2064 1837 2532 1837 2532 3212 2064 3212"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3447" VPOS="1837" WIDTH="776" HEIGHT="500" ID="fig_3-026_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3447 1837 4223 1837 4223 2337 3447 2337"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3400" VPOS="2350" WIDTH="900" HEIGHT="145" ID="fig_3-026_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3400 2350 4300 2350 4300 2495 3400 2495"/>
+          </Shape>
+          <TextLine ID="fig_3-026_004_l1" HPOS="3400" VPOS="2350" WIDTH="900" HEIGHT="145">
+            <String CONTENT="Fig. 84 (??/????). Copper Orna-"/>
+            <String CONTENT="ment. Found in grave. ¾ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2814" VPOS="3117" WIDTH="1395" HEIGHT="689" ID="fig_3-026_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2814 3117 4209 3117 4209 3806 2814 3806"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2015" VPOS="3245" WIDTH="610" HEIGHT="240" ID="fig_3-026_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2015 3245 2625 3245 2625 3485 2015 3485"/>
+          </Shape>
+          <TextLine ID="fig_3-026_006_l1" HPOS="2015" VPOS="3245" WIDTH="610" HEIGHT="240">
+            <String CONTENT="Fig. 83 (??/????). Frag-"/>
+            <String CONTENT="ment of a Comb made"/>
+            <String CONTENT="of Antler. Found on"/>
+            <String CONTENT="surface. ¾ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2976" VPOS="3900" WIDTH="1062" HEIGHT="570" ID="fig_3-026_007" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2976 3900 4038 3900 4038 4470 2976 4470"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2755" VPOS="4485" WIDTH="1550" HEIGHT="430" ID="fig_3-026_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2755 4485 4305 4485 4305 4915 2755 4915"/>
+          </Shape>
+          <TextLine ID="fig_3-026_008_l1" HPOS="2755" VPOS="4485" WIDTH="1550" HEIGHT="430">
+            <String CONTENT="Fig. 86"/>
+            <String CONTENT="Hair Ornaments. ½ nat. size."/>
+            <String CONTENT="Fig. 85 (??/????). Made of iron, inlaid with haliotis shell."/>
+            <String CONTENT="Chilcat, Alaska."/>
+            <String CONTENT="Fig. 86 (E/1137). Made of copper. Excavated from a village-"/>
+            <String CONTENT="site near Fort Wrangel, Alaska."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="745" VPOS="4735" WIDTH="1185" HEIGHT="190" ID="fig_3-026_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="745 4735 1930 4735 1930 4925 745 4925"/>
+          </Shape>
+          <TextLine ID="fig_3-026_009_l1" HPOS="745" VPOS="4735" WIDTH="1185" HEIGHT="190">
+            <String CONTENT="Fig. 82 (??/????). Copper War-Club. Found"/>
+            <String CONTENT="in grave, Spuzzum, B. C. Length, 18½ in.;"/>
+            <String CONTENT="width, 2¹¹/₁₆ in.; thickness, ⅛ in."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

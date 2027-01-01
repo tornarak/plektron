@@ -358,7 +358,8 @@ def _outline(request: Request) -> list[dict]:
                          "url": base + apparatus.run_url(run), "status": _status(run)})
         elif ref in kinds:
             kind, url = kinds[ref], base + called[ref].url
-            if kind == "blank" and not here:
+            # A leaf of apparatus in a run never comes here: this one is in none.
+            if kind in ("blank", "apparatus") and not here:
                 continue
             thumb = f"{base}/thumb/{ref}.jpg" if kind in ui.THUMBS else ""
             shown = _lightbox(ref, root, base) if thumb else None
@@ -368,7 +369,7 @@ def _outline(request: Request) -> list[dict]:
                 # cover. Front matter claims none: the book's title leaves are the
                 # book's, not its Introduction's.
                 nxt = next((r for r in walk[walk.index(ref) + 1:]
-                            if kinds.get(r) not in ("cover", "blank")), None)
+                            if kinds.get(r) not in ("cover", "blank", "apparatus")), None)
                 due = placed_at.get(nxt or "", [])
                 if due:
                     last = tree.index(due[-1])
@@ -834,8 +835,8 @@ def _neighbours(request: Request, ref: str = "", run: dict | None = None
     at an end of the book. A run goes by its own address and title, never by a page.
 
     **Several runs may open on one leaf**, so the walk is over runs and not over the leaves
-    they open on, and each step leaves the run it was in. A blank is no step, and a cover
-    only from another.
+    they open on, and each step leaves the run it was in. A blank is no step, nor is a leaf
+    of apparatus in no run, and a cover only from another.
     """
     root = _root(request)
     kinds, called = stores.leaf_kinds(root), stores.page_names_of(root)
@@ -843,7 +844,7 @@ def _neighbours(request: Request, ref: str = "", run: dict | None = None
     for r in stores.runs(root):
         if r.get("refs"):
             opening.setdefault(ui.norm_ref(r["refs"][0]), []).append(r)
-    skipped = {"blank"} if kinds.get(ref) == "cover" else {"blank", "cover"}
+    skipped = {"blank", "apparatus"} | (set() if kinds.get(ref) == "cover" else {"cover"})
     here = ("run", run["id"]) if run else ("leaf", ref)
     steps: list[tuple[tuple[str, str], dict]] = []
     for at in _listing(request):

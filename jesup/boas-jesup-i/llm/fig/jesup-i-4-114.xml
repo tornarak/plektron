@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-114.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: fc07e82e4be109fd; in.verdict: review/4-114/leaf.json; in.verdict_sha256: 72fe80bf5099108ba80fba96cd069ea7989ae78b89e004c695424ef9e2f2ac95</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="4416" VPOS="2287" WIDTH="170" HEIGHT="3658" ID="fig_4-114_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="4416 2287 4586 2287 4586 5945 4416 5945"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1210" VPOS="2346" WIDTH="1145" HEIGHT="728" ID="fig_4-114_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1210 2346 2355 2346 2355 3074 1210 3074"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1195" VPOS="3072" WIDTH="1207" HEIGHT="143" ID="fig_4-114_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1195 3072 2402 3072 2402 3215 1195 3215"/>
+          </Shape>
+          <TextLine ID="fig_4-114_003_l1" HPOS="1195" VPOS="3072" WIDTH="1207" HEIGHT="143">
+            <String CONTENT="Fig. 256 (??/????). Beaver-tooth Dice. ? nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1209" VPOS="3723" WIDTH="1172" HEIGHT="2397" ID="fig_4-114_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1209 3723 2381 3723 2381 6120 1209 6120"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4280" VPOS="5980" WIDTH="458" HEIGHT="292" ID="fig_4-114_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="4280 5980 4738 5980 4738 6272 4280 6272"/>
+          </Shape>
+          <TextLine ID="fig_4-114_005_l1" HPOS="4280" VPOS="5980" WIDTH="458" HEIGHT="292">
+            <String CONTENT="Fig. 258 (??/????)."/>
+            <String CONTENT="Pointer for Stick"/>
+            <String CONTENT="Game, repre-"/>
+            <String CONTENT="senting a Crane."/>
+            <String CONTENT="¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1208" VPOS="6135" WIDTH="1190" HEIGHT="140" ID="fig_4-114_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1208 6135 2398 6135 2398 6275 1208 6275"/>
+          </Shape>
+          <TextLine ID="fig_4-114_006_l1" HPOS="1208" VPOS="6135" WIDTH="1190" HEIGHT="140">
+            <String CONTENT="Fig. 257 (??/????). Gambling-mat. Length, 31"/>
+            <String CONTENT="inches."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

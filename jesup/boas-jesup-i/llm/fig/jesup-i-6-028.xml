@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-028.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 94ad1d3c15fc739f; in.verdict: review/6-028/leaf.json; in.verdict_sha256: b7b5010ecf0566f2d23aae2f88191c62dc4a17e49710d5a7a74afe05a31e1a9e</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="1260" VPOS="2925" WIDTH="230" HEIGHT="980" ID="fig_6-028_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1260 2925 1490 2925 1490 3905 1260 3905"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1690" VPOS="2930" WIDTH="235" HEIGHT="1985" ID="fig_6-028_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1690 2930 1925 2930 1925 4915 1690 4915"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2115" VPOS="3515" WIDTH="935" HEIGHT="1400" ID="fig_6-028_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2115 3515 3050 3515 3050 4915 2115 4915"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1195" VPOS="4445" WIDTH="315" HEIGHT="470" ID="fig_6-028_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1195 4445 1510 4445 1510 4915 1195 4915"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1170" VPOS="4935" WIDTH="1430" HEIGHT="100" ID="fig_6-028_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1170 4935 2600 4935 2600 5035 1170 5035"/>
+          </Shape>
+          <TextLine ID="fig_6-028_005_l1" HPOS="1170" VPOS="4935" WIDTH="1430" HEIGHT="100">
+            <String CONTENT="Fig. 361 (??/????). Stone Object. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1170" VPOS="5018" WIDTH="1490" HEIGHT="100" ID="fig_6-028_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1170 5018 2660 5018 2660 5118 1170 5118"/>
+          </Shape>
+          <TextLine ID="fig_6-028_006_l1" HPOS="1170" VPOS="5018" WIDTH="1490" HEIGHT="100">
+            <String CONTENT="Fig. 362 (??/????). Head-scratcher. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1170" VPOS="5100" WIDTH="1780" HEIGHT="102" ID="fig_6-028_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1170 5100 2950 5100 2950 5202 1170 5202"/>
+          </Shape>
+          <TextLine ID="fig_6-028_007_l1" HPOS="1170" VPOS="5100" WIDTH="1780" HEIGHT="102">
+            <String CONTENT="Fig. 363 (??/????), (??/????). Copper Pendants. Nicola Lake. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1170" VPOS="5183" WIDTH="1505" HEIGHT="102" ID="fig_6-028_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1170 5183 2675 5183 2675 5285 1170 5285"/>
+          </Shape>
+          <TextLine ID="fig_6-028_008_l1" HPOS="1170" VPOS="5183" WIDTH="1505" HEIGHT="102">
+            <String CONTENT="Fig. 364 (??/????). Copper Pendant. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

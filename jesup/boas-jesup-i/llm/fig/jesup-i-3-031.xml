@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-031.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 603fa241d5893aaf; in.verdict: review/3-031/leaf.json; in.verdict_sha256: 9b494a0046f36eff48a05554e3bbcfea64d26a05786c4737dbc9339ac3d47977</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="2922" VPOS="3937" WIDTH="773" HEIGHT="1033" ID="fig_3-031_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2922 3937 3695 3937 3695 4970 2922 4970"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2880" VPOS="4970" WIDTH="880" HEIGHT="200" ID="fig_3-031_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2880 4970 3760 4970 3760 5170 2880 5170"/>
+          </Shape>
+          <TextLine ID="fig_3-031_002_l1" HPOS="2880" VPOS="4970" WIDTH="880" HEIGHT="200">
+            <String CONTENT="Fig. 106 (??/????). Pebble with"/>
+            <String CONTENT="Incised Cross. Found on surface,"/>
+            <String CONTENT="6th site. ¾ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

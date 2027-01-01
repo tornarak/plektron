@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-052.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: a0771e5b29580255; in.verdict: review/4-052/leaf.json; in.verdict_sha256: 97f028aa62e099dc812abbbe23bf6d9555061f6fa9238d18ce8c14a2c6d233ab</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1384" VPOS="2283" WIDTH="3233" HEIGHT="1308" ID="fig_4-052_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1384 2283 4617 2283 4617 3591 1384 3591"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2595" VPOS="3592" WIDTH="680" HEIGHT="106" ID="fig_4-052_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2595 3592 3275 3592 3275 3698 2595 3698"/>
+          </Shape>
+          <TextLine ID="fig_4-052_002_l1" HPOS="2595" VPOS="3592" WIDTH="680" HEIGHT="106">
+            <String CONTENT="Fig. 169 (??/????). Moccasin."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1189" VPOS="5295" WIDTH="1673" HEIGHT="1367" ID="fig_4-052_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1189 5295 2862 5295 2862 6662 1189 6662"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1700" VPOS="6668" WIDTH="680" HEIGHT="107" ID="fig_4-052_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1700 6668 2380 6668 2380 6775 1700 6775"/>
+          </Shape>
+          <TextLine ID="fig_4-052_004_l1" HPOS="1700" VPOS="6668" WIDTH="680" HEIGHT="107">
+            <String CONTENT="Fig. 170 (??/????). Moccasin."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-054.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: ac6f008be65a3e17; in.verdict: review/4-054/leaf.json; in.verdict_sha256: 8b61876445bdcaaf338707bbeff30c0fbd24d1b721c0ed280f173710ff72432c</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="3711" VPOS="2784" WIDTH="987" HEIGHT="2232" ID="fig_4-054_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3711 2784 4698 2784 4698 5016 3711 5016"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1228" VPOS="2907" WIDTH="2368" HEIGHT="2114" ID="fig_4-054_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1228 2907 3596 2907 3596 5021 1228 5021"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1692" VPOS="5018" WIDTH="1440" HEIGHT="100" ID="fig_4-054_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1692 5018 3132 5018 3132 5118 1692 5118"/>
+          </Shape>
+          <TextLine ID="fig_4-054_003_l1" HPOS="1692" VPOS="5018" WIDTH="1440" HEIGHT="100">
+            <String CONTENT="Figs. 174 (??/????), (??/????). Socks made of Sagebrush-bark."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3750" VPOS="5018" WIDTH="830" HEIGHT="100" ID="fig_4-054_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3750 5018 4580 5018 4580 5118 3750 5118"/>
+          </Shape>
+          <TextLine ID="fig_4-054_004_l1" HPOS="3750" VPOS="5018" WIDTH="830" HEIGHT="100">
+            <String CONTENT="Fig. 175 (??/????). Knit Stocking."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

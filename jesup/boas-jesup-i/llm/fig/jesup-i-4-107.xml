@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-107.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: e358175053b99a51; in.verdict: review/4-107/leaf.json; in.verdict_sha256: b3be4c1f1b453f7ad16ff03b8cd201381ad22de1ee7e57dbe2b97e18fc4d4b5b</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="703" VPOS="2473" WIDTH="1337" HEIGHT="3164" ID="fig_4-107_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="703 2473 2040 2473 2040 5637 703 5637"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3354" VPOS="3286" WIDTH="851" HEIGHT="2314" ID="fig_4-107_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3354 3286 4205 3286 4205 5600 3354 5600"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3290" VPOS="5610" WIDTH="930" HEIGHT="135" ID="fig_4-107_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3290 5610 4220 5610 4220 5745 3290 5745"/>
+          </Shape>
+          <TextLine ID="fig_4-107_003_l1" HPOS="3290" VPOS="5610" WIDTH="930" HEIGHT="135">
+            <String CONTENT="Fig. 252 (??/????). Tomahawk."/>
+            <String CONTENT="¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="785" VPOS="5645" WIDTH="1205" HEIGHT="105" ID="fig_4-107_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="785 5645 1990 5645 1990 5750 785 5750"/>
+          </Shape>
+          <TextLine ID="fig_4-107_004_l1" HPOS="785" VPOS="5645" WIDTH="1205" HEIGHT="105">
+            <String CONTENT="Fig. 251 (??/????). Birch-wood Club. ⅙ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

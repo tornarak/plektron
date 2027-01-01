@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-021.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 268c6293f346d860; in.verdict: review/3-021/leaf.json; in.verdict_sha256: 9ad857a983f33fa5485ff5aa24993f9127a5f5b6d99fa963dc68e649ca2c8b3e</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="342" VPOS="1714" WIDTH="383" HEIGHT="3175" ID="fig_3-021_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="342 1714 725 1714 725 4889 342 4889"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2881" VPOS="2656" WIDTH="263" HEIGHT="2105" ID="fig_3-021_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2881 2656 3144 2656 3144 4761 2881 4761"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2041" VPOS="2800" WIDTH="527" HEIGHT="2027" ID="fig_3-021_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2041 2800 2568 2800 2568 4827 2041 4827"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3474" VPOS="2899" WIDTH="213" HEIGHT="1652" ID="fig_3-021_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3474 2899 3687 2899 3687 4551 3474 4551"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="990" VPOS="3201" WIDTH="285" HEIGHT="1688" ID="fig_3-021_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="990 3201 1275 3201 1275 4889 990 4889"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1497" VPOS="3402" WIDTH="212" HEIGHT="1478" ID="fig_3-021_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1497 3402 1709 3402 1709 4880 1497 4880"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3445" VPOS="4608" WIDTH="215" HEIGHT="94" ID="fig_3-021_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3445 4608 3660 4608 3660 4702 3445 4702"/>
+          </Shape>
+          <TextLine ID="fig_3-021_007_l1" HPOS="3445" VPOS="4608" WIDTH="215" HEIGHT="94">
+            <String CONTENT="Fig. 56"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2935" VPOS="4778" WIDTH="220" HEIGHT="97" ID="fig_3-021_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2935 4778 3155 4778 3155 4875 2935 4875"/>
+          </Shape>
+          <TextLine ID="fig_3-021_008_l1" HPOS="2935" VPOS="4778" WIDTH="220" HEIGHT="97">
+            <String CONTENT="Fig. 55"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2035" VPOS="4845" WIDTH="550" HEIGHT="343" ID="fig_3-021_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2035 4845 2585 4845 2585 5188 2035 5188"/>
+          </Shape>
+          <TextLine ID="fig_3-021_009_l1" HPOS="2035" VPOS="4845" WIDTH="550" HEIGHT="343">
+            <String CONTENT="Fig. 54 (??/????). Adze"/>
+            <String CONTENT="or Chisel made of"/>
+            <String CONTENT="the Anterior Meta-"/>
+            <String CONTENT="podial of an Elk (?)."/>
+            <String CONTENT="Found in grave. ½"/>
+            <String CONTENT="nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2785" VPOS="4855" WIDTH="1000" HEIGHT="193" ID="fig_3-021_010" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2785 4855 3785 4855 3785 5048 2785 5048"/>
+          </Shape>
+          <TextLine ID="fig_3-021_010_l1" HPOS="2785" VPOS="4855" WIDTH="1000" HEIGHT="193">
+            <String CONTENT="Fig. 55 (??/????). Spatulate Object"/>
+            <String CONTENT="made of Antler. Found in grave. ½"/>
+            <String CONTENT="nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1490" VPOS="4878" WIDTH="215" HEIGHT="97" ID="fig_3-021_011" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1490 4878 1705 4878 1705 4975 1490 4975"/>
+          </Shape>
+          <TextLine ID="fig_3-021_011_l1" HPOS="1490" VPOS="4878" WIDTH="215" HEIGHT="97">
+            <String CONTENT="Fig. 53"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1030" VPOS="4880" WIDTH="215" HEIGHT="95" ID="fig_3-021_012" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1030 4880 1245 4880 1245 4975 1030 4975"/>
+          </Shape>
+          <TextLine ID="fig_3-021_012_l1" HPOS="1030" VPOS="4880" WIDTH="215" HEIGHT="95">
+            <String CONTENT="Fig. 52"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="410" VPOS="4885" WIDTH="210" HEIGHT="95" ID="fig_3-021_013" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="410 4885 620 4885 620 4980 410 4980"/>
+          </Shape>
+          <TextLine ID="fig_3-021_013_l1" HPOS="410" VPOS="4885" WIDTH="210" HEIGHT="95">
+            <String CONTENT="Fig. 51"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="460" VPOS="4948" WIDTH="1175" HEIGHT="252" ID="fig_3-021_014" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="460 4948 1635 4948 1635 5200 460 5200"/>
+          </Shape>
+          <TextLine ID="fig_3-021_014_l1" HPOS="460" VPOS="4948" WIDTH="1175" HEIGHT="252">
+            <String CONTENT="Objects made of Antler. ½ nat. size."/>
+            <String CONTENT="Fig. 51 (??/????), Fig. 53 (??/????). Found in grave."/>
+            <String CONTENT="Fig. 52 (??/????). Found on surface."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2785" VPOS="5042" WIDTH="1005" HEIGHT="140" ID="fig_3-021_015" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2785 5042 3790 5042 3790 5182 2785 5182"/>
+          </Shape>
+          <TextLine ID="fig_3-021_015_l1" HPOS="2785" VPOS="5042" WIDTH="1005" HEIGHT="140">
+            <String CONTENT="Fig. 56 (??/????). Object made of Ant-"/>
+            <String CONTENT="ler. Found in grave. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-042.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: bf60da436216f99f; in.verdict: review/4-042/leaf.json; in.verdict_sha256: 3e4fc785ad8bdcea48965e0d687465fde9c866d626753cf09cd0eb7014395a7a</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1215" VPOS="1960" WIDTH="2100" HEIGHT="1753" ID="fig_4-042_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1215 1960 3315 1960 3315 3713 1215 3713"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1635" VPOS="3740" WIDTH="1345" HEIGHT="95" ID="fig_4-042_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1635 3740 2980 3740 2980 3835 1635 3835"/>
+          </Shape>
+          <TextLine ID="fig_4-042_002_l1" HPOS="1635" VPOS="3740" WIDTH="1345" HEIGHT="95">
+            <String CONTENT="Fig. 143 (??/????). Oblong Basket. Height, 13 inches."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2611" VPOS="4318" WIDTH="2048" HEIGHT="1547" ID="fig_4-042_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2611 4318 4659 4318 4659 5865 2611 5865"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2988" VPOS="5885" WIDTH="1340" HEIGHT="100" ID="fig_4-042_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2988 5885 4328 5885 4328 5985 2988 5985"/>
+          </Shape>
+          <TextLine ID="fig_4-042_004_l1" HPOS="2988" VPOS="5885" WIDTH="1340" HEIGHT="100">
+            <String CONTENT="Fig. 144 (??/????). Conical Basket. Height, 12 inches."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

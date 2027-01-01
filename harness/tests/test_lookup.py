@@ -648,3 +648,11 @@ class TestLeaveOneOut:
     def test_excluding_nothing_is_the_whole_corpus(self):
         assert index(PROJECT, exclude=None)["by_key"] == index(PROJECT)["by_key"]
         assert index(PROJECT, exclude=[])["by_key"] == index(PROJECT)["by_key"]
+
+
+def test_every_mark_token_may_stand_in_a_key():
+    """`marks.MARK_TOKENS` and the two patterns that find a key in prose are one alphabet."""
+    from harness.lookup import HANDLE, SPELLED
+    from harness.marks import MARK_TOKENS
+    for c in MARK_TOKENS:
+        assert HANDLE.fullmatch(f"{{a{c}}}") and SPELLED.fullmatch(f"{{?a{c}}}"), c

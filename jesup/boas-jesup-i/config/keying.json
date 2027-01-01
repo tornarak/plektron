@@ -1,0 +1,55 @@
+{
+  "_about": "This book's own keying rules, laid over the workspace's by harness/keying.py: the letters its key adds, as the editor ruled them (`harness apparatus accept alphabet`).",
+  "inventory": {
+    "ᴏ": "LATIN LETTER SMALL CAPITAL O",
+    "ᴜ": "LATIN LETTER SMALL CAPITAL U",
+    "ᵃ": "MODIFIER LETTER SMALL A",
+    "ⁱ": "SUPERSCRIPT LATIN SMALL LETTER I",
+    "ᵒ": "MODIFIER LETTER SMALL O",
+    "ᵘ": "MODIFIER LETTER SMALL U",
+    "ꞁ": "LATIN SMALL LETTER TURNED L",
+    "ᵷ": "LATIN SMALL LETTER TURNED G",
+    "̧": "COMBINING CEDILLA",
+    "ʼ": "MODIFIER LETTER APOSTROPHE"
+  },
+  "lookalikes": {
+    "ʼ": {
+      "_delete": "a letter of this notation"
+    }
+  },
+  "tier1_traps": {
+    "ʼ": {
+      "_delete": "a letter of this notation"
+    },
+    "’": "ʼ"
+  },
+  "lookalike_chars": {
+    "ʼ": {
+      "_delete": "a letter of this notation"
+    }
+  },
+  "lookalike_greps": {
+    "ʼ": {
+      "_delete": "a letter of this notation"
+    },
+    "’": "U+2019 traps U+02BC"
+  },
+  "_why": {
+    "inventory.ᴏ": "1-026: \"obscure vowels.\", ruled by the editor",
+    "inventory.ᴜ": "1-026: \"obscure vowels.\", ruled by the editor",
+    "inventory.ᵃ": "1-026: \"vowels not articulated, but indicated by position of the mouth.\", ruled by the editor",
+    "inventory.ⁱ": "1-026: \"vowels not articulated, but indicated by position of the mouth.\", ruled by the editor",
+    "inventory.ᵒ": "1-026: \"vowels not articulated, but indicated by position of the mouth.\", ruled by the editor",
+    "inventory.ᵘ": "1-026: \"vowels not articulated, but indicated by position of the mouth.\", ruled by the editor",
+    "inventory.ꞁ": "1-026: \"posterior palatal l; the tip of the tongue touches the alveoli of the lower jaw, the back of the tongue is pressed against the hard palate, sonant.\", ruled by the editor",
+    "inventory.ᵷ": "1-026: \"velar g.\", ruled by the editor",
+    "inventory.̧": "1-026: \"th as in thick.\", ruled by the editor",
+    "inventory.ʼ": "2-009 mᴇntaʟtʼaˊts: a curled comma inside a word, which no key explains, beside the slanting stroke of stress. A letter of this book, the editor, 2027-01-01.",
+    "lookalikes.ʼ": "2-009 mᴇntaʟtʼaˊts: a curled comma inside a word, which no key explains, beside the slanting stroke of stress. A letter of this book, the editor, 2027-01-01.",
+    "tier1_traps.ʼ": "2-009 mᴇntaʟtʼaˊts: a curled comma inside a word, which no key explains, beside the slanting stroke of stress. A letter of this book, the editor, 2027-01-01.",
+    "lookalike_chars.ʼ": "2-009 mᴇntaʟtʼaˊts: a curled comma inside a word, which no key explains, beside the slanting stroke of stress. A letter of this book, the editor, 2027-01-01.",
+    "lookalike_greps.ʼ": "2-009 mᴇntaʟtʼaˊts: a curled comma inside a word, which no key explains, beside the slanting stroke of stress. A letter of this book, the editor, 2027-01-01.",
+    "tier1_traps.’": "2-009 mᴇntaʟtʼaˊts: a curled comma inside a word, which no key explains, beside the slanting stroke of stress. A letter of this book, the editor, 2027-01-01.",
+    "lookalike_greps.’": "2-009 mᴇntaʟtʼaˊts: a curled comma inside a word, which no key explains, beside the slanting stroke of stress. A letter of this book, the editor, 2027-01-01."
+  }
+}

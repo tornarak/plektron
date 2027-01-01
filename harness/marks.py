@@ -303,7 +303,7 @@ HANDLE = "config/handle.json"
 #: is an ASCII letter, or one followed by `_` and at most one digit; a mark token is
 #: one of these characters. The two sets and the passthrough are disjoint, which is
 #: what makes a key parse one way only.
-MARK_TOKENS = "'.:~)=^*+"
+MARK_TOKENS = "'.:~)=^*+%"
 _LETTER_TOKEN = re.compile(r"[A-Za-z](?:_[0-9]?)?")
 
 

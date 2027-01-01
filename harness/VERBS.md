@@ -1086,6 +1086,20 @@ opinion of which pages are held out.
 --root --json --toon --pager
 ```
 
+### zones heads [REF ...]
+**Does** makes one `RunningTitleZone` of the bands over a page's running head, which a segmenter trained on another printer's book calls a heading or cuts in two. The head is known by its words: one of the book's `running_heads`, found in the first rows of the drafted lines, a misread letter or two allowed.
+**Reads** `mz/zones/`, `mz/ocr/`, `config/zones.json` (`running_heads`).
+**Writes** `mz/zones/` (derived) under `--commit`, this rule named after the producers already there.
+**Exit** always 0. 2 when the book lists no `running_heads`.
+**Emits** `heads` (`pages`, `changed`, `skipped`) and a row a page changed or skipped: its first two labels before and after.
+**Note** **run it after `lines predict` and before `zones queue`.** A page reviewed, or in `llm/zones/` or `gt/zones/`, is left alone, since a review's numbers are to the bands it read.
+**Note** a short head (`INTRODUCTION.`) is also a heading, and is taken for a running head only with a page number in its row.
+```
+--all     every page with a file in mz/zones/
+--commit  write mz/zones/ [off]
+--root --json --toon --pager
+```
+
 ### zones bands REF [REF ...]
 **Does** one page's `mz/zones/` file as the review pass edits it: the file, its digests (`bands_sha256` and `lines_sha256`, what a verdict names), producer and flags; each band numbered from 1 in `read_zones` order with the line indices whose vertical centre it holds (`lines.line_band`, the rule every reader of a zone label uses); the lines no band holds; the print no line holds; and the declared types with their editor keys and descriptions.
 **Reads** `mz/zones/`, `mz/ocr/`, the page's fixes, `scans/`, `config/zones.json`.

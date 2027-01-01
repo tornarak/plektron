@@ -84,6 +84,16 @@ def test_the_random_ones_give_the_rate(root):  # noqa: F811
     assert T.measure(root)["drawn"] == 0
 
 
+def test_a_box_only_the_second_reader_drew_is_a_difference(root):  # noqa: F811
+    _share(root, 1)
+    _verdict(root, captions=[])
+    L.accept(REF, root, commit=True)
+    T.lay([REF], root)
+    _again(root)
+    T.take(root)
+    assert T.measure(root)["differ"] == 1
+
+
 def test_a_box_nudged_by_the_editor_is_no_mistake(root):  # noqa: F811
     _share(root, 1)
     _verdict(root)

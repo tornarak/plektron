@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-029.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: aa91954fa2ad6ae9; in.verdict: review/3-029/leaf.json; in.verdict_sha256: 7ca075620c3b0e61a931138e901d7e61ba9d7f41579cc70d21a2515c0912c058</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="324" VPOS="3550" WIDTH="986" HEIGHT="926" ID="fig_3-029_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="324 3550 1310 3550 1310 4476 324 4476"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2980" VPOS="3639" WIDTH="799" HEIGHT="680" ID="fig_3-029_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2980 3639 3779 3639 3779 4319 2980 4319"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2935" VPOS="4345" WIDTH="905" HEIGHT="190" ID="fig_3-029_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2935 4345 3840 4345 3840 4535 2935 4535"/>
+          </Shape>
+          <TextLine ID="fig_3-029_003_l1" HPOS="2935" VPOS="4345" WIDTH="905" HEIGHT="190">
+            <String CONTENT="Fig. 100 (??/????A, ??/????). Dice"/>
+            <String CONTENT="made of Woodchuck-Teeth. Found"/>
+            <String CONTENT="in grave. Nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="285" VPOS="4470" WIDTH="1100" HEIGHT="195" ID="fig_3-029_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="285 4470 1385 4470 1385 4665 285 4665"/>
+          </Shape>
+          <TextLine ID="fig_3-029_004_l1" HPOS="285" VPOS="4470" WIDTH="1100" HEIGHT="195">
+            <String CONTENT="Fig. 99 (??/????). Tassel made of Dentali-"/>
+            <String CONTENT="um Shell and Hair. Found in grave. Nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

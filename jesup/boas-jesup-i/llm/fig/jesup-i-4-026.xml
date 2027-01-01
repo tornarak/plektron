@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-026.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 5601440b2c8b0d4c; in.verdict: review/4-026/leaf.json; in.verdict_sha256: 9a707117d67867982c8528e156c09a69ef2962b16db5a7651753dc3dd6530317</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1768" VPOS="1770" WIDTH="912" HEIGHT="580" ID="fig_4-026_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1768 1770 2680 1770 2680 2350 1768 2350"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1168" VPOS="1782" WIDTH="442" HEIGHT="1370" ID="fig_4-026_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1168 1782 1610 1782 1610 3152 1168 3152"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1710" VPOS="2350" WIDTH="1025" HEIGHT="165" ID="fig_4-026_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1710 2350 2735 2350 2735 2515 1710 2515"/>
+          </Shape>
+          <TextLine ID="fig_4-026_003_l1" HPOS="1710" VPOS="2350" WIDTH="1025" HEIGHT="165">
+            <String CONTENT="Fig. 126 (??/????). Point of Stone Knife,"/>
+            <String CONTENT="Front and Back Views. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1135" VPOS="3150" WIDTH="560" HEIGHT="200" ID="fig_4-026_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1135 3150 1695 3150 1695 3350 1135 3350"/>
+          </Shape>
+          <TextLine ID="fig_4-026_004_l1" HPOS="1135" VPOS="3150" WIDTH="560" HEIGHT="200">
+            <String CONTENT="Fig. 125 (??/????)."/>
+            <String CONTENT="Stone Knife. ½ nat."/>
+            <String CONTENT="size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

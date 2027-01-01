@@ -1,9 +1,10 @@
 # More than one text
 
-The workspace `jesup/` holds four texts: *The Chukchee* (`bogoras-chukchee/`,
+The workspace `jesup/` holds five texts: *The Chukchee* (`bogoras-chukchee/`,
 stem `chukchi`), Bogoras's 1900 Kolyma *Materials* (`bogoras-materials/`, stem
 `chukchi-materials`), his *The Eskimo of Siberia*, 1913 (`bogoras-eskimo/`, stem `eskimo`),
-and Jochelson's *The Koryak*, 1905–1908 (`jochelson-koryak/`, stem `koryak`). The last two
+Jochelson's *The Koryak*, 1905–1908 (`jochelson-koryak/`, stem `koryak`), and Volume I of the
+Jesup series, six papers edited by Boas, 1898–1900 (`boas-jesup-i/`, stem `jesup-i`). The last three
 are in progress: how far each has got is its `volume.md`'s. The plumbing that composes a text over its workspace —
 `layout.shared`, per-text ratification, stem-qualified citations, `site build` —
 is `layout.py`'s and `docs/edition.md`'s. This file owns what a second text

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-031.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 806ac954a90fa74b; in.verdict: review/6-031/leaf.json; in.verdict_sha256: b03da38e9e98ac6283c211275040bdaae57a3ec30be1d413f776d12653d5f3b8</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="2889" VPOS="1815" WIDTH="1485" HEIGHT="768" ID="fig_6-031_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2889 1815 4374 1815 4374 2583 2889 2583"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2875" VPOS="2602" WIDTH="1517" HEIGHT="146" ID="fig_6-031_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2875 2602 4392 2602 4392 2748 2875 2748"/>
+          </Shape>
+          <TextLine ID="fig_6-031_002_l1" HPOS="2875" VPOS="2602" WIDTH="1517" HEIGHT="146">
+            <String CONTENT="Fig. 371 (??/????). String of Copper and Dentalium Beads."/>
+            <String CONTENT="Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="922" VPOS="4725" WIDTH="950" HEIGHT="848" ID="fig_6-031_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="922 4725 1872 4725 1872 5573 922 5573"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="925" VPOS="5595" WIDTH="983" HEIGHT="141" ID="fig_6-031_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="925 5595 1908 5595 1908 5736 925 5736"/>
+          </Shape>
+          <TextLine ID="fig_6-031_004_l1" HPOS="925" VPOS="5595" WIDTH="983" HEIGHT="141">
+            <String CONTENT="Fig. 372, a (??/????), b (??/????). Stone"/>
+            <String CONTENT="Objects. Kamloops. ½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

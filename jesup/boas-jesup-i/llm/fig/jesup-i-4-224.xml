@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-224.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: f77421d01d92a648; in.verdict: review/4-224/leaf.json; in.verdict_sha256: af1f527a9f909e69319425b494f7d0456dc169c9c312a71cea4000c4bd8a7213</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1570" VPOS="1530" WIDTH="915" HEIGHT="1605" ID="fig_4-224_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1570 1530 2485 1530 2485 3135 1570 3135"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2675" VPOS="2030" WIDTH="910" HEIGHT="1105" ID="fig_4-224_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2675 2030 3585 2030 3585 3135 2675 3135"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1525" VPOS="3135" WIDTH="2070" HEIGHT="145" ID="fig_4-224_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1525 3135 3595 3135 3595 3280 1525 3280"/>
+          </Shape>
+          <TextLine ID="fig_4-224_003_l1" HPOS="1525" VPOS="3135" WIDTH="2070" HEIGHT="145">
+            <String CONTENT="Fig. 305 (??/????). Front and Back of a Pouch for Birch-bark Cards, with Design"/>
+            <String CONTENT="of Sun, Stars, and Crossing of Trails. ⅓ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1640" VPOS="3670" WIDTH="1020" HEIGHT="430" ID="fig_4-224_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1640 3670 2660 3670 2660 4100 1640 4100"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1640" VPOS="4100" WIDTH="3295" HEIGHT="940" ID="fig_4-224_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1640 4100 4935 4100 4935 5040 1640 5040"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1640" VPOS="5040" WIDTH="690" HEIGHT="890" ID="fig_4-224_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1640 5040 2330 5040 2330 5930 1640 5930"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2425" VPOS="5062" WIDTH="2370" HEIGHT="108" ID="fig_4-224_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2425 5062 4795 5062 4795 5170 2425 5170"/>
+          </Shape>
+          <TextLine ID="fig_4-224_007_l1" HPOS="2425" VPOS="5062" WIDTH="2370" HEIGHT="108">
+            <String CONTENT="Fig. 306 (??/????). Shaman’s Pipe. a, Inlaid Design on Bowl; b, Designs on Stem. ⅓ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

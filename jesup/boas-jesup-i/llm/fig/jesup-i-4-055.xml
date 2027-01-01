@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-055.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 25d059fd1e6a6c83; in.verdict: review/4-055/leaf.json; in.verdict_sha256: 95ef9198ff819d140edf1327b6be2fd49bfb4f85797f2a895051114ce6194b44</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="2634" VPOS="2418" WIDTH="236" HEIGHT="2861" ID="fig_4-055_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2634 2418 2870 2418 2870 5279 2634 5279"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2970" VPOS="2482" WIDTH="1007" HEIGHT="2854" ID="fig_4-055_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2970 2482 3977 2482 3977 5336 2970 5336"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="487" VPOS="2500" WIDTH="2087" HEIGHT="1072" ID="fig_4-055_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="487 2500 2574 2500 2574 3572 487 3572"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="997" VPOS="3570" WIDTH="1108" HEIGHT="100" ID="fig_4-055_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="997 3570 2105 3570 2105 3670 997 3670"/>
+          </Shape>
+          <TextLine ID="fig_4-055_004_l1" HPOS="997" VPOS="3570" WIDTH="1108" HEIGHT="100">
+            <String CONTENT="Fig. 176 (??/????). Head-band made of Cloth."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="642" VPOS="4063" WIDTH="1703" HEIGHT="1318" ID="fig_4-055_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="642 4063 2345 4063 2345 5381 642 5381"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2592" VPOS="5275" WIDTH="368" HEIGHT="195" ID="fig_4-055_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2592 5275 2960 5275 2960 5470 2592 5470"/>
+          </Shape>
+          <TextLine ID="fig_4-055_006_l1" HPOS="2592" VPOS="5275" WIDTH="368" HEIGHT="195">
+            <String CONTENT="Fig. 177"/>
+            <String CONTENT="(??/????). Hair-"/>
+            <String CONTENT="ribbon."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2958" VPOS="5328" WIDTH="1047" HEIGHT="142" ID="fig_4-055_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2958 5328 4005 5328 4005 5470 2958 5470"/>
+          </Shape>
+          <TextLine ID="fig_4-055_007_l1" HPOS="2958" VPOS="5328" WIDTH="1047" HEIGHT="142">
+            <String CONTENT="Fig. 179 (??/????). Head-band made of"/>
+            <String CONTENT="Coyote-tails."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1155" VPOS="5365" WIDTH="703" HEIGHT="105" ID="fig_4-055_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1155 5365 1858 5365 1858 5470 1155 5470"/>
+          </Shape>
+          <TextLine ID="fig_4-055_008_l1" HPOS="1155" VPOS="5365" WIDTH="703" HEIGHT="105">
+            <String CONTENT="Fig. 178 (??/????). Skin Cap."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

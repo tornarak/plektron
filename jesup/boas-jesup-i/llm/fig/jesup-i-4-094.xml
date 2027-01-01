@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-094.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: d0242db3f9d9a93c; in.verdict: review/4-094/leaf.json; in.verdict_sha256: 8c2b70c4bf725b698d9821a326edf61403b9af77171f8dae21fcc7086bbd6bd8</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1362" VPOS="2518" WIDTH="3137" HEIGHT="530" ID="fig_4-094_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1362 2518 4499 2518 4499 3048 1362 3048"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2225" VPOS="3070" WIDTH="1425" HEIGHT="102" ID="fig_4-094_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2225 3070 3650 3070 3650 3172 2225 3172"/>
+          </Shape>
+          <TextLine ID="fig_4-094_002_l1" HPOS="2225" VPOS="3070" WIDTH="1425" HEIGHT="102">
+            <String CONTENT="Fig. 232 (??/????). Three-pronged Fish-spear. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1189" VPOS="4650" WIDTH="1382" HEIGHT="1361" ID="fig_4-094_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1189 4650 2571 4650 2571 6011 1189 6011"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1525" VPOS="6045" WIDTH="730" HEIGHT="93" ID="fig_4-094_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1525 6045 2255 6045 2255 6138 1525 6138"/>
+          </Shape>
+          <TextLine ID="fig_4-094_004_l1" HPOS="1525" VPOS="6045" WIDTH="730" HEIGHT="93">
+            <String CONTENT="Fig. 233 (??/????). Eye-shade."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

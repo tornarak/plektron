@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-011.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: b07bc0068c2b9d24; in.verdict: review/3-011/leaf.json; in.verdict_sha256: 4626264e3a506fe877d437bcf3150fce87a61f6acc902e415d7916e5df811634</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="2485" VPOS="2828" WIDTH="625" HEIGHT="2437" ID="fig_3-011_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2485 2828 3110 2828 3110 5265 2485 5265"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="510" VPOS="2830" WIDTH="345" HEIGHT="1415" ID="fig_3-011_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="510 2830 855 2830 855 4245 510 4245"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="870" VPOS="2830" WIDTH="530" HEIGHT="1415" ID="fig_3-011_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="870 2830 1400 2830 1400 4245 870 4245"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3180" VPOS="2885" WIDTH="760" HEIGHT="2330" ID="fig_3-011_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3180 2885 3940 2885 3940 5215 3180 5215"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="420" VPOS="4235" WIDTH="1045" HEIGHT="430" ID="fig_3-011_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="420 4235 1465 4235 1465 4665 420 4665"/>
+          </Shape>
+          <TextLine ID="fig_3-011_005_l1" HPOS="420" VPOS="4235" WIDTH="1045" HEIGHT="430">
+            <String CONTENT="Fig. 2 Fig. 3"/>
+            <String CONTENT="Chipped Points. ½ nat. size."/>
+            <String CONTENT="Fig. 2 (??/????a). Impure Chalcedony,"/>
+            <String CONTENT="with Broken Base. Found in excavating."/>
+            <String CONTENT="Fig. 3 (??/????). Argillite. Found in"/>
+            <String CONTENT="grave, 1½ feet deep."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2430" VPOS="5250" WIDTH="1545" HEIGHT="345" ID="fig_3-011_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2430 5250 3975 5250 3975 5595 2430 5595"/>
+          </Shape>
+          <TextLine ID="fig_3-011_006_l1" HPOS="2430" VPOS="5250" WIDTH="1545" HEIGHT="345">
+            <String CONTENT="Fig. 4 Fig. 5"/>
+            <String CONTENT="Fig. 4 (??/????). Chipped Argillite daubed with Red Paint."/>
+            <String CONTENT="Found in grave. ½ nat. size."/>
+            <String CONTENT="Fig. 5 (??/????). Chipped Point. Found on surface, 6th site."/>
+            <String CONTENT="½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

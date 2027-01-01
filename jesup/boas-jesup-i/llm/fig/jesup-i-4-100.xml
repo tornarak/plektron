@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-100.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 3f12f563fada94a1; in.verdict: review/4-100/leaf.json; in.verdict_sha256: 2c9125d7f13900891681132acb86e2e41a137eb583d319f0aeadd9b826c97b1b</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="936" VPOS="2128" WIDTH="602" HEIGHT="2227" ID="fig_4-100_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="936 2128 1538 2128 1538 4355 936 4355"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="935" VPOS="4352" WIDTH="613" HEIGHT="233" ID="fig_4-100_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="935 4352 1548 4352 1548 4585 935 4585"/>
+          </Shape>
+          <TextLine ID="fig_4-100_002_l1" HPOS="935" VPOS="4352" WIDTH="613" HEIGHT="233">
+            <String CONTENT="Fig. 243 (??/????)."/>
+            <String CONTENT="Temporary Snowshoe."/>
+            <String CONTENT="Length, 66 inches."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3571" VPOS="4819" WIDTH="842" HEIGHT="1142" ID="fig_4-100_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3571 4819 4413 4819 4413 5961 3571 5961"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3525" VPOS="5955" WIDTH="927" HEIGHT="165" ID="fig_4-100_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3525 5955 4452 5955 4452 6120 3525 6120"/>
+          </Shape>
+          <TextLine ID="fig_4-100_004_l1" HPOS="3525" VPOS="5955" WIDTH="927" HEIGHT="165">
+            <String CONTENT="Fig. 244 (??/????). Stirrup. Height,"/>
+            <String CONTENT="7 inches."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

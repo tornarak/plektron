@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-193.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 97b0c37a55016c88; in.verdict: review/4-193/leaf.json; in.verdict_sha256: 67e9414a6524d53877714bfbc6dacd2a402dd789c624c2fec25d517c093f2736</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="3460" VPOS="2950" WIDTH="720" HEIGHT="2805" ID="fig_4-193_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3460 2950 4180 2950 4180 5755 3460 5755"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2825" VPOS="4330" WIDTH="530" HEIGHT="1410" ID="fig_4-193_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2825 4330 3355 4330 3355 5740 2825 5740"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2835" VPOS="5752" WIDTH="1305" HEIGHT="106" ID="fig_4-193_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2835 5752 4140 5752 4140 5858 2835 5858"/>
+          </Shape>
+          <TextLine ID="fig_4-193_003_l1" HPOS="2835" VPOS="5752" WIDTH="1305" HEIGHT="106">
+            <String CONTENT="Fig. 292, a (??/????), b (??/????). Head-band and Sash."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

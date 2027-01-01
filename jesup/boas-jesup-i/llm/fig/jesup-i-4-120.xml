@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-120.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: b01cdb49f6c91a8d; in.verdict: review/4-120/leaf.json; in.verdict_sha256: d7bb226e220024783216b161b124c7e97bb98f830c7e303dfca53d8aad8083d8</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1030" VPOS="3354" WIDTH="3781" HEIGHT="1404" ID="fig_4-120_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1030 3354 4811 3354 4811 4758 1030 4758"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2208" VPOS="4783" WIDTH="1442" HEIGHT="95" ID="fig_4-120_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2208 4783 3650 4783 3650 4878 2208 4878"/>
+          </Shape>
+          <TextLine ID="fig_4-120_002_l1" HPOS="2208" VPOS="4783" WIDTH="1442" HEIGHT="95">
+            <String CONTENT="Fig. 267, a (??/????), b (??/????). Lacrosse-sticks. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1141" VPOS="5043" WIDTH="3538" HEIGHT="165" ID="fig_4-120_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1141 5043 4679 5043 4679 5208 1141 5208"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2202" VPOS="5232" WIDTH="1546" HEIGHT="98" ID="fig_4-120_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2202 5232 3748 5232 3748 5330 2202 5330"/>
+          </Shape>
+          <TextLine ID="fig_4-120_004_l1" HPOS="2202" VPOS="5232" WIDTH="1546" HEIGHT="98">
+            <String CONTENT="Fig. 268 (??/????). Guard-stick for protecting Ball. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

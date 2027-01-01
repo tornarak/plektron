@@ -252,8 +252,10 @@ def sister_of(root):
     return sister
 
 
-def test_a_mark_no_key_can_name_is_refused_before_anything_is_written(root, capsys):  # noqa: F811
+def test_a_mark_no_key_can_name_is_refused_before_anything_is_written(
+        root, capsys, monkeypatch):  # noqa: F811
     from harness import marks
+    monkeypatch.setattr(marks, "MARK_TOKENS", "'.:~)=^*+")      # each of them some mark's
     sister = sister_of(root)
     read(root, letter("å", "U+0061", "U+030A", gloss="open o"))
     rule(root, "1")

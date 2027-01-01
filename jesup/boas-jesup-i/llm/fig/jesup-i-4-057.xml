@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-057.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 80fcec3d2607c955; in.verdict: review/4-057/leaf.json; in.verdict_sha256: 4e4a2752ebb2cd6b6d98ca3e9c53ded9abf267e4623daf344c2de110be1e53c9</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="790" VPOS="2200" WIDTH="805" HEIGHT="3136" ID="fig_4-057_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="790 2200 1595 2200 1595 5336 790 5336"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1869" VPOS="2200" WIDTH="2370" HEIGHT="1021" ID="fig_4-057_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1869 2200 4239 2200 4239 3221 1869 3221"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2582" VPOS="3250" WIDTH="1004" HEIGHT="96" ID="fig_4-057_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2582 3250 3586 3250 3586 3346 2582 3346"/>
+          </Shape>
+          <TextLine ID="fig_4-057_003_l1" HPOS="2582" VPOS="3250" WIDTH="1004" HEIGHT="96">
+            <String CONTENT="Fig. 183 (??/????). Shaman’s Head-band."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1993" VPOS="3463" WIDTH="2185" HEIGHT="1921" ID="fig_4-057_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1993 3463 4178 3463 4178 5384 1993 5384"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="762" VPOS="5368" WIDTH="903" HEIGHT="142" ID="fig_4-057_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="762 5368 1665 5368 1665 5510 762 5510"/>
+          </Shape>
+          <TextLine ID="fig_4-057_005_l1" HPOS="762" VPOS="5368" WIDTH="903" HEIGHT="142">
+            <String CONTENT="Fig. 182 (??/????). Warrior’s Hair-"/>
+            <String CONTENT="ribbon."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2540" VPOS="5405" WIDTH="1092" HEIGHT="100" ID="fig_4-057_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2540 5405 3632 5405 3632 5505 2540 5505"/>
+          </Shape>
+          <TextLine ID="fig_4-057_006_l1" HPOS="2540" VPOS="5405" WIDTH="1092" HEIGHT="100">
+            <String CONTENT="Fig. 184 (??/????). Woman’s Buckskin Shirt."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

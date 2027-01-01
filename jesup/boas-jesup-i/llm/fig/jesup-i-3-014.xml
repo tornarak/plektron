@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-014.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 1e0c98403eddca11; in.verdict: review/3-014/leaf.json; in.verdict_sha256: 5f92bd4272c12fe40e3b625f9ba0dddd8ecc3335fc6aefcd1f609a2098659cef</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="3680" VPOS="2132" WIDTH="622" HEIGHT="1170" ID="fig_3-014_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3680 2132 4302 2132 4302 3302 3680 3302"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2460" VPOS="2290" WIDTH="500" HEIGHT="1012" ID="fig_3-014_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2460 2290 2960 2290 2960 3302 2460 3302"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3018" VPOS="2322" WIDTH="544" HEIGHT="926" ID="fig_3-014_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3018 2322 3562 2322 3562 3248 3018 3248"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2045" VPOS="2338" WIDTH="413" HEIGHT="957" ID="fig_3-014_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2045 2338 2458 2338 2458 3295 2045 3295"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1650" VPOS="2610" WIDTH="365" HEIGHT="690" ID="fig_3-014_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1650 2610 2015 2610 2015 3300 1650 3300"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1185" VPOS="2698" WIDTH="430" HEIGHT="614" ID="fig_3-014_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1185 2698 1615 2698 1615 3312 1185 3312"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1195" VPOS="3340" WIDTH="3165" HEIGHT="330" ID="fig_3-014_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1195 3340 4360 3340 4360 3670 1195 3670"/>
+          </Shape>
+          <TextLine ID="fig_3-014_007_l1" HPOS="1195" VPOS="3340" WIDTH="3165" HEIGHT="330">
+            <String CONTENT="Fig. 22 Fig. 23 Fig. 24 Fig. 25 Fig. 26 Fig. 27"/>
+            <String CONTENT="Stone Pestles or Hammers. ¼ nat. size."/>
+            <String CONTENT="Fig. 22 (??/????), Fig. 23 (??/????). Made of Dioritic Rock. Found on surface. Fig. 25 (??/????). Found on surface, 6th site."/>
+            <String CONTENT="Fig. 24 (??/????). Made of Serpentine. Found in grave, 1½ feet deep. Fig. 26 (??/????), Fig. 27 (??/????a). Found on surface."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1450" VPOS="4072" WIDTH="520" HEIGHT="1328" ID="fig_3-014_008" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1450 4072 1970 4072 1970 5400 1450 5400"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2690" VPOS="4255" WIDTH="425" HEIGHT="1133" ID="fig_3-014_009" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2690 4255 3115 4255 3115 5388 2690 5388"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2055" VPOS="4310" WIDTH="415" HEIGHT="1082" ID="fig_3-014_010" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2055 4310 2470 4310 2470 5392 2055 5392"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1035" VPOS="4315" WIDTH="330" HEIGHT="1080" ID="fig_3-014_011" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1035 4315 1365 4315 1365 5395 1035 5395"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1095" VPOS="5405" WIDTH="1930" HEIGHT="297" ID="fig_3-014_012" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1095 5405 3025 5405 3025 5702 1095 5702"/>
+          </Shape>
+          <TextLine ID="fig_3-014_012_l1" HPOS="1095" VPOS="5405" WIDTH="1930" HEIGHT="297">
+            <String CONTENT="Fig. 28 Fig. 29 Fig. 30 Fig. 31"/>
+            <String CONTENT="Stone Pestles or Hammers. ¼ nat. size."/>
+            <String CONTENT="Fig. 28 (??/????a), Fig. 30 (??/????b), Fig. 31 (??/????). Found on surface."/>
+            <String CONTENT="Fig. 29 (??/????). Found on surface, 6th site."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

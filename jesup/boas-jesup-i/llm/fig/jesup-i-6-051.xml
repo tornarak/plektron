@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-6-051.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: b355377d2b843e39; in.verdict: review/6-051/leaf.json; in.verdict_sha256: c537dae9104961810911925a04125ee8fb30cbba8332c14ee25f049375c5a0c3</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+        <TextBlock HPOS="474" VPOS="742" WIDTH="4104" HEIGHT="3064" ID="fig_6-051_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="474 742 4578 742 4578 3806 474 3806"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1555" VPOS="3805" WIDTH="1880" HEIGHT="115" ID="fig_6-051_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1555 3805 3435 3805 3435 3920 1555 3920"/>
+          </Shape>
+          <TextLine ID="fig_6-051_002_l1" HPOS="1555" VPOS="3805" WIDTH="1880" HEIGHT="115">
+            <String CONTENT="Fig. 1. Rock-Slide, with Graves, Nicola Valley."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="525" VPOS="4051" WIDTH="4088" HEIGHT="3037" ID="fig_6-051_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="525 4051 4613 4051 4613 7088 525 7088"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1330" VPOS="7135" WIDTH="2320" HEIGHT="110" ID="fig_6-051_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1330 7135 3650 7135 3650 7245 1330 7245"/>
+          </Shape>
+          <TextLine ID="fig_6-051_004_l1" HPOS="1330" VPOS="7135" WIDTH="2320" HEIGHT="110">
+            <String CONTENT="Fig. 2. Rock-Slide, with Graves, East End of Nicola Lake."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

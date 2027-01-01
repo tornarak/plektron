@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-246.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: fde0d9b4f7a0355d; in.verdict: review/4-246/leaf.json; in.verdict_sha256: 0027780d6283fdcfec4ffa3b00dd499f801658da45b84567b8cff9c33194ab70</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1276" VPOS="2289" WIDTH="3428" HEIGHT="1929" ID="fig_4-246_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1276 2289 4704 2289 4704 4218 1276 4218"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1195" VPOS="4505" WIDTH="3560" HEIGHT="815" ID="fig_4-246_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1195 4505 4755 4505 4755 5320 1195 5320"/>
+          </Shape>
+          <TextLine ID="fig_4-246_002_l1" HPOS="1195" VPOS="4505" WIDTH="3560" HEIGHT="815">
+            <String CONTENT="Fig. 1. — Painting on a Bowlder near Spences Bridge. 1, 2, Crossings of trails ; 3, 4, Fir-"/>
+            <String CONTENT="branches ; 5, Girl’s lodge, and fir-branches hanging down from roof ; 6, 7, 8, Crossings"/>
+            <String CONTENT="of trails ; 9, 10, Fir-branches ; 11, Roof of girl’s lodge with fir-branches hanging down ;"/>
+            <String CONTENT="12, Snake ; 13, Sacrifices put up at crossing of trails ; 14, Unfinished basketry ; 15,"/>
+            <String CONTENT="Crossing of trails ; 16, Two trenches ; 17, Fir-branch ; 18, Unfinished basketry ; 19,"/>
+            <String CONTENT="Dog ; 20, 21, Fir-branches ; 22, Dog ; 23, Unfinished basketry ; 24, Fir-branch ; 25,"/>
+            <String CONTENT="Crossing of trails and fir-branch put up as a sacrifice ; 26, Unfinished basketry ; 27, 28,"/>
+            <String CONTENT="Fir-branches. (See Bull. Am. Mus. Nat. Hist., VIII, pp. 227–230.)"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

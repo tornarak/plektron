@@ -813,7 +813,9 @@ would show it.
 **Prev and next go from run to run**, by the run's own address and its title
 (`edition._neighbours`), so each step leaves the run it was in. A leaf of text in no run is a
 step of its own, and so is a plate or a map. A blank is never one, and a cover, a section's
-title page among them, only from another cover.
+title page among them, only from another cover. **A leaf of apparatus in no run is passed over
+as a blank is**, in the walk, the listing and a chapter's body (the editor, 2027-01-01): a bare
+`PLATE I.` before its plate. It keeps its address, and `apparatus runs` still names it.
 
 **A paragraph the leaf break cut is one paragraph again.** Whether a leaf continues
 the paragraph before it is what that leaf already says — `tei_html.page_opens`, off

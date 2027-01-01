@@ -137,6 +137,9 @@ A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.
 | `yux` | Southern Yukaghir | | `und` | undetermined |
 | `krk` | Kerek | | `none` | not a foreign form |
 | `ypk-x-spirit` | Yupik, the spirits' words | | `ike` | Eastern Canadian Inuktitut ("Labrador") |
+| `blc` | Nuxalk ("Bella Coola") | | `hai` | Haida |
+| `thp` | Nlaka’pamux ("Thompson") | | `tsi` | Tsimshian |
+| `lil` | St’át’imcets ("Lillooet") | | | |
 
 **A star, a month, a kin term in a paragraph on another people's names is that
 people's**, though its own sentence says "in most localities": find where the paragraph

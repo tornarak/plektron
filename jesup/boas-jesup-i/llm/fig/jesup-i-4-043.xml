@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-043.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 27eeaa444db670ad; in.verdict: review/4-043/leaf.json; in.verdict_sha256: aa21c57a9728ae389a9f8b703258c54bacd3edb0682434669b1ee47c7e3c0d34</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="3050" VPOS="1635" WIDTH="1170" HEIGHT="1655" ID="fig_4-043_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3050 1635 4220 1635 4220 3290 3050 3290"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1855" VPOS="2225" WIDTH="1080" HEIGHT="1035" ID="fig_4-043_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1855 2225 2935 2225 2935 3260 1855 3260"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2290" VPOS="3342" WIDTH="1515" HEIGHT="280" ID="fig_4-043_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2290 3342 3805 3342 3805 3622 2290 3622"/>
+          </Shape>
+          <TextLine ID="fig_4-043_003_l1" HPOS="2290" VPOS="3342" WIDTH="1515" HEIGHT="280">
+            <String CONTENT="Fig. 145. Fig. 146"/>
+            <String CONTENT="Fig. 145 (??/????). Round Basket. Height, 7 inches."/>
+            <String CONTENT="Fig. 146 (??/????). Flat-backed Basket. Height, 9 inches."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="730" VPOS="3965" WIDTH="1490" HEIGHT="2430" ID="fig_4-043_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="730 3965 2220 3965 2220 6395 730 6395"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2265" VPOS="5240" WIDTH="980" HEIGHT="1150" ID="fig_4-043_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2265 5240 3245 5240 3245 6390 2265 6390"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1080" VPOS="6412" WIDTH="1985" HEIGHT="110" ID="fig_4-043_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1080 6412 3065 6412 3065 6522 1080 6522"/>
+          </Shape>
+          <TextLine ID="fig_4-043_006_l1" HPOS="1080" VPOS="6412" WIDTH="1985" HEIGHT="110">
+            <String CONTENT="Fig. 147 (??/????). Birch-bark Basket, Front and Side Views. Height, 8½ inches."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

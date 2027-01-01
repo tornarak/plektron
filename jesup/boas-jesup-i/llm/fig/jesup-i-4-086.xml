@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-086.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 452da7868740a1f0; in.verdict: review/4-086/leaf.json; in.verdict_sha256: 67e6431960176ea3ccd84e7b2895e1f576822e7e01f89afc7fb51dde93cc2088</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="2451" VPOS="1996" WIDTH="2339" HEIGHT="1523" ID="fig_4-086_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2451 1996 4790 1996 4790 3519 2451 3519"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3140" VPOS="3515" WIDTH="960" HEIGHT="110" ID="fig_4-086_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3140 3515 4100 3515 4100 3625 3140 3625"/>
+          </Shape>
+          <TextLine ID="fig_4-086_002_l1" HPOS="3140" VPOS="3515" WIDTH="960" HEIGHT="110">
+            <String CONTENT="Fig. 225 (??/????). Quiver with Cover."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1302" VPOS="4111" WIDTH="1758" HEIGHT="2533" ID="fig_4-086_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1302 4111 3060 4111 3060 6644 1302 6644"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1820" VPOS="6650" WIDTH="795" HEIGHT="120" ID="fig_4-086_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1820 6650 2615 6650 2615 6770 1820 6770"/>
+          </Shape>
+          <TextLine ID="fig_4-086_004_l1" HPOS="1820" VPOS="6650" WIDTH="795" HEIGHT="120">
+            <String CONTENT="Fig. 226 (??/????). Powder-horn."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-047.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 3d3f4b186828fdfe; in.verdict: review/4-047/leaf.json; in.verdict_sha256: c97456101314ee58e95fe6782c60d2a340d97562ab3025aee59a901084d837b9</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1895" VPOS="1850" WIDTH="1175" HEIGHT="3655" ID="fig_4-047_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1895 1850 3070 1850 3070 5505 1895 5505"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1065" VPOS="1855" WIDTH="335" HEIGHT="3650" ID="fig_4-047_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1065 1855 1400 1855 1400 5505 1065 5505"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3555" VPOS="1890" WIDTH="385" HEIGHT="3630" ID="fig_4-047_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3555 1890 3940 1890 3940 5520 3555 5520"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2345" VPOS="5512" WIDTH="255" HEIGHT="98" ID="fig_4-047_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2345 5512 2600 5512 2600 5610 2345 5610"/>
+          </Shape>
+          <TextLine ID="fig_4-047_004_l1" HPOS="2345" VPOS="5512" WIDTH="255" HEIGHT="98">
+            <String CONTENT="Fig. 160."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1130" VPOS="5515" WIDTH="260" HEIGHT="97" ID="fig_4-047_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1130 5515 1390 5515 1390 5612 1130 5612"/>
+          </Shape>
+          <TextLine ID="fig_4-047_005_l1" HPOS="1130" VPOS="5515" WIDTH="260" HEIGHT="97">
+            <String CONTENT="Fig. 159."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3628" VPOS="5522" WIDTH="260" HEIGHT="100" ID="fig_4-047_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3628 5522 3888 5522 3888 5622 3628 5622"/>
+          </Shape>
+          <TextLine ID="fig_4-047_006_l1" HPOS="3628" VPOS="5522" WIDTH="260" HEIGHT="100">
+            <String CONTENT="Fig. 161."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="955" VPOS="5615" WIDTH="1130" HEIGHT="100" ID="fig_4-047_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="955 5615 2085 5615 2085 5715 955 5715"/>
+          </Shape>
+          <TextLine ID="fig_4-047_007_l1" HPOS="955" VPOS="5615" WIDTH="1130" HEIGHT="100">
+            <String CONTENT="Fig. 159 (??/????). Stirrer. Length, 38 inches."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="955" VPOS="5680" WIDTH="3105" HEIGHT="106" ID="fig_4-047_008" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="955 5680 4060 5680 4060 5786 955 5786"/>
+          </Shape>
+          <TextLine ID="fig_4-047_008_l1" HPOS="955" VPOS="5680" WIDTH="3105" HEIGHT="106">
+            <String CONTENT="Fig. 160 (??/????a, b). Pair of Tongs. Length, 37 inches. a, Inner View of One Leg; b, Inner and Outer Views of Other Leg."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="952" VPOS="5750" WIDTH="1083" HEIGHT="98" ID="fig_4-047_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="952 5750 2035 5750 2035 5848 952 5848"/>
+          </Shape>
+          <TextLine ID="fig_4-047_009_l1" HPOS="952" VPOS="5750" WIDTH="1083" HEIGHT="98">
+            <String CONTENT="Fig. 161 (??/????). Slow-match. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
