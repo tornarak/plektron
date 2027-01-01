@@ -29,8 +29,14 @@ def printed(el) -> str:
     """An element's text as the page prints it: an erratum's `<corr>` left out,
     its `<sic>` kept. The generator matched the print, so a link over a corrected
     misprint is checked against the print («мысу Вежнева»), and never against
-    print and correction run together («мысу ВежневаДежнева»)."""
+    print and correction run together («мысу ВежневаДежнева»). One the correction made
+    (`generate._names_across`) is checked against that (`corrected`)."""
     return _without(el, "corr")
+
+
+def corrected(el) -> str:
+    """An element's text as the reader is shown it: an erratum's `<sic>` left out."""
+    return _without(el, "sic")
 
 
 def _without(el, name: str) -> str:

@@ -426,14 +426,14 @@ def _span(cls: str) -> Callable:
 
 
 def _holds_a_link(el) -> bool:
-    """Is there a mark or a reference in `el`, which a link round it would cost?"""
-    return any(k is not el and (name_of(k) == "choice" or k.get("target"))
-               for k in el.iter(_T + "ref", _T + "choice"))
+    """Is there a footnote's mark or a reference in `el`, which a link round it would cost? A
+    misprint's mark is none: it stands after the link (`Page.letter`)."""
+    return any(k is not el and k.get("target") for k in el.iter(_T + "ref"))
 
 
 def _named(page: Page, el) -> str:
     """A name. **The entity wins over the word inside it, and gives way to a footnote's
-    mark**: no link stands inside a link."""
+    mark**: no link stands inside a link. A misprint's mark stands after it."""
     ref = el.get("ref")
     if not ref or page.flat or page.in_head or _holds_a_link(el):
         return page.inline(el)
@@ -451,7 +451,7 @@ def _phrase(page: Page, el) -> str:
     """A phrase with an entry is one link, to that; its entry links its words. It gives way
     to a footnote's mark, and a misprint's stands after it."""
     to = el.get("corresp")
-    if not to or page.flat or page.in_head or any(r.get("target") for r in el.iter(_T + "ref")):
+    if not to or page.flat or page.in_head or _holds_a_link(el):
         return page.inline(el)
     return page.link(el, to, "word")
 

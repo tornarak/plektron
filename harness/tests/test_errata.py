@@ -572,3 +572,54 @@ def test_the_pages_one_link_is_the_corrections(tmp_path):
     doc = _linked(tmp_path, ["and N. Kolyma"], "N. Kolyma", "G. Kolyma",
                   ("river:kolyma", "Kolyma", "once"), lang="en")
     assert "<sic>N. Kolyma</sic>" in doc and doc.count("river:kolyma") == 1
+
+
+WAY = ("sky:milky-way", "Milky Way", "yes")
+
+
+def test_a_name_partly_put_right_is_linked_whole(tmp_path):
+    """*Milky may* for *Milky Way* (2-196): the correction is one word of the name."""
+    doc = _linked(tmp_path, ["from the Milky may they came"], "may", "Way", WAY, lang="en")
+    assert ('<rs ref="sky:milky-way" resp="#mz">Milky <choice><sic>may</sic>'
+            '<corr resp="#gt">Way</corr></choice></rs> they') in doc
+
+
+def test_what_the_correction_has_beside_the_name_stays_out_of_the_link(tmp_path):
+    """The row has the sentence's stop and the note's mark, the same on both sides."""
+    doc = _linked(tmp_path, ["from the Milky may.¹ Three came"], "may.¹", "Way.¹", WAY, lang="en")
+    assert ('Milky <choice><sic>may</sic><corr resp="#gt">Way</corr></choice></rs>.') in doc
+    assert not rulings.dead(tmp_path, ["1-021"])["dead"]
+
+
+def test_a_longer_name_put_right_takes_the_link_from_the_shorter(tmp_path):
+    """*Vega Expeditionens Vetenskapliga jakttagelser* (2-035), of whose first words an entry
+    has a spelling too."""
+    doc = _linked(tmp_path, ["in Vega Exp jakt, I, p. 3"], "jakt", "iakt",
+                  ("source:vega", "Vega Exp iakt", "yes"), ("event:vega", "Vega Exp", "yes"),
+                  lang="en")
+    assert ('<rs ref="source:vega" resp="#mz">Vega Exp <choice><sic>jakt</sic>'
+            '<corr resp="#gt">iakt</corr></choice></rs>, I') in doc
+    assert "event:vega" not in doc
+
+
+def test_a_name_ending_in_what_the_correction_changes_is_not_cut(tmp_path):
+    """A correction past the name is no part of it: nothing is linked round half of one."""
+    doc = _linked(tmp_path, ["from the Milky may hey came"], "may hey", "Way they", WAY, lang="en")
+    assert "<choice><sic>may hey</sic>" in doc and "sky:milky-way" not in doc
+
+
+def test_a_name_partly_put_right_spends_its_one_link(tmp_path):
+    doc = _linked(tmp_path, ["the Milky may and the Milky Way"], "may", "Way",
+                  ("sky:milky-way", "Milky Way", "once"), lang="en")
+    assert doc.count("sky:milky-way") == 1 and 'resp="#mz">Milky <choice>' in doc
+
+
+def test_a_ruling_on_a_name_partly_put_right_is_by_the_name_as_corrected(tmp_path):
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["from the Milky may they came"]))])
+    from harness.tests.test_entities import entry
+    entry(tmp_path, "sky:milky-way", aliases=[("Milky Way", "yes", "en")])
+    _rule(tmp_path, ids[0], printed="may", corrected="Way", by="ed")
+    ruled(tmp_path, "entity_link", f"{ids[0]} | Milky Way | none", by="ed")
+    doc, _ = gen.build("1-021", tmp_path)
+    assert "sky:milky-way" not in doc
+    assert not rulings.dead(tmp_path, ["1-021"])["dead"]

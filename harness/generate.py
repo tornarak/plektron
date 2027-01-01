@@ -947,9 +947,66 @@ def _phrase_spans(full: str, matcher: re.Pattern | None,
     return spans
 
 
-def _corrected(fixes: list, done: list, errata: dict) -> list[tuple[int, int, str]]:
+def _corrected(fixes: list, done: list, errata: dict, cuts: dict | None = None
+               ) -> list[tuple[int, int, str]]:
     """`_errata_spans`' answer as `_phrase_spans` takes it."""
-    return [(s, e, errata[k].corrected) for (s, e, *_), k in zip(fixes, done, strict=True)]
+    return [(s, e, _cut(errata[k].corrected, (cuts or {}).get(k)))
+            for (s, e, *_), k in zip(fixes, done, strict=True)]
+
+
+def _cut(said: str, cut: tuple[int, int] | None) -> str:
+    """`said` without so many letters at its head and its foot."""
+    head, foot = cut or (0, 0)
+    return said[head:len(said) - foot]
+
+
+def _names_across(full: str, ents: dict, taken: list[tuple],
+                  misprints: list[tuple[int, int, rulings.Erratum, tuple]]
+                  ) -> tuple[list[dict], dict[tuple, tuple[int, int]]]:
+    """The names a correction is a part of, `Milky [may > Way]`: `(the hits, {the erratum's
+    key: what its `<choice>` leaves out at either end})`. They are matched in the text as
+    corrected, and stand where the print does.
+
+    One wholly inside a correction is `_errata_spans`' to link. **A link goes round a whole
+    correction or not at all**: what a row has beside the name, `may.¹` for `Way.¹`, is left
+    out of both where the two sides have it alike, and where they differ there is no link.
+    A model's correction that touches a native form (`taken`) is refused, and corrects no name."""
+    made = sorted((a, b, e.corrected, key) for a, b, e, key in misprints
+                  if e.status == "ratified" or not any(s[0] < b and a < s[1] for s in taken))
+    if not made:
+        return [], {}
+    fixed, back = _with_fixes(full, ((a, b, said) for a, b, said, _ in made))
+    runs, moved = [], 0
+    for a, b, said, key in made:
+        runs.append((a + moved, a + moved + len(said), full[a:b], said, key))
+        moved += len(said) - (b - a)
+    hits, cuts = [], {}
+    for h in match(fixed, ents):
+        core = h.get("core", (h["start"], h["end"]))
+        over = [r for r in runs if r[0] < h["end"] and h["start"] < r[1]]
+        if not over or any(start <= h["start"] and h["end"] <= stop
+                           for start, stop, *_ in over):
+            continue
+        mine = {}
+        for start, stop, was, said, key in over:
+            head, foot = max(0, h["start"] - start), max(0, stop - h["end"])
+            # What is cut off is on both sides, and leaves something of each.
+            if was[:head] != said[:head] or was[len(was) - foot:] != said[len(said) - foot:] \
+                    or head + foot >= min(len(was), len(said)):
+                break
+            mine[key] = (head, foot)
+        else:
+            def at(i: int, end: bool = False, over=over, mine=mine) -> int:
+                for start, stop, _was, _said, key in over:
+                    if start < i < stop:
+                        head, foot = mine[key]
+                        return back(i, end=True) - foot if end else back(i) + head
+                return back(i, end=end)
+            cuts |= {k: c for k, c in mine.items() if c != (0, 0)}
+            hits.append({**h, "start": at(h["start"]), "end": at(h["end"], end=True),
+                         "core": (at(core[0]), at(core[1], end=True)),
+                         "said": fixed[core[0]:h["end"]]})
+    return hits, cuts
 
 
 def _with_fixes(full: str, fixed: Iterable[tuple[int, int, str]]
@@ -1154,9 +1211,10 @@ def _half_spans(full: str, foot: TurnedName | None, head: TurnedName | None
 def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
                   sigla: list[dict], store: dict, pats: Patterns, once: set[str],
                   ruled=None, verdicts: dict | None = None,
-                  misprints: list[tuple[int, int]] | None = None,
+                  misprints: list[tuple[int, int, rulings.Erratum, tuple]] | None = None,
                   headings: list[tuple[int, int]] | None = None,
-                  halves: list[tuple[int, int, TurnedName, bool]] | None = None
+                  halves: list[tuple[int, int, TurnedName, bool]] | None = None,
+                  cuts: dict[tuple, tuple[int, int]] | None = None
                   ) -> tuple[list[tuple], list[tuple], list[dict]]:
     """Trigger hits over the block: the ones a rule may link, and the ones it may not.
 
@@ -1192,8 +1250,11 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     naming an entry there is refused, the hit left asking. `verdicts` collects
     each ruling's key: `None` applied, else why not.
 
-    **A name wholly inside a misprint's print is no link** (`misprints`, their extents): the
-    reader is shown the correction, and that is what links (`_errata_spans`).
+    **A name wholly inside a misprint's print is no link** (`misprints`, each with its
+    correction and its key): the reader is shown the correction, and that is what links
+    (`_errata_spans`). One that a correction is part of is matched as corrected
+    (`_names_across`), and outranks what the print alone would match there; `cuts` is told
+    which corrections must be set narrower for it.
 
     **No rule links a name in a heading** (`headings`, their extents), and it does not spend
     a `once` name's link, which is the first mention's in the text. A ruling still does.
@@ -1213,7 +1274,14 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
             or not any(s[0] < h["core"][0] and h["start"] < s[1] for s in taken)
             else dict(h, start=h["core"][0], text=full[h["core"][0]:h["end"]])
             for h in match(full, ents)
-            if not any(a <= h["start"] and h["end"] <= b for a, b in misprints or ())]
+            if not any(a <= h["start"] and h["end"] <= b for a, b, *_ in misprints or ())]
+    across, narrower = _names_across(full, ents, taken, misprints or [])
+    if across:
+        hits = sorted([*across, *(h for h in hits if not any(
+            h["start"] < x["end"] and x["start"] < h["end"] for x in across))],
+            key=lambda h: h["start"])
+        if cuts is not None:
+            cuts.update(narrower)
     for a, b, name, second in halves or ():
         under = [h for h in hits if h["start"] < b and a < h["end"]]
         if any(s[0] < b and a < s[1] for s in taken) or any(
@@ -1410,7 +1478,8 @@ def _line_marks(lines: list[int], offsets: list[int], margins: dict, checked: fr
 
 def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                   by_index: dict[int, dict], page_errata: dict, others: list,
-                  lang_of, references=lambda _: [], names=lambda *_: []
+                  lang_of, references=lambda _: [], names=lambda *_: [],
+                  cuts: dict | None = None
                   ) -> tuple[list, list, dict]:
     """The `<choice>` each `rulings/misprint` row sets over its printed string:
     `(spans, the key each applies, {key: why refused})`.
@@ -1443,6 +1512,9 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                 continue
             s = at + text.index(printed)
             end = s + len(printed)
+            said = e.corrected
+            if cut := (cuts or {}).get(key):        # a name's link stops inside it
+                s, end, said = s + cut[0], end - cut[1], _cut(said, cut)
             tier1 = [o for o in others if o[0] < end and o[1] > s
                      and o[2].startswith("<foreign")]
             inside = [full[o[0]:o[1]] for o in tier1 if s <= o[0] and o[1] <= end]
@@ -1465,8 +1537,8 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                                 "the rule set")
                 continue
             applied.append(key)
-            to = s + len(e.corrected)
-            whole = full[:s] + e.corrected + full[end:]
+            to = s + len(said)
+            whole = full[:s] + said + full[end:]
             # A name's link goes round the word it is, and the correction may stand in one.
             marks = [] if any(o[0] <= s and end <= o[1] and o[:2] != (s, end)
                               and "ref=" in o[2] for o in others) else names(whole, s, to)
@@ -1482,7 +1554,7 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
             elif tier1 and lang[0] != rulings.NOT_FOREIGN:
                 marks.append((s, s + len(e.word), f'<foreign xml:lang="{lang[0]}" '
                               f'resp="{lang[1]}">', "</foreign>"))
-            corr = _emit(e.corrected, [(a - s, b - s, *tags)
+            corr = _emit(said, [(a - s, b - s, *tags)
                                        for a, b, *tags in [*marks, *references(whole)]
                                        if s <= a and b <= to], "")
             spans.append((s, end, "<choice><sic>",
@@ -1751,17 +1823,18 @@ def build(ref: str, root: Path = Path("."),
             start = h.get("core", (h["start"],))[0]
             i = bisect.bisect_right(offsets, start) - 1
             line = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"
-            form = full[start:h["end"]]
+            form = h.get("said") or full[start:h["end"]]     # a name put right, by that
             for key in ((ref, line, rulings.nth_form(form, full[offsets[i]:start])),
                         (ref, line, rulings.occurrence_form(form))):
                 if (o := page_occurrences.get(key)) is not None:
                     return key, o
             return None
 
-        misprints = [(at + text.index(p), at + text.index(p) + len(p))
+        misprints = [(at + text.index(k[2]), at + text.index(k[2]) + len(k[2]), e, k)
                      for (ln, text), at in zip(rows, offsets, strict=True)
-                     for _, line, p in page_errata
-                     if by_index[ln].get("line_id") == line and text.count(p) == 1]
+                     for k, e in page_errata.items()
+                     if by_index[ln].get("line_id") == k[1] and text.count(k[2]) == 1]
+        cuts: dict[tuple, tuple[int, int]] = {}
         def at_line(n: int) -> str:
             return by_index[rows[n][0]].get("line_id") or ""
 
@@ -1772,7 +1845,8 @@ def build(ref: str, root: Path = Path("."),
                                             misprints, headings, _half_spans(
                                                 full,
                                                 onto if at_line(-1) == foot_line else None,
-                                                from_ if at_line(0) == head_line else None))
+                                                from_ if at_line(0) == head_line else None),
+                                            cuts)
         for c in cands:
             i = bisect.bisect_right(offsets, c["start"]) - 1
             c["line"] = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"
@@ -1805,7 +1879,7 @@ def build(ref: str, root: Path = Path("."),
         fixes, done, refused = _errata_spans(
             rows, offsets, by_index, page_errata, rest, lang_of, references,
             lambda text, s, to: [] if any(a <= s < b for a, b in headings)
-            else _names_in(text, s, to, ents, autos, once))
+            else _names_in(text, s, to, ents, autos, once), cuts)
         rep["errata"] += len(done)
         if consulted is not None:
             consulted.errata.update(done)
@@ -1814,7 +1888,7 @@ def build(ref: str, root: Path = Path("."),
         # a link, a word or a correction holds it inside (`_emit`).
         rest += _phrase_spans(full, phrases_at, phrase_rows,
                               consulted.forms if consulted is not None else None,
-                              _corrected(fixes, done, page_errata))
+                              _corrected(fixes, done, page_errata, cuts))
         segs, meta, set_, unset = _transpose_spans(ref, rows, offsets, by_index,
                                                    page_transpositions,
                                                    lbs + fixes + rest)

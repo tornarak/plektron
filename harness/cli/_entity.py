@@ -396,8 +396,13 @@ def run_check(a) -> int:
     except (Malformed, ValueError) as e:
         out(a, [{"error": str(e)}], "errors", heading=True)
         return verdict(a, 1, "the store does not parse")
-    with progress("looking for what no book prints") as tick:
-        r["errors"] += misnamed_unprinted(a.root, tick)
+    try:
+        with progress("looking for what no book prints") as tick:
+            r["errors"] += misnamed_unprinted(a.root, tick)
+    except (Malformed, ValueError) as e:
+        # It needs the whole store, which one bad word keeps from loading. `check` reads a file
+        # at a time and has said which word, and on what line.
+        r["errors"] = r["errors"] or [str(e)]
     r["ok"] = not r["errors"]
     out(a, {k: v for k, v in r.items()
             if k not in ("collisions", "picture_rows", "doubtful", "errors", "ok")})

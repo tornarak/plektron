@@ -285,6 +285,8 @@ and takes a printed line break for a space.
   One that covers part of a form is a question.
 - **A misprinted name links in its correction**, which is what a reader is shown, and nothing
   inside the print does: «чуванцами» for «чукчами» says nothing of the Chuvantzy.
+  One a correction is only part of, *Milky [may > Way]* (2-196), is matched as corrected and linked
+  whole, and what the row has beside it (`may.¹`) is left out of the link and the `<choice>`.
 
 ```xml
 <name type="toponym" ref="place:anadyr" resp="#mz"><foreign xml:lang="ckt" resp="#mz"><seg resp="#gt">Veᵋñ</seg></foreign></name>

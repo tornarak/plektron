@@ -245,6 +245,14 @@ def test_a_misprint_inside_a_reference_has_its_mark_after_the_link():
     assert "Printed: 61" in _said(_all(page, "//h:aside[@id='misprint-a']")[0])
 
 
+def test_a_name_with_a_misprint_in_it_is_one_link_and_the_mark_stands_after():
+    page = _page('<p>the <rs ref="person:pavlutsky">Mayor <choice><sic>Pavlutzky</sic>'
+                 "<corr>Pavlutsky</corr></choice></rs> came</p>")
+    p, = _all(page, "//h:p[contains(., 'came')]")
+    a, mark = _all(p, ".//h:a")
+    assert _said(a) == "Mayor Pavlutsky" and mark.get("href") == "#misprint-a"
+
+
 def test_a_choice_of_more_than_a_misprint_and_its_correction_is_refused():
     with pytest.raises(xhtml.Unknown, match="choice"):
         _page("<p><choice><sic>a</sic><corr>b</corr><corr>c</corr></choice></p>")

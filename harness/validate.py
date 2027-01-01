@@ -47,6 +47,7 @@ from .readings import GT_RANK, checked, text_source, zone_source
 from .reference_patterns import Patterns
 from .rulings import reference_patterns, references_here
 from .state import load_toc, note_mark, toc_starts
+from .tei_text import corrected as _as_corrected
 from .tei_text import printed as _printed
 from .tei_text import reads
 
@@ -928,6 +929,11 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
                         f"not — @ref is the one spelling, and it holds a "
                         f"`class:slug` pointing into edition/entities/")
         span = " ".join(_printed(el).split())
+        if next(el.iter(q("corr")), None) is not None:
+            # A name the correction made is no name as printed: `Milky [may > Way]`.
+            said = " ".join(_as_corrected(el).split())
+            if any(h["start"] == 0 and h["end"] == len(said) for h in match(said, idx)):
+                span = said
         ref = el.get("ref")
         if local == "rs" and not ref:
             r.errors.append(
@@ -1681,13 +1687,15 @@ def _rule_errata(root, q, ctx, r: Report) -> None:
     if not corrs:
         return
     rows: dict[tuple[str, str], int] = {}
+    whole: list[tuple[str, str, str]] = []          # (rank, as printed, as corrected)
     known = ctx is not None and ctx.get("root") and ctx.get("page_ref")
     if known:
         from .refs import norm_ref
         from .rulings import errata
         page = norm_ref(ctx["page_ref"])
-        for (ref, _line, _printed), e in errata(Path(ctx["root"])).items():
+        for (ref, _line, was), e in errata(Path(ctx["root"])).items():
             if ref == page:
+                whole.append((e.rank, was, e.corrected))
                 k = (e.rank, e.corrected)
                 rows[k] = rows.get(k, 0) + 1
     seen: dict[tuple[str, str], int] = {}
@@ -1711,6 +1719,13 @@ def _rule_errata(root, q, ctx, r: Report) -> None:
                                 "no root to read it from")
             continue
         k = (resp, text)
+        if k not in rows and (sic := parent.find(q("sic"))) is not None:
+            # A name's link may stop inside what a row corrects (`generate._names_across`),
+            # and the `<choice>` then leaves out what both sides have beside it.
+            was = "".join(sic.itertext())
+            k = next(((rank, said) for rank, printed, said in whole if rank == resp
+                      for head, found, foot in [printed.partition(was)]
+                      if found and said == head + text + foot), k)
         seen[k] = seen.get(k, 0) + 1
     for (resp, text), n in sorted(seen.items()):
         if n > rows.get((resp, text), 0):
