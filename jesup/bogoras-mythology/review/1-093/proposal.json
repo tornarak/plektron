@@ -1,0 +1,380 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "91"
+  },
+  "2": {
+   "text": "did not hear. Then she went out."
+  },
+  "3": {
+   "text": "Just then she saw the thread of a"
+  },
+  "4": {
+   "text": "spider-web hanging down."
+  },
+  "5": {
+   "text": "Eˊnmen ñitoˊê. Luˊur kuˊrg̣u-ñiˊlhɪn",
+   "native": "Eˊnmen ñitoˊê Luˊur kuˊrg̣u-ñiˊlhɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "ñitoˊê": "dotted i and small ñ, as scanned"
+   },
+   "second": {
+    "29": {
+     "read": "ñitoˊê.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "ᴇn˙qaˊm ilhɪqäˊtɪlɪn luᵋˊnin.",
+   "native": "ᴇn˙qaˊm ilhɪqäˊtɪlɪn luᵋˊnin",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "7": {
+   "text": "Then she was hauled up. Her hus-"
+  },
+  "8": {
+   "text": "band gave pursuit. She was taken to"
+  },
+  "9": {
+   "text": "the (house of) Small-Spider (-Woman)."
+  },
+  "10": {
+   "text": "And just then he also came. “Oh,"
+  },
+  "11": {
+   "text": "where is my wife?” — “Which wife?” —"
+  },
+  "12": {
+   "text": "“Again you have made me an object"
+  },
+  "13": {
+   "text": "of ridicule.” — “Oh, but she has"
+  },
+  "14": {
+   "text": "passed by to the Upper People.”"
+  },
+  "15": {
+   "text": "Eˊnmen g̣etiˊñulin. G̣eelerkɪleˊlin",
+   "native": "Eˊnmen g̣etiˊñulin G̣eelerkɪleˊlin",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303 | G̣ = G+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "G̣eelerkɪleˊlin": "stress after the second le; barred ɪ after k, as scanned"
+   },
+   "second": {
+    "78": {
+     "read": "G̣eelerkɪleˊlin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "uwäᵋˊquč. Kurg̣äqäiˊɪk g̣enipkireˊʟin.",
+   "native": "uwäᵋˊquč Kurg̣äqäiˊɪk g̣enipkireˊʟin",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | č = c+U+030C | g̣ = g+U+0323 | ɪ = U+026A | ʟ = U+029F"
+  },
+  "17": {
+   "text": "Luˊur vai pŭkiˊrg̣iᵋ. “G̣uq, neˊwän eˊmi?”",
+   "native": "Luˊur vai pŭkiˊrg̣iᵋ G̣uq neˊwän eˊmi",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | g̣ = g+U+0323 | ᵋ = U+1D4B | G̣ = G+U+0323 | ä = a+U+0308",
+   "misprint": {
+    "neˊwän": "ñeˊwän"
+   }
+  },
+  "18": {
+   "text": "5"
+  },
+  "19": {
+   "text": "— “Räᵋˊ-ñeˊwän?” — “G̣ɪnaˊn ŭm",
+   "native": "Räᵋˊ-ñeˊwän G̣ɪnaˊn ŭm",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ñ = n+U+0303 | G̣ = G+U+0323 | ɪ = U+026A | ŭ = u+U+0306"
+  },
+  "20": {
+   "text": "neˊme leuleˊwu ineˊlhɪiᵋ.” — “E, g̣āˊn-",
+   "native": "neˊme leuleˊwu ineˊlhɪiᵋ E g̣āˊn-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | g̣ = g+U+0323 | ā = a+U+0304"
+  },
+  "21": {
+   "text": "qan ñan G̣ɪrg̣oˊr-Ramkêˊtɪ g̣aalaˊlên.”",
+   "native": "qan ñan G̣ɪrg̣oˊr-Ramkêˊtɪ g̣aalaˊlên",
+   "resolved": "ñ = n+U+0303 | G̣ = G+U+0323 | ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ê = e+U+0302"
+  },
+  "22": {
+   "text": "He ascended upward, and came to"
+  },
+  "23": {
+   "text": "the Upper People. That woman came"
+  },
+  "24": {
+   "text": "to the Polar Star (literally, “motion-"
+  },
+  "25": {
+   "text": "less star”¹). “Oh, a pursuer is over-"
+  },
+  "26": {
+   "text": "taking me!” — “Oh, then, what is the"
+  },
+  "27": {
+   "text": "matter with you?” — “My father gave"
+  },
+  "28": {
+   "text": "me to a keˊlᴇ.” — “Oh, well! stay",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "29": {
+   "text": "here, I will conceal you.” There was"
+  },
+  "30": {
+   "text": "a ray of light of elongated shape, like"
+  },
+  "31": {
+   "text": "a funnel.² He put her there. Just"
+  },
+  "32": {
+   "text": "then her husband came, quite tired."
+  },
+  "33": {
+   "text": "Eˊnmen aˊnɪ g̣etteˊʟin. G̣ɪrg̣oˊr-Ram-",
+   "native": "Eˊnmen aˊnɪ g̣etteˊʟin G̣ɪrg̣oˊr-Ram-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ʟ = U+029F | G̣ = G+U+0323"
+  },
+  "34": {
+   "text": "kêˊtɪ pŭkiˊrg̣iᵋ. ᴇnqaˊn ñeˊus˙qät Iluˊkäl- 10",
+   "native": "kêˊtɪ pŭkiˊrg̣iᵋ ᴇnqaˊn ñeˊus˙qät Iluˊkäl-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | g̣ = g+U+0323 | ᵋ = U+1D4B | ᴇ = U+1D07 | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308",
+   "as_printed": {
+    "Iluˊkäl-": "capital I, l printed; broken over the line with a hyphen; the tiny dot between l and u is a speck"
+   },
+   "second": {
+    "84": {
+     "read": "Iluˊkäl-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Eñeˊrɪk g̣eˊpkiʟ̣in. “G̣uq, velerkɪleˊlä",
+   "native": "Eñeˊrɪk g̣eˊpkiʟ̣in G̣uq velerkɪleˊlä",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ʟ̣ = U+029F+U+0323 | G̣ = G+U+0323 | ä = a+U+0308"
+  },
+  "36": {
+   "text": "ênaioᵋˊêᵋ.” — “G̣o, lŭˊmña reˊqäl-i-g̣ɪt?”",
+   "native": "ênaioᵋˊêᵋ G̣o lŭˊmña reˊqäl-i-g̣ɪt",
+   "resolved": "ê = e+U+0302 | ᵋ = U+1D4B | ˊ = U+02CA | G̣ = G+U+0323 | ŭ = u+U+0306 | ñ = n+U+0303 | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "37": {
+   "text": "— “ᴇʟɪˊg̣a g̣ineˊiʟ̣in kalaˊg̣tɪ.” — “G̣o,",
+   "native": "ᴇʟɪˊg̣a g̣ineˊiʟ̣in kalaˊg̣tɪ G̣o",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ʟ̣ = U+029F+U+0323 | G̣ = G+U+0323"
+  },
+  "38": {
+   "text": "g̣uˊnä, wuˊtku qatvaˊêᵋ. Mɪnatčɪñaˊt-hɪr.”",
+   "native": "g̣uˊnä wuˊtku qatvaˊêᵋ Mɪnatčɪñaˊt-hɪr",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ê = e+U+0302 | ᵋ = U+1D4B | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303"
+  },
+  "39": {
+   "text": "Eˊnmen kamčočɪˊyñɪn êulêtêˊl-vaˊlɪn, 15",
+   "native": "Eˊnmen kamčočɪˊyñɪn êulêtêˊl-vaˊlɪn",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302"
+  },
+  "40": {
+   "text": "qänuˊr koivɪˊlqan, ᴇn˙keˊčɪku yoˊnên.",
+   "native": "qänuˊr koivɪˊlqan ᴇn˙keˊčɪku yoˊnên",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | č = c+U+030C | ê = e+U+0302"
+  },
+  "41": {
+   "text": "Luˊur vai uwäᵋˊquč peñiweˊtɪlɪn pŭkiˊrg̣iᵋ.",
+   "native": "Luˊur vai uwäᵋˊquč peñiweˊtɪlɪn pŭkiˊrg̣iᵋ",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C | ñ = n+U+0303 | ɪ = U+026A | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "42": {
+   "text": "“Oh, where is my wife?” The Zenith"
+  },
+  "43": {
+   "text": "said, “She is here. Take her out your-"
+  },
+  "44": {
+   "text": "self.” — “Oh, give her to me!” — “I"
+  },
+  "45": {
+   "text": "will not give her to you. Take her"
+  },
+  "46": {
+   "text": "out yourself.” — “And where is she?” —"
+  },
+  "47": {
+   "text": "“She entered [into] this ray of light.”"
+  },
+  "48": {
+   "text": "And (the ray) was quite long."
+  },
+  "49": {
+   "text": "“G̣uq, ñeˊwän eˊmi?” Am-G̣ɪnoˊn-",
+   "native": "G̣uq ñeˊwän eˊmi Am-G̣ɪnoˊn-",
+   "resolved": "G̣ = G+U+0323 | ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A"
+  },
+  "50": {
+   "text": "Kanoˊta iˊunin: “Wuˊtku vaˊrkɪn. G̣ɪnaˊn",
+   "native": "Kanoˊta iˊunin Wuˊtku vaˊrkɪn G̣ɪnaˊn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | G̣ = G+U+0323"
+  },
+  "51": {
+   "text": "činiˊt qag̣toˊg̣ɪn.” — “Aˊmᴇn qineˊilhiᵋ.” 20",
+   "native": "činiˊt qag̣toˊg̣ɪn Aˊmᴇn qineˊilhiᵋ",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ᴇ = U+1D07 | ᵋ = U+1D4B"
+  },
+  "52": {
+   "text": "— “Qarêˊm miˊilhɪt. G̣ɪnaˊn činit qag̣-",
+   "native": "Qarêˊm miˊilhɪt G̣ɪnaˊn činit qag̣-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | G̣ = G+U+0323 | č = c+U+030C | g̣ = g+U+0323",
+   "as_printed": {
+    "činit": "no stress mark over or after either i"
+   },
+   "second": {
+    "79": {
+     "read": "ɪnaˊn činit qa",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "53": {
+   "text": "toˊg̣ɪn.” — “Miˊñku-m vaˊrkɪn?” —",
+   "native": "toˊg̣ɪn Miˊñku-m vaˊrkɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "54": {
+   "text": "“Kemčuˊčɪku vai g̣ereˊs˙qiulin.” Eˊnmen",
+   "native": "Kemčuˊčɪku vai g̣ereˊs˙qiulin Eˊnmen",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ˙ = U+02D9"
+  },
+  "55": {
+   "text": "niuˊläqin.",
+   "native": "niuˊläqin",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "56": {
+   "text": "Then he began to ascend. Before"
+  },
+  "57": {
+   "text": "he reached the middle, he slid (down),"
+  },
+  "58": {
+   "text": "so that even the nails of his fingers"
+  },
+  "59": {
+   "text": "were covered with blood. “Oh, give"
+  },
+  "60": {
+   "text": "me my wife!” — “Indeed, I will not"
+  },
+  "61": {
+   "text": "[give her to you]. It is too bad. I"
+  },
+  "62": {
+   "text": "have been given by her (people) fine"
+  },
+  "63": {
+   "text": "dishes (with food).” And (he spoke)"
+  },
+  "64": {
+   "text": "Eˊnmen aˊnɪ g̣eteˊtvičiʟin. Eˊčhi em- 25",
+   "native": "Eˊnmen aˊnɪ g̣eteˊtvičiʟin Eˊčhi em-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ʟ = U+029F"
+  },
+  "65": {
+   "text": "gɪnuˊn nineˊlqin, nraˊlêqên, qän˙veˊr",
+   "native": "gɪnuˊn nineˊlqin nraˊlêqên qän˙veˊr",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ˙ = U+02D9",
+   "doubt": {
+    "gɪnuˊn": "g̣ɪnuˊn; no dot shows under the g"
+   },
+   "second": {
+    "8": {
+     "read": "gɪnuˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "66": {
+   "text": "veˊg̣ɪt mɪˊng̣ɪkên g̣amoʟêtɪñoˊlaat.",
+   "native": "veˊg̣ɪt mɪˊng̣ɪkên g̣amoʟêtɪñoˊlaat",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302 | ʟ = U+029F | ñ = n+U+0303"
+  },
+  "67": {
+   "text": "“G̣uq qineˊilhiᵋ-m ñeˊwän.” — “Qarêˊm",
+   "native": "G̣uq qineˊilhiᵋ-m ñeˊwän Qarêˊm",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ᵋ = U+1D4B | ñ = n+U+0303 | ä = a+U+0308 | ê = e+U+0302"
+  },
+  "68": {
+   "text": "miˊilg̣ɪt, guˊnä. Eᵋˊtqiñ g̣ŭmokaˊg̣tɪ",
+   "native": "miˊilg̣ɪt guˊnä Eᵋˊtqiñ g̣ŭmokaˊg̣tɪ",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303 | ŭ = u+U+0306",
+   "doubt": {
+    "guˊnä": "g̣uˊnä; no dot shows under the g"
+   },
+   "as_printed": {
+    "guˊnä": "no dot under the g at 4x"
+   },
+   "second": {
+    "35": {
+     "read": "guˊnä.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "69": {
+   "text": "kemeˊt nɪteˊñqinet nɪˊil-i-ŭm.” Qäʟiˊi 30",
+   "native": "kemeˊt nɪteˊñqinet nɪˊil-i-ŭm Qäʟiˊi",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | ʟ = U+029F",
+   "as_printed": {
+    "nɪteˊñqinet": "barred ɪ and a tilde over the n, as scanned"
+   },
+   "second": {
+    "30": {
+     "read": "nɪteˊñqinet",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "70": {
+   "text": "¹ Compare Vol. VII, p. 307."
+  },
+  "71": {
+   "text": "² Koivɪˊlqan means literally “glacier-top.” Glaciers of the country are usually small, every river coming",
+   "native": "Koivɪˊlqan",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "Koivɪˊlqan": "glacier-top"
+   }
+  },
+  "72": {
+   "text": "from the hills having some ice in the valley in which it rises. The funnel in question is probably only the"
+  },
+  "73": {
+   "text": "small funnel of the Russian samovar (tea-urn), which is also called koivɪˊlqan. It is often made of bright copper.",
+   "native": "koivɪˊlqan",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "koivɪˊlqan": "small funnel of the Russian samovar (tea-urn)"
+   }
+  },
+  "74": {
+   "text": "Perhaps the lustre of the copper called to mind the sheen on ice. I got this explanation from the Chukchee,"
+  },
+  "75": {
+   "text": "though I do not consider it very plausible."
+  },
+  "76": {
+   "text": "12—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}

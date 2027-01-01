@@ -105,11 +105,13 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 - **1-063 line 14**: the text has `Plägiˊ!`, and the scan has a dot under the g, `Pläg̣iˊ!`. The blind reader found it and the coordinator
   sees it too. The editor's to confirm.
 - **Where the breve over `ᴇ` stands**: nearly always in `-kᴇ̆l-`, mostly in words glossed "not …": 1-022, 1-028, 1-030, 1-047, 1-049, 1-056 (eight times), 1-058, 1-059.
-- **The dot under g, counted** (2027-01-01, 84 pages read): of about 1,900 native `g`s, every one typed bare was looked at on the scan
-  (50), and every one the line draft disputes (146). Five dots were missed: 1-080 and 1-083, put right before they went in; **1-045
+- **The dot under g, counted** (2027-01-01, 84 pages read): of about 2,100 native `g`s, every one typed bare was looked at on the scan
+  (50), and every one the line draft disputes (172). Five dots were missed: 1-080 and 1-083, put right before they went in; **1-045
   lines 19 and 22, `Egeiˊ` for `Eg̣eiˊ`, and 1-063 line 14, in the text, for the editor to confirm**. No dot was typed that the scan lacks.
   The coordinator's comparison pictures cut this dot off the typed line, so the earlier spot checks never covered it. Look at the bare
   `g`s of each batch before accepting it.
 - **1-085 line 45**: the stroke before `Teiuˊäᵋk` is the broken arm of the T, not a stress.
 - **Held for the breve over `ᴇ`, besides those above**: 1-075, 1-083, 1-085.
 - **1-096 line 51 has a breve over `a`**, `Ilukăl-Eñeˊr`, clear on the scan; held with the others. 1-094 held for `kᴇ̆l-`.
+- **The sixth batch, 1-086 to 1-101**: one dot missed, 1-101 line 67 `g̣eu`, put right before it went in. Held for a breve: 1-089, 1-094,
+  1-101 over `e` or `ᴇ`; 1-096 and 1-097 over `a`, both in `Iluˊkăl-Eñeˊr`.

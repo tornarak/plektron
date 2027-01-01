@@ -1,0 +1,446 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "92"
+  },
+  "1": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "2": {
+   "text": "simply of sacrifices. “It is too bad."
+  },
+  "3": {
+   "text": "Her parents have (indeed) fine dishes.”"
+  },
+  "4": {
+   "text": "taarowkwaˊɪrg̣ɪn. “Eᵋˊtqi ᴇʟɪˊg̣ɪt teñ-",
+   "native": "taarowkwaˊɪrg̣ɪn Eᵋˊtqi ᴇʟɪˊg̣ɪt teñ-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ᵋ = U+1D4B | ᴇ = U+1D07 | ʟ = U+029F | ñ = n+U+0303"
+  },
+  "5": {
+   "text": "kemeˊlɪt.”",
+   "native": "kemeˊlɪt",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "6": {
+   "text": "“Let me give you a spell!” — “Oh,"
+  },
+  "7": {
+   "text": "I do not want it.” — “Then take also"
+  },
+  "8": {
+   "text": "my house of stone.” — “I do not want"
+  },
+  "9": {
+   "text": "that, either. This house of mine is"
+  },
+  "10": {
+   "text": "also hardly accessible to the winds."
+  },
+  "11": {
+   "text": "This house of mine is also a good one."
+  },
+  "12": {
+   "text": "The wind blows (only in regions) lower"
+  },
+  "13": {
+   "text": "than (where) I (live). Nevertheless"
+  },
+  "14": {
+   "text": "dishes of everybody reach here (all"
+  },
+  "15": {
+   "text": "right). I am [also] greater than you.”"
+  },
+  "16": {
+   "text": "“ɪnaˊn uiˊwel miˊilg̣ɪt.” — “Aˊmᴇn",
+   "native": "ɪnaˊn uiˊwel miˊilg̣ɪt Aˊmᴇn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "17": {
+   "text": "ŭm raˊqalqal!” — “Uʟiˊi yaraˊñɪ g̣ŭm-",
+   "native": "ŭm raˊqalqal Uʟiˊi yaraˊñɪ g̣ŭm-",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ʟ = U+029F | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "18": {
+   "text": "niˊn qamataˊg̣ɪn wuˊkwên.” — “Aˊmᴇn 5",
+   "native": "niˊn qamataˊg̣ɪn wuˊkwên Aˊmᴇn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302 | ᴇ = U+1D07"
+  },
+  "19": {
+   "text": "ŭm raˊqalqal! ɪˊmɪ woˊtqan g̣ŭmniˊn",
+   "native": "ŭm raˊqalqal ɪˊmɪ woˊtqan g̣ŭmniˊn",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "20": {
+   "text": "yaraˊñɪ neˊmäqäi yoˊa aᵋqaˊ-ras˙qêˊuñ-",
+   "native": "yaraˊñɪ neˊmäqäi yoˊa aᵋqaˊ-ras˙qêˊuñ-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ˙ = U+02D9 | ê = e+U+0302"
+  },
+  "21": {
+   "text": "vaˊlɪn. Aˊmᴇn ŭm g̣ŭmniˊn neˊmäqäi",
+   "native": "vaˊlɪn Aˊmᴇn ŭm g̣ŭmniˊn neˊmäqäi",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ŭ = u+U+0306 | g̣ = g+U+0323 | ä = a+U+0308"
+  },
+  "22": {
+   "text": "yaraˊñɪ nɪteˊñqin. G̣ŭˊmuk yoˊo ŭm am-",
+   "native": "yaraˊñɪ nɪteˊñqin G̣ŭˊmuk yoˊo ŭm am-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | G̣ = G+U+0323 | ŭ = u+U+0306",
+   "as_printed": {
+    "G̣ŭˊmuk": "u after the m, two stems joined at the foot, read off the scan",
+    "yoˊo": "y, o, stress, o, clear on the scan"
+   },
+   "second": {
+    "59": {
+     "read": "G̣ŭˊmuk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "76": {
+     "read": "yoˊo ŭm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "êˊuča nɪtaˊqên. G̣eˊmg̣e-niˊkin kemeˊñɪ 10",
+   "native": "êˊuča nɪtaˊqên G̣eˊmg̣e-niˊkin kemeˊñɪ",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | G̣ = G+U+0323 | g̣ = g+U+0323 | ñ = n+U+0303",
+   "class": "artifact",
+   "note": "a small slanted speck under the k of niˊkin, not type",
+   "as_printed": {
+    "nɪtaˊqên": "no v; t is followed directly by a"
+   },
+   "second": {
+    "25": {
+     "read": "nɪtaˊqêṇ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "nŭˊpkirqin naˊqam. Neˊmäqäi gŭm",
+   "native": "nŭˊpkirqin naˊqam Neˊmäqäi gŭm",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ä = a+U+0308",
+   "as_printed": {
+    "gŭm": "no dot under the g"
+   },
+   "second": {
+    "95": {
+     "read": "gŭm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "g̣ɪnɪˊk maiˊᴇñku-waˊl-ê-ŭm.”",
+   "native": "g̣ɪnɪˊk maiˊᴇñku-waˊl-ê-ŭm",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᴇ = U+1D07 | ñ = n+U+0303 | ê = e+U+0302 | ŭ = u+U+0306"
+  },
+  "26": {
+   "text": "“Oh, give me my wife! [Then also]"
+  },
+  "27": {
+   "text": "I will give you the Game-Substance.”"
+  },
+  "28": {
+   "text": "The Zenith said, “I also am (a pos-"
+  },
+  "29": {
+   "text": "sessor of) the Game-Substance. I dis-"
+  },
+  "30": {
+   "text": "tribute it among the Lower People."
+  },
+  "31": {
+   "text": "To the (possessors of) good dishes I"
+  },
+  "32": {
+   "text": "give wolverene. To the (possessors"
+  },
+  "33": {
+   "text": "of) bad dishes I give fox, and polar fox"
+  },
+  "34": {
+   "text": "to those (whose) dishes (were) sniffed"
+  },
+  "35": {
+   "text": "(at by) dogs. To those (whose) dishes"
+  },
+  "36": {
+   "text": "(were) not sniffed (at by) dogs I give"
+  },
+  "37": {
+   "text": "wolverene. Also to the (possessors"
+  },
+  "38": {
+   "text": "of) good dishes I give wild reindeer.”¹"
+  },
+  "39": {
+   "text": "“G̣uq, aˊmᴇn ŭm qineˊilhiᵋ ñeˊwän.",
+   "native": "G̣uq aˊmᴇn ŭm qineˊilhiᵋ ñeˊwän",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ᵋ = U+1D4B | ñ = n+U+0303 | ä = a+U+0308"
+  },
+  "40": {
+   "text": "Uʟiˊi G̣ɪnnêkwaˊɪrg̣ɪn miˊilhɪr.” Am-",
+   "native": "Uʟiˊi G̣ɪnnêkwaˊɪrg̣ɪn miˊilhɪr Am-",
+   "resolved": "ʟ = U+029F | ˊ = U+02CA | G̣ = G+U+0323 | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "41": {
+   "text": "G̣ɪnoˊn-Kanoˊta niniˊuqin, “Neˊmäqäi 15",
+   "native": "G̣ɪnoˊn-Kanoˊta niniˊuqin Neˊmäqäi",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308"
+  },
+  "42": {
+   "text": "gŭm G̣ɪnnêkwaˊirg̣-ê-ŭm. Iuˊter-Reˊmkɪk",
+   "native": "gŭm G̣ɪnnêkwaˊirg̣-ê-ŭm Iuˊter-Reˊmkɪk",
+   "resolved": "ŭ = u+U+0306 | G̣ = G+U+0323 | ɪ = U+026A | ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323",
+   "as_printed": {
+    "gŭm": "no dot under the g",
+    "G̣ɪnnêkwaˊirg̣-ê-ŭm": "the i after the stress is dotted, with no bars"
+   },
+   "second": {
+    "4": {
+     "read": "gŭm",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "33": {
+     "read": "gŭm G̣ɪnnêkwaˊirg̣-ê-ŭ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "nênaˊlpɪnř-ê-ŭm. Tañ-qamaanvêˊtɪ qeˊ-",
+   "native": "nênaˊlpɪnř-ê-ŭm Tañ-qamaanvêˊtɪ qeˊ-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ř = r+U+030C | ŭ = u+U+0306 | ñ = n+U+0303",
+   "as_printed": {
+    "qeˊper": "broken over the line end; q with a descender, not k"
+   },
+   "second": {
+    "93": {
+     "read": "aanvêˊtɪ qeˊ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "per nineˊil-i-ŭm. Aᵋˊqa-kamaanvêˊtɪ",
+   "native": "per nineˊil-i-ŭm Aᵋˊqa-kamaanvêˊtɪ",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ᵋ = U+1D4B | ê = e+U+0302 | ɪ = U+026A"
+  },
+  "45": {
+   "text": "rêkoqaˊlhɪn nineˊil-i-ŭm, êˊlhar, aᵋˊttɪ-",
+   "native": "rêkoqaˊlhɪn nineˊil-i-ŭm êˊlhar aᵋˊttɪ-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | ᵋ = U+1D4B",
+   "as_printed": {
+    "rêkoqaˊlhɪn": "k after the ê, not q"
+   },
+   "second": {
+    "13": {
+     "read": "rêkoqaˊlhɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "yño-kamaanvêˊtɪ. Aiñoˊkê-kamaanvêˊtɪ 20",
+   "native": "yño-kamaanvêˊtɪ Aiñoˊkê-kamaanvêˊtɪ",
+   "resolved": "ñ = n+U+0303 | ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A"
+  },
+  "47": {
+   "text": "qeˊper nineˊil-i-ŭm. Eˊur tañ-kamaan-",
+   "native": "qeˊper nineˊil-i-ŭm Eˊur tañ-kamaan-",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ñ = n+U+0303"
+  },
+  "48": {
+   "text": "vêˊtɪ ɪlvɪluˊ nineˊil-i-ŭm.”",
+   "native": "vêˊtɪ ɪlvɪluˊ nineˊil-i-ŭm",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306"
+  },
+  "49": {
+   "text": "“Indeed, give me my wife! Then"
+  },
+  "50": {
+   "text": "will I also give you an incantation of"
+  },
+  "51": {
+   "text": "(noiselessly) creeping (toward) man.” —"
+  },
+  "52": {
+   "text": "“Oh, but why should I desire to kill"
+  },
+  "53": {
+   "text": "man, who is protected in life by me.”"
+  },
+  "54": {
+   "text": "— “Oh, indeed, give me my wife!” —"
+  },
+  "55": {
+   "text": "“Oh, I will not give her to you. You"
+  },
+  "56": {
+   "text": "ask in vain. I also do not (find) it"
+  },
+  "57": {
+   "text": "impossible to kill any game whatsoever.”"
+  },
+  "58": {
+   "text": "“G̣uˊnä, qaiˊvᴇ-m qineˊilhiᵋ ñeˊwän.",
+   "native": "G̣uˊnä qaiˊvᴇ-m qineˊilhiᵋ ñeˊwän",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ᴇ = U+1D07 | ᵋ = U+1D4B | ñ = n+U+0303",
+   "class": "artifact",
+   "note": "a speck touching the head of the l in qineˊilhiᵋ"
+  },
+  "59": {
+   "text": "Uʟiˊi orawêʟ̣êˊtɪ čamɪtatkowg̣aˊn miˊil-",
+   "native": "Uʟiˊi orawêʟ̣êˊtɪ čamɪtatkowg̣aˊn miˊil-",
+   "resolved": "ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ʟ̣ = ʟ+U+0323 | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323",
+   "as_printed": {
+    "orawêʟ̣êˊtɪ": "the stress stands after the second ê, which has a roof; no stress after the a"
+   },
+   "second": {
+    "29": {
+     "read": "orawêʟ̣êˊtɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "60": {
+   "text": "hɪr.” — “Aˊmᴇn ŭm iaˊm ŭm g̣ŭmnaˊn 25",
+   "native": "hɪr Aˊmᴇn ŭm iaˊm ŭm g̣ŭmnaˊn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "61": {
+   "text": "oraˊwêʟ̣an mɪrraˊnmŭññaᵋn? Eˊnmen",
+   "native": "oraˊwêʟ̣an mɪrraˊnmŭññaᵋn Eˊnmen",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ɪ = U+026A | ŭ = u+U+0306 | ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "62": {
+   "text": "g̣ŭmniˊn tan-yag̣taˊčhio.” — “G̣uˊnä,",
+   "native": "g̣ŭmniˊn tan-yag̣taˊčhio G̣uˊnä",
+   "resolved": "g̣ = g+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | č = c+U+030C | G̣ = G+U+0323 | ä = a+U+0308"
+  },
+  "63": {
+   "text": "qaiˊvᴇ qineˊilhiᵋ ñeˊwän.” — “G̣uˊnä,",
+   "native": "qaiˊvᴇ qineˊilhiᵋ ñeˊwän G̣uˊnä",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ᵋ = U+1D4B | ñ = n+U+0303 | ä = a+U+0308 | G̣ = G+U+0323"
+  },
+  "64": {
+   "text": "qarêˊm miˊilhɪt. Attauˊ liˊen˙ reˊqärkɪn.",
+   "native": "qarêˊm miˊilhɪt Attauˊ liˊen˙ reˊqärkɪn",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9 | ä = a+U+0308"
+  },
+  "65": {
+   "text": "G̣ŭmnaˊn ɪmoˊ-g̣ɪnnêˊk neˊme ênalwauˊ- 30",
+   "native": "G̣ŭmnaˊn ɪmoˊ-g̣ɪnnêˊk neˊme ênalwauˊ-",
+   "resolved": "G̣ = G+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302"
+  },
+  "66": {
+   "text": "kᴇl-ê-ŭm.”",
+   "native": "kᴇl-ê-ŭm",
+   "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ŭ = u+U+0306",
+   "doubt": {
+    "kᴇl-ê-ŭm": "a bowl over the ᴇ"
+   },
+   "second": {
+    "40": {
+     "read": "kᴇ̆l-ê-ŭṃ”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "67": {
+   "text": "“You are so greedy! Why should"
+  },
+  "68": {
+   "text": "you kill all the game? What are you"
+  },
+  "69": {
+   "text": "doing it for? I will put you into a"
+  },
+  "70": {
+   "text": "trunk. You scoundrel! You make"
+  },
+  "71": {
+   "text": "every kind of game your quarry. I"
+  },
+  "72": {
+   "text": "always look to (the wants of) the Lower"
+  },
+  "73": {
+   "text": "“G̣êlêˊwkurg̣-ê-g̣ɪt. Iaˊm g̣emg̣eˊ-g̣ɪn-",
+   "native": "G̣êlêˊwkurg̣-ê-g̣ɪt Iaˊm g̣emg̣eˊ-g̣ɪn-",
+   "resolved": "G̣ = G+U+0323 | ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "g̣emg̣eˊ-g̣ɪnniˊk": "broken over the line end; stress after the second e only, each g dotted"
+   },
+   "second": {
+    "83": {
+     "read": "g̣emg̣eˊ-g̣ɪn-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "74": {
+   "text": "niˊk qaˊnmuaᵋn? Raˊqɪñoêᵋ? Čenleˊčɪku",
+   "native": "niˊk qaˊnmuaᵋn Raˊqɪñoêᵋ Čenleˊčɪku",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302 | Č = C+U+030C | č = c+U+030C",
+   "as_printed": {
+    "qaˊnmuaᵋn": "begins with q",
+    "Raˊqɪñoêᵋ": "stress after Ra, ñ with a tilde, no stress after the o"
+   },
+   "second": {
+    "25": {
+     "read": "niˊk qaˊnmuaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "55": {
+     "read": "Raˊqɪñoêᵋ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "75": {
+   "text": "trayoˊut. Mêˊrkɪčɪrg̣-ê-g̣ɪt. G̣emg̣eˊ-",
+   "native": "trayoˊut Mêˊrkɪčɪrg̣-ê-g̣ɪt G̣emg̣eˊ-",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323",
+   "as_printed": {
+    "G̣emg̣eˊg̣ɪnniˊk": "broken over the line end at its hyphen; stress after the second e only"
+   },
+   "second": {
+    "89": {
+     "read": "G̣emg̣eˊ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "76": {
+   "text": "g̣ɪnniˊk g̣ɪnniˊku qaioᵋˊun. G̣ŭmnaˊn 35",
+   "native": "g̣ɪnniˊk g̣ɪnniˊku qaioᵋˊun G̣ŭmnaˊn",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | G̣ = G+U+0323 | ŭ = u+U+0306"
+  },
+  "77": {
+   "text": "Iuˊter-Reˊmkɪn ɪm-g̣êtaˊta nineˊntɪ-ŭm.",
+   "native": "Iuˊter-Reˊmkɪn ɪm-g̣êtaˊta nineˊntɪ-ŭm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ŭ = u+U+0306",
+   "as_printed": {
+    "nineˊntɪ-ŭm": "begins with n"
+   },
+   "second": {
+    "83": {
+     "read": "nineˊntɪ-ŭṃ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "78": {
+   "text": "¹ Some of these details seem to be misplaced. They break the course of the narrative, and later on they"
+  },
+  "79": {
+   "text": "are repeated."
+  }
+ }
+}

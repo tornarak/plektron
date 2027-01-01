@@ -1,0 +1,401 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "99"
+  },
+  "2": {
+   "text": "nose, I have met only now! I am"
+  },
+  "3": {
+   "text": "ashamed to return home. Well, now,"
+  },
+  "4": {
+   "text": "dispose of me! I will not return home.”"
+  },
+  "5": {
+   "text": "ñot. Tɪñɪrkɪlaˊarkɪn raˊg̣tɪk. Aˊmᴇn",
+   "native": "ñot Tɪñɪrkɪlaˊarkɪn raˊg̣tɪk Aˊmᴇn",
+   "resolved": "ñ = n+U+0303 | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "6": {
+   "text": "ŭm qinennikeˊwkwiᵋ. Qarêˊm mraˊg̣-",
+   "native": "ŭm qinennikeˊwkwiᵋ Qarêˊm mraˊg̣-",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "7": {
+   "text": "tɪaᵋk.”",
+   "native": "tɪaᵋk",
+   "resolved": "ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "8": {
+   "text": "A very nimble Taˊn˙ñin warrior!",
+   "native": "Taˊn˙ñin",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303",
+   "doubt": {
+    "Taˊn˙ñin": "Taˊn˙ñɪn elsewhere on the page; the scan shows a dotted i here"
+   },
+   "second": {
+    "58": {
+     "read": "Taˊn˙ñin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "“Still, I have also despatched many,"
+  },
+  "10": {
+   "text": "[I will not return home].” The girl said"
+  },
+  "11": {
+   "text": "again, “I will not kill you. I am a"
+  },
+  "12": {
+   "text": "woman.” The man said, “Indeed, then"
+  },
+  "13": {
+   "text": "if you will not kill me, I shall do some-"
+  },
+  "14": {
+   "text": "thing myself to my own body. Oho!"
+  },
+  "15": {
+   "text": "these Taˊn˙ñɪt (i. e., the Chukchee) are",
+   "native": "Taˊn˙ñɪt",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Taˊn˙ñɪt": "the Chukchee"
+   }
+  },
+  "16": {
+   "text": "born (in life) better than we. Here is"
+  },
+  "17": {
+   "text": "such a Taˊn˙ñɪn woman with a tattooed",
+   "native": "Taˊn˙ñɪn",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "18": {
+   "text": "nose! Kill me, now! Shall I come"
+  },
+  "19": {
+   "text": "home without shame? Never! And,"
+  },
+  "20": {
+   "text": "indeed, even if I should return home,"
+  },
+  "21": {
+   "text": "my father would not allow me to live."
+  },
+  "22": {
+   "text": "He would say, ‘Oh, you were over-"
+  },
+  "23": {
+   "text": "powered by a mere woman!’”"
+  },
+  "24": {
+   "text": "Eˊtqi mɪˊlɪlɪn Tan˙ñɪn˙aˊqu. “Nŭˊm-",
+   "native": "Eˊtqi mɪˊlɪlɪn Tan˙ñɪn˙aˊqu Nŭˊm-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306"
+  },
+  "25": {
+   "text": "käqin tɪnuˊmkewkwäᵋn naˊqam. Qarêˊm",
+   "native": "käqin tɪnuˊmkewkwäᵋn naˊqam Qarêˊm",
+   "resolved": "ä = a+U+0308 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302"
+  },
+  "26": {
+   "text": "5"
+  },
+  "27": {
+   "text": "mraˊg̣tɪäᵋk.” Eˊun ñeˊus˙qätä niniˊuqin,",
+   "native": "mraˊg̣tɪäᵋk Eˊun ñeˊus˙qätä niniˊuqin",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303 | ˙ = U+02D9"
+  },
+  "28": {
+   "text": "“Qarêˊm g̣ŭmnaˊn mɪnmuˊut, ñeˊus˙qät-i-",
+   "native": "Qarêˊm g̣ŭmnaˊn mɪnmuˊut ñeˊus˙qät-i-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ŭ = u+U+0306 | ɪ = U+026A | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308"
+  },
+  "29": {
+   "text": "ŭm.” Niniˊuqin qlaˊula, “Qaiˊvᴇ lŭˊmña",
+   "native": "ŭm Niniˊuqin qlaˊula Qaiˊvᴇ lŭˊmña",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ᴇ = U+1D07 | ñ = n+U+0303"
+  },
+  "30": {
+   "text": "ênaˊnmŭka rineˊntɪiᵋ, g̣ŭmnaˊn činiˊt",
+   "native": "ênaˊnmŭka rineˊntɪiᵋ g̣ŭmnaˊn činiˊt",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ŭ = u+U+0306 | ɪ = U+026A | ᵋ = U+1D4B | g̣ = g+U+0323 | č = c+U+030C",
+   "as_printed": {
+    "rineˊntɪiᵋ": "the first letter is r, with no bowl or tail of a q"
+   },
+   "second": {
+    "41": {
+     "read": "rineˊntɪiᵋ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "uwiˊk trennikeˊwkwäᵋn. Qaˊko! Tan˙- 10",
+   "native": "uwiˊk trennikeˊwkwäᵋn Qaˊko Tan˙-",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ˙ = U+02D9"
+  },
+  "32": {
+   "text": "ñin˙aˊkut paˊroč ureˊtelɪt. Êᵋn-kalêˊ-",
+   "native": "ñin˙aˊkut paˊroč ureˊtelɪt Êᵋn-kalêˊ-",
+   "resolved": "ñ = n+U+0303 | ˙ = U+02D9 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | Ê = E+U+0302 | ᵋ = U+1D4B | ê = e+U+0302"
+  },
+  "33": {
+   "text": "taˊn˙ñɪ-ñaw, luˊur wot. Qênaˊnmŭêᵋ,",
+   "native": "taˊn˙ñɪ-ñaw luˊur wot Qênaˊnmŭêᵋ",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A | ê = e+U+0302 | ŭ = u+U+0306 | ᵋ = U+1D4B"
+  },
+  "34": {
+   "text": "g̣uˊnä! Añɪˊrkɪlka-m traraˊg̣tɪaᵋ? Qa-",
+   "native": "g̣uˊnä Añɪˊrkɪlka-m traraˊg̣tɪaᵋ Qa-",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ñ = n+U+0303 | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "35": {
+   "text": "rêˊm! Qaiˊvᴇ lŭˊmña yaˊrag̣ traraˊg̣tɪaᵋ,",
+   "native": "rêˊm Qaiˊvᴇ lŭˊmña yaˊrag̣ traraˊg̣tɪaᵋ",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | ᵋ = U+1D4B",
+   "doubt": {
+    "rêˊm": "rêˊm˙; a blob stands on the upper left of the! after it, read as damage to the!"
+   },
+   "second": {
+    "5": {
+     "read": "rêˊm!",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "qarêˊm ᴇʟɪˊg̣ä rinenyeg̣teleˊtyäᵋ. Riniˊ- 15",
+   "native": "qarêˊm ᴇʟɪˊg̣ä rinenyeg̣teleˊtyäᵋ Riniˊ-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | g̣ = g+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "37": {
+   "text": "wkäᵋ ᴇn˙ñoˊt, ‘Teˊlve-ñeˊus˙qätä nenŭˊm-",
+   "native": "wkäᵋ ᴇn˙ñoˊt Teˊlve-ñeˊus˙qätä nenŭˊm-",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ˊ = U+02CA | ŭ = u+U+0306"
+  },
+  "38": {
+   "text": "kewkur!’”",
+   "native": "kewkur"
+  },
+  "39": {
+   "text": "“Tell me, have you brothers still?”"
+  },
+  "40": {
+   "text": "— “Yes, I have one brother.” — “This"
+  },
+  "41": {
+   "text": "spear of mine give to your brother.” —"
+  },
+  "42": {
+   "text": "“I cannot do this. They will blame me."
+  },
+  "43": {
+   "text": "They will say, ‘Where have you found"
+  },
+  "44": {
+   "text": "this spear, being a woman?’”"
+  },
+  "45": {
+   "text": "“Amtoˊ, g̣eiˊčemit-tuˊmg̣ɪ-g̣ɪr?” — “ɪ,",
+   "native": "Amtoˊ g̣eiˊčemit-tuˊmg̣ɪ-g̣ɪr ɪ",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | č = c+U+030C | ɪ = U+026A",
+   "doubt": {
+    "g̣eiˊčemit-tuˊmg̣ɪ-g̣ɪr": "tuˊmg̣ɪ˙g̣ɪr; the second mark is shorter than the first hyphen, but stands at hyphen height"
+   },
+   "second": {
+    "50": {
+     "read": "g̣eiˊčemit-tuˊmg̣ɪ˙g̣ɪr?”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "ᴇnneˊn˙čeᵋn vaˊrkɪn.” — “Poiˊg̣ɪn woˊt-",
+   "native": "ᴇnneˊn˙čeᵋn vaˊrkɪn Poiˊg̣ɪn woˊt-",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9 | č = c+U+030C | ᵋ = U+1D4B | ɪ = U+026A | g̣ = g+U+0323",
+   "as_printed": {
+    "ᴇnneˊn˙čeᵋn": "a raised dot stands after the first n, and an n ends the word"
+   },
+   "second": {
+    "14": {
+     "read": "ᴇnneˊn˙čeᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "qan yêˊčamêt-tomg̣êˊtɪ qiˊilhɪn.” — “Qa- 20",
+   "native": "qan yêˊčamêt-tomg̣êˊtɪ qiˊilhɪn Qa-",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | č = c+U+030C | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "48": {
+   "text": "rêˊm miˊilhäᵋn. Iˊunu nereˊlh-i-ŭm. Riˊ",
+   "native": "rêˊm miˊilhäᵋn Iˊunu nereˊlh-i-ŭm Riˊ",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ŭ = u+U+0306",
+   "broken": "Riˊuñɪt",
+   "as_printed": {
+    "rêˊm": "a roof stands over the e"
+   },
+   "second": {
+    "5": {
+     "read": "rêˊm miˊilhäᵋ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "49": {
+   "text": "uñɪt ᴇn˙ñoˊt, ‘Miñkeˊkin poiˊg̣ɪn luᵋˊäᵋn",
+   "native": "uñɪt ᴇn˙ñoˊt Miñkeˊkin poiˊg̣ɪn luᵋˊäᵋn",
+   "resolved": "ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | ä = a+U+0308"
+  },
+  "50": {
+   "text": "ñaus˙qatɪmaˊčɪ?’”",
+   "native": "ñaus˙qatɪmaˊčɪ",
+   "resolved": "ñ = n+U+0303 | ˙ = U+02D9 | ɪ = U+026A | ˊ = U+02CA | č = c+U+030C"
+  },
+  "51": {
+   "text": "“Surely, I will not go home. Take"
+  },
+  "52": {
+   "text": "also this armor of mine. But first I"
+  },
+  "53": {
+   "text": "shall take a smoke of tobacco.” He",
+   "note": "the closing quote after tobacco. is filled with ink into one blob with two tails",
+   "class": "print"
+  },
+  "54": {
+   "text": "would not listen to any persuasion. He"
+  },
+  "55": {
+   "text": "wanted to die."
+  },
+  "56": {
+   "text": "He had a smoke. As soon as he"
+  },
+  "57": {
+   "text": "took the pipe out of his mouth, she"
+  },
+  "58": {
+   "text": "stabbed him, and he fell on his back.",
+   "note": "a thin tick rises from the n of on, so that it looks a little like h",
+   "class": "artifact"
+  },
+  "59": {
+   "text": "(He lay there, touching the ground)"
+  },
+  "60": {
+   "text": "merely with his calves, with his shoulder-"
+  },
+  "61": {
+   "text": "blades, and with the other fleshy parts"
+  },
+  "62": {
+   "text": "of his body. He lay (with the small"
+  },
+  "63": {
+   "text": "of his back) quite on high. So strong"
+  },
+  "64": {
+   "text": "was he. Then he died, and came to"
+  },
+  "65": {
+   "text": "his end."
+  },
+  "66": {
+   "text": "“Qaiˊvᴇ qarêˊm eˊun mraˊg̣tɪaᵋk. Mɪˊr-",
+   "native": "Qaiˊvᴇ qarêˊm eˊun mraˊg̣tɪaᵋk Mɪˊr-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "67": {
+   "text": "g̣eu neˊme qänleteˊtyɪn. Yaˊnɵt ŭm 25",
+   "native": "g̣eu neˊme qänleteˊtyɪn Yaˊnɵt ŭm",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ɵ = U+0275 | ŭ = u+U+0306 | g̣ = g+U+0323",
+   "doubt": {
+    "Yaˊnɵt": "a curled comma is printed for the stress"
+   },
+   "second": {
+    "75": {
+     "read": "Ya’nɵt ŭ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "68": {
+   "text": "mɪtaˊaqɵaᵋk.” Aaˊlomkelên ruwêtha-",
+   "native": "mɪtaˊaqɵaᵋk Aaˊlomkelên ruwêtha-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ɵ = U+0275 | ᵋ = U+1D4B | ê = e+U+0302",
+   "doubt": {
+    "Aaˊlomkelên": "a bowl over the e"
+   },
+   "as_printed": {
+    "Aaˊlomkelên": "a small lowercase e after k, not a small capital, with a bowl over it"
+   },
+   "second": {
+    "57": {
+     "read": "Aaˊlomkĕlên",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "69": {
+   "text": "waˊtɪk, nɪreˊviᵋñqin vêˊtɪ.",
+   "native": "waˊtɪk nɪreˊviᵋñqin vêˊtɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ñ = n+U+0303 | ê = e+U+0302"
+  },
+  "70": {
+   "text": "Taˊaqɵê. Eˊnmen liˊen˙ koiˊñɪn tɪg̣iˊn-",
+   "native": "Taˊaqɵê Eˊnmen liˊen˙ koiˊñɪn tɪg̣iˊn-",
+   "resolved": "ˊ = U+02CA | ɵ = U+0275 | ê = e+U+0302 | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323",
+   "as_printed": {
+    "koiˊñɪn": "the second letter is a round o"
+   },
+   "second": {
+    "69": {
+     "read": "koiˊñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "71": {
+   "text": "řinin, tɪnpɪñoˊê, ruurrɪnteuˊnin. Paˊakata",
+   "native": "řinin tɪnpɪñoˊê ruurrɪnteuˊnin Paˊakata",
+   "resolved": "ř = r+U+030C | ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ê = e+U+0302"
+  },
+  "72": {
+   "text": "eˊur, paˊtɪrg̣a, eˊun iˊmɪči-tɪˊrg̣a, cêg̣- 30",
+   "native": "eˊur paˊtɪrg̣a eˊun iˊmɪči-tɪˊrg̣a cêg̣-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ê = e+U+0302"
+  },
+  "73": {
+   "text": "g̣ɪrg̣oˊl nɪtvaˊqên. Armačɪˊčhɪn. Teˊl-",
+   "native": "g̣ɪrg̣oˊl nɪtvaˊqên Armačɪˊčhɪn Teˊl-",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C"
+  },
+  "74": {
+   "text": "pŭiᵋ, viᵋˊiᵋ.",
+   "native": "pŭiᵋ viᵋˊiᵋ",
+   "resolved": "ŭ = u+U+0306 | ᵋ = U+1D4B | ˊ = U+02CA"
+  },
+  "75": {
+   "text": "Told by Rɪkeˊwg̣i, a Maritime Chukchee man, at Mariinsky Post, October, 1900.",
+   "native": "Rɪkeˊwg̣i",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "76": {
+   "text": "13—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}

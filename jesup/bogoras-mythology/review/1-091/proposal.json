@@ -1,0 +1,479 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "89"
+  },
+  "2": {
+   "text": "reason, then, were you deserted by"
+  },
+  "3": {
+   "text": "your husband. Give me my drum!”"
+  },
+  "4": {
+   "text": "He drummed on it, and the other"
+  },
+  "5": {
+   "text": "woman revived. Only she was quite"
+  },
+  "6": {
+   "text": "angry, and shoved in the dish (with"
+  },
+  "7": {
+   "text": "all her might)."
+  },
+  "8": {
+   "text": "ᴇˊnku g̣eˊtčɪg̣ɪt. Yaˊrar rai qineˊilhiᵋ.”",
+   "native": "ᴇˊnku g̣eˊtčɪg̣ɪt Yaˊrar rai qineˊilhiᵋ",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | g̣ = g+U+0323 | č = c+U+030C | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "9": {
+   "text": "Eˊnmen rɪnɪrg̣ɪrg̣euˊnin. Eˊnmen eiˊuiᵋ.",
+   "native": "Eˊnmen rɪnɪrg̣ɪrg̣euˊnin Eˊnmen eiˊuiᵋ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "10": {
+   "text": "ᴇn˙qaˊm luˊur g̣ag̣tan˙ñɪnaiˊpŭlên, ke-",
+   "native": "ᴇn˙qaˊm luˊur g̣ag̣tan˙ñɪnaiˊpŭlên ke-",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303 | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302"
+  },
+  "11": {
+   "text": "meˊñɪ g̣ereliˊs˙qičeʟin.",
+   "native": "meˊñɪ g̣ereliˊs˙qičeʟin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | ˙ = U+02D9 | č = c+U+030C | ʟ = U+029F"
+  },
+  "12": {
+   "text": "The next morning they awoke, and"
+  },
+  "13": {
+   "text": "he sent (the woman) back. He said,"
+  },
+  "14": {
+   "text": "“Not without reason were you deserted"
+  },
+  "15": {
+   "text": "by your husband. You have a home,"
+  },
+  "16": {
+   "text": "let me convey you there.” He con-"
+  },
+  "17": {
+   "text": "veyed her to her father, took her there,"
+  },
+  "18": {
+   "text": "and said to his father-in-law, “Oh, but"
+  },
+  "19": {
+   "text": "I cannot keep watch of her!”"
+  },
+  "20": {
+   "text": "ɪrg̣aˊtɪk ŭm kɪyeˊwkwäᵋt, rɪleˊrkɪnin. 5",
+   "native": "ɪrg̣aˊtɪk ŭm kɪyeˊwkwäᵋt rɪleˊrkɪnin",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "21": {
+   "text": "Iˊunin: “Attaˊum uwäᵋˊqučita ᴇˊnku",
+   "native": "Iˊunin Attaˊum uwäᵋˊqučita ᴇˊnku",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C | ᴇ = U+1D07",
+   "as_printed": {
+    "Attaˊum": "two t letters, each with its own stem and crossbar",
+    "uwäᵋˊqučita": "ends in plain a, no dots over it"
+   },
+   "second": {
+    "37": {
+     "read": "“Attaˊum",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "66": {
+     "read": "uwäᵋˊqučita",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "g̣eˊtčɪg̣ɪt. Opoˊpɵ g̣araiˊ-g̣ɪt, mɪnleˊg̣ɪt.”",
+   "native": "g̣eˊtčɪg̣ɪt Opoˊpɵ g̣araiˊ-g̣ɪt mɪnleˊg̣ɪt",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ɵ = U+0275"
+  },
+  "23": {
+   "text": "ᴇʟɪˊg̣êtɪ rɪleˊnnin, rɪpkireˊnnin, mataˊlɪn",
+   "native": "ᴇʟɪˊg̣êtɪ rɪleˊnnin rɪpkireˊnnin mataˊlɪn",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302",
+   "as_printed": {
+    "ᴇʟɪˊg̣êtɪ": "stress stands before the g, none after the ê",
+    "rɪleˊnnin": "second letter small capital I, third a tall l"
+   },
+   "second": {
+    "10": {
+     "read": "ᴇʟɪˊg̣êtɪ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "32": {
+     "read": "rɪleˊnnin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "iˊunin: “G̣uq, aˊmên ŭm g̣ŭmnaˊn iᵋˊtɪk",
+   "native": "iˊunin G̣uq aˊmên ŭm g̣ŭmnaˊn iᵋˊtɪk",
+   "resolved": "ˊ = U+02CA | G̣ = G+U+0323 | ê = e+U+0302 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᵋ = U+1D4B | ɪ = U+026A"
+  },
+  "25": {
+   "text": "g̣ɪnřɪˊtɪk tɪlvaˊwkwaᵋn.”",
+   "native": "g̣ɪnřɪˊtɪk tɪlvaˊwkwaᵋn",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ř = r+U+030C | ˊ = U+02CA | ᵋ = U+1D4B",
+   "as_printed": {
+    "tɪlvaˊwkwaᵋn": "last letter an n"
+   },
+   "second": {
+    "66": {
+     "read": "tɪlvaˊwkwaᵋn.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "10"
+  },
+  "27": {
+   "text": "They wanted to marry her to an"
+  },
+  "28": {
+   "text": "(earthly) man. But she refused. Then"
+  },
+  "29": {
+   "text": "the father said, “Whom will you marry,"
+  },
+  "30": {
+   "text": "a keˊlᴇ will you marry?” On the next",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "31": {
+   "text": "day, when she was (walking) in the"
+  },
+  "32": {
+   "text": "(open) land, a man came to her. He"
+  },
+  "33": {
+   "text": "said to her, “There, let us go home!”"
+  },
+  "34": {
+   "text": "— “I do not want that!” — “Your"
+  },
+  "35": {
+   "text": "father has invited me to marry you.”"
+  },
+  "36": {
+   "text": "He took her to his home. The home"
+  },
+  "37": {
+   "text": "was of stone. There were worms in it."
+  },
+  "38": {
+   "text": "This man was feeding on worms."
+  },
+  "39": {
+   "text": "Orawêʟ̣êˊtɪ ralêkaˊuñonên, nɪˊnkätqin.",
+   "native": "Orawêʟ̣êˊtɪ ralêkaˊuñonên nɪˊnkätqin",
+   "resolved": "ê = e+U+0302 | ʟ̣ = U+029F+U+0323 | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308",
+   "as_printed": {
+    "Orawêʟ̣êˊtɪ": "capital O, roof on both e, stress after the second"
+   },
+   "second": {
+    "14": {
+     "read": "Orawêʟ̣êˊtɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "Luˊur iˊunin: “Reᵋˊqäk ŭm qäliˊketyiᵋ,",
+   "native": "Luˊur iˊunin Reᵋˊqäk ŭm qäliˊketyiᵋ",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ä = a+U+0308 | ŭ = u+U+0306",
+   "as_printed": {
+    "Reᵋˊqäk": "raised open e before the stress"
+   },
+   "second": {
+    "48": {
+     "read": "“Reᵋˊqäk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "keˊlek ŭm qäliˊket.” Qolêˊ-t-aᵋloˊ nu-",
+   "native": "keˊlek ŭm qäliˊket Qolêˊ-t-aᵋloˊ nu-",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ä = a+U+0308 | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "42": {
+   "text": "teˊg̣čik qlaˊula yoᵋˊnên. Iˊunin: “Tag̣aˊm,",
+   "native": "teˊg̣čik qlaˊula yoᵋˊnên Iˊunin Tag̣aˊm",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | č = c+U+030C | ᵋ = U+1D4B | ê = e+U+0302"
+  },
+  "43": {
+   "text": "mɪnraˊg̣tɪmɪk.” — “Tɪnkäeˊrkɪn.” — 15",
+   "native": "mɪnraˊg̣tɪmɪk Tɪnkäeˊrkɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308",
+   "as_printed": {
+    "mɪnraˊg̣tɪmɪk": "no hyphen after mɪn",
+    "Tɪnkäeˊrkɪn": "a k after the n, no hyphen after the r"
+   },
+   "second": {
+    "17": {
+     "read": "mɪnraˊg̣tɪmɪk.”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "“Tɪnkäeˊrkɪn.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "“ᴇʟɪˊg̣ä g̣omokaˊg̣tɪ nelikeˊwkut.” Rɪ-",
+   "native": "ᴇʟɪˊg̣ä g̣omokaˊg̣tɪ nelikeˊwkut Rɪ-",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308"
+  },
+  "45": {
+   "text": "raˊg̣tannên. Eˊnmen wuˊkwulhɪn ya-",
+   "native": "raˊg̣tannên Eˊnmen wuˊkwulhɪn ya-",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ɪ = U+026A"
+  },
+  "46": {
+   "text": "raˊñɪ, eˊnmen kɪˊmɪlhɪn, kɪmäˊ nɪteiˊñet-",
+   "native": "raˊñɪ eˊnmen kɪˊmɪlhɪn kɪmäˊ nɪteiˊñet-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ä = a+U+0308",
+   "as_printed": {
+    "nɪteiˊñetqin": "third letter a t, broken over the line end",
+    "kɪˊmɪlhɪn": "stress after the first ɪ"
+   },
+   "second": {
+    "86": {
+     "read": "mäˊ nɪteiˊñet-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "45": {
+     "read": "men kɪˊmɪlhɪn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "qin ᴇnqaˊn oraˊwêʟ̣an.",
+   "native": "qin ᴇnqaˊn oraˊwêʟ̣an",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ê = e+U+0302 | ʟ̣ = U+029F+U+0323"
+  },
+  "48": {
+   "text": "The woman felt disgusted. “Why"
+  },
+  "49": {
+   "text": "do you not eat?” — “We do not feed"
+  },
+  "50": {
+   "text": "on such things!” — “On what, then,"
+  },
+  "51": {
+   "text": "do you feed?” — “We feed on meat.” —"
+  },
+  "52": {
+   "text": "“Oh, well! I will go and procure meat.”"
+  },
+  "53": {
+   "text": "He killed a mouse. “Why do you"
+  },
+  "54": {
+   "text": "not eat?” — “We do not feed on such"
+  },
+  "55": {
+   "text": "things.” — “On what, then, do you"
+  },
+  "56": {
+   "text": "feed?” — “We feed on seal.” — “Oh,"
+  },
+  "57": {
+   "text": "well! I will bring that.” He brought"
+  },
+  "58": {
+   "text": "a sea-worm."
+  },
+  "59": {
+   "text": "Ñeˊwän nɪyig̣ɪčheˊtqin. “Iam aqamɪˊt- 20",
+   "native": "Ñeˊwän nɪyig̣ɪčheˊtqin Iam aqamɪˊt-",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C",
+   "as_printed": {
+    "aqamɪˊt-": "begins with a"
+   },
+   "second": {
+    "82": {
+     "read": "aqamɪˊt-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "60": {
+   "text": "vaka vaˊrkɪn?” — “Muˊri eˊʟe ᴇñniˊn˙-",
+   "native": "vaka vaˊrkɪn Muˊri eˊʟe ᴇñniˊn˙-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ʟ = U+029F | ᴇ = U+1D07 | ñ = n+U+0303 | ˙ = U+02D9",
+   "as_printed": {
+    "ᴇñniˊn˙vaˊla": "ñ then n, raised dot before the line-end hyphen"
+   },
+   "second": {
+    "88": {
+     "read": "eˊʟe ᴇñniˊn˙-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "61": {
+   "text": "vaˊla aqamɪˊtvakälê-mɵˊrê.” — “Reˊqäm",
+   "native": "vaˊla aqamɪˊtvakälê-mɵˊrê Reˊqäm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308 | ê = e+U+0302 | ɵ = U+0275",
+   "as_printed": {
+    "Reˊqäm": "ends in m"
+   },
+   "second": {
+    "91": {
+     "read": "“Reˊqäm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "62": {
+   "text": "nɪqamɪˊtva-tɵrê?” — “Tekiˊčhä.” — “Eeˊ,",
+   "native": "nɪqamɪˊtva-tɵrê Tekiˊčhä Eeˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ɵ = U+0275 | ê = e+U+0302 | č = c+U+030C | ä = a+U+0308"
+  },
+  "63": {
+   "text": "tam! Mɪtakêčhɪntaˊak.” Pɪpᴇˊkɪlhɪn",
+   "native": "tam Mɪtakêčhɪntaˊak Pɪpᴇˊkɪlhɪn",
+   "resolved": "ɪ = U+026A | ê = e+U+0302 | č = c+U+030C | ˊ = U+02CA | ᴇ = U+1D07",
+   "as_printed": {
+    "Pɪpᴇˊkɪlhɪn": "capital P, then small capital I"
+   },
+   "second": {
+    "83": {
+     "read": "Pɪpᴇˊkɪlhɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "64": {
+   "text": "nênaˊnmŭqên. “Reˊqärkɪn aqamɪˊtvaka?” 25",
+   "native": "nênaˊnmŭqên Reˊqärkɪn aqamɪˊtvaka",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ŭ = u+U+0306 | ä = a+U+0308 | ɪ = U+026A"
+  },
+  "65": {
+   "text": "— “Muˊri eˊʟe ᴇn˙ñiˊn-vaˊla aqamɪˊtva-",
+   "native": "Muˊri eˊʟe ᴇn˙ñiˊn-vaˊla aqamɪˊtva-",
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A",
+   "as_printed": {
+    "ᴇn˙ñiˊn-vaˊla": "no raised dot before the hyphen"
+   },
+   "second": {
+    "54": {
+     "read": "eˊʟe ᴇn˙ñiˊn-vaˊla",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "66": {
+   "text": "kälê-mɵˊrê.” — “Reˊqäm nɪqamɪˊtva-",
+   "native": "kälê-mɵˊrê Reˊqäm nɪqamɪˊtva-",
+   "resolved": "ä = a+U+0308 | ê = e+U+0302 | ɵ = U+0275 | ˊ = U+02CA | ɪ = U+026A"
+  },
+  "67": {
+   "text": "tɵˊrê.” — “Mêˊmɪla.” — “E, tam, mɪnaˊg̣-",
+   "native": "tɵˊrê Mêˊmɪla E tam mɪnaˊg̣-",
+   "resolved": "ɵ = U+0275 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | g̣ = g+U+0323",
+   "as_printed": {
+    "Mêˊmɪla": "ends in a"
+   },
+   "second": {
+    "37": {
+     "read": "“Mêˊmɪla.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "68": {
+   "text": "tatyaᵋn.” Añqaˊ-kɪmɪˊlhɪn reˊnnin.",
+   "native": "tatyaᵋn Añqaˊ-kɪmɪˊlhɪn reˊnnin",
+   "resolved": "ᵋ = U+1D4B | ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A",
+   "as_printed": {
+    "reˊnnin": "second letter e"
+   },
+   "second": {
+    "87": {
+     "read": "reˊnnin.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "69": {
+   "text": "“Why do you not eat?” — “How"
+  },
+  "70": {
+   "text": "can I eat a worm? It is disgusting.”"
+  },
+  "71": {
+   "text": "— “What, then, do you feed on?” —"
+  },
+  "72": {
+   "text": "“We feed on meat of the wild rein-"
+  },
+  "73": {
+   "text": "deer.” He brought a marmot. “Why"
+  },
+  "74": {
+   "text": "“Reˊqärkɪn aqamɪˊtvaka?” — “Miˊñ- 30",
+   "native": "Reˊqärkɪn aqamɪˊtvaka Miˊñ-",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "75": {
+   "text": "kri kɪmɪˊlhɪn minuˊäᵋn? Yêgɪčɪˊɪrg̣ɪn.”",
+   "native": "kri kɪmɪˊlhɪn minuˊäᵋn Yêgɪčɪˊɪrg̣ɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ê = e+U+0302 | č = c+U+030C | g̣ = g+U+0323",
+   "as_printed": {
+    "kɪmɪˊlhɪn": "stress after the second ɪ"
+   },
+   "second": {
+    "22": {
+     "read": "kri kɪmɪˊlhɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "76": {
+   "text": "— “Reˊqäm nɪteiˊñet-tuˊri?” — “Elveˊ-",
+   "native": "Reˊqäm nɪteiˊñet-tuˊri Elveˊ-",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "77": {
+   "text": "tulä nɪteiˊñen-muˊri.” Yiˊleil reˊnnin.",
+   "native": "tulä nɪteiˊñen-muˊri Yiˊleil reˊnnin",
+   "resolved": "ä = a+U+0308 | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "Yiˊleil": "e then i after the l"
+   },
+   "second": {
+    "67": {
+     "read": "Yiˊleil",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "78": {
+   "text": "“Reˊqärkɪn aqamɪˊtvaka?” — “Eˊʟe",
+   "native": "Reˊqärkɪn aqamɪˊtvaka Eˊʟe",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ʟ = U+029F"
+  }
+ }
+}

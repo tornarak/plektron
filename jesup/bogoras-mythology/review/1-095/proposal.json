@@ -1,0 +1,409 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "93"
+  },
+  "2": {
+   "text": "People. I bring back to life those"
+  },
+  "3": {
+   "text": "wronged by the keˊlet.”",
+   "native": "keˊlet",
+   "resolved": "ˊ = U+02CA"
+  },
+  "4": {
+   "text": "Keleˊtä rɪnêkaˊwg̣o ninetenyeg̣teˊčh-i-",
+   "native": "Keleˊtä rɪnêkaˊwg̣o ninetenyeg̣teˊčh-i-",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323 | č = c+U+030C"
+  },
+  "5": {
+   "text": "ŭm.”",
+   "native": "ŭm",
+   "resolved": "ŭ = u+U+0306"
+  },
+  "6": {
+   "text": "“Indeed, give me my wife! Then"
+  },
+  "7": {
+   "text": "also will I give you the means of"
+  },
+  "8": {
+   "text": "walking around in secret.” — “There,"
+  },
+  "9": {
+   "text": "I do not want it. You may walk in"
+  },
+  "10": {
+   "text": "secret. I know you well. Not even"
+  },
+  "11": {
+   "text": "a single hair (sent by you) would reach"
+  },
+  "12": {
+   "text": "me here.” — “Then I will also give"
+  },
+  "13": {
+   "text": "you the incantation for making one"
+  },
+  "14": {
+   "text": "lame.”¹ — “No, you are only the"
+  },
+  "15": {
+   "text": "cause of my anxiety. So the incanta-"
+  },
+  "16": {
+   "text": "tion for making people lame is of your"
+  },
+  "17": {
+   "text": "making. And probably also it is you"
+  },
+  "18": {
+   "text": "who cause the vomiting of blood.”"
+  },
+  "19": {
+   "text": "“Qaiˊvᴇ qineˊilhiᵋ ñeˊwän. Uʟiˊi",
+   "native": "Qaiˊvᴇ qineˊilhiᵋ ñeˊwän Uʟiˊi",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ᵋ = U+1D4B | ñ = n+U+0303 | ä = a+U+0308 | ʟ = U+029F"
+  },
+  "20": {
+   "text": "g̣ŭmnaˊn atčaˊta leiˊwukin miˊilhɪr.” —",
+   "native": "g̣ŭmnaˊn atčaˊta leiˊwukin miˊilhɪr",
+   "resolved": "g̣ = g+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A"
+  },
+  "21": {
+   "text": "“G̣uˊnä, raˊqalqal. Atčaˊta qäleiˊwuiᵋ. 5",
+   "native": "G̣uˊnä raˊqalqal Atčaˊta qäleiˊwuiᵋ",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "22": {
+   "text": "G̣ŭmnaˊn tañ-lɪˊê nineˊlhɪ-ŭm tuˊri. ɪˊmɪ",
+   "native": "G̣ŭmnaˊn tañ-lɪˊê nineˊlhɪ-ŭm tuˊri ɪˊmɪ",
+   "resolved": "G̣ = G+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ê = e+U+0302",
+   "as_printed": {
+    "nineˊlhɪ-ŭm": "ɪ with no dot before a hyphen, no i between the hyphens",
+    "tuˊri": "begins with t, crossbar and no M"
+   },
+   "second": {
+    "56": {
+     "read": "nineˊlhɪ-ŭm",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "tuˊri. ɪˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "ñouñouˊlɪñɪn eˊʟe wuˊtku epkiˊrkälin",
+   "native": "ñouñouˊlɪñɪn eˊʟe wuˊtku epkiˊrkälin",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ʟ = U+029F | ä = a+U+0308"
+  },
+  "24": {
+   "text": "gŭˊmuk.” — “Uʟiˊi eᵋiuˊtin miˊilhɪt.” —",
+   "native": "gŭˊmuk Uʟiˊi eᵋiuˊtin miˊilhɪt",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ʟ = U+029F | ᵋ = U+1D4B | ɪ = U+026A",
+   "as_printed": {
+    "gŭˊmuk": "no dot under the g at 4x"
+   },
+   "second": {
+    "8": {
+     "read": "gŭˊmuk.” —",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "“Eˊʟe. G̣ŭˊmɪk liˊen˙ añaˊčɪrg-ê-g̣ɪt. Uˊri",
+   "native": "Eˊʟe G̣ŭˊmɪk liˊen˙ añaˊčɪrg-ê-g̣ɪt Uˊri",
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | G̣ = G+U+0323 | ŭ = u+U+0306 | ɪ = U+026A | ˙ = U+02D9 | ñ = n+U+0303 | č = c+U+030C | ê = e+U+0302 | g̣ = g+U+0323",
+   "as_printed": {
+    "añaˊčɪrg-ê-g̣ɪt": "no dot under the first g, dot under the second",
+    "Uˊri": "begins with a capital U, no M; the U is broken at its head"
+   },
+   "second": {
+    "68": {
+     "read": "añaˊčɪrg-ê-g̣ɪt.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "95": {
+     "read": "Uˊri",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "ñan g̣ɪniˊn rɪtomg̣aˊwg̣o eᵋiuˊtin. Euñaˊn 10",
+   "native": "ñan g̣ɪniˊn rɪtomg̣aˊwg̣o eᵋiuˊtin Euñaˊn",
+   "resolved": "ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "as_printed": {
+    "Euñaˊn": "the stress stands after the a, none after the E"
+   },
+   "second": {
+    "85": {
+     "read": "Euñaˊn 10",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "g̣ɪnaˊn inenmuʟig̣releˊt-i-g̣ɪt.”",
+   "native": "g̣ɪnaˊn inenmuʟig̣releˊt-i-g̣ɪt",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ʟ = U+029F"
+  },
+  "28": {
+   "text": "“Oh, indeed, give me my wife!” —"
+  },
+  "29": {
+   "text": "“Oh, I will not!” — “I also am (capable)"
+  },
+  "30": {
+   "text": "of stealing men.” — “You also steal"
+  },
+  "31": {
+   "text": "men. Therefore (their) promised gifts"
+  },
+  "32": {
+   "text": "do not come to me. You are simply"
+  },
+  "33": {
+   "text": "a source of anxiety to me.”"
+  },
+  "34": {
+   "text": "“G̣uˊnä, qaiˊvᴇ qineˊilhiᵋ ñeˊwän.” —",
+   "native": "G̣uˊnä qaiˊvᴇ qineˊilhiᵋ ñeˊwän",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ᴇ = U+1D07 | ᵋ = U+1D4B | ñ = n+U+0303"
+  },
+  "35": {
+   "text": "“G̣uˊnä, qarêˊm.” — “Neˊmäqäi g̣ŭm-",
+   "native": "G̣uˊnä qarêˊm Neˊmäqäi g̣ŭm-",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ê = e+U+0302 | g̣ = g+U+0323 | ŭ = u+U+0306"
+  },
+  "36": {
+   "text": "naˊn tuleˊtä nineˊntɪ-ŭm oraˊwêʟ̣at.” —",
+   "native": "naˊn tuleˊtä nineˊntɪ-ŭm oraˊwêʟ̣at",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302 | ʟ = U+029F | ʟ̣ = ʟ+U+0323",
+   "as_printed": {
+    "nineˊntɪ-ŭm": "begins with n"
+   },
+   "second": {
+    "49": {
+     "read": "nineˊntɪ-ŭm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "“ᴇnqaˊn g̣ɪnaˊn tuleˊtä nineˊntɪ-g̣ɪt. 15",
+   "native": "ᴇnqaˊn g̣ɪnaˊn tuleˊtä nineˊntɪ-g̣ɪt",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308"
+  },
+  "38": {
+   "text": "Čeˊmɪt g̣ŭˊmuk ênaˊtvat epkiˊrkä nɪtvaˊ-",
+   "native": "Čeˊmɪt g̣ŭˊmuk ênaˊtvat epkiˊrkä nɪtvaˊ-",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ŭ = u+U+0306 | ê = e+U+0302 | ä = a+U+0308",
+   "as_printed": {
+    "Čeˊmɪt": "ɪ with no dot and no middle bar in the second syllable",
+    "g̣ŭˊmuk": "dot under the g, u after the m"
+   },
+   "second": {
+    "8": {
+     "read": "Čeˊmɪt",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "25": {
+     "read": "Čeˊmɪt g̣ŭˊmuk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "qên. Liˊen˙ g̣ŭˊmuk añaˊčɪrg-ê-g̣ɪt.”",
+   "native": "qên Liˊen˙ g̣ŭˊmuk añaˊčɪrg-ê-g̣ɪt",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ˙ = U+02D9 | g̣ = g+U+0323 | ŭ = u+U+0306 | ñ = n+U+0303 | č = c+U+030C | ɪ = U+026A",
+   "as_printed": {
+    "añaˊčɪrg-ê-g̣ɪt": "no dot under the first g, dot under the second"
+   },
+   "second": {
+    "74": {
+     "read": "añaˊčɪrg-ê-g̣ɪt.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "“Then will I also give you an incan-"
+  },
+  "41": {
+   "text": "tation for weakening (people).” — “But"
+  },
+  "42": {
+   "text": "to what purpose shall I use it? Evidently"
+  },
+  "43": {
+   "text": "it is you who lie in ambush (trying to"
+  },
+  "44": {
+   "text": "kill) every (living) thing. From this"
+  },
+  "45": {
+   "text": "time on I shall know you. You are"
+  },
+  "46": {
+   "text": "only a source of suffering for other"
+  },
+  "47": {
+   "text": "people, a source of anguish to them.”"
+  },
+  "48": {
+   "text": "“Uʟiˊi tênanᴇᵋiaiˊ êˊwg̣an miˊilhɪt.” —",
+   "native": "Uʟiˊi tênanᴇᵋiaiˊ êˊwg̣an miˊilhɪt",
+   "resolved": "ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ᴇ = U+1D07 | ᵋ = U+1D4B | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "49": {
+   "text": "“G̣ŭmnaˊn ŭm vai reˊqu trayaˊaaᵋn?",
+   "native": "G̣ŭmnaˊn ŭm vai reˊqu trayaˊaaᵋn",
+   "resolved": "G̣ = G+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "50": {
+   "text": "ᴇn˙ñataˊl ŭm iˊppe g̣ɪnaˊn iˊme räᵋˊnut 20",
+   "native": "ᴇn˙ñataˊl ŭm iˊppe g̣ɪnaˊn iˊme räᵋˊnut",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ˊ = U+02CA | ŭ = u+U+0306 | g̣ = g+U+0323 | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "51": {
+   "text": "em-g̣ɪnřiˊtä nineˊntɪ-g̣ɪt. ᴇn˙ñataˊl ŭm",
+   "native": "em-g̣ɪnřiˊtä nineˊntɪ-g̣ɪt ᴇn˙ñataˊl ŭm",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ř = r+U+030C | ˊ = U+02CA | ä = a+U+0308 | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ŭ = u+U+0306"
+  },
+  "52": {
+   "text": "liˊi tɪˊlhɪ-g̣ɪr. Liˊen˙ tumuˊg̣ tawêmên˙-",
+   "native": "liˊi tɪˊlhɪ-g̣ɪr Liˊen˙ tumuˊg̣ tawêmên˙-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ˙ = U+02D9 | ê = e+U+0302",
+   "as_printed": {
+    "tɪˊlhɪ-g̣ɪr": "ends in r"
+   },
+   "second": {
+    "25": {
+     "read": "liˊi tɪˊlhɪ-g̣ɪr.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "53": {
+   "text": "ñɪˊɪrg̣-ê-g̣ɪr, g̣ɪloˊurg̣-ê-g̣ɪr.”",
+   "native": "ñɪˊɪrg̣-ê-g̣ɪr g̣ɪloˊurg̣-ê-g̣ɪr",
+   "resolved": "ñ = n+U+0303 | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302"
+  },
+  "54": {
+   "text": "“Oh, give me my wife!” — “Oh,"
+  },
+  "55": {
+   "text": "I will not give her to you. Get her"
+  },
+  "56": {
+   "text": "out yourself.” — “Then I will also"
+  },
+  "57": {
+   "text": "give you the whale incantation.” —"
+  },
+  "58": {
+   "text": "“I am not in need of hunting animals."
+  },
+  "59": {
+   "text": "I myself give food also to the whale.”"
+  },
+  "60": {
+   "text": "“G̣uˊnä, qineˊilhiᵋ ñeˊwän!” — “G̣uˊnä,",
+   "native": "G̣uˊnä qineˊilhiᵋ ñeˊwän G̣uˊnä",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303"
+  },
+  "61": {
+   "text": "qarêˊm miˊilhɪr. G̣ɪnaˊn činiˊt qag̣toˊg̣ɪn.” 25",
+   "native": "qarêˊm miˊilhɪr G̣ɪnaˊn činiˊt qag̣toˊg̣ɪn",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | G̣ = G+U+0323 | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "62": {
+   "text": "— “Uʟiˊi raᵋw-êˊwg̣an miˊilhɪr.” —",
+   "native": "Uʟiˊi raᵋw-êˊwg̣an miˊilhɪr",
+   "resolved": "ʟ = U+029F | ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "63": {
+   "text": "“Qarêmenaiˊ-g̣ŭm g̣ɪnniˊ-ñɪˊttɪlɪlqäl-i-ŭm.",
+   "native": "Qarêmenaiˊ-g̣ŭm g̣ɪnniˊ-ñɪˊttɪlɪlqäl-i-ŭm",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ŭ = u+U+0306 | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308",
+   "as_printed": {
+    "Qarêmenaiˊ-g̣ŭm": "a roof on the first e only, none on the second"
+   },
+   "second": {
+    "19": {
+     "read": "“Qarêmenaiˊ-g̣ŭ□",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "64": {
+   "text": "G̣ŭmnaˊn ŭm ninenteiñeteˊw-i-ŭm reᵋw.”",
+   "native": "G̣ŭmnaˊn ŭm ninenteiñeteˊw-i-ŭm reᵋw",
+   "resolved": "G̣ = G+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "65": {
+   "text": "“Oh, give me my wife! I will give"
+  },
+  "66": {
+   "text": "you [this one, what is its name?]"
+  },
+  "67": {
+   "text": "epilepsy.” — “But, surely, I have no"
+  },
+  "68": {
+   "text": "desire for this thing. You are an ob-"
+  },
+  "69": {
+   "text": "ject to be shunned by other people."
+  },
+  "70": {
+   "text": "“G̣uˊnä qineˊilhiᵋ-m ñeˊwän. ɪnaˊn",
+   "native": "G̣uˊnä qineˊilhiᵋ-m ñeˊwän ɪnaˊn",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "71": {
+   "text": "niˊrkɪñut miˊilhɪr, ɪnaˊn iteˊyun miˊilhɪr.” 30",
+   "native": "niˊrkɪñut miˊilhɪr ɪnaˊn iteˊyun miˊilhɪr",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "72": {
+   "text": "— “Aˊmᴇn ŭm gŭmnaˊn iᵋˊtɪk ᴇnqaˊn",
+   "native": "Aˊmᴇn ŭm gŭmnaˊn iᵋˊtɪk ᴇnqaˊn",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ᵋ = U+1D4B | ɪ = U+026A",
+   "as_printed": {
+    "gŭmnaˊn": "no dot under the g at 4x"
+   },
+   "second": {
+    "47": {
+     "read": "gŭmnaˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "73": {
+   "text": "teg̣g̣eˊñu luñ-ɪˊlhɪlɪn. Liˊen˙ tumuˊk",
+   "native": "teg̣g̣eˊñu luñ-ɪˊlhɪlɪn Liˊen˙ tumuˊk",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9"
+  },
+  "74": {
+   "text": "korg̣uˊurg̣-ê-g̣ɪt. G̣ŭm g̣iˊwä ᴇn˙ñoˊt:",
+   "native": "korg̣uˊurg̣-ê-g̣ɪt G̣ŭm g̣iˊwä ᴇn˙ñoˊt",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | G̣ = G+U+0323 | ŭ = u+U+0306 | ä = a+U+0308 | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303"
+  },
+  "75": {
+   "text": "¹ Compare Vol. VII, p. 479."
+  }
+ }
+}

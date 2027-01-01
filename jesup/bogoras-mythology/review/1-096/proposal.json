@@ -1,0 +1,447 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "94"
+  },
+  "1": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "2": {
+   "text": "I was saying, ‘Oh, my! what being"
+  },
+  "3": {
+   "text": "acts like this?’ And it is you.” —"
+  },
+  "4": {
+   "text": "“Oh, give me my wife!”"
+  },
+  "5": {
+   "text": "‘G̣u, tɪteˊñet ñot, raᵋ-vaˊɪrg̣a ᴇn˙ñiˊn˙",
+   "native": "G̣u tɪteˊñet ñot raᵋ-vaˊɪrg̣a ᴇn˙ñiˊn˙",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | g̣ = g+U+0323 | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "6": {
+   "text": "rɪˊtɪrkɪnin?’ Eˊuñan g̣ɪnaˊn.” — “G̣uˊnä",
+   "native": "rɪˊtɪrkɪnin Eˊuñan g̣ɪnaˊn G̣uˊnä",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | G̣ = G+U+0323 | ä = a+U+0308"
+  },
+  "7": {
+   "text": "qineˊilhiᵋ ñeˊwän!”",
+   "native": "qineˊilhiᵋ ñeˊwän",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ñ = n+U+0303 | ä = a+U+0308"
+  },
+  "8": {
+   "text": "Then at last the Creator¹ said to"
+  },
+  "9": {
+   "text": "his wife, “Open the trunk!” He said,"
+  },
+  "10": {
+   "text": "“Gracious! you are truly a murderer"
+  },
+  "11": {
+   "text": "of men. Why (in truth) are you living?"
+  },
+  "12": {
+   "text": "Look here! I am really a god.² Look"
+  },
+  "13": {
+   "text": "here! I will put you in.”"
+  },
+  "14": {
+   "text": "Qän˙veˊr ñeˊwän iˊunin Tênantɵˊm-",
+   "native": "Qän˙veˊr ñeˊwän iˊunin Tênantɵˊm-",
+   "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303 | ê = e+U+0302 | ɵ = U+0275"
+  },
+  "15": {
+   "text": "g̣ɪña, “Ceˊñɪl qänveˊntetyiᵋ.” Iˊunin, 5",
+   "native": "g̣ɪña Ceˊñɪl qänveˊntetyiᵋ Iˊunin",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B",
+   "as_printed": {
+    "Ceˊñɪl": "no caron over the capital C"
+   },
+   "second": {
+    "25": {
+     "read": "“Ceˊñɪl",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "“ɪnaˊnqên ŭm, yäqqäiˊ oraˊwêʟa-taiñatɪč-",
+   "native": "ɪnaˊnqên ŭm yäqqäiˊ oraˊwêʟa-taiñatɪč-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ä = a+U+0308 | ʟ = U+029F | ñ = n+U+0303 | č = c+U+030C"
+  },
+  "17": {
+   "text": "haˊtɪl-ê-g̣ɪt? Mêˊñko reˊqu iuleˊerkɪn?",
+   "native": "haˊtɪl-ê-g̣ɪt Mêˊñko reˊqu iuleˊerkɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323 | ñ = n+U+0303",
+   "as_printed": {
+    "iuleˊerkɪn": "no l between i and u"
+   },
+   "second": {
+    "84": {
+     "read": "iuleˊerkɪn?",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "Aˊnɪqun, iˊppequn ŭm vai vaˊɪrg̣ê-ŭm.",
+   "native": "Aˊnɪqun iˊppequn ŭm vai vaˊɪrg̣ê-ŭm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | g̣ = g+U+0323 | ê = e+U+0302",
+   "as_printed": {
+    "iˊppequn": "two p printed"
+   },
+   "second": {
+    "36": {
+     "read": "iˊppequn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Aˊnɪqun ŭm, kɪtaˊm mɪnyoˊwkut.”",
+   "native": "Aˊnɪqun ŭm kɪtaˊm mɪnyoˊwkut",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306"
+  },
+  "20": {
+   "text": "Then he put him in. And the sky"
+  },
+  "21": {
+   "text": "was obscured. It grew dark. No light"
+  },
+  "22": {
+   "text": "was left. (The Zenith) asked him,"
+  },
+  "23": {
+   "text": "“Well, now, are you still so (importu-"
+  },
+  "24": {
+   "text": "nate) as before?”"
+  },
+  "25": {
+   "text": "Eˊnmen yoˊnên. Eˊnmen vai yêˊêčhɪn 10",
+   "native": "Eˊnmen yoˊnên Eˊnmen vai yêˊêčhɪn",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | ɪ = U+026A"
+  },
+  "26": {
+   "text": "nimñɪtäˊtyiᵋ, wusqŭmčɪkuruˊiᵋ, uiˊñâ akêˊ-",
+   "native": "nimñɪtäˊtyiᵋ wusqŭmčɪkuruˊiᵋ uiˊñâ akêˊ-",
+   "resolved": "ñ = n+U+0303 | ɪ = U+026A | ä = a+U+0308 | ˊ = U+02CA | ᵋ = U+1D4B | ŭ = u+U+0306 | č = c+U+030C | â = a+U+0302 | ê = e+U+0302",
+   "as_printed": {
+    "uiˊñâ": "a roof over the a"
+   },
+   "second": {
+    "79": {
+     "read": "uruˊiᵋ, uiˊñâ akê",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "rɪka neˊlyiᵋ. Nênaˊmñɪloqên, “Amtoˊ,",
+   "native": "rɪka neˊlyiᵋ Nênaˊmñɪloqên Amtoˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302 | ñ = n+U+0303"
+  },
+  "28": {
+   "text": "paˊnêna raraqɪčhaˊarkɪn?”",
+   "native": "paˊnêna raraqɪčhaˊarkɪn",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C"
+  },
+  "29": {
+   "text": "Then (the keˊlᴇ) spoke quite low:",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "30": {
+   "text": "“Really, you are killing me.” — “Well,"
+  },
+  "31": {
+   "text": "now, I tell you once more, ‘I am keeping"
+  },
+  "32": {
+   "text": "watch on the Lower People.’ Well,"
+  },
+  "33": {
+   "text": "now, are you still as importunate as"
+  },
+  "34": {
+   "text": "before?” — “Oh, truly, (no!) I am even"
+  },
+  "35": {
+   "text": "defecating into my own trousers.”"
+  },
+  "36": {
+   "text": "Eˊnmen meˊrinře g̣awêthauˊñolên,",
+   "native": "Eˊnmen meˊrinře g̣awêthauˊñolên",
+   "resolved": "ˊ = U+02CA | ř = r+U+030C | g̣ = g+U+0323 | ê = e+U+0302 | ñ = n+U+0303"
+  },
+  "37": {
+   "text": "“G̣uˊnâ, vai, eˊnmen ênaˊnmŭrkɪn.” — 15",
+   "native": "G̣uˊnâ vai eˊnmen ênaˊnmŭrkɪn",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | â = a+U+0302 | ê = e+U+0302 | ŭ = u+U+0306 | ɪ = U+026A",
+   "as_printed": {
+    "G̣uˊnâ": "a roof over the a"
+   },
+   "second": {
+    "9": {
+     "read": "“G̣uˊnâ, vai,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "“Amtoˊ, ñeˊwäk tiˊurkɪn-i-g̣ɪt, ‘G̣ŭm-",
+   "native": "Amtoˊ ñeˊwäk tiˊurkɪn-i-g̣ɪt G̣ŭm-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ɪ = U+026A | g̣ = g+U+0323 | G̣ = G+U+0323 | ŭ = u+U+0306"
+  },
+  "39": {
+   "text": "naˊn iuˊter-reˊmkɪn am-gɪnřêˊta nineˊntɪ-",
+   "native": "naˊn iuˊter-reˊmkɪn am-gɪnřêˊta nineˊntɪ-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ř = r+U+030C | ê = e+U+0302",
+   "as_printed": {
+    "am-gɪnřêˊta": "no dot under the g, looked at at 4x"
+   },
+   "second": {
+    "62": {
+     "read": "am-gɪnřêˊta",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "ŭm.’ Amtoˊ, paˊnêna raraqɪčhaˊtɪrkɪn?”",
+   "native": "ŭm Amtoˊ paˊnêna raraqɪčhaˊtɪrkɪn",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C"
+  },
+  "41": {
+   "text": "— “Guq, guˊnä, eˊnmeč quiˊmɪk taᵋlaˊ-",
+   "native": "Guq guˊnä eˊnmeč quiˊmɪk taᵋlaˊ-",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | ɪ = U+026A | ᵋ = U+1D4B",
+   "as_printed": {
+    "Guq": "no dot under the G, looked at at 4x",
+    "guˊnä": "no dot under the g, looked at at 4x"
+   },
+   "second": {
+    "12": {
+     "read": "— “Guq,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "28": {
+     "read": "“Guq, guˊnä,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "iorkɪn.”",
+   "native": "iorkɪn",
+   "resolved": "ɪ = U+026A"
+  },
+  "43": {
+   "text": "20"
+  },
+  "44": {
+   "text": "The Polar Star spoke to his wife,"
+  },
+  "45": {
+   "text": "(and then said,) “Open (the trunk) a"
+  },
+  "46": {
+   "text": "little!” She opened (it), and it grew"
+  },
+  "47": {
+   "text": "somewhat brighter. “Well, then, are"
+  },
+  "48": {
+   "text": "you still as importunate as before?” —"
+  },
+  "49": {
+   "text": "“Indeed, give me my wife!” He said"
+  },
+  "50": {
+   "text": "again to his wife, “Close the trunk.”"
+  },
+  "51": {
+   "text": "Ilukal-Eñeˊr g̣eñeˊwä g̣iˊulin, “Kiˊtkit",
+   "native": "Ilukal-Eñeˊr g̣eñeˊwä g̣iˊulin Kiˊtkit",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | E = U+0045",
+   "doubt": {
+    "Ilukal-Eñeˊr": "a bowl over the a of Ilukal"
+   },
+   "second": {
+    "16": {
+     "read": "Ilukăl-Eñeˊr",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "52": {
+   "text": "qänveˊntetyiᵋ.” — Ruwenteˊnnin. Eˊn-",
+   "native": "qänveˊntetyiᵋ Ruwenteˊnnin Eˊn-",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "53": {
+   "text": "men vai yêˊtvuêᵋ čɪˊmqŭk. “Amtoˊ,",
+   "native": "men vai yêˊtvuêᵋ čɪˊmqŭk Amtoˊ",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᵋ = U+1D4B | č = c+U+030C | ɪ = U+026A | ŭ = u+U+0306"
+  },
+  "54": {
+   "text": "paˊnêna raraqɪčhaˊtyêᵋ?” — “G̣uˊnä,",
+   "native": "paˊnêna raraqɪčhaˊtyêᵋ G̣uˊnä",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C | ᵋ = U+1D4B | G̣ = G+U+0323 | ä = a+U+0308"
+  },
+  "55": {
+   "text": "ñeˊwän qineˊilhiᵋ.” Neˊme ñeˊwäˊn iˊunin, 25",
+   "native": "ñeˊwän qineˊilhiᵋ Neˊme ñeˊwäˊn iˊunin",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B",
+   "as_printed": {
+    "ñeˊwäˊn": "two stress strokes, both printed"
+   },
+   "second": {
+    "67": {
+     "read": "eˊme ñeˊwäˊn iˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "56": {
+   "text": "“Qannɪmaˊtyɪn čeˊñɪl.”",
+   "native": "Qannɪmaˊtyɪn čeˊñɪl",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303"
+  },
+  "57": {
+   "text": "Then a tempest of snow came. [Even]"
+  },
+  "58": {
+   "text": "the sky was full of whirling snow. (Cre-"
+  },
+  "59": {
+   "text": "ator) asked (the keˊlᴇ) again, “Well,",
+   "native": "keˊlᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "60": {
+   "text": "now, will you disown me still?” —"
+  },
+  "61": {
+   "text": "“Oh, not from this time. It is bad."
+  },
+  "62": {
+   "text": "I am cold.” And he trembled from"
+  },
+  "63": {
+   "text": "cold. “Well, now! How are you now?”"
+  },
+  "64": {
+   "text": "— “You kill me altogether.” Again"
+  },
+  "65": {
+   "text": "he said to his wife, “Open the trunk"
+  },
+  "66": {
+   "text": "a little.” The storm subsided again."
+  },
+  "67": {
+   "text": "(The weather) cleared."
+  },
+  "68": {
+   "text": "Eˊnmen aᵋlɪg̣tɪˊyg̣ɪčhɪn pŭkiˊrg̣iᵋ. Rɪ-",
+   "native": "Eˊnmen aᵋlɪg̣tɪˊyg̣ɪčhɪn pŭkiˊrg̣iᵋ Rɪ-",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | ŭ = u+U+0306"
+  },
+  "69": {
+   "text": "peˊt ŭm vai yêˊêčhɪn g̣aᵋlɪg̣tɪyg̣ɪroˊlên.",
+   "native": "peˊt ŭm vai yêˊêčhɪn g̣aᵋlɪg̣tɪyg̣ɪroˊlên",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302 | č = c+U+030C | ɪ = U+026A | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "70": {
+   "text": "Eˊun nênamñɪloˊqên, “Amtoˊ, paˊnêna",
+   "native": "Eˊun nênamñɪloˊqên Amtoˊ paˊnêna",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "71": {
+   "text": "qraˊqu rineˊlhɪiᵋ?” — “Guq, qarêˊm iˊg̣ɪt. 30",
+   "native": "qraˊqu rineˊlhɪiᵋ Guq qarêˊm iˊg̣ɪt",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ê = e+U+0302 | g̣ = g+U+0323",
+   "as_printed": {
+    "Guq": "no dot under the G, looked at at 4x"
+   },
+   "second": {
+    "56": {
+     "read": "— “Guq, qa",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "72": {
+   "text": "Eᵋˊtqi tɪqêwg̣aññoˊaᵋk.” Eˊnmen g̣awê-",
+   "native": "Eᵋˊtqi tɪqêwg̣aññoˊaᵋk Eˊnmen g̣awê-",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "73": {
+   "text": "wralɪññoˊlên. “Amtoˊ, miñkeˊmil iˊg̣ɪt?”",
+   "native": "wralɪññoˊlên Amtoˊ miñkeˊmil iˊg̣ɪt",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "74": {
+   "text": "— “Yaᵋˊrat ŭm ênaˊnmŭrkɪn.” Neˊme",
+   "native": "Yaᵋˊrat ŭm ênaˊnmŭrkɪn Neˊme",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302 | ɪ = U+026A"
+  },
+  "75": {
+   "text": "ñeˊwän iˊunin, “Ceˊñɪl kiˊtkit qänveˊn-",
+   "native": "ñeˊwän iˊunin Ceˊñɪl kiˊtkit qänveˊn-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A",
+   "as_printed": {
+    "Ceˊñɪl": "no caron over the capital C"
+   },
+   "second": {
+    "49": {
+     "read": "“Ceˊñɪl",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "76": {
+   "text": "tetyiᵋ.” Neˊme uiˊña kɪtɪˊyg̣ɪn neˊlyiᵋ. 35",
+   "native": "tetyiᵋ Neˊme uiˊña kɪtɪˊyg̣ɪn neˊlyiᵋ",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "77": {
+   "text": "Meleˊtyiᵋ.",
+   "native": "Meleˊtyiᵋ",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "as_printed": {
+    "Meleˊtyiᵋ": "begins with a capital M"
+   },
+   "second": {
+    "45": {
+     "read": "Meleˊtyiᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "78": {
+   "text": "“Well, now, you disown me still?"
+  },
+  "79": {
+   "text": "“Amtoˊ, paˊnêna qraˊqu rineˊlhɪiᵋ?",
+   "native": "Amtoˊ paˊnêna qraˊqu rineˊlhɪiᵋ",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "80": {
+   "text": "¹ For the identity of the Polar Star, Dawn, Zenith, Creator, etc., compare. Vol. VII, p. 314.",
+   "misprint": {
+    "compare.": "compare"
+   }
+  },
+  "81": {
+   "text": "² Literally, “being.” Compare Vol. VII, p. 303."
+  }
+ }
+}
