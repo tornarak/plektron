@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-039.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-039.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-039" HPOS="589" VPOS="1265" WIDTH="3562" HEIGHT="5226"><TextLine ID="mz_4-039_l1" HPOS="1035" VPOS="1269" WIDTH="2679" HEIGHT="104" BASELINE="1040 1339 3714 1334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1035 1295 1040 1339 1040 1373 3709 1369 3714 1334 3701 1269 1057 1269 1035 1295"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-039_l2" HPOS="3948" VPOS="1265" WIDTH="177" HEIGHT="126" BASELINE="3948 1339 4125 1339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4121 1269 4108 1265 3948 1269 3948 1339 3948 1360 4017 1391 4021 1391 4026 1391 4030 1391 4125 1360 4125 1339 4121 1269 4121 1269"/>
+                        </Shape>
+                        <String CONTENT="197"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-039_l3" HPOS="598" VPOS="1508" WIDTH="3540" HEIGHT="104" BASELINE="602 1581 4138 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 1581 602 1612 4134 1607 4138 1573 4130 1508 598 1508 602 1581"/>
+                        </Shape>
+                        <String CONTENT="Where good bark was abundant, as in Botani Valley, these lodges were built on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-039_l4" HPOS="589" VPOS="1607" WIDTH="3545" HEIGHT="143" BASELINE="593 1702 4134 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 1702 593 1728 1759 1750 1763 1750 1768 1750 1859 1728 2782 1746 2786 1746 2955 1724 4099 1741 4104 1741 4108 1741 4112 1741 4134 1720 4134 1689 4125 1629 2977 1607 2973 1607 2968 1607 2964 1607 2938 1629 628 1616 624 1616 619 1616 615 1616 589 1629 593 1702"/>
+                        </Shape>
+                        <String CONTENT="the plan of the square type. Spruce, balsam fir, or black pine, in long strips"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-039_l5" HPOS="593" VPOS="1724" WIDTH="3537" HEIGHT="126" BASELINE="598 1811 4130 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 1811 598 1850 4125 1850 4130 1802 4121 1724 2591 1724 2587 1724 2331 1746 732 1728 728 1728 593 1750 598 1811"/>
+                        </Shape>
+                        <String CONTENT="and as wide as possible, was spread over the poles with the smooth side of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-039_l6" HPOS="593" VPOS="6010" WIDTH="3558" HEIGHT="147" BASELINE="598 6097 4151 6114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 6097 593 6123 632 6144 637 6144 641 6144 3137 6136 3267 6157 3272 6157 4147 6136 4151 6114 4151 6049 4052 6023 4047 6023 4043 6023 4039 6023 3974 6045 3848 6023 3844 6023 3610 6045 3458 6023 3454 6023 3345 6045 3263 6019 3259 6019 3254 6019 3250 6019 3189 6040 3064 6019 3059 6019 2392 6040 1993 6014 1989 6014 1785 6036 1555 6014 1551 6014 1547 6014 1490 6036 1421 6010 1417 6010 1412 6010 1274 6036 1009 6036 979 6010 975 6010 970 6010 966 6010 962 6010 905 6032 836 6010 832 6010 827 6010 598 6027 598 6097"/>
+                        </Shape>
+                        <String CONTENT="the bark out. The Lower Thompsons use cedar-bark only. Frequently the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-039_l7" HPOS="598" VPOS="6149" WIDTH="3536" HEIGHT="125" BASELINE="602 6214 4134 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6214 598 6235 680 6261 684 6261 689 6261 1438 6244 4125 6274 4134 6231 4130 6162 602 6149 602 6214"/>
+                        </Shape>
+                        <String CONTENT="temporary lodges of the Lower Thompsons were only a single slanting roof,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-039_l8" HPOS="598" VPOS="6261" WIDTH="3553" HEIGHT="113" BASELINE="602 6326 4151 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6326 598 6365 4143 6374 4151 6335 4143 6261 602 6261 602 6326"/>
+                        </Shape>
+                        <String CONTENT="similar in construction to the large shelter described before (Fig. 142), but much"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-039_l9" HPOS="602" VPOS="6387" WIDTH="360" HEIGHT="104" BASELINE="602 6448 962 6448" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6430 602 6448 602 6491 962 6491 962 6448 962 6387 619 6387 602 6430"/>
+                        </Shape>
+                        <String CONTENT="smaller."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,526 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "174"
+  },
+  "1": {
+   "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+  },
+  "2": {
+   "text": "VILLAGES OF THE NICOLA BAND."
+  },
+  "3": {
+   "text": "Name."
+  },
+  "4": {
+   "text": "Location."
+  },
+  "5": {
+   "text": "1. Kapatciˊtcîn (“little sandy shore”) Near Nicola River, about 12 miles from Spences Bridge.",
+   "native": "Kapatciˊtcîn",
+   "resolved": "ˊ = U+02CA | î = i+U+0302",
+   "doubt": {
+    "Kapatciˊtcîn": "the mark after i may be ˊ rather than ʼ (cf. Kapatciˊtcin on 4-012)"
+   },
+   "meaning": {
+    "Kapatciˊtcîn": "little sandy shore"
+   },
+   "second": {
+    "10": {
+     "read": "Kapatciˊtcîn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "37": {
+     "read": "shore”) N",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Kapatciˊtcîn": "the scan prints it so; looked at beside the near word by the coordinator"
+   }
+  },
+  "6": {
+   "text": "2. Caˊxanîx (“little stone or rock”) Near Nicola River, about 16 miles above Spences",
+   "native": "Caˊxanîx",
+   "resolved": "ˊ = U+02CA | î = i+U+0302",
+   "meaning": {
+    "Caˊxanîx": "little stone or rock"
+   },
+   "second": {
+    "8": {
+     "read": "2. Caˊxanîx",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "39": {
+     "read": "N",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "Bridge."
+  },
+  "8": {
+   "text": "3. x˙ûˊtx˙ûtkawêꞁ (“holes by or near the",
+   "native": "x˙ûˊtx˙ûtkawêꞁ",
+   "resolved": "˙ = U+02D9 | û = u+U+0302 | ˊ = U+02CA | ê = e+U+0302 | ꞁ = U+A781",
+   "meaning": {
+    "x˙ûˊtx˙ûtkawêꞁ": "holes by or near the trail"
+   },
+   "second": {
+    "25": {
+     "read": "x˙ûˊtx˙ûtkawêꞁ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "trail”) Near Nicola River, 23 miles above Spences Bridge."
+  },
+  "10": {
+   "text": "4. xanᴇxᴇwêˊꞁ (“stone by or near the",
+   "native": "xanᴇxᴇwêˊꞁ",
+   "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ˊ = U+02CA | ꞁ = U+A781",
+   "meaning": {
+    "xanᴇxᴇwêˊꞁ": "stone by or near the trail"
+   },
+   "second": {
+    "22": {
+     "read": "4. xanᴇxᴇwêˊꞁ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "trail”) Near Nicola River, 27 miles above Spences Bridge."
+  },
+  "12": {
+   "text": "5. Qaiskanaˊ or Koiskanaˊ (from kōēs or",
+   "native": "Qaiskanaˊ Koiskanaˊ kōēs",
+   "resolved": "ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304",
+   "meaning": {
+    "kōēs": "a bush the bark of which is used for making twine"
+   },
+   "second": {
+    "87": {
+     "read": "kōēs",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "19": {
+     "read": "5. Qaiskanaˊ or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "53": {
+     "read": "or Koiskanaˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "kwōˊes, a bush the bark of which is",
+   "native": "kwōˊes",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "kwōˊes": "a bush the bark of which is used for making twine"
+   },
+   "second": {
+    "10": {
+     "read": "kwōˊes,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "used for making twine; some say"
+  },
+  "15": {
+   "text": "it is a Stuwix˙ or Athapascan name,",
+   "native": "Stuwix˙",
+   "resolved": "˙ = U+02D9",
+   "doubt": {
+    "Stuwix˙": "the mark after x may be ˙ rather than ʼ"
+   },
+   "second": {
+    "32": {
+     "read": "is a Stuwix˙ or",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "but this seems doubtful), Pitit Creek."
+  },
+  "17": {
+   "text": "Near Nicola River, 29 miles above Spences Bridge."
+  },
+  "18": {
+   "text": "6. Nʼaˊiᴇk or Nʼēˊiᴇk (“the bearberry”).",
+   "native": "Nʼaˊiᴇk Nʼēˊiᴇk",
+   "resolved": "ʼ = U+02BC | ˊ = U+02CA | ᴇ = U+1D07 | ē = e+U+0304",
+   "doubt": {
+    "Nʼaˊiᴇk": "the mark after N may be ˙ rather than ʼ",
+    "Nʼēˊiᴇk": "the mark after N may be ˙ rather than ʼ"
+   },
+   "meaning": {
+    "Nʼaˊiᴇk": "the bearberry",
+    "Nʼēˊiᴇk": "the bearberry"
+   },
+   "as_printed": {
+    "(“the bearberry”).": "a full stop is printed after the closing parenthesis"
+   },
+   "second": {
+    "77": {
+     "read": "(“the bearberry”). N",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "16": {
+     "read": "6. Nʼaˊiᴇk or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "44": {
+     "read": "or Nʼēˊiᴇk (“the",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "85": {
+     "read": "bearberry”). N",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Near Nicola River, 39 miles above Spences Bridge."
+  },
+  "20": {
+   "text": "7. Tsuluˊs or Suluˊs (“open” or “open",
+   "native": "Tsuluˊs Suluˊs",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Tsuluˊs": "open or open flat",
+    "Suluˊs": "open or open flat"
+   },
+   "second": {
+    "18": {
+     "read": "Tsuluˊs",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "56": {
+     "read": "Suluˊs (“open”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "or “open",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "flat”) Near Nicola River, 40 (?) miles above Spences Bridge."
+  },
+  "22": {
+   "text": "8. Ptîˊtᴇk or Pᴇtuˊtᴇk (“little spring” [of",
+   "native": "Ptîˊtᴇk Pᴇtuˊtᴇk",
+   "resolved": "î = i+U+0302 | ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "Ptîˊtᴇk": "little spring [of water]",
+    "Pᴇtuˊtᴇk": "little spring [of water]"
+   },
+   "second": {
+    "15": {
+     "read": "Ptîˊtᴇk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "61": {
+     "read": "Pᴇtuˊtᴇk (“little spring”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "water]) About 41 miles above Spences Bridge."
+  },
+  "24": {
+   "text": "9. Nsiˊsqᴇt (“the little split or di-",
+   "native": "Nsiˊsqᴇt",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+   "doubt": {
+    "Nsiˊsqᴇt": "the mark after i may be ˊ rather than ʼ"
+   },
+   "meaning": {
+    "Nsiˊsqᴇt": "the little split or divide"
+   },
+   "second": {
+    "19": {
+     "read": "Nsiˊsqᴇt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "vide,” perhaps because near a deep"
+  },
+  "26": {
+   "text": "Near Nicola River, a few miles from the west end of"
+  },
+  "27": {
+   "text": "or rocky gulch)."
+  },
+  "28": {
+   "text": "10. Ntsʟaˊtko or Ntsaꞁaˊtko (“cold",
+   "native": "Ntsʟaˊtko Ntsaꞁaˊtko",
+   "resolved": "ʟ = U+029F | ˊ = U+02CA | ꞁ = U+A781",
+   "doubt": {
+    "Ntsʟaˊtko": "the mark after a may be ˊ rather than ʼ"
+   },
+   "meaning": {
+    "Ntsʟaˊtko": "cold water",
+    "Ntsaꞁaˊtko": "cold water"
+   },
+   "second": {
+    "25": {
+     "read": "Ntsʟaˊtko or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "Ntsaꞁaˊtko",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "(“cold",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "Nicola Lake."
+  },
+  "30": {
+   "text": "water”), Coldwater."
+  },
+  "31": {
+   "text": "11. Zuxt (meaning doubtful) Near west end of Nicola Lake, 50 miles above Spences",
+   "native": "Zuxt",
+   "second": {
+    "7": {
+     "read": "11. Zuxt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "Bridge."
+  },
+  "33": {
+   "text": "12. Qwîltcaˊna (meaning doubtful) Near the middle of Nicola Lake.",
+   "native": "Qwîltcaˊna",
+   "resolved": "î = i+U+0302 | ˊ = U+02CA",
+   "doubt": {
+    "Qwîltcaˊna": "the mark after a may be ˊ rather than ʼ"
+   },
+   "second": {
+    "14": {
+     "read": "Qwîltcaˊna",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "43": {
+     "read": "doubtful)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "13. Ntcêˊkus or Stcêˊkus (“red rising",
+   "native": "Ntcêˊkus Stcêˊkus",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA",
+   "meaning": {
+    "Ntcêˊkus": "red rising ground or eminence, or red face",
+    "Stcêˊkus": "red rising ground or eminence, or red face"
+   },
+   "second": {
+    "21": {
+     "read": "Ntcêˊkus",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "71": {
+     "read": "Stcêˊkus (“red rising",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "ground or eminence,” or “red face”), About 1 mile back in the mountains from Qwîltcaˊna.",
+   "native": "Qwîltcaˊna",
+   "resolved": "î = i+U+0302 | ˊ = U+02CA",
+   "second": {
+    "93": {
+     "read": "Qwîltcaˊna.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "Qwîltcaˊna may be said to be the terminal village in this direction. Three",
+   "native": "Qwîltcaˊna",
+   "resolved": "î = i+U+0302 | ˊ = U+02CA",
+   "second": {
+    "7": {
+     "read": "Qwîltcaˊna",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "miles above it is the nearest village of the Okanagon. The nearest four villages"
+  },
+  "38": {
+   "text": "of the latter are as follows: —"
+  },
+  "39": {
+   "text": "Name."
+  },
+  "40": {
+   "text": "Location."
+  },
+  "41": {
+   "text": "Qêˊꞁamix or ʟkaꞁamix (Okanagon word,",
+   "native": "Qêˊꞁamix ʟkaꞁamix",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ꞁ = U+A781 | ʟ = U+029F",
+   "meaning": {
+    "Qêˊꞁamix": "broad patch of bushes",
+    "ʟkaꞁamix": "broad patch of bushes"
+   },
+   "second": {
+    "44": {
+     "read": "or ʟkaꞁamix",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "11": {
+     "read": "Qêˊꞁamix or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "79": {
+     "read": "(Okanagon word,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "meaning “broad patch of bushes” About 3 miles from Qwîltcaˊna.",
+   "native": "Qwîltcaˊna",
+   "resolved": "î = i+U+0302 | ˊ = U+02CA",
+   "second": {
+    "44": {
+     "read": "of bushes”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "Qwîltcaˊna.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "Spaˊxᴇmîn (“shavings” or “cuttings,” as",
+   "native": "Spaˊxᴇmîn",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | î = i+U+0302",
+   "meaning": {
+    "Spaˊxᴇmîn": "shavings or cuttings, as of wood or bone"
+   },
+   "second": {
+    "12": {
+     "read": "Spaˊxᴇmîn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "of wood or bone), Douglas Lake 11 miles from Qwîltcaˊna.",
+   "native": "Qwîltcaˊna",
+   "resolved": "î = i+U+0302 | ˊ = U+02CA",
+   "second": {
+    "50": {
+     "read": "Lake 1",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "Qwîltcaˊna.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "Komkonaˊtko (“head water” or “head",
+   "native": "Komkonaˊtko",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Komkonaˊtko": "head water or head lake"
+   },
+   "second": {
+    "16": {
+     "read": "Komkonaˊtko",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "lake”), Fish Lake 21 miles from Qwîltcaˊna.",
+   "native": "Qwîltcaˊna",
+   "resolved": "î = i+U+0302 | ˊ = U+02CA"
+  },
+  "47": {
+   "text": "Zuˊtsᴇmîn or Zuˊtsamîn (“red ochre or",
+   "native": "Zuˊtsᴇmîn Zuˊtsamîn",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | î = i+U+0302",
+   "meaning": {
+    "Zuˊtsᴇmîn": "red ochre or earth",
+    "Zuˊtsamîn": "red ochre or earth"
+   },
+   "second": {
+    "12": {
+     "read": "Zuˊtsᴇmîn or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "63": {
+     "read": "Zuˊtsamîn (“red ochre",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "48": {
+   "text": "earth”), Vermillion On Upper Similkameen River."
+  },
+  "49": {
+   "text": "The Indians of all these Okanagon villages have a considerable admixture"
+  },
+  "50": {
+   "text": "of Thompson Indian blood, and speak both languages. The pure Okanagon"
+  },
+  "51": {
+   "text": "is not found until Nʟkiˊus and Kêrᴇmyaˊuz, on the Similkameen, are reached.",
+   "native": "Nʟkiˊus Kêrᴇmyaˊuz",
+   "resolved": "ʟ = U+029F | ˊ = U+02CA | ê = e+U+0302 | ᴇ = U+1D07",
+   "second": {
+    "30": {
+     "read": "Nʟkiˊus",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "48": {
+     "read": "Kêrᴇmyaˊuz,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "52": {
+   "text": "Many of the villages in the above lists are very small, consisting of two"
+  },
+  "53": {
+   "text": "or three families; while others are large, and contain about a hundred or more"
+  },
+  "54": {
+   "text": "inhabitants. Very few occupy old village-sites. A list of the villages thirty-five"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{"ref": "4-201",
+ "reviewed": {"file": "mz/zones/jesup-i-4-201.xml", "bands_sha256": "4e51ec41a1ec74455ec62819487b7656abee5c73638cf9b94b504e0888569cbc",
+              "lines_sha256": "9ffdb12173cfa03daee9ea94543fa575b3f1534a5e66ead7382d26302352a1f6"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at hpos 507 and starts mid-sentence ('looked for the souls of such people'), a paragraph carried over from the previous page: MainZone-Continued, not MainZone-P"},
+   {"op": "merge", "band": 4, "why": "line 23 ('come back again. One reason given…') is flush (hpos 511) and continues the paragraph opened at line 19; band 4 is not a new paragraph and joins the band above"},
+   {"op": "split", "line": 14, "label": "MainZone-P", "why": "line 14 is indented (hpos 715 vs ~511): 'All other people go to the land of souls' opens a new paragraph"},
+   {"op": "split", "line": 19, "label": "MainZone-P", "why": "line 19 is indented (hpos 715): 'Most Indians believe that in but few cases…' opens a new paragraph"},
+   {"op": "split", "line": 33, "label": "MainZone-P", "why": "line 33 is indented (hpos 710): 'Owing to the repeated assertions of many shamans…' opens a new paragraph"}
+ ],
+ "notes": [],
+ "questions": []}

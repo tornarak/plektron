@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-058.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-058.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-058" HPOS="1148" VPOS="1330" WIDTH="3554" HEIGHT="5248"><TextLine ID="mz_4-058_l1" HPOS="1157" VPOS="1330" WIDTH="3103" HEIGHT="121" BASELINE="1161 1395 4260 1417" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4242 1347 1161 1330 1161 1395 1157 1430 1178 1447 1183 1447 1187 1447 1191 1447 1620 1430 1781 1451 1785 1451 4255 1443 4260 1417 4255 1391 4242 1347"/>
+                        </Shape>
+                        <String CONTENT="216 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l2" HPOS="1148" VPOS="1568" WIDTH="3554" HEIGHT="121" BASELINE="1152 1655 4702 1646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 1655 1152 1689 4697 1685 4702 1646 4693 1586 1191 1568 1187 1568 1183 1568 1178 1568 1148 1581 1152 1655"/>
+                        </Shape>
+                        <String CONTENT="the seams, borders, shoulders, and breast with dentalium shells, dyed porcupine-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l3" HPOS="1157" VPOS="1702" WIDTH="3540" HEIGHT="109" BASELINE="1157 1772 4697 1772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1772 1157 1811 4697 1811 4697 1772 4693 1702 1157 1707 1157 1772"/>
+                        </Shape>
+                        <String CONTENT="quills, goose-feathers, horsehair, and, more recently, with colored glass beads and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l4" HPOS="1157" VPOS="1806" WIDTH="3527" HEIGHT="117" BASELINE="1157 1889 4684 1889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1889 1157 1919 4680 1923 4684 1889 4684 1832 4541 1806 4537 1806 4364 1828 4229 1806 4225 1806 4221 1806 4143 1828 4086 1806 4082 1806 4078 1806 4073 1806 4013 1828 3969 1806 3965 1806 3961 1806 3956 1806 3896 1832 3523 1832 3471 1806 3467 1806 3462 1806 3276 1828 3224 1806 3220 1806 3215 1806 3211 1806 3137 1828 2977 1806 2973 1806 2968 1806 2895 1828 2834 1806 2830 1806 2825 1806 2821 1806 2773 1832 2483 1832 2270 1806 2266 1806 1997 1828 1811 1806 1807 1806 1802 1806 1724 1828 1698 1806 1694 1806 1690 1806 1443 1806 1438 1806 1434 1806 1360 1828 1243 1806 1239 1806 1235 1806 1157 1828 1157 1889"/>
+                        </Shape>
+                        <String CONTENT="with thread. The cut of the woman’s shirt showed a great deal of variation."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l5" HPOS="1152" VPOS="1945" WIDTH="3537" HEIGHT="104" BASELINE="1157 2010 4689 2001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2010 1157 2049 4689 2049 4689 2001 4680 1945 1152 1945 1157 2010"/>
+                        </Shape>
+                        <String CONTENT="Some were very wide, and others narrowed considerably below the waist. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l6" HPOS="1157" VPOS="2036" WIDTH="1261" HEIGHT="122" BASELINE="1161 2127 2418 2119" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2114 1161 2127 1161 2158 2418 2153 2418 2119 2413 2062 2340 2036 2335 2036 2331 2036 2097 2058 1993 2036 1989 2036 1984 2036 1980 2036 1950 2058 1785 2036 1781 2036 1776 2036 1720 2062 1694 2040 1690 2040 1685 2040 1681 2040 1529 2062 1469 2040 1464 2040 1460 2040 1174 2067 1157 2114"/>
+                        </Shape>
+                        <String CONTENT="were often held in by a belt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l7" HPOS="1360" VPOS="5620" WIDTH="3342" HEIGHT="117" BASELINE="1365 5707 4702 5698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4684 5633 1434 5620 1404 5633 1360 5650 1365 5707 1365 5737 4697 5728 4702 5698 4693 5637 4684 5633"/>
+                        </Shape>
+                        <String CONTENT="A long piece of buckskin, the lower part cut into a fringe, encircled the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l8" HPOS="1152" VPOS="5737" WIDTH="3545" HEIGHT="143" BASELINE="1152 5824 4697 5824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 5824 1152 5850 1317 5876 1321 5876 1438 5854 1737 5876 1742 5876 1846 5854 2656 5854 2686 5876 2691 5876 2695 5876 2700 5880 2895 5880 2895 5876 2899 5876 2903 5876 2934 5854 3072 5876 3077 5876 3202 5854 3475 5876 3480 5876 3484 5876 3553 5854 4411 5854 4515 5876 4520 5876 4697 5850 4697 5824 4697 5763 4394 5763 4359 5737 4355 5737 4351 5737 4346 5737 4342 5737 4264 5759 4238 5737 4234 5737 4229 5737 4225 5737 4221 5737 4160 5759 3796 5737 3792 5737 3597 5759 3376 5737 3371 5737 3259 5759 3142 5737 3137 5737 2977 5759 2821 5737 2817 5737 2682 5759 2539 5737 2535 5737 2530 5737 2457 5759 2383 5737 2379 5737 2374 5737 2231 5759 2158 5737 2153 5737 2149 5737 1152 5754 1152 5824"/>
+                        </Shape>
+                        <String CONTENT="body, forming a kind of bodice (Fig. 185). Many of these reached up to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l9" HPOS="1157" VPOS="5880" WIDTH="3540" HEIGHT="95" BASELINE="1157 5941 4697 5941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5941 1157 5975 4697 5975 4697 5941 4697 5880 1157 5880 1157 5941"/>
+                        </Shape>
+                        <String CONTENT="the breasts. Sagebrush-bark of the same shape, the loose ends reaching to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l10" HPOS="1148" VPOS="5971" WIDTH="3549" HEIGHT="121" BASELINE="1152 6062 4697 6053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 6062 1152 6092 4693 6084 4697 6053 4684 5988 4043 5993 3913 5971 3909 5971 3904 5971 3835 5993 3558 5971 3553 5971 3549 5971 3480 5993 3306 5971 3302 5971 3194 5993 3055 5971 3051 5971 2916 5997 2856 5975 2851 5975 2847 5975 2049 5997 1945 5975 1941 5975 1287 5997 1174 5975 1170 5975 1165 5975 1161 5975 1161 5980 1148 5988 1152 6062"/>
+                        </Shape>
+                        <String CONTENT="knee, was sometimes substituted (Fig. 186). The Lower Thompsons used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l11" HPOS="1152" VPOS="6092" WIDTH="3541" HEIGHT="122" BASELINE="1157 6183 4693 6166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6183 1157 6214 4689 6205 4693 6166 4680 6092 2769 6114 2106 6097 2101 6097 2097 6097 2028 6118 1278 6101 1274 6101 1152 6123 1157 6183"/>
+                        </Shape>
+                        <String CONTENT="cedar-bark instead. Sometimes the Upper Thompsons wore aprons made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l12" HPOS="1157" VPOS="6235" WIDTH="1859" HEIGHT="96" BASELINE="1157 6296 3016 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6296 1157 6326 3012 6331 3016 6296 3016 6235 1157 6235 1157 6296"/>
+                        </Shape>
+                        <String CONTENT="horsehair, either white or white and black."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l13" HPOS="1369" VPOS="6339" WIDTH="3333" HEIGHT="122" BASELINE="1373 6413 4702 6404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1373 6413 1373 6443 4485 6461 4489 6461 4702 6435 4702 6404 4693 6348 1369 6339 1373 6413"/>
+                        </Shape>
+                        <String CONTENT="The women wore long leggings and moccasins, the same as the men, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-058_l14" HPOS="1152" VPOS="6448" WIDTH="3541" HEIGHT="130" BASELINE="1157 6534 4693 6521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6534 1157 6569 4689 6578 4693 6521 4684 6465 2335 6448 2331 6448 2327 6448 2322 6448 2296 6469 1698 6452 1694 6452 1152 6474 1157 6534"/>
+                        </Shape>
+                        <String CONTENT="many wore short leggings (Fig. 187). These were sometimes ornamented along"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

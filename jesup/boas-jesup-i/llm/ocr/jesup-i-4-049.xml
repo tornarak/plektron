@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-049.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-049.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-049" HPOS="693" VPOS="1230" WIDTH="3580" HEIGHT="5235"><TextLine ID="mz_4-049_l2" HPOS="1139" VPOS="1235" WIDTH="2661" HEIGHT="104" BASELINE="1139 1300 3800 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 1300 1139 1339 3800 1339 3800 1300 3800 1235 1139 1235 1139 1300"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l1" HPOS="4034" VPOS="1230" WIDTH="195" HEIGHT="113" BASELINE="4039 1300 4229 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4039 1300 4039 1326 4199 1343 4203 1343 4208 1343 4212 1343 4212 1339 4216 1339 4229 1321 4229 1291 4216 1230 4034 1235 4039 1300"/>
+                        </Shape>
+                        <String CONTENT="207"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l3" HPOS="693" VPOS="1469" WIDTH="3545" HEIGHT="112" BASELINE="697 1542 4238 1525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 1542 697 1581 4234 1564 4238 1525 4229 1469 693 1469 697 1542"/>
+                        </Shape>
+                        <String CONTENT="by means of a strap of buffalo-skin, which, being knotted at one end, was twice"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l4" HPOS="693" VPOS="1599" WIDTH="3541" HEIGHT="116" BASELINE="693 1655 4234 1655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 1655 693 1685 1261 1711 1265 1711 1404 1689 1577 1711 1581 1711 1586 1711 1590 1711 1620 1689 1651 1711 1655 1711 1659 1711 1664 1715 1872 1715 1872 1711 1876 1711 1880 1711 1906 1689 1967 1711 1971 1711 1976 1711 1980 1711 2054 1689 2114 1711 2119 1711 2123 1711 4234 1685 4234 1655 4234 1599 693 1599 693 1655"/>
+                        </Shape>
+                        <String CONTENT="drawn through two pairs of corresponding slits, and then knotted at the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l6" HPOS="680" VPOS="1686" WIDTH="3550" HEIGHT="128" BASELINE="680 1780 4230 1780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 1686 4230 1686 4230 1814 680 1814"/>
+                        </Shape>
+                        <String CONTENT="free end. A buckskin shirt, somewhat similar in style, is shown in Fig. 163. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l7" HPOS="697" VPOS="1806" WIDTH="3541" HEIGHT="126" BASELINE="702 1893 4238 1884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 1893 702 1932 4234 1923 4238 1884 4229 1828 2500 1806 2496 1806 2491 1806 2487 1806 2452 1828 897 1811 892 1811 697 1832 702 1893"/>
+                        </Shape>
+                        <String CONTENT="consists of a single skin, fringed at the edges, and front and back sewed together"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l8" HPOS="697" VPOS="1928" WIDTH="3541" HEIGHT="117" BASELINE="702 2014 4238 2006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2014 702 2045 4234 2040 4238 2006 4229 1949 2526 1928 2522 1928 2400 1949 836 1932 832 1932 697 1954 702 2014"/>
+                        </Shape>
+                        <String CONTENT="under the arms. It is decorated around the neck with holes and red paint. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l9" HPOS="693" VPOS="2067" WIDTH="3541" HEIGHT="104" BASELINE="697 2132 4234 2123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2132 697 2171 4229 2166 4234 2123 4221 2067 693 2071 697 2132"/>
+                        </Shape>
+                        <String CONTENT="decorated part seems to represent a poncho made of skin; the broad fringe on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l10" HPOS="697" VPOS="2162" WIDTH="928" HEIGHT="130" BASELINE="702 2244 1625 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2244 697 2283 1616 2292 1625 2253 1625 2192 1555 2166 1551 2166 1547 2166 1395 2188 1061 2162 1057 2162 702 2179 702 2244"/>
+                        </Shape>
+                        <String CONTENT="each side-seam, tails."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l11" HPOS="923" VPOS="5867" WIDTH="3350" HEIGHT="130" BASELINE="927 5958 3263 5945 4273 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3696 5876 3653 5876 3610 5876 3592 5871 3415 5871 3393 5871 3350 5871 3306 5871 3263 5871 3220 5871 3176 5871 3133 5871 3090 5871 3046 5871 3003 5871 2960 5871 2916 5867 2873 5867 2830 5867 2825 5867 2804 5884 1469 5867 1464 5867 1334 5889 1222 5867 1217 5867 1053 5889 962 5867 957 5867 953 5867 949 5867 944 5867 923 5884 927 5958 927 5980 4173 5997 4177 5997 4182 5997 4273 5971 4273 5958 4268 5884 3696 5876 3696 5876"/>
+                        </Shape>
+                        <String CONTENT="Sometimes jackets (Fig. 164) were worn instead of shirts. These were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l12" HPOS="719" VPOS="5984" WIDTH="3549" HEIGHT="121" BASELINE="723 6079 4268 6071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="762 6014 719 6027 723 6079 723 6105 4268 6097 4268 6071 4260 6006 2565 5984 2561 5984 2361 6006 901 5988 897 5988 788 6001 762 6014"/>
+                        </Shape>
+                        <String CONTENT="made of a single piece for the back, and of two front pieces which were joined in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l13" HPOS="723" VPOS="6110" WIDTH="3541" HEIGHT="117" BASELINE="728 6201 4264 6188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 6201 728 6227 4260 6222 4264 6188 4255 6123 775 6110 771 6110 767 6110 723 6127 728 6201"/>
+                        </Shape>
+                        <String CONTENT="the middle of the chest by means of strings. The long sleeves were each made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l14" HPOS="723" VPOS="6218" WIDTH="3545" HEIGHT="121" BASELINE="728 6313 4268 6305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 6313 728 6339 4268 6339 4268 6305 4264 6244 4164 6218 4160 6218 4156 6218 4039 6244 3679 6244 3627 6218 3623 6218 3618 6218 3614 6218 3610 6218 3575 6240 3527 6218 3523 6218 3519 6218 3402 6240 3280 6218 3276 6218 3159 6240 3085 6218 3081 6218 3077 6218 2903 6240 2799 6218 2795 6218 2791 6218 2786 6218 2747 6240 2201 6222 2197 6222 2192 6222 2127 6244 2006 6222 2002 6222 1859 6244 1724 6222 1720 6222 1716 6222 1672 6244 1612 6222 1607 6222 1603 6222 1599 6222 1503 6244 1334 6222 1330 6222 1326 6222 1235 6244 1157 6222 1152 6222 1148 6222 1144 6222 1096 6244 1027 6222 1022 6222 1018 6222 875 6244 814 6222 810 6222 806 6222 801 6222 723 6248 728 6313"/>
+                        </Shape>
+                        <String CONTENT="of a single piece of skin, with the seam on the under side of the arm. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-049_l15" HPOS="728" VPOS="6339" WIDTH="3536" HEIGHT="126" BASELINE="732 6430 4264 6422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 6430 732 6465 4264 6461 4264 6422 4255 6361 2561 6339 2556 6339 2552 6339 2487 6361 1204 6344 1200 6344 728 6365 732 6430"/>
+                        </Shape>
+                        <String CONTENT="seams on the sides, below the sleeves, and on the shoulders, were set with skin"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

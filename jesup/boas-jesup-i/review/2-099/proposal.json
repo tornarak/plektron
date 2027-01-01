@@ -1,0 +1,219 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "119"
+    },
+    "2": {
+      "text": "the cry, “Hoip!” which is intended to pacify the Cannibal. They wear"
+    },
+    "3": {
+      "text": "masks (Plate XII, Figs. 4 and 5). The people try to throw a noose over"
+    },
+    "4": {
+      "text": "his head; but he throws it off, refusing to be captured. Then the people"
+    },
+    "5": {
+      "text": "shout, “Yāˊi!” beating time rapidly. The Cannibal tears the ropes that hold",
+      "native": "Yāˊi",
+      "resolved": "ā = a+U+0304, ˊ = U+02CA",
+      "second": {
+        "14": {
+          "read": "“Yāˊi!” be",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "him, and disappears. Then the people follow him, and search for him until"
+    },
+    "7": {
+      "text": "they find him. As soon as they approach, he attacks them, but gradually he"
+    },
+    "8": {
+      "text": "becomes quieter. Then the speaker (Alkv) invites the people to the dancing-"
+    },
+    "9": {
+      "text": "house, saying, “Īpʼaˊnap kukusiauˊt!” That means, “Dance, dancers!”",
+      "native": "Īpʼaˊnap kukusiauˊt",
+      "resolved": "Ī = I+U+0304, ʼ = U+02BC, ˊ = U+02CA",
+      "meaning": {
+        "Īpʼaˊnap kukusiauˊt": "Dance, dancers"
+      },
+      "second": {
+        "29": {
+          "read": "“Īpʼaˊnap",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "46": {
+          "read": "kukusiauˊt!”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Now the Cannibal opens the door, accompanied by his assistants. He wears"
+    },
+    "11": {
+      "text": "the mask shown in Plate XII, Fig. 3. At once a number of women arise,"
+    },
+    "12": {
+      "text": "ready to surround him as soon as he enters the house. They are called"
+    },
+    "13": {
+      "text": "Aʟaʟʼauˊʟtᴇmx˙. The speaker, who holds a staff, arises and shouts, “Ō ū yäˊli-",
+      "native": "Aʟaʟʼauˊʟtᴇmx˙ Ō ū yäˊli-",
+      "resolved": "ʟ = U+029F, ʼ = U+02BC, ˊ = U+02CA, ᴇ = U+1D07, ˙ = U+02D9, Ō = O+U+0304, ū = u+U+0304, ä = a+U+0308",
+      "second": {
+        "88": {
+          "read": "“Ō ū",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "10": {
+          "read": "Aʟaʟʼauˊʟtᴇmx˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "yäˊli-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "watimōtx Alqōʟayak˙aiˊs!” That means, “Act like a real Cannibal.” The",
+      "native": "watimōtx Alqōʟayak˙aiˊs",
+      "resolved": "ō = o+U+0304, ʟ = U+029F, ˙ = U+02D9, ˊ = U+02CA",
+      "meaning": {
+        "watimōtx Alqōʟayak˙aiˊs": "Act like a real Cannibal"
+      },
+      "second": {
+        "6": {
+          "read": "watimōtx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "25": {
+          "read": "Alqōʟayak˙aiˊs!”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "Cannibal utters his cry, “Hoāāā, hoāāā, hoāāā!” ending with a long deep growl.",
+      "native": "Hoāāā hoāāā hoāāā",
+      "resolved": "ā = a+U+0304",
+      "second": {
+        "46": {
+          "read": "“Hoāāā, hoāāā, hoāāā!”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "He stays in the doorway for a long time. Then he steps into the house,"
+    },
+    "17": {
+      "text": "turns his left shoulder outward once, bites one man on the right-hand side"
+    },
+    "18": {
+      "text": "of the house, and one on the left-hand side, and then performs his circuit of"
+    },
+    "19": {
+      "text": "the fire, leaving the fire to his left. In dancing he holds his fists in front"
+    },
+    "20": {
+      "text": "of his chest, one on each side. He moves in a stooping position, raising his"
+    },
+    "21": {
+      "text": "feet very high. He dances for four nights, during which time the people try"
+    },
+    "22": {
+      "text": "to pacify him by means of songs and dances. After he has first been"
+    },
+    "23": {
+      "text": "induced to enter the house, he becomes quieter. Then he tells the people"
+    },
+    "24": {
+      "text": "what he has seen during his absence, and the song-leader makes a song on"
+    },
+    "25": {
+      "text": "the subject. The women do not learn about the events that took place"
+    },
+    "26": {
+      "text": "during his absence until they hear the song. After four days the ceremony"
+    },
+    "27": {
+      "text": "of exorcising the Sʼāˊʟpsta (Plate XII, Figs. 6 and 7), the monster that",
+      "native": "Sʼāˊʟpsta",
+      "resolved": "ʼ = U+02BC, ā = a+U+0304, ˊ = U+02CA, ʟ = U+029F",
+      "meaning": {
+        "Sʼāˊʟpsta": "the monster that possesses him"
+      },
+      "second": {
+        "31": {
+          "read": "Sʼāˊʟpsta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "possesses him, is performed. A large dish is ornamented with red cedar-bark;"
+    },
+    "29": {
+      "text": "and the assistant of the Sʼāˊʟpsta (Plate XII, Fig. 8), by means of incantations,",
+      "native": "Sʼāˊʟpsta",
+      "resolved": "ʼ = U+02BC, ā = a+U+0304, ˊ = U+02CA, ʟ = U+029F"
+    },
+    "30": {
+      "text": "makes the Cannibal vomit the snake, or the wolf, or the eagle, that possesses him."
+    },
+    "31": {
+      "text": "Then he is seen to carry the head of the animal under his left arm, while"
+    },
+    "32": {
+      "text": "the body is seen in the rear, being held by his assistants. Then this animal"
+    },
+    "33": {
+      "text": "is seen to vomit flesh and blood into the dish which has been prepared for"
+    },
+    "34": {
+      "text": "the purpose. The Cannibal’s assistants cover the body of the animal with"
+    },
+    "35": {
+      "text": "down, while they cry from time to time, “Hoip!” Then the people beat"
+    },
+    "36": {
+      "text": "time very rapidly, and suddenly the Sʼāˊʟpsta has disappeared. The people",
+      "native": "Sʼāˊʟpsta",
+      "resolved": "ʼ = U+02BC, ā = a+U+0304, ˊ = U+02CA, ʟ = U+029F"
+    },
+    "37": {
+      "text": "beat time four times, and after this the Cannibal has become like an ordinary"
+    },
+    "38": {
+      "text": "man. He walks around the fire, which he keeps to his right, and says,"
+    },
+    "39": {
+      "text": "“Now Bāˊᴇxōʟla has left me.” The contents of the dish are thrown into",
+      "native": "Bāˊᴇxōʟla",
+      "resolved": "ā = a+U+0304, ˊ = U+02CA, ᴇ = U+1D07, ō = o+U+0304, ʟ = U+029F"
+    },
+    "40": {
+      "text": "the water, but the dish itself is burned in the dancing-house. It is supposed"
+    },
+    "41": {
+      "text": "that it is thus conveyed to heaven. After the dish has been burned, the"
+    },
+    "42": {
+      "text": "Cannibal does not dance any more. Then a bed is prepared for him in the"
+    },
+    "43": {
+      "text": "rear of the house, in which he must stay for four days. After this, he is"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{"ref": "4-230",
+ "reviewed": {"file": "mz/zones/jesup-i-4-230.xml",
+              "bands_sha256": "3d4890fe48672d8af747d0a940a3da4dd7af3d14f85639614da6f35b81229776",
+              "lines_sha256": "46ba9de7806ab00177201dc790a0c55ef32ae38657f1c96171a439bf0c927d4d"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 opens the page mid-sentence ('southern coast of British Columbia was quite similar...') and is flush with the following lines (hpos 1196 vs 1200, 1204, 1196), so it is no paragraph start: MainZone-Continued."}
+ ],
+ "notes": []}

@@ -1,0 +1,169 @@
+{
+ "ref": "5-020",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-5-020.xml",
+  "bands_sha256": "9e486b26335ac85e304bf8306a73f166e05bb46b7db0bc03cbae36a216d645a6",
+  "lines_sha256": "39768d725fbf2de37e7822b2171a92f672d0e882e7fea24c54b472eb47c9ae98"
+ },
+ "bands": 19,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 3,
+   "label": "MainZone-Other",
+   "why": "line 2 opens 'FIG. 1.' — the explanation of a plate is set as Fig. entries, each a MainZone-Other band, not body paragraphs (MainZone-P)"
+  },
+  {
+   "op": "relabel",
+   "band": 5,
+   "label": "MainZone-Other",
+   "why": "line 4 opens 'FIG. 2.' — a Fig. entry of a plate explanation, MainZone-Other, not MainZone-P"
+  },
+  {
+   "op": "relabel",
+   "band": 9,
+   "label": "MainZone-Other",
+   "why": "line 9 opens 'FIG. 4.' — a Fig. entry of a plate explanation, MainZone-Other, not MainZone-P"
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "line 3 is the hung continuation of the FIG. 1 entry opened on line 2; one Fig. entry is one MainZone-Other band"
+  },
+  {
+   "op": "merge",
+   "band": 6,
+   "why": "line 5 is the hung continuation of the FIG. 2 entry opened on line 4"
+  },
+  {
+   "op": "merge",
+   "band": 7,
+   "why": "line 6 is the last line of the FIG. 2 entry opened on line 4 (same Fig. entry)"
+  },
+  {
+   "op": "merge",
+   "band": 10,
+   "why": "line 10 continues the FIG. 4 entry opened on line 9"
+  },
+  {
+   "op": "merge",
+   "band": 11,
+   "why": "line 11 ('No. ...') ends the FIG. 4 entry; line 12 in the same band opens FIG. 5, so the band is merged and then split at line 12"
+  },
+  {
+   "op": "merge",
+   "band": 12,
+   "why": "line 13 continues the FIG. 5 entry opened on line 12"
+  },
+  {
+   "op": "merge",
+   "band": 13,
+   "why": "line 14 ('5 1/2 coils. Cat. No. ...') ends the FIG. 5 entry"
+  },
+  {
+   "op": "merge",
+   "band": 14,
+   "why": "line 15 opens FIG. 6; band 15 begins mid-entry at line 16, so the run must be joined before splitting at the Fig. boundaries"
+  },
+  {
+   "op": "merge",
+   "band": 15,
+   "why": "lines 16-19 run from FIG. 6 through FIG. 8 without a band break at the Fig. entries"
+  },
+  {
+   "op": "merge",
+   "band": 16,
+   "why": "line 20 ends the FIG. 8 entry opened on line 19"
+  },
+  {
+   "op": "merge",
+   "band": 17,
+   "why": "line 21 opens FIG. 9; band 18 begins mid-entry at line 22, so the run is joined before splitting"
+  },
+  {
+   "op": "merge",
+   "band": 18,
+   "why": "lines 22-31 carry FIG. 9 through FIG. 13 in one band; they are split at the Fig. starts below"
+  },
+  {
+   "op": "split",
+   "line": 12,
+   "label": "MainZone-Other",
+   "why": "line 12 opens 'FIG. 5. —', indented (hpos 881), a new Fig. entry"
+  },
+  {
+   "op": "split",
+   "line": 15,
+   "label": "MainZone-Other",
+   "why": "line 15 opens 'FIG. 6. —', indented (hpos 877), a new Fig. entry"
+  },
+  {
+   "op": "split",
+   "line": 17,
+   "label": "MainZone-Other",
+   "why": "line 17 opens 'FIG. 7. —', indented (hpos 877), a new Fig. entry"
+  },
+  {
+   "op": "split",
+   "line": 19,
+   "label": "MainZone-Other",
+   "why": "line 19 opens 'FIG. 8. —', indented (hpos 873), a new Fig. entry"
+  },
+  {
+   "op": "split",
+   "line": 21,
+   "label": "MainZone-Other",
+   "why": "line 21 opens 'FIG. 9. —', indented (hpos 885), a new Fig. entry"
+  },
+  {
+   "op": "split",
+   "line": 24,
+   "label": "MainZone-Other",
+   "why": "line 24 opens 'FIG. 10. —', indented (hpos 877), a new Fig. entry"
+  },
+  {
+   "op": "split",
+   "line": 26,
+   "label": "MainZone-Other",
+   "why": "line 26 opens 'FIG. 11. —', indented (hpos 877), a new Fig. entry"
+  },
+  {
+   "op": "split",
+   "line": 28,
+   "label": "MainZone-Other",
+   "why": "line 28 opens 'FIG. 12. —', indented (hpos 877), a new Fig. entry"
+  },
+  {
+   "op": "split",
+   "line": 30,
+   "label": "MainZone-Other",
+   "why": "line 30 opens 'FIG. 13. —', indented (hpos 881), a new Fig. entry"
+  },
+  {
+   "op": "absorb",
+   "line": 32,
+   "into": "below",
+   "why": "line 32 ('FIG. 14. — ...') is in no band; it opens the FIG. 14 entry whose second line, line 33, is band 19 (MainZone-Other)"
+  },
+  {
+   "op": "drop-line",
+   "line": 1,
+   "why": "number 1 sits on the printer's rule under the heading (text '—', box 2943-2962 x 1642-1717 is a sliver of the bar seen at 2x zoom), not on any printed line of type"
+  },
+  {
+   "op": "omit",
+   "x0": 2790,
+   "y0": 1640,
+   "x1": 2980,
+   "y1": 1720,
+   "why": "the short horizontal printed rule under 'EXPLANATION OF PLATE XXII.' — decoration, no type; band 2 remains the MainZone-Other band the convention gives the rule under a heading"
+  },
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "Empty: only a printed rule. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

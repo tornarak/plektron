@@ -1,0 +1,3 @@
+{"page": [5400, 7800], "fixes": [
+  {"op": "drop", "line": [628, 2964, 689, 3042], "note": "line 14 is that smudge, not a printed line.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

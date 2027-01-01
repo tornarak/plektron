@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-017.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-017.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-017" HPOS="641" VPOS="1243" WIDTH="3562" HEIGHT="5265"><TextLine ID="mz_4-017_l1" HPOS="1118" VPOS="1243" WIDTH="2669" HEIGHT="122" BASELINE="1122 1313 3787 1321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1261 1122 1313 1118 1343 1152 1365 1157 1365 1161 1365 1165 1365 3783 1347 3787 1321 3783 1252 1144 1243 1122 1261"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l2" HPOS="4004" VPOS="1248" WIDTH="186" HEIGHT="121" BASELINE="4008 1317 4190 1326" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4095 1248 4052 1248 4008 1248 4008 1317 4004 1339 4095 1369 4099 1369 4104 1369 4108 1369 4186 1347 4190 1326 4186 1252 4095 1248 4095 1248"/>
+                        </Shape>
+                        <String CONTENT="175"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l3" HPOS="650" VPOS="1473" WIDTH="3549" HEIGHT="121" BASELINE="650 1560 4199 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 1477 780 1477 767 1477 650 1495 650 1560 650 1594 4199 1594 4199 1560 4199 1490 3740 1473 3735 1473 3545 1495 3432 1473 3428 1473 3423 1473 3419 1473 3384 1499 3051 1499 2921 1473 2916 1473 2791 1495 2574 1473 2569 1473 2565 1473 2561 1473 2530 1499 2270 1499 2110 1473 2106 1473 2101 1473 2097 1473 2062 1499 1789 1499 1612 1473 1607 1473 1603 1473 1555 1499 966 1499 827 1473 823 1477"/>
+                        </Shape>
+                        <String CONTENT="to fifty years ago would be very different. These villages are almost all situated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l4" HPOS="650" VPOS="1590" WIDTH="3545" HEIGHT="121" BASELINE="654 1681 4195 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 1681 654 1711 4190 1702 4195 1672 4186 1612 2569 1590 2565 1590 2296 1612 1308 1594 1304 1594 650 1616 654 1681"/>
+                        </Shape>
+                        <String CONTENT="on reserves. Some places where Indians live in detached houses have been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l5" HPOS="650" VPOS="1707" WIDTH="3202" HEIGHT="121" BASELINE="654 1793 3852 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 1793 654 1828 3848 1824 3852 1785 3839 1707 2240 1728 676 1711 671 1711 667 1711 663 1711 663 1715 650 1724 654 1793"/>
+                        </Shape>
+                        <String CONTENT="included under the name of the village nearest to which they are located."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l6" HPOS="849" VPOS="1824" WIDTH="3350" HEIGHT="121" BASELINE="853 1910 4199 1902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 1910 853 1945 4195 1936 4199 1902 4190 1845 2526 1824 2522 1824 2517 1824 2513 1824 2478 1845 879 1828 875 1828 871 1828 866 1828 849 1841 853 1910"/>
+                        </Shape>
+                        <String CONTENT="So far as current tradition tells, the tribal boundaries have always been the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l7" HPOS="650" VPOS="1962" WIDTH="3545" HEIGHT="105" BASELINE="654 2032 4195 2019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 2032 654 2067 4190 2054 4195 2019 4182 1962 650 1971 654 2032"/>
+                        </Shape>
+                        <String CONTENT="same as they are at the present day, except that about sixty or more years ago"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l8" HPOS="650" VPOS="2067" WIDTH="3545" HEIGHT="112" BASELINE="654 2149 4195 2136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 2149 654 2179 4190 2166 4195 2136 4186 2080 689 2067 684 2067 680 2067 676 2067 650 2080 654 2149"/>
+                        </Shape>
+                        <String CONTENT="the Shuswap-speaking people extended a few miles farther down Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l9" HPOS="654" VPOS="2171" WIDTH="3541" HEIGHT="130" BASELINE="658 2266 4195 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 2266 658 2301 4190 2288 4195 2253 4186 2192 3194 2171 3189 2171 3003 2192 2383 2175 2379 2175 654 2197 658 2266"/>
+                        </Shape>
+                        <String CONTENT="River than now, and the country around Nicola Lake was held by an Athapascan"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l10" HPOS="650" VPOS="2292" WIDTH="2691" HEIGHT="121" BASELINE="654 2374 3341 2370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 2374 654 2409 3332 2413 3341 2370 3332 2314 745 2292 741 2292 736 2292 650 2314 654 2374"/>
+                        </Shape>
+                        <String CONTENT="tribe. Both of these have been absorbed by the Thompsons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l11" HPOS="845" VPOS="2405" WIDTH="3354" HEIGHT="125" BASELINE="849 2496 4199 2483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 2496 849 2530 4195 2517 4199 2483 4190 2426 3176 2405 3172 2405 2960 2426 2019 2409 2015 2409 845 2431 849 2496"/>
+                        </Shape>
+                        <String CONTENT="POPULATION. — The tribe is at the present day greatly reduced in numbers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l12" HPOS="650" VPOS="2530" WIDTH="3549" HEIGHT="117" BASELINE="654 2617 4199 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 2617 654 2647 4195 2639 4199 2604 4186 2530 650 2543 654 2617"/>
+                        </Shape>
+                        <String CONTENT="The existence of numerous ruins of underground houses might be considered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l13" HPOS="645" VPOS="2634" WIDTH="3554" HEIGHT="135" BASELINE="650 2734 4199 2717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2734 650 2769 4195 2756 4199 2717 4190 2652 3302 2634 3298 2634 3293 2634 3289 2634 3250 2656 2556 2639 2552 2639 2409 2660 1538 2643 1534 2643 1529 2643 1482 2669 645 2669 650 2734"/>
+                        </Shape>
+                        <String CONTENT="as sufficient proof of the decrease of the tribe, were it not that the same family"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l14" HPOS="645" VPOS="2773" WIDTH="3554" HEIGHT="108" BASELINE="650 2847 4199 2834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2847 650 2881 4195 2868 4199 2834 4186 2773 645 2782 650 2847"/>
+                        </Shape>
+                        <String CONTENT="sometimes constructed several of these houses, and that after the first epidemic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l15" HPOS="650" VPOS="2899" WIDTH="3553" HEIGHT="99" BASELINE="650 2959 4203 2959" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2959 650 2998 4203 2998 4203 2959 4203 2899 650 2899 650 2959"/>
+                        </Shape>
+                        <String CONTENT="of small-pox many of the survivors moved, for protection or support, to larger"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l16" HPOS="641" VPOS="2998" WIDTH="3558" HEIGHT="117" BASELINE="645 3085 4199 3068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 3085 645 3115 4195 3102 4199 3068 4186 2998 641 3020 645 3085"/>
+                        </Shape>
+                        <String CONTENT="communities, and constructed new houses there. After the formation of small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l17" HPOS="645" VPOS="3107" WIDTH="3554" HEIGHT="130" BASELINE="650 3202 4199 3180" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3202 650 3237 4195 3215 4199 3180 4186 3107 1070 3137 684 3120 680 3120 676 3120 671 3120 645 3133 650 3202"/>
+                        </Shape>
+                        <String CONTENT="towns or settlements by the whites, who set up trading-stores in different parts of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l18" HPOS="645" VPOS="3228" WIDTH="3558" HEIGHT="121" BASELINE="650 3315 4203 3302" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3315 650 3349 4199 3336 4203 3302 4190 3228 645 3250 650 3315"/>
+                        </Shape>
+                        <String CONTENT="the country, many Indians removed to their neighborhood for convenience of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l19" HPOS="645" VPOS="3336" WIDTH="3558" HEIGHT="126" BASELINE="650 3431 4203 3418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3431 650 3462 4199 3453 4203 3418 4195 3358 3020 3336 3016 3336 3012 3336 2968 3358 1915 3340 1911 3340 1906 3340 1811 3362 780 3345 775 3345 645 3366 650 3431"/>
+                        </Shape>
+                        <String CONTENT="trading with or working for them. Moreover, the Indians began to see what use"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l20" HPOS="645" VPOS="3475" WIDTH="3554" HEIGHT="104" BASELINE="650 3544 4199 3535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3544 650 3579 4195 3570 4199 3535 4186 3475 645 3479 650 3544"/>
+                        </Shape>
+                        <String CONTENT="the whites made of arable lands, and they obtained “reserves,” and gained some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l21" HPOS="645" VPOS="3570" WIDTH="3554" HEIGHT="121" BASELINE="650 3661 4199 3652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3661 650 3691 4195 3683 4199 3652 4190 3596 3844 3570 3839 3570 3835 3570 3774 3592 3722 3570 3718 3570 3714 3570 3709 3570 3705 3570 3675 3596 3441 3596 3384 3570 3380 3570 3376 3570 3371 3570 3298 3592 3228 3570 3224 3570 3220 3570 3215 3570 3172 3592 3038 3570 3033 3570 2743 3592 2552 3570 2548 3570 2543 3570 2465 3592 2431 3570 2426 3570 2422 3570 2418 3570 2413 3570 2327 3596 892 3574 888 3574 775 3596 671 3574 667 3574 663 3574 658 3574 658 3579 645 3587 650 3661"/>
+                        </Shape>
+                        <String CONTENT="knowledge of farming. Then many who had no arable land moved either to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l22" HPOS="645" VPOS="3709" WIDTH="3550" HEIGHT="99" BASELINE="650 3774 4195 3765" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3774 650 3808 4190 3804 4195 3765 4182 3709 645 3713 650 3774"/>
+                        </Shape>
+                        <String CONTENT="more favorably situated places, or to their “reserves” when convenient. By this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l23" HPOS="641" VPOS="3808" WIDTH="3554" HEIGHT="122" BASELINE="645 3899 4195 3891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 3899 645 3930 4190 3925 4195 3891 4186 3830 2578 3808 2574 3808 2301 3830 988 3813 983 3813 641 3834 645 3899"/>
+                        </Shape>
+                        <String CONTENT="means the number of old house-sites was considerably increased. Nevertheless,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l24" HPOS="645" VPOS="3921" WIDTH="3550" HEIGHT="134" BASELINE="650 4016 4195 4003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 4016 650 4055 4190 4055 4195 4003 4186 3943 3012 3921 3007 3921 3003 3921 2999 3921 2964 3943 1850 3925 1846 3925 1716 3947 901 3930 897 3930 645 3951 650 4016"/>
+                        </Shape>
+                        <String CONTENT="according to the testimony both of the Indians themselves, and of white men long"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l25" HPOS="645" VPOS="4038" WIDTH="3550" HEIGHT="126" BASELINE="650 4125 4195 4116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 4125 650 4164 4190 4155 4195 4116 4186 4060 2444 4038 2439 4038 2435 4038 2431 4038 2405 4060 793 4042 788 4042 645 4064 650 4125"/>
+                        </Shape>
+                        <String CONTENT="resident in their country, the Thompson Indians were certainly at one time much"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l26" HPOS="645" VPOS="4177" WIDTH="1422" HEIGHT="104" BASELINE="650 4246 2067 4238" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 4246 650 4281 2062 4272 2067 4238 2054 4177 645 4181 650 4246"/>
+                        </Shape>
+                        <String CONTENT="more numerous than at present."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l27" HPOS="853" VPOS="4290" WIDTH="3342" HEIGHT="112" BASELINE="858 4359 4195 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 4359 858 4394 4186 4402 4195 4350 4186 4294 853 4290 858 4359"/>
+                        </Shape>
+                        <String CONTENT="The old people say that forty or fifty years ago, when travelling along"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l28" HPOS="654" VPOS="4394" WIDTH="3541" HEIGHT="112" BASELINE="658 4467 4195 4476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 4467 654 4498 4186 4506 4195 4476 4186 4394 658 4398 658 4467"/>
+                        </Shape>
+                        <String CONTENT="Thompson River, the smoke of Indian camp-fires was always in view. This will"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l29" HPOS="645" VPOS="4528" WIDTH="3550" HEIGHT="100" BASELINE="650 4593 4195 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 4593 650 4628 4190 4623 4195 4584 4186 4528 645 4528 650 4593"/>
+                        </Shape>
+                        <String CONTENT="be better understood when it is noted that the course of Thompson River is very"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l30" HPOS="645" VPOS="4645" WIDTH="3554" HEIGHT="104" BASELINE="650 4714 4199 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 4714 650 4749 4195 4740 4199 4706 4186 4645 645 4649 650 4714"/>
+                        </Shape>
+                        <String CONTENT="tortuous, and that in many places one can see but a very short distance up or down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l31" HPOS="645" VPOS="4745" WIDTH="3550" HEIGHT="121" BASELINE="650 4831 4195 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 4831 650 4866 4190 4853 4195 4818 4186 4758 697 4745 693 4745 689 4745 645 4762 650 4831"/>
+                        </Shape>
+                        <String CONTENT="the river. The old Indians compare the number of people formerly living in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l32" HPOS="650" VPOS="4853" WIDTH="3545" HEIGHT="121" BASELINE="654 4944 4195 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 4944 654 4974 4190 4970 4195 4935 4190 4879 4099 4853 4095 4853 4091 4853 4086 4853 4030 4879 3328 4879 3272 4853 3267 4853 3263 4853 3259 4853 3198 4875 3142 4853 3137 4853 3133 4853 2981 4875 2812 4853 2808 4853 2804 4853 2717 4875 2691 4853 2686 4853 2682 4853 2478 4853 2474 4853 2470 4853 2361 4879 719 4857 715 4857 710 4857 650 4879 654 4944"/>
+                        </Shape>
+                        <String CONTENT="vicinity of Lytton to “ants about an ant-hill.” Although they cannot state the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l33" HPOS="650" VPOS="5000" WIDTH="3549" HEIGHT="100" BASELINE="650 5057 4199 5057" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 5057 650 5100 4199 5100 4199 5057 4199 5000 650 5000 650 5057"/>
+                        </Shape>
+                        <String CONTENT="number of inhabitants forty years ago, there are still old men living who can give"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l34" HPOS="645" VPOS="5091" WIDTH="3550" HEIGHT="126" BASELINE="650 5182 4195 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 5182 650 5217 4190 5204 4195 5169 4186 5109 1893 5091 1889 5091 1885 5091 1820 5113 957 5096 953 5096 645 5117 650 5182"/>
+                        </Shape>
+                        <String CONTENT="approximately the number of summer lodges or winter houses along Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l35" HPOS="654" VPOS="5221" WIDTH="3359" HEIGHT="109" BASELINE="654 5291 4013 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 5291 654 5330 4013 5330 4013 5291 4013 5230 654 5221 654 5291"/>
+                        </Shape>
+                        <String CONTENT="River at that time, showing clearly the great decrease which has taken place."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l36" HPOS="797" VPOS="5347" WIDTH="3398" HEIGHT="100" BASELINE="797 5408 4195 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 5408 797 5447 4195 5447 4195 5408 4195 5347 797 5347 797 5408"/>
+                        </Shape>
+                        <String CONTENT="In 1858, when white miners first arrived in the country, the Indian population"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l37" HPOS="641" VPOS="5438" WIDTH="3558" HEIGHT="126" BASELINE="645 5529 4199 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 5529 645 5564 4195 5555 4199 5520 4190 5460 2565 5438 2561 5438 2409 5464 641 5464 645 5529"/>
+                        </Shape>
+                        <String CONTENT="between Spuzzum and Lytton was estimated at not less than two thousand, while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l38" HPOS="645" VPOS="5555" WIDTH="3554" HEIGHT="126" BASELINE="650 5646 4199 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 5646 650 5681 4195 5672 4199 5637 4190 5577 2422 5555 2418 5555 2413 5555 2409 5555 2379 5577 1126 5559 1122 5559 645 5581 650 5646"/>
+                        </Shape>
+                        <String CONTENT="at present it is probably not over seven hundred. If that be correct, and assum-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l39" HPOS="645" VPOS="5694" WIDTH="3554" HEIGHT="104" BASELINE="650 5763 4199 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 5763 650 5798 4195 5789 4199 5754 4190 5694 645 5694 650 5763"/>
+                        </Shape>
+                        <String CONTENT="ing that the number in the upper part of the tribe was in about the same propor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l40" HPOS="645" VPOS="5789" WIDTH="3550" HEIGHT="126" BASELINE="650 5880 4195 5867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 5880 650 5915 4190 5906 4195 5867 4186 5811 3012 5789 3007 5789 3003 5789 2955 5811 2175 5793 2171 5793 1798 5815 684 5798 680 5798 676 5798 671 5798 645 5811 650 5880"/>
+                        </Shape>
+                        <String CONTENT="tion to those in the lower as now, the population of the entire tribe would have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l41" HPOS="650" VPOS="5932" WIDTH="1434" HEIGHT="100" BASELINE="650 5993 2084 5993" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 5993 650 6032 2084 6032 2084 5993 2084 5932 650 5932 650 5993"/>
+                        </Shape>
+                        <String CONTENT="numbered at least five thousand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l42" HPOS="849" VPOS="6019" WIDTH="3350" HEIGHT="121" BASELINE="853 6110 4199 6101" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 6110 853 6140 4199 6131 4199 6101 4190 6040 2821 6019 2817 6019 2491 6045 849 6045 853 6110"/>
+                        </Shape>
+                        <String CONTENT="Notwithstanding the fact that a year or two before the arrival of the white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l43" HPOS="645" VPOS="6136" WIDTH="3550" HEIGHT="121" BASELINE="650 6227 4195 6218" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 6227 650 6257 4195 6248 4195 6218 4186 6157 2470 6136 2465 6136 2353 6157 745 6140 741 6140 736 6140 645 6162 650 6227"/>
+                        </Shape>
+                        <String CONTENT="miners the tribe had been depopulated by a famine, which infested nearly the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l44" HPOS="650" VPOS="6257" WIDTH="3540" HEIGHT="121" BASELINE="654 6344 4190 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4177 6270 732 6257 728 6257 723 6257 650 6279 654 6344 654 6378 4190 6370 4190 6335 4182 6274 4177 6270"/>
+                        </Shape>
+                        <String CONTENT="whole interior of British Columbia, the actual decrease of the Indians has taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-017_l45" HPOS="645" VPOS="6370" WIDTH="2618" HEIGHT="138" BASELINE="650 6465 3263 6456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 6465 650 6508 3263 6495 3263 6456 3254 6396 3111 6370 3107 6370 3103 6370 3033 6391 2990 6370 2986 6370 2981 6370 2977 6370 2973 6370 2938 6391 2673 6370 2669 6370 2569 6391 2500 6370 2496 6370 2491 6370 2387 6391 2227 6370 2223 6370 2080 6391 1954 6370 1950 6370 1945 6370 1880 6396 1174 6374 1170 6374 1165 6374 1109 6396 1027 6374 1022 6374 1018 6374 797 6396 728 6374 723 6374 719 6374 715 6374 645 6396 650 6465"/>
+                        </Shape>
+                        <String CONTENT="place only since the advent of the whites, in 1858 and 1859."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

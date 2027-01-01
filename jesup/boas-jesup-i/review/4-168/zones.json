@@ -1,0 +1,24 @@
+{
+  "ref": "4-168",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-168.xml",
+    "bands_sha256": "46a3b467e075013f1e766317555234edee5e1cac1acb3a2cbc99469f7117d737",
+    "lines_sha256": "7d154a65963e6342607f907f8d763ee8d2e5138626f7ebc5ee2c5cf79c120023"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "split",
+      "line": 26,
+      "label": "MainZone-P",
+      "why": "line 26 ('CUSTOMS REGARDING WOMEN.—') is indented ~190 px (hpos 1417 vs margin 1222) and opens a paragraph, being a small-capital heading run into its paragraph by the book's convention: a new MainZone-P begins here."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "band 6 starts at line 39, flush with the left margin (hpos 1226); it continues the indented paragraph begun at line 38 (hpos 1443), so it is not a new paragraph opening and joins the band above."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

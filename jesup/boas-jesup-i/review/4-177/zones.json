@@ -1,0 +1,25 @@
+{
+  "ref": "4-177",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-177.xml",
+    "bands_sha256": "577979cbd7577cd027983c5d909c85df1cadd13082253edbaace0af16bd3b8e7",
+    "lines_sha256": "681506cb70f2e867930bbd6dff363ba4a68b3980af017a1f44ea018f4f4cafcc"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 is flush at hpos 715 with the lines below it and begins mid-sentence ('speaker stands up...'), continuing a paragraph from the previous page; a flush opening line is MainZone-Continued, not MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 15,
+      "label": "MainZone-P",
+      "why": "Line 15 is indented to hpos 918 (~203 px right of the flush 715), opening a new paragraph at 'One rather curious custom...'; the band splits there into a new MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

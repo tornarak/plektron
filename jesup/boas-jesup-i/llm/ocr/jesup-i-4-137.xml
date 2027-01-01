@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-137.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-137.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-137" HPOS="645" VPOS="1490" WIDTH="3602" HEIGHT="5252"><TextLine ID="mz_4-137_l1" HPOS="1109" VPOS="1490" WIDTH="2670" HEIGHT="109" BASELINE="1113 1568 3779 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3753 1503 3709 1503 3666 1503 3623 1503 3579 1503 3536 1503 3493 1499 3449 1499 3406 1499 3363 1499 3319 1499 3276 1499 3233 1499 3189 1499 3146 1495 3103 1495 3059 1495 3016 1495 2973 1495 2929 1495 2886 1495 2869 1490 1109 1495 1113 1568 1113 1599 3774 1590 3779 1560 3766 1503 3753 1503"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l2" HPOS="4008" VPOS="1508" WIDTH="187" HEIGHT="112" BASELINE="4008 1564 4195 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4182 1508 4138 1508 4095 1508 4052 1508 4008 1508 4008 1564 4008 1590 4082 1620 4086 1620 4091 1620 4195 1594 4195 1564 4195 1508 4182 1508"/>
+                        </Shape>
+                        <String CONTENT="295"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l3" HPOS="858" VPOS="1741" WIDTH="3345" HEIGHT="104" BASELINE="858 1806 4203 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 1806 858 1837 4199 1845 4203 1806 4203 1741 858 1741 858 1806"/>
+                        </Shape>
+                        <String CONTENT="A man belonging to a certain village, who shot several deer while hunting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l4" HPOS="645" VPOS="1854" WIDTH="3558" HEIGHT="104" BASELINE="650 1923 4203 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 1923 650 1958 4199 1949 4203 1915 4195 1854 645 1854 650 1923"/>
+                        </Shape>
+                        <String CONTENT="alone, distributed part of his spoils among his friends, not only because it was the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l5" HPOS="650" VPOS="1949" WIDTH="3558" HEIGHT="126" BASELINE="654 2045 4208 2036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 2045 654 2075 4203 2071 4208 2036 4199 1971 2470 1949 2465 1949 2461 1949 2418 1971 962 1954 957 1954 650 1975 654 2045"/>
+                        </Shape>
+                        <String CONTENT="recognized custom, but to show his liberality and regard for his friends, and that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l6" HPOS="663" VPOS="2080" WIDTH="1287" HEIGHT="108" BASELINE="667 2149 1950 2158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 2149 663 2179 1941 2188 1950 2158 1945 2093 667 2080 667 2149"/>
+                        </Shape>
+                        <String CONTENT="he might be treated likewise."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l7" HPOS="866" VPOS="2201" WIDTH="3342" HEIGHT="108" BASELINE="871 2270 4208 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="871 2270 871 2309 4203 2296 4208 2257 4199 2201 866 2201 871 2270"/>
+                        </Shape>
+                        <String CONTENT="The Spences Bridge hunter brought the game to his own house, and gener-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l8" HPOS="658" VPOS="2292" WIDTH="3550" HEIGHT="134" BASELINE="663 2392 4208 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 2392 663 2426 4203 2413 4208 2374 4199 2318 3506 2292 3501 2292 3497 2292 3410 2314 3358 2292 3354 2292 3350 2292 3345 2292 3341 2292 3306 2318 2530 2296 2526 2296 2522 2296 2413 2322 2062 2301 2058 2301 2054 2301 1993 2322 1560 2301 1555 2301 1551 2301 1477 2327 1404 2305 1399 2305 1395 2305 849 2327 719 2305 715 2305 710 2305 658 2327 663 2392"/>
+                        </Shape>
+                        <String CONTENT="ally went around and distributed the meat himself. Among the Nicola band the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l9" HPOS="663" VPOS="2426" WIDTH="3545" HEIGHT="113" BASELINE="667 2509 4208 2496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 2509 667 2539 4203 2535 4208 2496 4195 2426 663 2435 667 2509"/>
+                        </Shape>
+                        <String CONTENT="hunter brought the deer within a short distance of the village. Then he would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l10" HPOS="663" VPOS="2539" WIDTH="3549" HEIGHT="117" BASELINE="667 2626 4212 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 2626 667 2656 4208 2647 4212 2617 4203 2556 884 2539 879 2539 663 2561 667 2626"/>
+                        </Shape>
+                        <String CONTENT="say to people who were poor, or indifferent hunters or fishermen, “I left some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l11" HPOS="667" VPOS="2652" WIDTH="3536" HEIGHT="125" BASELINE="671 2738 4203 2730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 2738 671 2769 4195 2777 4203 2730 4195 2673 2496 2652 2491 2652 2487 2652 2426 2673 875 2656 871 2656 667 2678 671 2738"/>
+                        </Shape>
+                        <String CONTENT="meat in the mountains for you;” or, “I left some sinew in the mountains,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l12" HPOS="667" VPOS="2773" WIDTH="3549" HEIGHT="117" BASELINE="671 2860 4216 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 2860 671 2890 4212 2881 4216 2847 4208 2782 749 2773 745 2773 741 2773 667 2795 671 2860"/>
+                        </Shape>
+                        <String CONTENT="which you may look for;” or, “I left one or two skins in the mountains. Go and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l13" HPOS="667" VPOS="2894" WIDTH="3545" HEIGHT="113" BASELINE="671 2977 4212 2968" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 2977 671 3007 4208 3007 4212 2968 4199 2894 667 2903 671 2977"/>
+                        </Shape>
+                        <String CONTENT="look for them.” He would then describe the place where he left the meat, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l14" HPOS="667" VPOS="2998" WIDTH="3545" HEIGHT="139" BASELINE="671 3085 4212 3094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 3085 667 3120 697 3137 702 3137 706 3137 710 3137 4208 3133 4212 3094 4208 3029 4091 3003 4086 3003 3016 3024 2782 3003 2778 3003 2578 3024 2340 2998 2335 2998 2192 3020 1984 2998 1980 2998 1976 2998 1885 3020 1759 2998 1755 2998 1750 2998 1698 3020 1499 2998 1495 2998 1490 2998 1486 2998 1451 3024 1200 3024 1165 2998 1161 2998 1157 2998 1152 2998 671 3016 671 3085"/>
+                        </Shape>
+                        <String CONTENT="they would go and get it. By so doing he would be applauded for his hunting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l15" HPOS="671" VPOS="3111" WIDTH="1326" HEIGHT="130" BASELINE="676 3198 1997 3206" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="676 3198 671 3232 1989 3241 1997 3206 1993 3141 1434 3115 1430 3115 1425 3115 1347 3137 1321 3111 1317 3111 1313 3111 1308 3111 1304 3111 1256 3137 983 3137 962 3115 962 3111 957 3111 953 3111 949 3111 676 3128 676 3198"/>
+                        </Shape>
+                        <String CONTENT="qualities and for his liberality."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l16" HPOS="866" VPOS="3241" WIDTH="3350" HEIGHT="117" BASELINE="871 3323 4216 3310" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="871 3323 871 3358 4212 3345 4216 3310 4208 3254 910 3241 905 3241 901 3241 897 3241 866 3254 871 3323"/>
+                        </Shape>
+                        <String CONTENT="Among the Lower Thompsons, when a hunting-party was ready to return"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l17" HPOS="680" VPOS="3349" WIDTH="3541" HEIGHT="126" BASELINE="680 3436 4221 3436" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 3436 680 3475 4221 3475 4221 3436 4221 3375 3995 3349 3991 3349 3987 3349 3913 3371 3727 3349 3722 3349 3575 3371 3545 3349 3540 3349 3536 3349 3276 3349 3272 3349 3267 3349 3263 3349 3228 3371 2986 3349 2981 3349 2743 3375 2344 3375 2314 3349 2309 3349 2305 3349 2301 3349 2296 3349 2244 3371 2162 3349 2158 3349 2153 3349 1971 3371 1911 3349 1906 3349 1902 3349 1898 3349 1837 3371 1716 3349 1711 3349 1516 3371 1369 3349 1365 3349 1256 3371 1165 3349 1161 3349 1157 3349 1152 3349 1074 3371 1048 3349 1044 3349 1040 3349 1035 3349 1031 3349 970 3371 680 3366 680 3436"/>
+                        </Shape>
+                        <String CONTENT="home, the hunting-chief took all the fat, meat, and skins, and divided them almost"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l18" HPOS="680" VPOS="3492" WIDTH="3541" HEIGHT="95" BASELINE="680 3553 4221 3553" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 3553 680 3587 4221 3587 4221 3553 4221 3492 680 3492 680 3553"/>
+                        </Shape>
+                        <String CONTENT="equally among the party. The best hunters were allowed a skin or two, or a lit-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l19" HPOS="676" VPOS="3587" WIDTH="3545" HEIGHT="117" BASELINE="680 3674 4221 3665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 3674 680 3704 4216 3696 4221 3665 4212 3605 719 3587 715 3587 710 3587 706 3587 676 3600 680 3674"/>
+                        </Shape>
+                        <String CONTENT="tle more fat than the others. When a man hunted alone, and was lucky enough"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l20" HPOS="680" VPOS="3696" WIDTH="3541" HEIGHT="125" BASELINE="684 3791 4221 3782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 3791 684 3821 4216 3813 4221 3782 4208 3704 3748 3717 3701 3696 3696 3696 3692 3696 3553 3717 3510 3696 3506 3696 3501 3696 3289 3717 3233 3696 3228 3696 3224 3696 3220 3696 3215 3696 3185 3722 2942 3722 2825 3696 2821 3696 2647 3717 2552 3696 2548 3696 2543 3696 2539 3696 2439 3722 2340 3700 2335 3700 2331 3700 2327 3700 2288 3726 1867 3726 1802 3700 1798 3700 1794 3700 1789 3700 1746 3722 1655 3700 1651 3700 1646 3700 1642 3700 1586 3722 1477 3700 1473 3700 1469 3700 1399 3722 1248 3700 1243 3700 1031 3722 819 3700 814 3700 680 3726 684 3791"/>
+                        </Shape>
+                        <String CONTENT="to kill a number of animals, or more than he could carry, he took only a little of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l21" HPOS="680" VPOS="3817" WIDTH="3541" HEIGHT="121" BASELINE="684 3904 4221 3895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 3904 684 3938 4216 3930 4221 3895 4212 3834 732 3817 728 3817 723 3817 680 3834 684 3904"/>
+                        </Shape>
+                        <String CONTENT="the meat home. Then he invited as many friends as he wished to help him carry"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l22" HPOS="684" VPOS="3947" WIDTH="3541" HEIGHT="104" BASELINE="684 4016 4225 4016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4016 684 4051 4225 4051 4225 4016 4221 3947 684 3947 684 4016"/>
+                        </Shape>
+                        <String CONTENT="home the meat, and they skinned and cut up the animals. When they had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l23" HPOS="680" VPOS="4051" WIDTH="3545" HEIGHT="122" BASELINE="684 4138 4225 4129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4138 684 4173 4221 4164 4225 4129 4216 4068 715 4051 710 4051 706 4051 702 4051 680 4064 684 4138"/>
+                        </Shape>
+                        <String CONTENT="finished, the hunter divided all equally among them, giving any person such por-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l24" HPOS="684" VPOS="4173" WIDTH="3545" HEIGHT="112" BASELINE="689 4255 4229 4242" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 4255 689 4285 4225 4272 4229 4242 4221 4186 728 4173 723 4173 719 4173 715 4173 684 4186 689 4255"/>
+                        </Shape>
+                        <String CONTENT="tions as he desired, so long as it was not unfair to the others. If a man who was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l25" HPOS="684" VPOS="4277" WIDTH="3545" HEIGHT="130" BASELINE="689 4368 4229 4355" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 4368 689 4407 4225 4394 4229 4355 4221 4298 3094 4277 3090 4277 3085 4277 3038 4303 684 4303 689 4368"/>
+                        </Shape>
+                        <String CONTENT="hunting alone killed one deer or goat, and carried all of it home himself, no per-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l26" HPOS="684" VPOS="4402" WIDTH="3545" HEIGHT="122" BASELINE="689 4489 4229 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 4489 689 4524 4225 4506 4229 4472 4221 4415 1573 4402 1568 4402 1564 4402 1521 4424 875 4407 871 4407 684 4428 689 4489"/>
+                        </Shape>
+                        <String CONTENT="son had a right to claim any of the meat, although he generally gave portions to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l27" HPOS="689" VPOS="4511" WIDTH="3536" HEIGHT="125" BASELINE="693 4606 4225 4597" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 4606 693 4636 4221 4628 4225 4597 4216 4532 2474 4511 2470 4511 2314 4537 689 4537 693 4606"/>
+                        </Shape>
+                        <String CONTENT="his friends and neighbors, so that he might be treated in like manner by them, in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l28" HPOS="693" VPOS="4658" WIDTH="3532" HEIGHT="95" BASELINE="693 4719 4225 4719" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 4719 693 4749 4221 4753 4225 4719 4225 4658 693 4658 693 4719"/>
+                        </Shape>
+                        <String CONTENT="the event of their shooting game. Skins and meat of animals which a man"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l29" HPOS="689" VPOS="4745" WIDTH="1642" HEIGHT="125" BASELINE="693 4836 2331 4827" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 4836 693 4870 2327 4862 2331 4827 2322 4766 1633 4745 1629 4745 1499 4766 1005 4749 1001 4749 689 4771 693 4836"/>
+                        </Shape>
+                        <String CONTENT="trapped belonged entirely to himself."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l30" HPOS="897" VPOS="4862" WIDTH="3341" HEIGHT="121" BASELINE="897 4948 4238 4948" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="897 4948 897 4983 4238 4983 4238 4948 4238 4888 4125 4862 4121 4862 4117 4862 4060 4883 3978 4862 3974 4862 3969 4862 3848 4883 3679 4862 3675 4862 3670 4862 3610 4888 3328 4888 3298 4862 3293 4862 3289 4862 3285 4862 3280 4862 3233 4883 3085 4862 3081 4862 3077 4862 3016 4883 2760 4862 2756 4862 2569 4883 2526 4862 2522 4862 2517 4862 2405 4883 2348 4862 2344 4862 2340 4862 2335 4862 2288 4888 2127 4888 2101 4862 2097 4862 2093 4862 2088 4862 2084 4862 2032 4883 1906 4862 1902 4862 1898 4862 1850 4883 1720 4862 1716 4862 897 4879 897 4948"/>
+                        </Shape>
+                        <String CONTENT="The division of labor has been incidentally mentioned on p. 182. The In-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l31" HPOS="693" VPOS="4996" WIDTH="3536" HEIGHT="104" BASELINE="697 5057 4229 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5057 693 5087 4221 5100 4229 5070 4225 5005 697 4996 697 5057"/>
+                        </Shape>
+                        <String CONTENT="dians consider hunting the most honorable occupation, and among the Upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l32" HPOS="702" VPOS="5104" WIDTH="3527" HEIGHT="109" BASELINE="706 5178 4229 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 5178 702 5204 4221 5213 4229 5187 4225 5122 706 5104 706 5178"/>
+                        </Shape>
+                        <String CONTENT="Thompsons hunters looked with pity, not unmixed with scorn, on fishermen."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l33" HPOS="693" VPOS="5213" WIDTH="3545" HEIGHT="121" BASELINE="697 5304 4238 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5304 697 5334 4234 5325 4238 5295 4229 5230 719 5213 715 5213 710 5213 706 5213 706 5217 693 5226 697 5304"/>
+                        </Shape>
+                        <String CONTENT="Lads who had shown themselves skilful in hunting were called “grown,” in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l34" HPOS="693" VPOS="5330" WIDTH="3541" HEIGHT="121" BASELINE="697 5421 4234 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5421 697 5451 4229 5442 4234 5412 4225 5351 2487 5330 2483 5330 2478 5330 2474 5330 2439 5351 983 5334 979 5334 693 5356 697 5421"/>
+                        </Shape>
+                        <String CONTENT="sense that they had attained manhood; whereas others, although adults, were not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l35" HPOS="697" VPOS="5455" WIDTH="3532" HEIGHT="122" BASELINE="702 5520 4229 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 5520 697 5559 723 5577 728 5577 732 5577 736 5577 4225 5564 4229 5533 4225 5468 702 5455 702 5520"/>
+                        </Shape>
+                        <String CONTENT="called “grown up” unless they had so distinguished themselves in hunting or war."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l36" HPOS="901" VPOS="5581" WIDTH="3333" HEIGHT="104" BASELINE="901 5650 4234 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 5650 901 5681 4229 5685 4234 5650 4234 5590 901 5581 901 5650"/>
+                        </Shape>
+                        <String CONTENT="It was considered the man’s duty to hunt, to trap, to fish, to snare, to fight,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l37" HPOS="697" VPOS="5702" WIDTH="3541" HEIGHT="100" BASELINE="697 5767 4238 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 5767 697 5802 4238 5802 4238 5767 4238 5702 697 5702 697 5767"/>
+                        </Shape>
+                        <String CONTENT="to make all the tools and weapons, to fell trees, to instruct and advise his children,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l38" HPOS="702" VPOS="5819" WIDTH="3532" HEIGHT="100" BASELINE="702 5884 4234 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 5884 702 5915 4229 5919 4234 5884 4234 5819 702 5819 702 5884"/>
+                        </Shape>
+                        <String CONTENT="especially his sons, to help look after the horses, to look after the hunting-dogs,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l39" HPOS="697" VPOS="5910" WIDTH="3541" HEIGHT="126" BASELINE="702 5997 4238 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 5997 702 6036 4234 6032 4238 5988 4229 5932 2569 5910 2565 5910 2309 5932 832 5915 827 5915 697 5936 702 5997"/>
+                        </Shape>
+                        <String CONTENT="to be energetic, to protect his wife, and to beat her if she were lazy, or admonish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l40" HPOS="697" VPOS="6032" WIDTH="390" HEIGHT="112" BASELINE="702 6118 1087 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 6118 702 6144 1083 6140 1087 6110 1079 6053 715 6032 710 6032 706 6032 702 6032 702 6036 697 6036 702 6118"/>
+                        </Shape>
+                        <String CONTENT="her, etc."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l41" HPOS="910" VPOS="6144" WIDTH="3332" HEIGHT="122" BASELINE="910 6231 4242 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="910 6231 910 6266 4242 6266 4242 6231 4242 6170 3844 6170 3796 6144 3792 6144 3787 6144 3783 6144 3696 6170 3423 6170 3393 6144 3389 6144 3384 6144 3380 6144 3376 6144 3319 6166 3241 6144 3237 6144 3233 6144 3228 6144 3168 6166 3142 6144 3137 6144 3133 6144 3129 6144 3124 6144 3046 6166 2977 6144 2973 6144 2968 6144 2964 6144 2903 6166 2673 6144 2669 6144 2665 6144 2595 6166 2569 6144 2565 6144 2561 6144 2556 6144 2452 6166 2218 6144 2214 6144 2210 6144 2136 6166 2058 6144 2054 6144 2049 6144 2045 6144 1980 6166 1820 6144 1815 6144 1625 6166 910 6157 910 6231"/>
+                        </Shape>
+                        <String CONTENT="Married women had to do almost all the work of the house. Some men,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l42" HPOS="697" VPOS="6257" WIDTH="3541" HEIGHT="126" BASELINE="702 6348 4238 6339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 6348 702 6383 4238 6383 4238 6339 4229 6279 2647 6257 2643 6257 2366 6283 697 6283 702 6348"/>
+                        </Shape>
+                        <String CONTENT="however, helped their wives in the tanning of buckskin, putting-up of lodges, etc.,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l43" HPOS="702" VPOS="6383" WIDTH="3545" HEIGHT="117" BASELINE="706 6465 4247 6456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 6465 706 6500 4242 6491 4247 6456 4238 6400 840 6383 836 6383 702 6404 706 6465"/>
+                        </Shape>
+                        <String CONTENT="and often manufactured articles for them, such as root-diggers, etc. It was con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l44" HPOS="702" VPOS="6495" WIDTH="3540" HEIGHT="122" BASELINE="706 6582 4242 6573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 6582 706 6617 4238 6612 4242 6573 4234 6513 762 6495 758 6495 754 6495 702 6513 706 6582"/>
+                        </Shape>
+                        <String CONTENT="sidered the woman’s duty to gather and carry all firewood; erect the lodges, keep"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-137_l45" HPOS="710" VPOS="6634" WIDTH="3532" HEIGHT="108" BASELINE="710 6690 4242 6690" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="710 6690 710 6742 4242 6742 4242 6690 4242 6634 710 6634 710 6690"/>
+                        </Shape>
+                        <String CONTENT="them clean inside, and light the fire; gather and carry brush for beds, etc.; make"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

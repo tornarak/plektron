@@ -1,5 +1,7 @@
 {"page": [5400, 7800], "fixes": [
   {"op": "add", "box": [3808, 2066, 4045, 2124], "id": "corr_4-019-2066", "by": "model:deepseek-v4p1-flash-1214"},
   {"op": "add", "box": [3983, 2164, 4047, 2220], "id": "corr_4-019-2164", "by": "model:deepseek-v4p1-flash-1214"},
-  {"op": "move", "line": [528, 1793, 788, 1902], "before": [836, 1664, 3896, 1759], "note": "Line 4 'Deaths' stands beside the brace grouping lines 3, 5, 6 and 8; read after line 3 it lands in the middle of the list, so it is moved before line 3, the head of the group it labels.", "by": "model:deepseek-v4p1-flash-1214"}
+  {"op": "move", "line": [528, 1793, 788, 1902], "before": [836, 1664, 3896, 1759], "note": "Line 4 'Deaths' stands beside the brace grouping lines 3, 5, 6 and 8; read after line 3 it lands in the middle of the list, so it is moved before line 3, the head of the group it labels.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [862, 1741, 3731, 1850], "to": [862, 1741, 3905, 1850], "note": "a figure or a letter printed apart on its line, which no box held (the coordinator, off the scan)", "by": "model:claude-opus-5-6"},
+  {"op": "box", "line": [827, 1923, 3731, 2040], "to": [827, 1923, 3905, 2040], "note": "a figure or a letter printed apart on its line, which no box held (the coordinator, off the scan)", "by": "model:claude-opus-5-6"}
 ]}

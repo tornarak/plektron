@@ -1,0 +1,159 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "296"
+    },
+    "1": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA.",
+      "note": "a small slanted stroke sits just before TEIT, above cap height; taken for a stray ink speck, not keyed",
+      "class": "artifact"
+    },
+    "2": {
+      "text": "all kinds of mats, baskets, sacks, and bags, as well as all clothing, including"
+    },
+    "3": {
+      "text": "moccasins; wash and cook; dig and cure or cook roots, and gather and cure ber-"
+    },
+    "4": {
+      "text": "ries; help to clean and dry fish, to carry meat or game shot, and to look after the"
+    },
+    "5": {
+      "text": "horses; dress all skins for clothing, etc.; fetch water; look after and nurse the"
+    },
+    "6": {
+      "text": "children; and educate her daughters to be diligent in their work, and faithful and"
+    },
+    "7": {
+      "text": "obedient to their husbands; etc."
+    },
+    "8": {
+      "text": "Nowadays chiefs are elected by a vote of the people, no doubt influenced by"
+    },
+    "9": {
+      "text": "the priest or the Indian agent, and remain as such so long as they acquit them-"
+    },
+    "10": {
+      "text": "selves honorably, or the people are pleased with them. These chiefs look after"
+    },
+    "11": {
+      "text": "the ecclesiastical affairs of the band, and are the preachers and spokesmen of the"
+    },
+    "12": {
+      "text": "tribe. They also take charge of all matters connected with the reserves, and"
+    },
+    "13": {
+      "text": "settle in council all petty disputes and minor affairs among the Indians."
+    },
+    "14": {
+      "text": "FESTIVALS. — The Indians have always been fond of gathering for feasting"
+    },
+    "15": {
+      "text": "and talking, as they are at the present day. Feasts of all kinds took place in"
+    },
+    "16": {
+      "text": "the winter, when the Indians were in their winter houses. Many feasts were"
+    },
+    "17": {
+      "text": "simply social gatherings, where one family who had a large supply of food"
+    },
+    "18": {
+      "text": "invited the neighboring families to partake of their abundance and spend a"
+    },
+    "19": {
+      "text": "day or so in feasting and conversation. This kind of feast showed the good"
+    },
+    "20": {
+      "text": "will and liberality of the donor."
+    },
+    "21": {
+      "text": "Another feast of the Upper Thompsons was that where a family or group of"
+    },
+    "22": {
+      "text": "families decided to visit a friend in either the same or a near-by village. Gener-"
+    },
+    "23": {
+      "text": "ally a woman, but sometimes a lad, was sent ahead to announce the intended visit."
+    },
+    "24": {
+      "text": "This messenger would rush suddenly into the house of the friend, and, after shout-"
+    },
+    "25": {
+      "text": "ing “Ntcīxaˊnk!” would as suddenly disappear. Sometimes the messenger wore",
+      "native": "",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "13": {
+          "read": "“Ntcīxaˊnk!”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "two suits of clothes; one suit, which was removed on entering to deliver the"
+    },
+    "27": {
+      "text": "message, being intended as a present to the friend. The latter then made ready"
+    },
+    "28": {
+      "text": "for their reception. His neighbors and friends assisted him by contributing food"
+    },
+    "29": {
+      "text": "for the prospective feast. The principal food prepared was a dish composed of"
+    },
+    "30": {
+      "text": "roots, berries, moss, etc., to which deer-fat was added, many kettlefuls of which"
+    },
+    "31": {
+      "text": "were cooked. Besides this, there were venison, fish, roots, and berries. On their"
+    },
+    "32": {
+      "text": "arrival, the guests were treated to the various dishes, and their stay lasted for"
+    },
+    "33": {
+      "text": "from two to three days. The night before their departure they gave presents to"
+    },
+    "34": {
+      "text": "those who had assisted their host in preparing the feast. The person giving the"
+    },
+    "35": {
+      "text": "presents danced and made a short speech with each gift. There was no exchange"
+    },
+    "36": {
+      "text": "of presents between the guests and the host, nor were the former obliged to give"
+    },
+    "37": {
+      "text": "a return feast at a later date."
+    },
+    "38": {
+      "text": "Another custom of the Upper Thompsons was the following: A man who"
+    },
+    "39": {
+      "text": "wanted to make a social visit to the house of another went to the latter’s winter"
+    },
+    "40": {
+      "text": "house, and let down through the top or hole, by means of a rope, a bundle of"
+    },
+    "41": {
+      "text": "food. While doing so, he said in a loud voice, “I am letting down.” He was",
+      "second": {
+        "65": {
+          "read": "“I am",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "then invited to enter, and was feasted on a small scale. The present of food"
+    },
+    "43": {
+      "text": "which he brought with him was given to his host in lieu of the food which he ate."
+    },
+    "44": {
+      "text": "This custom, as well as the preceding one, has become obsolete within the last"
+    }
+  }
+}

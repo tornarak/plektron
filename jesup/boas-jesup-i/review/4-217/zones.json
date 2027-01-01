@@ -1,0 +1,11 @@
+{"ref": "4-217",
+ "reviewed": {"file": "mz/zones/jesup-i-4-217.xml",
+              "bands_sha256": "1cfda7560736b5aef988c9aea19b672a7029a4c5c423169bea32b2a235cf65ce",
+              "lines_sha256": "34230be199ad6fb37e55a3c0634e74091558262f2d2660a7f4747b11e42dccf4"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens 'or severe winter coming.' at hpos 598, flush with line 3 (611): no opening indent, so the paragraph began on the previous page; MainZone-P requires an indented first line, MainZone-Continued is the unindented body continuation. Lines 2-9 stay one band: line 8 ('To burn the feet...') is at hpos 615, flush, so it opens no paragraph."}
+ ],
+ "notes": [],
+ "questions": []}

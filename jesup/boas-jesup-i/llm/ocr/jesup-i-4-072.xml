@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-072.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-072.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-072" HPOS="1139" VPOS="1828" WIDTH="3567" HEIGHT="4979"><TextLine ID="mz_4-072_l1" HPOS="2374" VPOS="1828" WIDTH="1097" HEIGHT="108" BASELINE="2374 1902 3471 1902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3458 1837 3441 1828 2383 1828 2374 1837 2374 1902 2374 1936 3471 1936 3471 1902 3471 1845 3458 1837"/>
+                        </Shape>
+                        <String CONTENT="V. — SUBSISTENCE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l2" HPOS="1352" VPOS="2049" WIDTH="3345" HEIGHT="117" BASELINE="1352 2119 4697 2119" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4689 2058 4676 2049 1352 2049 1352 2119 1352 2149 4693 2166 4697 2119 4693 2062 4689 2058"/>
+                        </Shape>
+                        <String CONTENT="VARIETIES AND PREPARATION OF FOOD. — Formerly deer, salmon, roots, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l3" HPOS="1144" VPOS="2171" WIDTH="3549" HEIGHT="99" BASELINE="1148 2236 4693 2227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2236 1148 2270 4689 2262 4693 2227 4684 2171 1144 2171 1148 2236"/>
+                        </Shape>
+                        <String CONTENT="berries were the staple food of the tribe. Deer was more important to the upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l4" HPOS="1139" VPOS="2262" WIDTH="3558" HEIGHT="125" BASELINE="1144 2357 4697 2344" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2357 1144 2387 4693 2374 4697 2344 4689 2288 3861 2262 3857 2262 3852 2262 3848 2262 3818 2288 3601 2288 3536 2262 3532 2262 3527 2262 3523 2262 3519 2262 3488 2288 3410 2266 3406 2266 3402 2266 3397 2266 3341 2288 3306 2266 3302 2266 3298 2266 3293 2266 3055 2288 3025 2266 3020 2266 3016 2266 2773 2266 2769 2266 2765 2266 2760 2266 2726 2288 2652 2266 2647 2266 2643 2266 2517 2288 2409 2266 2405 2266 2283 2292 1191 2270 1187 2270 1183 2270 1178 2270 1139 2288 1144 2357"/>
+                        </Shape>
+                        <String CONTENT="division, while salmon was the principal food of the lower division. In those"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l5" HPOS="1148" VPOS="2383" WIDTH="3545" HEIGHT="126" BASELINE="1152 2474 4693 2461" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 2474 1152 2509 4689 2496 4693 2461 4684 2383 2426 2383 2422 2383 2418 2383 2322 2405 1191 2387 1187 2387 1183 2387 1178 2387 1148 2400 1152 2474"/>
+                        </Shape>
+                        <String CONTENT="days a large portion of the tribe lived in the mountains during the greater part of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l6" HPOS="1148" VPOS="2504" WIDTH="3541" HEIGHT="117" BASELINE="1152 2587 4689 2578" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 2587 1152 2621 4684 2617 4689 2578 4680 2522 1191 2504 1187 2504 1183 2504 1178 2504 1148 2517 1152 2587"/>
+                        </Shape>
+                        <String CONTENT="the year, moving about from one root-digging or deer-hunting ground to another,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l7" HPOS="1144" VPOS="2621" WIDTH="3549" HEIGHT="117" BASELINE="1148 2704 4693 2695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2704 1148 2738 4689 2730 4693 2695 4684 2626 1412 2621 1408 2621 1144 2643 1148 2704"/>
+                        </Shape>
+                        <String CONTENT="according to the harvest-time of certain roots and berries, or as the deer changed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l8" HPOS="1144" VPOS="2738" WIDTH="3553" HEIGHT="117" BASELINE="1148 2825 4697 2812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2825 1148 2855 4693 2842 4697 2812 4689 2751 1196 2738 1191 2738 1187 2738 1144 2756 1148 2825"/>
+                        </Shape>
+                        <String CONTENT="their feeding-grounds during the seasons. They sometimes set fire to the woods"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l9" HPOS="1148" VPOS="2847" WIDTH="3545" HEIGHT="125" BASELINE="1152 2942 4693 2929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 2942 1152 2972 4689 2959 4693 2929 4684 2868 3566 2847 3562 2847 3558 2847 3497 2868 2431 2851 2426 2851 2314 2877 1148 2877 1152 2942"/>
+                        </Shape>
+                        <String CONTENT="in order to secure a greater abundance of roots on the burnt hillside. The men"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l10" HPOS="1148" VPOS="2985" WIDTH="3545" HEIGHT="109" BASELINE="1152 3055 4693 3046" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3055 1152 3089 4684 3094 4693 3046 4680 2985 1148 2990 1152 3055"/>
+                        </Shape>
+                        <String CONTENT="engaged in hunting and trapping, while the women attended to the gathering"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l11" HPOS="1148" VPOS="3085" WIDTH="3545" HEIGHT="117" BASELINE="1152 3167 4693 3159" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3167 1152 3202 4689 3193 4693 3159 4684 3094 1304 3085 1300 3085 1148 3107 1152 3167"/>
+                        </Shape>
+                        <String CONTENT="and preparation of roots, berries, and other food. Only when winter set in did"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l12" HPOS="1148" VPOS="3206" WIDTH="1512" HEIGHT="113" BASELINE="1152 3289 2660 3280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3289 1152 3319 2656 3310 2660 3280 2652 3224 1183 3206 1178 3206 1174 3206 1170 3206 1148 3219 1152 3289"/>
+                        </Shape>
+                        <String CONTENT="they return to their winter houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l13" HPOS="1352" VPOS="3319" WIDTH="3345" HEIGHT="117" BASELINE="1356 3401 4697 3392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 3401 1356 3436 4693 3427 4697 3392 4689 3336 1399 3319 1395 3319 1391 3319 1352 3336 1356 3401"/>
+                        </Shape>
+                        <String CONTENT="According to current tradition, a long time ago (probably last century) deer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l14" HPOS="1161" VPOS="3457" WIDTH="3536" HEIGHT="96" BASELINE="1161 3518 4697 3518" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3518 1161 3553 4693 3553 4697 3518 4693 3457 1161 3457 1161 3518"/>
+                        </Shape>
+                        <String CONTENT="were very numerous along Thompson River, but were scarce again during the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l15" HPOS="1148" VPOS="3544" WIDTH="3549" HEIGHT="126" BASELINE="1152 3639 4697 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 3639 1152 3670 4693 3657 4697 3626 4689 3566 3969 3544 3965 3544 1148 3570 1152 3639"/>
+                        </Shape>
+                        <String CONTENT="lifetime of the grandfathers and fathers of the old men now living. At that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l16" HPOS="1157" VPOS="3665" WIDTH="3536" HEIGHT="122" BASELINE="1161 3756 4693 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3756 1161 3787 4689 3782 4693 3748 4684 3687 2925 3665 2921 3665 2916 3665 2869 3687 1209 3670 1204 3670 1200 3670 1157 3687 1161 3756"/>
+                        </Shape>
+                        <String CONTENT="time the deer was supplanted by the elk, mountain-sheep, and mountain-goats,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l17" HPOS="1157" VPOS="3778" WIDTH="3536" HEIGHT="126" BASELINE="1161 3869 4693 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3869 1161 3904 4689 3891 4693 3856 4684 3800 3514 3778 3510 3778 3506 3778 3501 3778 3475 3800 1200 3787 1196 3787 1191 3787 1187 3787 1157 3800 1161 3869"/>
+                        </Shape>
+                        <String CONTENT="the first two of which were very abundant. The elk, for unknown reasons, grad-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l18" HPOS="1161" VPOS="3925" WIDTH="3536" HEIGHT="96" BASELINE="1161 3986 4697 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3986 1161 4021 4693 4021 4697 3986 4693 3925 1161 3925 1161 3986"/>
+                        </Shape>
+                        <String CONTENT="ually became fewer in numbers, the last of them disappearing about fifty years"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l19" HPOS="1152" VPOS="4012" WIDTH="3541" HEIGHT="126" BASELINE="1157 4108 4693 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4108 1157 4138 4689 4129 4693 4094 4684 4034 3536 4012 3532 4012 3527 4012 3523 4012 3497 4034 2413 4016 2409 4016 1152 4042 1157 4108"/>
+                        </Shape>
+                        <String CONTENT="ago. Old, partly decayed elk-antlers are sometimes found scattered around in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l20" HPOS="1152" VPOS="4129" WIDTH="3545" HEIGHT="126" BASELINE="1157 4220 4697 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4220 1157 4255 4693 4246 4697 4212 4689 4151 2981 4129 2977 4129 2830 4151 1724 4134 1720 4134 1152 4155 1157 4220"/>
+                        </Shape>
+                        <String CONTENT="some parts of the higher mountains and plateaus in the neighborhood of Thomp-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l21" HPOS="1152" VPOS="4246" WIDTH="3550" HEIGHT="122" BASELINE="1157 4337 4702 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4337 1157 4368 4697 4359 4702 4329 4693 4272 4104 4272 4073 4246 4069 4246 4065 4246 4060 4246 4056 4246 4000 4268 3813 4246 3809 4246 3805 4246 3744 4268 3610 4246 3605 4246 3601 4246 3527 4268 2834 4251 2830 4251 2825 4251 2821 4251 2791 4272 2634 4251 2630 4251 2626 4251 2552 4272 2405 4251 2400 4251 2149 4272 1482 4251 1477 4251 1152 4277 1157 4337"/>
+                        </Shape>
+                        <String CONTENT="son and Nicola Rivers, proving that elk must at one time have been compara-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l22" HPOS="1157" VPOS="4368" WIDTH="3545" HEIGHT="121" BASELINE="1161 4454 4702 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4454 1161 4489 4697 4476 4702 4441 4693 4385 2340 4368 2335 4368 1958 4389 1196 4372 1191 4372 1187 4372 1183 4372 1157 4385 1161 4454"/>
+                        </Shape>
+                        <String CONTENT="tively numerous. Mountain sheep and goats have also become more and more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l23" HPOS="1152" VPOS="4480" WIDTH="3545" HEIGHT="122" BASELINE="1157 4571 4697 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4571 1157 4602 4693 4589 4697 4558 4689 4480 3514 4480 3510 4480 3506 4480 3501 4480 3501 4485 3480 4502 2366 4485 2361 4485 2357 4485 2353 4485 2322 4506 1421 4489 1417 4489 1152 4511 1157 4571"/>
+                        </Shape>
+                        <String CONTENT="scarce, until now they are found in only a few spots in the hunting-grounds of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l24" HPOS="1157" VPOS="4602" WIDTH="3540" HEIGHT="117" BASELINE="1161 4688 4697 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4688 1161 4719 4693 4706 4697 4675 4689 4615 1200 4602 1196 4602 1191 4602 1187 4602 1157 4615 1161 4688"/>
+                        </Shape>
+                        <String CONTENT="the Spences Bridge band. On the other hand, during the last sixty years, as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l25" HPOS="1157" VPOS="4732" WIDTH="3545" HEIGHT="108" BASELINE="1161 4805 4702 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4805 1161 4840 4697 4827 4702 4792 4689 4732 1157 4740 1161 4805"/>
+                        </Shape>
+                        <String CONTENT="these other animals have disappeared, deer have become much more numerous."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l26" HPOS="1157" VPOS="4849" WIDTH="3545" HEIGHT="108" BASELINE="1161 4922 4702 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4922 1161 4957 4697 4944 4702 4909 4689 4849 1157 4857 1161 4922"/>
+                        </Shape>
+                        <String CONTENT="At the present day deer are not as numerous as they were ten or twenty years"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l27" HPOS="1161" VPOS="4983" WIDTH="221" HEIGHT="113" BASELINE="1161 5044 1382 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5044 1161 5070 1217 5096 1222 5096 1226 5096 1382 5070 1382 5044 1382 4983 1161 4983 1161 5044"/>
+                        </Shape>
+                        <String CONTENT="ago."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l28" HPOS="1365" VPOS="5083" WIDTH="3337" HEIGHT="104" BASELINE="1369 5152 4702 5143" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5152 1369 5187 4697 5178 4702 5143 4693 5083 1365 5083 1369 5152"/>
+                        </Shape>
+                        <String CONTENT="The meat of deer, elk, mountain-sheep, mountain-goat, marmot or ground-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l29" HPOS="1161" VPOS="5200" WIDTH="3532" HEIGHT="104" BASELINE="1165 5269 4693 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5269 1165 5304 4689 5291 4693 5256 4684 5200 1161 5200 1165 5269"/>
+                        </Shape>
+                        <String CONTENT="hog, bear, beaver, porcupine, hare or rabbit, squirrel, grouse, ducks of certain"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l30" HPOS="1161" VPOS="5299" WIDTH="3536" HEIGHT="117" BASELINE="1165 5386 4697 5373" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5386 1165 5416 4693 5403 4697 5373 4689 5317 2340 5299 2335 5299 2192 5321 1317 5304 1313 5304 1161 5325 1165 5386"/>
+                        </Shape>
+                        <String CONTENT="varieties, geese, cranes, and robins, was eaten. These animals were all shot or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l31" HPOS="1165" VPOS="5412" WIDTH="3532" HEIGHT="121" BASELINE="1170 5499 4697 5490" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5499 1170 5533 4693 5525 4697 5490 4689 5434 3064 5412 3059 5412 2886 5434 1430 5416 1425 5416 1165 5438 1170 5499"/>
+                        </Shape>
+                        <String CONTENT="snared in abundance. Moose, buffalo, antelope, and caribou do not occur in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l32" HPOS="1165" VPOS="5546" WIDTH="3528" HEIGHT="104" BASELINE="1170 5616 4693 5607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5616 1170 5650 4689 5642 4693 5607 4684 5546 1165 5546 1170 5616"/>
+                        </Shape>
+                        <String CONTENT="habitat of the Thompson Indians, but their dried meat was obtained by trade."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l33" HPOS="1170" VPOS="5642" WIDTH="1920" HEIGHT="125" BASELINE="1174 5733 3090 5724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5733 1174 5767 3085 5759 3090 5724 3081 5668 2509 5668 2461 5642 2457 5642 2452 5642 2448 5642 2444 5642 2444 5646 2422 5668 2240 5668 2127 5642 2123 5642 2119 5642 2114 5642 2075 5668 1824 5646 1820 5646 1815 5646 1746 5668 1581 5646 1577 5646 1170 5663 1174 5733"/>
+                        </Shape>
+                        <String CONTENT="The Indians also ate lynx and coyote meat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l34" HPOS="1373" VPOS="5776" WIDTH="3329" HEIGHT="108" BASELINE="1378 5850 4702 5841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 5850 1378 5884 4697 5876 4702 5841 4693 5776 1373 5776 1378 5850"/>
+                        </Shape>
+                        <String CONTENT="The Lower Thompsons hunted principally mountain-goat, black bear, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l35" HPOS="1161" VPOS="5880" WIDTH="3541" HEIGHT="121" BASELINE="1165 5967 4702 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5967 1165 6001 4697 5993 4702 5958 4693 5902 2934 5880 2929 5880 2799 5902 1495 5884 1490 5884 1161 5906 1165 5967"/>
+                        </Shape>
+                        <String CONTENT="marmot. They also ate rock-rabbit, which was not used as food by the upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l36" HPOS="1165" VPOS="6014" WIDTH="273" HEIGHT="104" BASELINE="1165 6079 1438 6079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 6079 1165 6118 1438 6118 1438 6079 1438 6019 1165 6014 1165 6079"/>
+                        </Shape>
+                        <String CONTENT="band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l37" HPOS="1360" VPOS="6092" WIDTH="3346" HEIGHT="117" BASELINE="1365 6183 4706 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 6183 1365 6209 4706 6201 4706 6175 4697 6114 3033 6092 3029 6092 2869 6114 1391 6097 1386 6097 1382 6097 1378 6097 1360 6110 1365 6183"/>
+                        </Shape>
+                        <String CONTENT="Salmon, of which there are five varieties, and which run in the larger rivers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l38" HPOS="1161" VPOS="6209" WIDTH="3541" HEIGHT="122" BASELINE="1165 6300 4702 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 6300 1165 6331 4697 6322 4702 6292 4693 6231 2951 6209 2947 6209 2942 6209 2938 6209 2899 6235 1161 6235 1165 6300"/>
+                        </Shape>
+                        <String CONTENT="in the fall of the year, were the principal fish caught. In Fraser River they are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l39" HPOS="1165" VPOS="6335" WIDTH="3537" HEIGHT="126" BASELINE="1170 6417 4702 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6417 1170 6461 4697 6443 4702 6409 4693 6352 1456 6335 1451 6335 1165 6357 1170 6417"/>
+                        </Shape>
+                        <String CONTENT="generally plentiful every year, but some years they are scarce in Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l40" HPOS="1165" VPOS="6439" WIDTH="3537" HEIGHT="126" BASELINE="1170 6530 4702 6521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6530 1170 6565 4697 6556 4702 6521 4697 6465 4606 6439 4602 6439 4598 6439 4593 6439 4537 6461 4112 6439 4108 6439 4104 6439 4099 6439 4069 6465 3883 6465 3792 6439 3787 6439 3783 6439 3636 6461 3571 6439 3566 6439 3562 6439 3393 6461 3306 6439 3302 6439 3298 6439 3293 6439 3289 6439 3259 6461 3185 6439 3181 6439 3176 6439 3172 6439 3094 6461 3046 6439 3042 6439 3038 6439 2782 6469 2608 6469 2578 6443 2574 6443 2569 6443 2565 6443 2561 6443 2513 6465 1551 6443 1547 6443 1443 6465 1191 6443 1187 6443 1183 6443 1178 6443 1178 6448 1165 6456 1170 6530"/>
+                        </Shape>
+                        <String CONTENT="River. The salmon caught and cured by the Indians along Fraser River are the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l41" HPOS="1170" VPOS="6565" WIDTH="3527" HEIGHT="121" BASELINE="1170 6647 4697 6647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4689 6586 4320 6565 4316 6565 4312 6565 4242 6586 4026 6565 4021 6565 4017 6565 3952 6586 3744 6565 3740 6565 3735 6565 3644 6586 3445 6565 3441 6565 3298 6586 2908 6565 2903 6565 2773 6586 2700 6565 2695 6565 2691 6565 2686 6565 2639 6586 1170 6578 1170 6647 1170 6681 4693 6686 4697 6647 4697 6643 4689 6586"/>
+                        </Shape>
+                        <String CONTENT="king salmon. These are scarce in Thompson River, where the sockeye run"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-072_l42" HPOS="2817" VPOS="6673" WIDTH="229" HEIGHT="134" BASELINE="2817 6768 3046 6768" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2817 6768 2817 6807 3046 6807 3046 6768 3046 6694 2851 6673 2847 6673 2843 6673 2838 6673 2817 6686 2817 6768"/>
+                        </Shape>
+                        <String CONTENT="[230]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

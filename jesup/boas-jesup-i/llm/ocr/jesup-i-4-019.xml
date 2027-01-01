@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-019.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-019.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-019" HPOS="468" VPOS="1222" WIDTH="3605" HEIGHT="5256"><TextLine ID="mz_4-019_l1" HPOS="992" VPOS="1222" WIDTH="2670" HEIGHT="112" BASELINE="996 1291 3662 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="996 1226 996 1291 992 1321 3653 1334 3662 1304 3657 1235 1009 1222 996 1226"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l2" HPOS="3870" VPOS="1226" WIDTH="177" HEIGHT="139" BASELINE="3878 1313 4047 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4004 1226 3991 1226 3870 1235 3878 1313 3878 1334 3943 1365 3948 1365 3952 1365 3956 1365 4047 1334 4047 1304 4034 1226 4004 1226"/>
+                        </Shape>
+                        <String CONTENT="177"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l3" HPOS="2084" VPOS="1473" WIDTH="451" HEIGHT="91" BASELINE="2084 1529 2535 1529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2084 1529 2084 1564 2535 1564 2535 1529 2535 1473 2084 1473 2084 1529"/>
+                        </Shape>
+                        <String CONTENT="DECREASE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l6" HPOS="528" VPOS="1793" WIDTH="260" HEIGHT="109" BASELINE="528 1858 788 1858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 1798 528 1798 528 1858 528 1902 788 1902 788 1858 788 1793 615 1793 572 1798"/>
+                        </Shape>
+                        <String CONTENT="Deaths"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l4" HPOS="836" VPOS="1664" WIDTH="3060" HEIGHT="95" BASELINE="836 1715 3896 1715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 1715 836 1746 3891 1759 3896 1715 3896 1664 836 1664 836 1715"/>
+                        </Shape>
+                        <String CONTENT="Infants and children born after 1884 25"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l5" HPOS="862" VPOS="1741" WIDTH="3043" HEIGHT="109" BASELINE="862 1811 3905 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 1741 3905 1741 3905 1850 862 1850"/>
+                        </Shape>
+                        <String CONTENT="Children born before 1884"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l7" HPOS="862" VPOS="1832" WIDTH="2891" HEIGHT="113" BASELINE="866 1897 3753 1919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 1897 862 1923 3744 1945 3753 1919 3748 1863 866 1832 866 1897"/>
+                        </Shape>
+                        <String CONTENT="Adults under 60 years"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l8" HPOS="3783" VPOS="1845" WIDTH="87" HEIGHT="130" BASELINE="3787 1919 3870 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3787 1919 3787 1962 3865 1975 3870 1915 3857 1845 3783 1854 3787 1919"/>
+                        </Shape>
+                        <String CONTENT="37"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l9" HPOS="827" VPOS="1923" WIDTH="3078" HEIGHT="117" BASELINE="827 1997 3905 1997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 1923 3905 1923 3905 2040 827 2040"/>
+                        </Shape>
+                        <String CONTENT="Adults over 60 years"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-019-2066" HPOS="3808" VPOS="2066" WIDTH="237" HEIGHT="58" BASELINE="3808 2124 4045 2124"><Shape><Polygon POINTS="3808 2066 4045 2066 4045 2124 3808 2124"/></Shape><String HPOS="3808" VPOS="2066" WIDTH="237" HEIGHT="58" CONTENT="72"/></TextLine><TextLine ID="mz_4-019_l10" HPOS="520" VPOS="2119" WIDTH="3228" HEIGHT="99" BASELINE="524 2179 3748 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2179 520 2210 3740 2218 3748 2188 3744 2132 524 2119 524 2179"/>
+                        </Shape>
+                        <String CONTENT="Removal of Indians to other villages"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-019-2164" HPOS="3983" VPOS="2164" WIDTH="64" HEIGHT="56" BASELINE="3983 2220 4047 2220"><Shape><Polygon POINTS="3983 2164 4047 2164 4047 2220 3983 2220"/></Shape><String HPOS="3983" VPOS="2164" WIDTH="64" HEIGHT="56" CONTENT="17"/></TextLine><TextLine ID="mz_4-019_l11" HPOS="836" VPOS="2283" WIDTH="2921" HEIGHT="96" BASELINE="840 2340 3757 2357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 2340 836 2361 3748 2379 3757 2357 3757 2301 840 2283 840 2340"/>
+                        </Shape>
+                        <String CONTENT="Total decrease"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l12" HPOS="3917" VPOS="2270" WIDTH="135" HEIGHT="130" BASELINE="3926 2357 4052 2348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3926 2357 3926 2379 3974 2400 3978 2400 3982 2400 4052 2383 4052 2348 4043 2288 3974 2270 3969 2270 3965 2270 3917 2292 3926 2357"/>
+                        </Shape>
+                        <String CONTENT="89"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l13" HPOS="719" VPOS="2452" WIDTH="3346" HEIGHT="122" BASELINE="723 2530 4065 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 2530 719 2565 4056 2574 4065 2539 4060 2470 723 2452 723 2530"/>
+                        </Shape>
+                        <String CONTENT="The resulting decrease during this period is therefore 36, leaving a population"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l14" HPOS="528" VPOS="2561" WIDTH="356" HEIGHT="121" BASELINE="528 2652 884 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 2652 528 2682 884 2682 884 2652 879 2574 663 2582 619 2561 615 2561 611 2561 606 2561 528 2582 528 2652"/>
+                        </Shape>
+                        <String CONTENT="of 108.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l15" HPOS="715" VPOS="2673" WIDTH="3350" HEIGHT="130" BASELINE="719 2773 4065 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 2773 719 2803 4060 2790 4065 2760 4056 2699 3566 2673 3562 2673 3558 2673 3553 2673 3527 2699 2873 2699 2834 2678 2830 2678 2825 2678 2821 2678 2817 2678 2743 2699 2695 2678 2691 2678 2686 2678 2530 2699 2413 2678 2409 2678 2405 2678 2327 2699 2175 2678 2171 2678 1963 2699 1898 2678 1893 2678 1889 2678 1885 2678 1824 2704 1742 2682 1737 2682 1733 2682 1729 2682 1651 2704 1469 2682 1464 2682 1460 2682 1386 2704 1074 2682 1070 2682 715 2699 719 2773"/>
+                        </Shape>
+                        <String CONTENT="It will be seen from the above that although there was a very high death-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l16" HPOS="520" VPOS="2795" WIDTH="3549" HEIGHT="121" BASELINE="524 2890 4069 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2890 524 2916 4065 2912 4069 2881 4065 2821 4000 2795 3995 2795 3991 2795 3987 2795 3926 2816 3783 2795 3779 2795 3584 2816 3540 2795 3536 2795 3532 2795 3527 2795 3523 2795 3493 2821 3172 2821 3116 2795 3111 2795 3107 2795 3103 2795 3055 2816 2990 2795 2986 2795 2981 2795 2977 2795 2929 2816 2869 2795 2864 2795 2860 2795 2708 2816 2613 2795 2608 2795 2604 2795 2600 2795 2526 2816 2383 2795 2379 2795 2374 2795 2335 2816 2305 2795 2301 2795 2296 2795 2292 2795 2288 2795 2184 2821 2041 2799 2036 2799 1551 2821 1469 2799 1464 2799 1460 2799 1456 2799 1386 2821 979 2799 975 2799 970 2799 927 2821 814 2799 810 2799 520 2825 524 2890"/>
+                        </Shape>
+                        <String CONTENT="rate, the birth-rate was also high, and that the principal cause of the band’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l17" HPOS="520" VPOS="2912" WIDTH="3553" HEIGHT="121" BASELINE="524 2994 4073 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2994 520 3024 4065 3033 4073 3003 4069 2942 1932 2916 1928 2916 637 2933 524 2912 524 2994"/>
+                        </Shape>
+                        <String CONTENT="decrease was the great mortality among children. At the present time about"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l18" HPOS="524" VPOS="3059" WIDTH="3549" HEIGHT="95" BASELINE="524 3120 4073 3120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 3120 524 3154 4073 3154 4073 3120 4073 3059 524 3059 524 3120"/>
+                        </Shape>
+                        <String CONTENT="thirty-three per cent of the people composing this band are about fifty-five years"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l19" HPOS="524" VPOS="3176" WIDTH="3545" HEIGHT="95" BASELINE="524 3237 4069 3237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 3237 524 3271 4069 3271 4069 3237 4069 3176 524 3176 524 3237"/>
+                        </Shape>
+                        <String CONTENT="of age or upwards, and therefore were adults when the white miners first came to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l20" HPOS="520" VPOS="3280" WIDTH="3540" HEIGHT="104" BASELINE="524 3345 4060 3353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 3345 520 3375 4052 3384 4060 3353 4056 3289 524 3280 524 3345"/>
+                        </Shape>
+                        <String CONTENT="the country. In the nearest neighboring band there are twenty-five per cent who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l21" HPOS="520" VPOS="3397" WIDTH="1612" HEIGHT="117" BASELINE="524 3457 2132 3466" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 3457 520 3488 645 3514 650 3514 2127 3496 2132 3466 2127 3405 524 3397 524 3457"/>
+                        </Shape>
+                        <String CONTENT="may be placed in the same category."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l22" HPOS="723" VPOS="3509" WIDTH="3346" HEIGHT="109" BASELINE="723 3587 4069 3587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 3587 723 3618 4069 3618 4069 3587 4069 3522 723 3509 723 3587"/>
+                        </Shape>
+                        <String CONTENT="The heavy death-rate is attributable principally to two causes, — epidemics"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l23" HPOS="515" VPOS="3626" WIDTH="3550" HEIGHT="113" BASELINE="520 3704 4065 3691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="520 3704 520 3739 4060 3735 4065 3691 4052 3626 515 3635 520 3704"/>
+                        </Shape>
+                        <String CONTENT="and consumption. Epidemics such as measles, influenza, etc., fall far more heavily"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l24" HPOS="520" VPOS="3735" WIDTH="3545" HEIGHT="112" BASELINE="524 3808 4065 3817" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 3808 520 3839 4056 3847 4065 3817 4056 3735 524 3743 524 3808"/>
+                        </Shape>
+                        <String CONTENT="on them than on the whites. Measles especially carries off a large number of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l25" HPOS="524" VPOS="3847" WIDTH="3545" HEIGHT="117" BASELINE="524 3934 4069 3934" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 3934 524 3964 4069 3964 4069 3934 4069 3873 3783 3847 3779 3847 3670 3869 3644 3847 3640 3847 3636 3847 3631 3847 3627 3847 3571 3869 3120 3847 3116 3847 3111 3847 3064 3869 3012 3847 3007 3847 3003 3847 2999 3847 2947 3873 2656 3873 2552 3847 2548 3847 2543 3847 2539 3847 2504 3873 2288 3873 2119 3847 2114 3847 2110 3847 2067 3869 1976 3847 1971 3847 1967 3847 1963 3847 1889 3869 1716 3847 1711 3847 1560 3869 1499 3847 1495 3847 1490 3847 1486 3847 1482 3847 1451 3869 1382 3847 1378 3847 1373 3847 1191 3869 1018 3847 1014 3847 884 3869 585 3847 580 3847 576 3847 524 3869 524 3934"/>
+                        </Shape>
+                        <String CONTENT="children. The majority of deaths between the ages of eighteen and fifty are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l26" HPOS="520" VPOS="3964" WIDTH="3549" HEIGHT="117" BASELINE="524 4051 4069 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 4051 524 4081 4069 4073 4069 4042 4060 3986 2413 3964 2409 3964 2283 3990 520 3990 524 4051"/>
+                        </Shape>
+                        <String CONTENT="from consumption. Some deaths among the young people are directly due to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l27" HPOS="524" VPOS="4094" WIDTH="3536" HEIGHT="105" BASELINE="528 4155 4060 4164" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 4155 524 4190 4052 4199 4060 4164 4056 4103 528 4094 528 4155"/>
+                        </Shape>
+                        <String CONTENT="venereal diseases (originally introduced by the whites), and to the use of whiskey"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l28" HPOS="520" VPOS="4212" WIDTH="3540" HEIGHT="104" BASELINE="524 4272 4060 4285" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 4272 520 4303 4052 4316 4060 4285 4056 4225 524 4212 524 4272"/>
+                        </Shape>
+                        <String CONTENT="and its concomitant evils; but the percentage of such deaths is relatively quite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l29" HPOS="524" VPOS="4337" WIDTH="3541" HEIGHT="96" BASELINE="524 4402 4065 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 4402 524 4433 4065 4433 4065 4402 4065 4337 524 4337 524 4402"/>
+                        </Shape>
+                        <String CONTENT="small, although these vices are the indirect cause of many deaths. To this cause"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l30" HPOS="520" VPOS="4428" WIDTH="3540" HEIGHT="126" BASELINE="524 4515 4060 4506" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 4515 524 4554 4056 4554 4060 4506 4052 4450 2296 4428 2292 4428 2288 4428 2283 4428 2253 4450 754 4433 749 4433 520 4454 524 4515"/>
+                        </Shape>
+                        <String CONTENT="are also attributed, to a great extent, the birth of weak children, and sterility"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l31" HPOS="528" VPOS="4571" WIDTH="3537" HEIGHT="96" BASELINE="528 4628 4065 4628" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 4628 528 4667 4060 4667 4065 4628 4060 4571 528 4571 528 4628"/>
+                        </Shape>
+                        <String CONTENT="among some of the women. If the Indian Department would provide for resi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l32" HPOS="524" VPOS="4675" WIDTH="3476" HEIGHT="104" BASELINE="528 4740 4000 4749" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 4740 524 4771 3991 4779 4000 4749 3995 4684 528 4675 528 4740"/>
+                        </Shape>
+                        <String CONTENT="dent physicians for the Indians, these conditions might be materially improved."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l33" HPOS="719" VPOS="4797" WIDTH="3346" HEIGHT="99" BASELINE="723 4866 4065 4857" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 4866 723 4896 4060 4892 4065 4857 4056 4801 719 4797 723 4866"/>
+                        </Shape>
+                        <String CONTENT="During the last few years there has been a slight improvement in some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l34" HPOS="515" VPOS="4892" WIDTH="3550" HEIGHT="134" BASELINE="520 4983 4065 4974" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="520 4983 520 5026 4060 5009 4065 4974 4056 4914 2292 4892 2288 4892 2149 4914 576 4896 572 4896 567 4896 515 4914 520 4983"/>
+                        </Shape>
+                        <String CONTENT="places. In a few of the more remote villages the birth-rate has risen, and the rate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l35" HPOS="524" VPOS="5035" WIDTH="3541" HEIGHT="95" BASELINE="524 5096 4065 5096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 5096 524 5130 4065 5130 4065 5096 4065 5035 524 5035 524 5096"/>
+                        </Shape>
+                        <String CONTENT="of mortality among children has fallen. In these places the population seems"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l36" HPOS="524" VPOS="5126" WIDTH="3541" HEIGHT="121" BASELINE="524 5213 4065 5213" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 5213 524 5247 4065 5247 4065 5213 4065 5148 4013 5126 4008 5126 4004 5126 4000 5126 3922 5148 3865 5126 3861 5126 3857 5126 3744 5148 3571 5126 3566 5126 3562 5126 3510 5148 3107 5126 3103 5126 2916 5148 2847 5126 2843 5126 2838 5126 2617 5148 2426 5126 2422 5126 2418 5126 2353 5148 2283 5126 2279 5126 2275 5126 2270 5126 2205 5148 2145 5126 2140 5126 2136 5126 2132 5126 2127 5126 2093 5152 1742 5152 1646 5126 1642 5126 1638 5126 1633 5126 1551 5148 1282 5126 1278 5126 1165 5148 1040 5126 1035 5126 1031 5126 962 5148 862 5126 858 5126 524 5148 524 5213"/>
+                        </Shape>
+                        <String CONTENT="now to be about holding its own or is slowly increasing. Places such as North"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l37" HPOS="524" VPOS="5256" WIDTH="3536" HEIGHT="113" BASELINE="524 5325 4060 5325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 5325 524 5369 4056 5369 4060 5325 4056 5265 524 5256 524 5325"/>
+                        </Shape>
+                        <String CONTENT="Bend, which are situated close to towns, and where there is much association with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l38" HPOS="468" VPOS="5356" WIDTH="1954" HEIGHT="134" BASELINE="468 5447 2422 5447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="468 5425 468 5447 468 5490 2422 5490 2422 5447 2422 5382 2309 5356 2305 5356 2301 5356 2210 5377 1776 5356 1772 5356 1768 5356 1763 5356 1763 5360 1742 5382 1321 5382 1269 5356 1265 5356 1261 5356 1256 5356 1252 5356 1217 5377 1113 5356 1109 5356 901 5377 780 5356 775 5356 632 5377 576 5356 572 5356 567 5356 468 5377 468 5425"/>
+                        </Shape>
+                        <String CONTENT="the whites, still show a very high mortality."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l39" HPOS="719" VPOS="5490" WIDTH="3341" HEIGHT="117" BASELINE="723 5564 4060 5555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 5564 723 5594 4052 5607 4060 5555 4052 5494 719 5490 723 5564"/>
+                        </Shape>
+                        <String CONTENT="The birth-rate among the Lower Thompsons seems to be higher than among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l40" HPOS="524" VPOS="5616" WIDTH="3536" HEIGHT="99" BASELINE="524 5676 4060 5676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 5676 524 5715 4056 5715 4060 5676 4056 5616 524 5616 524 5676"/>
+                        </Shape>
+                        <String CONTENT="the upper division of the tribe, while the mortality of children seems to be lower."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l41" HPOS="524" VPOS="5724" WIDTH="3536" HEIGHT="108" BASELINE="524 5793 4060 5793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 5793 524 5832 4056 5832 4060 5793 4056 5733 524 5724 524 5793"/>
+                        </Shape>
+                        <String CONTENT="During the last years there has been a preponderance of surviving male children"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l42" HPOS="515" VPOS="5841" WIDTH="3550" HEIGHT="117" BASELINE="520 5902 4065 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="520 5902 515 5932 589 5958 593 5958 598 5958 4060 5941 4065 5910 4060 5850 520 5841 520 5902"/>
+                        </Shape>
+                        <String CONTENT="among the upper division, and of surviving female children among the lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l43" HPOS="520" VPOS="5936" WIDTH="940" HEIGHT="126" BASELINE="520 6027 1460 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="520 6027 520 6062 1460 6062 1460 6027 1460 5967 1373 5967 1347 5941 1347 5936 1343 5936 1339 5936 1334 5936 1209 5962 996 5936 992 5936 814 5962 680 5936 676 5936 671 5936 667 5936 667 5941 645 5962 576 5936 572 5936 567 5936 563 5936 559 5936 520 5958 520 6027"/>
+                        </Shape>
+                        <String CONTENT="division, of the tribe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l44" HPOS="715" VPOS="6049" WIDTH="3345" HEIGHT="130" BASELINE="719 6149 4060 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 6149 719 6179 4056 6170 4060 6136 4056 6075 4004 6049 4000 6049 3995 6049 3991 6049 3943 6075 3675 6075 3640 6049 3636 6049 3631 6049 3627 6049 3419 6071 3315 6049 3311 6049 3306 6049 3302 6049 3272 6071 2908 6053 2903 6053 2899 6053 2851 6079 2504 6079 2444 6053 2439 6053 2435 6053 2431 6053 2383 6075 2314 6053 2309 6053 2305 6053 2188 6075 1941 6053 1937 6053 1932 6053 1828 6079 1802 6058 1798 6058 1794 6058 1789 6058 1616 6079 1447 6058 1443 6058 1326 6079 1269 6058 1265 6058 1261 6058 1256 6058 1200 6079 944 6058 940 6058 715 6075 719 6149"/>
+                        </Shape>
+                        <String CONTENT="Little care is taken of the children during a certain age. From their birth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l45" HPOS="515" VPOS="6192" WIDTH="3537" HEIGHT="108" BASELINE="520 6253 4052 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="520 6253 515 6292 4043 6300 4052 6261 4047 6201 520 6192 520 6253"/>
+                        </Shape>
+                        <String CONTENT="until they are able to walk they are generally wrapped up, and, we might say, even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-019_l46" HPOS="1334" VPOS="6374" WIDTH="1916" HEIGHT="104" BASELINE="1339 6430 3250 6439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 6430 1334 6469 3241 6478 3250 6439 3246 6383 1339 6374 1339 6430"/>
+                        </Shape>
+                        <String CONTENT="¹ For statistics for 1894-99 see Note 1, at the end of this paper."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

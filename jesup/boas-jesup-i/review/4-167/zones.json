@@ -1,0 +1,25 @@
+{
+  "ref": "4-167",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-167.xml",
+    "bands_sha256": "2b50b7f1e92fdcd7202be2bfbad79f6ce61a1d49b8de8b7a727abcb2736d380c",
+    "lines_sha256": "c729a610a5978dd09fc6909a0e2454e529f00a81d97d1cbc10381eec26f90fa1"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins 'different; but this very seldom happened' at hpos 840, flush with the following lines: it continues the paragraph from the preceding page and has no opening indent."
+    },
+    {
+      "op": "split",
+      "line": 36,
+      "label": "MainZone-P",
+      "why": "line 36 begins 'If a man's wife died' at hpos 1053, indented ~200 px from the flush margin (~850): a new paragraph start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

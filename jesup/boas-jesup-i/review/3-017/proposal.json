@@ -1,0 +1,163 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+      "as_printed": {
+        "ARCHÆOLOGY": "ARCHÆOLOGY with Æ ligature"
+      }
+    },
+    "1": {
+      "text": "141"
+    },
+    "2": {
+      "text": "When one of these houses goes to ruin, the circular pit is partly filled, but"
+    },
+    "3": {
+      "text": "not enough to be entirely obliterated. It remains as a depression surrounded by"
+    },
+    "4": {
+      "text": "a slight ridge. This ridge is composed of the earth and decomposed timbers of"
+    },
+    "5": {
+      "text": "the roof. When the house is abandoned, much of the earth covering the roof"
+    },
+    "6": {
+      "text": "slides down to the margin of the hole, where it accumulates, while the thin layer"
+    },
+    "7": {
+      "text": "left on the roof only partly fills the room. Under the space where the composite"
+    },
+    "8": {
+      "text": "door, window, and chimney was, the hole is left about as deep as ever, but may be"
+    },
+    "9": {
+      "text": "partly filled with débris blown in by the wind.",
+      "resolved": "é = e+U+0301"
+    },
+    "10": {
+      "text": "A good example of a prehistoric house-pit or depression, where an under-"
+    },
+    "11": {
+      "text": "ground house had once been, was found at the northern end of the main village-"
+    },
+    "12": {
+      "text": "site, and is shown in the foreground of Plate XIII (Fig. 2). It is nearly circular, its"
+    },
+    "13": {
+      "text": "longest diameter from the inside edges measuring thirty-nine feet, while the shortest"
+    },
+    "14": {
+      "text": "diameter is thirty-seven feet. The corresponding measurements from the outer"
+    },
+    "15": {
+      "text": "edges of the surrounding ridge are fifty-three feet and forty-nine feet. The bank"
+    },
+    "16": {
+      "text": "between the points where these measurements were taken is from twenty to thirty"
+    },
+    "17": {
+      "text": "inches above the level of the ground, and the depth of the hole at the centre is"
+    },
+    "18": {
+      "text": "approximately six feet."
+    },
+    "19": {
+      "text": "Tools. — Numerous wedges made of elk-antler were obtained, which must have"
+    },
+    "20": {
+      "text": "been very efficient for splitting timbers in the building of houses, for cutting fire-"
+    },
+    "21": {
+      "text": "wood, and for general carpentry work."
+    },
+    "22": {
+      "text": "These wedges were found in the excava-"
+    },
+    "23": {
+      "text": "tions (Fig. 36) and upon the surface (Fig."
+    },
+    "24": {
+      "text": "37). They are usually made from the"
+    },
+    "25": {
+      "text": "large part of an elk-antler, near its base,"
+    },
+    "26": {
+      "text": "and cut off diagonally across. Some"
+    },
+    "27": {
+      "text": "wedges which may have been used for"
+    },
+    "28": {
+      "text": "special purposes are made of curved pieces"
+    },
+    "29": {
+      "text": "of antler. They resemble in shape the"
+    },
+    "30": {
+      "text": "curved wedges of the canoe-builder of the coast Indians. The heads of some of"
+    },
+    "31": {
+      "text": "the wedges are bruised and slivered by being driven with a stone pestle or maul."
+    },
+    "32": {
+      "text": "The use of a pestle for driving wedges gives it a concave base (Fig. 27) or one"
+    },
+    "33": {
+      "text": "with a hollow in it."
+    },
+    "34": {
+      "text": "Rubbing tends to",
+      "second": {
+        "47": {
+          "read": "Rubbing tend",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "77": {
+          "read": "tends to",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "form a convex base."
+    },
+    "36": {
+      "text": "Some of the speci-"
+    },
+    "37": {
+      "text": "mens have convex"
+    },
+    "38": {
+      "text": "bases with a hollow"
+    },
+    "39": {
+      "text": "in the centre. It"
+    },
+    "40": {
+      "text": "seems probable that"
+    },
+    "41": {
+      "text": "pestles were used",
+      "second": {
+        "92": {
+          "read": "sed",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "for a variety of pur-"
+    },
+    "43": {
+      "text": "poses."
+    },
+    "44": {
+      "text": "The common deeply-pitted hammer-stone was not found at this locality; but"
+    }
+  }
+}

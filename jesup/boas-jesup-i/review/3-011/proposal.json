@@ -1,0 +1,210 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+      "resolved": "Æ = U+00C6",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature printed"
+      }
+    },
+    "1": {
+      "text": "135"
+    },
+    "2": {
+      "text": "ing probably an ornament of some sort (see p. 160). Birch-bark charred, or pre-",
+      "second": {
+        "84": {
+          "read": "charred, or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "served by the dryness of the climate, was found in the graves as lining or covering,"
+    },
+    "4": {
+      "text": "and in the form of rolls. Probably it was also used for dishes. Charred berries,"
+    },
+    "5": {
+      "text": "including bearberry (Arctostaphylos), were found in the hearths; and to this day",
+      "second": {
+        "36": {
+          "read": "(Arctostaphylos),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "edible roots are plentiful in the vicinity. That they were dug for food is sug-"
+    },
+    "7": {
+      "text": "gested by the presence of the digging-stick handles. The seeds of a western"
+    },
+    "8": {
+      "text": "species of Lythospermum, which may have been used for food, were frequently",
+      "as_printed": {
+        "Lythospermum": "printed with y"
+      },
+      "second": {
+        "22": {
+          "read": "Lythospermum,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "found in the hearths; and large numbers of them were sometimes over the skele-"
+    },
+    "10": {
+      "text": "tons in the graves, as if that plant had been used as a covering for the bodies. A"
+    },
+    "11": {
+      "text": "kind of gum that was found in a clam-shell spoon and on a bone handle for a stone"
+    },
+    "12": {
+      "text": "knife resembles that from the fir and pine. Woven fabric of vegetable fibre, pos-"
+    },
+    "13": {
+      "text": "sibly sagebrush bark, and portions of string made of the bark of red cedar (Thuja"
+    },
+    "14": {
+      "text": "gigantea), were found in the graves."
+    },
+    "15": {
+      "text": "Hunting and Fishing; Digging Roots. — Many implements used in procuring"
+    },
+    "16": {
+      "text": "food were found. By far the most numerous were chipped points for arrows,"
+    },
+    "17": {
+      "text": "knives, and spears"
+    },
+    "18": {
+      "text": "of various sizes"
+    },
+    "19": {
+      "text": "and shapes. Va-"
+    },
+    "20": {
+      "text": "rieties of these are"
+    },
+    "21": {
+      "text": "represented in",
+      "second": {
+        "50": {
+          "read": "represented in",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Figs. 2-8, those"
+    },
+    "23": {
+      "text": "of the type shown"
+    },
+    "24": {
+      "text": "in Fig. 6 being the"
+    },
+    "25": {
+      "text": "most numerous.",
+      "second": {
+        "14": {
+          "read": "most",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "The material com-"
+    },
+    "27": {
+      "text": "monly used for",
+      "second": {
+        "57": {
+          "read": "used",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "chipped points is"
+    },
+    "29": {
+      "text": "glassy basalt.",
+      "second": {
+        "50": {
+          "read": "glassy basalt.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "Practically all the"
+    },
+    "31": {
+      "text": "smaller imple-",
+      "second": {
+        "78": {
+          "read": "imple-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "ments are made of"
+    },
+    "33": {
+      "text": "this material. An"
+    },
+    "34": {
+      "text": "unusually large",
+      "second": {
+        "83": {
+          "read": "large",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "number of fantastic forms of small chipped"
+    },
+    "36": {
+      "text": "objects were found here (Figs. 8-13). These",
+      "second": {
+        "62": {
+          "read": "(Figs.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "are of the same material as the other small"
+    },
+    "38": {
+      "text": "points. The specimens shown in Figs. 14-"
+    },
+    "39": {
+      "text": "19 were collected by Mr. J. D. King, of"
+    },
+    "40": {
+      "text": "Kamloops, B. C., in 1891, and presented to"
+    },
+    "41": {
+      "text": "the Provincial Museum at Victoria. They"
+    },
+    "42": {
+      "text": "resemble specimens found at Lytton. In"
+    },
+    "43": {
+      "text": "the work of the Jesup Expedition such extremely fantastic points were not"
+    },
+    "44": {
+      "text": "found at Kamloops. The large point of translucent brown chalcedony shown"
+    }
+  }
+}

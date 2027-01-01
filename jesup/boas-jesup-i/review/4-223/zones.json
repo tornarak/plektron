@@ -1,0 +1,25 @@
+{
+ "ref": "4-223",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-223.xml",
+  "bands_sha256": "1b18b782938c6c6982500c810d82589d3c6baef19ee0ba548defc895c84e70d8",
+  "lines_sha256": "335fd4e140421be599f9ccd3acc93a21c7b9eeef7eaed7b1d739b82bfe4afd14"
+ },
+ "bands": 6,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-Continued",
+   "why": "line 2 is flush with lines 3-4 (hpos 619, 619, 628) and begins mid-sentence ('black and red lines on the handle ...'), continuing the paragraph from the previous page: MainZone-Continued, not a paragraph start."
+  },
+  {
+   "op": "split",
+   "line": 33,
+   "label": "MainZone-P",
+   "why": "line 33 is indented ~200 px (hpos 1742 against the 1534 column edge beside the figure) and opens 'To this class of designs belong most of the rock-paintings', a new paragraph; lines 34-39 follow flush at 1538-1555."
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

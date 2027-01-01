@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-023.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-023.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-023" HPOS="632" VPOS="1269" WIDTH="3558" HEIGHT="5278"><TextLine ID="mz_4-023_l2" HPOS="1118" VPOS="1295" WIDTH="2669" HEIGHT="104" BASELINE="1118 1365 3787 1365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1300 1118 1365 1118 1399 3787 1399 3787 1365 3787 1295 1126 1295 1118 1300"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l1" HPOS="3995" VPOS="1269" WIDTH="182" HEIGHT="113" BASELINE="4004 1360 4177 1352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4130 1287 4086 1278 4052 1269 3995 1291 4004 1360 4004 1382 4177 1378 4177 1352 4169 1291 4130 1287"/>
+                        </Shape>
+                        <String CONTENT="181"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l3" HPOS="637" VPOS="1512" WIDTH="3549" HEIGHT="134" BASELINE="641 1607 4186 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 1538 641 1607 641 1646 4182 1646 4186 1599 4177 1538 4043 1512 4039 1512 4034 1512 4030 1512 4000 1534 3506 1512 3501 1512 3298 1534 3215 1512 3211 1512 3207 1512 3029 1534 2808 1512 2804 1512 2799 1512 2795 1512 2765 1534 2621 1512 2617 1512 2613 1512 2539 1534 2331 1516 2327 1516 2322 1516 2318 1516 2283 1538 2136 1516 2132 1516 2019 1538 1802 1516 1798 1516 1794 1516 1698 1538 1438 1516 1434 1516 637 1534 637 1538"/>
+                        </Shape>
+                        <String CONTENT="industrious, intelligent and receptive, than other Indian tribes. They are quiet,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l4" HPOS="645" VPOS="1638" WIDTH="3541" HEIGHT="121" BASELINE="645 1720 4186 1720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 1720 645 1759 4186 1759 4186 1720 4186 1664 4043 1638 4039 1638 4034 1638 3956 1664 3662 1664 3614 1638 3610 1638 3605 1638 3441 1664 2973 1664 2908 1638 2903 1638 2899 1638 2895 1638 2808 1659 2756 1638 2752 1638 2747 1638 2743 1638 2669 1659 2556 1638 2552 1638 2548 1638 2465 1659 2405 1638 2400 1638 2396 1638 2392 1638 2327 1659 2197 1638 2192 1638 1750 1659 1716 1638 1711 1638 1707 1638 1209 1638 1204 1638 1001 1659 797 1638 793 1638 645 1659 645 1720"/>
+                        </Shape>
+                        <String CONTENT="sociable, and hospitable; yet combined with the last two qualities are often"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l5" HPOS="641" VPOS="1780" WIDTH="3545" HEIGHT="104" BASELINE="641 1841 4186 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 1841 641 1884 4186 1871 4186 1841 4186 1780 641 1780 641 1841"/>
+                        </Shape>
+                        <String CONTENT="pride and suspicion. Some are of a jocular, humorous temperament; and some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l6" HPOS="637" VPOS="1889" WIDTH="3549" HEIGHT="104" BASELINE="641 1958 4186 1949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 1958 641 1993 4182 1984 4186 1949 4173 1889 637 1893 641 1958"/>
+                        </Shape>
+                        <String CONTENT="are courageous, determined, and persevering, although the last-named quality is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l7" HPOS="641" VPOS="2006" WIDTH="3549" HEIGHT="104" BASELINE="641 2075 4190 2075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2075 641 2110 4190 2110 4190 2075 4186 2006 641 2010 641 2075"/>
+                        </Shape>
+                        <String CONTENT="not a characteristic of the tribe as a whole. Some show it, however, to a marked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l8" HPOS="632" VPOS="2114" WIDTH="3554" HEIGHT="122" BASELINE="637 2179 4186 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 2179 632 2210 693 2236 697 2236 702 2236 4182 2223 4186 2192 4182 2127 637 2114 637 2179"/>
+                        </Shape>
+                        <String CONTENT="degree when hunting or fishing. Being proud, they are easily offended, but sel-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l9" HPOS="641" VPOS="2244" WIDTH="3549" HEIGHT="96" BASELINE="641 2305 4190 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2305 641 2340 4190 2340 4190 2305 4190 2244 641 2244 641 2305"/>
+                        </Shape>
+                        <String CONTENT="dom allow their wrath to get the mastery of them. As a rule, they are not vin-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l10" HPOS="637" VPOS="2353" WIDTH="3545" HEIGHT="112" BASELINE="641 2413 4182 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2413 637 2444 667 2465 671 2465 676 2465 680 2465 4177 2457 4182 2422 4177 2361 641 2353 641 2413"/>
+                        </Shape>
+                        <String CONTENT="dictive. They admire a man who is athletic, active, energetic, industrious,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l11" HPOS="641" VPOS="2461" WIDTH="3545" HEIGHT="113" BASELINE="641 2539 4186 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2539 641 2574 4186 2574 4186 2539 4182 2461 641 2470 641 2539"/>
+                        </Shape>
+                        <String CONTENT="strong to endure, brave, hospitable, liberal, sociable, and kind. They are fond of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l12" HPOS="637" VPOS="2561" WIDTH="3540" HEIGHT="134" BASELINE="641 2647 4177 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2647 637 2678 4169 2695 4177 2665 4173 2600 4039 2574 4034 2574 3883 2595 3852 2574 3848 2574 3844 2574 3839 2574 3124 2591 3077 2569 3072 2569 3068 2569 2171 2587 2123 2565 2119 2565 2114 2565 1560 2587 1417 2561 1412 2561 1408 2561 1339 2582 1274 2561 1269 2561 1265 2561 641 2578 641 2647"/>
+                        </Shape>
+                        <String CONTENT="the wonderful, of oratory, gambling, story-telling, hunting, and horseback-riding."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l13" HPOS="645" VPOS="2691" WIDTH="3537" HEIGHT="117" BASELINE="650 2764 4182 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2764 645 2799 4173 2808 4182 2773 4177 2712 650 2691 650 2764"/>
+                        </Shape>
+                        <String CONTENT="They are not as proud-spirited as they were, nor do they take as much interest in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l14" HPOS="637" VPOS="2803" WIDTH="3549" HEIGHT="130" BASELINE="641 2894 4186 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2894 641 2933 4182 2920 4186 2886 4177 2825 2565 2803 2561 2803 2366 2825 1044 2808 1040 2808 637 2829 641 2894"/>
+                        </Shape>
+                        <String CONTENT="games, athletic exercises, and fun, as formerly. Disease and the knowledge that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l15" HPOS="637" VPOS="2925" WIDTH="3549" HEIGHT="112" BASELINE="641 2998 4186 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 2998 637 3029 4177 3037 4186 3007 4177 2925 641 2933 641 2998"/>
+                        </Shape>
+                        <String CONTENT="they are doomed to extinction are the chief causes for this: while change of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l16" HPOS="645" VPOS="3055" WIDTH="2869" HEIGHT="104" BASELINE="645 3115 3514 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 3115 645 3159 3510 3154 3514 3124 3510 3063 645 3055 645 3115"/>
+                        </Shape>
+                        <String CONTENT="pursuits, and the acquirement of new ideas, also have their effect."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l17" HPOS="832" VPOS="3172" WIDTH="3354" HEIGHT="104" BASELINE="836 3241 4186 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 3241 836 3276 4182 3271 4186 3232 4173 3172 832 3176 836 3241"/>
+                        </Shape>
+                        <String CONTENT="At present these people, both socially and otherwise, may be said to be in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l18" HPOS="632" VPOS="3267" WIDTH="3554" HEIGHT="125" BASELINE="637 3358 4186 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 3358 637 3392 4182 3384 4186 3349 4177 3293 3038 3267 3033 3267 3029 3267 2951 3289 2765 3267 2760 3267 2756 3267 2678 3289 2565 3267 2561 3267 2270 3293 949 3271 944 3271 940 3271 866 3293 801 3271 797 3271 793 3271 632 3297 637 3358"/>
+                        </Shape>
+                        <String CONTENT="state of transition from the customs and modes of life of the past, to those at pres-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l19" HPOS="637" VPOS="3414" WIDTH="3549" HEIGHT="95" BASELINE="637 3470 4186 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 3470 637 3509 4186 3509 4186 3470 4186 3414 637 3414 637 3470"/>
+                        </Shape>
+                        <String CONTENT="ent in vogue among the surrounding whites. Although some of the old people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l20" HPOS="632" VPOS="3501" WIDTH="3550" HEIGHT="125" BASELINE="637 3587 4182 3579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 3587 637 3626 4177 3622 4182 3579 4173 3522 2422 3501 2418 3501 2413 3501 2322 3522 689 3505 684 3505 680 3505 632 3522 637 3587"/>
+                        </Shape>
+                        <String CONTENT="cling tenaciously to many of the old habits and traditions, the one idea of many"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l21" HPOS="637" VPOS="3644" WIDTH="3549" HEIGHT="99" BASELINE="637 3709 4186 3709" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 3709 637 3743 4186 3743 4186 3709 4186 3644 637 3644 637 3709"/>
+                        </Shape>
+                        <String CONTENT="of the younger people is, to advance their material condition, and to copy and vie"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l22" HPOS="641" VPOS="3752" WIDTH="3541" HEIGHT="100" BASELINE="645 3813 4182 3821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 3813 641 3843 4173 3852 4182 3821 4177 3761 645 3752 645 3813"/>
+                        </Shape>
+                        <String CONTENT="with the whites in many lines of industry, as well as in customs and dress."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l23" HPOS="645" VPOS="3856" WIDTH="3541" HEIGHT="117" BASELINE="650 3930 4186 3943" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3930 645 3960 4177 3973 4186 3943 4182 3865 650 3856 650 3930"/>
+                        </Shape>
+                        <String CONTENT="This latter propensity very often results in the adoption of more evil than good"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l24" HPOS="637" VPOS="3986" WIDTH="3545" HEIGHT="100" BASELINE="641 4051 4182 4060" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 4051 637 4077 4173 4086 4182 4060 4177 3995 641 3986 641 4051"/>
+                        </Shape>
+                        <String CONTENT="customs, as is true in the case of whiskey-drinking. I may add, that the ease with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l25" HPOS="641" VPOS="4081" WIDTH="3545" HEIGHT="144" BASELINE="645 4168 4186 4177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 4168 641 4194 996 4220 1001 4220 2413 4203 2600 4225 2604 4225 4182 4203 4186 4177 4186 4112 4121 4086 4117 4086 4112 4086 4008 4108 3952 4086 3948 4086 3943 4086 3939 4086 3848 4108 3276 4086 3272 4086 3267 4086 3224 4108 3172 4086 3168 4086 3163 4086 3003 4108 2908 4086 2903 4086 2899 4086 2895 4086 2890 4086 2860 4112 2561 4112 2496 4086 2491 4086 2487 4086 2483 4086 2418 4108 2348 4081 2344 4081 2340 4081 2171 4108 1963 4108 1932 4081 1928 4081 1924 4081 1919 4081 1915 4081 1828 4103 1772 4081 1768 4081 1763 4081 1564 4103 1438 4081 1434 4081 1430 4081 1382 4108 1044 4108 988 4081 983 4081 979 4081 645 4099 645 4168"/>
+                        </Shape>
+                        <String CONTENT="which liquor can be obtained, especially along the line of the Canadian Pacific"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l26" HPOS="641" VPOS="4199" WIDTH="3545" HEIGHT="125" BASELINE="645 4281 4186 4294" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 4281 641 4311 4177 4324 4186 4294 4186 4229 4151 4207 4147 4207 4143 4207 4138 4207 3930 4229 3852 4207 3848 4207 3844 4207 3714 4229 3462 4207 3458 4207 3454 4207 3402 4233 3081 4233 3007 4203 3003 4203 2999 4203 2994 4203 2925 4225 2856 4203 2851 4203 2847 4203 2843 4203 2786 4225 2626 4203 2621 4203 2461 4225 2266 4203 2262 4203 2257 4203 2179 4225 1633 4199 1629 4199 1625 4199 1564 4220 1499 4199 1495 4199 1490 4199 1386 4220 1343 4199 1339 4199 1334 4199 1330 4199 1269 4220 1209 4199 1204 4199 1200 4199 1196 4199 1139 4220 645 4212 645 4281"/>
+                        </Shape>
+                        <String CONTENT="Railway, principally from unscrupulous whites, is the cause of the ruin, both"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l27" HPOS="641" VPOS="4346" WIDTH="3545" HEIGHT="100" BASELINE="641 4407 4186 4407" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 4407 641 4446 4186 4446 4186 4407 4186 4346 641 4346 641 4407"/>
+                        </Shape>
+                        <String CONTENT="moral and physical, of many of the young people, as well as of brawls, and some-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l28" HPOS="641" VPOS="4437" WIDTH="3545" HEIGHT="121" BASELINE="641 4524 4186 4524" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 4524 641 4558 4186 4558 4186 4524 4186 4463 3982 4437 3978 4437 3974 4437 3930 4459 3839 4437 3835 4437 3831 4437 3705 4459 3458 4437 3454 4437 3449 4437 3402 4463 2760 4463 2704 4437 2700 4437 2695 4437 2691 4437 2686 4437 2656 4463 2448 4463 2392 4437 2387 4437 2383 4437 2379 4437 2374 4437 2348 4459 2288 4437 2283 4437 2279 4437 2275 4437 2231 4459 2179 4437 2175 4437 2171 4437 1984 4459 1872 4437 1867 4437 1742 4459 1681 4437 1677 4437 1672 4437 1668 4437 1664 4437 1629 4459 1512 4437 1508 4437 1386 4459 1183 4437 1178 4437 1174 4437 1079 4459 918 4437 914 4437 806 4459 693 4437 689 4437 684 4437 641 4459 641 4524"/>
+                        </Shape>
+                        <String CONTENT="times loss of life. Be it said to their honor, however, many of the tribe have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l29" HPOS="637" VPOS="4563" WIDTH="3545" HEIGHT="108" BASELINE="641 4636 4182 4645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 4636 637 4662 4173 4671 4182 4645 4177 4563 641 4563 641 4636"/>
+                        </Shape>
+                        <String CONTENT="little or no desire for liquor, and, although it is so easily procurable, never avail"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l30" HPOS="637" VPOS="4667" WIDTH="3549" HEIGHT="134" BASELINE="641 4749 4186 4762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 4749 637 4784 663 4801 667 4801 671 4801 676 4801 4182 4788 4186 4762 4182 4701 3289 4675 3285 4675 3077 4697 3007 4671 3003 4671 2726 4671 2721 4671 2717 4671 2713 4671 2682 4693 2634 4671 2630 4671 2626 4671 2374 4693 2327 4671 2322 4671 2318 4671 2314 4671 2240 4693 1980 4671 1976 4671 1447 4688 1382 4667 1378 4667 1373 4667 641 4684 641 4749"/>
+                        </Shape>
+                        <String CONTENT="themselves of the opportunities so flagrantly brought to their notice. Those"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l31" HPOS="641" VPOS="4797" WIDTH="3545" HEIGHT="112" BASELINE="645 4866 4186 4879" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 4866 641 4896 4177 4909 4186 4879 4182 4814 645 4797 645 4866"/>
+                        </Shape>
+                        <String CONTENT="Indians who indulge in whiskey almost always do so to excess, and they are gen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l32" HPOS="637" VPOS="4931" WIDTH="3549" HEIGHT="95" BASELINE="637 4992 4186 4992" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 4992 637 5026 4186 5026 4186 4992 4186 4931 637 4931 637 4992"/>
+                        </Shape>
+                        <String CONTENT="erally those members of the tribe who most closely copy the whites in other par-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l33" HPOS="637" VPOS="5035" WIDTH="3549" HEIGHT="104" BASELINE="641 5100 4186 5109" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 5100 637 5130 4177 5139 4186 5109 4182 5035 641 5035 641 5100"/>
+                        </Shape>
+                        <String CONTENT="ticulars. Moreover, these are often included among the most industrious and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l34" HPOS="637" VPOS="5152" WIDTH="3549" HEIGHT="108" BASELINE="637 5221 4186 5230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 5221 637 5260 4182 5256 4186 5230 4182 5161 637 5152 637 5221"/>
+                        </Shape>
+                        <String CONTENT="progressive members of the tribe. On the other hand, those individuals who are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l35" HPOS="632" VPOS="5247" WIDTH="3545" HEIGHT="130" BASELINE="637 5330 4177 5347" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 5312 637 5330 632 5360 4169 5377 4177 5347 4173 5282 2110 5252 2106 5252 1529 5269 1495 5247 1490 5247 1486 5247 1482 5247 658 5265 637 5312"/>
+                        </Shape>
+                        <String CONTENT="more exclusive and conservative have, as a rule, little or no craving for whiskey,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l36" HPOS="637" VPOS="5395" WIDTH="3545" HEIGHT="99" BASELINE="637 5455 4182 5455" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 5455 637 5494 4182 5494 4182 5455 4182 5395 637 5395 637 5455"/>
+                        </Shape>
+                        <String CONTENT="and refuse to use it, nor will they accept other innovations brought by the white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l37" HPOS="637" VPOS="5503" WIDTH="234" HEIGHT="108" BASELINE="641 5564 871 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 5564 637 5603 862 5611 871 5572 871 5512 641 5503 641 5564"/>
+                        </Shape>
+                        <String CONTENT="man."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l38" HPOS="840" VPOS="5598" WIDTH="3350" HEIGHT="143" BASELINE="845 5685 4190 5694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 5685 840 5711 1295 5737 1300 5737 2457 5720 2517 5741 2522 5741 2526 5741 4186 5720 4190 5694 4190 5629 4130 5603 4125 5603 4121 5603 3987 5624 3757 5603 3753 5603 3748 5603 3675 5624 3510 5603 3506 5603 3501 5603 3428 5624 3293 5603 3289 5603 3159 5624 2986 5603 2981 5603 2977 5603 2925 5624 2617 5603 2613 5603 2608 5603 2556 5624 2153 5624 2114 5598 2110 5598 2106 5598 2101 5598 1889 5620 845 5607 845 5685"/>
+                        </Shape>
+                        <String CONTENT="The Lower Thompson Indians are quieter and steadier than the people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l39" HPOS="637" VPOS="5750" WIDTH="3549" HEIGHT="91" BASELINE="637 5806 4186 5806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 5806 637 5841 4186 5841 4186 5806 4186 5750 637 5750 637 5806"/>
+                        </Shape>
+                        <String CONTENT="of the upper division, but at the same time they seem to be slower and less"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l40" HPOS="641" VPOS="5863" WIDTH="3545" HEIGHT="99" BASELINE="641 5923 4186 5923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 5923 641 5962 4186 5962 4186 5923 4186 5863 641 5863 641 5923"/>
+                        </Shape>
+                        <String CONTENT="energetic. They are better fishermen and more expert in handling canoes, while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l41" HPOS="637" VPOS="5967" WIDTH="3549" HEIGHT="104" BASELINE="641 6032 4186 6040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 6032 637 6062 4177 6071 4186 6040 4182 5975 641 5967 641 6032"/>
+                        </Shape>
+                        <String CONTENT="the Upper Thompson Indians are better horsemen. The difference in disposition"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l42" HPOS="637" VPOS="6079" WIDTH="3553" HEIGHT="109" BASELINE="641 6144 4190 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 6144 637 6175 4182 6188 4190 6157 4186 6097 641 6079 641 6144"/>
+                        </Shape>
+                        <String CONTENT="between the two divisions of the tribe is brought out rather strongly on Cold-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l43" HPOS="641" VPOS="6201" WIDTH="3545" HEIGHT="104" BASELINE="645 6266 4186 6274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 6266 641 6296 4177 6305 4186 6274 4182 6209 645 6201 645 6266"/>
+                        </Shape>
+                        <String CONTENT="water River, where people from Nicola and Boston Bar live in close proximity."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l44" HPOS="645" VPOS="6300" WIDTH="3541" HEIGHT="126" BASELINE="650 6374 4186 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 6374 645 6413 4177 6426 4186 6387 4182 6326 650 6300 650 6374"/>
+                        </Shape>
+                        <String CONTENT="While arrests for drunkenness, assaults, horse-stealing, etc., are quite frequent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-023_l45" HPOS="637" VPOS="6422" WIDTH="2704" HEIGHT="125" BASELINE="641 6495 3341 6508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 6495 637 6534 3332 6547 3341 6508 3337 6448 2539 6448 2448 6422 2444 6422 2439 6422 641 6430 641 6495"/>
+                        </Shape>
+                        <String CONTENT="among the former, they are almost unkown among the latter."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

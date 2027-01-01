@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-153.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-153.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-153" HPOS="684" VPOS="1248" WIDTH="3576" HEIGHT="5234"><TextLine ID="mz_4-153_l1" HPOS="1126" VPOS="1248" WIDTH="2666" HEIGHT="112" BASELINE="1131 1330 3792 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 1330 1131 1360 3787 1347 3792 1317 3779 1248 1126 1256 1131 1330"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l2" HPOS="4047" VPOS="1248" WIDTH="182" HEIGHT="104" BASELINE="4047 1317 4229 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4047 1317 4047 1352 4229 1352 4229 1317 4229 1248 4047 1248 4047 1317"/>
+                        </Shape>
+                        <String CONTENT="311"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l3" HPOS="697" VPOS="1473" WIDTH="3545" HEIGHT="130" BASELINE="697 1564 4242 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 1482 741 1486 728 1486 697 1495 697 1564 697 1590 4238 1603 4242 1564 4242 1499 3956 1473 3952 1473 3948 1473 3887 1495 3319 1473 3315 1473 3311 1473 3306 1473 3276 1499 3098 1499 2968 1473 2964 1473 2834 1495 2682 1473 2678 1473 2673 1473 2621 1495 2218 1473 2214 1473 1954 1495 1859 1473 1854 1473 1850 1473 1846 1473 1802 1495 1746 1473 1742 1473 1737 1473 1447 1495 1343 1473 1339 1473 1334 1473 1287 1495 1139 1473 1135 1473 975 1495 819 1477 784 1482"/>
+                        </Shape>
+                        <String CONTENT="of the grisly bear, and were endowed by him with special powers. Among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l4" HPOS="693" VPOS="1590" WIDTH="3545" HEIGHT="121" BASELINE="697 1681 4238 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 1681 697 1711 4234 1698 4238 1664 4229 1607 2474 1590 2470 1590 2361 1612 728 1599 723 1599 719 1599 715 1599 693 1612 697 1681"/>
+                        </Shape>
+                        <String CONTENT="these was the power of creating good or bad weather. Twins were supposed to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l5" HPOS="697" VPOS="1724" WIDTH="3550" HEIGHT="104" BASELINE="702 1793 4247 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 1793 702 1828 4242 1819 4247 1785 4238 1724 697 1724 702 1793"/>
+                        </Shape>
+                        <String CONTENT="be unable to see a grisly bear. The grisly was not looked upon as the real father"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l6" HPOS="697" VPOS="1824" WIDTH="3545" HEIGHT="117" BASELINE="702 1906 4242 1897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 1906 702 1941 4238 1932 4242 1897 4234 1841 780 1824 775 1824 771 1824 697 1845 702 1906"/>
+                        </Shape>
+                        <String CONTENT="of the children, but only as their protector. When twins were born, if it were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l7" HPOS="697" VPOS="1936" WIDTH="3541" HEIGHT="139" BASELINE="702 2027 4238 2019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2027 702 2075 4234 2054 4238 2019 4229 1958 2470 1936 2465 1936 2461 1936 2457 1936 2418 1958 901 1941 897 1941 697 1962 702 2027"/>
+                        </Shape>
+                        <String CONTENT="possible, a young man was selected by the father to sing when they first cried."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l8" HPOS="697" VPOS="2058" WIDTH="3545" HEIGHT="117" BASELINE="702 2145 4242 2132" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2145 702 2175 4238 2166 4242 2132 4234 2071 723 2058 719 2058 715 2058 710 2058 710 2062 697 2071 702 2145"/>
+                        </Shape>
+                        <String CONTENT="Such a man had several duties to perform. It was considered a privilege to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l9" HPOS="697" VPOS="2175" WIDTH="3541" HEIGHT="121" BASELINE="702 2257 4238 2244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2257 702 2296 4234 2288 4238 2244 4229 2188 736 2175 732 2175 728 2175 723 2175 697 2188 702 2257"/>
+                        </Shape>
+                        <String CONTENT="thus singled out, as such a person was thought to become proficient in the mystery"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l10" HPOS="697" VPOS="2279" WIDTH="3545" HEIGHT="130" BASELINE="702 2374 4242 2361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2374 702 2409 4238 2396 4242 2361 4238 2305 4164 2279 4160 2279 4156 2279 4151 2279 4060 2301 3397 2279 3393 2279 3267 2301 3146 2279 3142 2279 3137 2279 3038 2305 2886 2283 2882 2283 2591 2305 2465 2283 2461 2283 2457 2283 2392 2305 2327 2283 2322 2283 2318 2283 2314 2283 2270 2305 2054 2283 2049 2283 2045 2283 1980 2305 1911 2283 1906 2283 1902 2283 1716 2309 1685 2288 1681 2288 1677 2288 1672 2288 1564 2309 1100 2288 1096 2288 975 2309 780 2288 775 2288 771 2288 697 2314 702 2374"/>
+                        </Shape>
+                        <String CONTENT="of the grisly bear, and obtained him for his guardian spirit. He became unable"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l11" HPOS="684" VPOS="2409" WIDTH="3563" HEIGHT="134" BASELINE="689 2500 4247 2478" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2500 689 2522 1391 2543 1395 2543 1399 2543 1447 2522 4199 2526 4203 2526 4208 2526 4212 2526 4247 2504 4247 2478 4238 2418 1399 2409 1395 2409 1196 2431 719 2413 715 2413 710 2413 706 2413 684 2426 689 2500"/>
+                        </Shape>
+                        <String CONTENT="to see the grisly bear, who always kept out of his way. This man wore a head-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l12" HPOS="697" VPOS="2513" WIDTH="3550" HEIGHT="130" BASELINE="702 2608 4247 2595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2608 702 2643 4242 2634 4247 2595 4238 2535 3142 2513 3137 2513 3133 2513 3055 2535 1880 2517 1876 2517 1872 2517 1824 2543 697 2543 702 2608"/>
+                        </Shape>
+                        <String CONTENT="band, generally of the bark of Elæagnus argentea Pursh., into which were stuck"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l13" HPOS="697" VPOS="2630" WIDTH="3545" HEIGHT="126" BASELINE="702 2721 4242 2712" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2721 702 2756 4238 2747 4242 2712 4234 2652 2578 2630 2574 2630 2262 2652 866 2634 862 2634 697 2656 702 2721"/>
+                        </Shape>
+                        <String CONTENT="eagle or hawk feathers. He painted his whole face red, and held a fir-branch in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l14" HPOS="693" VPOS="2747" WIDTH="3558" HEIGHT="126" BASELINE="697 2842 4251 2829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2842 697 2873 4247 2860 4251 2829 4242 2769 3072 2747 3068 2747 3064 2747 3059 2747 3029 2769 858 2756 853 2756 693 2777 697 2842"/>
+                        </Shape>
+                        <String CONTENT="each hand. If the twins were male and female, he held a male fir-branch in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l15" HPOS="697" VPOS="2860" WIDTH="3550" HEIGHT="130" BASELINE="702 2959 4247 2946" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2959 702 2990 4242 2977 4247 2946 4238 2886 3536 2860 3532 2860 3419 2881 3358 2860 3354 2860 3350 2860 3345 2860 3341 2860 3302 2881 2526 2864 2522 2864 2517 2864 2474 2886 2387 2864 2383 2864 2379 2864 2374 2864 2327 2886 2162 2864 2158 2864 2054 2886 1924 2864 1919 2864 1789 2890 1733 2868 1729 2868 1724 2868 1720 2868 1655 2890 1356 2868 1352 2868 1213 2890 1183 2868 1178 2868 1174 2868 758 2868 754 2868 749 2868 697 2890 702 2959"/>
+                        </Shape>
+                        <String CONTENT="right hand, and a female fir-branch in the left.¹ As soon as the children began to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l16" HPOS="697" VPOS="3003" WIDTH="3550" HEIGHT="104" BASELINE="702 3072 4247 3063" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3072 702 3107 4242 3098 4247 3063 4234 3003 697 3007 702 3072"/>
+                        </Shape>
+                        <String CONTENT="cry, he went four times around them, following the sun’s course, at the same time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l17" HPOS="697" VPOS="3094" WIDTH="3554" HEIGHT="125" BASELINE="702 3185 4251 3176" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3185 702 3219 4247 3211 4251 3176 4247 3120 4147 3094 4143 3094 4138 3094 4134 3094 4082 3115 3558 3094 3553 3094 3549 3094 3475 3115 3419 3094 3415 3094 3410 3094 3406 3094 3337 3115 3220 3094 3215 3094 3051 3115 2808 3094 2804 3094 2682 3115 2626 3094 2621 3094 2617 3094 2613 3094 2608 3094 2578 3115 2335 3098 2331 3098 2205 3120 2149 3098 2145 3098 2140 3098 2136 3098 2058 3124 1590 3124 1356 3098 1352 3098 1174 3120 1113 3098 1109 3098 1105 3098 979 3120 905 3098 901 3098 897 3098 892 3098 840 3120 762 3098 758 3098 754 3098 749 3098 697 3120 702 3185"/>
+                        </Shape>
+                        <String CONTENT="singing the grisly-bear song, and striking the children with the branches, — the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l18" HPOS="697" VPOS="3206" WIDTH="3541" HEIGHT="134" BASELINE="702 3306 4238 3293" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3306 702 3340 4234 3328 4238 3293 4234 3228 4199 3206 4195 3206 4190 3206 4186 3206 4182 3206 4177 3206 4143 3228 3800 3206 3796 3206 3683 3228 3627 3206 3623 3206 3618 3206 3614 3206 3562 3228 3493 3206 3488 3206 3484 3206 3241 3228 3181 3206 3176 3206 3172 3206 3168 3206 3111 3228 3064 3206 3059 3206 3055 3206 2929 3232 2851 3211 2847 3211 2843 3211 2838 3211 2773 3232 2461 3211 2457 3211 2309 3232 2257 3211 2253 3211 2249 3211 2127 3232 2101 3211 2097 3211 2093 3211 1893 3211 1889 3211 1885 3211 1880 3211 1850 3237 1785 3215 1781 3215 1776 3215 1772 3215 1716 3237 1638 3215 1633 3215 1629 3215 1625 3215 1577 3241 1352 3241 1317 3215 1313 3215 1308 3215 1304 3215 1300 3215 1226 3237 1109 3215 1105 3215 1100 3215 1005 3237 732 3215 728 3215 723 3215 719 3215 697 3232 702 3306"/>
+                        </Shape>
+                        <String CONTENT="female with the one in the left hand, and the male with the one in the right hand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l19" HPOS="702" VPOS="3328" WIDTH="3536" HEIGHT="129" BASELINE="706 3418 4238 3410" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 3418 706 3457 4234 3457 4238 3410 4229 3349 2470 3328 2465 3328 2461 3328 2457 3328 2457 3332 2435 3353 702 3353 706 3418"/>
+                        </Shape>
+                        <String CONTENT="He always took care to strike the elder first. The parents, during the ceremony,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l20" HPOS="697" VPOS="3440" WIDTH="3550" HEIGHT="130" BASELINE="702 3531 4247 3518" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3531 702 3570 4242 3557 4247 3518 4238 3462 3506 3440 3501 3440 697 3466 702 3531"/>
+                        </Shape>
+                        <String CONTENT="had their faces painted red. The grisly-bear painting was a picture of a bear’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l21" HPOS="697" VPOS="3557" WIDTH="3554" HEIGHT="139" BASELINE="702 3657 4251 3639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3657 702 3696 4247 3670 4251 3639 4242 3579 3363 3557 3358 3557 3354 3557 3311 3579 2487 3561 2483 3561 2478 3561 2474 3561 2444 3583 1616 3566 1612 3566 1607 3566 1603 3566 1573 3587 918 3570 914 3570 697 3592 702 3657"/>
+                        </Shape>
+                        <String CONTENT="paw in red on each cheek. The impression of a man’s hand in red was used to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l22" HPOS="697" VPOS="3674" WIDTH="3550" HEIGHT="126" BASELINE="702 3769 4247 3756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3769 702 3800 4242 3787 4247 3756 4238 3696 3064 3674 3059 3674 3055 3674 2994 3696 1976 3678 1971 3678 1967 3678 1872 3700 1256 3683 1252 3683 697 3704 702 3769"/>
+                        </Shape>
+                        <String CONTENT="represent a bear in facial paintings. Instead of their father, the singer some-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l23" HPOS="702" VPOS="3795" WIDTH="3549" HEIGHT="122" BASELINE="706 3878 4251 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 3878 706 3917 4247 3908 4251 3869 4242 3800 758 3795 754 3795 749 3795 702 3813 706 3878"/>
+                        </Shape>
+                        <String CONTENT="times staid with the twins during the entire period of separation of the parents, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l24" HPOS="697" VPOS="3908" WIDTH="3550" HEIGHT="121" BASELINE="702 3995 4247 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3995 702 4029 4242 4021 4247 3986 4238 3930 2591 3908 2587 3908 2461 3930 853 3912 849 3912 697 3934 702 3995"/>
+                        </Shape>
+                        <String CONTENT="took them under his special care, washing them and singing over them. He, as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l25" HPOS="702" VPOS="4029" WIDTH="3549" HEIGHT="118" BASELINE="706 4112 4251 4103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 4112 706 4147 4247 4138 4251 4103 4242 4029 827 4029 823 4029 702 4051 706 4112"/>
+                        </Shape>
+                        <String CONTENT="well as the parents, constantly kept two fir-branches, corresponding to the sex of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l26" HPOS="702" VPOS="4138" WIDTH="3549" HEIGHT="126" BASELINE="706 4229 4251 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 4229 706 4264 4247 4251 4251 4216 4242 4160 3094 4138 3090 4138 3085 4138 3038 4160 741 4147 736 4147 732 4147 728 4147 702 4160 706 4229"/>
+                        </Shape>
+                        <String CONTENT="the twins, near their pillows. The mother always took care to suckle the elder"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l27" HPOS="697" VPOS="4259" WIDTH="3554" HEIGHT="117" BASELINE="702 4350 4251 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 4350 702 4376 4251 4355 4251 4329 4242 4259 1495 4259 1490 4259 1486 4259 1395 4281 732 4264 728 4264 723 4264 719 4264 697 4277 702 4350"/>
+                        </Shape>
+                        <String CONTENT="first. If she should not do this, one of the twins would die. After the birth of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l28" HPOS="702" VPOS="4381" WIDTH="3540" HEIGHT="121" BASELINE="706 4463 4242 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 4463 706 4502 4238 4485 4242 4446 4234 4389 741 4381 736 4381 732 4381 728 4381 702 4394 706 4463"/>
+                        </Shape>
+                        <String CONTENT="twins, the parents moved some distance away from the other people, and lived in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l29" HPOS="697" VPOS="4489" WIDTH="3550" HEIGHT="126" BASELINE="702 4576 4247 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 4576 702 4615 4242 4597 4247 4558 4238 4502 1586 4489 1581 4489 1347 4511 801 4493 797 4493 697 4515 702 4576"/>
+                        </Shape>
+                        <String CONTENT="a lodge made of fir-boughs and bark, and continued to live there until the chil-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l30" HPOS="697" VPOS="4602" WIDTH="3545" HEIGHT="125" BASELINE="702 4697 4242 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 4697 702 4727 4238 4719 4242 4684 4234 4623 3068 4602 3064 4602 3059 4602 3055 4602 3025 4623 741 4610 736 4610 732 4610 728 4610 697 4623 702 4697"/>
+                        </Shape>
+                        <String CONTENT="dren were about four years of age. During all this time the twins were taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l31" HPOS="697" VPOS="4727" WIDTH="3550" HEIGHT="126" BASELINE="702 4814 4247 4801" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 4814 702 4853 4242 4831 4247 4801 4234 4727 697 4745 702 4814"/>
+                        </Shape>
+                        <String CONTENT="great care of, being bathed, washed with fir twigs or boughs dipped in water, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l32" HPOS="689" VPOS="4831" WIDTH="3571" HEIGHT="143" BASELINE="693 4922 4260 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 4922 693 4953 1772 4974 1776 4974 2067 4953 2869 4970 2873 4970 4255 4944 4260 4909 4251 4849 3059 4831 3055 4831 3051 4831 2973 4853 2153 4836 2149 4836 689 4857 693 4922"/>
+                        </Shape>
+                        <String CONTENT="not allowed to come in contact with other people. While this washing process"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l33" HPOS="702" VPOS="4953" WIDTH="3549" HEIGHT="147" BASELINE="706 5044 4251 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 5044 706 5100 1018 5078 1152 5096 1157 5096 1161 5096 1165 5096 1191 5074 1304 5096 1308 5096 1313 5096 1365 5074 1828 5074 1876 5096 1880 5096 1885 5096 2279 5070 3917 5087 3922 5087 4078 5065 4130 5087 4134 5087 4138 5087 4247 5061 4251 5031 4242 4970 1885 4953 1880 4953 1876 4953 1872 4953 1872 4957 1850 4974 1018 4957 1014 4957 702 4979 706 5044"/>
+                        </Shape>
+                        <String CONTENT="was going on, the father described circles around them with fir-boughs, at the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l34" HPOS="702" VPOS="5070" WIDTH="3545" HEIGHT="121" BASELINE="706 5161 4247 5148" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 5161 706 5191 4242 5178 4247 5148 4238 5087 1893 5070 1889 5070 1733 5091 1005 5074 1001 5074 702 5096 706 5161"/>
+                        </Shape>
+                        <String CONTENT="same time singing the grisly-bear song. A male passing by a lodge in which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l35" HPOS="702" VPOS="5187" WIDTH="3536" HEIGHT="125" BASELINE="706 5273 4238 5260" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 5273 706 5312 4234 5312 4238 5260 4229 5200 827 5187 823 5187 702 5208 706 5273"/>
+                        </Shape>
+                        <String CONTENT="twin children resided, always whistled. When wishing to see some of the inmates,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l36" HPOS="702" VPOS="5308" WIDTH="2873" HEIGHT="117" BASELINE="706 5390 3575 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 5390 706 5425 3571 5412 3575 5377 3566 5317 702 5308 706 5390"/>
+                        </Shape>
+                        <String CONTENT="he called them by whistling from a distance, but he did not enter."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l37" HPOS="901" VPOS="5412" WIDTH="3346" HEIGHT="130" BASELINE="905 5507 4247 5490" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 5507 905 5542 4242 5525 4247 5490 4238 5434 3432 5412 3428 5412 3423 5412 3419 5412 3389 5434 2960 5416 2955 5416 901 5438 905 5507"/>
+                        </Shape>
+                        <String CONTENT="PUBERTY. — A great many ceremonies were performed at the time when boys"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l38" HPOS="702" VPOS="5559" WIDTH="3545" HEIGHT="104" BASELINE="702 5620 4247 5620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 5620 702 5650 4242 5663 4247 5620 4247 5559 702 5559 702 5620"/>
+                        </Shape>
+                        <String CONTENT="and girls reached puberty, the object of most of which was to make the young"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l39" HPOS="702" VPOS="5646" WIDTH="3549" HEIGHT="143" BASELINE="706 5737 4251 5728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 5737 706 5789 4247 5767 4251 5728 4242 5668 2561 5646 2556 5646 2439 5668 931 5650 927 5650 702 5672 706 5737"/>
+                        </Shape>
+                        <String CONTENT="people healthy, and successful in that particular walk of life to which they might"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l40" HPOS="706" VPOS="5793" WIDTH="849" HEIGHT="100" BASELINE="706 5854 1555 5854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 5854 706 5893 1555 5893 1555 5854 1555 5793 706 5793 706 5854"/>
+                        </Shape>
+                        <String CONTENT="devote themselves."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l41" HPOS="892" VPOS="5880" WIDTH="3359" HEIGHT="126" BASELINE="897 5971 4251 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="897 5971 897 6006 4247 5993 4251 5958 4242 5897 2036 5880 2032 5880 1919 5902 940 5884 936 5884 931 5884 892 5902 897 5971"/>
+                        </Shape>
+                        <String CONTENT="Puberty of Girls. — A girl, on attaining puberty, was at once separated from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l42" HPOS="702" VPOS="6010" WIDTH="3549" HEIGHT="108" BASELINE="702 6079 4251 6079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 6079 702 6118 4251 6118 4251 6079 4247 6010 702 6019 702 6079"/>
+                        </Shape>
+                        <String CONTENT="all the other people. Sometimes parents, when one of their daughters reached"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l43" HPOS="836" VPOS="6209" WIDTH="3411" HEIGHT="100" BASELINE="840 6274 4247 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 6274 840 6309 4242 6296 4247 6261 4234 6209 836 6218 840 6274"/>
+                        </Shape>
+                        <String CONTENT="¹ It is not quite clear what the Indians call male and female plants. It seems that on the whole the size of flower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l44" HPOS="702" VPOS="6296" WIDTH="3536" HEIGHT="100" BASELINE="706 6357 4238 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 6357 706 6396 4238 6387 4238 6348 4225 6296 702 6300 706 6357"/>
+                        </Shape>
+                        <String CONTENT="and branch determines the supposed sex of the plant. The male branches of coniferous trees ars called by the Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-153_l45" HPOS="710" VPOS="6387" WIDTH="256" HEIGHT="95" BASELINE="710 6439 966 6439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="710 6439 710 6482 966 6482 966 6439 966 6387 710 6387 710 6439"/>
+                        </Shape>
+                        <String CONTENT="fomale."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

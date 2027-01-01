@@ -1,0 +1,175 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "179"
+    },
+    "2": {
+      "text": "under which the Nicola and Spences Bridge bands lived, moved to the country"
+    },
+    "3": {
+      "text": "of the latter, whose fertile soil afforded a much better opportunity for farming"
+    },
+    "4": {
+      "text": "pursuits than their own rugged district. Even the Lytton band have followed"
+    },
+    "5": {
+      "text": "their example to some extent. Several people from Lytton have settled among"
+    },
+    "6": {
+      "text": "the Nicola band, and a large percentage of the people of Nᴇqaˊumîn, who belong",
+      "native": "Nᴇqaˊumîn",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "79": {
+          "read": "Nᴇqaˊumîn,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "to the same tribal division, have settled around Caˊxanîx and other parts of Lower",
+      "native": "Caˊxanîx",
+      "resolved": "ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "64": {
+          "read": "Caˊxanîx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Nicola River."
+    },
+    "9": {
+      "text": "This latter instance is a good illustration of the change which has taken"
+    },
+    "10": {
+      "text": "place in the mode of living of the Thompson Indians. Nᴇqaˊumîn was once a",
+      "native": "Nᴇqaˊumîn",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "78": {
+          "read": "Nᴇqaˊumîn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "very populous place, and people from other parts were drawn there by its splendid"
+    },
+    "12": {
+      "text": "facilities for fishing; but since the advent of the whites, and the abandonment by"
+    },
+    "13": {
+      "text": "the Indian of hunting and fishing for the less precarious pursuit of agriculture,"
+    },
+    "14": {
+      "text": "Nᴇqaˊumîn has become in a measure deserted, as there is hardly any arable land",
+      "native": "Nᴇqaˊumîn",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "6": {
+          "read": "Nᴇqaˊumîn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "in its vicinity."
+    },
+    "16": {
+      "text": "The most notable migration in recent years, however, is that of a large band"
+    },
+    "17": {
+      "text": "of Lower Thompson Indians, who crossed the intervening mountains, and settled"
+    },
+    "18": {
+      "text": "in Nicola Valley, near the mouth of Coldwater River, and in other places, where"
+    },
+    "19": {
+      "text": "they now have reserves."
+    },
+    "20": {
+      "text": "Those bands who live in territory adjoining that of other tribes have occasion-"
+    },
+    "21": {
+      "text": "ally intermarried with their neighbors, but not to any great extent. The Lytton"
+    },
+    "22": {
+      "text": "band, who are surrounded on all sides by other bands of the tribe, have probably"
+    },
+    "23": {
+      "text": "less foreign blood in their veins than any of the others; the Lower Thompson"
+    },
+    "24": {
+      "text": "Indians, especially around Spuzzum, have a slight admixture of Cowichan blood;"
+    },
+    "25": {
+      "text": "the Upper Fraser band have a considerable amount of Lillooet and a little"
+    },
+    "26": {
+      "text": "Shuswap blood; the Spences Bridge band, some Shuswap and a little Okanagon"
+    },
+    "27": {
+      "text": "blood; while the Nicola band, besides having some admixture of Okanagon, have"
+    },
+    "28": {
+      "text": "also some Athapascan blood in their veins."
+    },
+    "29": {
+      "text": "Since the arrival of the whites many women have married white settlers resi-"
+    },
+    "30": {
+      "text": "dent in their country. This has resulted in the development of a half-breed"
+    },
+    "31": {
+      "text": "population. The female portion of these half-breeds marry either white or half-"
+    },
+    "32": {
+      "text": "breed men; while the male portion, although in many cases they marry Indian"
+    },
+    "33": {
+      "text": "women, generally live apart, only a few of them settling with their Indian rela-"
+    },
+    "34": {
+      "text": "tives, or living regularly in the Indian villages. Besides these, there are half-"
+    },
+    "35": {
+      "text": "breeds of illegitimate birth, — children of women who have lived with white men"
+    },
+    "36": {
+      "text": "for a time. The offspring in such cases, having been brought up among the Indians,"
+    },
+    "37": {
+      "text": "generally remain with them, living as Indians, and when of age marry among"
+    },
+    "38": {
+      "text": "them. All European nations have contributed almost equally to this mixed race."
+    },
+    "39": {
+      "text": "On the other hand, there is hardly any mixture with Chinese and negroes (except"
+    },
+    "40": {
+      "text": "among the Upper Fraser band), largely owing to the fact that the majority of the"
+    },
+    "41": {
+      "text": "Indians look with contempt upon these races."
+    },
+    "42": {
+      "text": "Although for the last thirty-five or forty years there has been uninterrupted"
+    },
+    "43": {
+      "text": "contact with the whites, yet the percentage of children of mixed descent is com-"
+    },
+    "44": {
+      "text": "paratively small. For example, in two small bands who inhabit Spences"
+    }
+  }
+}

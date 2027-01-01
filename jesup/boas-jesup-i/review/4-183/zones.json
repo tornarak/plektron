@@ -1,0 +1,9 @@
+{"ref": "4-183",
+ "reviewed": {"file": "mz/zones/jesup-i-4-183.xml", "bands_sha256": "993c2ad4138f6d87352350ae73cfe0413cb369fed94541fbde0319c22eb755e1",
+              "lines_sha256": "cb4beaf9923f14e692ea265ae50c7f21827cd5fd6b9ad1493b66426cd4da67a7"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush (hpos 589) and starts mid-sentence ('they chase or steal people'), continuing the paragraph opened on the previous page; a flush body band at the top of the page is MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

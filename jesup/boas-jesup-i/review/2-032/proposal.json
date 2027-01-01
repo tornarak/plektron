@@ -1,0 +1,406 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "52"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "the house. His mother said to her husband, “Do you know what ails our"
+    },
+    "3": {
+      "text": "son?” After four days he left the house again, and lay down on the point"
+    },
+    "4": {
+      "text": "of land. Here he fell asleep. Suddenly, at midnight, he felt somebody shak-"
+    },
+    "5": {
+      "text": "ing him, saying, “Arise! I am going to give you supernatural gifts.” When"
+    },
+    "6": {
+      "text": "he looked up, he saw a young Seal standing beside him. The youth arose."
+    },
+    "7": {
+      "text": "When he looked up again, he saw the Seal’s house on the water. It had risen"
+    },
+    "8": {
+      "text": "from the bottom of the sea. The house was full of loons, one of which was"
+    },
+    "9": {
+      "text": "sitting on a pole in front of the house, crying continually. Sᴇˊnxag˙ila and",
+      "native": "Sᴇˊnxag˙ila",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "87": {
+          "read": "Sᴇˊnxag˙ila",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "the Seal entered, and inside there was a large fire. It was as bright as"
+    },
+    "11": {
+      "text": "though the sun were shining from out of the water. They approached the"
+    },
+    "12": {
+      "text": "house. In front of the door was a monster, K˙ʼîˊlx˙ta (Plate XI, Fig. 8).",
+      "native": "K˙ʼîˊlx˙ta",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA",
+      "as_printed": {
+        "K˙ʼîˊlx˙ta": "raised dot after K, curled ʼ before î, circumflex over i, stress ˊ after î"
+      },
+      "second": {
+        "65": {
+          "read": "K˙ʼîˊlx˙ta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "At the threshold was the monster Sk˙amtsk˙. Sᴇˊnxag˙ila and the Seal",
+      "native": "Sk˙amtsk˙ Sᴇˊnxag˙ila",
+      "resolved": "˙ = U+02D9 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "72": {
+          "read": "Sᴇˊnxag˙ila",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "56": {
+          "read": "Sk˙amtsk˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "entered the house through the roof, thus avoiding these dangerous creatures."
+    },
+    "15": {
+      "text": "Qʼōmōˊqoa,¹ who wore a hat of enormous size, was sitting inside. He was",
+      "native": "Qʼōmōˊqoa",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Qʼōmōˊqoa": "curled ʼ after Q; macrons over both o; straight stress ˊ after the second ō"
+      },
+      "second": {
+        "6": {
+          "read": "Qʼōmōˊqoa,¹",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "8": {
+          "read": "Qʼōmōˊqoa,¹",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "the chief of the house. In the right-hand rear corner of the house he saw"
+    },
+    "17": {
+      "text": "two men sitting. The name of one of them was Nunuxēmalslaiˊx˙. Another",
+      "native": "Nunuxēmalslaiˊx˙",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "Nunuxēmalslaiˊx˙": "macron over e; curled ʼ after i; raised dot after x; plain l's"
+      },
+      "second": {
+        "76": {
+          "read": "Nunuxēmalslaiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "man was sitting in the left-hand rear corner, beating the drum. His name"
+    },
+    "19": {
+      "text": "was Bᴇˊlquît. Two others were blowing whistles. They were performing",
+      "native": "Bᴇˊlquît",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "12": {
+          "read": "Bᴇˊlquît.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "the sisauˊk˙ ceremonial.",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "sisauˊk˙": "straight stress ˊ after u (2-033 prints ʼ); raised dot ˙ after k"
+      },
+      "doubt": {
+        "sisauˊk˙": "the mark after u may be ʼ rather than ˊ"
+      },
+      "second": {
+        "33": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "6": {
+          "read": "the",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "77": {
+          "read": "ceremonial.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Now, Sᴇˊnxag˙ila had seen the whole house. It had become his super-",
+      "native": "Sᴇˊnxag˙ila",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "15": {
+          "read": "Sᴇˊnxag˙ila",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "natural property. He left it, and the house disappeared under the water."
+    },
+    "23": {
+      "text": "Then he returned home, and told his father what he had seen. He ordered"
+    },
+    "24": {
+      "text": "his father to sweep his house, and to strew it with new sand. He invited"
+    },
+    "25": {
+      "text": "all the neighboring tribes in, and distributed a great many presents. After"
+    },
+    "26": {
+      "text": "the festival, Sᴇˊnxag˙ila built a house like the one he had seen on the water,",
+      "native": "Sᴇˊnxag˙ila",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "25": {
+          "read": "Sᴇˊnxag˙ila",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "and he took the name Ax˙ʼaxsmōˊsᴇm (“the one who invites”). His house",
+      "native": "Ax˙ʼaxsmōˊsᴇm",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "meaning": {
+        "Ax˙ʼaxsmōˊsᴇm": "the one who invites"
+      },
+      "as_printed": {
+        "Ax˙ʼaxsmōˊsᴇm": "raised dot after x and curled ʼ after it; macron over o; stress ˊ after o"
+      },
+      "second": {
+        "40": {
+          "read": "Ax˙ʼaxsmōˊsᴇm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "was painted with designs of waves, gulls, loons, and of the monsters Sk˙amtsk˙",
+      "native": "Sk˙amtsk˙",
+      "resolved": "˙ = U+02D9",
+      "second": {
+        "94": {
+          "read": "Sk˙amtsk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "and K˙ʼîˊlx˙ta. When dancing, he wore a cap made of loon-skins.",
+      "native": "K˙ʼîˊlx˙ta",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA",
+      "as_printed": {
+        "K˙ʼîˊlx˙ta": "raised dot after K, curled ʼ before î, circumflex over i, stress ˊ after î"
+      },
+      "second": {
+        "14": {
+          "read": "K˙ʼîˊlx˙ta.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "15": {
+          "read": "K˙ʼîˊlx˙ta.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "Fillip Jacobsen records another version of this tradition.² He calls Tōto-",
+      "native": "Tōto-",
+      "resolved": "ō = o+U+0304",
+      "second": {
+        "96": {
+          "read": "Tōto-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "sōˊnx “Wakilmaj,” which is evidently a misprint for “Wakitmai,” which is",
+      "native": "sōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "sōˊnx": "macron over o; heavy-headed curled comma (ʼ) after ō"
+      },
+      "second": {
+        "3": {
+          "read": "sōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "the name of Fraser River, where, according to my version, Tōtosōˊnx de-",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Tōtosōˊnx": "macrons over both o; heavy-headed curled comma (ʼ) after the second ō"
+      },
+      "second": {
+        "88": {
+          "read": "Tōtosōˊnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "scended from heaven. Wakitmai is a word borrowed from the Kwakiutl"
+    },
+    "34": {
+      "text": "language, meaning “the greatest river.” Following is a brief abstract of this"
+    },
+    "35": {
+      "text": "version of the tradition: —"
+    },
+    "36": {
+      "text": "Wakitmai (Tōtosōˊnx), Omkil (Ōˊmg˙ilîs?), Kamokija (Qʼōˊmoqoya),",
+      "native": "Tōtosōˊnx Ōˊmg˙ilîs Qʼōˊmoqoya",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | Ō = O+U+0304 | ˙ = U+02D9 | î = i+U+0302 | ʼ = U+02BC",
+      "as_printed": {
+        "Tōtosōˊnx": "macrons over both o; heavy-headed curled comma (ʼ) after the second ō",
+        "Ōˊmg˙ilîs": "macron over O; curled ʼ after Ō; raised dot after g; circumflex over the second i",
+        "Qʼōˊmoqoya": "curled ʼ after Q and after ō; macron over the first o"
+      },
+      "doubt": {
+        "Ōˊmg˙ilîs": "the mark after Ō may be stress ˊ rather than ʼ",
+        "Qʼōˊmoqoya": "the mark after ō may be stress ˊ rather than ʼ"
+      },
+      "second": {
+        "22": {
+          "read": "(Tōtosōˊnx),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "52": {
+          "read": "(Ōˊmg˙ilîs ?),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "89": {
+          "read": "(Qʼōˊmoqoya),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "23": {
+          "read": "(Tōtosōˊnx),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "54": {
+          "read": "(Ōˊmg˙ilîs ?),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "6": {
+          "read": "Wakitmai",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "38": {
+          "read": "Omkil",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "72": {
+          "read": "Kamokija",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "and Kvassina (Qoatsīˊnas), and their sisters Litsemkil (Lēˊtsumg˙ila?) and",
+      "native": "Qoatsīˊnas Lēˊtsumg˙ila",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ē = e+U+0304 | ˙ = U+02D9",
+      "as_printed": {
+        "Qoatsīˊnas": "macron over small-cap ɪ; curled ʼ after it",
+        "Lēˊtsumg˙ila": "macron over e; curled ʼ after ē; raised dot after g; plain i and l"
+      },
+      "doubt": {
+        "Qoatsīˊnas": "the barred vowel may be ī rather than ɪ̄, and the mark may be ˊ rather than ʼ",
+        "Lēˊtsumg˙ila": "the mark after ē may be ˊ rather than ʼ"
+      },
+      "second": {
+        "25": {
+          "read": "(Qoatsīˊnas),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "83": {
+          "read": "(Lēˊtsumg˙ila?)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "26": {
+          "read": "(Qoatsīˊnas),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "(Lēˊtsumg˙ila?)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "Kolil, descended in the shape of ravens from heaven to Bella Coola. At"
+    },
+    "39": {
+      "text": "that time there was no daylight with the exception of about one hour every"
+    },
+    "40": {
+      "text": "¹ Masks representing this being and his wife have been figured in Internationales Archiv für Ethnographie,",
+      "resolved": "ü = u+U+0308",
+      "second": {
+        "85": {
+          "read": "für",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "Vol. III, Plate III, Figs. 1 and 2. The specimens in question are in the American Museum of Natural History",
+      "second": {
+        "31": {
+          "read": "1 and 2. The",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "(Cat. Nos. 16/1504 and 16/1505).",
+      "second": {
+        "45": {
+          "read": "16/1504",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "16/1505).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "² Ymer, 1895, pp. 1, ff."
+    }
+  }
+}

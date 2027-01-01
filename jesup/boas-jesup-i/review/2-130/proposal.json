@@ -1,0 +1,212 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE XII."
+    },
+    "1": {
+      "text": "⁂ Cross-hachure indicates black; vertical hachure, red; horizontal, blue; white, natural color of wood.",
+      "note": "the leading mark is an asterism of three asterisks, the middle one raised above the other two; keyed *** because U+2042 is not among the brief's listed characters",
+      "class": "print",
+      "second": {
+        "1": {
+          "read": "⁂",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "Fig. 1. — Mask representing Anaūlikutsʼaiˊx˙ (front and profile). Natural color, black.",
+      "native": "Anaūlikutsʼaiˊx˙",
+      "resolved": "ū = u+U+0304 | ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "41": {
+          "read": "Anaūlikutsʼaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Height, 10 inches. Cat. No. 16/777.",
+      "second": {
+        "90": {
+          "read": "16/777.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "Fig. 2. — Mask representing Anaūlikutsʼaiˊx˙ (front and profile). Natural color, black.",
+      "native": "Anaūlikutsʼaiˊx˙",
+      "resolved": "ū = u+U+0304 | ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "41": {
+          "read": "Anaūlikutsʼaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Height, 11 inches. Cat. No. 16/1457.",
+      "second": {
+        "88": {
+          "read": "16/1457.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Fig. 3. — Mask worn by the Cannibal dancer (front and profile). Natural color, black,",
+      "second": {
+        "12": {
+          "read": "—Mask",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "red. Height, 13 inches. Cat. No. 16/1458.",
+      "second": {
+        "90": {
+          "read": "16/1458.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Fig. 4. — Mask worn by the assistant of the Cannibal dancer. Blue, red, black. Height,"
+    },
+    "9": {
+      "text": "10 inches. Cat. No. 16/1459.",
+      "second": {
+        "85": {
+          "read": "16/1459.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Fig. 5. — Mask worn by the assistant of the Cannibal dancer (front and profile). Blue,"
+    },
+    "11": {
+      "text": "red, black. Height, 10 inches. Cat. No. 16/1460.",
+      "second": {
+        "91": {
+          "read": "16/1460.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "Fig. 6. — Carving representing the Sʼāˊʟpsta in the shape of an eagle. Red. Length, 11",
+      "native": "Sʼāˊʟpsta",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "14": {
+          "read": "6.—Carving",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "inches. Cat. No. 16/1464.",
+      "second": {
+        "84": {
+          "read": "16/1464.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Fig. 7. — Carving representing the Sʼāˊʟpsta in the shape of a wolf. Red, black. Length,",
+      "native": "Sʼāˊʟpsta",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "14": {
+          "read": "7.—Carving",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "12 inches. Cat. No. 16/1463.",
+      "second": {
+        "85": {
+          "read": "16/1463.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Fig. 8. — Mask worn by the assistant of the Sʼāˊʟpsta (front and profile). Natural",
+      "native": "Sʼāˊʟpsta",
+      "resolved": "ā = a+U+0304 | ʼ = U+02BC | ˊ = U+02CA | ʟ = U+029F"
+    },
+    "17": {
+      "text": "color, black. Height, 8 inches. Cat. No. 16/1465.",
+      "second": {
+        "91": {
+          "read": "16/1465.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "Fig. 9. — Mask worn by the Ōlx (front and profile). Red, blue, black. Height, 1/2",
+      "native": "Ōlx",
+      "resolved": "Ō = O+U+0304",
+      "note": "the height is printed as 14 followed by a small stacked fraction, 1 above 2; keyed 141/2",
+      "class": "print",
+      "second": {
+        "12": {
+          "read": "9.—Mask",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "33": {
+          "read": "by the Ōlx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "Height, 14½",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "inches. Cat. No. 16/1489.",
+      "second": {
+        "84": {
+          "read": "16/1489.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "Fig. 10. — Club carried by the Ōlx. Red, blue, black. Length of head, 7 inches.",
+      "native": "Ōlx",
+      "resolved": "Ō = O+U+0304",
+      "second": {
+        "14": {
+          "read": "Club",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "41": {
+          "read": "Ōlx.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Cat. No. 16/1490.",
+      "second": {
+        "76": {
+          "read": "16/1490.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

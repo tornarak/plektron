@@ -1,0 +1,112 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE VIII."
+    },
+    "1": {
+      "text": "⁂ Cross-hachure indicates black; vertical hachure, red; horizontal, blue; white, natural color of wood.",
+      "note": "asterism ornament (three asterisks) before 'Cross-hachure', keyed as ⁂; draft read '3x,'",
+      "class": "print",
+      "second": {
+        "0": {
+          "read": "⁂",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "Fig. 1. — Mask representing Maʟapāˊlitsêk˙ (profile and front). Black, red, blue.",
+      "native": "Maʟapāˊlitsêk˙",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ê = e+U+0302 | ˙ = U+02D9",
+      "second": {
+        "43": {
+          "read": "Maʟapāˊlitsêk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Height, 28 inches. Cat. No. 16/1412.",
+      "second": {
+        "88": {
+          "read": "16/1412.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "Fig. 2. — Mask representing Yulaˊtimōt, and details of ornaments attached to head-",
+      "native": "Yulaˊtimōt",
+      "resolved": "ˊ = U+02CA | ō = o+U+0304",
+      "second": {
+        "41": {
+          "read": "Yulaˊtimōt,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Yulaˊtimōt": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "5": {
+      "text": "ring. Black, red, blue. Height, 31 inches. Cat. No. 16/1411.",
+      "second": {
+        "75": {
+          "read": "Cat.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "16/1411.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Fig. 3. — Mask representing Maʟʼapēˊexoêk˙. Black, red, blue. Height, 9 inches.",
+      "native": "Maʟʼapēˊexoêk˙",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA | ê = e+U+0302 | ˙ = U+02D9",
+      "second": {
+        "44": {
+          "read": "Maʟʼapēˊexoêk˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Cat. No. 16/1413.",
+      "second": {
+        "76": {
+          "read": "16/1413.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Fig. 4. — Mask representing Iʟʼiʟuˊlak. Black, red, blue. Height, 10 inches.",
+      "native": "Iʟʼiʟuˊlak",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "44": {
+          "read": "Iʟʼiʟuˊlak.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Iʟʼiʟuˊlak": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "9": {
+      "text": "Cat. No. 16/1414.",
+      "second": {
+        "76": {
+          "read": "16/1414.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

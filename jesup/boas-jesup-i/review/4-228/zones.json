@@ -1,0 +1,9 @@
+{"ref": "4-228",
+ "reviewed": {"file": "mz/zones/jesup-i-4-228.xml", "bands_sha256": "168694b5f23cbf5617148a57b0e4ac5cc2206cbba720b89022e8d2648dd97675",
+              "lines_sha256": "e0d1cf02b39cc231b5e71381c6690caf2281d2f6246e042f65e1aa752afcdf3a"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 begins 'dances on a grand scale.' at hpos 1100, flush with the lines below: it continues a paragraph opened on the previous page, so it is no paragraph start"}
+ ],
+ "notes": [],
+ "questions": []}

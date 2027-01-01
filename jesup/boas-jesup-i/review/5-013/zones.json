@@ -1,0 +1,9 @@
+{"ref": "5-013",
+ "reviewed": {"file": "mz/zones/jesup-i-5-013.xml", "bands_sha256": "636cd6d930db308aef10a48bb839e584f7406bb43d4df133b324e5faf2d9bff5",
+              "lines_sha256": "fffd07bb5eef42bf16a198ee46ad43f55f88328be4c99b1708bb6800dc978bdb"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at hpos 652, same as line 3, while every band that opens a paragraph here starts at hpos ~851-866 (lines 4, 7, 22, 29, 34); 'generally regarded as representing mountains...' continues a sentence from the previous page, so the band is a paragraph continuation, not a start"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-3-026.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-3-026.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+                <TextBlock ID="text_3-026" HPOS="738" VPOS="708" WIDTH="3559" HEIGHT="5303"><TextLine ID="mz_3-026_l2" HPOS="761" VPOS="723" WIDTH="210" HEIGHT="120" BASELINE="765 802 971 798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="761 753 765 802 765 821 892 843 896 843 900 843 971 817 971 798 963 746 836 723 832 723 828 723 768 742 761 753"/>
+                        </Shape>
+                        <String CONTENT="150"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l1" HPOS="1196" VPOS="708" WIDTH="2606" HEIGHT="113" BASELINE="1200 795 3802 787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3787 720 3161 720 3146 720 3108 720 3071 720 3063 716 2527 716 2508 716 2471 716 2433 716 2396 716 2358 716 2321 716 2306 712 1893 712 1871 712 1833 712 1796 712 1758 712 1721 712 1683 712 1646 712 1608 712 1571 712 1533 712 1507 708 1260 708 1256 708 1252 708 1196 727 1200 795 1200 821 3798 813 3802 787 3795 723 3787 720"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l3" HPOS="738" VPOS="926" WIDTH="3552" HEIGHT="116" BASELINE="742 1016 4290 1008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4263 956 4226 948 4188 945 4151 941 4140 937 4117 948 4091 930 4076 930 4061 926 4001 948 3915 926 3911 926 3907 926 3903 926 3900 926 3858 952 3611 952 3562 926 3558 926 3555 926 3551 926 3502 952 3363 952 3300 926 3296 926 3292 926 3150 948 3086 926 3082 926 3078 926 2977 948 2943 926 2940 926 2936 926 2790 926 2786 926 2782 926 2692 948 2610 926 2606 926 2602 926 2598 926 2595 926 2561 948 2520 926 2516 926 2512 926 2508 926 2422 952 1282 930 1278 930 1113 952 990 930 986 930 982 930 930 952 802 937 798 937 795 937 738 956 742 1016 742 1042 4286 1035 4290 1008 4286 960 4263 956"/>
+                        </Shape>
+                        <String CONTENT="out of a prehistoric grave at Spuzzum, B. C. This place is at the mouth of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l4" HPOS="742" VPOS="1042" WIDTH="3548" HEIGHT="120" BASELINE="746 1132 4290 1121" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="746 1132 746 1162 4286 1151 4290 1121 4282 1065 4173 1042 4170 1042 4057 1061 3866 1042 3862 1042 3858 1042 3855 1042 3825 1061 3787 1042 3783 1042 3780 1042 3776 1042 3712 1061 3667 1042 3663 1042 3660 1042 3656 1042 3615 1065 3363 1065 3240 1042 3236 1042 3097 1065 2812 1046 2808 1046 2643 1065 2591 1046 2587 1046 2583 1046 2580 1046 2576 1046 2550 1065 2486 1046 2482 1046 2478 1046 2235 1065 2141 1046 2137 1046 2133 1046 2058 1065 1087 1050 1083 1050 952 1068 870 1050 866 1050 862 1050 742 1072 746 1132"/>
+                        </Shape>
+                        <String CONTENT="cañon of the Fraser, forty-two miles south from Lytton. The practical difficulties"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l5" HPOS="738" VPOS="1173" WIDTH="3552" HEIGHT="117" BASELINE="742 1241 4290 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="742 1241 738 1267 783 1290 787 1290 791 1290 4286 1275 4290 1248 4282 1173 742 1177 742 1241"/>
+                        </Shape>
+                        <String CONTENT="of the journey were great before contact with the whites; but the geographical"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l6" HPOS="742" VPOS="1282" WIDTH="3548" HEIGHT="113" BASELINE="746 1365 4290 1357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="746 1365 746 1395 4286 1387 4290 1357 4282 1301 2565 1282 2561 1282 2373 1301 1297 1286 1293 1286 742 1305 746 1365"/>
+                        </Shape>
+                        <String CONTENT="nearness, and the fact that the present Indians of Spuzzum are of the same tribe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l7" HPOS="746" VPOS="1402" WIDTH="3540" HEIGHT="109" BASELINE="746 1481 4286 1481" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="746 1481 746 1511 4286 1511 4286 1481 4286 1425 3990 1402 3986 1402 3828 1421 3750 1402 3746 1402 3742 1402 3738 1402 3667 1421 3270 1402 3266 1402 3063 1421 2962 1402 2958 1402 2955 1402 2951 1402 2921 1425 2745 1425 2613 1402 2610 1402 2606 1402 2553 1421 2426 1402 2422 1402 2306 1421 2235 1402 2231 1402 2227 1402 2223 1402 2220 1402 2190 1425 1807 1425 1612 1402 1608 1402 1605 1402 1556 1421 1200 1402 1196 1402 1020 1421 911 1402 907 1402 746 1421 746 1481"/>
+                        </Shape>
+                        <String CONTENT="as those of Lytton, induce me to describe this specimen with those from Lytton."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l8" HPOS="746" VPOS="1518" WIDTH="3536" HEIGHT="128" BASELINE="750 1597 4282 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="750 1597 750 1623 1560 1646 1563 1646 1567 1646 1571 1646 1601 1627 4177 1638 4181 1638 4282 1616 4282 1586 4271 1518 746 1522 750 1597"/>
+                        </Shape>
+                        <String CONTENT="Its edge is bevelled, and in some places is knife-like. The grip and base are flanged"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l9" HPOS="750" VPOS="1638" WIDTH="3528" HEIGHT="113" BASELINE="750 1713 4278 1713" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="750 1713 750 1751 4278 1751 4278 1713 4278 1653 750 1638 750 1713"/>
+                        </Shape>
+                        <String CONTENT="by lateral pounding, and a design is engraved on each side, as is shown in Fig. 82."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l10" HPOS="945" VPOS="4908" WIDTH="3352" HEIGHT="117" BASELINE="948 4998 4297 4983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4282 4950 4245 4908 4226 4908 4181 4923 3731 4908 3720 4908 3682 4908 3645 4908 3607 4908 3600 4908 3543 4923 3491 4908 3457 4908 3438 4927 3378 4908 3375 4908 3371 4908 2591 4931 2036 4912 2032 4912 1901 4931 1871 4912 1867 4912 1863 4912 1860 4912 1755 4935 1391 4916 1387 4916 1110 4935 993 4916 990 4916 986 4916 945 4935 948 4998 948 5025 4293 5010 4297 4983 4293 4972 4282 4950"/>
+                        </Shape>
+                        <String CONTENT="Dress and Ornament. — Skins and garments woven of bark of the sagebrush"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l11" HPOS="746" VPOS="5021" WIDTH="3551" HEIGHT="124" BASELINE="750 5115 4297 5100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="746 5062 750 5115 750 5145 4293 5130 4297 5100 4290 5043 3731 5021 3727 5021 3723 5021 3720 5021 3690 5040 3622 5021 3618 5021 3615 5021 3487 5040 3420 5021 3416 5021 3412 5021 3228 5043 2546 5025 2542 5025 2538 5025 2486 5047 2445 5028 2441 5028 2437 5028 2433 5028 2377 5047 2321 5028 2317 5028 2313 5028 1987 5047 1912 5028 1908 5028 1905 5028 1901 5028 1897 5028 1867 5051 1631 5051 1417 5032 1413 5032 1410 5032 1368 5055 1087 5055 1020 5032 1016 5032 1012 5032 1008 5032 960 5051 896 5032 892 5032 888 5032 753 5055 746 5062"/>
+                        </Shape>
+                        <String CONTENT="and of mountain-goat wool probably furnished the material for clothing for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l12" HPOS="746" VPOS="5133" WIDTH="3551" HEIGHT="143" BASELINE="750 5238 4297 5216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="750 5238 750 5276 3213 5250 3592 5265 3596 5265 3708 5246 4263 5261 4267 5261 4271 5261 4275 5261 4297 5242 4297 5216 4290 5160 4147 5160 4098 5133 4095 5133 4091 5133 4087 5133 4083 5133 4046 5156 3386 5137 3382 5137 3202 5160 3135 5137 3131 5137 3127 5137 3123 5137 3033 5163 2872 5141 2868 5141 2501 5167 2167 5145 2163 5145 2160 5145 2156 5145 2118 5167 1665 5148 1661 5148 1560 5171 1481 5148 1477 5148 1473 5148 1327 5175 896 5152 892 5152 746 5178 750 5238"/>
+                        </Shape>
+                        <String CONTENT="prehistoric people of Lytton. Fragments of deer-skin and fabric woven from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l13" HPOS="750" VPOS="5257" WIDTH="3543" HEIGHT="124" BASELINE="753 5351 4293 5332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="753 5351 753 5381 4290 5362 4293 5332 4282 5257 3213 5276 3082 5257 3078 5257 3075 5257 2996 5276 2876 5257 2872 5257 2868 5257 2865 5257 2827 5280 2512 5261 2508 5261 2340 5280 2272 5261 2268 5261 2265 5261 2047 5283 1608 5265 1605 5265 1451 5287 1042 5268 1038 5268 750 5291 753 5351"/>
+                        </Shape>
+                        <String CONTENT="vegetable fibre, probably sagebrush, and a considerable number and variety of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l14" HPOS="742" VPOS="5370" WIDTH="3551" HEIGHT="138" BASELINE="746 5471 4293 5452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="746 5471 746 5508 4290 5482 4293 5452 4290 5392 4222 5370 4218 5370 4215 5370 4110 5388 4068 5370 4065 5370 4061 5370 4057 5370 4005 5388 3562 5373 3558 5373 3555 5373 3510 5392 2786 5377 2782 5377 2778 5377 2775 5377 2745 5396 2231 5377 2227 5377 2223 5377 2220 5377 2190 5396 1893 5381 1890 5381 1886 5381 1882 5381 1852 5400 1537 5385 1533 5385 1200 5403 1087 5385 1083 5385 742 5407 746 5471"/>
+                        </Shape>
+                        <String CONTENT="personal ornaments, were found. Red, blue, yellow, and white paint, and probably"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l15" HPOS="750" VPOS="5490" WIDTH="3540" HEIGHT="120" BASELINE="753 5580 4290 5568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="753 5580 753 5610 4286 5602 4290 5568 4282 5512 3127 5490 3123 5490 2955 5512 2358 5493 2355 5493 2351 5493 2295 5516 1927 5516 1091 5497 1087 5497 907 5516 813 5497 810 5497 806 5497 750 5520 753 5580"/>
+                        </Shape>
+                        <String CONTENT="charcoal mixed with grease, were used for painting the body. Combs were in use,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l16" HPOS="742" VPOS="5613" WIDTH="3551" HEIGHT="109" BASELINE="746 5696 4293 5685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="746 5696 746 5722 4293 5711 4293 5685 4286 5628 2058 5613 2055 5613 1920 5632 888 5617 885 5617 742 5636 746 5696"/>
+                        </Shape>
+                        <String CONTENT="and body and clothing were decorated with ornaments and pendants of copper,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l17" HPOS="746" VPOS="5722" WIDTH="3540" HEIGHT="120" BASELINE="750 5820 4286 5808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="750 5820 750 5842 4286 5835 4286 5808 4278 5737 3922 5722 3918 5722 3825 5741 3765 5722 3761 5722 3757 5722 3753 5722 3675 5741 3585 5722 3581 5722 3491 5741 3423 5722 3420 5722 3416 5722 3243 5741 3176 5722 3172 5722 3168 5722 3165 5722 3097 5745 2865 5726 2861 5726 2857 5726 2816 5748 2501 5748 2306 5726 2302 5726 2208 5745 1968 5726 1965 5726 1961 5726 1897 5748 1736 5730 1732 5730 1728 5730 1687 5752 1380 5752 1346 5730 1342 5730 1338 5730 1091 5730 1087 5730 1083 5730 1080 5730 1050 5752 746 5752 750 5820"/>
+                        </Shape>
+                        <String CONTENT="stone, shell, bone, teeth, and hair. A fragment of a comb made of antler (Fig. 83)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-026_l18" HPOS="750" VPOS="5838" WIDTH="3540" HEIGHT="173" BASELINE="753 5928 4290 5917" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="753 5928 753 6011 997 6007 1001 6007 1005 6007 1076 5958 2253 5958 2497 5988 2501 5988 2505 5988 2557 5966 2696 5970 2700 5970 2703 5970 2707 5970 2748 5943 2808 5966 2812 5966 2816 5966 4286 5951 4290 5917 4286 5857 4256 5838 4252 5838 4248 5838 4245 5838 3825 5857 3768 5838 3765 5838 3761 5838 3757 5838 3675 5857 3457 5838 3453 5838 3450 5838 3367 5857 3165 5838 3161 5838 3157 5838 3090 5861 2936 5842 2932 5842 2598 5861 2561 5842 2557 5842 2343 5842 2340 5842 2336 5842 2332 5842 2302 5861 2103 5842 2100 5842 1916 5865 1886 5846 1882 5846 1878 5846 1875 5846 1121 5865 1008 5846 1005 5846 750 5868 753 5928"/>
+                        </Shape>
+                        <String CONTENT="came from the surface of the main burial-place. It is much bleached and weathered."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

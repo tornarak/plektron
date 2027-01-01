@@ -1,0 +1,25 @@
+{
+  "ref": "4-173",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-173.xml",
+    "bands_sha256": "6c0abe79fa2581599075a250b7a4f9f452f680069992bf9e94bf23b83d14dcaa",
+    "lines_sha256": "faa912dd43f774e826f7fcb8c6131b542f3ec0cb882ae86b3dbe38700a5b86b1"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "split",
+      "line": 8,
+      "label": "MainZone-P",
+      "why": "line 8 (\"Those who handled...\") has hpos 936 against body 732: an indent opening a new paragraph, MainZone-P"
+    },
+    {
+      "op": "split",
+      "line": 35,
+      "label": "MainZone-P",
+      "why": "line 35 (\"Nobody could...\") has hpos 936 against body 732: an indent opening a new paragraph, MainZone-P"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

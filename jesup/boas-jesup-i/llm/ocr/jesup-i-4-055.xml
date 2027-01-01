@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-055.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-055.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-055" HPOS="472" VPOS="1278" WIDTH="3549" HEIGHT="5222"><TextLine ID="mz_4-055_l1" HPOS="914" VPOS="1278" WIDTH="2674" HEIGHT="108" BASELINE="918 1352 3588 1343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="918 1352 918 1386 3584 1378 3588 1343 3575 1278 914 1282 918 1352"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l2" HPOS="3813" VPOS="1287" WIDTH="195" HEIGHT="95" BASELINE="3813 1352 4008 1352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3813 1352 3813 1373 4004 1382 4008 1352 4008 1287 3813 1287 3813 1352"/>
+                        </Shape>
+                        <String CONTENT="213"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l3" HPOS="472" VPOS="1495" WIDTH="3545" HEIGHT="134" BASELINE="476 1594 4017 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 1512 645 1516 602 1521 559 1525 515 1534 472 1538 476 1594 476 1629 4013 1616 4017 1581 4008 1521 3835 1495 3831 1495 3670 1516 3636 1495 3631 1495 3627 1495 3623 1495 3449 1516 3354 1495 3350 1495 3345 1495 3341 1495 3302 1516 3259 1495 3254 1495 3250 1495 3137 1516 3090 1495 3085 1495 3081 1495 3077 1495 3072 1495 3042 1516 2700 1499 2695 1499 2552 1521 2509 1499 2504 1499 2500 1499 2275 1521 2127 1499 2123 1499 2119 1499 2058 1521 1837 1499 1833 1499 1828 1499 1746 1521 1659 1499 1655 1499 1651 1499 1646 1499 1573 1525 1482 1503 1477 1503 1473 1503 897 1525 706 1508 689 1512"/>
+                        </Shape>
+                        <String CONTENT="tached to a beaded strip of buckskin (Fig. 177). Caps made of skins of various"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l4" HPOS="472" VPOS="1625" WIDTH="3536" HEIGHT="125" BASELINE="476 1711 4008 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 1711 476 1750 4004 1750 4008 1702 4000 1646 2296 1625 2292 1625 2179 1646 589 1629 585 1629 472 1651 476 1711"/>
+                        </Shape>
+                        <String CONTENT="animals, such as beaver, deer, fox, lynx, loon, hawk, and eagle, were frequently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l5" HPOS="485" VPOS="1767" WIDTH="3528" HEIGHT="96" BASELINE="485 1828 4013 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="485 1828 485 1863 4013 1863 4013 1828 4013 1767 485 1767 485 1828"/>
+                        </Shape>
+                        <String CONTENT="worn. Sometimes the head-skin of the animal served as a cap (Fig. 178), while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l6" HPOS="481" VPOS="1884" WIDTH="3532" HEIGHT="100" BASELINE="481 1945 4013 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 1945 481 1984 4013 1984 4013 1945 4013 1884 481 1884 481 1945"/>
+                        </Shape>
+                        <String CONTENT="the skins of smaller animals were worn so that the head formed the front of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l7" HPOS="476" VPOS="1980" WIDTH="3537" HEIGHT="121" BASELINE="481 2067 4013 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 2067 481 2101 4008 2093 4013 2054 4000 1980 476 1997 481 2067"/>
+                        </Shape>
+                        <String CONTENT="hat, and the tail hung down behind. Many men wore caps made of the skin of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l8" HPOS="476" VPOS="2097" WIDTH="3541" HEIGHT="134" BASELINE="481 2184 4017 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 2184 481 2214 3978 2231 3982 2231 3987 2231 3991 2231 4017 2210 4017 2175 4008 2119 2283 2097 2279 2097 2162 2119 520 2101 515 2101 511 2101 507 2101 476 2114 481 2184"/>
+                        </Shape>
+                        <String CONTENT="the animal that was their guardian spirit. Fig. 179 shows a head-band made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l9" HPOS="481" VPOS="2240" WIDTH="3532" HEIGHT="104" BASELINE="481 2301 4013 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 2262 481 2301 481 2344 4013 2344 4013 2301 4013 2240 489 2240 481 2262"/>
+                        </Shape>
+                        <String CONTENT="of two coyote-tails, and decorated with chicken-hawk feathers. Red and green"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l10" HPOS="472" VPOS="5546" WIDTH="3545" HEIGHT="122" BASELINE="476 5629 4017 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5598 476 5629 472 5659 4008 5668 4017 5637 4013 5572 1989 5546 1984 5546 515 5564 476 5598"/>
+                        </Shape>
+                        <String CONTENT="ribbons are tied to the back feathers. The front of the band is daubed with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l11" HPOS="472" VPOS="5685" WIDTH="468" HEIGHT="100" BASELINE="476 5746 940 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5746 472 5776 931 5785 940 5754 936 5694 476 5685 476 5746"/>
+                        </Shape>
+                        <String CONTENT="red ochre."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l12" HPOS="676" VPOS="5798" WIDTH="3345" HEIGHT="108" BASELINE="680 5867 4021 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 5867 676 5897 4013 5906 4021 5876 4017 5815 680 5798 680 5867"/>
+                        </Shape>
+                        <String CONTENT="Hunters and warriors wore more elaborate head-dresses. Fig. 180 repre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l13" HPOS="476" VPOS="5923" WIDTH="3528" HEIGHT="104" BASELINE="481 5988 4004 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 5988 476 6014 3995 6027 4004 5997 4000 5932 481 5923 481 5988"/>
+                        </Shape>
+                        <String CONTENT="sents a hunter’s head-band. It is made of coyote-skin daubed with red ochre."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l14" HPOS="481" VPOS="6032" WIDTH="3532" HEIGHT="112" BASELINE="485 6101 4013 6114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="485 6101 481 6131 4004 6144 4013 6114 4008 6053 485 6032 485 6101"/>
+                        </Shape>
+                        <String CONTENT="In front is a cross-piece of horsehair, buckskin fringe, and eagle-down. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l15" HPOS="476" VPOS="6149" WIDTH="3532" HEIGHT="117" BASELINE="481 6218 4008 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 6218 476 6253 4000 6266 4008 6231 4004 6166 481 6149 481 6218"/>
+                        </Shape>
+                        <String CONTENT="buckskin fringe is daubed with red; and the body of the horsehair is dyed yellow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l16" HPOS="476" VPOS="6266" WIDTH="3528" HEIGHT="121" BASELINE="476 6344 4004 6344" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 6344 476 6378 4000 6387 4004 6344 4000 6266 476 6274 476 6344"/>
+                        </Shape>
+                        <String CONTENT="in a decoction of lichens, while the tips are dyed red. The feathers on top of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-055_l17" HPOS="476" VPOS="6396" WIDTH="3537" HEIGHT="104" BASELINE="481 6456 4013 6465" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 6456 476 6491 4004 6500 4013 6465 4008 6404 481 6396 481 6456"/>
+                        </Shape>
+                        <String CONTENT="the band represent deer’s ears. On the right-hand side are attached hawk-"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

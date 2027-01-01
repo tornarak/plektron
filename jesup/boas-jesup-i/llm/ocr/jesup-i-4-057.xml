@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-057.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-057.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-057" HPOS="736" VPOS="1204" WIDTH="3580" HEIGHT="5248"><TextLine ID="mz_4-057_l1" HPOS="1187" VPOS="1204" WIDTH="2670" HEIGHT="104" BASELINE="1191 1282 3857 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1217 1191 1282 1191 1308 3852 1300 3857 1274 3844 1204 1191 1209 1187 1217"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l2" HPOS="4099" VPOS="1204" WIDTH="174" HEIGHT="109" BASELINE="4099 1278 4273 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4099 1278 4099 1300 4268 1313 4273 1278 4268 1204 4099 1204 4099 1278"/>
+                        </Shape>
+                        <String CONTENT="215"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l3" HPOS="957" VPOS="1421" WIDTH="3329" HEIGHT="126" BASELINE="962 1512 4286 1503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="962 1512 962 1547 4281 1538 4286 1503 4281 1447 4212 1421 4208 1421 4203 1421 4104 1443 4060 1421 4056 1421 4052 1421 4047 1421 4004 1443 3930 1421 3926 1421 3922 1421 3917 1421 3844 1447 3475 1447 3445 1421 3441 1421 3436 1421 3432 1421 3428 1421 3371 1443 3345 1421 3341 1421 3337 1421 3332 1421 3328 1421 3246 1443 3077 1421 3072 1421 3068 1421 3007 1443 2795 1421 2791 1421 2786 1421 2739 1443 2439 1425 2435 1425 2431 1425 2426 1425 2400 1447 2292 1425 2288 1425 2132 1447 957 1438 962 1512"/>
+                        </Shape>
+                        <String CONTENT="The dress of the women differed little from that of the men. Buckskin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l4" HPOS="736" VPOS="1568" WIDTH="3550" HEIGHT="100" BASELINE="741 1633 4286 1625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="741 1633 741 1668 4281 1659 4286 1625 4273 1568 736 1573 741 1633"/>
+                        </Shape>
+                        <String CONTENT="shirts were worn in the same way, but were generally of greater length, and or-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l5" HPOS="749" VPOS="1689" WIDTH="3541" HEIGHT="100" BASELINE="749 1750 4290 1750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="749 1750 749 1785 4286 1789 4290 1750 4290 1689 749 1689 749 1750"/>
+                        </Shape>
+                        <String CONTENT="namented with more fringe, especially around the breast and back of the shoulders;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l6" HPOS="741" VPOS="1780" WIDTH="3549" HEIGHT="126" BASELINE="745 1867 4290 1858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="745 1867 745 1906 4286 1897 4290 1858 4281 1802 2552 1780 2548 1780 2543 1780 2539 1780 2500 1802 888 1785 884 1785 741 1806 745 1867"/>
+                        </Shape>
+                        <String CONTENT="and the seams, front, and edges often had strings of dentalium shells sewed into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l7" HPOS="745" VPOS="1897" WIDTH="3545" HEIGHT="148" BASELINE="749 1988 4290 1980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="749 1988 749 2023 2513 2045 2517 2045 4290 2019 4290 1980 4281 1923 3969 1897 3965 1897 3961 1897 3956 1897 3926 1923 3753 1923 3662 1897 3657 1897 3653 1897 3536 1919 3501 1897 3497 1897 3493 1897 3488 1897 3332 1919 3228 1897 3224 1897 3220 1897 3133 1919 3072 1897 3068 1897 3064 1897 3059 1897 3055 1897 3025 1923 2574 1923 2522 1897 2517 1897 2513 1897 2509 1897 2413 1923 2353 1902 2348 1902 2344 1902 2340 1902 2335 1902 2296 1923 1109 1902 1105 1902 901 1923 797 1902 793 1902 788 1902 784 1902 745 1919 749 1988"/>
+                        </Shape>
+                        <String CONTENT="them. The body of the shirt shown in Fig. 184 is made of two doeskins. Sleeves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l8" HPOS="754" VPOS="5577" WIDTH="3562" HEIGHT="134" BASELINE="758 5685 4316 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4134 5577 4104 5577 4017 5594 3978 5577 3961 5577 3939 5577 3878 5594 3844 5577 3831 5577 3809 5577 3783 5594 3285 5577 3280 5577 3276 5577 3207 5598 3146 5577 3142 5577 3137 5577 3133 5577 3129 5577 3103 5603 3072 5581 3068 5581 3064 5581 3059 5581 2838 5603 2660 5581 2656 5581 2530 5607 2483 5585 2478 5585 2474 5585 2309 5607 2262 5585 2257 5585 1980 5585 1976 5585 1971 5585 1967 5585 1932 5611 1820 5590 1815 5590 1321 5616 918 5594 884 5598 840 5607 832 5607 754 5620 758 5685 758 5711 4316 5685 4316 5659 4307 5598 4156 5577 4134 5577"/>
+                        </Shape>
+                        <String CONTENT="and fringe are made of a third doeskin. The neck is tied over each shoulder"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l9" HPOS="758" VPOS="5694" WIDTH="3545" HEIGHT="143" BASELINE="762 5806 4303 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="762 5806 762 5837 4299 5828 4303 5780 4294 5720 3757 5720 3722 5694 3718 5694 3714 5694 3709 5694 3705 5694 3649 5720 3393 5698 3389 5698 3176 5720 3124 5698 3120 5698 3116 5698 2886 5724 2444 5707 2439 5707 2435 5707 2370 5728 1958 5707 1954 5707 1950 5707 1945 5707 1911 5733 1681 5711 1677 5711 1495 5733 1417 5711 1412 5711 1408 5711 1404 5711 1399 5711 1365 5733 1126 5715 1122 5715 979 5737 849 5715 845 5715 840 5715 758 5741 762 5806"/>
+                        </Shape>
+                        <String CONTENT="with a skin lacing. Near the lower edge of the shirt is a painted zigzag pattern,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l10" HPOS="762" VPOS="5828" WIDTH="3545" HEIGHT="126" BASELINE="767 5923 4307 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="767 5923 767 5954 4303 5936 4307 5902 4299 5841 2218 5828 2214 5828 2210 5828 2166 5850 845 5837 840 5837 836 5837 762 5858 767 5923"/>
+                        </Shape>
+                        <String CONTENT="which represents a seam. The pinked edge below represents arrow-heads. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l11" HPOS="758" VPOS="5954" WIDTH="2171" HEIGHT="117" BASELINE="762 6036 2929 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="762 6036 762 6071 2925 6058 2929 6023 2921 5967 775 5954 771 5954 767 5954 762 5954 762 5958 758 5958 762 6036"/>
+                        </Shape>
+                        <String CONTENT="holes, according to some Indians, represent stars."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l12" HPOS="970" VPOS="6053" WIDTH="3346" HEIGHT="126" BASELINE="975 6153 4316 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="975 6153 975 6179 4316 6162 4316 6136 4307 6075 3679 6053 3675 6053 3458 6075 2734 6058 2730 6058 2569 6084 970 6084 975 6153"/>
+                        </Shape>
+                        <String CONTENT="Many shirts had a fringe of skin attached across breast and back. Den-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l13" HPOS="754" VPOS="6183" WIDTH="3553" HEIGHT="122" BASELINE="758 6274 4307 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 6274 758 6305 4307 6283 4307 6253 4299 6192 1542 6183 1538 6183 1425 6205 858 6188 853 6188 754 6209 758 6274"/>
+                        </Shape>
+                        <String CONTENT="talium shells, beads, and trinkets of various kinds, were attached to these. Some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-057_l14" HPOS="758" VPOS="6300" WIDTH="3545" HEIGHT="152" BASELINE="762 6391 4303 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="762 6391 762 6452 1031 6430 2882 6439 2886 6439 2890 6439 2951 6417 3471 6435 3475 6435 4303 6409 4303 6370 4290 6300 758 6326 762 6391"/>
+                        </Shape>
+                        <String CONTENT="shirts had two or three rows of fringe; and many were highly decorated around"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

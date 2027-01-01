@@ -5,3 +5,4 @@
 {"action": "pairs", "images": 1, "boxes": [["2-027", 14, 4611, 2913, 4956, 3086, 4]], "labels": ["14"]}
 {"action": "zoom", "zoom": 2, "only": "14@97", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[14, 4348, 2913, 5023, 3086]], "reason": "check comma after Then at line end"}
 {"action": "zoom", "zoom": 4, "only": "24@50", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 2204, 4174, 2814, 4352]], "reason": "where two readings differ"}
+{"action": "pairs", "images": 1, "boxes": [["2-027", 24, 2076, 4174, 2659, 4352, 2], ["2-095", 2, 1327, 1449, 1924, 1630, 2], ["2-027", 41, 1877, 6215, 2541, 6397, 2], ["2-126", 10, 2572, 3975, 3039, 4122, 2]], "labels": ["24", "2-095", "41", "2-126"]}

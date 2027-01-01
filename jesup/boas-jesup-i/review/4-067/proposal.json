@@ -1,0 +1,95 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS, OF BRITISH COLUMBIA.",
+      "as_printed": {
+        "INDIANS,": "a comma"
+      },
+      "second": {
+        "48": {
+          "read": "INDIANS,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "225"
+    },
+    "2": {
+      "text": "the front hair was put up in a braid, while the hair on the opposite side hung loose,"
+    },
+    "3": {
+      "text": "or was tied with a string. In this style the back hair was tied with a string, or"
+    },
+    "4": {
+      "text": "hung loose or in two braids."
+    },
+    "5": {
+      "text": "Still others cut the front hair a little above the eyebrows, or only that part"
+    },
+    "6": {
+      "text": "between the eyes above the nose, straight across from temple to temple. The rest"
+    },
+    "7": {
+      "text": "of the hair was drawn back and tied behind the neck, or was allowed to hang"
+    },
+    "8": {
+      "text": "loose. Some parted the hair down the centre of the head, and gathered it back"
+    },
+    "9": {
+      "text": "and tied it behind the neck. Sometimes the hair hung loose all round. Others"
+    },
+    "10": {
+      "text": "tied the front hair up in a knot on the top of the head or immediately above the"
+    },
+    "11": {
+      "text": "brow. The back hair was also tied in a knot, or was left loose, or was tied with"
+    },
+    "12": {
+      "text": "a string."
+    },
+    "13": {
+      "text": "Among women the almost universal method of doing up the hair was to"
+    },
+    "14": {
+      "text": "divide it equally into two braids, one on each side of the head. The braids hung"
+    },
+    "15": {
+      "text": "down behind, and their ends were usually tied together at the back. A few wore"
+    },
+    "16": {
+      "text": "their hair loose or tied behind with a string. Young women wore their two"
+    },
+    "17": {
+      "text": "braids folded up on each side (Fig. 205). Others braided the hair on each side"
+    },
+    "18": {
+      "text": "in two braids, those of each side being tied together at their ends."
+    },
+    "19": {
+      "text": "Warriors tied the front hair on one side in a knot, while the opposite side"
+    },
+    "20": {
+      "text": "was left loose or braided into a queue (Fig. 206). This style was employed"
+    },
+    "21": {
+      "text": "on the war-path, as well as under ordinary circumstances. The top-knot of"
+    },
+    "22": {
+      "text": "warriors was frequently decorated with from one to four large tail-feathers of"
+    },
+    "23": {
+      "text": "the eagle or hawk, or with a bunch of small feathers, and daubed with red ochre."
+    },
+    "24": {
+      "text": "Warriors used also the following styles of hair-dress, which were often"
+    },
+    "25": {
+      "text": "decorated with feathers of the hawk and eagle. The hair on the top of the head"
+    }
+  }
+}

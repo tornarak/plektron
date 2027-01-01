@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-110.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-110.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-110" HPOS="1382" VPOS="1633" WIDTH="3278" HEIGHT="4516"><TextLine ID="mz_2-110_l1" HPOS="2124" VPOS="1633" WIDTH="1799" HEIGHT="147" BASELINE="2128 1737 3923 1728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2128 1737 2128 1763 3849 1780 3854 1780 3858 1780 3923 1754 3923 1728 3914 1655 3342 1633 3338 1633 2124 1659 2128 1737"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATION OF PLATE VII."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l2" HPOS="1742" VPOS="2145" WIDTH="2671" HEIGHT="108" BASELINE="1747 2205 4413 2197" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1747 2205 1747 2253 4408 2236 4413 2197 4400 2145 1742 2145 1747 2205"/>
+                        </Shape>
+                        <String CONTENT="Cross-hachure indicates black; vertical hachure. red; horizontal, blue; diagonal, green; dots, orange:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l3" HPOS="1573" VPOS="2218" WIDTH="763" HEIGHT="96" BASELINE="1573 2270 2336 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1573 2236 1573 2270 1573 2314 2336 2314 2336 2270 2336 2218 1578 2218 1573 2236"/>
+                        </Shape>
+                        <String CONTENT="white, natural color of wood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l4" HPOS="1382" VPOS="2647" WIDTH="3256" HEIGHT="109" BASELINE="1387 2721 4638 2704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4591 2652 4547 2652 4508 2647 1382 2660 1387 2721 1387 2756 4634 2738 4638 2704 4625 2652 4591 2652"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1. — Mask representing Sᴇnx (front and profile). Natural color, nostrils red, eye-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l5" HPOS="1773" VPOS="2764" WIDTH="1803" HEIGHT="87" BASELINE="1773 2825 3576 2825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1773 2825 1773 2851 3576 2851 3576 2825 3576 2764 1773 2764 1773 2825"/>
+                        </Shape>
+                        <String CONTENT="brows black. Height, 29 inches. Cat. No. 16/1398."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l6" HPOS="1382" VPOS="2912" WIDTH="3256" HEIGHT="99" BASELINE="1387 2977 4638 2968" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 2977 1387 3011 4634 3003 4638 2968 4625 2912 1382 2916 1387 2977"/>
+                        </Shape>
+                        <String CONTENT="Fig. 2. — Mask representing Aʟkʼuntāˊm (front and profile). Natural color, nostrils red,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l7" HPOS="1773" VPOS="2998" WIDTH="1924" HEIGHT="113" BASELINE="1777 3085 3697 3076" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1777 3085 1777 3111 3693 3102 3697 3076 3689 3020 2856 2998 2852 2998 2722 3020 1916 3003 1911 3003 1773 3024 1777 3085"/>
+                        </Shape>
+                        <String CONTENT="eyebrows black. Height, 30 inches. Cat. No. 16/1399."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l8" HPOS="1391" VPOS="3146" WIDTH="3247" HEIGHT="130" BASELINE="1395 3245 4638 3224" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3245 1395 3276 4634 3254 4638 3224 4630 3167 3992 3146 3988 3146 3984 3146 3979 3146 3979 3150 3958 3167 2692 3154 2687 3154 2683 3154 2679 3154 2644 3176 2341 3159 2336 3159 1391 3180 1395 3245"/>
+                        </Shape>
+                        <String CONTENT="Fig. 3. — Mask representing the Singer of the House of Myths. Blue, red, black."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l9" HPOS="1786" VPOS="3263" WIDTH="1266" HEIGHT="112" BASELINE="1790 3345 3052 3336" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1790 3345 1790 3375 3047 3366 3052 3336 3043 3280 1816 3263 1812 3263 1807 3263 1803 3263 1786 3276 1790 3345"/>
+                        </Shape>
+                        <String CONTENT="Height, 15 inches. Cat. No. 16/1424."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l10" HPOS="1382" VPOS="3418" WIDTH="3261" HEIGHT="109" BASELINE="1387 3501 4643 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 3501 1387 3527 4643 3505 4643 3479 4630 3418 1382 3436 1387 3501"/>
+                        </Shape>
+                        <String CONTENT="Fig. 4. — Mask representing Snūʟkʼulx˙āˊls (front and profile). Natural color, black."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l11" HPOS="1794" VPOS="3514" WIDTH="1279" HEIGHT="112" BASELINE="1794 3596 3073 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1794 3596 1794 3626 3073 3626 3073 3596 3073 3535 2995 3514 2991 3514 2986 3514 2982 3514 2895 3535 2566 3514 2562 3514 2557 3514 2553 3514 2553 3518 2531 3540 2388 3540 2349 3514 2345 3514 2341 3514 2336 3514 2332 3514 2328 3514 2297 3535 2245 3514 2241 3514 2236 3514 2232 3514 2228 3514 2228 3518 2206 3540 2067 3540 1929 3514 1924 3514 1794 3535 1794 3596"/>
+                        </Shape>
+                        <String CONTENT="Height, 23 inches. Cat. No. 16/1423."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l12" HPOS="1391" VPOS="3670" WIDTH="3252" HEIGHT="112" BASELINE="1395 3756 4643 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3756 1395 3782 4638 3765 4643 3735 4634 3674 1421 3670 1417 3670 1413 3670 1408 3670 1391 3678 1395 3756"/>
+                        </Shape>
+                        <String CONTENT="Fig. 5. — Mask representing K˙x˙êx˙êk˙nêˊm (front and profile). Natural color, black."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l13" HPOS="1790" VPOS="3769" WIDTH="1283" HEIGHT="113" BASELINE="1794 3852 3073 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1794 3852 1794 3882 3069 3873 3073 3843 3065 3787 1816 3769 1812 3769 1807 3769 1803 3769 1803 3774 1790 3782 1794 3852"/>
+                        </Shape>
+                        <String CONTENT="Height, 13 inches. Cat. No. 16/1422."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l14" HPOS="1387" VPOS="3925" WIDTH="3256" HEIGHT="130" BASELINE="1391 4016 4643 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4016 1391 4055 4638 4025 4643 3986 4630 3925 1387 3951 1391 4016"/>
+                        </Shape>
+                        <String CONTENT="Fig. 6. — Mask representing Sîx˙sēk˙îlaiˊx˙ (front and profile). Natural color, black."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l15" HPOS="1794" VPOS="4042" WIDTH="1323" HEIGHT="122" BASELINE="1799 4103 3117 4116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1799 4103 1794 4138 1816 4155 1820 4155 1825 4155 1829 4155 2228 4134 2250 4151 2250 4155 2254 4155 2258 4155 2263 4155 2592 4138 3056 4164 3060 4164 3065 4164 3112 4138 3117 4116 3112 4055 1799 4042 1799 4103"/>
+                        </Shape>
+                        <String CONTENT="Height, 31 inches. Cat. No. 16/1415."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l16" HPOS="1387" VPOS="4177" WIDTH="3264" HEIGHT="121" BASELINE="1391 4277 4651 4255" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4277 1391 4298 4651 4281 4651 4255 4643 4199 4001 4177 3997 4177 3992 4177 3988 4177 3988 4181 3966 4199 1417 4194 1413 4194 1408 4194 1404 4194 1387 4203 1391 4277"/>
+                        </Shape>
+                        <String CONTENT="Fig. 7. — Double mask representing Nusnēˊneqʼals (opened, closed, and profile of inner"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l17" HPOS="1790" VPOS="4298" WIDTH="2861" HEIGHT="104" BASELINE="1794 4372 4651 4355" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1794 4372 1794 4402 4647 4385 4651 4355 4625 4298 1790 4311 1794 4372"/>
+                        </Shape>
+                        <String CONTENT="mask). Inner face, red, blue, and black; inner side of wings, black and red;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l18" HPOS="1786" VPOS="4385" WIDTH="2345" HEIGHT="113" BASELINE="1790 4472 4131 4463" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1790 4472 1790 4498 4127 4489 4131 4463 4122 4407 2995 4385 2991 4385 2861 4407 2037 4389 2033 4389 1786 4411 1790 4472"/>
+                        </Shape>
+                        <String CONTENT="outer face, black, red, blue. Height, 14 inches. Cat. No. 16/1416."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l19" HPOS="1400" VPOS="4550" WIDTH="3251" HEIGHT="112" BASELINE="1404 4641 1838 4623 4651 4610" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4641 1404 4662 4647 4645 4651 4610 4638 4550 1400 4567 1404 4641"/>
+                        </Shape>
+                        <String CONTENT="Fig. 8. — Mask representing Snoōˊlᴇxᴇlts Aʟkʼuntāˊm (the deer). Nostrils and mouth,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l20" HPOS="1790" VPOS="4658" WIDTH="2866" HEIGHT="108" BASELINE="1794 4732 4656 4714" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1794 4732 1794 4766 4651 4749 4656 4714 4643 4658 1790 4671 1794 4732"/>
+                        </Shape>
+                        <String CONTENT="red; forehead and eye region, blue; eyebrows, eyes, nose, black; rest, natural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l21" HPOS="1790" VPOS="4749" WIDTH="1513" HEIGHT="113" BASELINE="1794 4836 3303 4827" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1794 4836 1794 4862 3299 4853 3303 4827 3294 4771 2566 4749 2562 4749 2557 4749 2553 4749 2523 4771 1898 4753 1894 4753 1790 4775 1794 4836"/>
+                        </Shape>
+                        <String CONTENT="color. Height, 9 inches. Cat. No. 16/1426."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l22" HPOS="1391" VPOS="4909" WIDTH="3265" HEIGHT="113" BASELINE="1395 4992 4656 4970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4992 1395 5022 4651 5000 4656 4970 4643 4909 1391 4927 1395 4992"/>
+                        </Shape>
+                        <String CONTENT="Fig. 9. — Mask representing Snîtsmaˊna. Natural color, black, spots blue, lines red."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l23" HPOS="1803" VPOS="5005" WIDTH="1275" HEIGHT="130" BASELINE="1803 5087 3078 5087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1803 5087 1803 5113 1942 5135 1946 5135 3078 5113 3078 5087 3078 5026 1838 5005 1833 5005 1829 5005 1825 5005 1803 5018 1803 5087"/>
+                        </Shape>
+                        <String CONTENT="Height, 9 1/2 inches. Cat. No. 16/1419."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l24" HPOS="1395" VPOS="5152" WIDTH="3265" HEIGHT="113" BASELINE="1400 5247 2518 5226 4660 5230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5247 1400 5265 4656 5256 4660 5230 4656 5169 1482 5152 1478 5152 1473 5152 1395 5174 1400 5247"/>
+                        </Shape>
+                        <String CONTENT="Fig. 10. — Mask representing Aiaʟilāˊaxa (front and profile). Black, blue, red. Height,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l25" HPOS="1803" VPOS="5256" WIDTH="1010" HEIGHT="108" BASELINE="1803 5338 2813 5338" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1803 5338 1803 5364 2813 5364 2813 5338 2813 5278 2744 5256 2739 5256 2735 5256 2202 5278 2080 5256 2076 5256 2072 5256 2067 5256 2037 5278 1916 5256 1911 5256 1803 5278 1803 5338"/>
+                        </Shape>
+                        <String CONTENT="10 1/2 inches. Cat. No. 16/1420."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l26" HPOS="1395" VPOS="5403" WIDTH="3265" HEIGHT="104" BASELINE="1400 5477 4660 5464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5477 1400 5507 4660 5494 4660 5464 4647 5403 1395 5412 1400 5477"/>
+                        </Shape>
+                        <String CONTENT="Fig. 11. — Mask representing Aiaʟilāˊaxa (front and profile). Red, green, black. Height,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l27" HPOS="1803" VPOS="5499" WIDTH="993" HEIGHT="108" BASELINE="1803 5581 2796 5581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1803 5581 1803 5607 2796 5607 2796 5581 2796 5520 2722 5499 2718 5499 2713 5499 2180 5520 2063 5499 2059 5499 2054 5499 2050 5499 2015 5520 1963 5499 1959 5499 1955 5499 1803 5520 1803 5581"/>
+                        </Shape>
+                        <String CONTENT="10 inches. Cat. No. 16/1421."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l28" HPOS="1395" VPOS="5659" WIDTH="3261" HEIGHT="113" BASELINE="1400 5741 4656 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5741 1400 5772 4651 5759 4656 5720 4647 5663 1421 5659 1417 5659 1413 5659 1408 5659 1408 5663 1395 5672 1400 5741"/>
+                        </Shape>
+                        <String CONTENT="Fig. 12. — Mask representing Sʼanōʟx˙muʟaˊlt. Natural color, black, orange. Height,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l29" HPOS="1799" VPOS="5759" WIDTH="936" HEIGHT="112" BASELINE="1799 5841 2735 5841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1799 5841 1799 5871 2735 5871 2735 5841 2735 5780 2657 5759 2653 5759 2648 5759 2492 5780 2388 5759 2384 5759 2380 5759 2375 5759 2341 5780 2228 5759 2223 5759 2219 5759 2215 5759 2215 5763 2193 5785 2050 5785 2002 5759 1998 5759 1994 5759 1989 5759 1985 5759 1955 5780 1907 5759 1903 5759 1898 5759 1799 5780 1799 5841"/>
+                        </Shape>
+                        <String CONTENT="9 inches. Cat. No. 16/1417."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l30" HPOS="1395" VPOS="5919" WIDTH="3261" HEIGHT="117" BASELINE="1400 6010 2380 5988 4656 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 6010 1400 6036 4651 6023 4656 5980 4643 5919 1395 5941 1400 6010"/>
+                        </Shape>
+                        <String CONTENT="Fig. 13. — Mask representing Sʼanōʟx˙muʟaˊlt. Blue, black, red, natural color. Height,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-110_l31" HPOS="1807" VPOS="6019" WIDTH="993" HEIGHT="130" BASELINE="1812 6092 2800 6101" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1812 6092 1807 6123 2596 6149 2601 6149 2796 6127 2800 6101 2796 6045 2306 6019 2302 6019 1812 6032 1812 6092"/>
+                        </Shape>
+                        <String CONTENT="10 inches. Cat. No. 16/1418."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

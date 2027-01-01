@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-139.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-139.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-139" HPOS="676" VPOS="1538" WIDTH="3558" HEIGHT="5278"><TextLine ID="mz_4-139_l1" HPOS="1100" VPOS="1538" WIDTH="2679" HEIGHT="108" BASELINE="1105 1612 3779 1603" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 1612 1105 1646 3774 1638 3779 1603 3766 1538 1100 1542 1105 1612"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l2" HPOS="4039" VPOS="1542" WIDTH="177" HEIGHT="122" BASELINE="4039 1612 4216 1612" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4039 1612 4039 1638 4104 1664 4108 1664 4112 1664 4216 1638 4216 1612 4216 1542 4039 1542 4039 1612"/>
+                        </Shape>
+                        <String CONTENT="297"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l3" HPOS="676" VPOS="1767" WIDTH="3553" HEIGHT="135" BASELINE="680 1854 4229 1845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="676 1798 680 1854 680 1884 4143 1902 4147 1902 4151 1902 4229 1876 4229 1845 4221 1785 702 1767 697 1767 676 1798"/>
+                        </Shape>
+                        <String CONTENT="few years. The two last-mentioned customs did not prevail among the Lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l4" HPOS="693" VPOS="1902" WIDTH="568" HEIGHT="104" BASELINE="693 1971 1261 1971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 1971 693 2006 1261 2006 1261 1971 1261 1910 693 1902 693 1971"/>
+                        </Shape>
+                        <String CONTENT="Thompsons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l5" HPOS="879" VPOS="2001" WIDTH="3346" HEIGHT="122" BASELINE="884 2088 4225 2080" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="884 2088 884 2123 4221 2114 4225 2080 4216 2010 927 2001 923 2001 918 2001 879 2019 884 2088"/>
+                        </Shape>
+                        <String CONTENT="Another social custom was as follows: A kettle bedecked with feathers and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l6" HPOS="680" VPOS="2110" WIDTH="3541" HEIGHT="130" BASELINE="684 2201 4221 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2201 684 2240 4216 2231 4221 2192 4216 2132 4177 2110 4173 2110 4169 2110 4164 2110 4056 2132 3792 2110 3787 2110 3783 2110 3779 2110 3744 2136 3337 2136 3289 2110 3285 2110 3280 2110 3276 2110 3207 2132 3159 2110 3155 2110 3150 2110 3146 2110 3142 2110 3111 2136 2903 2136 2856 2110 2851 2110 2847 2110 2843 2110 2765 2132 2717 2110 2713 2110 2708 2110 2704 2110 2634 2132 2574 2110 2569 2110 2565 2110 2344 2136 2275 2114 2270 2114 2266 2114 2158 2136 1174 2114 1170 2114 897 2136 819 2114 814 2114 810 2114 680 2140 684 2201"/>
+                        </Shape>
+                        <String CONTENT="strings, and with a lighted slow-match of cedar-bark attached to it, was filled with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l7" HPOS="680" VPOS="2227" WIDTH="3541" HEIGHT="126" BASELINE="684 2318 4221 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2318 684 2353 4216 2344 4221 2309 4212 2253 4043 2227 4039 2227 4034 2227 4030 2227 4000 2253 3714 2253 3675 2227 3670 2227 3666 2227 3662 2227 3441 2249 3397 2227 3393 2227 3389 2227 3384 2227 3380 2227 3354 2249 3315 2227 3311 2227 3306 2227 3302 2227 3298 2227 3267 2253 3081 2253 2960 2227 2955 2227 2760 2249 2717 2227 2713 2227 2708 2227 2704 2227 2652 2249 2595 2227 2591 2227 2587 2227 2582 2227 2539 2249 2491 2227 2487 2227 2483 2227 2478 2227 2422 2253 2288 2231 2283 2231 2279 2231 2201 2253 1976 2231 1971 2231 1690 2253 1638 2231 1633 2231 1629 2231 1443 2253 1313 2231 1308 2231 1304 2231 1256 2253 1230 2231 1226 2231 1222 2231 1014 2231 1009 2231 1005 2231 931 2253 871 2231 866 2231 862 2231 858 2231 788 2253 719 2231 715 2231 710 2231 706 2231 702 2231 680 2249 684 2318"/>
+                        </Shape>
+                        <String CONTENT="food. With this, and several bundles of clothes, skins, and food, three or four"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l8" HPOS="684" VPOS="2348" WIDTH="3537" HEIGHT="122" BASELINE="689 2435 4221 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2435 689 2470 4216 2461 4221 2426 4212 2370 2452 2348 2448 2348 2444 2348 2400 2370 1096 2353 1092 2353 684 2374 689 2435"/>
+                        </Shape>
+                        <String CONTENT="men repaired to a friend’s winter house just about bedtime. Lowering the kettle"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l9" HPOS="684" VPOS="2491" WIDTH="3541" HEIGHT="96" BASELINE="684 2548 4225 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2548 684 2587 4225 2587 4225 2548 4225 2491 684 2491 684 2548"/>
+                        </Shape>
+                        <String CONTENT="with the attached burning slow-match by means of a long string, they swung it vio-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l10" HPOS="680" VPOS="2600" WIDTH="3545" HEIGHT="104" BASELINE="684 2669 4225 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2669 684 2704 4221 2695 4225 2660 4216 2604 680 2600 684 2669"/>
+                        </Shape>
+                        <String CONTENT="lently around inside of the house. At the same time they began to sing. As soon"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l11" HPOS="680" VPOS="2695" WIDTH="3545" HEIGHT="126" BASELINE="684 2786 4225 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2786 684 2821 4221 2808 4225 2773 4216 2717 3163 2695 3159 2695 3029 2717 836 2704 832 2704 680 2725 684 2786"/>
+                        </Shape>
+                        <String CONTENT="as the people within tried to catch the kettle, those outside drew it up, and con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l12" HPOS="684" VPOS="2838" WIDTH="3541" HEIGHT="100" BASELINE="684 2894 4225 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2894 684 2938 4225 2938 4225 2894 4225 2838 684 2838 684 2894"/>
+                        </Shape>
+                        <String CONTENT="tinued lowering it, swinging it, and pulling it up, until it was at last caught by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l13" HPOS="680" VPOS="2933" WIDTH="3545" HEIGHT="126" BASELINE="684 3020 4225 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 3020 684 3059 4221 3046 4225 3011 4216 2942 901 2933 897 2933 680 2955 684 3020"/>
+                        </Shape>
+                        <String CONTENT="people inside. Then those outside threw in the bundles of food, clothes, etc., and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l14" HPOS="684" VPOS="3072" WIDTH="3541" HEIGHT="95" BASELINE="684 3133 4225 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 3133 684 3167 4225 3167 4225 3133 4225 3072 684 3072 684 3133"/>
+                        </Shape>
+                        <String CONTENT="those inside scrambled for them. Afterward the people of the house visited those"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l15" HPOS="684" VPOS="3163" WIDTH="3541" HEIGHT="121" BASELINE="689 3250 4225 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 3250 689 3284 4221 3276 4225 3241 4216 3185 2457 3163 2452 3163 2448 3163 2361 3185 758 3167 754 3167 749 3167 684 3189 689 3250"/>
+                        </Shape>
+                        <String CONTENT="who had given the presents, and treated them similarly. Formerly a stone was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l16" HPOS="680" VPOS="3276" WIDTH="3541" HEIGHT="125" BASELINE="684 3362 4221 3353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 3362 684 3401 4216 3392 4221 3353 4212 3297 2517 3276 2513 3276 2509 3276 2439 3297 862 3280 858 3280 680 3302 684 3362"/>
+                        </Shape>
+                        <String CONTENT="used instead of the kettle. It was painted with bright colors, or sometimes only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l17" HPOS="680" VPOS="3392" WIDTH="3541" HEIGHT="126" BASELINE="684 3483 4221 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 3483 684 3518 4216 3514 4221 3475 4212 3414 2500 3392 2496 3392 2491 3392 2435 3414 771 3397 767 3397 762 3397 680 3418 684 3483"/>
+                        </Shape>
+                        <String CONTENT="with red, and decorated with feathers, strings, and slow-match of cedar, which,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l18" HPOS="689" VPOS="3535" WIDTH="2461" HEIGHT="100" BASELINE="689 3596 3150 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 3596 689 3635 3150 3635 3150 3596 3150 3535 689 3535 689 3596"/>
+                        </Shape>
+                        <String CONTENT="when lighted and swung around, looked like a fiery ball."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l19" HPOS="888" VPOS="3652" WIDTH="3337" HEIGHT="100" BASELINE="888 3713 4225 3713" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="888 3713 888 3752 4221 3752 4225 3713 4221 3652 888 3652 888 3713"/>
+                        </Shape>
+                        <String CONTENT="About fifty years ago or more, according to the Indians, the giving of “pot-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l20" HPOS="684" VPOS="3752" WIDTH="3541" HEIGHT="113" BASELINE="684 3830 4225 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 3830 684 3865 4225 3865 4225 3830 4225 3769 684 3752 684 3830"/>
+                        </Shape>
+                        <String CONTENT="latches,” a custom previously unknown to them, came into vogue among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l21" HPOS="689" VPOS="3856" WIDTH="3536" HEIGHT="130" BASELINE="693 3951 4225 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 3951 693 3986 4221 3973 4225 3938 4216 3882 3475 3882 3445 3856 3441 3856 3436 3856 3432 3856 3085 3878 3055 3856 3051 3856 3046 3856 3042 3856 3038 3856 3033 3856 2990 3882 2929 3860 2925 3860 2921 3860 2916 3860 2860 3886 2504 3886 2474 3860 2470 3860 2465 3860 2461 3860 2318 3882 2075 3860 2071 3860 2067 3860 1989 3882 1880 3860 1876 3860 1872 3860 1867 3860 1837 3886 1763 3865 1759 3865 1755 3865 1564 3886 689 3878 693 3951"/>
+                        </Shape>
+                        <String CONTENT="Upper Thompsons, while the Lower Thompsons had adopted the custom even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l22" HPOS="684" VPOS="4003" WIDTH="3537" HEIGHT="96" BASELINE="684 4060 4221 4060" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4060 684 4099 4216 4099 4221 4060 4216 4003 684 4003 684 4060"/>
+                        </Shape>
+                        <String CONTENT="earlier than that. A chief, so called on account of his wealth, gathered a large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l23" HPOS="680" VPOS="4103" WIDTH="3545" HEIGHT="113" BASELINE="684 4177 4225 4168" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4177 684 4216 4221 4207 4225 4168 4212 4103 680 4116 684 4177"/>
+                        </Shape>
+                        <String CONTENT="number of people at his house, and, after feasting them on horse-flesh, distributed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l24" HPOS="680" VPOS="4225" WIDTH="3545" HEIGHT="108" BASELINE="680 4294 4225 4294" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 4294 680 4333 4225 4333 4225 4294 4221 4225 680 4233 680 4294"/>
+                        </Shape>
+                        <String CONTENT="numerous presents among them, thereby gaining a great name for liberality and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l25" HPOS="684" VPOS="4324" WIDTH="3541" HEIGHT="122" BASELINE="689 4411 4225 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 4411 689 4446 4221 4437 4225 4402 4216 4346 2526 4324 2522 4324 2383 4346 858 4329 853 4329 684 4350 689 4411"/>
+                        </Shape>
+                        <String CONTENT="wealth. Cixpēˊntlem, a chief who died about eight years ago, was famous for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l26" HPOS="680" VPOS="4446" WIDTH="3545" HEIGHT="117" BASELINE="684 4528 4225 4519" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4528 684 4563 4221 4558 4225 4519 4216 4463 762 4446 758 4446 754 4446 680 4467 684 4528"/>
+                        </Shape>
+                        <String CONTENT="often giving this kind of potlatch. It is said that he was able to give one every"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l27" HPOS="684" VPOS="4584" WIDTH="3545" HEIGHT="96" BASELINE="684 4641 4229 4641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4641 684 4680 4229 4680 4229 4641 4229 4584 684 4584 684 4641"/>
+                        </Shape>
+                        <String CONTENT="two or three years on a very large scale, and that either he or his father was the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l28" HPOS="680" VPOS="4671" WIDTH="3549" HEIGHT="126" BASELINE="684 4766 4229 4753" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4766 684 4797 4225 4784 4229 4753 4221 4697 3159 4671 3155 4671 3150 4671 3146 4671 3116 4697 2643 4697 2591 4675 2587 4675 2582 4675 2578 4675 2574 4675 2539 4697 2483 4675 2478 4675 2474 4675 2292 4697 2205 4675 2201 4675 2197 4675 2192 4675 2101 4697 1924 4675 1919 4675 1915 4675 1854 4701 788 4680 784 4680 780 4680 680 4706 684 4766"/>
+                        </Shape>
+                        <String CONTENT="originator of the custom. The giver of the presents distributed at these pot-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l29" HPOS="680" VPOS="4792" WIDTH="3545" HEIGHT="126" BASELINE="684 4879 4225 4866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4879 684 4918 4221 4905 4225 4866 4212 4792 680 4810 684 4879"/>
+                        </Shape>
+                        <String CONTENT="latches neither received nor expected any return presents. Before the custom of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l30" HPOS="684" VPOS="4909" WIDTH="3541" HEIGHT="122" BASELINE="689 4992 4225 4983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 4992 689 5031 4221 5022 4225 4983 4216 4931 2457 4909 2452 4909 2448 4909 2374 4931 723 4914 719 4914 715 4914 710 4914 684 4927 689 4992"/>
+                        </Shape>
+                        <String CONTENT="the potlatch was known, only a man who was possessed of much wealth gave"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l31" HPOS="676" VPOS="5031" WIDTH="3553" HEIGHT="117" BASELINE="680 5113 4229 5104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 5113 680 5148 4225 5139 4229 5104 4221 5048 702 5031 697 5031 693 5031 689 5031 689 5035 676 5044 680 5113"/>
+                        </Shape>
+                        <String CONTENT="feasts to his friends, keeping an open house, while two or three of his wives were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l32" HPOS="684" VPOS="5143" WIDTH="3545" HEIGHT="117" BASELINE="689 5230 4229 5221" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5230 689 5260 4225 5252 4229 5221 4221 5152 875 5143 871 5143 684 5165 689 5230"/>
+                        </Shape>
+                        <String CONTENT="employed most of the time in cooking. If a stranger came along, he was invited"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l33" HPOS="684" VPOS="5260" WIDTH="3545" HEIGHT="122" BASELINE="689 5343 4229 5334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5343 689 5382 4225 5373 4229 5334 4216 5260 684 5273 689 5343"/>
+                        </Shape>
+                        <String CONTENT="in, and on departing was given some small present, thereby spreading the fame of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l34" HPOS="684" VPOS="5399" WIDTH="689" HEIGHT="100" BASELINE="684 5460 1373 5460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 5460 684 5499 1373 5499 1373 5460 1373 5399 684 5399 684 5460"/>
+                        </Shape>
+                        <String CONTENT="his entertainer."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l35" HPOS="888" VPOS="5507" WIDTH="3346" HEIGHT="104" BASELINE="892 5577 4234 5568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="892 5577 892 5611 4229 5603 4234 5568 4225 5507 888 5507 892 5577"/>
+                        </Shape>
+                        <String CONTENT="The potlatch as described was succeeded about thirty years ago by the pot-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l36" HPOS="684" VPOS="5624" WIDTH="3545" HEIGHT="109" BASELINE="689 5694 4229 5685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5694 689 5733 4225 5724 4229 5685 4221 5624 684 5624 689 5694"/>
+                        </Shape>
+                        <String CONTENT="latch of the present day, which, among the Thompsons, is a small and local affair"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l37" HPOS="684" VPOS="5720" WIDTH="3541" HEIGHT="130" BASELINE="689 5811 4225 5798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5811 689 5850 4221 5841 4225 5798 4216 5741 3085 5720 3081 5720 2925 5741 2132 5724 2127 5724 684 5750 689 5811"/>
+                        </Shape>
+                        <String CONTENT="compared to that of the Coast tribes; in fact, I doubt if there is much similarity"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l38" HPOS="684" VPOS="5858" WIDTH="3545" HEIGHT="104" BASELINE="689 5928 4229 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5928 689 5962 4225 5949 4229 5915 4221 5858 684 5858 689 5928"/>
+                        </Shape>
+                        <String CONTENT="between them. The Indians state that the custom was at its height about ten or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l39" HPOS="684" VPOS="5958" WIDTH="3541" HEIGHT="121" BASELINE="689 6045 4225 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6045 689 6079 4221 6071 4225 6032 4216 5975 1867 5958 1863 5958 1716 5980 710 5962 706 5962 702 5962 697 5962 697 5967 684 5975 689 6045"/>
+                        </Shape>
+                        <String CONTENT="fifteen years ago, since which time it has been on the wane; nevertheless, seldom"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l40" HPOS="689" VPOS="6097" WIDTH="3536" HEIGHT="99" BASELINE="689 6153 4225 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6153 689 6196 4221 6196 4225 6153 4221 6097 689 6097 689 6153"/>
+                        </Shape>
+                        <String CONTENT="does an autumn or winter pass without some man or woman of the tribe giving a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l41" HPOS="684" VPOS="6188" WIDTH="3545" HEIGHT="130" BASELINE="689 6274 4229 6266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6274 689 6318 4225 6300 4229 6266 4221 6209 2474 6188 2470 6188 2465 6188 2405 6209 823 6192 819 6192 684 6214 689 6274"/>
+                        </Shape>
+                        <String CONTENT="potlatch. Any one can give a potlatch who is possessed of sufficient wealth to do"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l42" HPOS="684" VPOS="6300" WIDTH="3545" HEIGHT="126" BASELINE="689 6391 4229 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6391 689 6426 4225 6413 4229 6378 4221 6322 3077 6300 3072 6300 3068 6300 3064 6300 3033 6322 918 6309 914 6309 684 6331 689 6391"/>
+                        </Shape>
+                        <String CONTENT="so. The potlatches of the present day are mostly given by one individual to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l43" HPOS="689" VPOS="6443" WIDTH="3536" HEIGHT="100" BASELINE="689 6504 4225 6504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6504 689 6543 4221 6543 4225 6504 4221 6443 689 6443 689 6504"/>
+                        </Shape>
+                        <String CONTENT="another of the same tribe, to one who is considered wealthy, and likely to give a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l44" HPOS="684" VPOS="6539" WIDTH="3545" HEIGHT="121" BASELINE="689 6625 4229 6617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6625 689 6660 4225 6651 4229 6617 4221 6560 2513 6539 2509 6539 2504 6539 2435 6560 806 6543 801 6543 684 6565 689 6625"/>
+                        </Shape>
+                        <String CONTENT="return potlatch at some future day. Sometimes, however, they are given to a mem-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-139_l45" HPOS="684" VPOS="6647" WIDTH="3537" HEIGHT="169" BASELINE="689 6738 4221 6729" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4203 6664 2626 6647 2621 6647 2444 6673 684 6673 689 6738 689 6816 966 6772 1308 6772 2387 6781 2478 6807 2483 6807 2487 6807 2491 6807 2552 6785 2752 6807 2756 6807 2760 6807 2834 6777 3458 6781 3514 6807 3519 6807 3523 6807 3527 6807 3588 6781 4216 6781 4221 6729 4216 6725 4203 6664"/>
+                        </Shape>
+                        <String CONTENT="ber of another tribe. This kind of feast is perhaps best described by an illustration."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

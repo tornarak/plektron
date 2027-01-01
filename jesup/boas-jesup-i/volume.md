@@ -95,11 +95,22 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   while another session has it. Then `zones heads --all --commit`, `zones queue --all`, `agents batch zones --commit`.
 - **Zones reviewed by DeepSeek**, 2027-01-01, half a cent to a cent a page, in batches as the lines came. **Every page a review
   changed was looked at**, and every page tested for indents (`zones indents`), for running heads against the book's list,
-  and for paragraphs cut with no picture between. Of the first 254, nine were put right by hand. Column windows of 1-017,
+  and for paragraphs cut with no picture between. Of the 451, fifteen were put right by hand: a paragraph cut beside a picture,
+  an empty band at a printed rule, a word of a margin taken for dirt. **Two pages with big tables beat it**, 4-022 and 4-071
+  (100 calls each): the recognizer cuts a table by its columns, and they were recut by hand, one line a printed row. Column windows of 1-017,
   1-021, 1-023 and 1-029 are set by their own lines, since the black edge of the scan was taken for type.
 - **Read by DeepSeek and settled** (the editor, 2027-01-01), after a pilot of 16 pages; Claude read six of them as well, and the two
   came out the same once settled. `reading settle`, blind readers, `--take`, then a look at the scan at each place left
-  (`--seen`). `ꞁ` and `x̣` were on no page of the pilot: look at the first pages that have them.
+  (`--seen`).
+  - **Two rounds**, 232 pages and 132: 2,500 places read blind, some 200 left to a look. Of 30 native words drawn at random
+    from the second round and looked at, all 30 were as printed.
+  - **What settling cannot see is where DeepSeek and the draft go wrong together**, so each round was swept for it and every word
+    looked at: `ɪ` for a printed `ī` or `ꞁ`, a vowel with `ʼ` for the stress, a breve for a macron, `â` for `û` in Part IV.
+  - **Figures printed apart are easily in no line's box**: 21 lines were widened (page numbers of Part I, the letters of 1-026, a table's
+    last column). The reader then drops them without a doubt. Every page was searched for such ink.
+  - **Near words are the book's own**: it spells a name more than one way (`Sōnx˙`, `Sōnx`), and all the 50 or so that the gate asked
+    about were as printed (`as_printed`).
+  - A word spaced out to fill a narrow column beside a picture is keyed plain (`gooseberry`).
   - **On one page, 2-041, it wrote `ʼ` for nearly every `ˊ`**, and doubted none. Settling asks about each, as the draft has them right.
   - **The museum's numbers can be read off this scan**, and are keyed with their digits (the editor).
   - In the captions they still stand as `(??/????)`, since a leaf reader's digits are not kept: to be read by themselves.
@@ -109,4 +120,6 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 - **Languages**: `blc`, `thp`, `lil`, `hai` and `tsi` are in (the editor, 2027-01-01). Another goes in when a
   word of it is found, each shown to the editor with its line: Shuswap, Okanagan, Kwakiutl, Heiltsuk, Tlingit,
   Chilcotin, Carrier, Quinault, Chinook Jargon.
+- **A small capital `ᴍ`**, in `Tsʼᴇᴍʼâˊs` (1-037, line 25). It is in neither key, and is keyed `M`.
+- **Lost under ink**, and keyed as far as can be seen: 2-024 line 42, 6-009 line 28, 6-010 line 28.
 - The header's publication details, a model's reading of the covers, 1-003 and 1-005.

@@ -1,0 +1,32 @@
+{
+  "ref": "4-226",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-226.xml",
+    "bands_sha256": "49450e079d1b085dbc8d788b111deace4270847e6a6237747c2f8ff62a6f5b69",
+    "lines_sha256": "5768efe98393ada9d14759bb656f5ef4df55467b996148ffc8021567f4ed0c4e"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush (hpos 1243, like line 27 at 1248; the paragraph indents at lines 37 and 40 are hpos 1451) and its text 'designs.' continues the sentence and paragraph from the preceding page, so the band does not start with an indented paragraph opening as MainZone-P requires"
+    },
+    {
+      "op": "drop-line",
+      "line": 5,
+      "why": "line 5's box covers a small irregular ink smudge above the figure at the top edge of the illustration, not a printed character; the OCR '8' is a misreading of the blotch"
+    },
+    {
+      "op": "omit",
+      "x0": 3722,
+      "y0": 1603,
+      "x1": 3779,
+      "y1": 1694,
+      "why": "irregular smudge/ink blot above the figure, read as '8' by OCR; it is not type"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

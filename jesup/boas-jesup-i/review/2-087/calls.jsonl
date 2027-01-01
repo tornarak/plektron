@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "26@42", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[26, 2665, 4352, 3275, 4534]], "reason": "check opening quote and whether space is printed"}
 {"action": "pairs", "images": 2, "boxes": [["2-087", 22, 1918, 3892, 2189, 4057, 4], ["2-087", 7, 4632, 2064, 5019, 2246, 4], ["2-087", 36, 4692, 5557, 5017, 5738, 4]], "labels": ["22", "7", "36"]}
 {"action": "pairs", "images": 1, "boxes": [["2-087", 22, 1918, 3892, 2189, 4057, 4]], "labels": ["22"]}
+{"action": "pairs", "images": 1, "boxes": [["2-087", 22, 1918, 3892, 2189, 4057, 4]], "labels": ["22"]}

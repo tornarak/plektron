@@ -1,0 +1,43 @@
+{
+  "ref": "4-234",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-234.xml",
+    "bands_sha256": "12c7d5fc1316681a86554197913a58b96f1c3545a77b0158aa3bf8c9bbcc1765",
+    "lines_sha256": "25edff6bd0a3c66510d3dda068c1cd3a7a31a54df1a16031c7a4abd82f4b12d7"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 3,
+      "label": "MainZone-P",
+      "why": "line 2 has hpos 1551, indented ~173 px from lines 4-5 at 1378/1386: it opens the paragraph, so it is a paragraph start, not MainZone-Other."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "line 3 is the flush continuation of the paragraph opened at line 2; the two bands are one paragraph."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "lines 4-5 are flush continuations (hpos 1378/1386) of the same paragraph opened at line 2, so they belong in its MainZone-P band."
+    },
+    {
+      "op": "relabel",
+      "band": 6,
+      "label": "MainZone-P",
+      "why": "line 6 is indented (hpos 1551 against 1391 at line 7) and opens a paragraph that continues through flush lines 7-8; the band is a paragraph start, not MainZone-Other."
+    },
+    {
+      "op": "add-line",
+      "x0": 1408,
+      "y0": 1079,
+      "x1": 1721,
+      "y1": 1149,
+      "why": "the unlined row is the printed folio '392' on the running-head line; it is type and needs a line of its own, which the running-title band holds."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

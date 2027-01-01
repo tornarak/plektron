@@ -1,0 +1,24 @@
+{
+ "ref": "4-194",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-194.xml",
+  "bands_sha256": "415c37043c60cf3c8990d98d14824f7d9feb5b28a45fca92e9dfd8eef862454e",
+  "lines_sha256": "4e6a3a09736c5890006ca95b64b7073e03a9c0418e68cdeda2c111928dbc4c1a"
+ },
+ "bands": 5,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-Continued",
+   "why": "Line 2 begins flush with the measure (hpos 1148, same as line 3): it continues the paragraph from the previous page, so it is not MainZone-P but MainZone-Continued."
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "Line 20 runs on from line 19, the picture standing beside the lines and not between them: one paragraph. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

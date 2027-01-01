@@ -9,3 +9,6 @@
 {"action": "zoom", "zoom": 2, "only": "28@100,33@100", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[28, 4517, 4720, 5301, 4906], [33, 4584, 5336, 5301, 5509]], "reason": "confirm printed line-end commas"}
 {"action": "zoom", "zoom": 4, "only": "16@65", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 3802, 3282, 4412, 3454]], "reason": "a broken letter"}
 {"action": "zoom", "zoom": 4, "only": "16@65", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 3802, 3282, 4412, 3454]], "reason": "a broken letter"}
+{"action": "pairs", "images": 1, "boxes": [["2-016", 5, 2495, 1890, 3038, 2042, 2], ["2-029", 71, 3946, 4937, 4616, 5097, 2]], "labels": ["5", "2-029"]}
+{"action": "pairs", "images": 1, "boxes": [["2-016", 16, 3704, 3282, 4086, 3454, 4], ["2-021", 16, 1809, 3282, 2135, 3428, 4]], "labels": ["16", "2-021"]}
+{"action": "pairs", "images": 1, "boxes": [["2-016", 16, 3704, 3282, 4086, 3454, 4], ["2-021", 16, 1809, 3282, 2135, 3428, 4]], "labels": ["16", "2-021"]}

@@ -1,0 +1,11 @@
+{"ref": "4-213",
+ "reviewed": {"file": "mz/zones/jesup-i-4-213.xml", "bands_sha256": "94a5244aef3628dfe5bae0a4a9ae01aad6f34a5a91b441ad8138c1fb2fbe17cf",
+              "lines_sha256": "ef1020492aba50a425ce5148332aa4caaed6f958851889ebe0ab4886958f0104"},
+ "bands": 7,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "line 10 'morning.' is flush (hpos 476), the end of the sentence begun at line 2; it opens no paragraph, so band 3 is not a MainZone-P of its own"},
+   {"op": "split", "line": 23, "label": "MainZone-P", "why": "line 23 is indented (hpos 671 vs 472): 'Some gamblers' wives…' opens a paragraph inside the band"},
+   {"op": "merge", "band": 6, "why": "line 38 is flush (hpos 472) and runs on mid-sentence from line 37 ('the male and / female of another plant'); it opens no paragraph"}
+ ],
+ "notes": [],
+ "questions": []}

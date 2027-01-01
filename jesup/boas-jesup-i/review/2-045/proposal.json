@@ -95,7 +95,7 @@
       "native": "Aʟliˊx˙imōt sîs ti Sōnx tʼaix˙ Sēxēˊm Xēˊmtsioa",
       "resolved": "ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ō = o+U+0304 | î = i+U+0302 | ʼ = U+02BC | ē = e+U+0304",
       "as_printed": {
-        "Sōnx": "no raised dot after x",
+        "Sōnx": "the scan prints it so; looked at beside the near word by the coordinator",
         "Aʟliˊx˙imōt": "stress ˊ after i, as printed",
         "Xēˊmtsioa": "the scan prints it so; looked at beside the near word by the coordinator"
       },
@@ -131,7 +131,7 @@
       "native": "Anuxēˊm Kêsmīˊo Nutseqōˊax Kêmiowaˊna Nusmaˊta",
       "resolved": "ē = e+U+0304 | ˊ = U+02CA | ê = e+U+0302 | ī = i+U+0304 | ō = o+U+0304",
       "as_printed": {
-        "Nusmaˊta": "plain a after m, as printed"
+        "Nusmaˊta": "the scan prints it so; looked at beside the near word by the coordinator"
       },
       "second": {
         "92": {
@@ -165,6 +165,9 @@
           "read": "Aʟtitxāˊaxʟᴇlxs",
           "by": "model:claude-sonnet-5-6"
         }
+      },
+      "as_printed": {
+        "Sōnx": "the scan prints it so; looked at beside the near word by the coordinator"
       }
     },
     "21": {

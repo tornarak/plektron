@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-047.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-047.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-047" HPOS="715" VPOS="1217" WIDTH="3558" HEIGHT="5248"><TextLine ID="mz_4-047_l2" HPOS="1178" VPOS="1217" WIDTH="2700" HEIGHT="109" BASELINE="1183 1295 3878 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1295 1183 1326 3874 1317 3878 1291 3870 1222 1178 1217 1183 1295"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-047_l1" HPOS="4034" VPOS="1217" WIDTH="213" HEIGHT="109" BASELINE="4039 1287 4247 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4212 1217 4039 1217 4039 1287 4034 1304 4238 1326 4247 1291 4238 1230 4212 1217"/>
+                        </Shape>
+                        <String CONTENT="205"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-047_l3" HPOS="715" VPOS="1456" WIDTH="3540" HEIGHT="125" BASELINE="719 1542 4255 1534" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 1542 719 1581 4251 1564 4255 1534 4247 1473 1144 1456 1139 1456 715 1477 719 1542"/>
+                        </Shape>
+                        <String CONTENT="young yellow pine, heart of yellow-pine cones, service-berry wood, etc. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-047_l4" HPOS="715" VPOS="1568" WIDTH="3536" HEIGHT="134" BASELINE="719 1659 4251 1651" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 1659 719 1685 4212 1702 4216 1702 4221 1702 4225 1702 4251 1681 4251 1651 4242 1590 2604 1568 2600 1568 2474 1590 914 1573 910 1573 715 1594 719 1659"/>
+                        </Shape>
+                        <String CONTENT="notched stick was called the “woman,” and was generally made of poplar-root."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-047_l5" HPOS="723" VPOS="1707" WIDTH="3528" HEIGHT="108" BASELINE="728 1776 4251 1763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 1776 728 1815 4247 1815 4251 1763 4242 1707 723 1707 728 1776"/>
+                        </Shape>
+                        <String CONTENT="However, many kinds of wood were used for this purpose. When hot ashes or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-047_l6" HPOS="736" VPOS="5863" WIDTH="3519" HEIGHT="134" BASELINE="736 5954 4255 5954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="736 5954 736 5980 4251 5997 4255 5954 4255 5889 4117 5863 4112 5863 4108 5863 4056 5884 3965 5863 3961 5863 3956 5863 3952 5863 3900 5884 3874 5863 3870 5863 3865 5863 3861 5863 3857 5863 3813 5884 3770 5863 3766 5863 3761 5863 3757 5863 3670 5884 2634 5863 2630 5863 2626 5863 2530 5884 2418 5863 2413 5863 2283 5884 2123 5863 2119 5863 1989 5884 1815 5863 1811 5863 1807 5863 1720 5884 1629 5863 1625 5863 1620 5863 1616 5863 1612 5863 1577 5889 1304 5889 1144 5863 1139 5863 1135 5863 1092 5884 1040 5863 1035 5863 1031 5863 1027 5863 1022 5863 983 5889 736 5889 736 5954"/>
+                        </Shape>
+                        <String CONTENT="a spark fell upon the tinder, they said, “The woman has given birth.” Dry"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-047_l7" HPOS="732" VPOS="5993" WIDTH="3532" HEIGHT="112" BASELINE="736 6066 4264 6075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="736 6066 732 6097 4255 6105 4264 6075 4260 6010 736 5993 736 6066"/>
+                        </Shape>
+                        <String CONTENT="limbs of trees were gathered by means of a long stick (sometimes fifteen feet in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-047_l8" HPOS="741" VPOS="6114" WIDTH="2097" HEIGHT="108" BASELINE="741 6188 2838 6188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="741 6188 741 6218 2834 6222 2838 6188 2838 6127 741 6114 741 6188"/>
+                        </Shape>
+                        <String CONTENT="length) with a wooden or horn hook at the end."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-047_l9" HPOS="944" VPOS="6227" WIDTH="3329" HEIGHT="117" BASELINE="944 6309 4273 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="944 6309 944 6344 4273 6344 4273 6309 4273 6235 944 6227 944 6309"/>
+                        </Shape>
+                        <String CONTENT="Fire was carried from place to place by means of a slow-match made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-047_l10" HPOS="732" VPOS="6335" WIDTH="3389" HEIGHT="130" BASELINE="736 6422 4121 6430" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="736 6396 736 6422 732 6452 4112 6465 4121 6430 4117 6365 3922 6339 3917 6339 3913 6339 3909 6339 3878 6365 3402 6365 3337 6339 3332 6339 3328 6339 3324 6339 3319 6339 3285 6361 3163 6339 3159 6339 3155 6339 3077 6361 3016 6339 3012 6339 3007 6339 2804 6361 2630 6339 2626 6339 2431 6361 2262 6335 2257 6335 2075 6357 1863 6335 1859 6335 1854 6335 1776 6357 1659 6335 1655 6335 1495 6357 1365 6335 1360 6335 741 6352 736 6396"/>
+                        </Shape>
+                        <String CONTENT="cedar-bark (Fig. 161). Some of these would keep the fire for over two days."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

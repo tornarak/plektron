@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-026.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-026.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-026" HPOS="1135" VPOS="1217" WIDTH="3562" HEIGHT="5309"><TextLine ID="mz_4-026_l1" HPOS="1148" VPOS="1217" WIDTH="221" HEIGHT="148" BASELINE="1152 1300 1369 1313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1217 1217 1213 1217 1196 1222 1152 1278 1152 1300 1148 1334 1295 1365 1300 1365 1304 1365 1365 1334 1369 1313 1369 1252 1222 1217 1217 1217"/>
+                        </Shape>
+                        <String CONTENT="184"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l2" HPOS="1577" VPOS="1243" WIDTH="2648" HEIGHT="109" BASELINE="1581 1317 4225 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4186 1243 2470 1248 2444 1252 2400 1252 2357 1252 2314 1252 2270 1252 2227 1252 2184 1252 2140 1256 2097 1256 2054 1256 2010 1256 1967 1256 1924 1256 1880 1256 1837 1256 1794 1261 1750 1261 1707 1261 1664 1261 1620 1261 1577 1261 1581 1317 1581 1352 4221 1343 4225 1308 4212 1252 4186 1243"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l3" HPOS="1135" VPOS="1469" WIDTH="3549" HEIGHT="130" BASELINE="1139 1560 4684 1551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4645 1508 4602 1503 4559 1499 4515 1495 4472 1495 4429 1490 4390 1486 2990 1469 2986 1469 2860 1490 1261 1473 1256 1473 1135 1495 1139 1560 1139 1599 4680 1586 4684 1551 4676 1508 4645 1508"/>
+                        </Shape>
+                        <String CONTENT="points was blunt, a circle without a central dot was produced. Nowadays these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l4" HPOS="1135" VPOS="1590" WIDTH="3545" HEIGHT="134" BASELINE="1139 1672 4680 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1642 1139 1672 1139 1707 4351 1724 4355 1724 4680 1698 4680 1664 4671 1599 1196 1590 1191 1590 1187 1590 1152 1603 1135 1642"/>
+                        </Shape>
+                        <String CONTENT="circles are made with augurs and bits. Bone was also sharpened and polished"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l5" HPOS="2778" VPOS="1728" WIDTH="1902" HEIGHT="96" BASELINE="2778 1789 4680 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2778 1789 2778 1824 4680 1824 4680 1789 4680 1728 2778 1728 2778 1789"/>
+                        </Shape>
+                        <String CONTENT="with gritstone and sand, or with the stems"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l6" HPOS="2769" VPOS="1815" WIDTH="1907" HEIGHT="139" BASELINE="2773 1906 4676 1897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2773 1906 2773 1932 3415 1954 3419 1954 3566 1932 3601 1954 3605 1954 3610 1954 3614 1954 3761 1928 3831 1949 3835 1949 3839 1949 4671 1928 4676 1897 4667 1841 4156 1815 4151 1815 4147 1815 4143 1815 4143 1819 4121 1841 3883 1841 3826 1815 3822 1815 3818 1815 3813 1815 3709 1841 3679 1819 3675 1819 3670 1819 3666 1819 3215 1841 3163 1819 3159 1819 3155 1819 3150 1819 3146 1819 3111 1841 2973 1819 2968 1819 2964 1819 2912 1841 2856 1819 2851 1819 2847 1819 2843 1819 2769 1841 2773 1906"/>
+                        </Shape>
+                        <String CONTENT="of Equisetum.¹ The Lower Thompsons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l7" HPOS="2765" VPOS="1941" WIDTH="1915" HEIGHT="121" BASELINE="2769 2027 4680 2010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2769 2027 2769 2062 4676 2045 4680 2010 4671 1954 3293 1941 3289 1941 2765 1967 2769 2027"/>
+                        </Shape>
+                        <String CONTENT="and the Lytton band made dug-out canoes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l8" HPOS="2769" VPOS="2062" WIDTH="1911" HEIGHT="126" BASELINE="2773 2145 4680 2127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2773 2145 2773 2171 3436 2166 3514 2188 3519 2188 3523 2188 3770 2162 3995 2184 4000 2184 4004 2184 4073 2162 4195 2184 4199 2184 4203 2184 4208 2184 4238 2158 4294 2179 4299 2179 4303 2179 4676 2158 4680 2127 4671 2071 2847 2062 2843 2062 2838 2062 2769 2084 2773 2145"/>
+                        </Shape>
+                        <String CONTENT="of cedar and pine. After the dug-outs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l9" HPOS="2769" VPOS="2171" WIDTH="1928" HEIGHT="130" BASELINE="2773 2253 4697 2244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2773 2253 2773 2283 4654 2301 4658 2301 4663 2301 4667 2301 4697 2279 4697 2244 4689 2179 2908 2171 2903 2171 2769 2192 2773 2253"/>
+                        </Shape>
+                        <String CONTENT="were finished, they were filled with water,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l10" HPOS="2769" VPOS="2279" WIDTH="1915" HEIGHT="139" BASELINE="2773 2374 4684 2361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2773 2374 2773 2400 3371 2418 3376 2418 3649 2396 3753 2418 3757 2418 3761 2418 3818 2396 4021 2418 4026 2418 4030 2418 4121 2392 4251 2413 4255 2413 4260 2413 4264 2413 4294 2392 4650 2413 4654 2413 4658 2413 4663 2413 4663 2409 4684 2387 4684 2361 4676 2305 4537 2279 4533 2279 4008 2305 3441 2283 3436 2283 3432 2283 3428 2283 3393 2309 3371 2288 3367 2288 3363 2288 3358 2288 3051 2309 3029 2292 3029 2288 3025 2288 3020 2288 2860 2288 2856 2288 2851 2288 2769 2314 2773 2374"/>
+                        </Shape>
+                        <String CONTENT="which was boiled by means of red-hot"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l11" HPOS="2769" VPOS="2405" WIDTH="1911" HEIGHT="117" BASELINE="2773 2491 4680 2474" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2773 2491 2773 2522 4676 2504 4680 2474 4671 2418 3246 2405 3241 2405 2769 2431 2773 2491"/>
+                        </Shape>
+                        <String CONTENT="stones. Dried salmon-heads were put into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l12" HPOS="1724" VPOS="2535" WIDTH="2960" HEIGHT="104" BASELINE="1729 2608 4684 2595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1729 2608 1729 2639 4680 2626 4684 2595 4671 2535 1724 2543 1729 2608"/>
+                        </Shape>
+                        <String CONTENT="the water, which was kept simmering for twenty-four hours or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l13" HPOS="1729" VPOS="2630" WIDTH="2955" HEIGHT="130" BASELINE="1733 2730 4684 2717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1729 2699 1733 2730 1733 2760 4680 2747 4684 2717 4676 2656 4446 2630 4442 2630 4255 2652 4195 2630 4190 2630 4186 2630 4073 2652 4017 2630 4013 2630 4008 2630 3883 2652 3779 2630 3774 2630 3770 2630 3683 2656 3579 2634 3575 2634 3571 2634 3514 2656 3202 2634 3198 2634 3064 2656 2921 2634 2916 2634 2912 2634 2847 2656 2795 2634 2791 2634 2786 2634 2782 2634 2704 2660 2639 2639 2634 2639 2630 2639 2270 2660 2097 2639 2093 2639 2088 2639 2084 2639 2058 2665 1742 2665 1729 2699"/>
+                        </Shape>
+                        <String CONTENT="more. The wood absorbed the oil from the salmon-heads, and was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l14" HPOS="1729" VPOS="2756" WIDTH="2955" HEIGHT="117" BASELINE="1733 2842 4684 2834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1733 2842 1733 2873 4680 2864 4684 2834 4676 2773 1781 2756 1776 2756 1772 2756 1729 2773 1733 2842"/>
+                        </Shape>
+                        <String CONTENT="thus rendered less liable to crack. Occasionally canoes were made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l15" HPOS="1724" VPOS="2864" WIDTH="2952" HEIGHT="130" BASELINE="1729 2964 4676 2946" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1729 2964 1729 2994 4671 2990 4676 2946 4667 2890 3995 2864 3991 2864 3987 2864 3917 2890 3883 2868 3878 2868 3874 2868 3870 2868 3367 2890 3237 2868 3233 2868 3228 2868 3224 2868 3189 2894 3133 2873 3129 2873 3124 2873 2804 2894 2691 2873 2686 2873 2682 2873 2613 2894 2487 2873 2483 2873 2478 2873 2413 2899 2370 2877 2366 2877 2361 2877 1885 2899 1811 2877 1807 2877 1802 2877 1798 2877 1724 2903 1729 2964"/>
+                        </Shape>
+                        <String CONTENT="of spruce-bark with the smooth side out, sewed with spruce-root,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l16" HPOS="1729" VPOS="2994" WIDTH="2951" HEIGHT="117" BASELINE="1733 3081 4680 3059" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1733 3081 1733 3111 4676 3098 4680 3059 4671 3003 2322 2994 2318 2994 1729 3020 1733 3081"/>
+                        </Shape>
+                        <String CONTENT="and stretched over a wooden frame. The seams were calked with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l17" HPOS="1733" VPOS="3107" WIDTH="2947" HEIGHT="121" BASELINE="1737 3193 4680 3176" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1737 3193 1737 3228 4676 3211 4680 3176 4671 3120 2470 3107 2465 3107 1733 3133 1737 3193"/>
+                        </Shape>
+                        <String CONTENT="melted gum. They were not much used by the Lower Thompsons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l18" HPOS="1941" VPOS="3219" WIDTH="2743" HEIGHT="121" BASELINE="1945 3310 4684 3293" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1945 3310 1945 3340 4680 3323 4684 3293 4671 3219 1941 3245 1945 3310"/>
+                        </Shape>
+                        <String CONTENT="PAINTING. — Many of the implements and utensils made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l19" HPOS="1135" VPOS="3340" WIDTH="3549" HEIGHT="122" BASELINE="1139 3427 4684 3410" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3375 1139 3427 1139 3462 4680 3444 4684 3410 4676 3353 2023 3340 2019 3340 1161 3366 1135 3375"/>
+                        </Shape>
+                        <String CONTENT="stone, bone, wood, bark, or skin, were painted. Red and brown ochre seem to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l20" HPOS="1135" VPOS="3449" WIDTH="3554" HEIGHT="130" BASELINE="1139 3553 4689 3531" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 3553 1139 3579 4684 3557 4689 3531 4680 3470 3978 3449 3974 3449 3969 3449 3891 3470 3536 3453 3532 3453 1135 3479 1139 3553"/>
+                        </Shape>
+                        <String CONTENT="have been used most extensively for this purpose. Copper clay was used for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l21" HPOS="1135" VPOS="3566" WIDTH="3545" HEIGHT="130" BASELINE="1139 3661 4680 3644" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 3661 1139 3696 4676 3691 4680 3644 4671 3587 3796 3566 3792 3566 3787 3566 3744 3587 3168 3570 3163 3570 2886 3592 2084 3574 2080 3574 2075 3574 1997 3600 1135 3600 1139 3661"/>
+                        </Shape>
+                        <String CONTENT="blue paint; white, calcareous, and yellow earths were also in use (see Part III,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l22" HPOS="1135" VPOS="3674" WIDTH="3554" HEIGHT="152" BASELINE="1139 3791 4689 3761" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 3791 1139 3826 4684 3787 4689 3761 4680 3700 4511 3674 4507 3674 4502 3674 4429 3696 4385 3674 4381 3674 4377 3674 4255 3696 4195 3674 4190 3674 4186 3674 4182 3674 4177 3674 4147 3700 3982 3678 3978 3678 3974 3678 3969 3678 3939 3704 3636 3704 3579 3683 3575 3683 3571 3683 3462 3704 3389 3683 3384 3683 3380 3683 3376 3683 3371 3683 3341 3704 3007 3687 3003 3687 2999 3687 2908 3709 2821 3687 2817 3687 2812 3687 2244 3713 2210 3691 2205 3691 2201 3691 2197 3691 1703 3717 1646 3696 1642 3696 1638 3696 1633 3696 1629 3696 1590 3722 1421 3700 1417 3700 1135 3726 1139 3791"/>
+                        </Shape>
+                        <String CONTENT="p. 133). A white paint was also made of burnt deer-bones. Powdered char-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l23" HPOS="1135" VPOS="3808" WIDTH="3554" HEIGHT="122" BASELINE="1139 3895 4689 3878" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 3895 1139 3930 4684 3912 4689 3878 4680 3821 2071 3808 2067 3808 2062 3808 1984 3830 1291 3813 1287 3813 1135 3834 1139 3895"/>
+                        </Shape>
+                        <String CONTENT="coal was used as a black paint. A powdered fungus that grows on hemlock-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l24" HPOS="1135" VPOS="3912" WIDTH="3554" HEIGHT="135" BASELINE="1139 4016 4689 3995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 4016 1139 4047 4684 4025 4689 3995 4680 3938 4047 3912 4043 3912 3922 3938 3332 3917 3328 3917 3324 3917 3224 3943 2799 3921 2795 3921 2791 3921 2786 3921 2756 3943 2509 3925 2504 3925 2392 3947 2331 3925 2327 3925 2322 3925 2084 3947 2054 3925 2049 3925 2045 3925 1850 3925 1846 3925 1612 3951 1174 3934 1170 3934 1165 3934 1161 3934 1135 3947 1139 4016"/>
+                        </Shape>
+                        <String CONTENT="trees also furnished a red paint. All these paints, before application, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l25" HPOS="1139" VPOS="4025" WIDTH="3545" HEIGHT="143" BASELINE="1144 4134 4684 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4134 1144 4168 4680 4147 4684 4112 4680 4047 4641 4025 4637 4025 4632 4025 4628 4025 4325 4047 4203 4025 4199 4025 4195 4025 4125 4047 4052 4025 4047 4025 4043 4025 4039 4025 3961 4051 3384 4029 3380 4029 3233 4055 3198 4034 3194 4034 3189 4034 3185 4034 3181 4034 3133 4055 2960 4034 2955 4034 2799 4055 2643 4034 2639 4034 2634 4034 2548 4064 2097 4064 1932 4038 1928 4038 1750 4064 1391 4042 1386 4042 1382 4042 1304 4064 1248 4042 1243 4042 1239 4042 1235 4042 1139 4068 1144 4134"/>
+                        </Shape>
+                        <String CONTENT="mixed with melted deer-grease and heated, and applied with a small stick or with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l26" HPOS="1135" VPOS="4160" WIDTH="3549" HEIGHT="117" BASELINE="1139 4242 4684 4229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 4242 1139 4277 4680 4264 4684 4229 4676 4173 1187 4160 1183 4160 1178 4160 1135 4177 1139 4242"/>
+                        </Shape>
+                        <String CONTENT="the finger. The paints were kept in vessels made of steatite or of other stone, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l27" HPOS="1135" VPOS="4268" WIDTH="3554" HEIGHT="130" BASELINE="1139 4368 4689 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 4368 1139 4398 4684 4376 4689 4342 4680 4281 2912 4268 2908 4268 2903 4268 2851 4290 2322 4272 2318 4272 2314 4272 2223 4294 1321 4281 1317 4281 1135 4303 1139 4368"/>
+                        </Shape>
+                        <String CONTENT="on flat pieces of hide. The root of Lithospermum angustifolium Michx. was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l28" HPOS="1135" VPOS="4389" WIDTH="3554" HEIGHT="122" BASELINE="1139 4480 4689 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 4480 1139 4511 4689 4489 4689 4459 4680 4398 1850 4389 1846 4389 1841 4389 1837 4389 1798 4411 1204 4394 1200 4394 1196 4394 1135 4415 1139 4480"/>
+                        </Shape>
+                        <String CONTENT="also used as red paint, particularly for painting dressed skins. The fresh root"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l29" HPOS="1139" VPOS="4502" WIDTH="3545" HEIGHT="130" BASELINE="1144 4597 4684 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4597 1144 4632 4680 4610 4684 4576 4676 4515 2561 4502 2556 4502 2552 4502 2548 4502 2522 4524 1880 4506 1876 4506 1872 4506 1867 4506 1837 4528 1373 4511 1369 4511 1139 4532 1144 4597"/>
+                        </Shape>
+                        <String CONTENT="was dipped into deer’s grease and rubbed on the object to be painted. It was also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l30" HPOS="1135" VPOS="4610" WIDTH="3549" HEIGHT="135" BASELINE="1139 4714 4684 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 4714 1139 4745 4680 4727 4684 4697 4680 4632 4641 4610 4637 4610 4632 4610 4628 4610 4624 4610 4567 4632 4424 4610 4420 4610 4416 4610 4411 4610 4381 4636 4004 4636 3826 4610 3822 4610 3705 4636 3662 4615 3657 4615 3653 4615 3276 4636 3233 4615 3228 4615 2912 4615 2908 4615 2734 4641 2184 4619 2179 4619 2175 4619 2171 4619 2140 4641 1716 4623 1711 4623 1707 4623 1655 4645 1603 4623 1599 4623 1594 4623 1590 4623 1586 4623 1555 4649 1382 4649 1321 4623 1317 4623 1313 4623 1135 4649 1139 4714"/>
+                        </Shape>
+                        <String CONTENT="used as a facial paint. The flowers of Delphinium Menziesii DC. were used both"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l31" HPOS="1135" VPOS="4727" WIDTH="3549" HEIGHT="135" BASELINE="1139 4836 4684 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 4836 1139 4862 4680 4840 4684 4814 4676 4753 4039 4727 4034 4727 4030 4727 3939 4753 3896 4732 3891 4732 3887 4732 3679 4753 3519 4732 3514 4732 3410 4753 3306 4732 3302 4732 3094 4758 2626 4736 2621 4736 2617 4736 2548 4762 2374 4740 2370 4740 2366 4740 2361 4740 2331 4766 2114 4766 2045 4740 2041 4740 2036 4740 1135 4771 1139 4836"/>
+                        </Shape>
+                        <String CONTENT="as a blue paint and as a dye. The juice of yellow lichens furnished a yellow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l32" HPOS="1139" VPOS="4857" WIDTH="3545" HEIGHT="122" BASELINE="1144 4944 4684 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4944 1144 4974 4676 4979 4684 4935 4676 4875 1191 4857 1187 4857 1183 4857 1139 4875 1144 4944"/>
+                        </Shape>
+                        <String CONTENT="dye. Grass used for decorating basketry was dyed brown and black by being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l33" HPOS="1139" VPOS="4966" WIDTH="3545" HEIGHT="147" BASELINE="1144 5061 4684 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5061 1144 5113 1447 5091 1763 5109 1768 5109 4680 5083 4684 5048 4676 4987 3514 4966 3510 4966 3506 4966 3415 4987 2348 4970 2344 4970 2340 4970 2266 4992 1213 4974 1209 4974 1204 4974 1139 4996 1144 5061"/>
+                        </Shape>
+                        <String CONTENT="placed in mud. Green and blue dyes were obtained by boiling rotten wood; a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l34" HPOS="1135" VPOS="5074" WIDTH="3549" HEIGHT="139" BASELINE="1139 5182 4684 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 5182 1139 5213 4680 5195 4684 5161 4680 5096 4641 5074 4637 5074 4632 5074 4628 5074 4086 5096 3982 5074 3978 5074 3974 5074 3969 5074 3935 5100 3480 5078 3475 5078 3471 5078 3467 5078 3428 5100 2860 5083 2856 5083 2717 5104 2569 5083 2565 5083 2561 5083 2504 5109 2431 5087 2426 5087 2422 5087 2166 5109 1924 5087 1919 5087 1755 5113 1629 5091 1625 5091 1620 5091 1577 5113 1534 5091 1529 5091 1525 5091 1135 5109 1139 5182"/>
+                        </Shape>
+                        <String CONTENT="light red dye, by boiling bark of the alder. Recently washing-blue mixed with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l35" HPOS="1139" VPOS="5208" WIDTH="3550" HEIGHT="122" BASELINE="1144 5295 4689 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5295 1144 5330 4684 5312 4689 5278 4680 5208 1213 5208 1209 5208 1204 5208 1139 5230 1144 5295"/>
+                        </Shape>
+                        <String CONTENT="oil has been extensively used by the Lower Thompsons for painting canoes and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l36" HPOS="1135" VPOS="5325" WIDTH="3549" HEIGHT="130" BASELINE="1139 5408 4684 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 5408 1139 5455 4680 5425 4684 5395 4676 5338 1282 5325 1278 5325 1135 5347 1139 5408"/>
+                        </Shape>
+                        <String CONTENT="paddles. All these paints and dyes have nearly gone out of use. Paints"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l37" HPOS="1139" VPOS="5429" WIDTH="2510" HEIGHT="130" BASELINE="1144 5525 3649 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5525 1144 5559 3644 5546 3649 5512 3640 5451 2808 5429 2804 5429 2799 5429 2795 5429 2760 5451 1984 5434 1980 5434 1976 5434 1971 5434 1971 5438 1967 5438 1954 5455 1404 5438 1399 5438 1139 5460 1144 5525"/>
+                        </Shape>
+                        <String CONTENT="were fixed on skin by being rubbed with heated Opuntia."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l38" HPOS="1343" VPOS="5546" WIDTH="3346" HEIGHT="126" BASELINE="1347 5642 4689 5629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 5642 1347 5672 4684 5659 4689 5629 4684 5572 4593 5546 4589 5546 4585 5546 4580 5546 4520 5568 4463 5546 4459 5546 4455 5546 4450 5546 4394 5572 3987 5572 3909 5546 3904 5546 3900 5546 3896 5546 3891 5546 3861 5568 3753 5546 3748 5546 3410 5572 2526 5551 2522 5551 2517 5551 2448 5577 2166 5555 2162 5555 2158 5555 2075 5577 1430 5555 1425 5555 1343 5572 1347 5642"/>
+                        </Shape>
+                        <String CONTENT="PREPARATION OF SKINS. — The skins of numerous animals were used for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l39" HPOS="1144" VPOS="5668" WIDTH="3545" HEIGHT="125" BASELINE="1148 5759 4689 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5759 1148 5793 4684 5776 4689 5741 4680 5685 2960 5668 2955 5668 2951 5668 2903 5689 1204 5676 1200 5676 1196 5676 1144 5694 1148 5759"/>
+                        </Shape>
+                        <String CONTENT="clothing, bedding, bags, etc. The skin of deer and elk was of greatest impor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l40" HPOS="1144" VPOS="5798" WIDTH="3545" HEIGHT="117" BASELINE="1148 5880 4689 5858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5880 1148 5915 4684 5893 4689 5858 4676 5798 1144 5815 1148 5880"/>
+                        </Shape>
+                        <String CONTENT="tance, but those of the bear, wolf, coyote, lynx, fox, marmot, hare, and marten were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l41" HPOS="1139" VPOS="5902" WIDTH="3550" HEIGHT="121" BASELINE="1144 5997 4689 5975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5997 1144 6023 4684 6006 4689 5975 4680 5915 2561 5902 2556 5902 2379 5923 1928 5906 1924 5906 1919 5906 1841 5928 1209 5910 1204 5910 1200 5910 1139 5928 1144 5997"/>
+                        </Shape>
+                        <String CONTENT="also in demand. The Lower Thompsons made use of the wool of the mountain-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l42" HPOS="1139" VPOS="6019" WIDTH="3545" HEIGHT="138" BASELINE="1144 6114 4684 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6114 1144 6157 4680 6127 4684 6088 4676 6023 2322 6019 2318 6019 2314 6019 2231 6040 1330 6027 1326 6027 1139 6049 1144 6114"/>
+                        </Shape>
+                        <String CONTENT="goat. Skins are prepared in the following manner. The skin is first dried, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l43" HPOS="1139" VPOS="6136" WIDTH="3541" HEIGHT="121" BASELINE="1144 6227 4680 6205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6227 1144 6257 4680 6240 4680 6205 4671 6149 2556 6136 2552 6136 2548 6136 2487 6157 1191 6144 1187 6144 1183 6144 1139 6162 1144 6227"/>
+                        </Shape>
+                        <String CONTENT="the flesh side scraped free from fatty substance with a sharp stone scraper. Then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l44" HPOS="1135" VPOS="6257" WIDTH="3536" HEIGHT="126" BASELINE="1139 6339 4671 6322" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 6339 1139 6383 4667 6365 4671 6322 4658 6257 1135 6257 1139 6339"/>
+                        </Shape>
+                        <String CONTENT="it is rubbed all over the inside with the decomposed brains of deer, with marrow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-026_l45" HPOS="2331" VPOS="6426" WIDTH="1140" HEIGHT="100" BASELINE="2331 6482 3471 6482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2374 6478 2331 6478 2331 6482 2331 6526 3471 6526 3471 6482 3471 6426 2387 6426 2374 6478"/>
+                        </Shape>
+                        <String CONTENT="¹ See Note 2, at the end of this paper."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

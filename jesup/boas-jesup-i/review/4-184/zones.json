@@ -1,0 +1,11 @@
+{"ref": "4-184",
+ "reviewed": {"file": "mz/zones/jesup-i-4-184.xml",
+              "bands_sha256": "2b0c99851113e12d4be3c062340618aa4cb321414eeb93a1d5fc4c665ba0c823",
+              "lines_sha256": "7fda9512dd627921e37dbcef36097ab3c095eb0058478b0a0a42e4ad3e089ad1"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "band 2 opens at line 2, which starts '“grisly bear.”' with hpos 1183 against the flush margin 1152-1165 (the real indents on this page, lines 15, 17 and 34, sit at 1365-1369): no opening indent, and the sentence runs on from the previous page, so MainZone-P's 'first line is indented' does not hold; it is MainZone-Continued"}
+ ],
+ "notes": [],
+ "questions": []}

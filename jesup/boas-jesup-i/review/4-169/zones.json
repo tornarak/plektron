@@ -1,0 +1,43 @@
+{
+  "ref": "4-169",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-169.xml",
+    "bands_sha256": "20765240eea69895c246174e82b9057e194167668a81df16f38b867c718b4849",
+    "lines_sha256": "2e128af8ad7e326255c19465fd91a9db44e1a0b4b9a83266e13e54eb9a94eec5"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 'other large animal...' has hpos 637, flush with lines 3-6 (637-641), no opening indent: it continues a paragraph opened on the previous page, so it is not MainZone-P but MainZone-Continued (type description: MainZone-P's first line is indented)."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "band 3 is line 7 alone ('an increase of her menstrual flow.', hpos 641, no indent), the end of the same paragraph band 2 continues; a band that starts in the middle of a paragraph merges into the one above. No loose lines lie between them."
+    },
+    {
+      "op": "split",
+      "line": 12,
+      "label": "MainZone-P",
+      "why": "line 12 'The women accompanying...' has hpos 836 against the 641 margin (~195 px indent), opening a new paragraph inside band 4; the band splits there and the new part is MainZone-P."
+    },
+    {
+      "op": "drop-line",
+      "line": 8,
+      "why": "line 8 is the machine's OCR '5' on a 31x74 px ink speck at hpos 749, vpos 2201 (zoomed: a thin slanted dash, no glyph); the number is on no printed line."
+    },
+    {
+      "op": "omit",
+      "x0": 749,
+      "y0": 2201,
+      "x1": 780,
+      "y1": 2275,
+      "why": "the smudge the machine numbered 8 (31x74 px), ink that is no type."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

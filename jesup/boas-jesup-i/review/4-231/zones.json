@@ -1,0 +1,11 @@
+{"ref": "4-231",
+ "reviewed": {"file": "mz/zones/jesup-i-4-231.xml",
+              "bands_sha256": "0d96f25f6fcfa1b379eb924448dba4ff420699c89470367946a167a24e74fde5",
+              "lines_sha256": "e7afe8b1fa6c99fe24407defa715976188cd886b6d9144ac5ebd78d673ccca7b"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens mid-sentence ('whose works are much cruder...') at hpos 836, flush with lines 3-6 (832-840), not indented: it continues the paragraph from the previous page, so band 2 is MainZone-Continued. No later line in band 2 is indented either (line 7 hpos 840, 'The petroglyphs...' is a flush sentence, not a paragraph start)."}
+ ],
+ "notes": [],
+ "questions": []}

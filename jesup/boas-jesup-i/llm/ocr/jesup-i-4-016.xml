@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-016.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-016.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-016" HPOS="1178" VPOS="1269" WIDTH="3563" HEIGHT="5274"><TextLine ID="mz_4-016_l1" HPOS="1222" VPOS="1269" WIDTH="229" HEIGHT="135" BASELINE="1226 1360 1451 1356" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1438 1295 1434 1291 1248 1269 1222 1278 1222 1282 1226 1360 1226 1378 1365 1404 1369 1404 1373 1404 1451 1369 1451 1356 1443 1295 1438 1295"/>
+                        </Shape>
+                        <String CONTENT="174"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l2" HPOS="1638" VPOS="1287" WIDTH="2630" HEIGHT="104" BASELINE="1638 1356 4268 1356" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4242 1287 1638 1287 1638 1356 1638 1386 4264 1391 4268 1356 4264 1321 4242 1287"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l3" HPOS="2348" VPOS="1521" WIDTH="1262" HEIGHT="99" BASELINE="2353 1586 3610 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3579 1521 2348 1525 2353 1586 2353 1620 3605 1612 3610 1577 3597 1529 3579 1521"/>
+                        </Shape>
+                        <String CONTENT="VILLAGES OF THE NICOLA BAND."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l5" HPOS="1872" VPOS="1659" WIDTH="281" HEIGHT="91" BASELINE="1872 1715 2153 1715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1872 1715 1872 1750 2153 1750 2153 1715 2153 1659 1872 1659 1872 1715"/>
+                        </Shape>
+                        <String CONTENT="Name."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l4" HPOS="3540" VPOS="1655" WIDTH="351" HEIGHT="95" BASELINE="3545 1720 3891 1711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3844 1659 3813 1655 3540 1659 3545 1720 3545 1750 3891 1741 3891 1711 3878 1659 3844 1659"/>
+                        </Shape>
+                        <String CONTENT="Location."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l6" HPOS="1248" VPOS="1763" WIDTH="3488" HEIGHT="121" BASELINE="1252 1850 4736 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4715 1798 4671 1798 4628 1793 4585 1793 4541 1789 4498 1789 4455 1789 4411 1785 4368 1785 4325 1780 4281 1780 4264 1776 3016 1763 3012 1763 3007 1763 2955 1785 1369 1767 1365 1767 1248 1789 1252 1850 1252 1884 4732 1880 4736 1841 4728 1798 4715 1798"/>
+                        </Shape>
+                        <String CONTENT="1. Kapatciˊtcîn (“little sandy shore”) Near Nicola River, about 12 miles from Spences Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l7" HPOS="1252" VPOS="1889" WIDTH="3489" HEIGHT="95" BASELINE="1252 1945 4741 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1945 1252 1984 4741 1984 4741 1945 4741 1889 1252 1889 1252 1945"/>
+                        </Shape>
+                        <String CONTENT="2. Caˊxanîx (“little stone or rock”) Near Nicola River, about 16 miles above Spences"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l8" HPOS="2864" VPOS="1975" WIDTH="286" HEIGHT="105" BASELINE="2869 2040 3150 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2869 2040 2864 2071 3142 2080 3150 2049 3146 1984 2869 1975 2869 2040"/>
+                        </Shape>
+                        <String CONTENT="Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l9" HPOS="1239" VPOS="2062" WIDTH="1508" HEIGHT="117" BASELINE="1243 2149 2747 2136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1243 2149 1243 2179 2743 2166 2747 2136 2739 2080 1794 2062 1789 2062 1239 2088 1243 2149"/>
+                        </Shape>
+                        <String CONTENT="3. x˙ûˊtx˙ûtkawêꞁ (“holes by or near the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l10" HPOS="1395" VPOS="2179" WIDTH="3237" HEIGHT="91" BASELINE="1399 2240 4632 2244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1399 2240 1395 2266 4624 2270 4632 2244 4628 2184 1399 2179 1399 2240"/>
+                        </Shape>
+                        <String CONTENT="trail”) Near Nicola River, 23 miles above Spences Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l11" HPOS="1239" VPOS="2262" WIDTH="1495" HEIGHT="112" BASELINE="1243 2340 2734 2327" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1243 2340 1243 2374 2730 2374 2734 2327 2726 2275 1733 2262 1729 2262 1239 2283 1243 2340"/>
+                        </Shape>
+                        <String CONTENT="4. xanᴇxᴇwêˊꞁ (“stone by or near the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l12" HPOS="1391" VPOS="2353" WIDTH="3263" HEIGHT="117" BASELINE="1395 2431 4654 2439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4632 2379 4533 2357 3870 2357 3865 2357 3861 2357 3857 2357 3822 2379 3744 2357 3740 2357 3735 2357 3484 2379 2890 2353 2886 2353 2882 2353 2791 2379 1672 2379 1646 2353 1642 2353 1638 2353 1633 2353 1395 2370 1395 2431 1391 2461 4645 2470 4654 2439 4645 2431 4632 2379"/>
+                        </Shape>
+                        <String CONTENT="trail”) Near Nicola River, 27 miles above Spences Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l13" HPOS="1248" VPOS="2465" WIDTH="1495" HEIGHT="113" BASELINE="1252 2535 2743 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2535 1252 2578 2743 2552 2743 2526 2730 2465 1248 2470 1252 2535"/>
+                        </Shape>
+                        <String CONTENT="5. Qaiskanaˊ or Koiskanaˊ (from kōēs or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l14" HPOS="1386" VPOS="2561" WIDTH="1348" HEIGHT="104" BASELINE="1391 2630 2734 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2630 1391 2665 2730 2656 2734 2617 2721 2561 1386 2569 1391 2630"/>
+                        </Shape>
+                        <String CONTENT="kwōˊes, a bush the bark of which is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l15" HPOS="1391" VPOS="2665" WIDTH="1343" HEIGHT="95" BASELINE="1395 2725 2734 2717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2725 1395 2760 2730 2751 2734 2717 2721 2665 1391 2669 1395 2725"/>
+                        </Shape>
+                        <String CONTENT="used for making twine; some say"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l16" HPOS="1386" VPOS="2764" WIDTH="1344" HEIGHT="100" BASELINE="1391 2825 2730 2816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2825 1391 2860 2721 2864 2730 2816 2717 2764 1386 2769 1391 2825"/>
+                        </Shape>
+                        <String CONTENT="it is a Stuwix˙ or Athapascan name,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l18" HPOS="1386" VPOS="2864" WIDTH="1366" HEIGHT="95" BASELINE="1386 2920 2752 2920" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 2920 1386 2959 2752 2959 2752 2920 2752 2864 1386 2864 1386 2920"/>
+                        </Shape>
+                        <String CONTENT="but this seems doubtful), Pitit Creek."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l17" HPOS="2765" VPOS="2855" WIDTH="1872" HEIGHT="100" BASELINE="2769 2916 4637 2925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4632 2873 4589 2873 4546 2873 4502 2868 4459 2868 4416 2868 4372 2868 4329 2864 4286 2864 4242 2864 4221 2860 2769 2855 2769 2916 2765 2946 4628 2955 4637 2925 4632 2873 4632 2873"/>
+                        </Shape>
+                        <String CONTENT="Near Nicola River, 29 miles above Spences Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l19" HPOS="1235" VPOS="2951" WIDTH="1525" HEIGHT="95" BASELINE="1239 3011 2760 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3011 1235 3037 2752 3046 2760 3020 2760 2959 1239 2951 1239 3011"/>
+                        </Shape>
+                        <String CONTENT="6. Nʼaˊiᴇk or Nʼēˊiᴇk (“the bearberry”)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l20" HPOS="2773" VPOS="2959" WIDTH="1859" HEIGHT="100" BASELINE="2773 3020 4632 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2773 3020 2773 3059 4632 3059 4632 3020 4632 2959 2773 2959 2773 3020"/>
+                        </Shape>
+                        <String CONTENT="Near Nicola River, 39 miles above Spences Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l21" HPOS="1243" VPOS="3033" WIDTH="1487" HEIGHT="126" BASELINE="1248 3124 2730 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3124 1248 3159 2730 3146 2730 3107 2721 3050 2028 3033 2023 3033 2019 3033 1976 3055 1352 3042 1347 3042 1243 3063 1248 3124"/>
+                        </Shape>
+                        <String CONTENT="7. Tsuluˊs or Suluˊs (“open” or “open"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l22" HPOS="1386" VPOS="3150" WIDTH="3350" HEIGHT="95" BASELINE="1391 3206 4736 3215" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3206 1386 3237 4728 3245 4736 3215 4732 3159 1391 3150 1391 3206"/>
+                        </Shape>
+                        <String CONTENT="flat”) Near Nicola River, 40 (?) miles above Spences Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l23" HPOS="1230" VPOS="3224" WIDTH="1509" HEIGHT="121" BASELINE="1235 3310 2739 3302" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3310 1235 3345 2739 3345 2739 3302 2726 3224 1230 3245 1235 3310"/>
+                        </Shape>
+                        <String CONTENT="8. Ptîˊtᴇk or Pᴇtuˊtᴇk (“little spring” [of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l24" HPOS="1386" VPOS="3349" WIDTH="2791" HEIGHT="95" BASELINE="1391 3410 4177 3401" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3410 1391 3444 4173 3436 4177 3401 4164 3349 1386 3353 1391 3410"/>
+                        </Shape>
+                        <String CONTENT="water]) About 41 miles above Spences Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l25" HPOS="1243" VPOS="3423" WIDTH="1417" HEIGHT="130" BASELINE="1248 3514 2660 3505" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3514 1248 3553 2660 3544 2660 3505 2652 3423 1950 3423 1945 3423 1941 3423 1937 3423 1937 3427 1915 3444 1352 3427 1347 3427 1243 3449 1248 3514"/>
+                        </Shape>
+                        <String CONTENT="9. Nsiˊsqᴇt (“the little split or di-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l26" HPOS="1391" VPOS="3548" WIDTH="1235" HEIGHT="96" BASELINE="1391 3605 2626 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3605 1391 3644 2626 3644 2626 3605 2626 3548 1391 3548 1391 3605"/>
+                        </Shape>
+                        <String CONTENT="vide,” perhaps because near a deep"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l27" HPOS="2765" VPOS="3583" WIDTH="1971" HEIGHT="104" BASELINE="2769 3644 4736 3652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2769 3644 2765 3678 4728 3687 4736 3652 4732 3587 2769 3583 2769 3644"/>
+                        </Shape>
+                        <String CONTENT="Near Nicola River, a few miles from the west end of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l28" HPOS="1382" VPOS="3639" WIDTH="607" HEIGHT="100" BASELINE="1386 3704 1989 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 3704 1386 3739 1984 3735 1989 3696 1976 3639 1382 3644 1386 3704"/>
+                        </Shape>
+                        <String CONTENT="or rocky gulch)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l30" HPOS="1191" VPOS="3730" WIDTH="1452" HEIGHT="100" BASELINE="1196 3800 2643 3787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3800 1196 3830 2639 3817 2643 3787 2630 3730 1191 3739 1196 3800"/>
+                        </Shape>
+                        <String CONTENT="10. Ntsʟaˊtko or Ntsaꞁaˊtko (“cold"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l29" HPOS="2847" VPOS="3691" WIDTH="490" HEIGHT="100" BASELINE="2847 3752 3337 3752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2847 3752 2847 3791 3337 3791 3337 3752 3337 3691 2847 3691 2847 3752"/>
+                        </Shape>
+                        <String CONTENT="Nicola Lake."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l31" HPOS="1382" VPOS="3830" WIDTH="741" HEIGHT="95" BASELINE="1386 3891 2123 3899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 3891 1382 3917 2114 3925 2123 3899 2119 3839 1386 3830 1386 3891"/>
+                        </Shape>
+                        <String CONTENT="water”), Coldwater."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l32" HPOS="1191" VPOS="3938" WIDTH="3545" HEIGHT="96" BASELINE="1191 3995 4736 3995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 3995 1191 4034 4736 4034 4736 3995 4736 3938 1191 3938 1191 3995"/>
+                        </Shape>
+                        <String CONTENT="11. Zuxt (meaning doubtful) Near west end of Nicola Lake, 50 miles above Spences"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l33" HPOS="2851" VPOS="4021" WIDTH="282" HEIGHT="104" BASELINE="2856 4081 3133 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2856 4081 2851 4116 3124 4125 3133 4090 3129 4029 2856 4021 2856 4081"/>
+                        </Shape>
+                        <String CONTENT="Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l34" HPOS="1187" VPOS="4125" WIDTH="2795" HEIGHT="100" BASELINE="1191 4190 3982 4181" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4190 1191 4225 3978 4216 3982 4181 3969 4125 1187 4129 1191 4190"/>
+                        </Shape>
+                        <String CONTENT="12. Qwîltcaˊna (meaning doubtful) Near the middle of Nicola Lake."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l35" HPOS="1196" VPOS="4220" WIDTH="1534" HEIGHT="109" BASELINE="1200 4281 2730 4290" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4281 1196 4307 2721 4329 2730 4290 2726 4229 1200 4220 1200 4281"/>
+                        </Shape>
+                        <String CONTENT="13. Ntcêˊkus or Stcêˊkus (“red rising"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l36" HPOS="1378" VPOS="4320" WIDTH="3328" HEIGHT="100" BASELINE="1382 4389 4706 4381" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 4389 1382 4420 4702 4411 4706 4381 4693 4320 1378 4324 1382 4389"/>
+                        </Shape>
+                        <String CONTENT="ground or eminence,” or “red face”), About 1 mile back in the mountains from Qwîltcaˊna."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l37" HPOS="1399" VPOS="4433" WIDTH="3333" HEIGHT="138" BASELINE="1404 4528 4732 4519" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4719 4454 4459 4433 4455 4433 4450 4433 4446 4433 4416 4459 4221 4459 4169 4433 4164 4433 4160 4433 4021 4454 3952 4433 3948 4433 3943 4433 3939 4433 3874 4454 3748 4433 3744 4433 3740 4433 3670 4454 3605 4433 3601 4433 3597 4433 3449 4454 3328 4433 3324 4433 3319 4433 3267 4454 3211 4433 3207 4433 3202 4433 3198 4433 3150 4454 3090 4433 3085 4433 3081 4433 3077 4433 2964 4463 2804 4463 2778 4437 2773 4437 2769 4437 2765 4437 2760 4437 2695 4459 2114 4437 2110 4437 1872 4459 1434 4437 1430 4437 1425 4437 1421 4437 1399 4450 1404 4528 1404 4554 4702 4571 4706 4571 4710 4571 4715 4571 4715 4567 4732 4550 4732 4519 4723 4459 4719 4454"/>
+                        </Shape>
+                        <String CONTENT="Qwîltcaˊna may be said to be the terminal village in this direction. Three"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l38" HPOS="1178" VPOS="4550" WIDTH="3550" HEIGHT="125" BASELINE="1183 4641 4728 4632" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4641 1183 4675 4723 4671 4728 4632 4719 4571 4450 4550 4446 4550 4255 4571 4199 4550 4195 4550 4190 4550 4186 4550 4182 4550 4151 4576 3805 4576 3631 4550 3627 4550 3623 4550 3618 4550 3588 4576 3189 4576 3068 4550 3064 4550 3059 4550 3055 4550 3025 4571 1495 4554 1490 4554 1486 4554 1430 4576 1287 4554 1282 4554 1178 4576 1183 4641"/>
+                        </Shape>
+                        <String CONTENT="miles above it is the nearest village of the Okanagon. The nearest four villages"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l39" HPOS="1183" VPOS="4675" WIDTH="1347" HEIGHT="117" BASELINE="1187 4758 2530 4749" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4758 1187 4792 2526 4784 2530 4749 2522 4693 1256 4675 1252 4675 1248 4675 1183 4697 1187 4758"/>
+                        </Shape>
+                        <String CONTENT="of the latter are as follows: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l40" HPOS="1846" VPOS="4836" WIDTH="286" HEIGHT="91" BASELINE="1850 4901 2132 4892" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1850 4901 1850 4927 2132 4918 2132 4892 2119 4836 1846 4840 1850 4901"/>
+                        </Shape>
+                        <String CONTENT="Name."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l41" HPOS="3519" VPOS="4831" WIDTH="364" HEIGHT="100" BASELINE="3523 4905 3883 4892" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3865 4840 3861 4831 3519 4840 3523 4905 3523 4931 3883 4922 3883 4892 3874 4849 3865 4840"/>
+                        </Shape>
+                        <String CONTENT="Location."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l42" HPOS="1183" VPOS="4974" WIDTH="1538" HEIGHT="91" BASELINE="1183 5035 2721 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5035 1183 5061 2717 5065 2721 5035 2721 4974 1183 4974 1183 5035"/>
+                        </Shape>
+                        <String CONTENT="Qêˊꞁamix or ʟkaꞁamix (Okanagon word,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l43" HPOS="1343" VPOS="5070" WIDTH="2574" HEIGHT="95" BASELINE="1343 5130 3917 5130" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5130 1343 5165 3917 5165 3917 5130 3917 5070 1343 5070 1343 5130"/>
+                        </Shape>
+                        <String CONTENT="meaning “broad patch of bushes” About 3 miles from Qwîltcaˊna."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l44" HPOS="1183" VPOS="5165" WIDTH="1534" HEIGHT="95" BASELINE="1183 5226 2717 5226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5226 1183 5252 2713 5260 2717 5226 2717 5165 1183 5165 1183 5226"/>
+                        </Shape>
+                        <String CONTENT="Spaˊxᴇmîn (“shavings” or “cuttings,” as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l45" HPOS="1343" VPOS="5256" WIDTH="2375" HEIGHT="100" BASELINE="1347 5312 3718 5325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 5312 1343 5343 3709 5356 3718 5325 3714 5269 1347 5256 1347 5312"/>
+                        </Shape>
+                        <String CONTENT="of wood or bone), Douglas Lake 11 miles from Qwîltcaˊna."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l46" HPOS="1183" VPOS="5338" WIDTH="1534" HEIGHT="117" BASELINE="1187 5421 2717 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5382 1187 5421 1187 5447 2708 5455 2717 5412 2708 5351 1204 5338 1200 5338 1196 5338 1191 5338 1183 5382"/>
+                        </Shape>
+                        <String CONTENT="Komkonaˊtko (“head water” or “head"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l47" HPOS="1343" VPOS="5460" WIDTH="2379" HEIGHT="91" BASELINE="1343 5516 3722 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5516 1343 5551 3722 5551 3722 5516 3722 5464 1343 5460 1343 5516"/>
+                        </Shape>
+                        <String CONTENT="lake”), Fish Lake 21 miles from Qwîltcaˊna."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l48" HPOS="1183" VPOS="5559" WIDTH="1547" HEIGHT="91" BASELINE="1183 5616 2730 5616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5616 1183 5650 2730 5650 2730 5616 2730 5559 1183 5559 1183 5616"/>
+                        </Shape>
+                        <String CONTENT="Zuˊtsᴇmîn or Zuˊtsamîn (“red ochre or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l49" HPOS="1339" VPOS="5659" WIDTH="2561" HEIGHT="91" BASELINE="1339 5715 3900 5715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3896 5659 1339 5659 1339 5715 1339 5750 3900 5750 3900 5715 3900 5668 3896 5659"/>
+                        </Shape>
+                        <String CONTENT="earth”), Vermillion On Upper Similkameen River."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l50" HPOS="1399" VPOS="5815" WIDTH="3324" HEIGHT="126" BASELINE="1399 5902 4723 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4476 5815 4472 5815 4468 5815 4307 5837 4173 5815 4169 5815 4008 5837 3961 5815 3956 5815 3952 5815 3844 5841 3419 5841 3389 5815 3384 5815 3380 5815 3376 5815 3371 5815 3315 5837 3120 5815 3116 5815 3003 5841 2643 5841 2608 5815 2604 5815 2600 5815 2595 5815 2483 5837 2288 5815 2283 5815 2106 5837 2075 5815 2071 5815 2067 5815 2062 5815 2058 5815 1980 5837 1802 5815 1798 5815 1794 5815 1711 5837 1668 5815 1664 5815 1659 5815 1655 5815 1594 5837 1399 5828 1399 5902 1399 5941 4723 5941 4723 5902 4723 5841 4511 5841 4481 5815 4476 5815"/>
+                        </Shape>
+                        <String CONTENT="The Indians of all these Okanagon villages have a considerable admixture"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l51" HPOS="1187" VPOS="5958" WIDTH="3532" HEIGHT="95" BASELINE="1187 6019 4719 6019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6019 1187 6053 4719 6053 4719 6019 4719 5958 1187 5958 1187 6019"/>
+                        </Shape>
+                        <String CONTENT="of Thompson Indian blood, and speak both languages. The pure Okanagon"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l52" HPOS="1178" VPOS="6066" WIDTH="3389" HEIGHT="104" BASELINE="1183 6127 4567 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6127 1178 6162 4559 6170 4567 6136 4563 6075 1183 6066 1183 6127"/>
+                        </Shape>
+                        <String CONTENT="is not found until Nʟkiˊus and Kêrᴇmyaˊuz, on the Similkameen, are reached."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l53" HPOS="1391" VPOS="6183" WIDTH="3328" HEIGHT="104" BASELINE="1391 6253 4719 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 6253 1391 6287 4719 6287 4719 6253 4719 6192 1391 6183 1391 6253"/>
+                        </Shape>
+                        <String CONTENT="Many of the villages in the above lists are very small, consisting of two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l54" HPOS="1178" VPOS="6287" WIDTH="3541" HEIGHT="117" BASELINE="1183 6374 4719 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6374 1183 6404 4719 6391 4719 6361 4710 6305 2361 6287 2357 6287 2353 6287 2257 6309 1334 6292 1330 6292 1178 6313 1183 6374"/>
+                        </Shape>
+                        <String CONTENT="or three families; while others are large, and contain about a hundred or more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-016_l55" HPOS="1178" VPOS="6396" WIDTH="3537" HEIGHT="147" BASELINE="1183 6487 4715 6478" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6487 1183 6521 2938 6543 2942 6543 3254 6521 4680 6539 4684 6539 4689 6539 4693 6539 4715 6517 4715 6478 4706 6422 4585 6396 4580 6396 4576 6396 4528 6417 4394 6396 4390 6396 3835 6417 3688 6396 3683 6396 3679 6396 3592 6417 3384 6396 3380 6396 3376 6396 3371 6396 3341 6422 3142 6422 3090 6396 3085 6396 3081 6396 2921 6422 2860 6400 2856 6400 2613 6400 2608 6400 2604 6400 2600 6400 2561 6422 2088 6400 2084 6400 1178 6417 1183 6487"/>
+                        </Shape>
+                        <String CONTENT="inhabitants. Very few occupy old village-sites. A list of the villages thirty-five"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

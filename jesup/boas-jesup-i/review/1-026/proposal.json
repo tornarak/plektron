@@ -74,12 +74,13 @@
       }
     },
     "8": {
-      "text": "aw in law.",
+      "text": "â, aw in law.",
       "note": "headword â, lies left of the box",
-      "class": "layout"
+      "class": "layout",
+      "resolved": "â = a+U+0302"
     },
     "9": {
-      "text": "ô, in German voll.",
+      "text": "ô, o in German voll.",
       "note": "headword ô, lies left of the box",
       "class": "layout",
       "second": {
@@ -184,7 +185,7 @@
       "text": "q, velar k."
     },
     "23": {
-      "text": "English k.",
+      "text": "k, English k.",
       "note": "headword k, lies left of the box",
       "class": "layout",
       "as_printed": {
@@ -284,9 +285,10 @@
       "text": "ately behind the alveoli; s is modified in the same manner."
     },
     "35": {
-      "text": "th as in thick.",
+      "text": "ç, th as in thick.",
       "note": "headword ç, lies left of the box",
-      "class": "layout"
+      "class": "layout",
+      "resolved": "ç = c+U+0327"
     },
     "36": {
       "text": "as in English, but surd and sonant are difficult to distinguish."
@@ -307,12 +309,12 @@
       }
     },
     "38": {
+      "text": "h, as in English."
+    },
+    "39": {
       "text": "",
       "note": "box holds only a leader dot; the h, of the row is outside the box",
       "class": "layout"
-    },
-    "39": {
-      "text": "as in English."
     },
     "40": {
       "text": "y, as in year.",
@@ -339,7 +341,7 @@
       }
     },
     "42": {
-      "text": "designates increased stress of articulation.",
+      "text": "!, designates increased stress of articulation.",
       "note": "headword ! lies left of the box",
       "class": "layout"
     },

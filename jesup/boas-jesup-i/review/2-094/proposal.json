@@ -1,0 +1,203 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "114"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "the middle of the water, the barnacles and worms bit her. She jumped up,"
+    },
+    "3": {
+      "text": "and the canoe capsized. The birds swam ashore. After a short time the"
+    },
+    "4": {
+      "text": "barnacles and sea-worms came ashore too. They looked very stout, because"
+    },
+    "5": {
+      "text": "they had eaten the bear. Then the youth said to the girl, “There are two"
+    },
+    "6": {
+      "text": "trails here,—one leading to the left, the other to the right. You follow the"
+    },
+    "7": {
+      "text": "one, I will follow the other. If the trails meet, we will marry; if they do"
+    },
+    "8": {
+      "text": "not, we here separate forever. They started, and after a while met each other."
+    },
+    "9": {
+      "text": "Then the youth married the girl. (Mask of the Bear, Plate X, Fig. 12.)¹"
+    },
+    "10": {
+      "text": "VI."
+    },
+    "11": {
+      "text": "It is necessary to make a few remarks on the relation of the ceremonials"
+    },
+    "12": {
+      "text": "of the Bella Coola Indians to their mythology. I have not seen any of their"
+    },
+    "13": {
+      "text": "ceremonials, and my descriptions are based on inquiries, and upon the accounts"
+    },
+    "14": {
+      "text": "published by Fillip and Adrian Jacobsen."
+    },
+    "15": {
+      "text": "The Bella Coola have two ceremonials,— the sisauˊk˙ and the kūˊsiut, which",
+      "native": "sisauˊk˙ kūˊsiut",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ū = u+U+0304",
+      "second": {
+        "63": {
+          "read": "—the sisauˊk˙ a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "86": {
+          "read": "the kūˊsiut,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "correspond to the ʟaōˊlaxa and the tsʼētsāˊeqa of the Kwakiutl. I have",
+      "native": "ʟaōˊlaxa tsʼētsāˊeqa",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ē = e+U+0304 | ā = a+U+0304",
+      "second": {
+        "31": {
+          "read": "ʟaōˊlaxa",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "58": {
+          "read": "tsʼētsāˊeqa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "described these ceremonials fully in another paper.² The sisauˊk˙ ceremonials",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "79": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "are mostly dramatic representations illustrating the clan legends, some of"
+    },
+    "19": {
+      "text": "which have been recorded in Chap. IV, while the kūˊsiut ceremonials are",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "72": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "dramatic representations of the initiation of members of various clans into"
+    },
+    "21": {
+      "text": "certain secret societies. Among these, the Cannibal Society, the Society of"
+    },
+    "22": {
+      "text": "the Laughers, and the Society of the Throwers, are the most important."
+    },
+    "23": {
+      "text": "These are called by the Bella Coola the ᴇlaxōˊʟᴇla, Ōlx, and Dāˊtia. I",
+      "native": "ᴇlaxōˊʟᴇla Ōlx Dāˊtia",
+      "resolved": "ᴇ = U+1D07 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F | Ō = O+U+0304 | ā = a+U+0304",
+      "second": {
+        "77": {
+          "read": "Ōlx,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "65": {
+          "read": "ᴇlaxōˊʟᴇla,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Dāˊtia.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "described on pp. 34, 35, the spirits presiding over the two first-named"
+    },
+    "25": {
+      "text": "societies. The information which I obtained on these points is perfectly"
+    },
+    "26": {
+      "text": "clear and consistent. I cannot quite reconcile the explanations given by"
+    },
+    "27": {
+      "text": "A. and F. Jacobsen to the accounts which I received. It seems that their"
+    },
+    "28": {
+      "text": "accounts do not clearly distinguish between the opinions held by various"
+    },
+    "29": {
+      "text": "tribes. In the article above referred to, I described fully the opinions held"
+    },
+    "30": {
+      "text": "by the Kwakiutl in regard to the origin of their Cannibal Society. They"
+    },
+    "31": {
+      "text": "believe that a spirit called Baxbakualanuxsiˊwaē initiates the Cannibals. He",
+      "native": "Baxbakualanuxsiˊwaē",
+      "resolved": "ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "51": {
+          "read": "Baxbakualanuxsiˊwaē",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "is represented as having an enormous black head with dilated nostrils and"
+    },
+    "33": {
+      "text": "large mouth. I have made frequent inquiries among the Bella Coola, but"
+    },
+    "34": {
+      "text": "received the uniform answer that this being does not initiate their Cannibals."
+    },
+    "35": {
+      "text": "It is not impossible that a few families may have adopted this tradition from"
+    },
+    "36": {
+      "text": "the Kwakiutl tribes, but I have not been able to find it among the Bella"
+    },
+    "37": {
+      "text": "Coola. Jacobsen maintains that Baxbakualanuxsiˊwaē is the particular spirit",
+      "native": "Baxbakualanuxsiˊwaē",
+      "resolved": "ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "54": {
+          "read": "Baxbakualanuxsiˊwaē",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "of the Cannibal among the Bella Coola, and brings forward the well-known"
+    },
+    "39": {
+      "text": "¹ Additional legends of the Bella Coola have been published in the publications quoted on pp. 26, 27."
+    },
+    "40": {
+      "text": "² Annual Report of the U. S. National Museum for 1895, pp. 311-738."
+    }
+  }
+}

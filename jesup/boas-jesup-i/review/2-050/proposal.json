@@ -1,0 +1,345 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "70"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "Then he climbed up to the sky, went to his father, and said, “My play-"
+    },
+    "3": {
+      "text": "fellows maltreated me.” After he had reached his father’s house, he gathered"
+    },
+    "4": {
+      "text": "up his arrows. The Sun said to his son, “To-morrow I shall punish those"
+    },
+    "5": {
+      "text": "who maltreated you.” Then he stretched his eyelashes down to K˙imîʟqaˊn’s",
+      "native": "K˙imîʟqaˊn’s",
+      "resolved": "˙ = U+02D9 | î = i+U+0302 | ʟ = U+029F | ˊ = U+02CA",
+      "as_printed": {
+        "K˙imîʟqaˊn": "scan shows ˊ (straight stress stroke) after a and the curly apostrophe ’ after n"
+      },
+      "second": {
+        "90": {
+          "read": "K˙imîʟqaˊn’s",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "K˙imîʟqaˊn’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "house, and told his boy to descend along them. Early the next morning the"
+    },
+    "7": {
+      "text": "Sun looked at the house of the people who had maltreated the boy. Then"
+    },
+    "8": {
+      "text": "he wiped his forehead, and the perspiration fell upon the house. It caught"
+    },
+    "9": {
+      "text": "fire at once. The floor of the house became red-hot, and the people rushed"
+    },
+    "10": {
+      "text": "outside. They jumped into the water, but the water began to boil. Only"
+    },
+    "11": {
+      "text": "K˙imîʟqaˊn’s house did not burn. She stepped out of the door, looked at",
+      "native": "K˙imîʟqaˊn’s",
+      "resolved": "˙ = U+02D9 | î = i+U+0302 | ʟ = U+029F | ˊ = U+02CA",
+      "as_printed": {
+        "K˙imîʟqaˊn": "scan shows ˊ (straight stress stroke) after a and the curly apostrophe ’ after n"
+      },
+      "second": {
+        "7": {
+          "read": "K˙imîʟqaˊn’s",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "8": {
+          "read": "K˙imîʟqaˊn’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "the people, and said, “I am glad to see that you are being punished.” The"
+    },
+    "13": {
+      "text": "people perished in the water of the lake. Then the Sun wiped his face"
+    },
+    "14": {
+      "text": "again, and the fire ceased to burn. Now the people who had escaped knew"
+    },
+    "15": {
+      "text": "that the boy was the Sun’s son. They treated him kindly, and since that"
+    },
+    "16": {
+      "text": "time they have increased in number."
+    },
+    "17": {
+      "text": "TRADITION OF NAˊUS.",
+      "native": "NAˊUS",
+      "resolved": "A = U+0041 | ˊ = U+02CA",
+      "as_printed": {
+        "NAˊUS": "scan shows ˊ (straight stress stroke) after A, not ʼ"
+      },
+      "second": {
+        "81": {
+          "read": "Naˊus.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "32": {
+          "read": "Tradition of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "Anoxemaˊaxōts, Spānpaʟtnaiˊx˙, Ōˊʼmeaʟk˙as, Ōˊʼmeaʟmai, and Nanaˊtskuiʟ",
+      "native": "Anoxemaˊaxōts Spānpaʟtnaiˊx˙ Ōˊʼmeaʟk˙as Ōˊʼmeaʟmai Nanaˊtskuiʟ",
+      "resolved": "ˊ = U+02CA | ō = o+U+0304 | ā = a+U+0304 | ʟ = U+029F | ˙ = U+02D9 | ʼ = U+02BC",
+      "as_printed": {
+        "Nanaˊtskuiʟ": "scan shows ˊ (straight stress stroke) after a, not ʼ",
+        "Ōˊʼmeaʟk˙as": "scan shows macron on O, ˊ stress, then ʼ before m",
+        "Ōˊʼmeaʟmai": "scan shows macron on O, ˊ stress, then ʼ before m",
+        "Anoxemaˊaxōts": "the scan prints it so; looked at beside the near word by the coordinator",
+        "Spānpaʟtnaiˊx˙": "the scan prints it so; looked at beside the near word by the coordinator"
+      },
+      "second": {
+        "92": {
+          "read": "Nanaˊtskuiʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "51": {
+          "read": "Ōˊʼmeaʟk˙as,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "69": {
+          "read": "Ōˊʼmeaʟmai,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "60": {
+          "read": "Ōˊʼmeaʟk˙as, Ōˊʼmeaʟmai,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "21": {
+          "read": "Anoxemaˊaxōts, Spānpaʟtnaiˊx˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "were sent down to Naˊus. They desired to move to Nuxaˊlk˙!, and travelled",
+      "native": "Naˊus Nuxaˊlk˙!",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "Naˊus": "scan shows ˊ (straight stress stroke) after a"
+      },
+      "second": {
+        "28": {
+          "read": "Naˊus.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "74": {
+          "read": "Nuxaˊlk˙!,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "overland until they reached the mountain Nusq!ᴇˊlst, where they found stones",
+      "native": "Nusq!ᴇˊlst",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "61": {
+          "read": "Nusq!ᴇˊlst,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "for making axes. At that time the bird Qlēˊlx˙ʼana was living on Nusq!ᴇˊlst.",
+      "native": "Qlēˊlx˙ʼana Nusq!ᴇˊlst",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ᴇ = U+1D07",
+      "second": {
+        "58": {
+          "read": "Qlēˊlx˙ʼana",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "Nusq!ᴇˊlst.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "He was frightened away by the arrival of Anoxemaˊaxōts and his brothers,",
+      "native": "Anoxemaˊaxōts",
+      "resolved": "ˊ = U+02CA | ō = o+U+0304",
+      "second": {
+        "65": {
+          "read": "Anoxemaˊaxōts",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "and went to Mount Smayāˊna, which is between the headwaters of King-",
+      "native": "Smayāˊna",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "33": {
+          "read": "Smayāˊna,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "combe Inlet and Bella Coola River. He made the salmon ascend Bella"
+    },
+    "25": {
+      "text": "Coola River up to Mount Smayāˊna.",
+      "native": "Smayāˊna",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "86": {
+          "read": "Smayāˊna.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "One winter Anoxemaˊaxōts’s brothers went out in their canoe to fish by",
+      "native": "Anoxemaˊaxōts’s",
+      "resolved": "ˊ = U+02CA | ō = o+U+0304",
+      "second": {
+        "26": {
+          "read": "Anoxemaˊaxōts’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "the light of torches. Suddenly an avalanche came down Mount Nusq!ᴇˊlst,",
+      "native": "Nusq!ᴇˊlst",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "92": {
+          "read": "Nusq!ᴇˊlst,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "burying the village and killing Anoxemaˊaxōts. One man who was living in",
+      "native": "Anoxemaˊaxōts",
+      "resolved": "ˊ = U+02CA | ō = o+U+0304",
+      "second": {
+        "54": {
+          "read": "Anoxemaˊaxōts.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "this village had a post to which a copper was fastened. His house was not"
+    },
+    "30": {
+      "text": "destroyed by the avalanche, and when the brothers returned they heard him"
+    },
+    "31": {
+      "text": "shouting, and dug him out."
+    },
+    "32": {
+      "text": "I obtained another curious tradition referring to Nanaˊtskuiʟ. Nanaˊtskuiʟ",
+      "native": "Nanaˊtskuiʟ Nanaˊtskuiʟ",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "as_printed": {
+        "Nanaˊtskuiʟ": "scan shows ˊ (straight stress stroke) after a, not ʼ"
+      },
+      "second": {
+        "75": {
+          "read": "Nanaˊtskuiʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "lived at Naˊus, which is near Kingcombe Inlet. His brothers were Qʼōˊmo-",
+      "native": "Naˊus Qʼōˊmo-",
+      "resolved": "ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "as_printed": {
+        "Qʼōˊmoqoya": "scan prints Qʼōˊmo- + qoya with the straight stress stroke ˊ after ō, not the curled ʼ"
+      },
+      "second": {
+        "94": {
+          "read": "Qʼōˊmo-",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "16": {
+          "read": "Naˊus,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "Qʼōˊmo-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "qoya and Qoatsīˊnas, the Raven. His sisters were Nūpᴇlxanēˊta and",
+      "native": "Qoatsīˊnas Nūpᴇlxanēˊta",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ū = u+U+0304 | ᴇ = U+1D07 | ē = e+U+0304",
+      "second": {
+        "22": {
+          "read": "Qoatsīˊnas,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "Nūpᴇlxanēˊta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "Pᴇlxanēˊxas. They left their home and travelled for a long time, until they",
+      "native": "Pᴇlxanēˊxas",
+      "resolved": "ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "8": {
+          "read": "Pᴇlxanēˊxas.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "reached Sōˊmxōʟ, on the lake above River’s Inlet. There they found a small",
+      "native": "Sōˊmxōʟ",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "16": {
+          "read": "Sōˊmxōʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "river. The Raven thought, “Why is this river so small, and the lake so"
+    },
+    "38": {
+      "text": "large?” The Raven went up the river and discovered the cause. He found"
+    },
+    "39": {
+      "text": "that the Beavers had dammed the whole river. He broke the beaver-dams,"
+    }
+  }
+}

@@ -1,0 +1,469 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+  },
+  "1": {
+   "text": "173"
+  },
+  "2": {
+   "text": "VILLAGES OF THE SPENCES BRIDGE BAND — Continued."
+  },
+  "3": {
+   "text": "Name."
+  },
+  "4": {
+   "text": "Location."
+  },
+  "5": {
+   "text": "3. Nkamtciˊn (“confluence” or “en-",
+   "native": "Nkamtciˊn",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Nkamtciˊn": "confluence or entrance"
+   },
+   "second": {
+    "22": {
+     "read": "3. Nkamtciˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "trance”), Nicola Mouth South side of Thompson River, at its junction with",
+   "second": {
+    "27": {
+     "read": "Mouth",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "the Nicola, about 1/2 miles above Lytton.",
+   "second": {
+    "47": {
+     "read": "24½",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "4. Atciˊtcîkᴇn (meaning doubtful), or",
+   "native": "Atciˊtcîkᴇn",
+   "resolved": "ˊ = U+02CA | î = i+U+0302 | ᴇ = U+1D07",
+   "meaning": {
+    "Atciˊtcîkᴇn": "meaning doubtful"
+   },
+   "second": {
+    "23": {
+     "read": "4. Atciˊtcîkᴇn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "Nkaituˊsus (“reaches the top of the",
+   "native": "Nkaituˊsus",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Nkaituˊsus": "reaches the top of the brow or low steep"
+   },
+   "second": {
+    "14": {
+     "read": "Nkaituˊsus (“",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "brow or low steep”). The trail gets"
+  },
+  "11": {
+   "text": "up on the top of a bench here, and"
+  },
+  "12": {
+   "text": "enters the Spaˊpiam Valley North side of Thompson River, about 3 miles back",
+   "native": "Spaˊpiam",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "30": {
+     "read": "Valley",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "20": {
+     "read": "Spaˊpiam Valley.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "in the mountains from Spences Bridge."
+  },
+  "14": {
+   "text": "5. Pᴇmaiˊnûs (“the flat underneath or",
+   "native": "Pᴇmaiˊnûs",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | û = u+U+0302",
+   "meaning": {
+    "Pᴇmaiˊnûs": "the flat underneath or near the brow or steep"
+   },
+   "second": {
+    "20": {
+     "read": "5. Pᴇmaiˊnûs",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "near the brow or steep”). A low flat"
+  },
+  "16": {
+   "text": "extends along the river here for some"
+  },
+  "17": {
+   "text": "distance South side of Thompson River, about 28 miles above",
+   "second": {
+    "7": {
+     "read": "distance",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "Lytton."
+  },
+  "19": {
+   "text": "6. Nqôeˊitko (“little lake or pond”).",
+   "native": "Nqôeˊitko",
+   "resolved": "ô = o+U+0302 | ˊ = U+02CA",
+   "meaning": {
+    "Nqôeˊitko": "little lake or pond"
+   },
+   "second": {
+    "20": {
+     "read": "6. Nqôeˊitko",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "There is a stagnant pond at this"
+  },
+  "21": {
+   "text": "place South side of Thompson River, 30 miles above Lytton."
+  },
+  "22": {
+   "text": "7. Zaxxauzsiˊkᴇn (“middle ridge or hill”). Half a mile back from Thompson River, on the south",
+   "native": "Zaxxauzsiˊkᴇn",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "Zaxxauzsiˊkᴇn": "middle ridge or hill"
+   },
+   "second": {
+    "10": {
+     "read": "Zaxxauzsiˊkᴇn (“",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "side, about 31 miles above Lytton."
+  },
+  "24": {
+   "text": "8. Pᴇˊqaist (“white stone”) South side of Thompson River, 32 miles above Lytton.",
+   "native": "Pᴇˊqaist",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+   "meaning": {
+    "Pᴇˊqaist": "white stone"
+   },
+   "second": {
+    "8": {
+     "read": "8. Pᴇˊqaist (“",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "9. Sᴇmᴇxāˊu (“little lynx,” from sᴇmᴇrāˊu,",
+   "native": "Sᴇmᴇxāˊu sᴇmᴇrāˊu",
+   "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "Sᴇmᴇxāˊu": "little lynx",
+    "sᴇmᴇrāˊu": "lynx"
+   },
+   "second": {
+    "36": {
+     "read": "Sᴇmᴇxāˊu (“little lynx,”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "from sᴇmᴇrāˊu,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "“lynx”) North side of Thompson River, 32 miles from Lytton."
+  },
+  "27": {
+   "text": "10. Spaˊptsᴇn (“little Indian hemp place,”",
+   "native": "Spaˊptsᴇn",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "Spaˊptsᴇn": "little Indian hemp place"
+   },
+   "second": {
+    "20": {
+     "read": "10. Spaˊptsᴇn (“",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "from spaˊtsan, “Indian hemp”), Spa-",
+   "native": "spaˊtsan",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "spaˊtsan": "Indian hemp"
+   },
+   "second": {
+    "27": {
+     "read": "spaˊtsan,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "tsum South side of Thompson River, 35 miles above Lytton."
+  },
+  "30": {
+   "text": "11. Ntêˊqᴇm (“to make muddy,” or",
+   "native": "Ntêˊqᴇm",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "Ntêˊqᴇm": "to make muddy or muddy creek"
+   },
+   "second": {
+    "23": {
+     "read": "Ntêˊqᴇm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "“muddy creek”), Oregon Jacks North side of Thompson River, about 1 mile back",
+   "second": {
+    "33": {
+     "read": "Jacks",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "from the river, and about 39 miles above Lytton."
+  },
+  "33": {
+   "text": "12. Snapaˊ (“burnt place,” from sʼpāˊa,",
+   "native": "Snapaˊ sʼpāˊa",
+   "resolved": "ˊ = U+02CA | ʼ = U+02BC | ā = a+U+0304",
+   "meaning": {
+    "Snapaˊ": "burnt place",
+    "sʼpāˊa": "any burnt place in the mountains or forest"
+   },
+   "second": {
+    "91": {
+     "read": "sʼpāˊa,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "38": {
+     "read": "Snapaˊ (“burnt place,”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "“any burnt place in the mountains or"
+  },
+  "35": {
+   "text": "forest”), Black Cañon South side of Thompson River, about 1/2 miles back",
+   "resolved": "ñ = n+U+0303",
+   "as_printed": {
+    "Cañon": "old spelling, n with tilde"
+   },
+   "second": {
+    "25": {
+     "read": "Cañon",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "about 1½",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "from the river, and 42 miles above Lytton."
+  },
+  "37": {
+   "text": "13. Nukaāˊtko, Nukaāˊtqo, or Nᴇkaāˊtko",
+   "native": "Nukaāˊtko Nukaāˊtqo Nᴇkaāˊtko",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+   "second": {
+    "52": {
+     "read": "Nukaāˊtqo, or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "88": {
+     "read": "or Nᴇkaāˊtko",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "23": {
+     "read": "13. Nukaāˊtko,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "(from nko or nkwa, Shuswap for",
+   "native": "nko nkwa",
+   "meaning": {
+    "nko": "one",
+    "nkwa": "one"
+   },
+   "second": {
+    "25": {
+     "read": "nko",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "51": {
+     "read": "nkwa,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "“one,” as Nkwaāˊtko, “one little",
+   "native": "Nkwaāˊtko",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "Nkwaāˊtko": "one little water"
+   },
+   "second": {
+    "47": {
+     "read": "as Nkwaāˊtko,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "water,” similar to Npēāˊtko, which",
+   "native": "Npēāˊtko",
+   "resolved": "ē = e+U+0304 | ā = a+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "Npēāˊtko": "the same"
+   },
+   "second": {
+    "69": {
+     "read": "to Npēāˊtko,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "means the same) North side of Thompson River, about 43 miles above",
+   "second": {
+    "19": {
+     "read": "same)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "Lytton."
+  },
+  "43": {
+   "text": "14. Sʟaz or Sʟêtz (meaning doubtful),",
+   "native": "Sʟaz Sʟêtz",
+   "resolved": "ʟ = U+029F | ê = e+U+0302",
+   "meaning": {
+    "Sʟaz": "meaning doubtful",
+    "Sʟêtz": "meaning doubtful"
+   },
+   "second": {
+    "16": {
+     "read": "Sʟaz",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "39": {
+     "read": "Sʟêtz",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "74": {
+     "read": "(meaning doubtful),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "Cornwalls About 1 mile back from Thompson River, on the north",
+   "second": {
+    "7": {
+     "read": "Cornwalls",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "side, about 45 miles above Lytton."
+  },
+  "46": {
+   "text": "15. ʟoʟowûˊq (“slides,” from ʟowûˊq,",
+   "native": "ʟoʟowûˊq ʟowûˊq",
+   "resolved": "ʟ = U+029F | û = u+U+0302 | ˊ = U+02CA",
+   "meaning": {
+    "ʟoʟowûˊq": "slides",
+    "ʟowûˊq": "applied to places where gravel, small stones, or sand keeps sliding or falling down"
+   },
+   "second": {
+    "22": {
+     "read": "15. ʟoʟowûˊq",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "ʟowûˊq,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "50": {
+     "read": "(“slides,”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "applied to places where gravel, small"
+  },
+  "48": {
+   "text": "stones, or sand keeps sliding or fall-"
+  },
+  "49": {
+   "text": "ing down) On Nicola River, about 8 miles from Spences Bridge."
+  },
+  "50": {
+   "text": "Sʟaz village is the farthest up Thompson River. Beyond, on both sides of",
+   "native": "Sʟaz",
+   "resolved": "ʟ = U+029F",
+   "second": {
+    "3": {
+     "read": "Sʟaz",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "51": {
+   "text": "the river, the country is inhabited entirely by Shuswap."
+  }
+ }
+}

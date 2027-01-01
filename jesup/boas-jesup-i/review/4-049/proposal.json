@@ -1,0 +1,56 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "207"
+    },
+    "2": {
+      "text": "by means of a strap of buffalo-skin, which, being knotted at one end, was twice"
+    },
+    "3": {
+      "text": "drawn through two pairs of corresponding slits, and then knotted at the"
+    },
+    "4": {
+      "text": "free end. A buckskin shirt, somewhat similar in style, is shown in Fig. 163. It",
+      "second": {
+        "95": {
+          "read": "163. It",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "consists of a single skin, fringed at the edges, and front and back sewed together"
+    },
+    "6": {
+      "text": "under the arms. It is decorated around the neck with holes and red paint. The"
+    },
+    "7": {
+      "text": "decorated part seems to represent a poncho made of skin; the broad fringe on"
+    },
+    "8": {
+      "text": "each side-seam, tails."
+    },
+    "9": {
+      "text": "Sometimes jackets (Fig. 164) were worn instead of shirts. These were"
+    },
+    "10": {
+      "text": "made of a single piece for the back, and of two front pieces which were joined in"
+    },
+    "11": {
+      "text": "the middle of the chest by means of strings. The long sleeves were each made"
+    },
+    "12": {
+      "text": "of a single piece of skin, with the seam on the under side of the arm. The"
+    },
+    "13": {
+      "text": "seams on the sides, below the sleeves, and on the shoulders, were set with skin"
+    }
+  }
+}

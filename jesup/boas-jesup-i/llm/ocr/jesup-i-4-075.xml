@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-075.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-075.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-075" HPOS="472" VPOS="1486" WIDTH="3575" HEIGHT="5304"><TextLine ID="mz_4-075_l1" HPOS="923" VPOS="1486" WIDTH="2678" HEIGHT="121" BASELINE="927 1555 3601 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="927 1555 923 1586 957 1607 962 1607 966 1607 970 1607 3597 1590 3601 1564 3597 1495 927 1486 927 1555"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l2" HPOS="3826" VPOS="1490" WIDTH="187" HEIGHT="126" BASELINE="3831 1564 4013 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3831 1564 3826 1581 3917 1616 3922 1616 3926 1616 3930 1616 4008 1590 4013 1573 4013 1499 3831 1490 3831 1564"/>
+                        </Shape>
+                        <String CONTENT="233"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l3" HPOS="472" VPOS="1737" WIDTH="3545" HEIGHT="100" BASELINE="472 1798 4017 1798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 1750 472 1798 472 1837 4017 1837 4017 1798 4017 1737 485 1737 472 1750"/>
+                        </Shape>
+                        <String CONTENT="sqûqwaˊu,¹ and kokîmaˊuz¹). Perhaps these last are different species of roses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l4" HPOS="481" VPOS="1837" WIDTH="2661" HEIGHT="130" BASELINE="485 1915 3142 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="485 1915 481 1945 515 1967 520 1967 524 1967 528 1967 3137 1949 3142 1923 3137 1858 485 1837 485 1915"/>
+                        </Shape>
+                        <String CONTENT="The following are undetermined: taxpäˊ, qazᴇxîˊn,¹ sxwîˊsa."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l5" HPOS="676" VPOS="1941" WIDTH="3345" HEIGHT="130" BASELINE="680 2036 4021 2023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 2036 680 2071 4017 2062 4021 2023 4017 1958 3995 1941 3991 1941 3987 1941 3982 1941 3865 1962 3839 1941 3835 1941 3831 1941 3826 1941 3822 1941 3818 1941 3787 1967 3272 1967 3224 1941 3220 1941 3215 1941 3211 1941 3124 1962 2964 1941 2960 1941 2955 1941 2895 1967 2804 1945 2799 1945 2795 1945 2791 1945 2743 1967 2595 1945 2591 1945 2587 1945 2491 1971 2335 1971 2309 1945 2305 1945 2301 1945 2296 1945 2292 1945 2244 1971 2036 1971 2006 1945 2002 1945 1997 1945 1993 1945 1789 1971 1763 1949 1759 1949 1755 1949 1750 1949 1746 1949 1685 1971 1664 1949 1659 1949 1655 1949 1651 1949 1646 1949 1573 1971 1412 1949 1408 1949 676 1962 680 2036"/>
+                        </Shape>
+                        <String CONTENT="The lower division of the tribe used, besides, the following undetermined"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l6" HPOS="476" VPOS="2084" WIDTH="3541" HEIGHT="104" BASELINE="476 2153 4017 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2153 476 2188 4017 2188 4017 2153 4017 2093 476 2084 476 2153"/>
+                        </Shape>
+                        <String CONTENT="kinds of fruit: qeˊqweʟ, skāˊu, qwōˊqwōx, kumtcêˊns (cranberry ?), stseˊyuk,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l7" HPOS="472" VPOS="2197" WIDTH="3545" HEIGHT="104" BASELINE="476 2262 4017 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2262 472 2292 4008 2301 4017 2270 4013 2205 476 2197 476 2262"/>
+                        </Shape>
+                        <String CONTENT="tîqtakāˊlas, kokooˊza, x˙wri˙ˊxwek, lîˊtse, sîmaxîˊtsxîn, cîˊni (sweet Oregon grape?),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l8" HPOS="476" VPOS="2322" WIDTH="2640" HEIGHT="100" BASELINE="476 2383 3116 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2383 476 2422 3111 2422 3116 2383 3111 2322 476 2322 476 2383"/>
+                        </Shape>
+                        <String CONTENT="koxwaˊp (crabapple?), and also the salal-berry (Gaultheria)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l9" HPOS="680" VPOS="2409" WIDTH="3341" HEIGHT="121" BASELINE="684 2500 4021 2491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 2500 684 2530 4021 2522 4021 2491 4013 2435 3904 2409 3900 2409 3896 2409 3848 2431 3796 2409 3792 2409 3787 2409 3783 2409 3779 2409 3740 2435 3345 2435 3315 2409 3311 2409 3306 2409 3302 2409 3298 2409 3293 2409 3259 2431 3211 2409 3207 2409 3202 2409 3198 2409 3111 2431 2899 2409 2895 2409 2890 2409 2817 2431 2691 2409 2686 2409 2682 2409 2604 2431 2257 2413 2253 2413 2249 2413 2244 2413 2214 2439 1932 2439 1893 2413 1889 2413 1885 2413 1880 2413 1876 2413 1828 2435 1651 2413 1646 2413 1642 2413 1581 2435 1451 2413 1447 2413 1334 2435 1308 2413 1304 2413 1300 2413 1295 2413 1291 2413 1200 2435 1100 2413 1096 2413 680 2426 684 2500"/>
+                        </Shape>
+                        <String CONTENT="The stalks of Heracleum lanatum Michx., of a plant called ʟaˊqo, and also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l10" HPOS="472" VPOS="2530" WIDTH="3545" HEIGHT="122" BASELINE="476 2617 4017 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2617 476 2652 4013 2643 4017 2608 4008 2552 2244 2530 2240 2530 2236 2530 2184 2552 515 2535 511 2535 507 2535 502 2535 472 2548 476 2617"/>
+                        </Shape>
+                        <String CONTENT="the peeled stems of Balsamorrhiza sagittata Nutt., were eaten raw. The last-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l11" HPOS="472" VPOS="2647" WIDTH="3545" HEIGHT="117" BASELINE="476 2734 4017 2725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2734 476 2764 4013 2760 4017 2725 4008 2669 2318 2647 2314 2647 2309 2647 2236 2669 736 2652 732 2652 472 2673 476 2734"/>
+                        </Shape>
+                        <String CONTENT="named were soaked in water for one night before being eaten. The lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l12" HPOS="481" VPOS="2773" WIDTH="1291" HEIGHT="108" BASELINE="481 2847 1772 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 2847 481 2881 1772 2881 1772 2847 1768 2773 481 2786 481 2847"/>
+                        </Shape>
+                        <String CONTENT="division also ate sprouts of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l13" HPOS="481" VPOS="2894" WIDTH="1291" HEIGHT="122" BASELINE="485 2955 1772 2964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="485 2955 481 3003 485 3007 489 3007 489 3011 494 3011 498 3011 502 3011 975 2994 1126 3016 1131 3016 1768 2994 1772 2964 1768 2903 485 2894 485 2955"/>
+                        </Shape>
+                        <String CONTENT="Epilobium angustifolium L.,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l14" HPOS="476" VPOS="2994" WIDTH="1300" HEIGHT="117" BASELINE="481 3085 1776 3076" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 3085 481 3111 1772 3102 1776 3076 1768 3016 1170 2994 1165 2994 983 3016 550 2998 546 2998 541 2998 476 3020 481 3085"/>
+                        </Shape>
+                        <String CONTENT="of various kinds of Rubus,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l15" HPOS="476" VPOS="3128" WIDTH="1300" HEIGHT="104" BASELINE="481 3198 1776 3189" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 3198 481 3232 1772 3224 1776 3189 1763 3128 476 3133 481 3198"/>
+                        </Shape>
+                        <String CONTENT="and also of two undetermined"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l16" HPOS="485" VPOS="3254" WIDTH="1287" HEIGHT="99" BASELINE="485 3315 1772 3315" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="485 3315 485 3353 1772 3345 1772 3315 1772 3254 485 3254 485 3315"/>
+                        </Shape>
+                        <String CONTENT="plants (aˊkama and tsewêˊta)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l17" HPOS="481" VPOS="3336" WIDTH="1300" HEIGHT="134" BASELINE="485 3431 1781 3418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="485 3431 485 3470 1776 3470 1781 3418 1776 3362 1720 3336 1716 3336 1711 3336 1707 3336 1659 3362 1339 3362 953 3340 949 3340 944 3340 940 3340 905 3366 875 3345 871 3345 866 3345 862 3345 858 3345 767 3366 554 3345 550 3345 546 3345 481 3366 485 3431"/>
+                        </Shape>
+                        <String CONTENT="Alectoria jubata L. was much"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l18" HPOS="481" VPOS="3457" WIDTH="1300" HEIGHT="143" BASELINE="485 3553 1781 3540" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="485 3553 485 3574 827 3600 832 3600 836 3600 840 3600 871 3579 901 3600 905 3600 910 3600 914 3600 1040 3579 1339 3596 1343 3596 1347 3596 1404 3570 1737 3592 1742 3592 1746 3592 1750 3592 1781 3566 1781 3540 1772 3479 1343 3457 1339 3457 1334 3457 1274 3479 645 3466 641 3466 481 3488 485 3553"/>
+                        </Shape>
+                        <String CONTENT="eaten, particularly by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l19" HPOS="485" VPOS="3592" WIDTH="667" HEIGHT="99" BASELINE="489 3652 1152 3661" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="489 3652 485 3683 1144 3691 1152 3661 1148 3600 489 3592 489 3652"/>
+                        </Shape>
+                        <String CONTENT="lower division."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l20" HPOS="689" VPOS="3674" WIDTH="3341" HEIGHT="139" BASELINE="693 3778 4030 3761" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3722 3683 3679 3678 3636 3678 3592 3678 3588 3678 3458 3696 3354 3674 3350 3674 3345 3674 3341 3674 3306 3696 3116 3678 3111 3678 3107 3678 3103 3678 3077 3700 2418 3678 2413 3678 2409 3678 2353 3704 2322 3683 2318 3683 2314 3683 2309 3683 2166 3704 2097 3683 2093 3683 2088 3683 2084 3683 2032 3704 1980 3683 1976 3683 1971 3683 1867 3704 1794 3683 1789 3683 1785 3683 1521 3709 1378 3687 1373 3687 1369 3687 1317 3709 1183 3687 1178 3687 689 3700 693 3778 693 3813 4026 3795 4030 3761 4021 3700 3757 3683 3722 3683"/>
+                        </Shape>
+                        <String CONTENT="The cambium layer of the black pine (Pinus contorta Dougl.), yellow pine"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l21" HPOS="481" VPOS="3795" WIDTH="3545" HEIGHT="135" BASELINE="485 3899 4026 3886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="485 3899 485 3930 4021 3925 4026 3886 4021 3821 3956 3795 3952 3795 3948 3795 3839 3817 3558 3795 3553 3795 3549 3795 3545 3795 3514 3821 3241 3821 3016 3795 3012 3795 3007 3795 2960 3817 2886 3795 2882 3795 2877 3795 2873 3795 2869 3795 2830 3821 2049 3800 2045 3800 2041 3800 2036 3800 2006 3821 1560 3804 1555 3804 1434 3826 1343 3804 1339 3804 1334 3804 1092 3826 1044 3804 1040 3804 1035 3804 1031 3804 1027 3804 996 3830 702 3830 533 3804 528 3804 524 3804 520 3804 481 3821 485 3899"/>
+                        </Shape>
+                        <String CONTENT="(Pinus ponderosa Dougl.), spruce (Picea sp.), balsam-fir (Abies grandis Lindl.),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l22" HPOS="489" VPOS="3917" WIDTH="3541" HEIGHT="121" BASELINE="494 4008 4030 3999" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="494 4008 494 4038 4026 4029 4030 3999 4021 3938 2262 3917 2257 3917 2045 3938 970 3921 966 3921 489 3943 494 4008"/>
+                        </Shape>
+                        <String CONTENT="cottonwood (Populus tremuloides Michx.), and Douglas spruce (Pseudotsuga"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l23" HPOS="489" VPOS="4029" WIDTH="3545" HEIGHT="126" BASELINE="494 4125 4034 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="494 4125 494 4155 4030 4147 4034 4112 4026 4055 3900 4029 3896 4029 3770 4055 3038 4055 2895 4029 2890 4029 2886 4029 2825 4055 2791 4034 2786 4034 2782 4034 2778 4034 2773 4034 2713 4055 2123 4034 2119 4034 2114 4034 2036 4055 1932 4034 1928 4034 1924 4034 1876 4055 875 4038 871 4038 866 4038 814 4060 758 4038 754 4038 749 4038 641 4060 533 4038 528 4038 524 4038 520 4038 489 4055 494 4125"/>
+                        </Shape>
+                        <String CONTENT="Douglasii Carr), was much sought after in spring for the same purpose. That"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l24" HPOS="485" VPOS="4142" WIDTH="3549" HEIGHT="135" BASELINE="489 4246 4034 4225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="489 4246 489 4277 4030 4259 4034 4225 4021 4160 3627 4164 3536 4142 3532 4142 3527 4142 3523 4142 3467 4164 3419 4142 3415 4142 3410 4142 3406 4142 3315 4168 3163 4147 3159 4147 2912 4168 2739 4147 2734 4147 2730 4147 2726 4147 2695 4173 2448 4173 2236 4151 2231 4151 2227 4151 2140 4173 1950 4151 1945 4151 1742 4177 1564 4155 1560 4155 1555 4155 1499 4177 884 4160 879 4160 762 4181 559 4160 554 4160 550 4160 485 4181 489 4246"/>
+                        </Shape>
+                        <String CONTENT="of the yellow pine was often dried for winter use. The cambium of Alnus rubra"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l25" HPOS="494" VPOS="4290" WIDTH="3545" HEIGHT="99" BASELINE="498 4359 4039 4346" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 4359 498 4389 4034 4376 4039 4346 4021 4290 494 4290 498 4359"/>
+                        </Shape>
+                        <String CONTENT="Bong. was also sometimes eaten. To separate the bark from the tree, a short"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l26" HPOS="489" VPOS="4389" WIDTH="3545" HEIGHT="130" BASELINE="494 4472 4034 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="494 4472 494 4519 4030 4493 4034 4459 4026 4402 563 4389 559 4389 554 4389 489 4411 494 4472"/>
+                        </Shape>
+                        <String CONTENT="piece of horn or wood was used, and the cambium was scraped off with an imple-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l27" HPOS="489" VPOS="4498" WIDTH="3545" HEIGHT="125" BASELINE="494 4593 4034 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="494 4593 494 4623 4030 4615 4034 4580 4026 4519 2851 4498 2847 4498 2678 4519 1885 4502 1880 4502 489 4528 494 4593"/>
+                        </Shape>
+                        <String CONTENT="ment of bone or horn sharpened to an edge. Such implements were similar in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l28" HPOS="489" VPOS="4623" WIDTH="3545" HEIGHT="117" BASELINE="494 4710 4034 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="494 4710 494 4740 4030 4732 4034 4693 4026 4628 546 4623 541 4623 537 4623 489 4641 494 4710"/>
+                        </Shape>
+                        <String CONTENT="shape and size to those now used by the Athapascan tribes of the northern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l29" HPOS="494" VPOS="4727" WIDTH="3545" HEIGHT="126" BASELINE="498 4823 4039 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 4823 498 4853 4034 4844 4039 4810 4017 4749 3939 4727 3935 4727 3930 4727 3263 4749 3090 4727 3085 4727 2912 4749 2864 4727 2860 4727 2856 4727 2851 4727 2786 4753 2218 4732 2214 4732 2210 4732 2205 4732 2171 4758 1772 4758 1677 4732 1672 4732 1668 4732 1664 4732 1659 4732 1629 4758 1521 4736 1516 4736 1512 4736 1460 4758 1326 4736 1321 4736 1317 4736 1265 4758 1022 4736 1018 4736 494 4753 498 4823"/>
+                        </Shape>
+                        <String CONTENT="interior (Fig. 214). At the present day, knives are used for scraping. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l30" HPOS="494" VPOS="4844" WIDTH="3545" HEIGHT="126" BASELINE="498 4940 4039 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 4940 498 4970 4034 4957 4039 4927 4017 4862 3003 4844 2999 4844 2843 4870 494 4870 498 4940"/>
+                        </Shape>
+                        <String CONTENT="heart or inside part of the cactus (Opuntia sp.) was utilized by the Spences"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l31" HPOS="498" VPOS="4957" WIDTH="3541" HEIGHT="134" BASELINE="502 5061 4039 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="502 5061 502 5091 4034 5074 4039 5044 4021 4979 3506 4957 3501 4957 3497 4957 3493 4957 3462 4979 3094 4961 3090 4961 3085 4961 3081 4961 3046 4983 2266 4961 2262 4961 2257 4961 2201 4987 2041 4966 2036 4966 2032 4966 1971 4987 1893 4966 1889 4966 1885 4966 1612 4987 498 4987 502 5061"/>
+                        </Shape>
+                        <String CONTENT="Bridge band, and was cooked in the ordinary ground ovens, or steamed. Two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l32" HPOS="494" VPOS="5078" WIDTH="3549" HEIGHT="126" BASELINE="498 5169 4043 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 5169 498 5204 4039 5195 4043 5161 4034 5100 2496 5078 2491 5078 2166 5104 494 5104 498 5169"/>
+                        </Shape>
+                        <String CONTENT="kinds of mushrooms were peeled and eaten raw, or were slightly roasted before"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l33" HPOS="494" VPOS="5191" WIDTH="3553" HEIGHT="126" BASELINE="498 5286 4047 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 5286 498 5317 4047 5299 4047 5273 4021 5213 3930 5191 3926 5191 3922 5191 3874 5213 3709 5191 3705 5191 3701 5191 3696 5191 3662 5217 3228 5217 3103 5191 3098 5191 3094 5191 3090 5191 3059 5213 2973 5191 2968 5191 2964 5191 2960 5191 2856 5217 2821 5195 2817 5195 2812 5195 2808 5195 2517 5217 2387 5195 2383 5195 2379 5195 2305 5217 2101 5195 2097 5195 2093 5195 2041 5221 1672 5221 1642 5200 1638 5200 1633 5200 1629 5200 1625 5200 1564 5221 966 5200 962 5200 836 5221 706 5200 702 5200 697 5200 645 5221 546 5200 541 5200 537 5200 533 5200 494 5217 498 5286"/>
+                        </Shape>
+                        <String CONTENT="the fire. Nutlets from the cones of the Pinus albicaulis Eng. were a favorite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l34" HPOS="494" VPOS="5317" WIDTH="3549" HEIGHT="117" BASELINE="498 5403 4043 5390" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 5403 498 5434 4039 5421 4043 5390 4034 5325 520 5317 515 5317 511 5317 507 5317 507 5321 494 5330 498 5403"/>
+                        </Shape>
+                        <String CONTENT="food among the upper divisions of the tribe. These nutlets, after being cooked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l35" HPOS="498" VPOS="5447" WIDTH="3545" HEIGHT="104" BASELINE="502 5520 4043 5507" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="502 5520 502 5551 4039 5538 4043 5507 4030 5447 498 5451 502 5520"/>
+                        </Shape>
+                        <String CONTENT="in ovens or roasted in ashes, were sometimes crushed, mixed with dried service-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l36" HPOS="494" VPOS="5559" WIDTH="3549" HEIGHT="109" BASELINE="498 5633 4043 5616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 5633 498 5668 4039 5650 4043 5616 4030 5559 494 5564 498 5633"/>
+                        </Shape>
+                        <String CONTENT="berries, and put into sacks for winter use. The yellow-pine nutlets were some-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l37" HPOS="494" VPOS="5668" WIDTH="3545" HEIGHT="117" BASELINE="498 5754 4039 5737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 5754 498 5785 4034 5780 4039 5737 4017 5668 546 5668 541 5668 537 5668 494 5685 498 5754"/>
+                        </Shape>
+                        <String CONTENT="times gathered. The Lower Thompson band used hazel-nuts, which they sold"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l38" HPOS="494" VPOS="5776" WIDTH="3549" HEIGHT="121" BASELINE="498 5867 4043 5858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 5867 498 5897 4039 5889 4043 5858 4034 5802 3930 5776 3926 5776 3922 5776 3857 5798 3315 5776 3311 5776 3168 5798 3042 5776 3038 5776 2838 5798 2665 5776 2660 5776 2513 5798 2270 5776 2266 5776 2262 5776 2179 5802 2136 5780 2132 5780 2127 5780 2123 5780 2045 5802 1963 5780 1958 5780 1954 5780 1412 5802 1382 5780 1378 5780 1373 5780 1161 5780 1157 5780 1152 5780 1148 5780 1113 5806 797 5806 693 5780 689 5780 494 5806 498 5867"/>
+                        </Shape>
+                        <String CONTENT="to the upper bands. The seeds of Balsamorrhiza sagittata Nutt. were also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l39" HPOS="498" VPOS="5923" WIDTH="286" HEIGHT="96" BASELINE="498 5980 784 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 5980 498 6019 784 6019 784 5980 784 5923 498 5923 498 5980"/>
+                        </Shape>
+                        <String CONTENT="eaten."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l40" HPOS="697" VPOS="6010" WIDTH="3350" HEIGHT="121" BASELINE="702 6097 4047 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 6097 702 6131 4043 6123 4047 6088 4039 6027 723 6010 719 6010 715 6010 710 6010 710 6014 697 6023 702 6097"/>
+                        </Shape>
+                        <String CONTENT="The Indians seldom drank pure water when eating, but they substituted for it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l41" HPOS="494" VPOS="6131" WIDTH="3549" HEIGHT="117" BASELINE="498 6218 4043 6201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="498 6218 498 6248 4039 6240 4043 6201 4034 6136 546 6131 541 6131 537 6131 494 6149 498 6218"/>
+                        </Shape>
+                        <String CONTENT="the water in which meat or fish had been boiled. The stalks and leaves of wild"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l42" HPOS="498" VPOS="6248" WIDTH="3549" HEIGHT="126" BASELINE="502 6335 4047 6318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="502 6335 502 6365 3155 6374 3159 6374 3163 6374 3168 6374 3194 6352 4043 6352 4047 6318 4026 6253 602 6248 598 6248 498 6270 502 6335"/>
+                        </Shape>
+                        <String CONTENT="celery and of a plant called “Hudson Bay tea” or “Labrador tea,” fir-twigs, rose-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l43" HPOS="498" VPOS="6357" WIDTH="3549" HEIGHT="125" BASELINE="502 6448 4047 6435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="502 6448 502 6482 4047 6469 4047 6435 4026 6374 3176 6357 3172 6357 2851 6383 498 6383 502 6448"/>
+                        </Shape>
+                        <String CONTENT="bush leaves and stalks, bearberry stalks and leaves, were dried, and used for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l44" HPOS="502" VPOS="6504" WIDTH="776" HEIGHT="108" BASELINE="502 6565 1278 6565" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="502 6565 502 6612 1278 6608 1278 6565 1278 6504 502 6504 502 6565"/>
+                        </Shape>
+                        <String CONTENT="preparing drinks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-075_l45" HPOS="2015" VPOS="6699" WIDTH="563" HEIGHT="91" BASELINE="2015 6751 2578 6751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2015 6751 2015 6790 2578 6790 2578 6751 2578 6699 2015 6699 2015 6751"/>
+                        </Shape>
+                        <String CONTENT="¹ Not much used."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

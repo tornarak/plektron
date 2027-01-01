@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-096.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-096.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-096" HPOS="1421" VPOS="1239" WIDTH="3581" HEIGHT="5321"><TextLine ID="mz_2-096_l1" HPOS="1426" VPOS="1239" WIDTH="251" HEIGHT="134" BASELINE="1430 1321 1677 1330" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 1321 1426 1343 1552 1373 1556 1373 1560 1373 1673 1343 1677 1330 1677 1269 1604 1239 1599 1239 1595 1239 1430 1256 1430 1321"/>
+                        </Shape>
+                        <String CONTENT="116"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l2" HPOS="1877" VPOS="1269" WIDTH="2649" HEIGHT="104" BASELINE="1877 1334 4526 1334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4521 1326 4482 1269 1877 1269 1877 1334 1877 1373 4526 1373 4526 1334 4526 1291 4521 1326"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l3" HPOS="1421" VPOS="1477" WIDTH="3568" HEIGHT="126" BASELINE="1426 1573 4989 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4890 1482 4855 1482 4820 1499 4786 1477 4781 1477 4777 1477 4773 1477 4768 1477 4716 1503 4148 1503 4114 1477 4109 1477 4105 1477 4101 1477 4096 1477 4040 1499 3758 1482 3754 1482 3750 1482 3745 1482 3710 1508 3359 1508 3329 1482 3325 1482 3320 1482 3316 1482 3312 1482 3255 1503 3060 1482 3056 1482 2588 1508 2492 1486 2488 1486 2484 1486 2479 1486 2423 1508 2297 1486 2293 1486 2020 1508 1898 1486 1894 1486 1890 1486 1807 1508 1421 1499 1426 1573 1426 1603 4985 1590 4989 1560 4981 1503 4894 1482 4890 1482"/>
+                        </Shape>
+                        <String CONTENT="Indians the tradition is considered much more clearly the property of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l4" HPOS="1426" VPOS="1629" WIDTH="3550" HEIGHT="108" BASELINE="1426 1689 4976 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 1689 1426 1737 4976 1715 4976 1689 4976 1629 1426 1629 1426 1689"/>
+                        </Shape>
+                        <String CONTENT="person who has it in charge than it is among the southwestern Indians. A"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l5" HPOS="1421" VPOS="1741" WIDTH="3564" HEIGHT="113" BASELINE="1426 1802 4985 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 1802 1421 1832 1452 1854 1456 1854 1460 1854 1465 1854 4981 1837 4985 1811 4981 1750 1426 1741 1426 1802"/>
+                        </Shape>
+                        <String CONTENT="description of the sisauˊk˙ ceremonial has been given by Jacobsen in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l6" HPOS="1421" VPOS="1845" WIDTH="1158" HEIGHT="117" BASELINE="1426 1928 2579 1919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 1928 1426 1962 2575 1954 2579 1919 2566 1845 1421 1867 1426 1928"/>
+                        </Shape>
+                        <String CONTENT="paper above referred to.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l7" HPOS="1612" VPOS="1958" WIDTH="3377" HEIGHT="122" BASELINE="1617 2049 4989 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1617 2049 1617 2080 4985 2071 4989 2040 4981 1980 4430 1958 4426 1958 4421 1958 4417 1958 4378 1984 4001 1984 3893 1958 3888 1958 3784 1980 3728 1958 3723 1958 3719 1958 3559 1980 3515 1958 3511 1958 3507 1958 3407 1980 3346 1958 3342 1958 3338 1958 3333 1958 3329 1958 3299 1980 2479 1962 2475 1962 2362 1984 2302 1962 2297 1962 2293 1962 2119 1984 2041 1962 2037 1962 2033 1962 2028 1962 1959 1984 1829 1962 1825 1962 1820 1962 1747 1984 1682 1962 1677 1962 1673 1962 1669 1962 1612 1984 1617 2049"/>
+                        </Shape>
+                        <String CONTENT="A clan legend which is illustrated in the sisauˊk˙ ceremonial is called"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l8" HPOS="1421" VPOS="2080" WIDTH="3564" HEIGHT="138" BASELINE="1426 2171 4985 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 2171 1426 2197 1530 2218 1534 2218 1539 2218 1543 2218 1578 2197 2458 2197 2700 2218 2705 2218 2969 2197 3000 2218 3004 2218 3008 2218 3013 2218 3017 2218 3091 2197 4981 2197 4985 2162 4981 2106 4881 2080 4877 2080 4872 2080 4868 2080 4820 2101 4343 2080 4339 2080 4335 2080 4330 2080 4300 2106 4001 2106 3871 2080 3867 2080 3763 2101 3689 2080 3684 2080 3680 2080 3533 2101 3221 2080 3216 2080 3212 2080 3125 2106 2921 2084 2917 2084 2679 2106 2427 2084 2423 2084 2419 2084 2341 2106 2271 2084 2267 2084 2263 2084 2258 2084 2210 2106 2106 2084 2102 2084 2098 2084 2024 2106 1794 2084 1790 2084 1786 2084 1742 2106 1634 2084 1630 2084 1625 2084 1565 2106 1447 2084 1443 2084 1439 2084 1434 2084 1434 2088 1421 2097 1426 2171"/>
+                        </Shape>
+                        <String CONTENT="by the Bella Coola “Sᴇmsma” or “Smāˊyusta.” These traditions are the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l9" HPOS="1430" VPOS="2223" WIDTH="3559" HEIGHT="99" BASELINE="1430 2288 4989 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 2288 1430 2322 4989 2322 4989 2288 4985 2223 1430 2227 1430 2288"/>
+                        </Shape>
+                        <String CONTENT="exclusive property of each clan. The laws according to which they descend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l10" HPOS="1421" VPOS="2331" WIDTH="3568" HEIGHT="117" BASELINE="1426 2413 4989 2405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 2413 1426 2448 4985 2439 4989 2405 4981 2348 1456 2331 1452 2331 1447 2331 1443 2331 1421 2344 1426 2413"/>
+                        </Shape>
+                        <String CONTENT="from generation to generation differ from the laws prevailing among the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l11" HPOS="1426" VPOS="2448" WIDTH="3563" HEIGHT="117" BASELINE="1430 2530 4989 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 2530 1430 2565 4985 2556 4989 2522 4981 2461 1465 2448 1460 2448 1456 2448 1452 2448 1426 2461 1430 2530"/>
+                        </Shape>
+                        <String CONTENT="Coast tribes. The inhabitants of each Bella Coola village are not subdivided"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l12" HPOS="1430" VPOS="2587" WIDTH="3559" HEIGHT="99" BASELINE="1430 2652 4989 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 2652 1430 2686 4989 2686 4989 2652 4989 2587 1430 2587 1430 2652"/>
+                        </Shape>
+                        <String CONTENT="into clans, gentes, or septs; but each village community forms a unit, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l13" HPOS="1426" VPOS="2691" WIDTH="3563" HEIGHT="125" BASELINE="1430 2777 4989 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 2777 1430 2816 4985 2795 4989 2764 4981 2708 2618 2691 2614 2691 1426 2717 1430 2777"/>
+                        </Shape>
+                        <String CONTENT="possesses the same tradition. In order to keep the tradition in the tribe, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l14" HPOS="1426" VPOS="2829" WIDTH="3563" HEIGHT="96" BASELINE="1430 2894 4989 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 2894 1430 2925 4985 2920 4989 2886 4981 2829 1426 2829 1430 2894"/>
+                        </Shape>
+                        <String CONTENT="law requires that no person shall marry outside of his own village community."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l15" HPOS="1430" VPOS="2946" WIDTH="3559" HEIGHT="100" BASELINE="1434 3016 4989 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 3016 1434 3046 4985 3037 4989 3007 4981 2951 1430 2946 1434 3016"/>
+                        </Shape>
+                        <String CONTENT="Thus the clan tradition is kept the exclusive property of the village com-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l16" HPOS="1430" VPOS="3072" WIDTH="3564" HEIGHT="95" BASELINE="1430 3133 4994 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 3133 1430 3167 4994 3167 4994 3133 4994 3072 1430 3072 1430 3133"/>
+                        </Shape>
+                        <String CONTENT="munity by means of endogamy. I have made very careful inquiries in regard"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l17" HPOS="1426" VPOS="3176" WIDTH="3568" HEIGHT="113" BASELINE="1430 3258 4994 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 3258 1430 3289 4989 3280 4994 3250 4985 3193 1460 3176 1456 3176 1452 3176 1447 3176 1426 3189 1430 3258"/>
+                        </Shape>
+                        <String CONTENT="to this point, and all the old men make substantially the same statement."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l18" HPOS="1426" VPOS="3310" WIDTH="3568" HEIGHT="104" BASELINE="1430 3379 4994 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 3379 1430 3414 4989 3401 4994 3366 4985 3310 1426 3310 1430 3379"/>
+                        </Shape>
+                        <String CONTENT="Even marriages among near relatives are permitted; and although marriages"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l19" HPOS="1426" VPOS="3414" WIDTH="3568" HEIGHT="113" BASELINE="1430 3501 4994 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 3501 1430 3527 4989 3522 4994 3492 4985 3431 1513 3414 1508 3414 1504 3414 1426 3436 1430 3501"/>
+                        </Shape>
+                        <String CONTENT="of people who are distantly related, or not related at all, are preferred, it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l20" HPOS="1426" VPOS="3531" WIDTH="3568" HEIGHT="117" BASELINE="1430 3618 4994 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 3618 1430 3648 4989 3639 4994 3609 4985 3553 3281 3531 3277 3531 3117 3553 1690 3535 1686 3535 1426 3557 1430 3618"/>
+                        </Shape>
+                        <String CONTENT="even happens that cousins marry, or that an uncle marries his niece, in order"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l21" HPOS="1426" VPOS="3670" WIDTH="3568" HEIGHT="99" BASELINE="1430 3739 4994 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 3739 1430 3769 4989 3761 4994 3730 4981 3670 1426 3674 1430 3739"/>
+                        </Shape>
+                        <String CONTENT="to keep the clan tradition from being acquired by another village community."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l22" HPOS="1426" VPOS="3791" WIDTH="3568" HEIGHT="100" BASELINE="1430 3860 4994 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 3860 1430 3891 4989 3878 4994 3847 4985 3791 1426 3791 1430 3860"/>
+                        </Shape>
+                        <String CONTENT="It seems, however, that, owing to the influence of the Coast tribes, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l23" HPOS="1426" VPOS="3908" WIDTH="3572" HEIGHT="121" BASELINE="1430 3977 4998 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 3977 1430 4008 1708 4029 1712 4029 1955 4008 2024 4029 2028 4029 2033 4029 2484 4008 2653 4029 2657 4029 2891 4008 2995 4029 3000 4029 3134 4008 3325 4025 3329 4025 3333 4025 3338 4025 3372 4003 3815 4025 3819 4025 4994 3999 4998 3969 4985 3908 1426 3917 1430 3977"/>
+                        </Shape>
+                        <String CONTENT="endogamic system has begun to give way to an exogamic system. Powerful"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l24" HPOS="1430" VPOS="4038" WIDTH="3568" HEIGHT="91" BASELINE="1430 4099 4998 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4099 1430 4129 4998 4129 4998 4099 4998 4038 1430 4038 1430 4099"/>
+                        </Shape>
+                        <String CONTENT="and wealthy chiefs marry outside of their own village community, in order"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l25" HPOS="1430" VPOS="4160" WIDTH="3564" HEIGHT="108" BASELINE="1430 4216 4994 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4216 1430 4246 2848 4246 2921 4268 2926 4268 2930 4268 3182 4246 3442 4268 3446 4268 3585 4246 3906 4268 3910 4268 4070 4246 4365 4268 4369 4268 4374 4268 4426 4246 4513 4268 4517 4268 4521 4268 4651 4246 4864 4268 4868 4268 4994 4242 4994 4216 4994 4160 1430 4160 1430 4216"/>
+                        </Shape>
+                        <String CONTENT="to secure an additional clan legend through marriage. This new system"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l26" HPOS="1426" VPOS="4268" WIDTH="2705" HEIGHT="117" BASELINE="1430 4329 4131 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4329 1426 4359 1473 4385 1478 4385 1482 4385 4127 4368 4131 4337 4127 4277 1430 4268 1430 4329"/>
+                        </Shape>
+                        <String CONTENT="agrees with the one prevalent among the Kwakiutl tribes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l27" HPOS="1634" VPOS="4389" WIDTH="3364" HEIGHT="104" BASELINE="1634 4459 4998 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 4459 1634 4493 4994 4493 4998 4459 4994 4398 1634 4389 1634 4459"/>
+                        </Shape>
+                        <String CONTENT="The kūˊsiut, as stated before, is a religious ceremony in which all the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l28" HPOS="1430" VPOS="4515" WIDTH="3568" HEIGHT="100" BASELINE="1430 4576 4998 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4576 1430 4615 4998 4615 4998 4576 4994 4515 1430 4515 1430 4576"/>
+                        </Shape>
+                        <String CONTENT="deities of heaven are personified. The members of various clans are initiated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l29" HPOS="1426" VPOS="4632" WIDTH="3572" HEIGHT="100" BASELINE="1430 4693 4998 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4693 1426 4723 4989 4732 4998 4701 4994 4641 1430 4632 1430 4693"/>
+                        </Shape>
+                        <String CONTENT="according to their clan traditions; but the same societies and the same deities"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l30" HPOS="1426" VPOS="4736" WIDTH="3568" HEIGHT="117" BASELINE="1430 4823 4994 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4823 1430 4853 4989 4844 4994 4810 4985 4753 2648 4736 2644 4736 2640 4736 2588 4758 1786 4740 1781 4740 1426 4762 1430 4823"/>
+                        </Shape>
+                        <String CONTENT="appear in the traditions of all the various clans. From what little I have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l31" HPOS="1430" VPOS="4875" WIDTH="3568" HEIGHT="99" BASELINE="1430 4940 4998 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4940 1430 4974 4998 4974 4998 4940 4998 4879 1430 4875 1430 4940"/>
+                        </Shape>
+                        <String CONTENT="been able to learn, it seems that there is an elaborate opening of the whole"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l32" HPOS="1434" VPOS="5005" WIDTH="3560" HEIGHT="112" BASELINE="1434 5061 4994 5061" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5061 1434 5087 1916 5113 1920 5113 1924 5113 1989 5091 2276 5113 2280 5117 2644 5117 2644 5113 2648 5113 2653 5113 2683 5091 3095 5091 3134 5113 3138 5113 3143 5113 3147 5113 4447 5091 4755 5113 4760 5113 4764 5113 4768 5113 4799 5091 4994 5091 4994 5061 4994 5005 1434 5005 1434 5061"/>
+                        </Shape>
+                        <String CONTENT="ceremonial, corresponding to the opening of the ceremonial among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l33" HPOS="1430" VPOS="5109" WIDTH="3559" HEIGHT="104" BASELINE="1434 5182 4989 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5182 1434 5213 4985 5204 4989 5174 4981 5135 4248 5135 4213 5109 4166 5135 3893 5135 3745 5109 3585 5135 3403 5109 3264 5135 3212 5109 3160 5139 3000 5113 2891 5139 2839 5113 2683 5139 2579 5113 2514 5139 2466 5113 1430 5130 1434 5182"/>
+                        </Shape>
+                        <String CONTENT="Kwakiutl.² I received the following description of the opening ceremony: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l34" HPOS="1634" VPOS="5239" WIDTH="3364" HEIGHT="95" BASELINE="1634 5304 4998 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1634 5304 1634 5334 4994 5334 4998 5304 4994 5243 1634 5239 1634 5304"/>
+                        </Shape>
+                        <String CONTENT="The person who invites to the kūˊsiut, that is to say, the man whose"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l35" HPOS="1430" VPOS="5360" WIDTH="3568" HEIGHT="95" BASELINE="1430 5425 4998 5425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 5425 1430 5455 4998 5455 4998 5425 4998 5360 1430 5360 1430 5425"/>
+                        </Shape>
+                        <String CONTENT="son is to be initiated into one of the secret societies according to the tradition"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l36" HPOS="1430" VPOS="5473" WIDTH="3568" HEIGHT="99" BASELINE="1434 5538 4998 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5538 1430 5564 4989 5572 4998 5546 4994 5481 1434 5473 1434 5538"/>
+                        </Shape>
+                        <String CONTENT="of his clan, requests a person who is called Ēˊxēm to invite the nine brothers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l37" HPOS="1430" VPOS="5581" WIDTH="3568" HEIGHT="113" BASELINE="1434 5668 4998 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5668 1434 5694 4994 5685 4998 5659 4989 5598 1569 5581 1565 5581 1430 5603 1434 5668"/>
+                        </Shape>
+                        <String CONTENT="and their sister, who reside in the House of Myths, and in whose charge the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l38" HPOS="1434" VPOS="5720" WIDTH="3564" HEIGHT="99" BASELINE="1434 5785 4998 5785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5759 1434 5785 1434 5815 4994 5819 4998 5785 4998 5720 1452 5720 1434 5759"/>
+                        </Shape>
+                        <String CONTENT="kūˊsiut is placed. The names of the brothers are Xēmxēmalâˊoʟla, Xēˊmtsiwa,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l39" HPOS="1439" VPOS="5815" WIDTH="3563" HEIGHT="126" BASELINE="1439 5906 5002 5906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 5906 1439 5936 4998 5941 5002 5906 5002 5841 4816 5815 4812 5815 4807 5815 4747 5837 4638 5815 4634 5815 4630 5815 4625 5815 4595 5837 4569 5815 4565 5815 4560 5815 4556 5815 4443 5837 4283 5815 4018 5815 4014 5815 4010 5815 4005 5815 3975 5837 3832 5815 3828 5815 3611 5837 3498 5815 3494 5815 3368 5837 3238 5815 3234 5815 2969 5837 2874 5815 2869 5815 2865 5815 2761 5837 2553 5815 2549 5815 2544 5815 2497 5837 2375 5815 2371 5815 2184 5837 2007 5815 2002 5815 1439 5824 1439 5906"/>
+                        </Shape>
+                        <String CONTENT="Ōmqʼōmkīˊlik˙a, Qʼōˊmtsiwa, Aimalâˊôʟla, Aiˊumkiˊlik˙a, Kᵘlēˊlias, Qʼulaxāˊwa,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l40" HPOS="1434" VPOS="5936" WIDTH="3564" HEIGHT="122" BASELINE="1439 6032 4998 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 6032 1439 6058 4994 6049 4998 6023 4989 5962 4695 5962 4660 5936 4656 5936 4651 5936 4647 5936 4643 5936 4638 5936 4604 5958 4500 5936 4495 5936 4491 5936 4434 5958 4274 5936 4270 5936 4265 5936 4209 5962 3888 5962 3849 5936 3845 5936 3841 5936 3836 5936 3832 5936 3771 5958 3481 5936 3476 5936 3130 5941 3125 5941 3073 5962 2843 5941 2839 5941 2835 5941 2770 5962 2687 5941 2683 5941 2679 5941 2674 5941 2614 5962 2588 5941 2583 5941 2579 5941 2575 5941 2570 5941 2514 5962 2479 5941 2475 5941 2471 5941 2466 5941 2462 5941 2371 5962 2215 5941 2210 5941 2206 5941 2137 5962 2106 5941 2102 5941 2098 5941 2093 5941 1937 5962 1812 5941 1807 5941 1434 5949 1439 6032"/>
+                        </Shape>
+                        <String CONTENT="Ātʼmākᵘ; and that of their sister, ʟʼētsāˊaplēʟāna (see p. 33). In the rear"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l41" HPOS="1434" VPOS="6062" WIDTH="3568" HEIGHT="113" BASELINE="1439 6149 5002 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 6149 1439 6175 5002 6166 5002 6140 4994 6079 1521 6062 1517 6062 1513 6062 1434 6084 1439 6149"/>
+                        </Shape>
+                        <String CONTENT="of the house an elevated room is prepared for Ēˊxēm, in which he lies down."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l42" HPOS="1439" VPOS="6201" WIDTH="3555" HEIGHT="117" BASELINE="1443 6270 4994 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 6270 1443 6292 2592 6318 2596 6318 2601 6318 2644 6296 3208 6313 3212 6313 3216 6313 3264 6292 4105 6292 4135 6313 4140 6313 4144 6313 4148 6313 4330 6292 4374 6313 4378 6313 4382 6313 4582 6292 4699 6313 4703 6313 4708 6313 4712 6313 4742 6292 4959 6313 4963 6313 4968 6313 4972 6313 4994 6292 4994 6261 4985 6201 1439 6201 1443 6270"/>
+                        </Shape>
+                        <String CONTENT="He is covered with rings made of red cedar-bark. For four days he stays"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l43" HPOS="1634" VPOS="6374" WIDTH="759" HEIGHT="113" BASELINE="1638 6430 2393 6439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 6430 1634 6456 2015 6487 2020 6487 2388 6465 2393 6439 2388 6383 1638 6374 1638 6430"/>
+                        </Shape>
+                        <String CONTENT="¹ Ymer, 1895, pp. 1-23."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-096_l44" HPOS="1634" VPOS="6456" WIDTH="3156" HEIGHT="104" BASELINE="1638 6517 4790 6526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1638 6517 1634 6552 4781 6560 4790 6526 4786 6465 1638 6456 1638 6517"/>
+                        </Shape>
+                        <String CONTENT="² I have described this fully in the Annual Report of the U. S. National Museum for 1895, pp. 500ff."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

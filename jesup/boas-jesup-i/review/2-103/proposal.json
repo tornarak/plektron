@@ -1,0 +1,206 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "123"
+    },
+    "2": {
+      "text": "inhabited by Salish tribes refer to the early separation of the Bella Coola"
+    },
+    "3": {
+      "text": "tribe from the related tribes of the Gulf of Georgia, and that in their tradi-"
+    },
+    "4": {
+      "text": "tions they have retained the memory of the emigration of part of the tribe"
+    },
+    "5": {
+      "text": "from the southern territory. It seems also probable that the allusion to the"
+    },
+    "6": {
+      "text": "origin of one family of the tribe on Skeena River refers to a mixture with"
+    },
+    "7": {
+      "text": "the tribes inhabiting northern British Columbia."
+    },
+    "8": {
+      "text": "The traditions of the tribes also describe the style of house used by the"
+    },
+    "9": {
+      "text": "ancestors of certain village communities; and it is interesting to note that"
+    },
+    "10": {
+      "text": "some of these houses correspond to the subterranean lodges that were in use"
+    },
+    "11": {
+      "text": "among the Chilcotin, while others correspond to the tents that were in use"
+    },
+    "12": {
+      "text": "among the Carriers. It is said that the ancestor of the Nuʟʟēˊîx used the",
+      "native": "Nuʟʟēˊîx",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "82": {
+          "read": "Nuʟʟēˊîx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "subterranean lodge which is called tsīˊpa (see p. 87), while the ancestor of",
+      "native": "tsīˊpa",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "tsīˊpa": "subterranean lodge"
+      },
+      "doubt": {
+        "tsīˊpa": "tsɪˊpa or tsɪ̄ˊpa (base letter may be small capital ɪ)"
+      },
+      "second": {
+        "50": {
+          "read": "tsīˊpa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "the Nusq!ᴇˊlst used the skin lodge which is called sk˙ma (see p. 64).",
+      "native": "Nusq!ᴇˊlst sk˙ma",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "sk˙ma": "skin lodge"
+      },
+      "as_printed": {
+        "Nusq!ᴇˊlst": "no macron over the u; the scan prints Nusq!ᴇˊlst (2-041 has Nūsq!ᴇˊlst)",
+        "sk˙ma": "the scan prints it so; looked at beside the near word by the coordinator"
+      },
+      "second": {
+        "13": {
+          "read": "Nusq!ᴇˊlst",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "77": {
+          "read": "sk˙ma",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "Since the Bella Coola retain the fundamental traits of the social organi-"
+    },
+    "16": {
+      "text": "zation of their congeners in the south, and since their traditions bear evidence"
+    },
+    "17": {
+      "text": "of an emigration from that region, and since, furthermore, the linguistic"
+    },
+    "18": {
+      "text": "evidence proves that the Bella Coola and the Coast Salish at one time"
+    },
+    "19": {
+      "text": "inhabited contiguous areas on the coast, we are justified in assuming that"
+    },
+    "20": {
+      "text": "the general culture of the Bella Coola at the time of their emigration must"
+    },
+    "21": {
+      "text": "have resembled that of the Coast Salish. The question then arises, How did"
+    },
+    "22": {
+      "text": "the peculiar endogamic system and the remarkable mythology of the Bella"
+    },
+    "23": {
+      "text": "Coola originate from the much simpler forms that we find among the Coast"
+    },
+    "24": {
+      "text": "Salish?"
+    },
+    "25": {
+      "text": "One of the most remarkable features in the inner life of the tribes of"
+    },
+    "26": {
+      "text": "the northern coast of British Columbia is the great importance of the clan"
+    },
+    "27": {
+      "text": "legend, which is considered one of the most valuable properties of each clan"
+    },
+    "28": {
+      "text": "or family. It is carefully guarded in the same way as material property, and"
+    },
+    "29": {
+      "text": "an attempt on the part of a person not a member of the clan to tell the"
+    },
+    "30": {
+      "text": "tradition as his own is considered one of the gravest offences against property"
+    },
+    "31": {
+      "text": "rights. The possession of a clan tradition is felt by the Indian to be one of"
+    },
+    "32": {
+      "text": "his most important prerogatives. When, therefore, the Bella Coola settled"
+    },
+    "33": {
+      "text": "on Bella Coola River, and were thrown into contact with the northern Coast"
+    },
+    "34": {
+      "text": "tribes, the lack of a well-developed clan tradition must have been felt as a"
+    },
+    "35": {
+      "text": "serious drawback. The physical appearance of the Bella Coola proves that"
+    },
+    "36": {
+      "text": "at one time they must have intermarried to a great extent with the Bella"
+    },
+    "37": {
+      "text": "Bella. Through these marriages the peculiar customs of the Coast tribes"
+    },
+    "38": {
+      "text": "were first introduced among them. This is shown by the fact that a great"
+    },
+    "39": {
+      "text": "many of the mythological names can be proved to be of Kwakiutl origin,"
+    },
+    "40": {
+      "text": "of which stock the Bella Bella are a branch. Thus the name for their"
+    },
+    "41": {
+      "text": "supreme deity, Smaiˊyakila, is a Kwakiutl word meaning “the one who",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Smaiˊyakila": "the one who must be worshipped"
+      },
+      "second": {
+        "31": {
+          "read": "Smaiˊyakila,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "must be worshipped.” The name Ōˊmqʼōmkilik˙a is also of Kwakiutl origin,",
+      "native": "Ōˊmqʼōmkilik˙a",
+      "resolved": "Ō = O+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304 | ˙ = U+02D9",
+      "meaning": {
+        "Ōˊmqʼōmkilik˙a": "the wealthiest one"
+      },
+      "as_printed": {
+        "Ōˊmqʼōmkilik˙a": "stress ˊ printed after Ō before mq; macrons over O and o (2-008 prints stress after ō)"
+      },
+      "second": {
+        "51": {
+          "read": "Ōˊmqʼōmkilik˙a",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "and may be translated as “the wealthiest one.” The great frequency of"
+    }
+  }
+}

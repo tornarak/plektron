@@ -1,0 +1,193 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "OF NORTHERN BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "15",
+      "second": {
+        "50": {
+          "read": "15",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "Fig. 1, Plate I, represents on the left side of the face the killer whale;"
+    },
+    "3": {
+      "text": "on the right side of the face, the right whale. The form of the animal is"
+    },
+    "4": {
+      "text": "to a certain extent adapted to the form of the eyebrow. The Indian con-",
+      "note": "scanner edge smudge in the left margin before 'to', no printed type",
+      "class": "artifact"
+    },
+    "5": {
+      "text": "siders heavy, regular eyebrows a sign of beauty. Naturally the eyebrow of"
+    },
+    "6": {
+      "text": "the Indian is very wide, covering part of the upper eyelid, and ascending"
+    },
+    "7": {
+      "text": "rather high on the temples. In order to give the eyebrow line the desired"
+    },
+    "8": {
+      "text": "shape, the Indians, particularly the women, sometimes pluck the hair from"
+    },
+    "9": {
+      "text": "the eyelid, so as to procure a sharp line along the upper rim of the orbit."
+    },
+    "10": {
+      "text": "A comparison of Fig. 2, Plate II, and Fig. 3, Plate V, shows that the two"
+    },
+    "11": {
+      "text": "animal forms are intended to emphasize the eyebrows of the dancer. The"
+    },
+    "12": {
+      "text": "designs of the killer whale and of the right whale are identical. They are"
+    },
+    "13": {
+      "text": "identified by their color, red being the color of the right whale, black that"
+    },
+    "14": {
+      "text": "of the killer whale. The same use of red and black for identifying right"
+    },
+    "15": {
+      "text": "whale and killer whale may be observed in Figs. 14 and 15, Plate III, the"
+    },
+    "16": {
+      "text": "first of which represents the back of the right whale, while the second"
+    },
+    "17": {
+      "text": "represents the dorsal fin of the killer whale. Red is also used for symbol-"
+    },
+    "18": {
+      "text": "izing the eyes of the whale in Fig. 11, Plate IV. The right-whale and"
+    },
+    "19": {
+      "text": "killer-whale design in Fig. 1, Plate I, is supplemented by the red painting"
+    },
+    "20": {
+      "text": "on the lips. This painting symbolizes copper, one of the most valuable"
+    },
+    "21": {
+      "text": "possessions of the Haida. It was used by Chief Skidegate, from whom"
+    },
+    "22": {
+      "text": "the village ʟqaˊgîlt received its current name. He also wore, on festive",
+      "native": "ʟqaˊgîlt",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | î = i+U+0302",
+      "as_printed": {
+        "ʟqaˊgîlt": "printed with plain a (no macron), plain g, and î with circumflex"
+      },
+      "second": {
+        "22": {
+          "read": "ʟqaˊgîlt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "occasions, a single bristle of a sea-lion, placed upright in his hair, which"
+    },
+    "24": {
+      "text": "was tied in a knot on the top of his head. This single bristle indicated",
+      "note": "no printed letter before 'was'; scanner edge smudge at left",
+      "class": "artifact",
+      "second": {
+        "2": {
+          "read": "was tied",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "that there was no one of equal rank in the whole tribe."
+    },
+    "26": {
+      "text": "Figs. 2 and 3, Plate I, represent the halibut, and require no further"
+    },
+    "27": {
+      "text": "remarks. The whole series from Fig. 2 to Fig. 13 are rather realistic repre-"
+    },
+    "28": {
+      "text": "sentations of whole animals or of the larger portion of animals. The"
+    },
+    "29": {
+      "text": "designs are not always placed in the position shown on the plate. The red"
+    },
+    "30": {
+      "text": "sun with its black rays (Fig. 8) was worn sometimes between the eyes,"
+    },
+    "31": {
+      "text": "sometimes covering the mouth and the lower part of the nose. It was also"
+    },
+    "32": {
+      "text": "made of wood, and worn on the forehead. In this case the rim of the red"
+    },
+    "33": {
+      "text": "disk was inlaid with pieces of abelone shell. This was the ornament used",
+      "as_printed": {
+        "abelone": "printed abelone (for abalone)"
+      },
+      "second": {
+        "48": {
+          "read": "of abelone",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "by the chief of the Kitsʼadêˊs of the Stakinqoan of the Tlingit. It was",
+      "native": "Kitsʼadêˊs",
+      "resolved": "ʼ = U+02BC | ê = e+U+0302 | ˊ = U+02CA",
+      "as_printed": {
+        "Kitsʼadêˊs": "printed with plain i (dot, no circumflex), ʼ after Kits, and ˊ after ê"
+      },
+      "second": {
+        "35": {
+          "read": "Kitsʼadêˊs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "called the “house of the sun.” The rainbow (Fig. 9 Plate I) was also",
+      "second": {
+        "72": {
+          "read": "9",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "placed in different positions. Sometimes it was worn extending from the"
+    },
+    "37": {
+      "text": "ear on one side to the posterior corner of the jaw on the other, the concave"
+    },
+    "38": {
+      "text": "side turned upward; the blue line running from the ear downward to the"
+    },
+    "39": {
+      "text": "jaw, following the lower border of the jaw, while the green line formed the"
+    },
+    "40": {
+      "text": "upper margin. Sometimes it was placed on the forehead, the green border"
+    },
+    "41": {
+      "text": "following the hair line. Fig. 10 represents the crescent of the moon. Abe-"
+    },
+    "42": {
+      "text": "lone shells are glued to the cheeks. These are intended to represent the"
+    },
+    "43": {
+      "text": "faint light of the moon illuminated by the reflection from the earth. Some-"
+    }
+  }
+}

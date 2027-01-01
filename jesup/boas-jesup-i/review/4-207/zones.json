@@ -1,0 +1,14 @@
+{"ref": "4-207",
+ "reviewed": {"file": "mz/zones/jesup-i-4-207.xml", "bands_sha256": "0111182551f9bd0d40d72c0f0ad62527fca5343f9f33c44f7a6e2599c5bc0748",
+              "lines_sha256": "d0dfa7390bd08d4da2b2a9b2fde6c637a227809fbe6c842cf792445164955ee8"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 begins 'all clothing.' mid-sentence with hpos 554, flush with the lines below (554-563): a paragraph carried over from the previous page, not a paragraph start"},
+   {"op": "split", "line": 29, "label": "MainZone-P",
+    "why": "line 29 ('PROPHETS. — Occasionally prophets…') is indented to hpos 758 against the flush lines above (554-576): a new paragraph start; by convention the small-caps heading running into its paragraph is that paragraph's own first line"},
+   {"op": "split", "line": 43, "label": "MainZone-P",
+    "why": "line 43 ('Some Indians prophesied…') is indented to hpos 762 against flush line 42 (hpos 559): a paragraph start"}
+ ],
+ "notes": [],
+ "questions": []}

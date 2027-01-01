@@ -1,0 +1,3 @@
+{"page": [5400, 7800], "fixes": [
+  {"op": "drop", "line": [749, 2201, 780, 2275], "note": "line 8 is the machine's OCR '5' on a 31x74 px ink speck at hpos 749, vpos 2201 (zoomed: a thin slanted dash, no glyph); the number is on no printed line.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

@@ -1,0 +1,62 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE XIII."
+    },
+    "1": {
+      "text": "Fig. 1. (Cat. No. 520). — View up the Fraser River to the northward from Lytton, B. C. The Thomp-"
+    },
+    "2": {
+      "text": "son River is seen joining the Fraser from the east. The noted burial-place at Lytton is"
+    },
+    "3": {
+      "text": "located on the barren slope beyond the road-bridge. Stein Creek joins the Fraser from"
+    },
+    "4": {
+      "text": "the west in the distance. The nearest land on the left is the ranch cultivated by"
+    },
+    "5": {
+      "text": "Chinamen."
+    },
+    "6": {
+      "text": "Fig. 2. (Cat. No. 528). — View across the Fraser River to the westward from a point on the govern-"
+    },
+    "7": {
+      "text": "ment road about half a mile north of Lytton, B. C. A village-site and burial-ground, known",
+      "second": {
+        "64": {
+          "read": "A village-site",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "as the “Sixth Site,” was located among the first bushes on the opposite bank. A house-"
+    },
+    "9": {
+      "text": "pit, or depression where an underground house had been, is seen in the foreground. It"
+    },
+    "10": {
+      "text": "measures thirty-nine feet in diameter from the inside edges, and is practically a circle, the"
+    },
+    "11": {
+      "text": "diameter at right angles to this being but two feet shorter. The corresponding measure-"
+    },
+    "12": {
+      "text": "ments from the outer edges of the surrounding ridge are fifty-three feet and forty-nine"
+    },
+    "13": {
+      "text": "feet. The bank between the points where these measurements were taken is from twenty"
+    },
+    "14": {
+      "text": "to thirty inches above the level of the ground; and the depth of the hole at the centre is"
+    },
+    "15": {
+      "text": "approximately six feet."
+    }
+  }
+}

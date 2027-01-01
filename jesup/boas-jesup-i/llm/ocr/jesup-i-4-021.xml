@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-021.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-021.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-021" HPOS="559" VPOS="1486" WIDTH="3584" HEIGHT="5291"><TextLine ID="mz_4-021_l1" HPOS="1027" VPOS="1486" WIDTH="2682" HEIGHT="108" BASELINE="1031 1560 3709 1551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3670 1503 3627 1503 3584 1503 3540 1503 3497 1503 3454 1503 3410 1499 3367 1499 3324 1499 3280 1499 3237 1499 3194 1499 3150 1499 3107 1499 3064 1495 3020 1495 2977 1495 2934 1495 2890 1495 2847 1495 2804 1495 2760 1490 2717 1490 2673 1490 2630 1490 2587 1490 2543 1490 2500 1490 2457 1490 2452 1486 1027 1490 1027 1495 1031 1560 1031 1594 3705 1586 3709 1551 3696 1503 3670 1503"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l2" HPOS="3922" VPOS="1508" WIDTH="182" HEIGHT="104" BASELINE="3922 1560 4104 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4095 1508 4052 1508 4008 1508 3965 1508 3922 1508 3922 1560 3922 1581 3991 1612 3995 1612 4000 1612 4004 1612 4104 1581 4104 1560 4104 1508 4095 1508"/>
+                        </Shape>
+                        <String CONTENT="179"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l3" HPOS="563" VPOS="1733" WIDTH="3545" HEIGHT="104" BASELINE="563 1798 4108 1798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 1741 563 1746 563 1798 563 1837 4108 1837 4108 1798 4108 1733 650 1733 606 1741"/>
+                        </Shape>
+                        <String CONTENT="under which the Nicola and Spences Bridge bands lived, moved to the country"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l4" HPOS="559" VPOS="1832" WIDTH="3549" HEIGHT="126" BASELINE="563 1919 4108 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 1919 563 1954 4099 1958 4108 1910 4099 1850 641 1832 637 1832 632 1832 559 1854 563 1919"/>
+                        </Shape>
+                        <String CONTENT="of the latter, whose fertile soil afforded a much better opportunity for farming"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l5" HPOS="559" VPOS="1954" WIDTH="3549" HEIGHT="126" BASELINE="563 2040 4108 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 2040 563 2080 4104 2062 4108 2027 4099 1958 814 1954 810 1954 559 1975 563 2040"/>
+                        </Shape>
+                        <String CONTENT="pursuits than their own rugged district. Even the Lytton band have followed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l6" HPOS="567" VPOS="2088" WIDTH="3545" HEIGHT="104" BASELINE="567 2149 4112 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 2149 567 2179 4108 2192 4112 2149 4112 2088 567 2088 567 2149"/>
+                        </Shape>
+                        <String CONTENT="their example to some extent. Several people from Lytton have settled among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l7" HPOS="563" VPOS="2175" WIDTH="3545" HEIGHT="134" BASELINE="567 2266 4108 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 2266 567 2305 4099 2309 4108 2257 4099 2201 3930 2175 3926 2175 3922 2175 3870 2197 3822 2175 3818 2175 3813 2175 3809 2175 3766 2197 3701 2175 3696 2175 3692 2175 3688 2175 3636 2201 3224 2201 3012 2175 3007 2175 3003 2175 2921 2197 2856 2175 2851 2175 2847 2175 2565 2197 2418 2175 2413 2175 2409 2175 2327 2201 615 2179 611 2179 606 2179 602 2179 563 2197 567 2266"/>
+                        </Shape>
+                        <String CONTENT="the Nicola band, and a large percentage of the people of Nᴇqaˊumîn, who belong"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l8" HPOS="567" VPOS="2296" WIDTH="3545" HEIGHT="126" BASELINE="572 2387 4112 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 2387 572 2422 4108 2409 4112 2374 4104 2314 1750 2296 1746 2296 1742 2296 1737 2296 1711 2318 736 2301 732 2301 567 2322 572 2387"/>
+                        </Shape>
+                        <String CONTENT="to the same tribal division, have settled around Caˊxanîx and other parts of Lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l9" HPOS="576" VPOS="2409" WIDTH="620" HEIGHT="130" BASELINE="576 2500 1196 2500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2500 576 2539 1196 2539 1196 2500 1196 2435 602 2409 598 2409 593 2409 589 2409 589 2413 576 2426 576 2500"/>
+                        </Shape>
+                        <String CONTENT="Nicola River."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l10" HPOS="771" VPOS="2526" WIDTH="3350" HEIGHT="121" BASELINE="775 2617 4121 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 2617 775 2647 4117 2639 4121 2608 4112 2548 2543 2526 2539 2526 2435 2552 771 2552 775 2617"/>
+                        </Shape>
+                        <String CONTENT="This latter instance is a good illustration of the change which has taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l11" HPOS="567" VPOS="2643" WIDTH="3554" HEIGHT="134" BASELINE="572 2738 4121 2730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 2738 572 2777 4117 2760 4121 2730 4112 2669 3393 2669 3358 2643 3354 2643 3350 2643 3345 2643 3233 2665 3098 2643 3094 2643 3090 2643 3085 2643 3055 2669 2873 2669 2652 2643 2647 2643 2643 2643 2639 2643 2608 2665 1499 2647 1495 2647 1490 2647 1399 2669 1321 2647 1317 2647 1313 2647 1122 2669 1009 2647 1005 2647 1001 2647 931 2669 858 2647 853 2647 849 2647 719 2669 641 2647 637 2647 632 2647 628 2647 567 2669 572 2738"/>
+                        </Shape>
+                        <String CONTENT="place in the mode of living of the Thompson Indians. Nᴇqaˊumîn was once a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l12" HPOS="572" VPOS="2777" WIDTH="3549" HEIGHT="109" BASELINE="576 2851 4121 2842" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2851 576 2886 4117 2877 4121 2842 4108 2777 572 2786 576 2851"/>
+                        </Shape>
+                        <String CONTENT="very populous place, and people from other parts were drawn there by its splendid"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l13" HPOS="572" VPOS="2881" WIDTH="3545" HEIGHT="122" BASELINE="576 2968 4117 2959" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2968 576 3003 4112 2994 4117 2959 4108 2899 598 2881 593 2881 589 2881 585 2881 585 2886 572 2894 576 2968"/>
+                        </Shape>
+                        <String CONTENT="facilities for fishing; but since the advent of the whites, and the abandonment by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l14" HPOS="572" VPOS="2994" WIDTH="3540" HEIGHT="130" BASELINE="576 3085 4112 3076" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 3085 576 3115 4104 3124 4112 3076 4104 3016 2344 2994 2340 2994 2335 2994 2275 3016 615 2998 611 2998 606 2998 602 2998 572 3011 576 3085"/>
+                        </Shape>
+                        <String CONTENT="the Indian of hunting and fishing for the less precarious pursuit of agriculture,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l15" HPOS="576" VPOS="3120" WIDTH="3541" HEIGHT="117" BASELINE="580 3202 4117 3193" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3202 580 3237 4112 3228 4117 3193 4104 3120 576 3133 580 3202"/>
+                        </Shape>
+                        <String CONTENT="Nᴇqaˊumîn has become in a measure deserted, as there is hardly any arable land"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l16" HPOS="576" VPOS="3228" WIDTH="624" HEIGHT="121" BASELINE="580 3310 1200 3319" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3310 576 3340 1191 3349 1200 3319 1196 3254 1074 3228 1070 3228 580 3241 580 3310"/>
+                        </Shape>
+                        <String CONTENT="in its vicinity."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l17" HPOS="775" VPOS="3340" WIDTH="3355" HEIGHT="122" BASELINE="780 3431 4130 3423" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 3431 780 3462 4130 3453 4130 3423 4117 3340 775 3358 780 3431"/>
+                        </Shape>
+                        <String CONTENT="The most notable migration in recent years, however, is that of a large band"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l18" HPOS="576" VPOS="3462" WIDTH="3549" HEIGHT="121" BASELINE="580 3548 4125 3540" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3548 580 3583 4121 3574 4125 3540 4117 3475 645 3462 641 3462 637 3462 576 3479 580 3548"/>
+                        </Shape>
+                        <String CONTENT="of Lower Thompson Indians, who crossed the intervening mountains, and settled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l19" HPOS="576" VPOS="3574" WIDTH="3549" HEIGHT="126" BASELINE="580 3665 4125 3657" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3665 580 3700 4121 3691 4125 3657 4117 3596 2357 3574 2353 3574 2071 3600 576 3600 580 3665"/>
+                        </Shape>
+                        <String CONTENT="in Nicola Valley, near the mouth of Coldwater River, and in other places, where"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l20" HPOS="576" VPOS="3709" WIDTH="1070" HEIGHT="117" BASELINE="580 3769 1646 3782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3769 576 3808 598 3826 602 3826 606 3826 611 3826 1642 3813 1646 3782 1642 3722 580 3709 580 3769"/>
+                        </Shape>
+                        <String CONTENT="they now have reserves."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l21" HPOS="780" VPOS="3804" WIDTH="3345" HEIGHT="130" BASELINE="784 3899 4125 3886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 3899 784 3934 4121 3921 4125 3886 4117 3826 3055 3804 3051 3804 3046 3804 2986 3830 780 3830 784 3899"/>
+                        </Shape>
+                        <String CONTENT="Those bands who live in territory adjoining that of other tribes have occasion-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l22" HPOS="576" VPOS="3930" WIDTH="3545" HEIGHT="117" BASELINE="580 4016 4121 4008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4016 580 4047 4117 4038 4121 4008 4112 3947 637 3930 632 3930 628 3930 576 3947 580 4016"/>
+                        </Shape>
+                        <String CONTENT="ally intermarried with their neighbors, but not to any great extent. The Lytton"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l23" HPOS="585" VPOS="4060" WIDTH="3536" HEIGHT="108" BASELINE="585 4125 4121 4125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4125 585 4168 4117 4168 4121 4125 4117 4064 585 4060 585 4125"/>
+                        </Shape>
+                        <String CONTENT="band, who are surrounded on all sides by other bands of the tribe, have probably"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l24" HPOS="580" VPOS="4155" WIDTH="3541" HEIGHT="126" BASELINE="585 4246 4121 4238" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4246 585 4281 4117 4272 4121 4238 4112 4181 3718 4155 3714 4155 3610 4181 3402 4181 3367 4155 3363 4155 3358 4155 3354 4155 3350 4155 3289 4177 3211 4155 3207 4155 3202 4155 3198 4155 3124 4177 2899 4155 2895 4155 2331 4186 2145 4186 2114 4160 2110 4160 2106 4160 2101 4160 2097 4160 2036 4181 1902 4160 1898 4160 1893 4160 1841 4181 1711 4160 1707 4160 1703 4160 1646 4181 1616 4160 1612 4160 1607 4160 1603 4160 1599 4160 1542 4181 1456 4160 1451 4160 1447 4160 1278 4181 1235 4160 1230 4160 1226 4160 1109 4181 996 4160 992 4160 580 4173 585 4246"/>
+                        </Shape>
+                        <String CONTENT="less foreign blood in their veins than any of the others; the Lower Thompson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l25" HPOS="585" VPOS="4294" WIDTH="3540" HEIGHT="108" BASELINE="589 4363 4125 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 4363 589 4402 4121 4398 4125 4350 4117 4294 585 4294 589 4363"/>
+                        </Shape>
+                        <String CONTENT="Indians, especially around Spuzzum, have a slight admixture of Cowichan blood;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l26" HPOS="585" VPOS="4389" WIDTH="3536" HEIGHT="122" BASELINE="589 4480 4121 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 4480 589 4511 4117 4506 4121 4472 4112 4411 2353 4389 2348 4389 2231 4411 628 4394 624 4394 619 4394 615 4394 585 4407 589 4480"/>
+                        </Shape>
+                        <String CONTENT="the Upper Fraser band have a considerable amount of Lillooet and a little"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l27" HPOS="589" VPOS="4506" WIDTH="3536" HEIGHT="126" BASELINE="593 4597 4125 4589" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 4597 593 4632 4121 4623 4125 4589 4117 4528 2400 4506 2396 4506 2392 4506 2318 4532 589 4532 593 4597"/>
+                        </Shape>
+                        <String CONTENT="Shuswap blood; the Spences Bridge band, some Shuswap and a little Okanagon"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l28" HPOS="585" VPOS="4645" WIDTH="3545" HEIGHT="104" BASELINE="589 4714 4130 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 4714 589 4749 4125 4740 4130 4706 4121 4645 585 4645 589 4714"/>
+                        </Shape>
+                        <String CONTENT="blood; while the Nicola band, besides having some admixture of Okanagon, have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l29" HPOS="585" VPOS="4749" WIDTH="1885" HEIGHT="117" BASELINE="589 4831 2470 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 4831 589 4866 2465 4857 2470 4823 2461 4766 645 4749 641 4749 637 4749 585 4766 589 4831"/>
+                        </Shape>
+                        <String CONTENT="also some Athapascan blood in their veins."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l30" HPOS="784" VPOS="4857" WIDTH="3350" HEIGHT="126" BASELINE="788 4948 4134 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="788 4948 788 4983 4130 4974 4134 4940 4125 4879 2730 4857 2726 4857 784 4879 788 4948"/>
+                        </Shape>
+                        <String CONTENT="Since the arrival of the whites many women have married white settlers resi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l31" HPOS="580" VPOS="4979" WIDTH="3550" HEIGHT="117" BASELINE="585 5061 4130 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5061 585 5096 4125 5096 4130 5052 4121 4992 619 4979 615 4979 611 4979 606 4979 580 4992 585 5061"/>
+                        </Shape>
+                        <String CONTENT="dent in their country. This has resulted in the development of a half-breed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l32" HPOS="580" VPOS="5087" WIDTH="3550" HEIGHT="130" BASELINE="585 5182 4130 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5182 585 5217 4125 5204 4130 5174 4125 5109 4091 5087 4086 5087 4082 5087 4078 5087 4073 5087 4004 5109 3943 5087 3939 5087 3935 5087 3930 5087 3926 5087 3891 5109 3579 5087 3575 5087 3371 5109 3267 5087 3263 5087 3259 5087 3211 5113 2882 5113 2817 5087 2812 5087 2808 5087 2804 5087 2734 5109 2422 5087 2418 5087 2413 5087 2340 5113 2227 5091 2223 5091 1672 5113 1599 5091 1594 5091 1590 5091 1477 5113 1404 5091 1399 5091 1395 5091 1391 5091 1386 5091 1356 5113 1187 5091 1183 5091 1053 5113 810 5091 806 5091 580 5117 585 5182"/>
+                        </Shape>
+                        <String CONTENT="population. The female portion of these half-breeds marry either white or half-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l33" HPOS="585" VPOS="5230" WIDTH="3540" HEIGHT="100" BASELINE="589 5295 4125 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 5295 589 5330 4121 5325 4125 5286 4117 5230 585 5230 589 5295"/>
+                        </Shape>
+                        <String CONTENT="breed men; while the male portion, although in many cases they marry Indian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l34" HPOS="589" VPOS="5321" WIDTH="3541" HEIGHT="134" BASELINE="593 5403 4130 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5403 589 5434 619 5455 624 5455 628 5455 632 5455 4125 5438 4130 5412 4130 5351 4043 5325 4039 5325 4034 5325 3917 5347 3796 5325 3792 5325 2708 5347 2418 5325 2413 5325 2409 5325 2361 5347 2205 5321 2201 5321 2197 5321 2136 5343 1989 5321 1984 5321 1854 5347 1503 5347 1473 5321 1469 5321 1464 5321 1460 5321 1356 5343 1308 5321 1304 5321 1300 5321 1165 5343 593 5343 593 5403"/>
+                        </Shape>
+                        <String CONTENT="women, generally live apart, only a few of them settling with their Indian rela-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l35" HPOS="589" VPOS="5464" WIDTH="3545" HEIGHT="108" BASELINE="589 5525 4134 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 5525 589 5572 4134 5555 4134 5525 4134 5464 589 5464 589 5525"/>
+                        </Shape>
+                        <String CONTENT="tives, or living regularly in the Indian villages. Besides these, there are half-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l36" HPOS="593" VPOS="5555" WIDTH="3537" HEIGHT="126" BASELINE="593 5646 4130 5646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5646 593 5681 4125 5681 4130 5646 4125 5581 3861 5581 3822 5555 3818 5555 3813 5555 3809 5555 3662 5577 3605 5555 3601 5555 3597 5555 3484 5577 3415 5555 3410 5555 3406 5555 3402 5555 3319 5577 3267 5555 3263 5555 3259 5555 3254 5555 3168 5577 3003 5555 2999 5555 2994 5555 2934 5577 2864 5555 2860 5555 2856 5555 2851 5555 2756 5581 2426 5581 2396 5555 2392 5555 2387 5555 2383 5555 2379 5555 2301 5577 2123 5555 2119 5555 1924 5577 1729 5555 1724 5555 1516 5577 1304 5555 1300 5555 1174 5577 1122 5555 1118 5555 1113 5555 593 5568 593 5646"/>
+                        </Shape>
+                        <String CONTENT="breeds of illegitimate birth, — children of women who have lived with white men"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l37" HPOS="593" VPOS="5698" WIDTH="3537" HEIGHT="100" BASELINE="593 5763 4130 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5763 593 5793 4121 5798 4130 5763 4125 5698 593 5698 593 5763"/>
+                        </Shape>
+                        <String CONTENT="for a time. The offspring in such cases, having been brought up among the Indians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l38" HPOS="598" VPOS="5815" WIDTH="3532" HEIGHT="117" BASELINE="598 5880 4130 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5880 598 5932 4130 5932 4130 5880 4130 5815 598 5815 598 5880"/>
+                        </Shape>
+                        <String CONTENT="generally remain with them, living as Indians, and when of age marry among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l39" HPOS="589" VPOS="5906" WIDTH="3549" HEIGHT="121" BASELINE="593 5997 4138 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5997 593 6027 4134 6019 4138 5988 4130 5928 2366 5906 2361 5906 2357 5906 2283 5928 645 5910 641 5910 637 5910 589 5928 593 5997"/>
+                        </Shape>
+                        <String CONTENT="them. All European nations have contributed almost equally to this mixed race."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l40" HPOS="589" VPOS="6019" WIDTH="3549" HEIGHT="125" BASELINE="593 6114 4138 6105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 6114 593 6144 4134 6140 4138 6105 4130 6045 3883 6045 3835 6019 3831 6019 3826 6019 3822 6019 3818 6019 3787 6045 3441 6045 3393 6019 3389 6019 3384 6019 3380 6019 3376 6019 3345 6045 3085 6045 2899 6019 2895 6019 2890 6019 2886 6019 2851 6040 2730 6019 2726 6019 2721 6019 2626 6040 2383 6019 2379 6019 2374 6019 2296 6045 1022 6023 1018 6023 914 6045 810 6023 806 6023 801 6023 741 6045 628 6023 624 6023 619 6023 615 6023 589 6040 593 6114"/>
+                        </Shape>
+                        <String CONTENT="On the other hand, there is hardly any mixture with Chinese and negroes (except"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l41" HPOS="589" VPOS="6136" WIDTH="3545" HEIGHT="130" BASELINE="593 6231 4134 6218" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 6231 593 6266 4130 6257 4134 6218 4125 6157 2951 6136 2947 6136 2942 6136 2895 6157 1902 6140 1898 6140 589 6166 593 6231"/>
+                        </Shape>
+                        <String CONTENT="among the Upper Fraser band), largely owing to the fact that the majority of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l42" HPOS="593" VPOS="6261" WIDTH="1989" HEIGHT="117" BASELINE="598 6344 2582 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 6344 598 6378 2578 6370 2582 6335 2574 6279 611 6261 606 6261 602 6261 598 6261 598 6266 593 6266 598 6344"/>
+                        </Shape>
+                        <String CONTENT="Indians look with contempt upon these races."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l43" HPOS="788" VPOS="6374" WIDTH="3355" HEIGHT="121" BASELINE="793 6461 4143 6448" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 6461 793 6495 4138 6482 4143 6448 4134 6387 836 6374 832 6374 827 6374 788 6391 793 6461"/>
+                        </Shape>
+                        <String CONTENT="Although for the last thirty-five or forty years there has been uninterrupted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l44" HPOS="593" VPOS="6491" WIDTH="3550" HEIGHT="126" BASELINE="598 6582 4143 6565" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 6582 598 6617 4143 6599 4143 6565 4121 6500 1477 6491 1473 6491 1356 6513 780 6495 775 6495 593 6517 598 6582"/>
+                        </Shape>
+                        <String CONTENT="contact with the whites, yet the percentage of children of mixed descent is com-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-021_l45" HPOS="598" VPOS="6608" WIDTH="3540" HEIGHT="169" BASELINE="602 6690 4138 6681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6690 602 6777 797 6772 801 6772 875 6733 1005 6764 1009 6764 1014 6764 1018 6764 1079 6716 1204 6742 1209 6742 1430 6716 1486 6755 1490 6755 1495 6755 1499 6755 1672 6716 1703 6742 1707 6742 1711 6742 1924 6764 1928 6764 2067 6755 2071 6755 2075 6755 2119 6725 2140 6742 2145 6742 2149 6742 2153 6742 2158 6742 2257 6716 2353 6742 2357 6742 2361 6742 2366 6742 2474 6712 2504 6738 2509 6738 2513 6738 2517 6742 2730 6742 2730 6738 2734 6738 2786 6712 2817 6738 2821 6738 2825 6738 3038 6742 3042 6742 3046 6742 3120 6712 3293 6746 3298 6746 3302 6746 3306 6746 3354 6712 3406 6742 3410 6742 3415 6746 3696 6746 3696 6742 3701 6742 3705 6742 3744 6716 3835 6768 3839 6768 3844 6768 3848 6768 3909 6738 4134 6729 4138 6681 4130 6625 836 6608 832 6608 598 6630 602 6690"/>
+                        </Shape>
+                        <String CONTENT="paratively small. For example, in two small bands who inhabit Spences"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

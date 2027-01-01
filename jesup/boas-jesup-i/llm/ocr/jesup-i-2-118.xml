@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-118.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-118.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-118" HPOS="1734" VPOS="2127" WIDTH="3264" HEIGHT="3411"><TextLine ID="mz_2-118_l1" HPOS="2497" VPOS="2127" WIDTH="1760" HEIGHT="109" BASELINE="2497 2201 4257 2201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4239 2127 2518 2127 2497 2166 2497 2201 2497 2236 4257 2236 4257 2201 4257 2166 4239 2127"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATION OF PLATE IX."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l2" HPOS="2189" VPOS="2617" WIDTH="2350" HEIGHT="91" BASELINE="2189 2673 4539 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4530 2660 4508 2617 2232 2617 2189 2665 2189 2673 2189 2708 4539 2708 4539 2673 4539 2660 4530 2660"/>
+                        </Shape>
+                        <String CONTENT="⁂ Cross-hachure indicates black; vertical hachure, red; white, natural color of wood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l4" HPOS="1734" VPOS="3055" WIDTH="3247" HEIGHT="95" BASELINE="1734 3115 4981 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4942 3063 4898 3063 4855 3059 4812 3055 1734 3055 1734 3115 1734 3150 4981 3150 4981 3115 4981 3068 4942 3063"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1. — Mask representing Xēmxēmalâˊoʟla (front and profile). Design: full moon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l5" HPOS="2137" VPOS="3150" WIDTH="2297" HEIGHT="117" BASELINE="2141 3215 4434 3224" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2141 3215 2137 3245 2158 3263 2163 3263 2167 3263 2171 3263 3125 3245 3286 3267 3290 3267 4430 3245 4434 3224 4430 3159 2141 3150 2141 3215"/>
+                        </Shape>
+                        <String CONTENT="Natural color, black, red. Height, 1/2 inches. Cat. No. 16/1400."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l6" HPOS="1738" VPOS="3319" WIDTH="3256" HEIGHT="95" BASELINE="1738 3379 4994 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1738 3379 1738 3414 4994 3414 4994 3379 4994 3319 1738 3319 1738 3379"/>
+                        </Shape>
+                        <String CONTENT="Fig. 2. — Mask representing Xēˊmtsiwa (front and profile). Design: full moon. Natural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l7" HPOS="2132" VPOS="3414" WIDTH="1943" HEIGHT="108" BASELINE="2137 3475 4075 3483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2137 3475 2132 3501 2171 3522 2176 3522 2180 3522 4070 3509 4075 3483 4070 3423 2137 3414 2137 3475"/>
+                        </Shape>
+                        <String CONTENT="color, black, red. Height, 12 inches. Cat. No. 16/1401."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l8" HPOS="1738" VPOS="3579" WIDTH="3247" HEIGHT="91" BASELINE="1738 3635 4985 3635" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1738 3635 1738 3670 4985 3670 4985 3635 4985 3579 1738 3579 1738 3635"/>
+                        </Shape>
+                        <String CONTENT="Fig. 3. — Mask representing Ōmqʼōmkīˊlik˙a (front and profile). Design: half-moon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l9" HPOS="2141" VPOS="3648" WIDTH="2246" HEIGHT="139" BASELINE="2145 3730 4387 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2145 3730 2141 3765 2158 3778 2163 3778 2167 3778 2171 3778 3134 3765 3268 3787 3273 3787 4382 3769 4387 3748 4387 3687 4313 3661 4309 3661 4304 3661 4148 3683 4040 3661 4036 3661 4031 3661 4027 3661 3992 3683 3875 3661 3871 3661 3867 3661 3823 3683 3676 3657 3671 3657 3398 3678 3264 3652 3260 3652 3125 3674 3034 3652 3030 3652 3026 3652 2609 3670 2566 3648 2562 3648 2557 3648 2553 3648 2510 3670 2145 3670 2145 3730"/>
+                        </Shape>
+                        <String CONTENT="Natural color, black, red. Height, 12 inches. Cat. No. 16/1402."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l10" HPOS="1738" VPOS="3813" WIDTH="3251" HEIGHT="99" BASELINE="1742 3878 4989 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1742 3878 1742 3912 4985 3904 4989 3869 4976 3813 1738 3817 1742 3878"/>
+                        </Shape>
+                        <String CONTENT="Fig. 4. — Mask representing Qʼōˊmtsiwa (front and profile). Design: half-moon. Natural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l11" HPOS="2132" VPOS="3912" WIDTH="1960" HEIGHT="109" BASELINE="2137 3973 4092 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2137 3973 2132 4003 2163 4021 2167 4021 2171 4021 2176 4021 4088 4008 4092 3986 4088 3925 2137 3912 2137 3973"/>
+                        </Shape>
+                        <String CONTENT="color, black, red. Height, 12 inches. Cat. No. 16/1403."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l12" HPOS="1747" VPOS="4077" WIDTH="3242" HEIGHT="100" BASELINE="1747 4138 4989 4138" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1747 4138 1747 4177 4989 4177 4989 4138 4989 4081 1747 4077 1747 4138"/>
+                        </Shape>
+                        <String CONTENT="Fig. 5. — Mask representing Aiʼumkiˊlik˙a (front and profile). Design: stars. Natural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l13" HPOS="2137" VPOS="4164" WIDTH="1955" HEIGHT="121" BASELINE="2141 4233 4092 4251" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2141 4233 2137 4264 2167 4281 2171 4281 2176 4281 2631 4285 2635 4285 4088 4272 4092 4251 4088 4190 3602 4164 3598 4164 2141 4168 2141 4233"/>
+                        </Shape>
+                        <String CONTENT="color, black, red. Height, 12 inches. Cat. No. 16/1405."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l14" HPOS="1742" VPOS="4337" WIDTH="3247" HEIGHT="100" BASELINE="1742 4402 4989 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1742 4402 1742 4437 4989 4437 4989 4402 4989 4346 1742 4337 1742 4402"/>
+                        </Shape>
+                        <String CONTENT="Fig. 6. — Mask representing Kᵘlēˊlias, wearing a ring of red cedar-bark (front and pro-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l15" HPOS="2137" VPOS="4433" WIDTH="2852" HEIGHT="112" BASELINE="2141 4493 4989 4506" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2141 4493 2137 4528 2158 4545 2163 4545 2167 4545 2171 4545 4985 4532 4989 4506 4985 4446 2141 4433 2141 4493"/>
+                        </Shape>
+                        <String CONTENT="file). Design: rainbow. Natural color, black, red. Height, 14 inches."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l16" HPOS="2141" VPOS="4519" WIDTH="551" HEIGHT="117" BASELINE="2145 4597 2692 4610" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2145 4597 2141 4623 2683 4636 2692 4610 2692 4550 2614 4524 2609 4524 2605 4524 2601 4524 2510 4545 2401 4519 2397 4519 2393 4519 2145 4532 2145 4597"/>
+                        </Shape>
+                        <String CONTENT="Cat. No. 16/1406."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l17" HPOS="1738" VPOS="4680" WIDTH="3256" HEIGHT="117" BASELINE="1742 4766 4994 4753" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1742 4766 1742 4797 4989 4784 4994 4753 4985 4697 2826 4680 2822 4680 2817 4680 2813 4680 2787 4701 1764 4684 1760 4684 1755 4684 1751 4684 1751 4688 1738 4697 1742 4766"/>
+                        </Shape>
+                        <String CONTENT="Fig. 7. — Mask representing Qʼulaxāˊwa (front and profile). Design: salmon-berry blos-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l18" HPOS="2137" VPOS="4784" WIDTH="2488" HEIGHT="121" BASELINE="2141 4857 4625 4870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2141 4857 2137 4888 2163 4905 2167 4905 2171 4905 2176 4905 4621 4892 4625 4870 4621 4810 3845 4810 3806 4784 3802 4784 3797 4784 3793 4784 2141 4792 2141 4857"/>
+                        </Shape>
+                        <String CONTENT="som. Natural color, black, red. Height, 12 inches. Cat. No. 16/1407."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l19" HPOS="1734" VPOS="4953" WIDTH="3264" HEIGHT="99" BASELINE="1738 5018 4998 5026" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1738 5018 1734 5044 4989 5052 4998 5026 4998 4961 1738 4953 1738 5018"/>
+                        </Shape>
+                        <String CONTENT="Fig. 8. — Mask representing Āˊtʼmākᵘ (the kingfisher). Wings at sides of head, tail over"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l20" HPOS="2137" VPOS="5052" WIDTH="2532" HEIGHT="104" BASELINE="2141 5113 4669 5130" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2141 5113 2137 5139 4660 5156 4669 5130 4664 5070 2141 5052 2141 5113"/>
+                        </Shape>
+                        <String CONTENT="the forehead. Natural color, black. Height, 12 inches. Cat. No. 16/1408."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l21" HPOS="1738" VPOS="5217" WIDTH="3256" HEIGHT="100" BASELINE="1742 5286 2874 5273 4994 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1742 5286 1738 5312 4985 5317 4994 5286 4989 5221 1742 5217 1742 5286"/>
+                        </Shape>
+                        <String CONTENT="Fig. 9. — Mask representing ʟʼētsāˊaplēʟāna, wearing a ring of red and white cedar-bark"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l22" HPOS="2145" VPOS="5330" WIDTH="2836" HEIGHT="95" BASELINE="2145 5386 4981 5386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4972 5330 2145 5330 2145 5386 2145 5416 4972 5425 4981 5386 4976 5364 4972 5330"/>
+                        </Shape>
+                        <String CONTENT="(front and profile). Design: grease-bladder. Natural color, black, red."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-118_l23" HPOS="2150" VPOS="5408" WIDTH="1300" HEIGHT="130" BASELINE="2154 5477 3450 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2154 5477 2150 5507 2505 5538 2510 5538 3446 5525 3450 5494 3446 5434 3125 5408 3121 5408 2154 5412 2154 5477"/>
+                        </Shape>
+                        <String CONTENT="Height, 1/2 inches. Cat. No. 16/1409."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,9 @@
+{"ref": "4-246",
+ "reviewed": {"file": "mz/zones/jesup-i-4-246.xml", "bands_sha256": "3ab8697279e470dc161fc43c288ed3df604b5bfd10b867cdf64f3e91333b0468",
+              "lines_sha256": "0c9ff3d2274dd1526491a0db027b92d949b2868400cf9c51e8395a04c5d9f8d4"},
+ "bands": 2,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 1-4 are the hung 'FIG. 2.—PAINTING ON A BOWLDER…' entry of the Explanation of Plate; the convention says each Fig. entry of a plate explanation is a band of its own, MainZone-Other, not a paragraph (MainZone-P)."}
+ ],
+ "notes": [],
+ "questions": []}

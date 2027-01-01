@@ -86,19 +86,19 @@
                     </TextLine>
 
                     
-                    <TextLine ID="mz_4-233_l8" HPOS="806" VPOS="2465" WIDTH="1031" HEIGHT="104" BASELINE="810 2530 1837 2526" TAGREFS="TYPE_1">
+                    <TextLine ID="mz_4-233_l8" HPOS="806" VPOS="2465" WIDTH="1274" HEIGHT="104" BASELINE="806 2530 2080 2530" TAGREFS="TYPE_1">
                         <Shape>
-                            <Polygon POINTS="810 2530 810 2561 1828 2569 1837 2526 1824 2465 806 2474 810 2530"/>
+                            <Polygon POINTS="806 2465 2080 2465 2080 2569 806 2569"/>
                         </Shape>
-                        <String CONTENT="1895 2"/>
+                        <String CONTENT="1895 2 2"/>
                     </TextLine>
 
                     
-                    <TextLine ID="mz_4-233_l10" HPOS="2292" VPOS="2474" WIDTH="1062" HEIGHT="91" BASELINE="2292 2530 3354 2530" TAGREFS="TYPE_1">
+                    <TextLine ID="mz_4-233_l10" HPOS="2292" VPOS="2474" WIDTH="1173" HEIGHT="91" BASELINE="2292 2530 3465 2530" TAGREFS="TYPE_1">
                         <Shape>
-                            <Polygon POINTS="3072 2478 3029 2478 2986 2478 2942 2478 2899 2478 2856 2478 2812 2478 2769 2478 2726 2478 2682 2478 2639 2478 2595 2478 2552 2478 2509 2478 2465 2478 2422 2478 2379 2478 2335 2478 2292 2478 2292 2530 2292 2565 3354 2565 3354 2530 3354 2478 3081 2474 3072 2478"/>
+                            <Polygon POINTS="2292 2474 3465 2474 3465 2565 2292 2565"/>
                         </Shape>
-                        <String CONTENT="1895"/>
+                        <String CONTENT="1895 4"/>
                     </TextLine>
 
                     
@@ -110,11 +110,11 @@
                     </TextLine>
 
                     
-                    <TextLine ID="mz_4-233_l13" HPOS="2292" VPOS="2552" WIDTH="1071" HEIGHT="95" BASELINE="2292 2604 3363 2604" TAGREFS="TYPE_1">
+                    <TextLine ID="mz_4-233_l13" HPOS="2292" VPOS="2552" WIDTH="1173" HEIGHT="95" BASELINE="2292 2604 3465 2604" TAGREFS="TYPE_1">
                         <Shape>
-                            <Polygon POINTS="2292 2604 2292 2647 3363 2647 3363 2604 3363 2552 2292 2552 2292 2604"/>
+                            <Polygon POINTS="2292 2552 3465 2552 3465 2647 2292 2647"/>
                         </Shape>
-                        <String CONTENT="1896"/>
+                        <String CONTENT="1896 3"/>
                     </TextLine>
 
                     

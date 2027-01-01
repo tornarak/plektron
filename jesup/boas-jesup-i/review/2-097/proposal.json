@@ -1,0 +1,319 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "117"
+    },
+    "2": {
+      "text": "in this room. Then the host sends messengers to invite the people. They"
+    },
+    "3": {
+      "text": "take staffs, and tie red cedar-bark round their heads, and go from house to"
+    },
+    "4": {
+      "text": "house, singing, “Nūyaxdēts wa nōnōspʼotstsēˊ he!” (“I wish to find some",
+      "native": "Nūyaxdēts wa nōnōspʼotstsēˊ he!",
+      "resolved": "ū = u+U+0304 | ō = o+U+0304 | ē = e+U+0304 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "29": {
+          "read": "“Nūyaxdēts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "52": {
+          "read": "a nōnōspʼotstsēˊ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "39": {
+          "read": "dēts wa nōnō",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "66": {
+          "read": "sēˊ he!” (“I",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "one who understands the winter ceremonial.”) This they repeat in every"
+    },
+    "6": {
+      "text": "house. Then they return to the host’s house, who sends them out again,"
+    },
+    "7": {
+      "text": "ordering them to sing, “Qōtsʼak˙îm totēts wa nōnōspʼotstsēˊ he!” (“I wish",
+      "native": "Qōtsʼak˙îm totēts wa nōnōspʼotstsēˊ he!",
+      "resolved": "ō = o+U+0304 | ʼ = U+02BC | ˙ = U+02D9 | î = i+U+0302 | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "44": {
+          "read": "“Qōtsʼak˙îm totēts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "nōnōspʼotstsēˊ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "the dancers would wash their hands.”) Again they return to his house."
+    },
+    "9": {
+      "text": "They are sent out once more with the message, “Xoētsak˙îmtotēts wa nōnō-",
+      "native": "Xoētsak˙îmtotēts wa nōnō-",
+      "resolved": "ē = e+U+0304 | ˙ = U+02D9 | î = i+U+0302 | ō = o+U+0304",
+      "second": {
+        "75": {
+          "read": "“Xoētsak˙îmtotēts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "nōnō-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "spʼotstsēˊ he!” (“I wish the dancers would make their hands tremble.”)",
+      "native": "spʼotstsēˊ he!",
+      "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "7": {
+          "read": "spʼotstsēˊ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "They return once more to the chief’s house, and are sent out again with the"
+    },
+    "12": {
+      "text": "message, “Tapamak˙tēts wa nōnōspʼotstsēˊ he!” (“I want the dancers to",
+      "native": "Tapamak˙tēts wa nōnōspʼotstsēˊ he!",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ō = o+U+0304 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "22": {
+          "read": "“Tapamak˙tēts",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "nōnōspʼotstsēˊ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "69": {
+          "read": "(“I",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "look at their hands.”) Now the dancers are ready, and come to the house."
+    },
+    "14": {
+      "text": "Then Ēˊxēm arises and dresses. He puts on a head-dress of birds’ skins,",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "11": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "ornamented with red cedar-bark. He is accompanied by women. Another"
+    },
+    "16": {
+      "text": "man, who is called Nusx˙iaˊmʟ, adorns himself with red cedar-bark. He",
+      "native": "Nusx˙iaˊmʟ",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "35": {
+          "read": "Nusx˙iaˊmʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "carries in his right hand a small baton covered with red cedar-bark. In his"
+    },
+    "18": {
+      "text": "left he carries a larger stick, on which he beats time with the small baton."
+    },
+    "19": {
+      "text": "He sits down, and now all the people enter. First of all, Ēˊxēm comes",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "88": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "in, accompanied by many women. Nusx˙iaˊmʟ begins to sing and to beat",
+      "native": "Nusx˙iaˊmʟ",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA | ʟ = U+029F"
+    },
+    "21": {
+      "text": "time, and Ēˊxēm shouts, “Ooo!” Ēˊxēm walks around the fire, keeping",
+      "native": "Ēˊxēm Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "15": {
+          "read": "and Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "44": {
+          "read": "“Ooo!” Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "it to his left, and shaking his bark. Before he begins the circuit, he gives"
+    },
+    "23": {
+      "text": "four jumps near the door. Four times he goes round the fire, and every"
+    },
+    "24": {
+      "text": "time he reaches the door he gives four jumps. As soon as he does so,"
+    },
+    "25": {
+      "text": "Nusx˙iaˊmʟ beats time slowly. When Ēˊxēm has finished his dance, the",
+      "native": "Nusx˙iaˊmʟ Ēˊxēm",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA | ʟ = U+029F | Ē = E+U+0304 | ē = e+U+0304",
+      "second": {
+        "55": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "people take him to a place near the door, and a woman sings near him."
+    },
+    "27": {
+      "text": "Nusx˙iaˊmʟ and the people join her, then she dances her winter dance.",
+      "native": "Nusx˙iaˊmʟ",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA | ʟ = U+029F"
+    },
+    "28": {
+      "text": "Before she quite finishes, the people make her stop, and another woman",
+      "as_printed": {
+        "finishes": "plain i with dot, not ɪ"
+      },
+      "second": {
+        "30": {
+          "read": "finishes,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "31": {
+          "read": "finishes,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "begins her dance. Nusx˙iaˊmʟ beats time, and the other people join his",
+      "native": "Nusx˙iaˊmʟ",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA | ʟ = U+029F"
+    },
+    "30": {
+      "text": "song. The people make her stop again. Thus a great many people perform"
+    },
+    "31": {
+      "text": "their dances. Now Ēˊxēm appears again, crying, “Ooo!” and Nusx˙iaˊmʟ",
+      "native": "Ēˊxēm Nusx˙iaˊmʟ",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304 | ˙ = U+02D9 | ʟ = U+029F",
+      "second": {
+        "30": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "beats time. Again he jumps four times to the right and four times to the"
+    },
+    "33": {
+      "text": "left when reaching the door. After this, two more men and two more"
+    },
+    "34": {
+      "text": "women perform their dances. After this has been done twice, Ēˊxēm stands",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "87": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "near the door, looking upward, and says, “They are very near now.” By"
+    },
+    "36": {
+      "text": "this time the whole house is full of people. He goes around the house"
+    },
+    "37": {
+      "text": "three times, dancing. Then he stays near the door, looking upward, saying"
+    },
+    "38": {
+      "text": "all the time, “They are near by.” When he reaches the door the fourth"
+    },
+    "39": {
+      "text": "time, he cries, “They have arrived! Now they are here, dancing on the"
+    },
+    "40": {
+      "text": "roof.” Ēˊxēm continues to dance in the house, in order to induce them to",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "13": {
+          "read": "of.” Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "come down. The first to come down is Xēmxēmalâˊoʟla, who stops at the",
+      "native": "Xēmxēmalâˊoʟla",
+      "resolved": "ē = e+U+0304 | â = a+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "64": {
+          "read": "Xēmxēmalâˊoʟla,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "rear of the house and sits down. Ēˊxēm continues to dance, and the others",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "49": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "enter in order. Ēˊxēm stands near them and says, “Now I have placed",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "second": {
+        "27": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

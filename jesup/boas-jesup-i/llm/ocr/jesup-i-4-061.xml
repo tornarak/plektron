@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-061.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-061.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-061" HPOS="546" VPOS="1239" WIDTH="3549" HEIGHT="5239"><TextLine ID="mz_4-061_l1" HPOS="983" VPOS="1239" WIDTH="2674" HEIGHT="108" BASELINE="988 1313 3657 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="988 1313 988 1347 3653 1339 3657 1304 3644 1239 983 1243 988 1313"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l2" HPOS="3900" VPOS="1248" WIDTH="178" HEIGHT="95" BASELINE="3900 1308 4078 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3900 1308 3900 1334 4073 1343 4078 1308 4078 1248 3900 1248 3900 1308"/>
+                        </Shape>
+                        <String CONTENT="219"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l3" HPOS="754" VPOS="1477" WIDTH="3332" HEIGHT="109" BASELINE="754 1547 4086 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 1547 754 1586 4086 1586 4086 1547 4086 1486 754 1477 754 1547"/>
+                        </Shape>
+                        <String CONTENT="Marmot robes were generally made of ten or twelve skins sewed together,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l4" HPOS="546" VPOS="1586" WIDTH="3536" HEIGHT="116" BASELINE="550 1668 4082 1659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 1668 550 1702 4078 1698 4082 1659 4073 1590 624 1586 619 1586 615 1586 546 1607 550 1668"/>
+                        </Shape>
+                        <String CONTENT="with or without the tails left on. All the seams between the skins were trimmed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l5" HPOS="550" VPOS="1724" WIDTH="3536" HEIGHT="95" BASELINE="550 1785 4086 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 1785 550 1819 4082 1819 4086 1785 4082 1724 550 1724 550 1785"/>
+                        </Shape>
+                        <String CONTENT="with buckskin fringe, and the edge around the robe was often treated in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l6" HPOS="554" VPOS="1845" WIDTH="3532" HEIGHT="96" BASELINE="554 1906 4086 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 1906 554 1941 4086 1941 4086 1906 4086 1845 554 1845 554 1906"/>
+                        </Shape>
+                        <String CONTENT="same manner. Some of the buffalo robes were dressed soft and white, the hair"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l7" HPOS="546" VPOS="1954" WIDTH="3536" HEIGHT="104" BASELINE="550 2027 4082 2019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 2027 550 2058 4078 2049 4082 2019 4073 1958 546 1954 550 2027"/>
+                        </Shape>
+                        <String CONTENT="being scraped off altogether, and one side of the robe painted with pictures."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l8" HPOS="550" VPOS="2054" WIDTH="3536" HEIGHT="121" BASELINE="554 2145 4086 2136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 2145 554 2175 4082 2166 4086 2136 4078 2080 3319 2080 3202 2054 3198 2054 3194 2054 3098 2075 2921 2054 2916 2054 2912 2054 2869 2075 2769 2054 2765 2054 2660 2075 2513 2054 2509 2054 2504 2054 2439 2075 1295 2058 1291 2058 871 2080 585 2058 580 2058 576 2058 572 2058 550 2075 554 2145"/>
+                        </Shape>
+                        <String CONTENT="Others were painted on the flesh side, while the hair side was worn next"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l9" HPOS="554" VPOS="2201" WIDTH="3524" HEIGHT="95" BASELINE="554 2262 4078 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 2262 554 2296 4078 2296 4078 2262 4078 2201 554 2201 554 2262"/>
+                        </Shape>
+                        <String CONTENT="the body. Beaver robes were made of from four to eight skins sewed together."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l10" HPOS="559" VPOS="2305" WIDTH="3523" HEIGHT="108" BASELINE="559 2374 4082 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="559 2374 559 2413 4082 2413 4082 2374 4082 2318 559 2305 559 2374"/>
+                        </Shape>
+                        <String CONTENT="They were often dressed quite white on the inside, and painted with animal or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l11" HPOS="550" VPOS="2413" WIDTH="3523" HEIGHT="130" BASELINE="554 2500 4073 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 2500 554 2543 4069 2535 4073 2487 4065 2431 1833 2413 1828 2413 550 2439 554 2500"/>
+                        </Shape>
+                        <String CONTENT="geometrical designs in red. In such cases they were worn with the hair side in,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l12" HPOS="550" VPOS="2556" WIDTH="3536" HEIGHT="96" BASELINE="550 2617 4086 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 2617 550 2652 4082 2652 4086 2617 4082 2556 550 2556 550 2617"/>
+                        </Shape>
+                        <String CONTENT="otherwise they were always worn with the hair side out. Many men wore light"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l13" HPOS="546" VPOS="2647" WIDTH="3536" HEIGHT="126" BASELINE="550 2734 4082 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 2734 550 2773 4078 2760 4082 2721 4073 2665 1724 2647 1720 2647 1716 2647 1711 2647 1677 2669 645 2652 641 2652 637 2652 546 2673 550 2734"/>
+                        </Shape>
+                        <String CONTENT="robes of finely dressed buck or doe skin, without hair, painted on one side with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l14" HPOS="546" VPOS="2777" WIDTH="3536" HEIGHT="126" BASELINE="550 2860 4082 2838" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 2860 550 2903 3341 2903 3341 2899 3553 2877 4047 2894 4052 2894 4056 2894 4060 2894 4082 2873 4082 2838 4073 2782 602 2777 598 2777 593 2777 546 2795 550 2860"/>
+                        </Shape>
+                        <String CONTENT="pictures (see Fig. 301). These robes were often made of only one skin or two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l15" HPOS="550" VPOS="2899" WIDTH="3528" HEIGHT="112" BASELINE="554 2959 4078 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 2959 550 2998 4069 3011 4078 2972 4073 2912 554 2899 554 2959"/>
+                        </Shape>
+                        <String CONTENT="skins sewed together, and were worn hanging over the left shoulder, the right"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l16" HPOS="546" VPOS="5052" WIDTH="3540" HEIGHT="122" BASELINE="550 5143 4086 5135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 5143 550 5174 4082 5169 4086 5135 4078 5070 879 5052 875 5052 546 5074 550 5143"/>
+                        </Shape>
+                        <String CONTENT="arm and shoulder being left naked. Larger ones were worn over both shoulders,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l17" HPOS="550" VPOS="5182" WIDTH="2882" HEIGHT="104" BASELINE="554 5247 3432 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 5247 550 5278 3423 5286 3432 5256 3428 5191 554 5182 554 5247"/>
+                        </Shape>
+                        <String CONTENT="tied at the breast, and covered the whole body from head to foot."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l18" HPOS="754" VPOS="5273" WIDTH="3319" HEIGHT="139" BASELINE="758 5364 4073 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 5364 754 5395 4065 5412 4073 5377 4073 5308 4026 5282 4021 5282 4017 5282 4013 5282 4008 5282 3952 5308 3835 5282 3831 5282 3709 5304 3683 5282 3679 5282 3675 5282 3384 5282 3380 5282 3376 5282 3298 5308 3111 5282 3107 5282 3103 5282 2999 5308 2734 5308 2678 5278 2673 5278 2669 5278 1971 5304 1863 5273 1859 5273 1854 5273 1685 5299 1590 5278 1586 5278 1581 5278 1577 5278 1529 5304 1040 5304 1014 5278 1009 5278 1005 5278 1001 5278 996 5278 992 5278 962 5299 814 5278 810 5278 806 5278 758 5295 758 5364"/>
+                        </Shape>
+                        <String CONTENT="Ponchos were made of different skins, chiefly coyote (Plate XVIII, Fig. 2),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l19" HPOS="550" VPOS="5408" WIDTH="3528" HEIGHT="121" BASELINE="554 5494 4078 5481" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 5494 554 5529 4073 5529 4078 5481 4069 5421 576 5408 572 5408 567 5408 563 5408 563 5412 550 5421 554 5494"/>
+                        </Shape>
+                        <String CONTENT="fox, wolf, etc., and were decorated with a fringe of buckskin and feathers. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l20" HPOS="550" VPOS="5516" WIDTH="3536" HEIGHT="130" BASELINE="554 5616 4086 5598" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4069 5538 3991 5516 3987 5516 3982 5516 3978 5516 3930 5538 3878 5516 3874 5516 3870 5516 3865 5516 3861 5516 3831 5542 3419 5542 3358 5516 3354 5516 3350 5516 3345 5516 3302 5538 3254 5516 3250 5516 3246 5516 3241 5516 3176 5542 3055 5520 3051 5520 3046 5520 2986 5542 2244 5525 2240 5525 2236 5525 2231 5525 2201 5546 1438 5525 1434 5525 1430 5525 1339 5551 1087 5529 1083 5529 550 5555 554 5616 554 5646 4082 5637 4086 5598 4082 5577 4069 5538"/>
+                        </Shape>
+                        <String CONTENT="were generally lined with buckskin. Some men wore the whole or part of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l21" HPOS="550" VPOS="5642" WIDTH="3536" HEIGHT="121" BASELINE="554 5737 4086 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 5737 554 5763 4082 5759 4086 5720 4073 5646 2691 5663 2478 5642 2474 5642 2470 5642 2465 5642 2435 5668 1971 5668 1833 5646 1828 5646 1824 5646 1755 5668 1677 5646 1672 5646 1668 5646 1664 5646 1607 5668 1443 5646 1438 5646 1226 5672 1135 5650 1131 5650 1126 5650 754 5672 602 5650 598 5650 593 5650 589 5650 550 5668 554 5737"/>
+                        </Shape>
+                        <String CONTENT="skin of their guardian in this manner. If it were that of a bird or small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l22" HPOS="554" VPOS="5759" WIDTH="3532" HEIGHT="125" BASELINE="559 5850 4086 5841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="559 5850 559 5884 4082 5876 4086 5841 4078 5780 2478 5759 2474 5759 2309 5780 754 5763 749 5763 554 5785 559 5850"/>
+                        </Shape>
+                        <String CONTENT="quadruped, it looked more like a necklace than a poncho, and in fact was often"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l23" HPOS="559" VPOS="5884" WIDTH="3532" HEIGHT="117" BASELINE="563 5971 4091 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 5971 563 6001 4086 5993 4091 5958 4082 5889 658 5884 654 5884 650 5884 559 5906 563 5971"/>
+                        </Shape>
+                        <String CONTENT="called a necklace. The head of the animal was always in front, and the tail"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l24" HPOS="559" VPOS="6014" WIDTH="3523" HEIGHT="104" BASELINE="563 6084 4082 6075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 6084 563 6118 4078 6110 4082 6075 4073 6014 559 6014 563 6084"/>
+                        </Shape>
+                        <String CONTENT="behind; and if the skin were that of a large bird, a wing lay on each shoulder."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l25" HPOS="563" VPOS="6131" WIDTH="3532" HEIGHT="109" BASELINE="563 6201 4095 6201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 6201 563 6240 4095 6240 4095 6201 4095 6140 563 6131 563 6201"/>
+                        </Shape>
+                        <String CONTENT="Ponchos and cloaks were occasionally made of Alectoria jubata L., the hairlike"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l26" HPOS="550" VPOS="6235" WIDTH="3541" HEIGHT="122" BASELINE="554 6326 4091 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 6326 554 6357 4086 6344 4091 6309 4078 6235 550 6253 554 6326"/>
+                        </Shape>
+                        <String CONTENT="lichen that hangs from trees. In rainy weather, ponchos and cloaks made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-061_l27" HPOS="554" VPOS="6348" WIDTH="3537" HEIGHT="130" BASELINE="559 6443 4091 6430" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="559 6443 559 6478 4091 6465 4091 6430 4082 6370 3029 6348 3025 6348 2821 6370 1859 6352 1854 6352 1724 6374 754 6357 749 6357 554 6378 559 6443"/>
+                        </Shape>
+                        <String CONTENT="sagebrush or willow bark, and sometimes others made of cedar-bark, which were"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

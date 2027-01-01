@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "0@10", "images": 2, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[0, 718, 921, 1328, 1131]], "reason": "dash spacing in heading III. - ARCH"}
 {"action": "sheets", "only": "37", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[37, 1999, 5931, 2485, 6114]]}
 {"action": "pairs", "images": 2, "boxes": [["3-005", 19, 3674, 3805, 4078, 3973, 4], ["3-005", 27, 3860, 4731, 4079, 4907, 4], ["3-005", 33, 3677, 5436, 4079, 5604, 2]], "labels": ["19", "27", "33"]}
+{"action": "pairs", "images": 1, "boxes": [["3-005", 0, 1115, 921, 1928, 1131, 2]], "labels": ["0"]}

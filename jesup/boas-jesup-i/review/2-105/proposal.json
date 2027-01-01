@@ -1,0 +1,157 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "125"
+    },
+    "2": {
+      "text": "follow either father or mother, but that it had not the right to use the"
+    },
+    "3": {
+      "text": "property of both parents. It seems to my mind that the former method was"
+    },
+    "4": {
+      "text": "more likely to develop under the existing social conditions, and that to this"
+    },
+    "5": {
+      "text": "reason we must ascribe the development of an endogamic system among the"
+    },
+    "6": {
+      "text": "Bella Coola. The occurrence of endogamic marriage among this tribe is"
+    },
+    "7": {
+      "text": "quite isolated on the Pacific coast. All the other tribes have exogamic insti-"
+    },
+    "8": {
+      "text": "tutions, and by this means preserve their property rights. It is interesting to"
+    },
+    "9": {
+      "text": "note that the southern Kwakiutl, who originally seem to have been organized"
+    },
+    "10": {
+      "text": "in village communities, have adopted exogamic institutions; but there is a"
+    },
+    "11": {
+      "text": "notable difference, in the organization of the village community, between the"
+    },
+    "12": {
+      "text": "Bella Coola and the Kwakiutl. Among the Bella Coola we generally find"
+    },
+    "13": {
+      "text": "four ancestors to each village, —usually three men and one woman. It is"
+    },
+    "14": {
+      "text": "true that these are generally called brothers and sister, but they were created"
+    },
+    "15": {
+      "text": "independently by Sᴇnx, and are therefore not necessarily considered as blood",
+      "native": "Sᴇnx",
+      "resolved": "ᴇ = U+1D07",
+      "as_typed": "independently by {Se_nx}, and are therefore not necessarily considered as blood",
+      "second": {
+        "25": {
+          "read": "Sᴇnx,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "relations. Among the Kwakiutl the village community are considered the"
+    },
+    "17": {
+      "text": "descendants of one single being; consequently, among the latter tribe they"
+    },
+    "18": {
+      "text": "are all relatives, who are forbidden to intermarry; while among the Bella"
+    },
+    "19": {
+      "text": "Coola they are not relatives, and may intermarry."
+    },
+    "20": {
+      "text": "My inference is, therefore, that the curious social system of the Bella"
+    },
+    "21": {
+      "text": "Coola developed through the influence of the customs of the Coast tribes"
+    },
+    "22": {
+      "text": "upon the loose social unit of the Salish village community. The possession"
+    },
+    "23": {
+      "text": "of clan traditions was felt as a great advantage, and consequently the desire"
+    },
+    "24": {
+      "text": "developed to possess clan traditions. These were acquired partly by inter-"
+    },
+    "25": {
+      "text": "marriage with the Coast tribes, as is shown by the fact that many of these"
+    },
+    "26": {
+      "text": "traditions are borrowed from these tribes, partly by independent invention."
+    },
+    "27": {
+      "text": "The desire to guard the traditions which were once acquired led to the"
+    },
+    "28": {
+      "text": "development of endogamic institutions, in order to prevent the spread of the"
+    },
+    "29": {
+      "text": "traditions over the whole tribe."
+    },
+    "30": {
+      "text": "The jealousy with which the traditions are guarded has had the effect"
+    },
+    "31": {
+      "text": "of making each family try to prevent other families from knowing its own"
+    },
+    "32": {
+      "text": "clan tradition. For this reason the clan traditions of the whole tribe are"
+    },
+    "33": {
+      "text": "remarkably inconsistent. We find, for instance, that the well-known"
+    },
+    "34": {
+      "text": "raven legend of the northern Coast tribes has been utilized by many families"
+    },
+    "35": {
+      "text": "as a family tradition. But while one family uses one part of the tradition,"
+    },
+    "36": {
+      "text": "other families use other parts of the same tradition. Thus it happens that"
+    },
+    "37": {
+      "text": "among the Bella Coola we find the most contradictory myths in regard to"
+    },
+    "38": {
+      "text": "important events in the world’s history. Some families maintain that the"
+    },
+    "39": {
+      "text": "Raven liberated the sun, while, according to another one, the Mink was"
+    },
+    "40": {
+      "text": "essential in bringing about the present state of affairs. Still others say that"
+    },
+    "41": {
+      "text": "Tōtosōˊnx, during his travels, caused the sun to appear. The discrepancies",
+      "native": "Tōtosōˊnx",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "7": {
+          "read": "Tōtosōˊnx,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "in the traditions referring to the visit of the Mink and Wasp to their father,"
+    },
+    "43": {
+      "text": "the Sun, are also very remarkable. Although a considerable amount of"
+    }
+  }
+}

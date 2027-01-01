@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-065.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-065.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-065" HPOS="684" VPOS="1508" WIDTH="3589" HEIGHT="5234"><TextLine ID="mz_4-065_l1" HPOS="1135" VPOS="1508" WIDTH="2678" HEIGHT="104" BASELINE="1135 1577 3813 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1577 1135 1612 3813 1612 3813 1577 3813 1508 1135 1508 1135 1577"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l2" HPOS="4039" VPOS="1512" WIDTH="190" HEIGHT="113" BASELINE="4039 1577 4229 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4039 1577 4039 1599 4160 1625 4164 1625 4169 1625 4229 1603 4229 1577 4229 1512 4039 1512 4039 1577"/>
+                        </Shape>
+                        <String CONTENT="223"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l3" HPOS="684" VPOS="1737" WIDTH="3550" HEIGHT="121" BASELINE="689 1824 4234 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4221 1746 936 1737 901 1741 858 1746 814 1750 771 1754 728 1759 684 1763 689 1824 689 1858 4229 1845 4234 1811 4229 1793 4221 1746"/>
+                        </Shape>
+                        <String CONTENT="rings were not used by the tribe, although they are said to have been worn by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l4" HPOS="689" VPOS="1871" WIDTH="3549" HEIGHT="104" BASELINE="689 1936 4238 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 1936 689 1975 4238 1975 4238 1936 4238 1880 689 1871 689 1936"/>
+                        </Shape>
+                        <String CONTENT="both men and women of the southern Lillooet. Labrets, or lip-ornaments, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l5" HPOS="684" VPOS="1975" WIDTH="676" HEIGHT="113" BASELINE="689 2062 1360 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2062 689 2088 1360 2080 1360 2054 1352 1997 1018 1975 1014 1975 684 2001 689 2062"/>
+                        </Shape>
+                        <String CONTENT="also unknown."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l6" HPOS="892" VPOS="2080" WIDTH="3346" HEIGHT="134" BASELINE="897 2175 4238 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="897 2175 897 2214 4234 2201 4238 2162 4229 2106 4047 2080 4043 2080 4039 2080 3991 2101 3961 2080 3956 2080 3952 2080 3948 2080 3943 2080 3939 2080 3913 2106 3501 2106 3449 2080 3445 2080 3441 2080 3328 2101 3276 2080 3272 2080 3267 2080 3107 2106 2127 2084 2123 2084 2119 2084 2067 2106 2015 2084 2010 2084 2006 2084 2002 2084 1937 2114 1217 2114 1183 2088 1178 2088 1174 2088 1170 2088 892 2106 897 2175"/>
+                        </Shape>
+                        <String CONTENT="Necklaces were composed chiefly of shells, claws, seeds of cactus and Elæ-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l7" HPOS="684" VPOS="2205" WIDTH="3550" HEIGHT="126" BASELINE="689 2296 4234 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 2296 689 2331 4229 2322 4234 2283 4225 2227 3133 2205 3129 2205 3124 2205 3042 2227 2028 2210 2023 2210 1859 2231 1274 2214 1269 2214 684 2236 689 2296"/>
+                        </Shape>
+                        <String CONTENT="agnus argentea Pursh., or small, flat, circular horn or bone beads strung on a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l8" HPOS="693" VPOS="2344" WIDTH="3545" HEIGHT="100" BASELINE="693 2409 4238 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 2409 693 2444 4238 2444 4238 2409 4238 2353 693 2344 693 2409"/>
+                        </Shape>
+                        <String CONTENT="buckskin or bark thong. Sometimes several of these necklaces were worn to-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l9" HPOS="693" VPOS="2452" WIDTH="3545" HEIGHT="126" BASELINE="697 2535 4238 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2535 697 2578 4234 2556 4238 2522 4225 2452 693 2470 697 2535"/>
+                        </Shape>
+                        <String CONTENT="gether, covering the chest from the neck almost to the waist, and by men and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l10" HPOS="693" VPOS="2561" WIDTH="3541" HEIGHT="121" BASELINE="697 2652 4234 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2652 697 2682 4229 2678 4234 2639 4225 2582 3350 2561 3345 2561 3042 2582 1109 2569 1105 2569 693 2591 697 2652"/>
+                        </Shape>
+                        <String CONTENT="women alike. Girls and young women used the cactus-flowers, which they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l11" HPOS="693" VPOS="2682" WIDTH="3545" HEIGHT="117" BASELINE="697 2769 4238 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2769 697 2799 4234 2795 4238 2760 4229 2699 745 2682 741 2682 736 2682 693 2699 697 2769"/>
+                        </Shape>
+                        <String CONTENT="threaded on bark. Necklaces for men were also made of animal skin twisted."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l12" HPOS="702" VPOS="2795" WIDTH="3540" HEIGHT="125" BASELINE="706 2890 4242 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 2890 706 2920 4238 2907 4242 2877 4238 2816 4199 2795 4195 2795 4190 2795 4186 2795 4182 2795 4121 2816 4052 2795 4047 2795 4043 2795 4039 2795 3991 2821 3475 2821 3415 2795 3410 2795 3406 2795 3211 2816 3068 2795 3064 2795 3059 2795 3055 2795 3025 2821 2908 2799 2903 2799 2899 2799 2821 2821 2791 2799 2786 2799 2782 2799 2778 2799 2773 2799 2717 2821 2348 2799 2344 2799 1876 2825 1729 2803 1724 2803 1573 2825 1456 2803 1451 2803 1265 2825 1135 2803 1131 2803 1027 2825 702 2816 706 2890"/>
+                        </Shape>
+                        <String CONTENT="These often had pendant eagle-feathers attached a few inches apart, on both"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l13" HPOS="697" VPOS="2916" WIDTH="3550" HEIGHT="121" BASELINE="702 3007 4247 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3007 702 3037 4242 3029 4247 2998 4238 2938 2474 2916 2470 2916 2465 2916 2409 2942 697 2942 702 3007"/>
+                        </Shape>
+                        <String CONTENT="front and back. Others had only four feathers, two of which hung over the left"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l14" HPOS="697" VPOS="3059" WIDTH="3550" HEIGHT="95" BASELINE="702 3124 4247 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 3089 702 3124 702 3154 4242 3146 4247 3115 4238 3059 715 3059 697 3089"/>
+                        </Shape>
+                        <String CONTENT="breast, and two over the right breast. Later, necklaces were composed almost"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l15" HPOS="702" VPOS="3176" WIDTH="3545" HEIGHT="100" BASELINE="702 3237 4247 3237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3237 702 3276 4247 3276 4247 3237 4247 3176 702 3176 702 3237"/>
+                        </Shape>
+                        <String CONTENT="entirely of large and small colored beads obtained from the Hudson Bay Com-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l16" HPOS="693" VPOS="3267" WIDTH="3536" HEIGHT="125" BASELINE="697 3358 4229 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 3323 697 3358 693 3392 4225 3392 4229 3366 4229 3297 4156 3271 4151 3271 4147 3271 3987 3293 3926 3271 3922 3271 3917 3271 3497 3293 3384 3271 3380 3271 3376 3271 3315 3293 3207 3271 3202 3271 3068 3293 3033 3271 3029 3271 3025 3271 3020 3271 3016 3271 2968 3293 2942 3271 2938 3271 2934 3271 2929 3271 2925 3271 2851 3293 2773 3271 2769 3271 2765 3271 2760 3271 2708 3293 2218 3293 2188 3267 2184 3267 2179 3267 2175 3267 2015 3293 1607 3293 1568 3267 1564 3267 1560 3267 1555 3267 1451 3293 1139 3293 1109 3267 1105 3267 1100 3267 1096 3267 1092 3267 1048 3289 715 3289 697 3323"/>
+                        </Shape>
+                        <String CONTENT="pany or from the Okanagon. Others were made of shell beads and dentalia (Fig."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l17" HPOS="710" VPOS="3397" WIDTH="3532" HEIGHT="121" BASELINE="715 3483 4242 3466" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 3483 715 3518 4242 3505 4242 3466 4234 3397 1594 3397 1590 3397 1586 3397 1534 3418 853 3401 849 3401 710 3423 715 3483"/>
+                        </Shape>
+                        <String CONTENT="199). Sometimes pieces of sheet-copper about three inches square were attached"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l18" HPOS="710" VPOS="4948" WIDTH="3554" HEIGHT="130" BASELINE="715 5044 4264 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4177 4953 4134 4953 4125 4953 4073 4966 4052 4953 4047 4953 4004 4953 3974 4966 3757 4953 3744 4953 3701 4953 3657 4953 3614 4953 3571 4953 3536 4953 3428 4966 3397 4953 3397 4953 3354 4953 3350 4953 3332 4970 3072 4970 3003 4948 2999 4948 2994 4948 2990 4948 2929 4970 2808 4948 2804 4948 2799 4948 2795 4948 2760 4974 2530 4974 2457 4948 2452 4948 2448 4948 2444 4948 2383 4970 2305 4948 2301 4948 2296 4948 2123 4970 1997 4948 1993 4948 1854 4974 1737 4953 1733 4953 1126 4974 992 4953 988 4953 849 4974 780 4961 754 4974 710 4996 715 5044 715 5078 4260 5065 4264 5031 4260 4970 4203 4953 4177 4953"/>
+                        </Shape>
+                        <String CONTENT="to necklaces. Still other necklaces fit close to the throat, and consist of buckskin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l19" HPOS="710" VPOS="5074" WIDTH="3554" HEIGHT="121" BASELINE="715 5165 4264 5152" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 5165 715 5195 4260 5182 4264 5152 4255 5087 1915 5074 1911 5074 1906 5074 1902 5074 1872 5096 1122 5078 1118 5078 710 5100 715 5165"/>
+                        </Shape>
+                        <String CONTENT="ornamented with bead-work (Fig. 200). The specimen here shown is scented"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l20" HPOS="719" VPOS="5191" WIDTH="3545" HEIGHT="117" BASELINE="723 5278 4264 5269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 5278 723 5308 4260 5299 4264 5269 4255 5208 806 5191 801 5191 797 5191 719 5213 723 5278"/>
+                        </Shape>
+                        <String CONTENT="with castoria. Some of these tight-fitting necklaces are made of strings of but-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l21" HPOS="723" VPOS="5334" WIDTH="3537" HEIGHT="95" BASELINE="723 5390 4260 5390" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 5390 723 5429 4255 5429 4260 5390 4255 5334 723 5334 723 5390"/>
+                        </Shape>
+                        <String CONTENT="tons and beads. A necklace in common use was made of the claws of the grisly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l22" HPOS="719" VPOS="5442" WIDTH="3549" HEIGHT="104" BASELINE="719 5512 4268 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 5512 719 5546 4268 5546 4268 5512 4268 5451 719 5442 719 5512"/>
+                        </Shape>
+                        <String CONTENT="bear. These were worn by such shamans only as laid claim to the grisly bear as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l23" HPOS="723" VPOS="5568" WIDTH="3545" HEIGHT="104" BASELINE="723 5633 4268 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 5633 723 5672 4268 5672 4268 5633 4268 5568 723 5568 723 5633"/>
+                        </Shape>
+                        <String CONTENT="their guardian spirit, or by hunters who had killed this animal, and who thus made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l24" HPOS="719" VPOS="5681" WIDTH="945" HEIGHT="104" BASELINE="723 5746 1664 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 5746 719 5776 1655 5785 1664 5754 1659 5689 723 5681 723 5746"/>
+                        </Shape>
+                        <String CONTENT="known their bravery."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l25" HPOS="918" VPOS="5798" WIDTH="3355" HEIGHT="104" BASELINE="923 5871 4273 5863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="923 5871 923 5902 4268 5893 4273 5863 4260 5798 918 5802 923 5871"/>
+                        </Shape>
+                        <String CONTENT="In later days, bracelets and anklets were worn, — the former by men and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l26" HPOS="719" VPOS="5910" WIDTH="3549" HEIGHT="113" BASELINE="723 5993 4268 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 5993 723 6023 4264 6014 4268 5980 4260 5915 1118 5910 1113 5910 719 5932 723 5993"/>
+                        </Shape>
+                        <String CONTENT="women, the latter by women only. They were of brass or copper, round and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l27" HPOS="723" VPOS="6023" WIDTH="3541" HEIGHT="113" BASELINE="728 6105 4264 6097" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 6105 728 6136 4260 6127 4264 6097 4255 6040 767 6023 762 6023 758 6023 754 6023 723 6036 728 6105"/>
+                        </Shape>
+                        <String CONTENT="thin. The ends met around the wrists and ankles. Women wore from two to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l28" HPOS="723" VPOS="6136" WIDTH="3545" HEIGHT="121" BASELINE="728 6227 4268 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 6227 728 6257 4264 6248 4268 6214 4260 6157 3211 6136 3207 6136 2999 6157 2296 6140 2292 6140 723 6162 728 6227"/>
+                        </Shape>
+                        <String CONTENT="four on each arm and one or two anklets on each foot. The men wore only one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l29" HPOS="723" VPOS="6274" WIDTH="3541" HEIGHT="104" BASELINE="728 6344 4264 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 6344 728 6378 4260 6374 4264 6335 4255 6274 723 6274 728 6344"/>
+                        </Shape>
+                        <String CONTENT="bracelet on each arm. These rings were obtained from the Hudson Bay Company"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l30" HPOS="723" VPOS="6400" WIDTH="3550" HEIGHT="95" BASELINE="723 6461 4273 6461" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 6461 723 6495 4273 6495 4273 6461 4273 6400 723 6400 723 6461"/>
+                        </Shape>
+                        <String CONTENT="or from other Indian tribes. Finger-rings came into use with the advent of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l31" HPOS="728" VPOS="6517" WIDTH="3536" HEIGHT="113" BASELINE="728 6586 4264 6586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 6586 728 6612 4255 6630 4264 6586 4260 6517 728 6517 728 6586"/>
+                        </Shape>
+                        <String CONTENT="Hudson Bay Company. The ordinary finger and ear rings, so common among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-065_l32" HPOS="723" VPOS="6612" WIDTH="2830" HEIGHT="130" BASELINE="728 6703 3553 6690" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 6651 728 6703 728 6742 3549 6729 3553 6690 3545 6630 1668 6612 1664 6612 1508 6634 780 6617 775 6617 771 6617 736 6630 723 6651"/>
+                        </Shape>
+                        <String CONTENT="the whites, are very little used by either the men or the women."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

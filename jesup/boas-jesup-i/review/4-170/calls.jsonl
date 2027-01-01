@@ -2,3 +2,4 @@
 {"action": "sheets", "only": "23", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[23, 1062, 4170, 4835, 4326]]}
 {"action": "zoom", "zoom": 4, "only": "23@27,23@35", "images": 2, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[23, 1891, 4170, 2501, 4326], [23, 2215, 4170, 2825, 4326]], "reason": "read the word the draft keys tpols"}
 {"action": "pairs", "images": 1, "boxes": [["4-170", 23, 2038, 4170, 2298, 4326, 4]], "labels": ["23"]}
+{"action": "pairs", "images": 1, "boxes": [["4-170", 23, 2038, 4170, 2298, 4326, 4]], "labels": ["23"]}

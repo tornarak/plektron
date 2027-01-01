@@ -1,0 +1,1015 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "49"
+    },
+    "2": {
+      "text": "VILLAGE."
+    },
+    "3": {
+      "text": "LOCATION."
+    },
+    "4": {
+      "text": "ANCESTORS."
+    },
+    "5": {
+      "text": "6. Ōsmax mik˙êˊʟp",
+      "native": "Ōsmax mik˙êˊʟp",
+      "resolved": "Ō = O+U+0304 | ˙ = U+02D9 | ê = e+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "6. {?O=smax} {?mik*e+'l_p}",
+      "second": {
+        "58": {
+          "read": "Ōsmax mik˙êˊʟp",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "North side, at mouth of Bella Coola"
+    },
+    "7": {
+      "text": "River, above No. 5."
+    },
+    "8": {
+      "text": "7. Tx˙ēˊîx˙tskunē",
+      "native": "Tx˙ēˊîx˙tskunē",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "as_typed": "7. {?Tx*e='i+x*tskune=}",
+      "second": {
+        "58": {
+          "read": "Tx˙ēˊîx˙tskunē",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "North side, at mouth of Bella Coola"
+    },
+    "10": {
+      "text": "River, above No. 6."
+    },
+    "11": {
+      "text": "8. Selkuˊta",
+      "native": "Selkuˊta",
+      "resolved": "ˊ = U+02CA",
+      "as_typed": "8. {?Selku'ta}",
+      "second": {
+        "63": {
+          "read": "Selkuˊta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "North side, at mouth of Bella Coola"
+    },
+    "13": {
+      "text": "River, above No. 7."
+    },
+    "14": {
+      "text": "9. Saˊqta",
+      "native": "Saˊqta",
+      "resolved": "ˊ = U+02CA",
+      "as_typed": "9. {?Sa'qta}",
+      "second": {
+        "66": {
+          "read": "Saˊqta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "North side, at mouth of Bella Coola"
+    },
+    "16": {
+      "text": "River, above No. 8."
+    },
+    "17": {
+      "text": "10. Stsk˙ēˊiʟ",
+      "native": "Stsk˙ēˊiʟ",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "10. {?Stsk*e='il_}",
+      "as_printed": {
+        "Stsk˙ēˊiʟ": "˙ after k, ē with macron, ˊ, plain i, small-cap ʟ"
+      },
+      "second": {
+        "65": {
+          "read": "Stsk˙ēˊiʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "South side, near mouth of Bella Coola"
+    },
+    "19": {
+      "text": "River."
+    },
+    "20": {
+      "text": "Qʼêēˊt.",
+      "native": "Qʼêēˊt",
+      "resolved": "ʼ = U+02BC | ê = e+U+0302 | ē = e+U+0304 | ˊ = U+02CA",
+      "as_typed": "{?Qa_1e+e='t}.",
+      "as_printed": {
+        "Qʼêēˊt": "ˊ printed after ē"
+      },
+      "second": {
+        "43": {
+          "read": "Qʼêēˊt.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "11. Qʼōˊmqūtîs",
+      "native": "Qʼōˊmqūtîs",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ū = u+U+0304 | î = i+U+0302",
+      "as_typed": "11. {?Qa_1o='mqu=ti+s}",
+      "as_printed": {
+        "Qʼōˊmqūtîs": "ˊ after ō with ū and î printed"
+      },
+      "second": {
+        "64": {
+          "read": "11. Qʼōˊmqūtîs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "South side, near mouth of Bella Coola"
+    },
+    "23": {
+      "text": "River, above No. 10."
+    },
+    "24": {
+      "text": "Xēˊmlaix˙, Ōˊmqʼōmki-",
+      "native": "Xēˊmlaix˙ Ōˊmqʼōmki-",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | Ō = O+U+0304 | ʼ = U+02BC | ō = o+U+0304",
+      "as_typed": "{?Xe='mlaix*}, {?O='mqa_1o=mki}-",
+      "as_printed": {
+        "Xēˊmlaix˙": "ˊ printed after ē, none after i",
+        "Ōˊmqʼōmkilik˙a": "ˊ printed after Ō; line breaks mki- / lik˙a"
+      },
+      "second": {
+        "21": {
+          "read": "Xēˊmlaix˙, lik˙a, and",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "74": {
+          "read": "Ōˊmqʼōmki- their sister",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "Ōˊmqʼōmki- their sister",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "lik˙a, and their sister",
+      "native": "lik˙a",
+      "resolved": "˙ = U+02D9",
+      "as_typed": "{?lik*a}, and their sister",
+      "second": {
+        "13": {
+          "read": "lik˙a, and",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "Sxēmāˊna.",
+      "native": "Sxēmāˊna",
+      "resolved": "ē = e+U+0304 | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "{?Sxe=ma='na}.",
+      "second": {
+        "50": {
+          "read": "Sxēmāˊna.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "(Nos. 4-11 jointly are called Nuxaˊlk˙!.)",
+      "native": "Nuxaˊlk˙!",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ! = U+0021",
+      "as_typed": "(Nos. 4-11 jointly are called {?Nuxa'lk*!}.)",
+      "as_printed": {
+        "Nuxaˊlk˙!": "! letter printed after k˙"
+      },
+      "second": {
+        "84": {
+          "read": "Nuxaˊlk˙!.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "12. Sᴇnxʟ",
+      "native": "Sᴇnxʟ",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F",
+      "as_typed": "12. {?Se_nxl_}",
+      "as_printed": {
+        "Sᴇnxʟ": "small-cap ᴇ and ʟ"
+      },
+      "second": {
+        "72": {
+          "read": "Sᴇnxʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "About one mile above Nuxaˊlk˙!.",
+      "native": "Nuxaˊlk˙!",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ! = U+0021",
+      "as_typed": "About one mile above {?Nuxa'lk*!}.",
+      "as_printed": {
+        "Nuxaˊlk˙!": "! letter printed after k˙"
+      },
+      "second": {
+        "82": {
+          "read": "Nuxaˊlk˙!.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "83": {
+          "read": "Nuxaˊlk˙!.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "Yuyōˊlkumai, Anuxēˊm-",
+      "native": "Yuyōˊlkumai Anuxēˊm-",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "as_typed": "{?Yuyo='lkumai}, {?Anuxe='m}-",
+      "as_printed": {
+        "Yuyōˊlkumai": "ˊ printed after ō",
+        "Anuxēˊm": "ē with macron and ˊ"
+      },
+      "second": {
+        "26": {
+          "read": "Yuyōˊlkumai, laix˙,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "Anuxēˊm- and",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "Anuxēˊm- and",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "laix˙, Sᴇnxalōˊoʟla, and",
+      "native": "laix˙ Sᴇnxalōˊoʟla",
+      "resolved": "˙ = U+02D9 | ᴇ = U+1D07 | ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "{?laix*}, {?Se_nxalo='ol_la}, and",
+      "as_printed": {
+        "Sᴇnxalōˊoʟla": "small-cap ᴇ and ʟ, ō with macron and ˊ",
+        "laix˙": "the scan prints it so; looked at beside the near word by the coordinator"
+      },
+      "second": {
+        "54": {
+          "read": "Sᴇnxalōˊoʟla,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "laix˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "their sister Nusk˙îˊm-",
+      "native": "Nusk˙îˊm-",
+      "resolved": "˙ = U+02D9 | î = i+U+0302 | ˊ = U+02CA",
+      "as_typed": "their sister {?Nusk*i+'m}-",
+      "second": {
+        "79": {
+          "read": "Nusk˙îˊm-",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "27": {
+          "read": "their sister",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "naʟ.",
+      "native": "naʟ",
+      "resolved": "ʟ = U+029F",
+      "as_typed": "{?nal_}.",
+      "second": {
+        "50": {
+          "read": "their naʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "13. Tsomōˊoʟ",
+      "native": "Tsomōˊoʟ",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "13. {?Tsomo='ol_}",
+      "second": {
+        "66": {
+          "read": "13. Tsomōˊoʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "On Bella Coola River, above No. 12."
+    },
+    "36": {
+      "text": "Nōˊak˙ila, Tsxʟᴇmʟma-",
+      "native": "Nōˊak˙ila Tsxʟᴇmʟma-",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F | ᴇ = U+1D07",
+      "as_typed": "{?No='ak*ila}, {?Tsxl_e_ml_ma}-",
+      "as_printed": {
+        "Nōˊak˙ila": "ˊ printed after ō; plain i"
+      },
+      "second": {
+        "21": {
+          "read": "Nōˊak˙ila,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "Tsxʟᴇmʟma-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "k˙aiˊx˙, and their sister",
+      "native": "k˙aiˊx˙",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA",
+      "as_typed": "{?k*ai'x*}, and their sister",
+      "second": {
+        "16": {
+          "read": "k˙aiˊx˙, and",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "Snutk˙ʼanaˊls.",
+      "native": "Snutk˙ʼanaˊls",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "as_typed": "{?Snutk*a_1ana'ls}.",
+      "second": {
+        "50": {
+          "read": "Snutk˙ʼanaˊls.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "14. Snūˊtʼᴇle",
+      "native": "Snūˊtʼᴇle",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ᴇ = U+1D07",
+      "as_typed": "14. {?Snu='ta_1e_le}",
+      "as_printed": {
+        "Snūˊtʼᴇle": "ū with macron, ˊ, ʼ, small-cap ᴇ"
+      },
+      "second": {
+        "65": {
+          "read": "Snūˊtʼᴇle",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "On Bella Coola River, above No. 13."
+    },
+    "41": {
+      "text": "ʟuk˙laiˊx˙.",
+      "native": "ʟuk˙laiˊx˙",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ˊ = U+02CA",
+      "as_typed": "{?l_uk*lai'x*}.",
+      "second": {
+        "50": {
+          "read": "ʟuk˙laiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "15. Nūk˙īˊts",
+      "native": "Nūk˙īˊts",
+      "resolved": "ū = u+U+0304 | ˙ = U+02D9 | ī = i+U+0304 | ˊ = U+02CA",
+      "as_typed": "15. {?Nu=k*i='ts}",
+      "as_printed": {
+        "Nūk˙īˊts": "macrons printed on ū and ī"
+      },
+      "second": {
+        "66": {
+          "read": "Nūk˙īˊts",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "On Bella Coola River, above No. 14."
+    },
+    "44": {
+      "text": "ʟxumtᴇnēˊm.",
+      "native": "ʟxumtᴇnēˊm",
+      "resolved": "ʟ = U+029F | ᴇ = U+1D07 | ē = e+U+0304 | ˊ = U+02CA",
+      "as_typed": "{?l_xumte_ne='m}.",
+      "as_printed": {
+        "ʟxumtᴇnēˊm": "ˊ printed after ē"
+      },
+      "second": {
+        "45": {
+          "read": "ʟXumtᴇnēˊm.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "50": {
+          "read": "ʟXumtᴇnēˊm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "45": {
+      "text": "16. Nusāˊtsᴇm",
+      "native": "Nusāˊtsᴇm",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "16. {?Nusa='tse_m}",
+      "second": {
+        "65": {
+          "read": "16. Nusāˊtsᴇm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "46": {
+      "text": "At junction of Nusāˊtsᴇm and Bella Coola",
+      "native": "Nusāˊtsᴇm",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "At junction of {?Nusa='tse_m} and Bella Coola",
+      "second": {
+        "48": {
+          "read": "Nusāˊtsᴇm and",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "47": {
+      "text": "Rivers."
+    },
+    "48": {
+      "text": "Qxōxunk˙maˊnē.",
+      "native": "Qxōxunk˙maˊnē",
+      "resolved": "ō = o+U+0304 | ˙ = U+02D9 | ˊ = U+02CA | ē = e+U+0304",
+      "as_typed": "{?Qxo=xunk*ma'ne=}.",
+      "second": {
+        "50": {
+          "read": "QxōXunk˙maˊnē.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "49": {
+      "text": "17. Asᴇˊnanē",
+      "native": "Asᴇˊnanē",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ē = e+U+0304",
+      "as_typed": "17. {?Ase_'nane=}",
+      "as_printed": {
+        "Asᴇˊnanē": "small-cap ᴇ, ˊ, ē with macron"
+      },
+      "second": {
+        "66": {
+          "read": "17. Asᴇˊnanē",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "50": {
+      "text": "On Bella Coola River, above No. 15."
+    },
+    "51": {
+      "text": "Ēˊmask˙în or Aʟqʼēexaˊ.",
+      "native": "Ēˊmask˙în Aʟqʼēexaˊ",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | î = i+U+0302 | ʟ = U+029F | ʼ = U+02BC | ē = e+U+0304",
+      "as_typed": "{?E='mask*i+n} or {?Al_qa_1e=exa'}.",
+      "second": {
+        "20": {
+          "read": "Ēˊmask˙în or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "or Aʟqʼēexaˊ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "48": {
+          "read": "or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "52": {
+      "text": "18. Nuqāˊaxmats",
+      "native": "Nuqāˊaxmats",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "18. {?Nuqa='axmats}",
+      "as_printed": {
+        "Nuqāˊaxmats": "ā with macron and ˊ"
+      },
+      "second": {
+        "63": {
+          "read": "Nuqāˊaxmats",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "53": {
+      "text": "On Bella Coola River, above No. 17."
+    },
+    "54": {
+      "text": "Anutapak ᴇmalaiˊx˙, Is-",
+      "native": "Anutapak ᴇmalaiˊx˙ Is-",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "as_typed": "Anutapak {?e_malai'x*}, Is-",
+      "as_printed": {
+        "Isyūˊyot": "Is- at line end, yūˊyot next line; o plain"
+      },
+      "second": {
+        "91": {
+          "read": "ᴇmalaiˊx˙, Is-",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "50": {
+          "read": "Anutapak ᴇmalaiˊx˙, Is-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "55": {
+      "text": "yūˊyot, one more man,",
+      "native": "yūˊyot",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "as_typed": "{?yu='yot}, one more man,",
+      "second": {
+        "17": {
+          "read": "yūˊyot, one",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "56": {
+      "text": "and their sister.",
+      "second": {
+        "9": {
+          "read": "and their",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "57": {
+      "text": "19. Tsxoaxqāˊnē",
+      "native": "Tsxoaxqāˊnē",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "as_typed": "19. {?Tsxoaxqa='ne=}",
+      "second": {
+        "63": {
+          "read": "Tsxoaxqāˊnē",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "58": {
+      "text": "On Bella Coola River, above No. 18."
+    },
+    "59": {
+      "text": "20. Nūsq!ᴇˊlst",
+      "native": "Nūsq!ᴇˊlst",
+      "resolved": "ū = u+U+0304 | ! = U+0021 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "as_typed": "20. {?Nu=sq!e_'lst}",
+      "as_printed": {
+        "Nūsq!ᴇˊlst": "ū with macron,!, small-cap ᴇ, ˊ"
+      },
+      "second": {
+        "64": {
+          "read": "20. Nūsq!ᴇˊlst",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "60": {
+      "text": "On Bella Coola River, at foot of Mount"
+    },
+    "61": {
+      "text": "Nūsq!ᴇˊlst, above No. 19.",
+      "native": "Nūsq!ᴇˊlst",
+      "resolved": "ū = u+U+0304 | ! = U+0021 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "as_typed": "{?Nu=sq!e_'lst}, above No. 19.",
+      "as_printed": {
+        "Nūsq!ᴇˊlst": "ū with macron,!, small-cap ᴇ, ˊ"
+      },
+      "second": {
+        "66": {
+          "read": "above No. 19.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "20": {
+          "read": "Nūsq!ᴇˊlst,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "22": {
+          "read": "Nūsq!ᴇˊlst,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "62": {
+      "text": "Totōˊsk˙ma.",
+      "native": "Totōˊsk˙ma",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "as_typed": "{?Toto='sk*ma}.",
+      "as_printed": {
+        "Totōˊsk˙ma": "ō with macron, ˊ, ˙ after k"
+      },
+      "second": {
+        "45": {
+          "read": "Totōˊsk˙ma.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "63": {
+      "text": "21. Nuʟʟēˊîx",
+      "native": "Nuʟʟēˊîx",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "as_typed": "21. {?Nul_l_e='i+x}",
+      "as_printed": {
+        "Nuʟʟēˊîx": "two small-cap ʟ, ē with macron, ˊ, î"
+      },
+      "second": {
+        "66": {
+          "read": "21. Nuʟʟēˊîx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "64": {
+      "text": "On Bella Coola River, above No. 20."
+    },
+    "65": {
+      "text": "Sxumxumlaiˊx˙, Sōˊnx-",
+      "native": "Sxumxumlaiˊx˙ Sōˊnx-",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ō = o+U+0304",
+      "as_typed": "{?Sxumxumlai'x*}, {?So='nx}-",
+      "as_printed": {
+        "Sxumxumlaiˊx˙": "ˊ after i, ˙ after x",
+        "Sōˊnx": "ˊ printed after ō; no dot after x"
+      },
+      "second": {
+        "31": {
+          "read": "Sxumxumlaiˊx˙,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "83": {
+          "read": "Sōˊnx-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "66": {
+      "text": "mai, Sînoxīˊaʟ, and",
+      "native": "mai Sînoxīˊaʟ",
+      "resolved": "î = i+U+0302 | ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "mai, {?Si+noxi='al_}, and",
+      "as_printed": {
+        "Sînoxīˊaʟ": "î, ī with macron, ˊ, small-cap ʟ"
+      },
+      "second": {
+        "50": {
+          "read": "Sînoxīˊaʟ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "52": {
+          "read": "Sînoxīˊaʟ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "11": {
+          "read": "mai,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "67": {
+      "text": "their sister Qanāatslaˊqs.",
+      "native": "Qanāatslaˊqs",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "their sister {?Qana=atsla'qs}.",
+      "second": {
+        "10": {
+          "read": "their sister",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "75": {
+          "read": "Qanāatslaˊqs.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Qanāatslaˊqs": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "68": {
+      "text": "22. Stūˊîx˙",
+      "native": "Stūˊîx˙",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | î = i+U+0302 | ˙ = U+02D9",
+      "as_typed": "22. {?Stu='i+x*}",
+      "as_printed": {
+        "Stūˊîx˙": "ū with macron, ˊ, î, ˙ after x"
+      },
+      "second": {
+        "68": {
+          "read": "Stūˊîx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "69": {
+      "text": "28 miles above mouth of Bella Coola"
+    },
+    "70": {
+      "text": "River, above No. 21."
+    },
+    "71": {
+      "text": "Aʟlix˙imōt sîs ti Sōnx",
+      "native": "Aʟlix˙imōt sîs ti Sōnx",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ō = o+U+0304 | î = i+U+0302",
+      "as_typed": "{?Al_lix*imo=t} {?si+s} ti {?So=nx}",
+      "as_printed": {
+        "Aʟlix˙imōt": "no ˊ after li; ˙ printed after x",
+        "sîs": "î printed",
+        "Sōnx": "ō with macron"
+      },
+      "second": {
+        "23": {
+          "read": "Aʟlix˙imōt",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "57": {
+          "read": "sîs ti",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "sîs ti Sōnx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "sîs ti Sōnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "72": {
+      "text": "tʼaix˙, Sēxēˊm, Xēˊm-",
+      "native": "tʼaix˙ Sēxēˊm Xēˊm-",
+      "resolved": "ʼ = U+02BC | ˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA",
+      "as_typed": "{?ta_1aix*}, {?Se=xe='m}, {?Xe='m}-",
+      "as_printed": {
+        "tʼaix˙": "ʼ after t, ˙ after x",
+        "Sēxēˊm": "both ē with macron, ˊ",
+        "Xēˊmtsioa": "ˊ printed after ē; tsioa plain i"
+      },
+      "second": {
+        "14": {
+          "read": "tʼaix˙, Sēxēˊm,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "52": {
+          "read": "Sēxēˊm,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "86": {
+          "read": "Sēxēˊm, Xēˊm-",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "36": {
+          "read": "tʼaix˙, Sēxēˊm,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Sēxēˊm, Xēˊm-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "73": {
+      "text": "tsioa Anuxēˊm, Kês-",
+      "native": "tsioa Anuxēˊm Kês-",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ê = e+U+0302",
+      "as_typed": "tsioa {?Anuxe='m}, {?Ke+s}-",
+      "as_printed": {
+        "Anuxēˊm": "ē with macron and ˊ"
+      },
+      "second": {
+        "50": {
+          "read": "tsioa Anuxēˊm,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "13": {
+          "read": "tsioa",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "89": {
+          "read": "Kês-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "74": {
+      "text": "mīˊo, Nutseqōˊax, and",
+      "native": "mīˊo Nutseqōˊax",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ō = o+U+0304",
+      "as_typed": "{?mi='o}, {?Nutseqo='ax}, and",
+      "as_printed": {
+        "Nutseqōˊax": "ō with macron and ˊ"
+      },
+      "second": {
+        "52": {
+          "read": "Nutseqōˊax,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "mīˊo,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "75": {
+      "text": "their sister Kêmiowaˊ-",
+      "native": "Kêmiowaˊ-",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA",
+      "as_typed": "their sister {?Ke+miowa'}-",
+      "second": {
+        "11": {
+          "read": "their sister",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "79": {
+          "read": "Kêmiowaˊ-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "76": {
+      "text": "na.",
+      "native": "na",
+      "second": {
+        "50": {
+          "read": "na.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "77": {
+      "text": "23. Snūˊʟʼᴇlaʟ",
+      "native": "Snūˊʟʼᴇlaʟ",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ᴇ = U+1D07",
+      "as_typed": "23. {?Snu='l_a_1e_lal_}",
+      "second": {
+        "64": {
+          "read": "23. Snūˊʟʼᴇlaʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "78": {
+      "text": "On Bella Coola River, above No. 22."
+    },
+    "79": {
+      "text": "24. Slāˊaxʟ",
+      "native": "Slāˊaxʟ",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "24. {?Sla='axl_}",
+      "second": {
+        "68": {
+          "read": "Slāˊaxʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "80": {
+      "text": "On Bella Coola River, above No. 23."
+    },
+    "81": {
+      "text": "25. Qʼoaˊpx",
+      "native": "Qʼoaˊpx",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA",
+      "as_typed": "25. {?Qa_1oa'px}",
+      "as_printed": {
+        "Qʼoaˊpx": "ʼ after Q, ˊ after a"
+      },
+      "second": {
+        "68": {
+          "read": "Qʼoaˊpx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "82": {
+      "text": "At head of South Bentinck Arm."
+    },
+    "83": {
+      "text": "26. Nūˊiku",
+      "native": "Nūˊiku",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "as_typed": "26. {?Nu='iku}",
+      "as_printed": {
+        "Nūˊiku": "final u full size, not raised"
+      },
+      "second": {
+        "70": {
+          "read": "Nūˊiku",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "84": {
+      "text": "27. Asēˊîx",
+      "native": "Asēˊîx",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "as_typed": "27. {?Ase='i+x}",
+      "as_printed": {
+        "Asēˊîx": "ē with macron, ˊ, î"
+      },
+      "second": {
+        "70": {
+          "read": "Asēˊîx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "85": {
+      "text": "(Nos. 25-27 jointly are called Tāˊlio.)",
+      "native": "Tāˊlio",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "(Nos. 25-27 jointly are called {?Ta='lio}.)",
+      "as_printed": {
+        "Tāˊlio": "ˊ printed after ā"
+      },
+      "second": {
+        "87": {
+          "read": "Tāˊlio.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "86": {
+      "text": "28. Sōtsʟ",
+      "native": "Sōtsʟ",
+      "resolved": "ō = o+U+0304 | ʟ = U+029F",
+      "as_typed": "28. {?So=tsl_}",
+      "as_printed": {
+        "Sōtsʟ": "lowercase ōts and small-cap ʟ"
+      },
+      "second": {
+        "72": {
+          "read": "28. Sōtsʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "87": {
+      "text": "At mouth of Salmon River, Dean Inlet."
+    },
+    "88": {
+      "text": "29. Sātsq",
+      "native": "Sātsq",
+      "resolved": "ā = a+U+0304",
+      "as_typed": "29. {?Sa=tsq}",
+      "as_printed": {
+        "Sātsq": "ā with macron"
+      },
+      "second": {
+        "72": {
+          "read": "Sātsq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "89": {
+      "text": "Dean Inlet."
+    },
+    "90": {
+      "text": "7—MEM. AM. MUS. NAT. HIST., VOL. II. SEPT., 1898."
+    }
+  }
+}

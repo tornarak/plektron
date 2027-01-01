@@ -1,0 +1,203 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE XI."
+    },
+    "1": {
+      "text": "⁂ Cross-hachure indicates black; vertical hachure, red; horizontal, blue; dots, orange; white, natural",
+      "second": {
+        "7": {
+          "read": "⁂ Cross-hachure",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "color of wood, except in cases where the whole mask is black."
+    },
+    "3": {
+      "text": "Fig. 1. — Mask representing the thunder-bird (front and profile). Black, red. Height,"
+    },
+    "4": {
+      "text": "11½ inches. Cat. No. 16/1443.",
+      "second": {
+        "86": {
+          "read": "16/1443.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Fig. 2. — Mask representing Aʟxulāˊtᴇnum (front and profile). Ornamented with red",
+      "native": "Aʟxulāˊtᴇnum",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "40": {
+          "read": "Aʟxulāˊtᴇnum",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "cedar-bark. Orange, blue. Height, 12 inches. Cat. No. 16/1447.",
+      "second": {
+        "93": {
+          "read": "16/1447.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Fig. 3. — Mask representing the rabbit. Set with mountain-goat skin. Natural color,"
+    },
+    "8": {
+      "text": "black. Height, 13 inches. Cat. No. 16/1454.",
+      "second": {
+        "90": {
+          "read": "16/1454.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Fig. 4. — Mask representing the owl. Black, red. Height, 12 inches. Cat. No. 16/1456.",
+      "second": {
+        "95": {
+          "read": "Cat. No. 16/1456.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Fig. 5. — Mask representing ʟōˊqots (the mountain). Natural color, black. Height, 19 1/2",
+      "native": "ʟōˊqots",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA",
+      "doubt": {
+        "ʟōˊqots": "the mark above the o may be a speck, giving ʟōˊqots"
+      },
+      "meaning": {
+        "ʟōˊqots": "the mountain"
+      },
+      "as_printed": {
+        "ʟōˊqots": "the scan shows a small roof worn to a dot pushed aside above the o"
+      },
+      "second": {
+        "35": {
+          "read": "ʟōˊqots",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "98": {
+          "read": "19½",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "inches. Cat. No. 16/1446.",
+      "second": {
+        "84": {
+          "read": "16/1446.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "Fig. 6. — Mask representing the raindrop. On top of the mask is a long switch set with"
+    },
+    "13": {
+      "text": "feathers, only the lower part of which is shown. Natural color, black."
+    },
+    "14": {
+      "text": "Height, 10 inches. Cat. No. 16/1450.",
+      "second": {
+        "88": {
+          "read": "16/1450.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "Fig. 7. — Bird-shaped implement worn by a companion of the thunder-bird. It is filled"
+    },
+    "16": {
+      "text": "with eagle-down. During the dance it is shaken, and the down flies out of the"
+    },
+    "17": {
+      "text": "holes in the lower part of the implement and from the back. Length, 18"
+    },
+    "18": {
+      "text": "inches. Cat. No. 16/1452.",
+      "second": {
+        "84": {
+          "read": "16/1452.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "Fig. 8. — Mask representing the sea-monster K˙ʼîˊlx˙ta. Red, blue, black. Height, 19",
+      "native": "K˙ʼîˊlx˙ta",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | î = i+U+0302 | ˊ = U+02CA",
+      "meaning": {
+        "K˙ʼîˊlx˙ta": "the sea-monster"
+      },
+      "second": {
+        "58": {
+          "read": "K˙ʼîˊlx˙ta.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "K˙ʼîˊlx˙ta": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "20": {
+      "text": "inches. Cat. No. 16/1502.",
+      "second": {
+        "84": {
+          "read": "16/1502.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Fig. 9. — Mask representing the spirit ʟaʟaiāˊiʟ. Black, orange, set with bear-skin.",
+      "native": "ʟaʟaiāˊiʟ",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "ʟaʟaiāˊiʟ": "the spirit"
+      },
+      "second": {
+        "51": {
+          "read": "ʟaʟaiāˊiʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Height, 9 inches. Cat. No. 16/1529.",
+      "second": {
+        "88": {
+          "read": "16/1529.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "Fig. 10. — Mask representing the hermaphrodite (front and profile). Natural color, red,"
+    },
+    "24": {
+      "text": "black. Height, 11 inches. Cat. No. 16/1522.",
+      "second": {
+        "90": {
+          "read": "16/1522.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

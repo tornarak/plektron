@@ -1,0 +1,31 @@
+{
+  "ref": "4-188",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-188.xml",
+    "bands_sha256": "2a51240818714fe29d1428e60ca322e5635dbb7760ab3a556e93e5f22bbba467",
+    "lines_sha256": "226195dbdf67e4ab8388b1b73d173a7a9c975c6f1ce3a56d90b2945ad5586407"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 is flush with the following body lines (hpos 1226 vs 1217/1218) and begins in lower case, continuing a paragraph from the previous page: MainZone-Continued, not a paragraph start."
+    },
+    {
+      "op": "split",
+      "line": 19,
+      "label": "MainZone-P",
+      "why": "Line 19 is indented to hpos 1430 against 1226 for the body lines above, opening a new paragraph: MainZone-P from line 19."
+    },
+    {
+      "op": "split",
+      "line": 37,
+      "label": "MainZone-P",
+      "why": "Line 37 is indented to hpos 1417 against 1222 for the body lines above, opening a new paragraph: MainZone-P from line 37."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

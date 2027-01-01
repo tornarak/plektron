@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-3-040.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-3-040.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+                <TextBlock ID="text_3-040" HPOS="960" VPOS="2092" WIDTH="3540" HEIGHT="2355"><TextLine ID="mz_3-040_l1" HPOS="1792" VPOS="2092" WIDTH="1868" HEIGHT="128" BASELINE="1796 2197 3660 2186" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3648 2118 3337 2118 3307 2092 3303 2092 3300 2092 3296 2092 3165 2115 3142 2096 3138 2096 3135 2096 3131 2096 3127 2096 3123 2096 3101 2115 3033 2100 3030 2100 2666 2118 2527 2096 2523 2096 2103 2122 2066 2100 2062 2100 2058 2100 1845 2100 1841 2100 1837 2100 1796 2122 1792 2130 1796 2197 1796 2220 3656 2212 3660 2186 3652 2122 3648 2118"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATION OF PLATE XIII."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l2" HPOS="960" VPOS="2883" WIDTH="3540" HEIGHT="102" BASELINE="963 2955 4500 2943" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="960 2910 963 2955 963 2985 4496 2973 4500 2943 4492 2906 3870 2906 3806 2883 3768 2906 967 2906 960 2910"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1. (Cat. No. 520). — View up the Fraser River to the northward from Lytton, B. C. The Thomp-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l3" HPOS="1320" VPOS="2992" WIDTH="3176" HEIGHT="86" BASELINE="1323 3048 4496 3041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1323 3048 1323 3078 4492 3071 4496 3041 4485 2992 1320 2996 1323 3048"/>
+                        </Shape>
+                        <String CONTENT="son River is seen joining the Fraser from the east. The noted burial-place at Lytton is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l4" HPOS="1316" VPOS="3071" WIDTH="3180" HEIGHT="109" BASELINE="1320 3150 4496 3138" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 3150 1320 3180 4492 3168 4496 3138 4488 3090 3480 3071 3476 3071 3472 3071 3427 3093 1316 3093 1320 3150"/>
+                        </Shape>
+                        <String CONTENT="located on the barren slope beyond the road-bridge. Stein Creek joins the Fraser from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l5" HPOS="1320" VPOS="3172" WIDTH="3172" HEIGHT="105" BASELINE="1323 3247 4492 3236" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1323 3247 1323 3277 4488 3270 4492 3236 4485 3187 2381 3172 2377 3172 2373 3172 2332 3191 1350 3176 1346 3176 1342 3176 1338 3176 1320 3187 1323 3247"/>
+                        </Shape>
+                        <String CONTENT="the west in the distance. The nearest land on the left is the ranch cultivated by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l6" HPOS="1323" VPOS="3292" WIDTH="405" HEIGHT="86" BASELINE="1323 3345 1728 3345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1323 3345 1323 3378 1728 3378 1728 3345 1728 3292 1323 3292 1323 3345"/>
+                        </Shape>
+                        <String CONTENT="Chinamen."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l7" HPOS="960" VPOS="3483" WIDTH="3540" HEIGHT="90" BASELINE="963 3540 4500 3532" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="960 3510 963 3540 963 3573 4496 3566 4500 3532 4492 3483 975 3483 960 3510"/>
+                        </Shape>
+                        <String CONTENT="Fig. 2. (Cat. No. 528). — View across the Fraser River to the westward from a point on the govern-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l8" HPOS="1323" VPOS="3585" WIDTH="3173" HEIGHT="86" BASELINE="1323 3637 4496 3637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4485 3585 1323 3585 1323 3637 1323 3671 4496 3671 4496 3637 4496 3618 4485 3585"/>
+                        </Shape>
+                        <String CONTENT="ment road about half a mile north of Lytton, B. C. A village-site and burial-ground, known"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l9" HPOS="1320" VPOS="3660" WIDTH="3172" HEIGHT="105" BASELINE="1323 3735 4492 3727" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1323 3735 1323 3765 4488 3757 4492 3727 4485 3678 2913 3660 2910 3660 2906 3660 2902 3660 2880 3678 1451 3663 1447 3663 1320 3682 1323 3735"/>
+                        </Shape>
+                        <String CONTENT="as the “Sixth Site,” was located among the first bushes on the opposite bank. A house-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l10" HPOS="1316" VPOS="3753" WIDTH="3165" HEIGHT="113" BASELINE="1320 3840 4481 3825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 3840 1320 3866 4477 3862 4481 3825 4473 3772 3690 3753 3686 3753 3682 3753 3678 3753 3656 3772 1372 3765 1368 3765 1365 3765 1316 3780 1320 3840"/>
+                        </Shape>
+                        <String CONTENT="pit, or depression where an underground house had been, is seen in the foreground. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l11" HPOS="1320" VPOS="3870" WIDTH="3172" HEIGHT="93" BASELINE="1323 3930 4492 3922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1323 3930 1323 3963 4488 3956 4492 3922 4481 3870 1320 3873 1323 3930"/>
+                        </Shape>
+                        <String CONTENT="measures thirty-nine feet in diameter from the inside edges, and is practically a circle, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l12" HPOS="1320" VPOS="3956" WIDTH="3172" HEIGHT="101" BASELINE="1323 4027 4492 4020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1323 4027 1323 4057 4488 4050 4492 4020 4485 3971 1353 3956 1350 3956 1346 3956 1342 3956 1320 3967 1323 4027"/>
+                        </Shape>
+                        <String CONTENT="diameter at right angles to this being but two feet shorter. The corresponding measure-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l13" HPOS="1320" VPOS="4068" WIDTH="3176" HEIGHT="87" BASELINE="1323 4125 4496 4117" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1323 4125 1323 4155 4492 4147 4496 4117 4485 4068 1320 4072 1323 4125"/>
+                        </Shape>
+                        <String CONTENT="ments from the outer edges of the surrounding ridge are fifty-three feet and forty-nine"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l14" HPOS="1320" VPOS="4166" WIDTH="3172" HEIGHT="86" BASELINE="1323 4222 4492 4215" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1323 4222 1323 4252 4488 4245 4492 4215 4481 4166 1320 4170 1323 4222"/>
+                        </Shape>
+                        <String CONTENT="feet. The bank between the points where these measurements were taken is from twenty"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l15" HPOS="1320" VPOS="4267" WIDTH="3176" HEIGHT="90" BASELINE="1320 4320 4496 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 4320 1320 4357 4496 4357 4496 4320 4496 4267 1320 4267 1320 4320"/>
+                        </Shape>
+                        <String CONTENT="to thirty inches above the level of the ground; and the depth of the hole at the centre is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-040_l16" HPOS="1316" VPOS="4361" WIDTH="836" HEIGHT="86" BASELINE="1320 4425 2152 4417" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 4425 1320 4447 2152 4443 2152 4417 2141 4361 1316 4365 1320 4425"/>
+                        </Shape>
+                        <String CONTENT="approximately six feet."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

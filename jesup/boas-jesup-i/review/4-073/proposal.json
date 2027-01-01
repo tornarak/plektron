@@ -1,0 +1,125 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "231"
+    },
+    "2": {
+      "text": "every fourth year in large numbers. When these were scarce, the people caught"
+    },
+    "3": {
+      "text": "what they could of the humpback salmon. Trout and fish of many kinds were"
+    },
+    "4": {
+      "text": "fished for, especially during the spring and autumn. No insects or shell-fish"
+    },
+    "5": {
+      "text": "were eaten."
+    },
+    "6": {
+      "text": "Roots and berries formed an important part of the food-supply of the tribe."
+    },
+    "7": {
+      "text": "The former were gathered in the early summer and in the fall of the year. Some"
+    },
+    "8": {
+      "text": "of the roots used grew in the dry valleys, while the majority were obtained in the"
+    },
+    "9": {
+      "text": "higher mountains only."
+    },
+    "10": {
+      "text": "Roots are dug with a root-digger (Fig. 212), which is a piece of service-"
+    },
+    "11": {
+      "text": "berry or other hard wood from two to two and a half feet in length, bent"
+    },
+    "12": {
+      "text": "slightly at the point. It is sometimes burned a little at the point to increase its"
+    },
+    "13": {
+      "text": "toughness. The other end of the stick is inserted in a wooden or horn handle."
+    },
+    "14": {
+      "text": "The stick is inserted loosely in the handle, so that it can be reversed when one"
+    },
+    "15": {
+      "text": "point gets dull. Iron rods, bent near the point and with a wooden handle, are"
+    },
+    "16": {
+      "text": "most commonly used at the present day. While digging roots, the women gen-"
+    },
+    "17": {
+      "text": "erally carry a small basket on the back, into which they toss them (Fig. 213)."
+    },
+    "18": {
+      "text": "When it is full, they empty it into a larger basket close by. The women also"
+    },
+    "19": {
+      "text": "secure roots and seeds in the fall by robbing the nests of squirrels and mice."
+    },
+    "20": {
+      "text": "The roots of the following plants were used as food by both divisions of the"
+    },
+    "21": {
+      "text": "tribe: Claytonia sp. (tatuˊin), Lilium Columbianum Hanson, Ferula dissoluta,",
+      "native": "tatuˊin",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "34": {
+          "read": "(tatuˊin),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Allium sp. (kolauˊa), Erythronium grandiflorum Pursh., var. minor, Fritillaria",
+      "native": "kolauˊa",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "20": {
+          "read": "(kolauˊa),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "lanceolata Pursh. The following roots could not be identified: Sxwīˊpis, tsîpīˊas.",
+      "native": "Sxwīˊpis tsîpīˊas",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "88": {
+          "read": "Sxwīˊpis, tsîpīˊas.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "The upper division used, besides these, the roots of Peucedanum macrocarpum"
+    },
+    "25": {
+      "text": "Nutt., Balsamorrhiza sagittata Nutt., Potentilla sp. (xīˊlᴇxil), Brodiæa grandiflora",
+      "native": "xīˊlᴇxil",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "as_printed": {
+        "Balsamorrhiza": "z"
+      },
+      "second": {
+        "16": {
+          "read": "Balsamorrhiza",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "sp. (xīˊlᴇxil),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

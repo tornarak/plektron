@@ -1,0 +1,79 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "150"
+    },
+    "1": {
+      "text": "SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+      "resolved": "Æ = U+00C6",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature printed"
+      }
+    },
+    "2": {
+      "text": "out of a prehistoric grave at Spuzzum, B. C. This place is at the mouth of the"
+    },
+    "3": {
+      "text": "cañon of the Fraser, forty-two miles south from Lytton. The practical difficulties",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "3": {
+          "read": "cañon",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "of the journey were great before contact with the whites; but the geographical"
+    },
+    "5": {
+      "text": "nearness, and the fact that the present Indians of Spuzzum are of the same tribe"
+    },
+    "6": {
+      "text": "as those of Lytton, induce me to describe this specimen with those from Lytton."
+    },
+    "7": {
+      "text": "Its edge is bevelled, and in some places is knife-like. The grip and base are flanged"
+    },
+    "8": {
+      "text": "by lateral pounding, and a design is engraved on each side, as is shown in Fig. 82."
+    },
+    "9": {
+      "text": "Dress and Ornament. — Skins and garments woven of bark of the sagebrush"
+    },
+    "10": {
+      "text": "and of mountain-goat wool probably furnished the material for clothing for the"
+    },
+    "11": {
+      "text": "prehistoric people of Lytton. Fragments of deer-skin and fabric woven from"
+    },
+    "12": {
+      "text": "vegetable fibre, probably sagebrush, and a considerable number and variety of"
+    },
+    "13": {
+      "text": "personal ornaments, were found. Red, blue, yellow, and white paint, and probably"
+    },
+    "14": {
+      "text": "charcoal mixed with grease, were used for painting the body. Combs were in use,"
+    },
+    "15": {
+      "text": "and body and clothing were decorated with ornaments and pendants of copper,"
+    },
+    "16": {
+      "text": "stone, shell, bone, teeth, and hair. A fragment of a comb made of antler (Fig. 83)"
+    },
+    "17": {
+      "text": "came from the surface of the main burial-place. It is much bleached and weathered.",
+      "second": {
+        "23": {
+          "read": "surface of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

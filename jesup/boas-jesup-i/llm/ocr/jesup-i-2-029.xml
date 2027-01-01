@@ -1,0 +1,715 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-029.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-029.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-029" HPOS="1109" VPOS="1109" WIDTH="3538" HEIGHT="5469"><TextLine ID="mz_2-029_l1" HPOS="1582" VPOS="1122" WIDTH="2662" HEIGHT="104" BASELINE="1586 1196 4244 1187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4226 1135 4205 1122 1582 1126 1586 1196 1586 1226 4244 1217 4244 1187 4235 1144 4226 1135"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l2" HPOS="4530" VPOS="1109" WIDTH="117" HEIGHT="121" BASELINE="4543 1204 4647 1191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4543 1204 4543 1230 4647 1222 4647 1191 4630 1109 4530 1122 4543 1204"/>
+                        </Shape>
+                        <String CONTENT="49"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l4" HPOS="1526" VPOS="1356" WIDTH="411" HEIGHT="87" BASELINE="1530 1417 1937 1412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1530 1417 1530 1443 1933 1438 1937 1412 1924 1356 1526 1356 1530 1417"/>
+                        </Shape>
+                        <String CONTENT="VILLAGE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l5" HPOS="2475" VPOS="1352" WIDTH="459" HEIGHT="91" BASELINE="2479 1421 2934 1412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2479 1421 2479 1443 2934 1434 2934 1412 2921 1352 2475 1356 2479 1421"/>
+                        </Shape>
+                        <String CONTENT="LOCATION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l3" HPOS="3810" VPOS="1347" WIDTH="460" HEIGHT="100" BASELINE="3815 1417 4270 1404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4244 1347 3810 1352 3815 1417 3815 1447 4270 1438 4270 1404 4265 1391 4244 1347"/>
+                        </Shape>
+                        <String CONTENT="ANCESTORS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l6" HPOS="1322" VPOS="1495" WIDTH="728" HEIGHT="117" BASELINE="1322 1577 2050 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1322 1495 2050 1495 2050 1612 1322 1612"/>
+                        </Shape>
+                        <String CONTENT="6. Ōsmax mik˙êˊʟp"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-029-1495-2050" HPOS="2050" VPOS="1495" WIDTH="1548" HEIGHT="117" BASELINE="2050 1577 3598 1577"><Shape><Polygon POINTS="2050 1495 3598 1495 3598 1612 2050 1612"/></Shape><String HPOS="2050" VPOS="1495" WIDTH="1548" HEIGHT="117" CONTENT="North side, at mouth of Bella Coola"/></TextLine><TextLine ID="mz_2-029_l7" HPOS="2180" VPOS="1599" WIDTH="702" HEIGHT="103" BASELINE="2184 1659 2882 1651" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2184 1659 2184 1694 2874 1702 2882 1651 2869 1599 2180 1603 2184 1659"/>
+                        </Shape>
+                        <String CONTENT="River, above No. 5."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l8" HPOS="1326" VPOS="1711" WIDTH="672" HEIGHT="108" BASELINE="1330 1785 1998 1772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 1785 1330 1819 1994 1806 1998 1772 1985 1711 1326 1720 1330 1785"/>
+                        </Shape>
+                        <String CONTENT="7. Tx˙ēˊîx˙tskunē"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l9" HPOS="2093" VPOS="1715" WIDTH="1509" HEIGHT="91" BASELINE="2098 1780 3602 1772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2098 1780 2098 1806 3598 1798 3602 1772 3589 1715 2093 1720 2098 1780"/>
+                        </Shape>
+                        <String CONTENT="North side, at mouth of Bella Coola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l10" HPOS="2176" VPOS="1802" WIDTH="711" HEIGHT="95" BASELINE="2176 1858 2887 1858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2176 1858 2176 1897 2887 1897 2887 1858 2887 1802 2176 1802 2176 1858"/>
+                        </Shape>
+                        <String CONTENT="River, above No. 6."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l12" HPOS="1330" VPOS="1923" WIDTH="464" HEIGHT="87" BASELINE="1330 1980 1794 1980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 1980 1330 2010 1794 2010 1794 1980 1794 1923 1330 1923 1330 1980"/>
+                        </Shape>
+                        <String CONTENT="8. Selkuˊta"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l11" HPOS="2098" VPOS="1915" WIDTH="1504" HEIGHT="108" BASELINE="2102 1980 3602 1971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2102 1980 2102 2001 2843 2023 2848 2023 2965 2001 3572 2019 3576 2019 3580 2019 3585 2019 3585 2014 3602 1997 3602 1971 3589 1915 2098 1919 2102 1980"/>
+                        </Shape>
+                        <String CONTENT="North side, at mouth of Bella Coola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l13" HPOS="2176" VPOS="2006" WIDTH="706" HEIGHT="95" BASELINE="2176 2062 2882 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2176 2062 2176 2093 2878 2101 2882 2062 2882 2006 2176 2006 2176 2062"/>
+                        </Shape>
+                        <String CONTENT="River, above No. 7."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l15" HPOS="1330" VPOS="2127" WIDTH="395" HEIGHT="109" BASELINE="1330 2184 1725 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 2184 1330 2223 1547 2214 1604 2236 1608 2236 1612 2236 1725 2210 1725 2184 1725 2127 1330 2127 1330 2184"/>
+                        </Shape>
+                        <String CONTENT="9. Saˊqta"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l14" HPOS="2098" VPOS="2114" WIDTH="1495" HEIGHT="96" BASELINE="2102 2179 3593 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2102 2179 2102 2210 3589 2197 3593 2166 3580 2114 2098 2123 2102 2179"/>
+                        </Shape>
+                        <String CONTENT="North side, at mouth of Bella Coola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l16" HPOS="2180" VPOS="2205" WIDTH="707" HEIGHT="100" BASELINE="2180 2262 2887 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2180 2262 2180 2292 2882 2305 2887 2262 2887 2205 2180 2205 2180 2262"/>
+                        </Shape>
+                        <String CONTENT="River, above No. 8."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l18" HPOS="1291" VPOS="2318" WIDTH="499" HEIGHT="95" BASELINE="1296 2383 1790 2379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 2383 1296 2413 1786 2409 1790 2379 1777 2318 1291 2318 1296 2383"/>
+                        </Shape>
+                        <String CONTENT="10. Stsk˙ēˊiʟ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l17" HPOS="2093" VPOS="2301" WIDTH="1547" HEIGHT="147" BASELINE="2093 2379 3640 2379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 2301 3640 2301 3640 2448 2093 2448"/>
+                        </Shape>
+                        <String CONTENT="South side, near mouth of Bella Coola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l19" HPOS="2167" VPOS="2400" WIDTH="247" HEIGHT="100" BASELINE="2171 2465 2414 2457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2171 2465 2171 2496 2410 2500 2414 2457 2401 2400 2167 2405 2171 2465"/>
+                        </Shape>
+                        <String CONTENT="River."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-029-2301-3640" HPOS="3640" VPOS="2301" WIDTH="287" HEIGHT="147" BASELINE="3640 2379 3927 2379"><Shape><Polygon POINTS="3640 2301 3927 2301 3927 2448 3640 2448"/></Shape><String HPOS="3640" VPOS="2301" WIDTH="287" HEIGHT="147" CONTENT="Qʼêēˊt."/></TextLine><TextLine ID="mz_2-029_l21" HPOS="1287" VPOS="2535" WIDTH="598" HEIGHT="138" BASELINE="1291 2613 1885 2621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 2613 1287 2647 1304 2665 1304 2669 1309 2669 1313 2669 1317 2669 1426 2647 1673 2673 1677 2673 1881 2647 1885 2621 1885 2561 1591 2535 1586 2535 1291 2548 1291 2613"/>
+                        </Shape>
+                        <String CONTENT="11. Qʼōˊmqūtîs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l20" HPOS="2093" VPOS="2513" WIDTH="1547" HEIGHT="152" BASELINE="2093 2617 3640 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 2513 3640 2513 3640 2665 2093 2665"/>
+                        </Shape>
+                        <String CONTENT="South side, near mouth of Bella Coola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l23" HPOS="2167" VPOS="2639" WIDTH="759" HEIGHT="99" BASELINE="2171 2704 2926 2695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2171 2704 2171 2734 2917 2738 2926 2695 2913 2639 2167 2643 2171 2704"/>
+                        </Shape>
+                        <String CONTENT="River, above No. 10."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-029-2513-3640" HPOS="3640" VPOS="2513" WIDTH="855" HEIGHT="152" BASELINE="3640 2617 4495 2617"><Shape><Polygon POINTS="3640 2513 4495 2513 4495 2665 3640 2665"/></Shape><String HPOS="3640" VPOS="2513" WIDTH="855" HEIGHT="152" CONTENT="Xēˊmlaix˙, Ōˊmqʼōmki-"/></TextLine><TextLine ID="mz_2-029_l22" HPOS="3671" VPOS="2608" WIDTH="829" HEIGHT="96" BASELINE="3676 2669 4500 2678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3676 2669 3671 2695 4491 2704 4500 2678 4495 2617 3676 2608 3676 2669"/>
+                        </Shape>
+                        <String CONTENT="lik˙a, and their sister"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l24" HPOS="3671" VPOS="2699" WIDTH="391" HEIGHT="96" BASELINE="3671 2760 4062 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3671 2760 3671 2795 4062 2795 4062 2760 4062 2699 3671 2699 3671 2760"/>
+                        </Shape>
+                        <String CONTENT="Sxēmāˊna."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l25" HPOS="2085" VPOS="2769" WIDTH="1456" HEIGHT="104" BASELINE="2089 2838 3541 2829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2089 2838 2089 2873 3537 2868 3541 2829 3528 2769 2085 2773 2089 2838"/>
+                        </Shape>
+                        <String CONTENT="(Nos. 4-11 jointly are called Nuxaˊlk˙!.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l28" HPOS="1287" VPOS="2998" WIDTH="421" HEIGHT="109" BASELINE="1291 3063 1708 3055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3063 1291 3085 1478 3107 1482 3107 1708 3076 1708 3055 1695 2998 1287 3003 1291 3063"/>
+                        </Shape>
+                        <String CONTENT="12. Sᴇnxʟ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l29" HPOS="2098" VPOS="2998" WIDTH="1192" HEIGHT="96" BASELINE="2098 3059 3290 3059" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2098 3059 2098 3094 3290 3094 3290 3059 3290 2998 2098 2998 2098 3059"/>
+                        </Shape>
+                        <String CONTENT="About one mile above Nuxaˊlk˙!."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l26" HPOS="3602" VPOS="2864" WIDTH="902" HEIGHT="139" BASELINE="3602 2933 4504 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3602 2933 3602 3003 3671 3003 3671 2998 3676 2998 3680 2998 3680 2994 3706 2968 3767 2998 3771 2998 3776 2998 3780 2998 3845 2968 4105 2990 4109 2990 4504 2959 4504 2933 4504 2877 3602 2864 3602 2933"/>
+                        </Shape>
+                        <String CONTENT="Yuyōˊlkumai, Anuxēˊm-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l27" HPOS="3671" VPOS="2959" WIDTH="829" HEIGHT="96" BASELINE="3671 3016 4500 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3671 3016 3671 3050 4495 3055 4500 3016 4500 2959 3671 2959 3671 3016"/>
+                        </Shape>
+                        <String CONTENT="laix˙, Sᴇnxalōˊoʟla, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l30" HPOS="3654" VPOS="3037" WIDTH="841" HEIGHT="91" BASELINE="3658 3094 4495 3089" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3658 3094 3658 3128 4491 3124 4495 3089 4482 3037 3654 3037 3658 3094"/>
+                        </Shape>
+                        <String CONTENT="their sister Nusk˙îˊm-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l31" HPOS="3615" VPOS="3068" WIDTH="230" HEIGHT="156" BASELINE="3619 3180 3845 3176" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3658 3094 3654 3085 3615 3068 3619 3180 3619 3224 3845 3206 3845 3176 3832 3120 3732 3120 3671 3094 3658 3094"/>
+                        </Shape>
+                        <String CONTENT="naʟ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l35" HPOS="1296" VPOS="3323" WIDTH="550" HEIGHT="91" BASELINE="1296 3384 1846 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 3384 1296 3414 1846 3414 1846 3384 1846 3323 1296 3323 1296 3384"/>
+                        </Shape>
+                        <String CONTENT="13. Tsomōˊoʟ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l34" HPOS="2093" VPOS="3319" WIDTH="1340" HEIGHT="99" BASELINE="2093 3379 3433 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 3379 2093 3418 3433 3418 3433 3379 3433 3319 2093 3319 2093 3379"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, above No. 12."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l32" HPOS="3615" VPOS="3219" WIDTH="885" HEIGHT="126" BASELINE="3615 3297 4500 3297" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3615 3297 3615 3345 4500 3328 4500 3297 4500 3237 3615 3219 3615 3297"/>
+                        </Shape>
+                        <String CONTENT="Nōˊak˙ila, Tsxʟᴇmʟma-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l33" HPOS="3654" VPOS="3315" WIDTH="841" HEIGHT="95" BASELINE="3658 3375 4495 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3658 3375 3654 3405 4486 3410 4495 3379 4491 3319 3658 3315 3658 3375"/>
+                        </Shape>
+                        <String CONTENT="k˙aiˊx˙, and their sister"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l36" HPOS="3589" VPOS="3379" WIDTH="594" HEIGHT="122" BASELINE="3593 3462 4183 3453" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3593 3462 3593 3501 4179 3483 4183 3453 4174 3392 3589 3379 3593 3462"/>
+                        </Shape>
+                        <String CONTENT="Snutk˙ʼanaˊls."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l38" HPOS="1287" VPOS="3518" WIDTH="525" HEIGHT="91" BASELINE="1291 3587 1812 3579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3587 1291 3609 1812 3600 1812 3579 1799 3518 1287 3522 1291 3587"/>
+                        </Shape>
+                        <String CONTENT="14. Snūˊtʼᴇle"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l39" HPOS="2093" VPOS="3522" WIDTH="1340" HEIGHT="96" BASELINE="2093 3579 3433 3579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 3579 2093 3618 3433 3618 3433 3579 3433 3522 2093 3522 2093 3579"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, above No. 13."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l37" HPOS="3619" VPOS="3496" WIDTH="399" HEIGHT="113" BASELINE="3624 3583 4018 3574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3624 3583 3624 3609 4018 3600 4018 3574 4010 3518 3858 3496 3854 3496 3619 3522 3624 3583"/>
+                        </Shape>
+                        <String CONTENT="ʟuk˙laiˊx˙."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l41" HPOS="1287" VPOS="3639" WIDTH="481" HEIGHT="96" BASELINE="1291 3704 1768 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3704 1291 3735 1764 3726 1768 3696 1755 3639 1287 3644 1291 3704"/>
+                        </Shape>
+                        <String CONTENT="15. Nūk˙īˊts"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l42" HPOS="2093" VPOS="3644" WIDTH="1340" HEIGHT="95" BASELINE="2093 3704 3433 3704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 3704 2093 3739 3433 3739 3433 3704 3433 3644 2093 3644 2093 3704"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, above No. 14."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l40" HPOS="3624" VPOS="3635" WIDTH="516" HEIGHT="100" BASELINE="3628 3704 4140 3691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3628 3704 3628 3735 4140 3722 4140 3691 4127 3635 3624 3644 3628 3704"/>
+                        </Shape>
+                        <String CONTENT="ʟxumtᴇnēˊm."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l43" HPOS="1287" VPOS="3739" WIDTH="564" HEIGHT="117" BASELINE="1291 3821 1851 3813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3821 1291 3856 1846 3847 1851 3813 1842 3761 1634 3739 1630 3739 1287 3765 1291 3821"/>
+                        </Shape>
+                        <String CONTENT="16. Nusāˊtsᴇm"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l44" HPOS="2093" VPOS="3739" WIDTH="1557" HEIGHT="160" BASELINE="2093 3826 3650 3826" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 3739 3650 3739 3650 3899 2093 3899"/>
+                        </Shape>
+                        <String CONTENT="At junction of Nusāˊtsᴇm and Bella Coola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l45" HPOS="2176" VPOS="3834" WIDTH="282" HEIGHT="100" BASELINE="2180 3895 2458 3904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2180 3895 2176 3925 2449 3934 2458 3904 2453 3843 2180 3834 2180 3895"/>
+                        </Shape>
+                        <String CONTENT="Rivers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-029-3739-3650" HPOS="3650" VPOS="3739" WIDTH="611" HEIGHT="160" BASELINE="3650 3826 4261 3826"><Shape><Polygon POINTS="3650 3739 4261 3739 4261 3899 3650 3899"/></Shape><String HPOS="3650" VPOS="3739" WIDTH="611" HEIGHT="160" CONTENT="Qxōxunk˙maˊnē."/></TextLine><TextLine ID="mz_2-029_l48" HPOS="1287" VPOS="3977" WIDTH="546" HEIGHT="113" BASELINE="1291 4051 1833 4038" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4051 1291 4077 1647 4090 1651 4090 1829 4064 1833 4038 1820 3977 1287 3986 1291 4051"/>
+                        </Shape>
+                        <String CONTENT="17. Asᴇˊnanē"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l46" HPOS="2085" VPOS="3973" WIDTH="1361" HEIGHT="100" BASELINE="2089 4034 3446 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2089 4034 2085 4064 3437 4073 3446 4042 3442 3982 2089 3973 2089 4034"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, above No. 15."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l47" HPOS="3611" VPOS="3951" WIDTH="889" HEIGHT="117" BASELINE="3615 4042 4500 4034" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3615 4042 3615 4068 4500 4064 4500 4034 4495 3973 4465 3951 4460 3951 4456 3951 4452 3951 4447 3951 4443 3951 4413 3973 4265 3951 4261 3951 4031 3977 3645 3956 3641 3956 3637 3956 3632 3956 3611 3969 3615 4042"/>
+                        </Shape>
+                        <String CONTENT="Ēˊmask˙în or Aʟqʼēexaˊ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l50" HPOS="1287" VPOS="4177" WIDTH="672" HEIGHT="100" BASELINE="1291 4246 1959 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4246 1291 4277 1959 4264 1959 4233 1946 4177 1287 4186 1291 4246"/>
+                        </Shape>
+                        <String CONTENT="18. Nuqāˊaxmats"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l52" HPOS="2093" VPOS="4186" WIDTH="1340" HEIGHT="95" BASELINE="2093 4242 3433 4242" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 4242 2093 4281 3433 4281 3433 4242 3433 4186 2093 4186 2093 4242"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, above No. 17."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l49" HPOS="3624" VPOS="4086" WIDTH="880" HEIGHT="108" BASELINE="3624 4160 4504 4160" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3624 4160 3624 4194 4504 4194 4504 4160 4504 4103 3624 4086 3624 4160"/>
+                        </Shape>
+                        <String CONTENT="Anutapak ᴇmalaiˊx˙, Is-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l51" HPOS="3658" VPOS="4181" WIDTH="842" HEIGHT="96" BASELINE="3663 4242 4500 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3663 4242 3663 4277 4495 4272 4500 4233 4486 4181 3658 4186 3663 4242"/>
+                        </Shape>
+                        <String CONTENT="yūˊyot, one more man,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l53" HPOS="3598" VPOS="4246" WIDTH="650" HEIGHT="126" BASELINE="3598 4324 4248 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3598 4324 3598 4372 4248 4355 4248 4324 4248 4268 3598 4246 3598 4324"/>
+                        </Shape>
+                        <String CONTENT="and their sister."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l55" HPOS="1291" VPOS="4359" WIDTH="677" HEIGHT="104" BASELINE="1296 4433 1968 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 4433 1296 4463 1963 4450 1968 4420 1955 4359 1291 4368 1296 4433"/>
+                        </Shape>
+                        <String CONTENT="19. Tsxoaxqāˊnē"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l54" HPOS="2089" VPOS="4337" WIDTH="1340" HEIGHT="122" BASELINE="2093 4424 3429 4415" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 4424 2093 4459 3424 4450 3429 4415 3420 4359 2757 4337 2752 4337 2748 4337 2657 4359 2128 4342 2124 4342 2119 4342 2115 4342 2089 4355 2093 4424"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, above No. 18."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l56" HPOS="1287" VPOS="4476" WIDTH="551" HEIGHT="117" BASELINE="1291 4545 1838 4537" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4545 1291 4576 1799 4593 1803 4593 1807 4593 1812 4593 1838 4571 1838 4537 1825 4476 1287 4480 1291 4545"/>
+                        </Shape>
+                        <String CONTENT="20. Nūsq!ᴇˊlst"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l57" HPOS="2089" VPOS="4463" WIDTH="1551" HEIGHT="152" BASELINE="2089 4541 3640 4541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2089 4463 3640 4463 3640 4615 2089 4615"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, at foot of Mount"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l58" HPOS="2171" VPOS="4563" WIDTH="937" HEIGHT="104" BASELINE="2176 4623 3108 4615" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2176 4623 2176 4662 3099 4667 3108 4615 3095 4563 2171 4567 2176 4623"/>
+                        </Shape>
+                        <String CONTENT="Nūsq!ᴇˊlst, above No. 19."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-029-4463-3640" HPOS="3640" VPOS="4463" WIDTH="461" HEIGHT="152" BASELINE="3640 4541 4101 4541"><Shape><Polygon POINTS="3640 4463 4101 4463 4101 4615 3640 4615"/></Shape><String HPOS="3640" VPOS="4463" WIDTH="461" HEIGHT="152" CONTENT="Totōˊsk˙ma."/></TextLine><TextLine ID="mz_2-029_l60" HPOS="1283" VPOS="4758" WIDTH="550" HEIGHT="117" BASELINE="1287 4818 1833 4827" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4818 1283 4857 1300 4870 1304 4870 1309 4870 1313 4870 1434 4853 1565 4875 1569 4875 1829 4853 1833 4827 1833 4766 1287 4758 1287 4818"/>
+                        </Shape>
+                        <String CONTENT="21. Nuʟʟēˊîx"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l61" HPOS="2089" VPOS="4766" WIDTH="1348" HEIGHT="96" BASELINE="2089 4823 3437 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2089 4823 2089 4862 3437 4862 3437 4823 3437 4766 2089 4766 2089 4823"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, above No. 20."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l59" HPOS="3619" VPOS="4662" WIDTH="885" HEIGHT="113" BASELINE="3619 4740 4504 4740" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3619 4740 3619 4775 4504 4775 4504 4740 4504 4680 3619 4662 3619 4740"/>
+                        </Shape>
+                        <String CONTENT="Sxumxumlaiˊx˙, Sōˊnx-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l62" HPOS="3585" VPOS="4740" WIDTH="919" HEIGHT="109" BASELINE="3585 4823 4504 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4482 4745 4478 4745 4473 4745 4469 4745 4465 4745 4426 4771 4200 4771 4153 4745 4148 4745 4144 4745 4140 4745 4088 4771 3680 4771 3589 4740 3585 4823 3585 4849 4504 4849 4504 4823 4504 4766 4486 4749 4486 4745 4482 4745"/>
+                        </Shape>
+                        <String CONTENT="mai, Sînoxīˊaʟ, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l63" HPOS="3589" VPOS="4831" WIDTH="950" HEIGHT="117" BASELINE="3589 4905 4539 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3589 4905 3589 4948 4539 4935 4539 4905 4539 4844 3589 4831 3589 4905"/>
+                        </Shape>
+                        <String CONTENT="their sister Qanāatslaˊqs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l67" HPOS="1287" VPOS="5130" WIDTH="460" HEIGHT="104" BASELINE="1287 5187 1747 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 5187 1287 5217 1304 5234 1309 5234 1313 5234 1317 5234 1747 5208 1747 5187 1747 5130 1287 5130 1287 5187"/>
+                        </Shape>
+                        <String CONTENT="22. Stūˊîx˙"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l66" HPOS="2085" VPOS="5122" WIDTH="1575" HEIGHT="95" BASELINE="2085 5182 3660 5182" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2085 5122 3660 5122 3660 5217 2085 5217"/>
+                        </Shape>
+                        <String CONTENT="28 miles above mouth of Bella Coola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l68" HPOS="2171" VPOS="5191" WIDTH="759" HEIGHT="108" BASELINE="2176 5269 2930 5260" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2176 5269 2176 5299 2930 5291 2930 5260 2921 5208 2193 5191 2189 5191 2184 5191 2180 5191 2180 5195 2176 5195 2171 5195 2176 5269"/>
+                        </Shape>
+                        <String CONTENT="River, above No. 21."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l64" HPOS="3602" VPOS="4957" WIDTH="902" HEIGHT="104" BASELINE="3606 5031 4504 5013" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3606 5031 3606 5061 4500 5048 4504 5013 4495 4957 3602 4957 3606 5031"/>
+                        </Shape>
+                        <String CONTENT="Aʟlix˙imōt sîs ti Sōnx"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l65" HPOS="3667" VPOS="5039" WIDTH="828" HEIGHT="96" BASELINE="3671 5104 4495 5096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3671 5104 3671 5135 4491 5126 4495 5096 4482 5039 3667 5044 3671 5104"/>
+                        </Shape>
+                        <String CONTENT="tʼaix˙, Sēxēˊm, Xēˊm-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-029-5122-3660" HPOS="3660" VPOS="5122" WIDTH="831" HEIGHT="95" BASELINE="3660 5182 4491 5182"><Shape><Polygon POINTS="3660 5122 4491 5122 4491 5217 3660 5217"/></Shape><String HPOS="3660" VPOS="5122" WIDTH="831" HEIGHT="95" CONTENT="tsioa Anuxēˊm, Kês-"/></TextLine><TextLine ID="mz_2-029_l69" HPOS="3676" VPOS="5208" WIDTH="828" HEIGHT="96" BASELINE="3676 5260 4504 5260" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3676 5260 3676 5304 4504 5304 4504 5260 4504 5208 3676 5208 3676 5260"/>
+                        </Shape>
+                        <String CONTENT="mīˊo, Nutseqōˊax, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l70" HPOS="3667" VPOS="5282" WIDTH="828" HEIGHT="100" BASELINE="3671 5343 4495 5334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3671 5343 3671 5382 4495 5373 4495 5334 4482 5282 3667 5286 3671 5343"/>
+                        </Shape>
+                        <String CONTENT="their sister Kêmiowaˊ-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l71" HPOS="3663" VPOS="5364" WIDTH="134" HEIGHT="109" BASELINE="3667 5429 3797 5421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3667 5429 3667 5464 3793 5473 3797 5421 3784 5364 3663 5369 3667 5429"/>
+                        </Shape>
+                        <String CONTENT="na."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l73" HPOS="1304" VPOS="5464" WIDTH="594" HEIGHT="121" BASELINE="1304 5551 1898 5551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5551 1304 5585 1898 5577 1898 5551 1898 5494 1560 5464 1556 5464 1552 5464 1547 5464 1547 5468 1526 5486 1465 5468 1460 5468 1456 5468 1304 5490 1304 5551"/>
+                        </Shape>
+                        <String CONTENT="23. Snūˊʟʼᴇlaʟ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l72" HPOS="2089" VPOS="5486" WIDTH="1335" HEIGHT="99" BASELINE="2089 5546 3424 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3390 5490 3346 5490 3303 5486 3260 5486 2089 5486 2089 5546 2089 5585 3424 5585 3424 5546 3424 5490 3390 5490"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, above No. 22."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l75" HPOS="1287" VPOS="5616" WIDTH="468" HEIGHT="86" BASELINE="1287 5672 1755 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 5672 1287 5702 1755 5702 1755 5672 1755 5616 1287 5616 1287 5672"/>
+                        </Shape>
+                        <String CONTENT="24. Slāˊaxʟ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l74" HPOS="2089" VPOS="5598" WIDTH="1335" HEIGHT="100" BASELINE="2093 5659 3424 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 5659 2089 5689 3416 5698 3424 5668 3420 5607 2093 5598 2093 5659"/>
+                        </Shape>
+                        <String CONTENT="On Bella Coola River, above No. 23."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l77" HPOS="1287" VPOS="5711" WIDTH="490" HEIGHT="134" BASELINE="1291 5798 1777 5789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5798 1291 5824 1513 5845 1517 5845 1777 5815 1777 5789 1768 5733 1530 5711 1526 5711 1287 5737 1291 5798"/>
+                        </Shape>
+                        <String CONTENT="25. Qʼoaˊpx"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l76" HPOS="2089" VPOS="5724" WIDTH="1214" HEIGHT="100" BASELINE="2093 5789 3303 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 5789 2093 5824 3303 5815 3303 5780 3290 5724 2089 5728 2093 5789"/>
+                        </Shape>
+                        <String CONTENT="At head of South Bentinck Arm."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l78" HPOS="1283" VPOS="5854" WIDTH="433" HEIGHT="91" BASELINE="1283 5910 1716 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 5910 1283 5945 1716 5945 1716 5910 1716 5854 1283 5854 1283 5910"/>
+                        </Shape>
+                        <String CONTENT="26. Nūˊiku"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l79" HPOS="1283" VPOS="5962" WIDTH="420" HEIGHT="104" BASELINE="1287 6040 1703 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 6040 1287 6066 1703 6053 1703 6023 1690 5962 1283 5975 1287 6040"/>
+                        </Shape>
+                        <String CONTENT="27. Asēˊîx"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l80" HPOS="2080" VPOS="6062" WIDTH="1396" HEIGHT="108" BASELINE="2085 6136 3476 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2085 6136 2085 6170 3472 6157 3476 6123 3463 6062 2080 6071 2085 6136"/>
+                        </Shape>
+                        <String CONTENT="(Nos. 25-27 jointly are called Tāˊlio.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l82" HPOS="1274" VPOS="6188" WIDTH="499" HEIGHT="91" BASELINE="1278 6257 1773 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 6257 1278 6279 1768 6270 1773 6248 1760 6188 1274 6192 1278 6257"/>
+                        </Shape>
+                        <String CONTENT="28. Sōtsʟ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l81" HPOS="2085" VPOS="6188" WIDTH="1465" HEIGHT="104" BASELINE="2089 6257 3550 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3515 6205 3502 6188 2085 6196 2089 6257 2089 6292 3546 6279 3550 6244 3537 6188 3515 6188 3515 6205"/>
+                        </Shape>
+                        <String CONTENT="At mouth of Salmon River, Dean Inlet."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l84" HPOS="1278" VPOS="6313" WIDTH="412" HEIGHT="113" BASELINE="1283 6378 1690 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 6378 1283 6400 1335 6426 1339 6426 1343 6426 1348 6426 1421 6404 1643 6422 1647 6422 1651 6422 1656 6422 1690 6396 1690 6370 1677 6313 1278 6318 1283 6378"/>
+                        </Shape>
+                        <String CONTENT="29. Sātsq"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l83" HPOS="2089" VPOS="6287" WIDTH="451" HEIGHT="117" BASELINE="2093 6374 2540 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2093 6374 2093 6404 2540 6396 2540 6365 2531 6309 2323 6287 2319 6287 2315 6287 2310 6287 2310 6292 2306 6292 2293 6309 2115 6292 2111 6292 2106 6292 2102 6292 2102 6296 2089 6305 2093 6374"/>
+                        </Shape>
+                        <String CONTENT="Dean Inlet."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-029_l85" HPOS="1109" VPOS="6478" WIDTH="1704" HEIGHT="100" BASELINE="1114 6539 2813 6530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 6526 1114 6539 1114 6578 2809 6569 2813 6530 2800 6478 1131 6482 1109 6526"/>
+                        </Shape>
+                        <String CONTENT="7—MEM. AM. MUS. NAT. HIST., VOL. II. SEPT., 1898."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

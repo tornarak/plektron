@@ -1,0 +1,89 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "212 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "The moccasins were occasionally ornamented with porcupine-quills, goose-"
+    },
+    "2": {
+      "text": "feathers, or horsehair, either dyed or undyed. In place of socks or stockings,"
+    },
+    "3": {
+      "text": "grass or sagebrush-bark was put inside the moccasins. In winter the wealthier"
+    },
+    "4": {
+      "text": "people substituted bear, buffalo, or other skin, with the hair side next the feet."
+    },
+    "5": {
+      "text": "Some of these bits of skin were sewed into the form of socks. Buffalo and bear"
+    },
+    "6": {
+      "text": "hair, sagebrush-bark, and grass were used for weaving socks. Some of these have"
+    },
+    "7": {
+      "text": "closed heels, are laced in front, and padded with loose sagebrush-bark; while"
+    },
+    "8": {
+      "text": "others are open at the heel, and have a tongue in front (Fig. 174). They also"
+    },
+    "9": {
+      "text": "wore stockings reaching to the knee, usually made of the leg-skin of the deer, the"
+    },
+    "10": {
+      "text": "hair being inside. Poor people also wore long boots made of sagebrush-bark,"
+    },
+    "11": {
+      "text": "that reached up to the thighs. These were padded with loose sagebrush-bark."
+    },
+    "12": {
+      "text": "The upper part was decorated with two feathers hanging down from behind."
+    },
+    "13": {
+      "text": "Recently they have begun to use knit stockings of their own manufacture. They"
+    },
+    "14": {
+      "text": "are made of coarse wool of two colors, and show the same designs as were used"
+    },
+    "15": {
+      "text": "for decorating bags (Fig. 175).",
+      "as_printed": {
+        "(Fig. 175).": "a full stop"
+      },
+      "note": "a small stray tick prints just right of the final period, above the baseline",
+      "class": "artifact",
+      "second": {
+        "82": {
+          "read": "(Fig. 175).",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "(Fig. 175).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Formerly gloves were not used, but in winter the Indians wore mittens,"
+    },
+    "17": {
+      "text": "which were fastened round the neck by a long string. These mittens were also"
+    },
+    "18": {
+      "text": "made of the leg-skin of the deer, and were worn with the hair inside."
+    },
+    "19": {
+      "text": "Most of the Indians wore a plain or twisted narrow band of skin encircling"
+    },
+    "20": {
+      "text": "the head. More recently head-bands made of cloth have been worn (Fig. 176)."
+    },
+    "21": {
+      "text": "Often the long hair was gathered behind and tied with a thong which was at-"
+    }
+  }
+}

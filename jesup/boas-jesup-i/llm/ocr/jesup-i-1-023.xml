@@ -30,11 +30,11 @@
     <Layout>
         <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
-                <TextBlock ID="text_1-023" HPOS="137" VPOS="685" WIDTH="3586" HEIGHT="5554"><TextLine ID="mz_1-023_l1" HPOS="889" VPOS="685" WIDTH="2089" HEIGHT="117" BASELINE="893 748 2978 755" TAGREFS="TYPE_1">
+                <TextBlock ID="text_1-023" HPOS="137" VPOS="685" WIDTH="3586" HEIGHT="5554"><TextLine ID="mz_1-023_l1" HPOS="889" VPOS="685" WIDTH="2816" HEIGHT="117" BASELINE="889 748 3705 748" TAGREFS="TYPE_1">
                         <Shape>
-                            <Polygon POINTS="2966 697 2959 689 905 685 893 693 893 748 889 779 921 799 924 799 928 799 932 799 1932 779 1990 799 1994 799 1998 799 2723 783 2908 802 2911 802 2915 802 2974 779 2978 755 2974 701 2966 697"/>
+                            <Polygon POINTS="889 685 3705 685 3705 802 889 802"/>
                         </Shape>
-                        <String CONTENT="OPERATIONS OF THE EXPEDITION IN 1897."/>
+                        <String CONTENT="OPERATIONS OF THE EXPEDITION IN 1897. 9"/>
                     </TextLine>
 
                     

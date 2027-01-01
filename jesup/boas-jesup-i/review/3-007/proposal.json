@@ -1,0 +1,155 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+      "as_printed": {
+        "ARCHÆOLOGY": "ARCHÆOLOGY with Æ ligature"
+      }
+    },
+    "1": {
+      "text": "131"
+    },
+    "2": {
+      "text": "Indians report were used in the ceremonials performed by young men or by"
+    },
+    "3": {
+      "text": "youths when reaching maturity. It is said that these youths were required to"
+    },
+    "4": {
+      "text": "cover the distance from one bowlder to the other in a prescribed num-",
+      "as_printed": {
+        "bowlder": "b-o-w-l-d-e-r, old spelling"
+      },
+      "second": {
+        "45": {
+          "read": "bowlder to",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "ber of leaps."
+    },
+    "6": {
+      "text": "About half a mile below Lytton, on the high gravel terrace on"
+    },
+    "7": {
+      "text": "the left bank of the Fraser River, was found a second village-site."
+    },
+    "8": {
+      "text": "The Canadian Pacific Railroad cuts through the western portion of"
+    },
+    "9": {
+      "text": "this terrace, which is considerably higher than the one upon which the"
+    },
+    "10": {
+      "text": "town of Lytton is located. Scattered over the surface of the wind-"
+    },
+    "11": {
+      "text": "swept sands are numerous evidences of former habitation; such as"
+    },
+    "12": {
+      "text": "chips of glassy basalt, burned and crackled firestones, and the carved"
+    },
+    "13": {
+      "text": "stone object, apparently of foliaceous steatite, shown in Fig. 1. The"
+    },
+    "14": {
+      "text": "use of this object is undetermined."
+    },
+    "15": {
+      "text": "A third village-site was located on the high terrace on the left bank of the"
+    },
+    "16": {
+      "text": "Fraser River, about two miles north of Lytton. The place is a meadow in an"
+    },
+    "17": {
+      "text": "open pine forest east of the government road. South of it is a small brook, ending"
+    },
+    "18": {
+      "text": "lower down in a marsh. This may have determined the location of the site, since"
+    },
+    "19": {
+      "text": "it affords a supply of fresh water high above the Fraser River. Here were"
+    },
+    "20": {
+      "text": "remains of a large number of underground houses, apparently very old, as none of"
+    },
+    "21": {
+      "text": "the house-timbers remained. Scattered about near them were chips of glassy"
+    },
+    "22": {
+      "text": "basalt, rubbed stones, and skin-scrapers made of stone."
+    },
+    "23": {
+      "text": "There are a number of recent graves on a lower terrace between this village-"
+    },
+    "24": {
+      "text": "site and the Fraser River, the little cemetery lying on a cultivated ranch between"
+    },
+    "25": {
+      "text": "the government road and the river. At this point the Fraser has cut into the"
+    },
+    "26": {
+      "text": "terrace, forming a steep bluff. Three wooden grave-posts carved to represent"
+    },
+    "27": {
+      "text": "human beings, and a rifle, marked the place. Several remains of underground"
+    },
+    "28": {
+      "text": "houses were found in the vicinity. These houses were probably more recent than"
+    },
+    "29": {
+      "text": "those on the higher terraces, as the pits and embankments were less levelled by"
+    },
+    "30": {
+      "text": "the action of wind and water. Near them were found points chipped from glassy"
+    },
+    "31": {
+      "text": "basalt, stone pestles, and rubbed stones. About two miles farther up-stream, on"
+    },
+    "32": {
+      "text": "the verge of the high bluff overlooking the Fraser, and nearly opposite the mouth"
+    },
+    "33": {
+      "text": "of Stein Creek, a fourth site was found. Here there were many remains of old"
+    },
+    "34": {
+      "text": "houses, rubbed stones, and other evidences of a prehistoric village."
+    },
+    "35": {
+      "text": "A fifth ancient village and a burial-place were located at the north side of the"
+    },
+    "36": {
+      "text": "mouth of Stein Creek, which empties into the Fraser River from the west, at a"
+    },
+    "37": {
+      "text": "point about four miles above Lytton. This place is on the table-land overlooking"
+    },
+    "38": {
+      "text": "the Fraser River, and near the cemetery of the present Indian village of Slame."
+    },
+    "39": {
+      "text": "Here were human bones, fragments of pecten shells (probably parts of pendants"
+    },
+    "40": {
+      "text": "or rattles), fragments of steatite pipes, and wedges of antler, scattered by the"
+    },
+    "41": {
+      "text": "wind. On the lower terrace, close to Stein Creek, are remains of ancient houses"
+    },
+    "42": {
+      "text": "which measure from fifty to sixty feet in diameter."
+    },
+    "43": {
+      "text": "Some attention was given to a sixth site, which is marked by burials and"
+    },
+    "44": {
+      "text": "traces of habitations on the low sandy terraces on the west bank of the Fraser"
+    }
+  }
+}

@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-103.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-103.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-103" HPOS="1330" VPOS="1243" WIDTH="3577" HEIGHT="5304"><TextLine ID="mz_2-103_l2" HPOS="1807" VPOS="1252" WIDTH="2658" HEIGHT="100" BASELINE="1807 1317 4465 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1807 1274 1807 1317 1807 1352 4465 1352 4465 1317 4465 1252 1842 1252 1807 1274"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l1" HPOS="4712" VPOS="1243" WIDTH="182" HEIGHT="122" BASELINE="4716 1313 4894 1321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4716 1313 4712 1334 4816 1365 4820 1365 4825 1365 4829 1365 4890 1347 4894 1321 4894 1252 4716 1243 4716 1313"/>
+                        </Shape>
+                        <String CONTENT="123"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l3" HPOS="1330" VPOS="1460" WIDTH="3564" HEIGHT="126" BASELINE="1335 1555 4894 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 1555 1335 1586 4890 1577 4894 1542 4885 1482 3806 1460 3802 1460 3697 1482 2709 1464 2705 1464 2505 1490 1330 1490 1335 1555"/>
+                        </Shape>
+                        <String CONTENT="inhabited by Salish tribes refer to the early separation of the Bella Coola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l4" HPOS="1335" VPOS="1590" WIDTH="3568" HEIGHT="117" BASELINE="1339 1676 4903 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 1676 1339 1707 4898 1694 4903 1664 4894 1603 1426 1590 1421 1590 1417 1590 1335 1612 1339 1676"/>
+                        </Shape>
+                        <String CONTENT="tribe from the related tribes of the Gulf of Georgia, and that in their tradi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l5" HPOS="1335" VPOS="1715" WIDTH="3568" HEIGHT="113" BASELINE="1339 1798 4903 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 1798 1339 1828 4898 1815 4903 1785 4894 1728 1369 1715 1365 1715 1361 1715 1356 1715 1335 1728 1339 1798"/>
+                        </Shape>
+                        <String CONTENT="tions they have retained the memory of the emigration of part of the tribe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l6" HPOS="1339" VPOS="1850" WIDTH="3564" HEIGHT="95" BASELINE="1339 1910 4903 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 1910 1339 1945 4903 1945 4903 1910 4903 1850 1339 1850 1339 1910"/>
+                        </Shape>
+                        <String CONTENT="from the southern territory. It seems also probable that the allusion to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l7" HPOS="1335" VPOS="1945" WIDTH="3563" HEIGHT="117" BASELINE="1339 2032 4898 2023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2032 1339 2062 4894 2054 4898 2023 4890 1967 3117 1945 3112 1945 3108 1945 3056 1967 1452 1949 1447 1949 1335 1971 1339 2032"/>
+                        </Shape>
+                        <String CONTENT="origin of one family of the tribe on Skeena River refers to a mixture with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l8" HPOS="1335" VPOS="2062" WIDTH="2211" HEIGHT="126" BASELINE="1339 2149 3546 2145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2149 1339 2188 3541 2188 3546 2145 3541 2088 3455 2062 3450 2062 3446 2062 3442 2062 3346 2084 2856 2062 2852 2062 2848 2062 2843 2062 2822 2084 2748 2062 2744 2062 2739 2062 2735 2062 2731 2062 2731 2067 2709 2088 2544 2088 2505 2062 2501 2062 2497 2062 2492 2062 2488 2062 2484 2062 2449 2088 2206 2088 2015 2062 2011 2062 2007 2062 1959 2084 1838 2062 1833 2062 1690 2084 1621 2062 1617 2062 1612 2062 1434 2084 1391 2062 1387 2062 1382 2062 1378 2062 1374 2062 1335 2080 1339 2149"/>
+                        </Shape>
+                        <String CONTENT="the tribes inhabiting northern British Columbia."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l9" HPOS="1534" VPOS="2184" WIDTH="3369" HEIGHT="121" BASELINE="1539 2270 4903 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1539 2270 1539 2305 4898 2296 4903 2262 4894 2205 3303 2184 3299 2184 3294 2184 3208 2210 1534 2210 1539 2270"/>
+                        </Shape>
+                        <String CONTENT="The traditions of the tribes also describe the style of house used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l10" HPOS="1339" VPOS="2335" WIDTH="3568" HEIGHT="91" BASELINE="1339 2392 4907 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2392 1339 2426 4907 2426 4907 2392 4907 2335 1339 2335 1339 2392"/>
+                        </Shape>
+                        <String CONTENT="ancestors of certain village communities; and it is interesting to note that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l11" HPOS="1339" VPOS="2452" WIDTH="3559" HEIGHT="96" BASELINE="1339 2509 4898 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2509 1339 2548 4898 2548 4898 2509 4898 2452 1339 2452 1339 2509"/>
+                        </Shape>
+                        <String CONTENT="some of these houses correspond to the subterranean lodges that were in use"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l12" HPOS="1335" VPOS="2565" WIDTH="3563" HEIGHT="113" BASELINE="1339 2626 4898 2634" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2626 1335 2660 1356 2678 1361 2678 1365 2678 1369 2678 4894 2660 4898 2634 4894 2574 1339 2565 1339 2626"/>
+                        </Shape>
+                        <String CONTENT="among the Chilcotin, while others correspond to the tents that were in use"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l13" HPOS="1335" VPOS="2669" WIDTH="3563" HEIGHT="117" BASELINE="1339 2756 4898 2747" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2756 1339 2786 4894 2777 4898 2747 4890 2691 3143 2669 3138 2669 3134 2669 3130 2669 3099 2691 1729 2673 1725 2673 1335 2695 1339 2756"/>
+                        </Shape>
+                        <String CONTENT="among the Carriers. It is said that the ancestor of the Nuʟʟēˊîx used the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l14" HPOS="1335" VPOS="2799" WIDTH="3550" HEIGHT="126" BASELINE="1339 2868 4885 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2868 1335 2903 1361 2920 1365 2920 1369 2920 1374 2920 3004 2903 3121 2925 3125 2925 4881 2903 4885 2877 4877 2799 1339 2803 1339 2868"/>
+                        </Shape>
+                        <String CONTENT="subterranean lodge which is called tsīˊpa (see p. 87), while the ancestor of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l15" HPOS="1335" VPOS="2912" WIDTH="3273" HEIGHT="117" BASELINE="1339 2998 4608 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2998 1339 3029 4604 3020 4608 2990 4599 2929 1378 2912 1374 2912 1369 2912 1365 2912 1335 2925 1339 2998"/>
+                        </Shape>
+                        <String CONTENT="the Nusq!ᴇˊlst used the skin lodge which is called sk˙ma (see p. 64)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l16" HPOS="1539" VPOS="3033" WIDTH="3359" HEIGHT="117" BASELINE="1543 3120 4898 3111" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1543 3120 1543 3150 4894 3141 4898 3111 4890 3050 1569 3033 1565 3033 1560 3033 1556 3033 1539 3046 1543 3120"/>
+                        </Shape>
+                        <String CONTENT="Since the Bella Coola retain the fundamental traits of the social organi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l17" HPOS="1335" VPOS="3154" WIDTH="3568" HEIGHT="122" BASELINE="1339 3245 4903 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3245 1339 3276 4898 3263 4903 3232 4894 3172 2527 3154 2523 3154 2518 3154 2475 3176 1469 3159 1465 3159 1335 3180 1339 3245"/>
+                        </Shape>
+                        <String CONTENT="zation of their congeners in the south, and since their traditions bear evidence"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l18" HPOS="1335" VPOS="3276" WIDTH="3568" HEIGHT="134" BASELINE="1339 3362 4903 3353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3362 1339 3388 1898 3410 1903 3410 2718 3388 3030 3410 3034 3410 3039 3410 3043 3410 3073 3388 4200 3405 4205 3405 4209 3405 4252 3384 4335 3405 4339 3405 4343 3405 4447 3384 4855 3405 4859 3405 4864 3405 4868 3405 4903 3379 4903 3353 4894 3293 1426 3276 1421 3276 1417 3276 1335 3297 1339 3362"/>
+                        </Shape>
+                        <String CONTENT="of an emigration from that region, and since, furthermore, the linguistic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l19" HPOS="1335" VPOS="3397" WIDTH="3568" HEIGHT="112" BASELINE="1339 3483 4903 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3483 1339 3509 4898 3501 4903 3475 4894 3414 1465 3397 1460 3397 1335 3418 1339 3483"/>
+                        </Shape>
+                        <String CONTENT="evidence proves that the Bella Coola and the Coast Salish at one time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l20" HPOS="1335" VPOS="3514" WIDTH="3568" HEIGHT="117" BASELINE="1339 3605 4903 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3605 1339 3631 4898 3622 4903 3596 4894 3535 3125 3514 3121 3514 3117 3514 3112 3514 3078 3535 1361 3518 1356 3518 1352 3518 1348 3518 1348 3522 1335 3531 1339 3605"/>
+                        </Shape>
+                        <String CONTENT="inhabited contiguous areas on the coast, we are justified in assuming that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l21" HPOS="1339" VPOS="3635" WIDTH="3564" HEIGHT="117" BASELINE="1339 3722 4903 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3722 1339 3752 4903 3752 4903 3722 4903 3661 4283 3635 4278 3635 4105 3657 4036 3635 4031 3635 4027 3635 4023 3635 4018 3635 3984 3657 3832 3635 3828 3635 3667 3657 3559 3635 3554 3635 3550 3635 3472 3657 3368 3635 3364 3635 3147 3657 3078 3635 3073 3635 3069 3635 3065 3635 3013 3657 2921 3635 2917 3635 2913 3635 2908 3635 2839 3657 2618 3635 2614 3635 2609 3635 2523 3657 2354 3635 2349 3635 2228 3657 2037 3635 2033 3635 1911 3657 1859 3635 1855 3635 1851 3635 1452 3657 1400 3635 1395 3635 1391 3635 1387 3635 1339 3657 1339 3722"/>
+                        </Shape>
+                        <String CONTENT="the general culture of the Bella Coola at the time of their emigration must"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l22" HPOS="1335" VPOS="3752" WIDTH="3563" HEIGHT="121" BASELINE="1339 3843 4898 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3843 1339 3873 4894 3865 4898 3834 4890 3774 3117 3752 3112 3752 2882 3774 1361 3756 1356 3756 1352 3756 1348 3756 1348 3761 1335 3769 1339 3843"/>
+                        </Shape>
+                        <String CONTENT="have resembled that of the Coast Salish. The question then arises, How did"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l23" HPOS="1335" VPOS="3878" WIDTH="3568" HEIGHT="117" BASELINE="1339 3964 4903 3956" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3964 1339 3995 4898 3986 4903 3956 4894 3895 1387 3878 1382 3878 1378 3878 1335 3895 1339 3964"/>
+                        </Shape>
+                        <String CONTENT="the peculiar endogamic system and the remarkable mythology of the Bella"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l24" HPOS="1335" VPOS="3999" WIDTH="3568" HEIGHT="117" BASELINE="1339 4086 4903 4077" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 4086 1339 4116 4898 4108 4903 4077 4894 4016 1374 3999 1369 3999 1365 3999 1361 3999 1335 4012 1339 4086"/>
+                        </Shape>
+                        <String CONTENT="Coola originate from the much simpler forms that we find among the Coast"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l25" HPOS="1343" VPOS="4112" WIDTH="360" HEIGHT="121" BASELINE="1348 4203 1703 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 4203 1348 4233 1703 4229 1703 4199 1695 4125 1378 4112 1374 4112 1369 4112 1365 4112 1343 4125 1348 4203"/>
+                        </Shape>
+                        <String CONTENT="Salish?"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l26" HPOS="1539" VPOS="4255" WIDTH="3355" HEIGHT="100" BASELINE="1539 4320 4894 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1539 4320 1539 4355 4894 4355 4894 4320 4890 4255 1539 4255 1539 4320"/>
+                        </Shape>
+                        <String CONTENT="One of the most remarkable features in the inner life of the tribes of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l27" HPOS="1335" VPOS="4359" WIDTH="3559" HEIGHT="117" BASELINE="1339 4450 4894 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 4450 1339 4476 4890 4472 4894 4437 4885 4376 2523 4359 2518 4359 2254 4381 1374 4363 1369 4363 1365 4363 1361 4363 1335 4376 1339 4450"/>
+                        </Shape>
+                        <String CONTENT="the northern coast of British Columbia is the great importance of the clan"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l28" HPOS="1335" VPOS="4493" WIDTH="3559" HEIGHT="117" BASELINE="1339 4558 4894 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 4558 1335 4593 1356 4610 1361 4610 1365 4610 1369 4610 4890 4593 4894 4567 4890 4502 1339 4493 1339 4558"/>
+                        </Shape>
+                        <String CONTENT="legend, which is considered one of the most valuable properties of each clan"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l29" HPOS="1343" VPOS="4623" WIDTH="3555" HEIGHT="96" BASELINE="1343 4688 4898 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4688 1343 4719 4898 4719 4898 4688 4894 4623 1343 4623 1343 4688"/>
+                        </Shape>
+                        <String CONTENT="or family. It is carefully guarded in the same way as material property, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l30" HPOS="1339" VPOS="4723" WIDTH="3559" HEIGHT="113" BASELINE="1343 4810 4898 4801" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4810 1343 4836 4894 4827 4898 4801 4890 4745 3234 4723 3229 4723 3108 4745 1569 4727 1565 4727 1339 4749 1343 4810"/>
+                        </Shape>
+                        <String CONTENT="an attempt on the part of a person not a member of the clan to tell the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l31" HPOS="1339" VPOS="4857" WIDTH="3555" HEIGHT="100" BASELINE="1343 4918 4894 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4918 1339 4948 4885 4957 4894 4927 4890 4866 1343 4857 1343 4918"/>
+                        </Shape>
+                        <String CONTENT="tradition as his own is considered one of the gravest offences against property"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l32" HPOS="1339" VPOS="4966" WIDTH="3546" HEIGHT="117" BASELINE="1343 5052 4885 5039" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5052 1343 5083 4881 5070 4885 5039 4877 4970 1400 4966 1395 4966 1391 4966 1339 4983 1343 5052"/>
+                        </Shape>
+                        <String CONTENT="rights. The possession of a clan tradition is felt by the Indian to be one of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l33" HPOS="1339" VPOS="5100" WIDTH="3559" HEIGHT="100" BASELINE="1343 5169 4898 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5169 1343 5200 4894 5191 4898 5161 4885 5100 1339 5100 1343 5169"/>
+                        </Shape>
+                        <String CONTENT="his most important prerogatives. When, therefore, the Bella Coola settled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l34" HPOS="1343" VPOS="5226" WIDTH="3560" HEIGHT="95" BASELINE="1343 5286 4903 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5286 1343 5321 4903 5321 4903 5286 4903 5226 1343 5226 1343 5286"/>
+                        </Shape>
+                        <String CONTENT="on Bella Coola River, and were thrown into contact with the northern Coast"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l35" HPOS="1343" VPOS="5347" WIDTH="3555" HEIGHT="95" BASELINE="1343 5408 4898 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5408 1343 5442 4898 5442 4898 5408 4898 5347 1343 5347 1343 5408"/>
+                        </Shape>
+                        <String CONTENT="tribes, the lack of a well-developed clan tradition must have been felt as a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l36" HPOS="1343" VPOS="5468" WIDTH="3560" HEIGHT="96" BASELINE="1343 5529 4903 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5529 1343 5564 4903 5564 4903 5529 4903 5468 1343 5468 1343 5529"/>
+                        </Shape>
+                        <String CONTENT="serious drawback. The physical appearance of the Bella Coola proves that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l37" HPOS="1343" VPOS="5590" WIDTH="3555" HEIGHT="91" BASELINE="1343 5650 4898 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5650 1343 5681 4898 5681 4898 5650 4898 5590 1343 5590 1343 5650"/>
+                        </Shape>
+                        <String CONTENT="at one time they must have intermarried to a great extent with the Bella"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l38" HPOS="1339" VPOS="5685" WIDTH="3559" HEIGHT="117" BASELINE="1343 5772 4898 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5772 1343 5802 4894 5793 4898 5763 4890 5707 3381 5685 3377 5685 3108 5711 1339 5711 1343 5772"/>
+                        </Shape>
+                        <String CONTENT="Bella. Through these marriages the peculiar customs of the Coast tribes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l39" HPOS="1339" VPOS="5802" WIDTH="3559" HEIGHT="117" BASELINE="1343 5893 4898 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5893 1343 5919 4894 5915 4898 5884 4890 5824 3121 5802 3117 5802 3112 5802 3052 5824 1634 5806 1630 5806 1339 5828 1343 5893"/>
+                        </Shape>
+                        <String CONTENT="were first introduced among them. This is shown by the fact that a great"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l40" HPOS="1343" VPOS="5949" WIDTH="3555" HEIGHT="100" BASELINE="1343 6014 4898 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 6014 1343 6036 4894 6049 4898 6014 4898 5949 1343 5949 1343 6014"/>
+                        </Shape>
+                        <String CONTENT="many of the mythological names can be proved to be of Kwakiutl origin,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l41" HPOS="1339" VPOS="6040" WIDTH="3555" HEIGHT="117" BASELINE="1343 6136 4894 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 6136 1343 6157 4890 6149 4894 6127 4885 6066 3697 6040 3693 6040 3537 6062 3485 6040 3481 6040 3476 6040 3372 6062 3242 6040 3238 6040 3108 6066 2349 6045 2345 6045 2341 6045 2280 6066 2171 6045 2167 6045 2163 6045 2085 6066 1911 6045 1907 6045 1790 6066 1599 6045 1595 6045 1591 6045 1504 6066 1434 6045 1430 6045 1426 6045 1421 6045 1339 6071 1343 6136"/>
+                        </Shape>
+                        <String CONTENT="of which stock the Bella Bella are a branch. Thus the name for their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l42" HPOS="1339" VPOS="6162" WIDTH="3555" HEIGHT="138" BASELINE="1343 6257 4894 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 6257 1343 6279 2640 6300 2644 6300 2648 6300 2653 6300 2683 6279 2978 6296 2982 6296 3715 6274 4114 6296 4118 6296 4235 6274 4365 6296 4369 6296 4374 6296 4443 6274 4591 6296 4595 6296 4599 6296 4677 6274 4851 6296 4855 6296 4859 6296 4864 6296 4894 6270 4894 6248 4885 6188 4777 6162 4773 6162 4768 6162 4764 6162 4729 6183 4200 6162 4196 6162 4040 6183 3975 6162 3971 6162 3966 6162 3697 6183 3641 6162 3637 6162 3632 6162 3398 6183 3160 6162 3156 6162 2913 6188 1829 6166 1825 6166 1820 6166 1816 6166 1786 6192 1339 6192 1343 6257"/>
+                        </Shape>
+                        <String CONTENT="supreme deity, Smaiˊyakila, is a Kwakiutl word meaning “the one who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l43" HPOS="1339" VPOS="6279" WIDTH="3555" HEIGHT="125" BASELINE="1343 6374 4894 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 6374 1343 6400 4890 6404 4894 6365 4885 6305 3195 6279 3190 6279 3186 6279 3182 6279 3151 6300 2969 6283 2965 6283 2960 6283 2956 6283 2926 6305 1972 6283 1968 6283 1673 6305 1625 6283 1621 6283 1617 6283 1612 6283 1608 6283 1582 6305 1565 6287 1560 6287 1556 6287 1552 6287 1339 6309 1343 6374"/>
+                        </Shape>
+                        <String CONTENT="must be worshipped.” The name Ōˊmqʼōmkilik˙a is also of Kwakiutl origin,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-103_l44" HPOS="1343" VPOS="6409" WIDTH="3538" HEIGHT="138" BASELINE="1348 6495 4881 6487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 6495 1348 6521 1738 6547 1742 6547 1747 6547 1751 6547 1781 6526 3052 6543 3056 6543 3351 6521 3945 6521 3975 6543 3979 6543 3984 6543 3988 6543 4252 6521 4708 6543 4712 6543 4716 6543 4721 6543 4751 6521 4842 6543 4846 6543 4851 6543 4855 6543 4859 6543 4881 6521 4881 6487 4872 6413 1486 6409 1482 6409 1343 6430 1348 6495"/>
+                        </Shape>
+                        <String CONTENT="and may be translated as “the wealthiest one.” The great frequency of"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

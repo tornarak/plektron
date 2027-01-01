@@ -1,0 +1,38 @@
+{
+  "ref": "4-205",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-205.xml",
+    "bands_sha256": "282d5e326e39c44d3933c6c475bd79c28e7cf0e5f292b45b116c74f4bccbfcc5",
+    "lines_sha256": "5bf651ceffb5551e75468db8bca1d506539ba181a4a175c582b82380f05e598e"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins flush at the left margin (hpos 593), with no indent, continuing a paragraph from the previous page."
+    },
+    {
+      "op": "split",
+      "line": 15,
+      "label": "MainZone-P",
+      "why": "line 15 is indented (hpos 771) and begins a new paragraph after the short closing line 13."
+    },
+    {
+      "op": "omit",
+      "x0": 628,
+      "y0": 2964,
+      "x1": 689,
+      "y1": 3042,
+      "why": "the ink in this box is a small irregular smudge beside line 15, not a printed glyph."
+    },
+    {
+      "op": "drop-line",
+      "line": 14,
+      "why": "line 14 is that smudge, not a printed line."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

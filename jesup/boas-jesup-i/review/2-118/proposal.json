@@ -1,0 +1,233 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE IX."
+    },
+    "1": {
+      "text": "⁂ Cross-hachure indicates black; vertical hachure, red; white, natural color of wood.",
+      "note": "Opening ornament: three asterisks in a triangular cluster (asterism), followed by a space; not the draft's 4“x.",
+      "class": "print",
+      "second": {
+        "2": {
+          "read": "⁂",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "Fig. 1. — Mask representing Xēmxēmalâˊoʟla (front and profile). Design: full moon.",
+      "native": "Xēmxēmalâˊoʟla",
+      "resolved": "ē = e+U+0304 | â = a+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "Fig. 1. — Mask representing {Xe=mxe=mala+'ol_la} (front and profile). Design: full moon.",
+      "second": {
+        "43": {
+          "read": "Xēmxēmalâˊoʟla",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Natural color, black, red. Height, 1/2 inches. Cat. No. 16/1400.",
+      "second": {
+        "57": {
+          "read": "13½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "16/1400.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "Fig. 2. — Mask representing Xēˊmtsiwa (front and profile). Design: full moon. Natural",
+      "native": "Xēˊmtsiwa",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "as_typed": "Fig. 2. — Mask representing {?Xe='mtsiwa} (front and profile). Design: full moon. Natural",
+      "as_printed": {
+        "Xēˊmtsiwa": "the scan prints Xēˊmtsiwa without the hyphen seen in Xēˊm-tsiwa"
+      },
+      "second": {
+        "38": {
+          "read": "Xēˊmtsiwa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "color, black, red. Height, 12 inches. Cat. No. 16/1401.",
+      "second": {
+        "92": {
+          "read": "16/1401.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Fig. 3. — Mask representing Ōmqʼōmkīˊlik˙a (front and profile). Design: half-moon.",
+      "native": "Ōmqʼōmkīˊlik˙a",
+      "resolved": "Ō = O+U+0304 | ʼ = U+02BC | ō = o+U+0304 | ī = i+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "as_printed": {
+        "Ōmqʼōmkīˊlik˙a": "the scan prints Ōmqʼōmkɪˊlik˙a, stress after ɪ and none after ō; 2-008 has Ōmqʼōˊmkilik˙a"
+      },
+      "second": {
+        "43": {
+          "read": "Ōmqʼōmkīˊlik˙a",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Natural color, black, red. Height, 12 inches. Cat. No. 16/1402.",
+      "second": {
+        "93": {
+          "read": "16/1402.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Fig. 4. — Mask representing Qʼōˊmtsiwa (front and profile). Design: half-moon. Natural",
+      "native": "Qʼōˊmtsiwa",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "38": {
+          "read": "Qʼōˊmtsiwa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "color, black, red. Height, 12 inches. Cat. No. 16/1403.",
+      "second": {
+        "92": {
+          "read": "16/1403.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Fig. 5. — Mask representing Aiʼumkiˊlik˙a (front and profile). Design: stars. Natural",
+      "native": "Aiʼumkiˊlik˙a",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "as_typed": "Fig. 5. — Mask representing {?Aia_1umki'lik*a} (front and profile). Design: stars. Natural",
+      "second": {
+        "40": {
+          "read": "Aiʼumkiˊlik˙a",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "color, black, red. Height, 12 inches. Cat. No. 16/1405.",
+      "second": {
+        "92": {
+          "read": "16/1405.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "Fig. 6. — Mask representing Kᵘlēˊlias, wearing a ring of red cedar-bark (front and pro-",
+      "native": "Kᵘlēˊlias",
+      "resolved": "ᵘ = U+1D58 | ē = e+U+0304 | ˊ = U+02CA",
+      "as_typed": "Fig. 6. — Mask representing {?Ku_2le='lias}, wearing a ring of red cedar-bark (front and pro-",
+      "second": {
+        "38": {
+          "read": "Kᵘlēˊlias,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "file). Design: rainbow. Natural color, black, red. Height, 14 inches."
+    },
+    "14": {
+      "text": "Cat. No. 16/1406.",
+      "second": {
+        "76": {
+          "read": "16/1406.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "Fig. 7. — Mask representing Qʼulaxāˊwa (front and profile). Design: salmon-berry blos-",
+      "native": "Qʼulaxāˊwa",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "38": {
+          "read": "Qʼulaxāˊwa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "som. Natural color, black, red. Height, 12 inches. Cat. No. 16/1407.",
+      "second": {
+        "94": {
+          "read": "16/1407.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "Fig. 8. — Mask representing Āˊtʼmākᵘ (the kingfisher). Wings at sides of head, tail over",
+      "native": "Āˊtʼmākᵘ",
+      "resolved": "Ā = A+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ā = a+U+0304 | ᵘ = U+1D58",
+      "meaning": {
+        "Āˊtʼmākᵘ": "the kingfisher"
+      },
+      "second": {
+        "36": {
+          "read": "Āˊtʼmākᵘ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "the forehead. Natural color, black. Height, 12 inches. Cat. No. 16/1408.",
+      "second": {
+        "94": {
+          "read": "16/1408.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "Fig. 9. — Mask representing ʟʼētsāˊaplēʟāna, wearing a ring of red and white cedar-bark",
+      "native": "ʟʼētsāˊaplēʟāna",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ē = e+U+0304 | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "Fig. 9. — Mask representing {?l_a_1e=tsa='aple=l_a=na}, wearing a ring of red and white cedar-bark",
+      "as_printed": {
+        "ʟʼētsāˊaplēʟāna": "the scan prints ē after ʼ and ā (macron) in ...aplēʟāna"
+      },
+      "second": {
+        "41": {
+          "read": "ʟʼētsāˊaplēʟāna,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "(front and profile). Design: grease-bladder. Natural color, black, red."
+    },
+    "21": {
+      "text": "Height, 1/2 inches. Cat. No. 16/1409.",
+      "second": {
+        "27": {
+          "read": "14½",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "89": {
+          "read": "16/1409.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

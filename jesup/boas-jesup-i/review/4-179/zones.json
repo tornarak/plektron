@@ -1,0 +1,9 @@
+{"ref": "4-179",
+ "reviewed": {"file": "mz/zones/jesup-i-4-179.xml", "bands_sha256": "9e717b7ca748e7d8477894ae1b6b40c56547dd8f780c0bf3ac6f7bcfd90441cb",
+              "lines_sha256": "56a373a07a4a25050cc6b6f71aeb765f289bd1ddbf98486e0a685d01de4f7a90"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 28, "label": "MainZone-P", "why": "line 28 'There are three rocks...' has hpos 745 against the band's flush lines at 524-546 (~200 px indent): a new paragraph opening inside band 3, which is one paragraph from line 13 to line 34"}
+ ],
+ "notes": [],
+ "questions": []}

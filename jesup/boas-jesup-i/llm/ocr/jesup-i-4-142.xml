@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-142.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-142.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-142" HPOS="1135" VPOS="1490" WIDTH="3562" HEIGHT="5243"><TextLine ID="mz_4-142_l2" HPOS="1183" VPOS="1490" WIDTH="238" HEIGHT="117" BASELINE="1183 1564 1421 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1564 1183 1607 1421 1577 1421 1564 1421 1508 1183 1490 1183 1564"/>
+                        </Shape>
+                        <String CONTENT="300"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l1" HPOS="1586" VPOS="1490" WIDTH="2661" HEIGHT="109" BASELINE="1590 1568 4247 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4229 1499 4199 1490 1586 1495 1590 1568 1590 1599 4242 1594 4247 1560 4242 1555 4229 1499"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l3" HPOS="1144" VPOS="1711" WIDTH="3545" HEIGHT="134" BASELINE="1148 1806 4689 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4654 1741 4611 1737 4567 1733 4537 1728 3536 1711 3532 1711 3527 1711 3523 1711 3493 1733 1282 1720 1278 1720 1144 1741 1148 1806 1148 1845 4684 1832 4689 1793 4680 1741 4654 1741"/>
+                        </Shape>
+                        <String CONTENT="entered the underground house, carrying a staff in his hand and a basket on his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l4" HPOS="1148" VPOS="1854" WIDTH="3549" HEIGHT="113" BASELINE="1152 1923 4697 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 1923 1152 1954 4650 1967 4654 1967 4658 1967 4663 1967 4697 1945 4697 1915 4689 1858 1148 1854 1152 1923"/>
+                        </Shape>
+                        <String CONTENT="back, and went up to the fire and warmed himself. Such a person was much"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l5" HPOS="1144" VPOS="1949" WIDTH="3545" HEIGHT="122" BASELINE="1148 2040 4689 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2040 1148 2071 4684 2062 4689 2032 4684 1975 4598 1949 4593 1949 4589 1949 4459 1971 4216 1949 4212 1949 4208 1949 4160 1975 3766 1975 3701 1949 3696 1949 3692 1949 3688 1949 3683 1949 3653 1975 3319 1975 3224 1949 3220 1949 3215 1949 3211 1949 3163 1971 3064 1949 3059 1949 3055 1949 3007 1971 2921 1949 2916 1949 2912 1949 2778 1975 2717 1954 2713 1954 2708 1954 2036 1975 1737 1954 1733 1954 1729 1954 1672 1975 1187 1954 1183 1954 1178 1954 1174 1954 1144 1971 1148 2040"/>
+                        </Shape>
+                        <String CONTENT="dreaded by children. After a little while he began to dance, grunting. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l6" HPOS="1139" VPOS="2067" WIDTH="3112" HEIGHT="134" BASELINE="1144 2158 4251 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2158 1144 2201 4247 2192 4251 2149 4242 2088 2830 2067 2825 2067 2535 2088 1365 2071 1360 2071 1139 2093 1144 2158"/>
+                        </Shape>
+                        <String CONTENT="people put some presents of food into his basket, and he left the lodge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l7" HPOS="1347" VPOS="2184" WIDTH="3346" HEIGHT="125" BASELINE="1347 2266 4693 2266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 2266 1347 2309 4693 2305 4693 2266 4693 2210 4541 2184 4537 2184 4533 2184 4463 2205 4286 2184 4281 2184 4138 2205 4065 2184 4060 2184 4056 2184 4052 2184 3982 2210 3692 2210 3662 2184 3657 2184 3653 2184 3649 2184 3644 2184 3588 2205 3462 2184 3267 2184 3263 2184 3259 2184 3254 2184 3228 2210 2895 2210 2864 2184 2860 2184 2856 2184 2851 2184 2847 2184 2786 2205 2587 2184 2582 2184 2452 2205 2249 2184 2244 2184 2240 2184 2166 2205 2114 2184 2110 2184 2106 2184 2101 2184 2036 2210 1711 2210 1681 2184 1677 2184 1672 2184 1668 2184 1347 2201 1347 2266"/>
+                        </Shape>
+                        <String CONTENT="The Thompson Indians, at least the upper division, have smoked from time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l8" HPOS="1139" VPOS="2296" WIDTH="3550" HEIGHT="126" BASELINE="1144 2392 4689 2379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2392 1144 2422 4684 2409 4689 2379 4680 2318 3956 2296 3952 2296 1139 2322 1144 2392"/>
+                        </Shape>
+                        <String CONTENT="immemorial. Their substitute for tobacco was a plant, a genuine wild tobacco"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l9" HPOS="1144" VPOS="2409" WIDTH="3545" HEIGHT="130" BASELINE="1148 2509 4689 2491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2509 1148 2539 4689 2522 4689 2491 4680 2435 3991 2409 3987 2409 3982 2409 3978 2409 3948 2431 3683 2413 3679 2413 3675 2413 3670 2413 3636 2439 3124 2439 3064 2413 3059 2413 3055 2413 3051 2413 2994 2435 2929 2413 2925 2413 2921 2413 2916 2413 2825 2439 2630 2418 2626 2418 2383 2439 2353 2418 2348 2418 2344 2418 2084 2418 2080 2418 1932 2444 1183 2422 1178 2422 1174 2422 1170 2422 1144 2439 1148 2509"/>
+                        </Shape>
+                        <String CONTENT="(Nicotiana attenuata Torr.), which grew in the warmest valleys. The leaves were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l10" HPOS="1144" VPOS="2548" WIDTH="3540" HEIGHT="121" BASELINE="1148 2626 4684 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2626 1148 2669 4680 2647 4684 2608 4671 2548 1144 2561 1148 2626"/>
+                        </Shape>
+                        <String CONTENT="gathered, dried, and greased, and when used were broken up and mixed with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l11" HPOS="1144" VPOS="2656" WIDTH="3540" HEIGHT="113" BASELINE="1148 2738 4684 2730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2738 1148 2769 4680 2764 4684 2730 4671 2656 1144 2665 1148 2738"/>
+                        </Shape>
+                        <String CONTENT="bearberry-leaves, which had first been dried or roasted over a fire. This wild"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l12" HPOS="1139" VPOS="2764" WIDTH="3541" HEIGHT="130" BASELINE="1144 2860 4680 2842" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2860 1144 2894 4676 2881 4680 2842 4671 2782 2942 2764 2938 2764 2934 2764 2929 2764 2895 2786 1183 2773 1178 2773 1174 2773 1170 2773 1139 2786 1144 2860"/>
+                        </Shape>
+                        <String CONTENT="tobacco is now almost altogether replaced by the tobacco of the whites, of which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l13" HPOS="1144" VPOS="2881" WIDTH="3540" HEIGHT="126" BASELINE="1148 2972 4684 2964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2972 1148 3007 4680 2998 4684 2964 4676 2903 2916 2881 2912 2881 2908 2881 2903 2881 2864 2903 1607 2886 1603 2886 1144 2907 1148 2972"/>
+                        </Shape>
+                        <String CONTENT="most members of the tribe are very fond, though hardly any of them will smoke"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l14" HPOS="1144" VPOS="2998" WIDTH="3540" HEIGHT="126" BASELINE="1148 3089 4684 3076" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3089 1148 3124 4680 3111 4684 3076 4676 3020 3536 2998 3532 2998 3527 2998 3523 2998 3488 3024 1144 3024 1148 3089"/>
+                        </Shape>
+                        <String CONTENT="it alone, preferring to mix it with bearberry-leaves. Among the upper division"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l15" HPOS="1139" VPOS="3115" WIDTH="3550" HEIGHT="117" BASELINE="1144 3206 4689 3198" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 3206 1144 3232 4684 3224 4689 3198 4680 3141 4511 3115 4507 3115 4502 3115 4429 3137 4034 3115 4030 3115 4026 3115 4021 3115 3987 3141 3679 3141 3566 3115 3562 3115 3354 3137 3285 3115 3280 3115 3276 3115 2669 3141 2496 3120 2491 3120 2487 3120 2409 3141 1763 3120 1759 3120 1755 3120 1690 3141 1564 3120 1560 3120 1438 3141 1222 3120 1217 3120 1213 3120 1139 3141 1144 3206"/>
+                        </Shape>
+                        <String CONTENT="of the tribe the women smoke equally as much as the men. Two or three"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l16" HPOS="1144" VPOS="3237" WIDTH="3545" HEIGHT="129" BASELINE="1148 3323 4689 3310" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3323 1148 3366 4684 3340 4689 3310 4680 3254 2574 3237 2569 3237 1144 3263 1148 3323"/>
+                        </Shape>
+                        <String CONTENT="generations ago, however, women seldom or never smoked. Smoking was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l17" HPOS="1144" VPOS="3345" WIDTH="3545" HEIGHT="125" BASELINE="1148 3436 4689 3423" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3436 1148 3470 4684 3457 4689 3423 4680 3366 3506 3345 3501 3345 3332 3371 1144 3371 1148 3436"/>
+                        </Shape>
+                        <String CONTENT="looked upon as the privilege solely of the men. Only such women smoked as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l18" HPOS="1144" VPOS="3462" WIDTH="1790" HEIGHT="125" BASELINE="1148 3553 2934 3544" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3553 1148 3587 2929 3579 2934 3544 2921 3462 1144 3483 1148 3553"/>
+                        </Shape>
+                        <String CONTENT="laid claim to being strong in “medicine.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l19" HPOS="1343" VPOS="3579" WIDTH="3350" HEIGHT="134" BASELINE="1347 3670 4693 3661" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3670 1347 3696 4650 3713 4654 3713 4658 3713 4663 3713 4693 3691 4693 3661 4684 3605 3220 3579 3215 3579 2960 3605 2739 3583 2734 3583 2730 3583 2656 3605 2465 3583 2461 3583 2457 3583 2370 3605 2184 3583 2179 3583 1343 3600 1347 3670"/>
+                        </Shape>
+                        <String CONTENT="The pipes formerly used, as also many of those of the present day, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l20" HPOS="1144" VPOS="3713" WIDTH="3545" HEIGHT="108" BASELINE="1148 3787 4689 3774" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3787 1148 3821 4684 3808 4689 3774 4676 3713 1144 3722 1148 3787"/>
+                        </Shape>
+                        <String CONTENT="made almost altogether of stone, generally with high narrow bowls and long stems"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l21" HPOS="1139" VPOS="3821" WIDTH="3550" HEIGHT="113" BASELINE="1144 3908 4689 3895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 3908 1144 3934 4684 3921 4689 3895 4680 3834 1174 3821 1170 3821 1165 3821 1161 3821 1139 3834 1144 3908"/>
+                        </Shape>
+                        <String CONTENT="(Figs. 271-275). Two kinds of stone are used,—a soapstone of dark-greenish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l22" HPOS="1139" VPOS="3930" WIDTH="3550" HEIGHT="121" BASELINE="1144 4021 4689 4012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4021 1144 4051 4684 4042 4689 4012 4680 3951 2999 3930 2994 3930 2990 3930 2903 3951 1248 3934 1243 3934 1139 3956 1144 4021"/>
+                        </Shape>
+                        <String CONTENT="color, and slightly transparent (Fig. 272); the other apparently a soft slate,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l23" HPOS="1144" VPOS="4042" WIDTH="3540" HEIGHT="126" BASELINE="1148 4134 4684 4125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4134 1148 4168 4680 4160 4684 4125 4680 4068 4619 4042 4615 4042 4611 4042 4606 4042 4554 4064 4498 4042 4494 4042 4489 4042 4086 4064 3969 4042 3965 4042 3961 4042 3956 4042 3922 4068 3510 4068 3350 4042 3345 4042 3168 4064 3116 4042 3111 4042 3107 4042 3103 4042 3038 4064 2990 4042 2986 4042 2981 4042 2812 4068 1815 4047 1811 4047 1690 4068 1529 4047 1525 4047 1421 4068 1230 4047 1226 4047 1222 4047 1144 4073 1148 4134"/>
+                        </Shape>
+                        <String CONTENT="which, when rubbed with grease and smoked a while, turns a rich glossy black."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l24" HPOS="1148" VPOS="4160" WIDTH="3541" HEIGHT="125" BASELINE="1152 4251 4689 4242" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 4251 1152 4285 4684 4277 4689 4242 4680 4181 2955 4160 2951 4160 2947 4160 2942 4160 2903 4186 1148 4186 1152 4251"/>
+                        </Shape>
+                        <String CONTENT="Sometimes pipes are made of sandstone (Fig. 276) or of white clay. Sagebrush-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l25" HPOS="1144" VPOS="4281" WIDTH="3545" HEIGHT="121" BASELINE="1148 4368 4689 4355" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4368 1148 4402 4684 4389 4689 4355 4680 4298 2522 4281 2517 4281 1144 4307 1148 4368"/>
+                        </Shape>
+                        <String CONTENT="root and buck’s horn (Fig. 277) are also used. The stone pipes are frequently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l26" HPOS="1139" VPOS="4394" WIDTH="3550" HEIGHT="121" BASELINE="1144 4485 4689 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4485 1144 4515 4684 4506 4689 4472 4680 4411 2322 4394 2318 4394 2201 4415 1417 4398 1412 4398 1139 4420 1144 4485"/>
+                        </Shape>
+                        <String CONTENT="carved, and the carving filled in with melted lead or German silver. Formerly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l27" HPOS="1144" VPOS="4506" WIDTH="3545" HEIGHT="126" BASELINE="1148 4602 4689 4589" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4602 1148 4632 4684 4619 4689 4589 4684 4532 4585 4506 4580 4506 4576 4506 3796 4528 3692 4506 3688 4506 3497 4532 3172 4511 3168 4511 2964 4532 2903 4511 2899 4511 2895 4511 2786 4532 2708 4511 2704 4511 2700 4511 2695 4511 2643 4532 2149 4515 2145 4515 2140 4515 2058 4537 1997 4515 1993 4515 1989 4515 1586 4537 1456 4515 1451 4515 1343 4537 1274 4515 1269 4515 1265 4515 1144 4541 1148 4602"/>
+                        </Shape>
+                        <String CONTENT="red paint was used. The stone pipe shown in Fig. 277 has a bowl of peculiar"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l28" HPOS="1148" VPOS="4654" WIDTH="3541" HEIGHT="95" BASELINE="1148 4714 4689 4714" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4714 1148 4749 4689 4749 4689 4714 4689 4654 1148 4654 1148 4714"/>
+                        </Shape>
+                        <String CONTENT="form. Maple-wood is preferred for making the stems, which are rather thick,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l29" HPOS="1139" VPOS="4736" WIDTH="3550" HEIGHT="130" BASELINE="1144 4836 4689 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4836 1144 4866 4684 4853 4689 4818 4680 4762 4060 4736 4056 4736 4052 4736 4000 4758 3020 4740 3016 4740 2799 4766 2171 4745 2166 4745 2162 4745 2158 4745 2127 4766 2049 4745 2045 4745 2041 4745 2036 4745 2032 4745 2032 4749 2010 4766 1287 4749 1282 4749 1139 4775 1144 4836"/>
+                        </Shape>
+                        <String CONTENT="and from five or six inches to a foot and a half in length. Some of the old pipes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l30" HPOS="1144" VPOS="4879" WIDTH="3545" HEIGHT="108" BASELINE="1148 4953 4689 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4953 1148 4987 4684 4974 4689 4940 4680 4879 1144 4879 1148 4953"/>
+                        </Shape>
+                        <String CONTENT="had bowls carved into figures representing heads of animals, birds, and men, while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l31" HPOS="1144" VPOS="4992" WIDTH="3545" HEIGHT="108" BASELINE="1148 5065 4689 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5065 1148 5100 4684 5087 4689 5052 4676 4992 1144 5000 1148 5065"/>
+                        </Shape>
+                        <String CONTENT="some had a narrow carved ridge extending down the front of the bowl. Others"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l32" HPOS="1144" VPOS="5100" WIDTH="3545" HEIGHT="117" BASELINE="1148 5182 4689 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5182 1148 5217 4684 5204 4689 5169 4676 5100 1144 5109 1148 5182"/>
+                        </Shape>
+                        <String CONTENT="had a square piece at the bottom of the bowl, through which a hole was bored"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l33" HPOS="1139" VPOS="5226" WIDTH="3550" HEIGHT="104" BASELINE="1144 5299 4689 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5299 1144 5330 4684 5317 4689 5286 4676 5226 1139 5234 1144 5299"/>
+                        </Shape>
+                        <String CONTENT="for the attachment of a string connecting it with the stem, and on which were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l34" HPOS="1144" VPOS="5343" WIDTH="3545" HEIGHT="104" BASELINE="1148 5408 4689 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5408 1148 5447 4684 5438 4689 5399 4676 5343 1144 5347 1148 5408"/>
+                        </Shape>
+                        <String CONTENT="often strung beads, etc. Shamans’ pipes (see Fig. 306), were often decorated with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l35" HPOS="1144" VPOS="5468" WIDTH="3549" HEIGHT="96" BASELINE="1144 5525 4693 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5525 1144 5564 4693 5564 4693 5525 4693 5468 1144 5468 1144 5525"/>
+                        </Shape>
+                        <String CONTENT="eagle-feathers. These, and also the pipes smoked at gatherings or councils, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l36" HPOS="1139" VPOS="5568" WIDTH="3550" HEIGHT="113" BASELINE="1144 5650 4689 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5650 1144 5681 4684 5668 4689 5633 4680 5577 1213 5568 1209 5568 1204 5568 1139 5590 1144 5650"/>
+                        </Shape>
+                        <String CONTENT="of a much larger size than the ordinary ones. Besides these pipes of their own"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l37" HPOS="1144" VPOS="5681" WIDTH="3540" HEIGHT="117" BASELINE="1148 5767 4684 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5767 1148 5798 4680 5793 4684 5750 4676 5694 2032 5681 2028 5681 1144 5707 1148 5767"/>
+                        </Shape>
+                        <String CONTENT="manufacture, catlinite pipes were bartered from the tribes to the southeast,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l38" HPOS="1148" VPOS="5793" WIDTH="3545" HEIGHT="126" BASELINE="1152 5880 4693 5867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 5880 1152 5919 4689 5906 4693 5867 4684 5811 2361 5793 2357 5793 2353 5793 2348 5793 2318 5815 1287 5798 1282 5798 1148 5819 1152 5880"/>
+                        </Shape>
+                        <String CONTENT="and pipe tomahawks were obtained from the same source and from the Hudson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l39" HPOS="1152" VPOS="5932" WIDTH="672" HEIGHT="121" BASELINE="1152 5997 1824 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 5997 1152 6027 1278 6053 1282 6053 1287 6053 1343 6032 1564 6053 1568 6053 1824 6027 1824 5997 1824 5936 1152 5932 1152 5997"/>
+                        </Shape>
+                        <String CONTENT="Bay Company."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l40" HPOS="1339" VPOS="6023" WIDTH="3354" HEIGHT="121" BASELINE="1343 6114 4693 6097" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 6114 1343 6144 4693 6127 4693 6097 4684 6036 2197 6023 2192 6023 2188 6023 2119 6045 1369 6027 1365 6027 1360 6027 1356 6027 1339 6040 1343 6114"/>
+                        </Shape>
+                        <String CONTENT="Sometimes pipes with double bowls were used. Tubular pipes such as de-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l41" HPOS="1135" VPOS="6131" WIDTH="3541" HEIGHT="135" BASELINE="1139 6231 4676 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 6231 1139 6266 4671 6261 4676 6222 4667 6149 4225 6131 4221 6131 4095 6153 3982 6131 3978 6131 3779 6153 3705 6131 3701 6131 3696 6131 3692 6131 3610 6153 3579 6131 3575 6131 3571 6131 3324 6131 3319 6131 3315 6131 3311 6131 3276 6157 2968 6157 2908 6131 2903 6131 2899 6131 2895 6131 2834 6157 2782 6136 2778 6136 2773 6136 2322 6157 2227 6136 2223 6136 2218 6136 2214 6136 2153 6157 2093 6136 2088 6136 2084 6136 2080 6136 2075 6136 2049 6157 1997 6136 1993 6136 1989 6136 1885 6157 1824 6136 1820 6136 1815 6136 1811 6136 1763 6157 1642 6136 1638 6136 1633 6136 1551 6157 1443 6136 1438 6136 1434 6136 1365 6157 1300 6136 1295 6136 1291 6136 1135 6157 1139 6231"/>
+                        </Shape>
+                        <String CONTENT="scribed by Harlan I. Smith as found in Lytton and in Kamloops (Part III, p.155)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l42" HPOS="1135" VPOS="6257" WIDTH="3554" HEIGHT="126" BASELINE="1139 6348 4689 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 6348 1139 6383 4684 6365 4689 6331 4680 6274 2942 6257 2938 6257 2934 6257 2929 6257 2899 6279 2084 6261 2080 6261 1135 6287 1139 6348"/>
+                        </Shape>
+                        <String CONTENT="are remembered by old Indians to have been in use, although they were not so"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l43" HPOS="1135" VPOS="6374" WIDTH="3554" HEIGHT="121" BASELINE="1139 6465 4689 6452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 6465 1139 6495 4684 6482 4689 6452 4680 6391 2322 6374 2318 6374 2314 6374 2266 6396 1729 6378 1724 6378 1135 6400 1139 6465"/>
+                        </Shape>
+                        <String CONTENT="common as the ordinary pipes. One was seen in use in eastern Washington as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l44" HPOS="1139" VPOS="6491" WIDTH="568" HEIGHT="121" BASELINE="1144 6582 1707 6573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6582 1144 6612 1703 6612 1707 6573 1698 6517 1529 6491 1525 6491 1521 6491 1464 6517 1139 6517 1144 6582"/>
+                        </Shape>
+                        <String CONTENT="late as 1896."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-142_l45" HPOS="1347" VPOS="6612" WIDTH="3350" HEIGHT="121" BASELINE="1352 6690 4697 6677" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 6690 1352 6733 4697 6720 4697 6677 4684 6612 1347 6621 1352 6690"/>
+                        </Shape>
+                        <String CONTENT="The custom of passing the pipe around among all the men in a circle is still"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,11 @@
+{"ref": "4-189",
+ "reviewed": {"file": "mz/zones/jesup-i-4-189.xml",
+              "bands_sha256": "6f0ab42413992414d1938bcf4562997f481a8a8b9761bdfdd6b224ad39087766",
+              "lines_sha256": "bb526b887ffe3bcf4dd9061976d2588e65daca0279655d51d118bdac240e1603"},
+ "bands": 9,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts flush at the body margin (hpos 780, same as lines 3-5) and continues a sentence from the previous page ('from any woman who happened...'): no opening indent, so continuation, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,17 @@
+{
+ "ref": "5-005",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-5-005.xml",
+  "bands_sha256": "2e63226a001fbc691d760d71035cf5db8df362f54fb50514a21a9ba0d5547ac5",
+  "lines_sha256": "58fec059a913455726674acfe073f1e90b43ba6526dfd92b799b9da1b8c22ca1"
+ },
+ "bands": 12,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "Empty: only a printed rule. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": []
+}

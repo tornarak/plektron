@@ -17,5 +17,6 @@
   {"op": "split", "line": [684, 5269, 3207, 5364], "at": 2240, "id": "corr_4-011-5269-2240", "by": "model:deepseek-v4p1-flash-1214"},
   {"op": "split", "line": [689, 5373, 4216, 5464], "at": 2240, "id": "corr_4-011-5373-2240", "by": "model:deepseek-v4p1-flash-1214"},
   {"op": "split", "line": [862, 5754, 3224, 5845], "at": 2240, "id": "corr_4-011-5754-2240", "by": "model:deepseek-v4p1-flash-1214"},
-  {"op": "split", "line": [866, 5936, 4190, 6049], "at": 2240, "id": "corr_4-011-5936-2240", "by": "model:deepseek-v4p1-flash-1214"}
+  {"op": "split", "line": [866, 5936, 4190, 6049], "at": 2240, "id": "corr_4-011-5936-2240", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [797, 3908, 2240, 4003], "to": [728, 3908, 2240, 4003], "note": "the figure of its row (the coordinator, off the scan)", "by": "model:claude-opus-5-6"}
 ]}

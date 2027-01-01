@@ -1,0 +1,188 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+      "as_printed": {
+        "ARCHÆOLOGY": "the scan prints the Æ ligature (A-E in one sort)"
+      }
+    },
+    "1": {
+      "text": "153"
+    },
+    "2": {
+      "text": "of a wolf, perforated through the root for suspension, and ornamented with three"
+    },
+    "3": {
+      "text": "grooves running around it. Another (Fig. 98), made of the incisor tooth of an"
+    },
+    "4": {
+      "text": "elk, was provided with a groove instead of a perforation for suspension."
+    },
+    "5": {
+      "text": "Shell beads of various kinds were used for necklaces, fringes, and the like."
+    },
+    "6": {
+      "text": "There are perforated disks or short cylindrical beads which average an eighth of"
+    },
+    "7": {
+      "text": "an inch in diameter, a thirty-second of an inch in thickness, with a perforation"
+    },
+    "8": {
+      "text": "about a thirty-second of an inch in diameter, drilled with a bevel from each side."
+    },
+    "9": {
+      "text": "Specimens of these shell beads were so numerous on certain parts of the surface"
+    },
+    "10": {
+      "text": "of the main village-site, that, after picking up a great many of them, their number"
+    },
+    "11": {
+      "text": "seemed undiminished. Dentalium shells, and sections of these shells cut about"
+    },
+    "12": {
+      "text": "an eighth of an inch in length, were found, as well as little olivella shells, the ends"
+    },
+    "13": {
+      "text": "of all of the latter being broken off, probably to make a hole for stringing. Some"
+    },
+    "14": {
+      "text": "of these olivella shells had holes in the body near the lip, which, however, may"
+    },
+    "15": {
+      "text": "have been merely accidental. In one of the graves some short cylindrical beads"
+    },
+    "16": {
+      "text": "made of sections of dentalium shells were found still upon a portion of the string,"
+    },
+    "17": {
+      "text": "which had been preserved by the dryness of the sand. This string, as identified"
+    },
+    "18": {
+      "text": "by Mr. Willard N. Clute of the New York Botanical Gardens, is made of the"
+    },
+    "19": {
+      "text": "bark of the red cedar (Thuja gigantea). This material is more commonly used",
+      "second": {
+        "33": {
+          "read": "(Thuja",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "on the coast, and may have been imported with the shell beads upon it."
+    },
+    "21": {
+      "text": "Several tassels made of dentalium shell and hair (Fig. 99) were found in the"
+    },
+    "22": {
+      "text": "same grave with a slate fish-knife and a whetstone. These tassels are much stained"
+    },
+    "23": {
+      "text": "by copper salts. A doubled lock of hair, held in the"
+    },
+    "24": {
+      "text": "middle by a loop of string the"
+    },
+    "25": {
+      "text": "strands of which are twisted to"
+    },
+    "26": {
+      "text": "the right, was pulled up into the"
+    },
+    "27": {
+      "text": "shell."
+    },
+    "28": {
+      "text": "Games, Amusements, Nar-",
+      "second": {
+        "91": {
+          "read": "Nar-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "cotics. — Sets of dice (Fig. 100)"
+    },
+    "30": {
+      "text": "were often found with other ob-"
+    },
+    "31": {
+      "text": "jects at the sides of the skeletons."
+    },
+    "32": {
+      "text": "Although beaver-teeth, some of"
+    },
+    "33": {
+      "text": "which were covered with red"
+    },
+    "34": {
+      "text": "ochre, were found in the same places, and dice made"
+    },
+    "35": {
+      "text": "of beaver-teeth were secured from prehistoric graves at Kamloops, B. C., yet all"
+    },
+    "36": {
+      "text": "of the dice found here were made from the teeth of the woodchuck. These are"
+    },
+    "37": {
+      "text": "so much like the dice made of beaver-teeth which the modern Indians of British"
+    },
+    "38": {
+      "text": "Columbia use, that our knowledge of that game enables us to explain these speci-"
+    },
+    "39": {
+      "text": "mens. The counting varies slightly at different places, but the game is practically"
+    },
+    "40": {
+      "text": "the same. Dr. Franz Boas¹ describes this game, as played by the Lkuˊñgᴇn of",
+      "native": "Lkuˊñgᴇn",
+      "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ᴇ = U+1D07",
+      "second": {
+        "90": {
+          "read": "Lkuˊñgᴇn of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "south-eastern Vancouver Island, as follows: —"
+    },
+    "42": {
+      "text": "“A game at dice is played with four beaver-teeth, two being marked on one of",
+      "second": {
+        "1": {
+          "read": "“A game at",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "their flat sides with two rows of small circles. They are called ‘women.’ . . . The",
+      "second": {
+        "85": {
+          "read": "women.’ . . .",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": ". . . The",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "¹ Sixth Report on ‘The Northwestern Tribes of Canada’ to the British Association for the Advancement of Science.",
+      "second": {
+        "18": {
+          "read": "on ‘The",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

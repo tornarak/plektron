@@ -1,0 +1,12 @@
+{"ref": "4-215",
+ "reviewed": {"file": "mz/zones/jesup-i-4-215.xml", "bands_sha256": "5e91d77df72279fffb495979ef17007b1cfe6c4d1823ac5602d73dcd5ff8c1db",
+              "lines_sha256": "8dd5cb04033304fcbdc7c01cfb7010772aad4eb4a6f331f98f213492fa7fc2ad"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush with line 3 (hpos 576 vs 572, while paragraph starts on this page sit at ~775-780): the band continues a paragraph opened on the previous page, no opening indent"},
+   {"op": "split", "line": 32, "label": "MainZone-P", "why": "line 32 begins with an indent (hpos 780 vs flush 580): a paragraph start inside band 4"},
+   {"op": "split", "line": 35, "label": "MainZone-P", "why": "line 35 begins with an indent (hpos 775 vs flush 580): a paragraph start inside band 4"},
+   {"op": "split", "line": 42, "label": "MainZone-P", "why": "line 42 begins with an indent (hpos 788 vs flush 585): a paragraph start inside band 5"}
+ ],
+ "notes": [],
+ "questions": []}

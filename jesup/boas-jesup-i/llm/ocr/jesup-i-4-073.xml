@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-073.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-073.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-073" HPOS="749" VPOS="1248" WIDTH="3550" HEIGHT="5217"><TextLine ID="mz_4-073_l1" HPOS="1196" VPOS="1248" WIDTH="2687" HEIGHT="108" BASELINE="1200 1317 3883 1326" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1274 1200 1317 1196 1347 3874 1356 3883 1326 3878 1256 1235 1248 1200 1274"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l2" HPOS="4091" VPOS="1252" WIDTH="186" HEIGHT="121" BASELINE="4099 1330 4277 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4221 1256 4216 1252 4091 1261 4099 1330 4099 1352 4212 1373 4216 1373 4221 1373 4277 1347 4277 1317 4264 1261 4221 1256"/>
+                        </Shape>
+                        <String CONTENT="231"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l3" HPOS="754" VPOS="1503" WIDTH="3540" HEIGHT="100" BASELINE="754 1564 4294 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 1508 754 1564 754 1603 4294 1603 4294 1564 4294 1503 797 1503 754 1508"/>
+                        </Shape>
+                        <String CONTENT="every fourth year in large numbers. When these were scarce, the people caught"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l4" HPOS="754" VPOS="1612" WIDTH="3540" HEIGHT="99" BASELINE="758 1672 4294 1681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 1672 754 1702 4286 1711 4294 1681 4290 1620 758 1612 758 1672"/>
+                        </Shape>
+                        <String CONTENT="what they could of the humpback salmon. Trout and fish of many kinds were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l5" HPOS="754" VPOS="1737" WIDTH="3536" HEIGHT="95" BASELINE="754 1798 4290 1798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 1798 754 1832 4286 1832 4290 1798 4286 1737 754 1737 754 1798"/>
+                        </Shape>
+                        <String CONTENT="fished for, especially during the spring and autumn. No insects or shell-fish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l6" HPOS="758" VPOS="1854" WIDTH="516" HEIGHT="95" BASELINE="758 1910 1274 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 1910 758 1949 1274 1949 1274 1910 1274 1854 758 1854 758 1910"/>
+                        </Shape>
+                        <String CONTENT="were eaten."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l7" HPOS="957" VPOS="1958" WIDTH="3333" HEIGHT="109" BASELINE="957 2032 4290 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="957 2032 957 2067 4290 2067 4290 2032 4290 1967 957 1958 957 2032"/>
+                        </Shape>
+                        <String CONTENT="Roots and berries formed an important part of the food-supply of the tribe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l8" HPOS="767" VPOS="2071" WIDTH="3523" HEIGHT="113" BASELINE="767 2149 4290 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="767 2149 767 2184 4290 2184 4290 2149 4290 2088 767 2071 767 2149"/>
+                        </Shape>
+                        <String CONTENT="The former were gathered in the early summer and in the fall of the year. Some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l9" HPOS="754" VPOS="2179" WIDTH="3540" HEIGHT="126" BASELINE="758 2270 4294 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 2270 758 2305 4290 2292 4294 2257 4286 2197 1937 2179 1932 2179 1928 2179 1880 2201 823 2184 819 2184 814 2184 754 2201 758 2270"/>
+                        </Shape>
+                        <String CONTENT="of the roots used grew in the dry valleys, while the majority were obtained in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l10" HPOS="758" VPOS="2309" WIDTH="1018" HEIGHT="109" BASELINE="758 2383 1776 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 2383 758 2418 1776 2418 1776 2383 1776 2322 758 2309 758 2383"/>
+                        </Shape>
+                        <String CONTENT="higher mountains only."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l11" HPOS="953" VPOS="2409" WIDTH="3346" HEIGHT="134" BASELINE="957 2496 4299 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="957 2496 957 2530 4238 2543 4242 2543 4247 2543 4299 2517 4299 2487 4290 2431 2626 2409 2621 2409 2617 2409 2543 2435 953 2435 957 2496"/>
+                        </Shape>
+                        <String CONTENT="Roots are dug with a root-digger (Fig. 212), which is a piece of service-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l12" HPOS="749" VPOS="2526" WIDTH="3545" HEIGHT="121" BASELINE="754 2617 4294 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 2617 754 2647 4294 2639 4294 2608 4286 2548 2973 2526 2968 2526 749 2548 754 2617"/>
+                        </Shape>
+                        <String CONTENT="berry or other hard wood from two to two and a half feet in length, bent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l13" HPOS="749" VPOS="4823" WIDTH="3545" HEIGHT="121" BASELINE="754 4909 4294 4896" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4260 4836 4216 4836 4173 4836 4130 4836 4086 4836 4043 4836 4030 4831 1083 4823 1053 4827 1009 4827 966 4827 923 4831 879 4831 836 4836 793 4836 767 4836 749 4844 754 4909 754 4944 4290 4931 4294 4896 4286 4836 4260 4836"/>
+                        </Shape>
+                        <String CONTENT="slightly at the point. It is sometimes burned a little at the point to increase its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l14" HPOS="754" VPOS="4935" WIDTH="3536" HEIGHT="122" BASELINE="758 5026 4290 5018" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 5026 758 5057 4286 5048 4290 5018 4281 4957 2530 4935 2526 4935 2522 4935 2517 4935 2491 4957 962 4940 957 4940 754 4961 758 5026"/>
+                        </Shape>
+                        <String CONTENT="toughness. The other end of the stick is inserted in a wooden or horn handle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l15" HPOS="762" VPOS="5070" WIDTH="3528" HEIGHT="108" BASELINE="767 5143 4290 5135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="767 5143 767 5178 4286 5169 4290 5135 4281 5074 762 5070 767 5143"/>
+                        </Shape>
+                        <String CONTENT="The stick is inserted loosely in the handle, so that it can be reversed when one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l16" HPOS="749" VPOS="5174" WIDTH="3541" HEIGHT="125" BASELINE="754 5265 4290 5252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 5265 754 5299 4286 5282 4290 5252 4281 5191 1984 5174 1980 5174 1746 5195 871 5178 866 5178 749 5200 754 5265"/>
+                        </Shape>
+                        <String CONTENT="point gets dull. Iron rods, bent near the point and with a wooden handle, are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l17" HPOS="754" VPOS="5286" WIDTH="3540" HEIGHT="122" BASELINE="758 5373 4294 5364" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 5373 758 5408 4290 5399 4294 5364 4286 5308 2630 5286 2626 5286 2513 5308 1369 5291 1365 5291 754 5312 758 5373"/>
+                        </Shape>
+                        <String CONTENT="most commonly used at the present day. While digging roots, the women gen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l18" HPOS="754" VPOS="5421" WIDTH="3523" HEIGHT="121" BASELINE="758 5486 4277 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 5486 754 5520 780 5538 784 5538 788 5538 793 5538 2322 5520 2522 5542 2526 5542 4273 5520 4277 5494 4273 5429 758 5421 758 5486"/>
+                        </Shape>
+                        <String CONTENT="erally carry a small basket on the back, into which they toss them (Fig. 213)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l19" HPOS="762" VPOS="5516" WIDTH="3528" HEIGHT="126" BASELINE="767 5607 4290 5598" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="767 5607 767 5642 4286 5633 4290 5598 4281 5542 4173 5516 4169 5516 4164 5516 4104 5542 3666 5542 3636 5516 3631 5516 3627 5516 3623 5516 3506 5538 3328 5516 3324 5516 3319 5516 3267 5538 3120 5516 3116 5516 3111 5516 3046 5538 2886 5516 2882 5516 2491 5542 2444 5520 2439 5520 2435 5520 2431 5520 2374 5542 2145 5520 2140 5520 2136 5520 2093 5542 2049 5520 2045 5520 2041 5520 1837 5542 1560 5520 1555 5520 1551 5520 1482 5542 1451 5520 1447 5520 1443 5520 1438 5520 762 5533 767 5607"/>
+                        </Shape>
+                        <String CONTENT="When it is full, they empty it into a larger basket close by. The women also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l20" HPOS="758" VPOS="5663" WIDTH="3346" HEIGHT="100" BASELINE="758 5724 4104 5724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 5724 758 5763 4104 5763 4104 5724 4104 5663 758 5663 758 5724"/>
+                        </Shape>
+                        <String CONTENT="secure roots and seeds in the fall by robbing the nests of squirrels and mice."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l21" HPOS="970" VPOS="5763" WIDTH="3324" HEIGHT="113" BASELINE="970 5837 4294 5837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="970 5837 970 5876 4294 5876 4294 5837 4294 5776 970 5763 970 5837"/>
+                        </Shape>
+                        <String CONTENT="The roots of the following plants were used as food by both divisions of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l22" HPOS="749" VPOS="5867" WIDTH="3541" HEIGHT="126" BASELINE="754 5962 4290 5954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 5962 754 5993 4286 5988 4290 5954 4281 5893 4117 5867 4112 5867 4108 5867 4056 5889 3974 5867 3969 5867 3965 5867 3961 5867 3883 5889 3566 5867 3562 5867 3558 5867 3553 5867 3519 5893 3263 5893 3142 5867 3137 5867 3133 5867 3129 5867 3094 5893 2899 5893 2851 5867 2847 5867 2522 5867 2517 5867 2513 5867 2509 5867 2474 5893 2309 5871 2305 5871 1495 5893 1456 5871 1451 5871 1447 5871 1100 5871 1096 5871 975 5893 849 5871 845 5871 840 5871 749 5897 754 5962"/>
+                        </Shape>
+                        <String CONTENT="tribe: Claytonia sp. (tatuˊin), Lilium Columbianum Hanson, Ferula dissoluta,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l23" HPOS="754" VPOS="5980" WIDTH="3536" HEIGHT="134" BASELINE="758 6079 4290 6066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 6053 758 6079 758 6114 4286 6101 4290 6066 4281 6006 4052 5980 4047 5980 3909 6001 3839 5980 3835 5980 3831 5980 3636 6001 3592 5980 3588 5980 3584 5980 3579 5980 3575 5980 3545 6006 3207 6006 3159 5980 3155 5980 3150 5980 3146 5980 3072 6006 3012 5984 3007 5984 3003 5984 2734 6006 2587 5984 2582 5984 2578 5984 2574 5984 2543 6010 2236 6010 2175 5984 2171 5984 2166 5984 2049 6006 1932 5984 1928 5984 1924 5984 1919 5984 1893 6010 1815 5988 1811 5988 1807 5988 1802 5988 1716 6010 1651 5988 1646 5988 1642 5988 1495 6010 1291 5988 1287 5988 1100 6010 832 5988 827 5988 823 5988 775 6006 754 6053"/>
+                        </Shape>
+                        <String CONTENT="Allium sp. (kolauˊa), Erythronium grandiflorum Pursh., var. minor, Fritillaria"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l24" HPOS="749" VPOS="6118" WIDTH="3537" HEIGHT="104" BASELINE="754 6183 4286 6192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="754 6183 749 6214 4277 6222 4286 6192 4281 6127 754 6118 754 6183"/>
+                        </Shape>
+                        <String CONTENT="lanceolata Pursh. The following roots could not be identified: Sxwīˊpis, tsîpīˊas."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l25" HPOS="762" VPOS="6231" WIDTH="3532" HEIGHT="108" BASELINE="767 6309 4294 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="767 6309 767 6339 4294 6326 4294 6296 4286 6240 762 6231 767 6309"/>
+                        </Shape>
+                        <String CONTENT="The upper division used, besides these, the roots of Peucedanum macrocarpum"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-073_l26" HPOS="767" VPOS="6335" WIDTH="3519" HEIGHT="130" BASELINE="767 6422 4286 6422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="767 6422 767 6465 4286 6465 4286 6422 4286 6361 4143 6335 4138 6335 3991 6357 3644 6335 3640 6335 3636 6335 3558 6357 3467 6335 3462 6335 3458 6335 3454 6335 3380 6357 3319 6335 3315 6335 2999 6335 2994 6335 2990 6335 2986 6335 2955 6357 2769 6335 2765 6335 2630 6357 2470 6335 2465 6335 2461 6335 2383 6357 2201 6335 2197 6335 2084 6357 1898 6335 1893 6335 1889 6335 1828 6357 1616 6335 1612 6335 1499 6357 767 6348 767 6422"/>
+                        </Shape>
+                        <String CONTENT="Nutt., Balsamorrhiza sagittata Nutt., Potentilla sp. (xīˊlᴇxil), Brodiæa grandiflora"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

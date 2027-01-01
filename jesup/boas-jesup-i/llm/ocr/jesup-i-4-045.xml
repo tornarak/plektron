@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-045.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-045.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-045" HPOS="615" VPOS="1503" WIDTH="3558" HEIGHT="5287"><TextLine ID="mz_4-045_l1" HPOS="1040" VPOS="1503" WIDTH="2691" HEIGHT="126" BASELINE="1044 1573 3731 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1044 1521 1044 1573 1040 1599 1131 1625 1135 1625 1139 1625 2136 1607 2392 1629 2396 1629 3727 1607 3731 1581 3727 1512 1066 1503 1044 1521"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l2" HPOS="3961" VPOS="1516" WIDTH="195" HEIGHT="117" BASELINE="3965 1581 4156 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3965 1581 3965 1607 4125 1633 4130 1633 4134 1633 4138 1633 4138 1629 4143 1629 4156 1612 4156 1573 4143 1516 3961 1521 3965 1581"/>
+                        </Shape>
+                        <String CONTENT="203"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l3" HPOS="615" VPOS="1763" WIDTH="3549" HEIGHT="100" BASELINE="615 1824 4164 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 1772 615 1824 615 1863 4164 1863 4164 1824 4164 1763 624 1763 615 1772"/>
+                        </Shape>
+                        <String CONTENT="used wooden trays (Fig. 155) of varying sizes. Spoons of many sizes, generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l4" HPOS="619" VPOS="1871" WIDTH="3541" HEIGHT="113" BASELINE="619 1945 4160 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 1945 619 1984 4160 1984 4160 1945 4160 1884 619 1871 619 1945"/>
+                        </Shape>
+                        <String CONTENT="large (Figs. 156, 157), were made of alder or birch, also of mountain-sheep’s horn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l5" HPOS="628" VPOS="1993" WIDTH="3536" HEIGHT="104" BASELINE="628 2062 4164 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="628 2062 628 2097 4160 2097 4164 2062 4160 2001 628 1993 628 2062"/>
+                        </Shape>
+                        <String CONTENT="Short-handled spoons were made of the skull-cap of the deer (Fig. 158). Large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l6" HPOS="615" VPOS="2106" WIDTH="3549" HEIGHT="112" BASELINE="619 2184 4164 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 2184 619 2218 4160 2214 4164 2171 4151 2106 615 2110 619 2184"/>
+                        </Shape>
+                        <String CONTENT="horn spoons are still common. Other wooden utensils were a smooth, rounded"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l7" HPOS="632" VPOS="2227" WIDTH="3515" HEIGHT="121" BASELINE="637 2301 4147 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 2301 632 2331 4138 2348 4147 2305 4138 2227 637 2227 637 2301"/>
+                        </Shape>
+                        <String CONTENT="stick, with one end thicker than the other, for stirring liquid food (Fig. 159);"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l8" HPOS="619" VPOS="2331" WIDTH="3550" HEIGHT="121" BASELINE="624 2418 4169 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 2418 624 2452 4164 2444 4169 2409 4160 2353 2483 2331 2478 2331 2366 2353 888 2335 884 2335 619 2357 624 2418"/>
+                        </Shape>
+                        <String CONTENT="a pestle, bottle-shaped, for mashing berries, etc.; the same implement as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l9" HPOS="624" VPOS="2461" WIDTH="3549" HEIGHT="113" BASELINE="624 2535 4173 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 2535 624 2574 4173 2574 4173 2535 4173 2474 624 2461 624 2535"/>
+                        </Shape>
+                        <String CONTENT="hammer used for driving wedges (Figs. 120, 121); and tongs, for lifting the hot"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l10" HPOS="615" VPOS="2587" WIDTH="3554" HEIGHT="104" BASELINE="619 2652 4169 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 2652 619 2691 4164 2686 4169 2643 4156 2587 615 2591 619 2652"/>
+                        </Shape>
+                        <String CONTENT="stones when cooking. These tongs were simply two sticks flattened towards"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l11" HPOS="619" VPOS="2686" WIDTH="2397" HEIGHT="126" BASELINE="624 2773 3016 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 2773 624 2808 3007 2812 3016 2764 3007 2708 1932 2686 1928 2686 1776 2708 940 2691 936 2691 619 2712 624 2773"/>
+                        </Shape>
+                        <String CONTENT="one end, and were used one in each hand (Fig. 160)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l12" HPOS="827" VPOS="5455" WIDTH="3346" HEIGHT="104" BASELINE="827 5525 4173 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 5525 827 5559 4173 5559 4173 5525 4173 5460 827 5455 827 5525"/>
+                        </Shape>
+                        <String CONTENT="Fire was obtained by means of the fire-drill, which consisted of two dried"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l13" HPOS="624" VPOS="5559" WIDTH="3540" HEIGHT="122" BASELINE="628 5646 4164 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="628 5646 628 5681 4160 5672 4164 5637 4156 5577 715 5559 710 5559 706 5559 624 5581 628 5646"/>
+                        </Shape>
+                        <String CONTENT="sticks, each over a foot in length, and rounded off to less than an inch in diame-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l14" HPOS="624" VPOS="5694" WIDTH="3536" HEIGHT="99" BASELINE="628 5754 4160 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="628 5754 624 5785 4151 5793 4160 5763 4156 5702 628 5694 628 5754"/>
+                        </Shape>
+                        <String CONTENT="ter. One stick was sharpened at one end; while the other was marked with a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l15" HPOS="632" VPOS="5811" WIDTH="3519" HEIGHT="104" BASELINE="637 5871 4151 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 5871 632 5902 4143 5915 4151 5884 4147 5824 637 5811 637 5871"/>
+                        </Shape>
+                        <String CONTENT="couple of notches close to each other, — one on the side, and the other on top."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l16" HPOS="632" VPOS="5928" WIDTH="3532" HEIGHT="104" BASELINE="637 5997 4164 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 5997 637 6032 4160 6023 4164 5988 4156 5932 632 5928 637 5997"/>
+                        </Shape>
+                        <String CONTENT="The sharpened end of the first stick was placed in the top notch of the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l17" HPOS="628" VPOS="6053" WIDTH="3536" HEIGHT="100" BASELINE="628 6114 4164 6114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="628 6114 628 6153 4160 6153 4164 6114 4160 6053 628 6053 628 6114"/>
+                        </Shape>
+                        <String CONTENT="stick, and turned rapidly between the straightened palms of both hands. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l18" HPOS="628" VPOS="6162" WIDTH="3536" HEIGHT="108" BASELINE="628 6235 4164 6235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="628 6235 628 6270 4160 6270 4164 6235 4160 6170 628 6162 628 6235"/>
+                        </Shape>
+                        <String CONTENT="heat thus produced by the friction of the sticks caused sparks to fall down the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l19" HPOS="619" VPOS="6279" WIDTH="3541" HEIGHT="108" BASELINE="624 6344 4160 6357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 6344 619 6374 4151 6387 4160 6357 4156 6292 624 6279 624 6344"/>
+                        </Shape>
+                        <String CONTENT="side notch upon tinder placed underneath, which, when it commenced to smoke,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l20" HPOS="624" VPOS="6409" WIDTH="3536" HEIGHT="95" BASELINE="624 6465 4160 6465" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="624 6465 624 6504 4156 6504 4160 6465 4156 6409 624 6409 624 6465"/>
+                        </Shape>
+                        <String CONTENT="was taken in the hands, and blown upon until fanned into a flame. The tinder"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l21" HPOS="628" VPOS="6504" WIDTH="3532" HEIGHT="117" BASELINE="628 6591 4160 6591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="628 6591 628 6617 4156 6621 4160 6591 4160 6526 4073 6504 4069 6504 4065 6504 3930 6526 3787 6504 3783 6504 3779 6504 3718 6526 3649 6504 3644 6504 3640 6504 3636 6504 3558 6526 3510 6504 3506 6504 3501 6504 3185 6526 3103 6504 3098 6504 3094 6504 3090 6504 3085 6504 3051 6526 2912 6504 2908 6504 2634 6526 2461 6504 2457 6504 2357 6526 2301 6504 2296 6504 2292 6504 2288 6504 2214 6526 2162 6504 2158 6504 2153 6504 2149 6504 2145 6504 2119 6526 1997 6504 1993 6504 1989 6504 1950 6526 1924 6504 1919 6504 1915 6504 1568 6504 1564 6504 1560 6504 1473 6526 1373 6504 1369 6504 1365 6504 1360 6504 1330 6530 1009 6530 879 6504 875 6504 871 6504 866 6504 836 6530 628 6530 628 6591"/>
+                        </Shape>
+                        <String CONTENT="was dry grass, the shredded dry bark of the sagebrush, or cedar-bark. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-045_l22" HPOS="624" VPOS="6625" WIDTH="3540" HEIGHT="165" BASELINE="628 6707 4164 6699" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="628 6707 628 6790 1334 6738 1716 6759 1720 6759 2041 6738 2253 6768 2257 6768 2262 6768 2266 6768 2309 6738 2353 6759 2357 6759 2361 6759 3098 6738 3371 6781 3376 6781 3575 6742 3783 6768 3787 6768 3792 6768 3835 6746 3926 6781 3930 6781 3935 6781 3939 6781 4047 6742 4156 6742 4164 6699 4156 6625 667 6625 663 6625 658 6625 654 6625 624 6638 628 6707"/>
+                        </Shape>
+                        <String CONTENT="sharpened stick was called the “man,” and was made of black-pine root, tops of"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

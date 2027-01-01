@@ -1,0 +1,25 @@
+{
+  "ref": "4-208",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-208.xml",
+    "bands_sha256": "897c71e9befe4856bce369f8f5ef7e0a3de19626837e6d1773c7727319ac95d3",
+    "lines_sha256": "c7a4e10db917b5168ec6be6d875a728c976c504e5cd52f9a012d14a7ac59efce"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 starts at hpos 1382, flush with line 3 at 1386 and with the rest of the band (1373-1386); the text 'introduction of whiskey, stoves...' continues a paragraph opened on the previous page, so the band has no opening indent and is MainZone-Continued, not MainZone-P."
+    },
+    {
+      "op": "split",
+      "line": 31,
+      "label": "MainZone-P",
+      "why": "line 31 starts at hpos 1577 against 1373 for the lines around it: an indent of ~200 px opening a new paragraph inside band 3. Its small-capital heading 'ETHICAL CONCEPTS AND TEACHINGS. —' runs into the paragraph closed by stop and dash, which by convention is the paragraph's own first line, MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

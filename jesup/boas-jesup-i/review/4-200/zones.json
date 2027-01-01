@@ -1,0 +1,10 @@
+{"ref": "4-200",
+ "reviewed": {"file": "mz/zones/jesup-i-4-200.xml", "bands_sha256": "790a4e9cc9bf7342735a0fd02ed3ef957395d392258f1a5f94c1bc09af5bbf92",
+              "lines_sha256": "8b61b22bcece4ddcaf4c077f5b9feadcdf51652ca38654b71813903be45190ba"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 36, "label": "MainZone-P", "why": "line 36 hpos 1317 against 1118 for lines 35 and 37: an indent of ~200 px opens a new paragraph, 'If a man, on seeing a ghost...', so the band splits there; line 43 is likewise indented and opens another paragraph"},
+   {"op": "split", "line": 43, "label": "MainZone-P", "why": "line 43 hpos 1326 against 1113 for lines 42 and 44: 'The souls of people who commit suicide...' opens a paragraph (MainZone-P), so the band splits there"}
+ ],
+ "notes": [],
+ "questions": []}

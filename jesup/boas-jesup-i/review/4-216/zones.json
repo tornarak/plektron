@@ -1,0 +1,19 @@
+{
+  "ref": "4-216",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-216.xml",
+    "bands_sha256": "73d9f624a7b4bcede398819a64a9c95e1bba1bfba991abeb46d96db2b47c9112",
+    "lines_sha256": "7a8b8cd76f8820657b3e92adb26cfb5d7f55482650ffd66643e2f3e2646fd63a"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 starts flush at hpos 1464 and line 3 at 1469, aligned with the margin lines (1451-1469), not with the indented paragraph starts at lines 4, 10, 17 and 23 (hpos 1651-1664): it continues the paragraph carried over from the previous page, so it is MainZone-Continued, not MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

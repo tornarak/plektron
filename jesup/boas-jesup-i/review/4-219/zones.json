@@ -1,0 +1,12 @@
+{"ref": "4-219",
+ "reviewed": {"file": "mz/zones/jesup-i-4-219.xml", "bands_sha256": "5a6a0636a48da7ec346414c36aaa7714c6855138bc1eb616bdc3880080795801",
+              "lines_sha256": "e3e6438283011a7a00ebfc33859a04369a6ed3c451896a3666e47db0cbfa6925"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 sits flush at the text margin (hpos 472, same as line 3 at 472) and reads on mid-sentence from the previous page ('indicated by red painting. None of these carvings...'); a paragraph continuing from an earlier page is MainZone-Continued, not MainZone-P."},
+   {"op": "split", "line": 42, "label": "MainZone-P",
+    "why": "line 42 is indented to hpos 667 against the 472 margin of lines 41 and 43, and begins a new sentence 'It will be seen that some of the conventional signs are ambiguous'; a paragraph opening inside band 5 splits there."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,250 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "EXPLANATION OF PLATE X."
+  },
+  "1": {
+   "text": "⁂ Cross-hachure indicates black; vertical hachure, red; diagonal, green; white, natural color of wood,",
+   "note": "Line opens with an asterism of three asterisks arranged in a triangle; keyed as ***.",
+   "class": "print",
+   "second": {
+    "1": {
+     "read": "⁂ Cross-hachure",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "except in cases where the whole mask is black."
+  },
+  "3": {
+   "text": "Fig. 1. — Mask representing Naqumiqaˊotsaix. Black, red; ornamented with red cedar-",
+   "native": "Naqumiqaˊotsaix",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "42": {
+     "read": "g Naqumiqaˊotsaix.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "bark. Height, 16 inches. Cat. No. 16/1431.",
+   "second": {
+    "90": {
+     "read": "16/1431.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "Fig. 2. — Mask representing the Bear of Heaven. Green, black, red. Height, 12"
+  },
+  "6": {
+   "text": "inches. Cat. No. 16/1433.",
+   "second": {
+    "84": {
+     "read": "16/1433.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "Fig. 3. — Mask representing Aʟk˙x˙êˊʟnᴇm (front and profile). Natural color, red, black,",
+   "native": "Aʟk˙x˙êˊʟnᴇm",
+   "resolved": "ʟ = U+029F | ˙ = U+02D9 | ê = e+U+0302 | ˊ = U+02CA | ᴇ = U+1D07",
+   "second": {
+    "37": {
+     "read": "Aʟk˙x˙êˊʟnᴇm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "green. Height, 8 inches. Cat. No. 16/1432.",
+   "second": {
+    "90": {
+     "read": "16/1432.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "Fig. 4. — Mask representing Aiqʼoaˊyosnᴇm (front and profile). Natural color, black.",
+   "native": "Aiqʼoaˊyosnᴇm",
+   "resolved": "ʼ = U+02BC | ˊ = U+02CA | ᴇ = U+1D07",
+   "second": {
+    "39": {
+     "read": "Aiqʼoaˊyosnᴇm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "Height, 9 1/2 inches. Cat. No. 16/1441.",
+   "second": {
+    "27": {
+     "read": "Height, 9½ inches.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "Cat. No. 16/1441.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "Fig. 5. — Mask representing Aiqʼoaˊyosnᴇm (front and profile). Natural color, black.",
+   "native": "Aiqʼoaˊyosnᴇm",
+   "resolved": "ʼ = U+02BC | ˊ = U+02CA | ᴇ = U+1D07",
+   "second": {
+    "39": {
+     "read": "Aiqʼoaˊyosnᴇm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "Height, 9 1/2 inches. Cat. No. 16/1440.",
+   "second": {
+    "27": {
+     "read": "Height, 9½ inches.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "Cat. No. 16/1440.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "Fig. 6. — Mask representing Aiqʼoaˊyosnᴇm (front and profile). Natural color, black.",
+   "native": "Aiqʼoaˊyosnᴇm",
+   "resolved": "ʼ = U+02BC | ˊ = U+02CA | ᴇ = U+1D07",
+   "second": {
+    "39": {
+     "read": "Aiqʼoaˊyosnᴇm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "Height, 9 1/2 inches. Cat. No. 16/1442.",
+   "second": {
+    "27": {
+     "read": "Height, 9½ inches.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "Cat. No. 16/1442.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "Fig. 7. — Mask representing Nonōˊosqa, before the birth of the flowers (front and profile).",
+   "native": "Nonōˊosqa",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+   "second": {
+    "35": {
+     "read": "Nonōˊosqa,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "Greenish with faint reddish spots, black. Height, 9 inches. Cat. No. 16/1427.",
+   "second": {
+    "94": {
+     "read": "16/1427.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "Fig. 8. — Mask representing the shaman of Nonōˊosqa (front and profile). Black, white",
+   "native": "Nonōˊosqa",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "streaks under eyes. Height, 10 inches. Cat. No. 16/1430.",
+   "second": {
+    "92": {
+     "read": "16/1430.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Fig. 9. — Mask representing Nonōˊosqa, after the birth of the flowers (front and profile).",
+   "native": "Nonōˊosqa",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA"
+  },
+  "20": {
+   "text": "Natural color, black. Height, 9 inches. Cat. No. 16/1428.",
+   "second": {
+    "92": {
+     "read": "16/1428.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "Fig. 10. — Mask representing Aˊnʟʼâʟg˙ila (the moon). Natural color, black. Height, 16",
+   "native": "Aˊnʟʼâʟg˙ila",
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | â = a+U+0302 | ˙ = U+02D9",
+   "meaning": {
+    "Aˊnʟʼâʟg˙ila": "the moon"
+   },
+   "second": {
+    "39": {
+     "read": "Aˊnʟʼâʟg˙ila",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "inches. Cat. No. 16/1491.",
+   "second": {
+    "84": {
+     "read": "16/1491.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "Fig. 11. — Mask representing attendant of Nonōˊosqa (front and profile). Natural color,",
+   "native": "Nonōˊosqa",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA"
+  },
+  "24": {
+   "text": "red, black. Height, 11 1/2 inches. Cat. No. 16/1429.",
+   "second": {
+    "44": {
+     "read": "Height, 11½",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "92": {
+     "read": "Cat. No. 16/1429.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "Fig. 12. — Mask representing the Black Bear. Natural color, green, red, black. Length,"
+  },
+  "26": {
+   "text": "15 inches. Cat. No. 16/1501.",
+   "second": {
+    "85": {
+     "read": "16/1501.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

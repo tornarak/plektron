@@ -1,0 +1,10 @@
+{"ref": "4-185",
+ "reviewed": {"file": "mz/zones/jesup-i-4-185.xml", "bands_sha256": "d11c6f232bbd2c70da8ecedf270574c19bee6b6419e292e575d9f3eb94518493",
+              "lines_sha256": "23b335b2913c010fa233df15fa81dfdf2f1219c301902de75cbfdf18281fec10"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 ('clay. It extends…') has hpos 693, flush with the rest of the band, and continues the sentence from the previous page; it opens no paragraph, so the band is a continuation, not MainZone-P."},
+   {"op": "merge", "band": 4, "why": "line 27 ('similar to those they were accustomed to wear while') has hpos 697, flush and no paragraph break: it continues the sentence from line 26, and the narrow measure beside the figure is no reason to cut a paragraph (convention: beside a figure a paragraph is not cut where the column narrows or widens)."}
+ ],
+ "notes": [],
+ "questions": []}

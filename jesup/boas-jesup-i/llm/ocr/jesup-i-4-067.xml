@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-067.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-067.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-067" HPOS="589" VPOS="1213" WIDTH="3558" HEIGHT="5239"><TextLine ID="mz_4-067_l2" HPOS="1031" VPOS="1226" WIDTH="2687" HEIGHT="108" BASELINE="1035 1300 3718 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1035 1300 1035 1334 3714 1326 3718 1291 3705 1226 1031 1230 1035 1300"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS, OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l1" HPOS="3935" VPOS="1213" WIDTH="190" HEIGHT="113" BASELINE="3943 1295 4125 1282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3943 1295 3943 1317 4121 1326 4125 1282 4112 1213 3935 1226 3943 1295"/>
+                        </Shape>
+                        <String CONTENT="225"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l3" HPOS="593" VPOS="1473" WIDTH="3550" HEIGHT="104" BASELINE="593 1538 4143 1538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4138 1473 602 1473 593 1486 593 1538 593 1577 4143 1577 4143 1538 4143 1490 4138 1473"/>
+                        </Shape>
+                        <String CONTENT="the front hair was put up in a braid, while the hair on the opposite side hung loose,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l4" HPOS="593" VPOS="1564" WIDTH="3541" HEIGHT="125" BASELINE="598 1655 4134 1646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 1655 598 1689 4130 1681 4134 1646 4125 1586 2400 1564 2396 1564 2392 1564 2387 1564 2348 1586 949 1568 944 1568 593 1590 598 1655"/>
+                        </Shape>
+                        <String CONTENT="or was tied with a string. In this style the back hair was tied with a string, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l5" HPOS="598" VPOS="1698" WIDTH="1230" HEIGHT="108" BASELINE="598 1767 1828 1767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 1767 598 1806 1828 1806 1828 1767 1828 1707 598 1698 598 1767"/>
+                        </Shape>
+                        <String CONTENT="hung loose or in two braids."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l6" HPOS="788" VPOS="1793" WIDTH="3355" HEIGHT="126" BASELINE="793 1889 4143 1880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 1889 793 1919 4138 1910 4143 1880 4134 1819 3835 1819 3805 1793 3800 1793 3796 1793 3792 1793 3787 1793 3735 1815 3623 1793 3618 1793 3614 1793 3566 1819 3163 1819 3072 1793 3068 1793 3064 1793 2834 1815 2778 1793 2773 1793 2769 1793 2765 1793 2760 1793 2730 1819 2552 1819 2504 1793 2500 1793 2496 1793 2491 1793 2487 1793 2452 1819 2366 1798 2361 1798 2357 1798 1295 1819 819 1798 814 1798 810 1798 806 1798 806 1802 788 1815 793 1889"/>
+                        </Shape>
+                        <String CONTENT="Still others cut the front hair a little above the eyebrows, or only that part"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l7" HPOS="589" VPOS="1936" WIDTH="3554" HEIGHT="100" BASELINE="593 2006 4143 1997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 2006 593 2036 4138 2027 4143 1997 4134 1936 589 1936 593 2006"/>
+                        </Shape>
+                        <String CONTENT="between the eyes above the nose, straight across from temple to temple. The rest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l8" HPOS="593" VPOS="2027" WIDTH="3541" HEIGHT="135" BASELINE="598 2119 4134 2110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2119 598 2153 4125 2162 4134 2110 4125 2054 3909 2027 3904 2027 3761 2049 3714 2027 3709 2027 3705 2027 3549 2049 3467 2027 3462 2027 3458 2027 3454 2027 3406 2054 3007 2054 2951 2027 2947 2027 2942 2027 2938 2027 2934 2027 2903 2054 2717 2054 2665 2027 2660 2027 2656 2027 2652 2027 2608 2049 2565 2027 2561 2027 2556 2027 2552 2027 2548 2027 2522 2049 2396 2027 2392 2027 2387 2027 2383 2027 2353 2054 2327 2032 2322 2032 2318 2032 2314 2032 1100 2054 1061 2032 1057 2032 1053 2032 667 2032 663 2032 658 2032 593 2054 598 2119"/>
+                        </Shape>
+                        <String CONTENT="of the hair was drawn back and tied behind the neck, or was allowed to hang"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l9" HPOS="598" VPOS="2149" WIDTH="3540" HEIGHT="121" BASELINE="598 2236 4138 2236" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2179 598 2236 598 2270 4138 2270 4138 2236 4138 2166 4104 2149 4099 2149 4095 2149 4091 2149 4086 2149 4021 2171 3952 2149 3948 2149 3943 2149 3471 2171 3384 2149 3380 2149 3376 2149 3272 2171 3168 2149 3163 2149 3159 2149 3068 2171 3003 2149 2999 2149 2994 2149 2990 2149 2899 2171 2869 2149 2864 2149 2860 2149 2856 2149 2851 2149 2795 2171 2769 2149 2765 2149 2760 2149 2756 2149 2752 2149 2673 2175 2301 2175 2266 2149 2262 2149 2257 2149 2253 2149 2249 2149 2184 2171 1993 2149 1989 2149 1984 2149 1928 2171 1867 2149 1863 2149 1859 2149 1703 2171 1616 2149 1612 2149 1607 2149 1339 2171 606 2162 598 2179"/>
+                        </Shape>
+                        <String CONTENT="loose. Some parted the hair down the centre of the head, and gathered it back"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l10" HPOS="589" VPOS="2257" WIDTH="3549" HEIGHT="126" BASELINE="593 2353 4138 2344" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 2353 593 2383 4134 2383 4138 2344 4130 2283 3831 2257 3826 2257 3722 2279 3679 2257 3675 2257 3670 2257 3666 2257 3662 2257 3631 2283 3441 2283 3367 2257 3363 2257 3358 2257 3129 2279 3068 2257 3064 2257 3059 2257 2851 2279 2799 2257 2795 2257 2791 2257 2786 2257 2782 2257 2756 2279 2700 2257 2695 2257 2691 2257 2686 2257 2643 2279 2595 2257 2591 2257 2587 2257 2582 2257 2509 2279 2457 2257 2452 2257 2448 2257 2444 2257 2335 2283 2201 2262 2197 2262 2192 2262 2136 2283 1924 2262 1919 2262 1781 2283 1737 2262 1733 2262 1729 2262 1724 2262 1720 2262 1690 2288 1521 2288 1486 2262 1482 2262 1477 2262 741 2262 736 2262 589 2288 593 2353"/>
+                        </Shape>
+                        <String CONTENT="and tied it behind the neck. Sometimes the hair hung loose all round. Others"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l11" HPOS="598" VPOS="4597" WIDTH="3549" HEIGHT="104" BASELINE="598 4662 4147 4662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 4619 598 4662 598 4701 4147 4701 4147 4662 4147 4597 624 4597 598 4619"/>
+                        </Shape>
+                        <String CONTENT="tied the front hair up in a knot on the top of the head or immediately above the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l12" HPOS="593" VPOS="4688" WIDTH="3550" HEIGHT="130" BASELINE="598 4784 4143 4775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 4784 598 4818 4138 4810 4143 4775 4138 4714 4086 4688 4082 4688 4078 4688 3978 4710 3900 4688 3896 4688 3891 4688 3887 4688 3844 4710 3792 4688 3787 4688 3783 4688 3779 4688 3731 4714 3233 4714 3185 4688 3181 4688 3176 4688 3172 4688 3116 4710 3081 4688 3077 4688 3072 4688 3068 4688 2921 4710 593 4710 598 4784"/>
+                        </Shape>
+                        <String CONTENT="brow. The back hair was also tied in a knot, or was left loose, or was tied with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l13" HPOS="602" VPOS="4840" WIDTH="390" HEIGHT="113" BASELINE="602 4901 992 4901" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 4901 602 4927 888 4953 892 4953 897 4953 992 4927 992 4901 992 4840 602 4840 602 4901"/>
+                        </Shape>
+                        <String CONTENT="a string."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l14" HPOS="801" VPOS="4953" WIDTH="3346" HEIGHT="95" BASELINE="801 5013 4147 5013" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 5013 801 5048 4147 5048 4147 5013 4147 4953 801 4953 801 5013"/>
+                        </Shape>
+                        <String CONTENT="Among women the almost universal method of doing up the hair was to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l15" HPOS="598" VPOS="5065" WIDTH="3540" HEIGHT="113" BASELINE="598 5130 4138 5130" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5130 598 5161 4134 5178 4138 5130 4138 5065 598 5065 598 5130"/>
+                        </Shape>
+                        <String CONTENT="divide it equally into two braids, one on each side of the head. The braids hung"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l16" HPOS="602" VPOS="5182" WIDTH="3541" HEIGHT="100" BASELINE="602 5243 4143 5243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 5243 602 5282 4143 5282 4143 5243 4143 5182 602 5182 602 5243"/>
+                        </Shape>
+                        <String CONTENT="down behind, and their ends were usually tied together at the back. A few wore"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l17" HPOS="602" VPOS="5299" WIDTH="3541" HEIGHT="96" BASELINE="602 5360 4143 5360" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 5360 602 5395 4143 5395 4143 5360 4143 5299 602 5299 602 5360"/>
+                        </Shape>
+                        <String CONTENT="their hair loose or tied behind with a string. Young women wore their two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l18" HPOS="602" VPOS="5390" WIDTH="3541" HEIGHT="126" BASELINE="602 5477 4143 5477" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 5477 602 5516 4143 5516 4143 5477 4143 5412 4073 5390 4069 5390 4065 5390 3956 5412 3891 5390 3887 5390 3883 5390 3878 5390 3831 5416 3549 5416 3501 5390 3497 5390 3493 5390 3488 5390 3432 5412 3406 5390 3402 5390 3397 5390 3393 5390 3389 5390 3341 5412 3259 5390 3254 5390 3250 5390 3246 5390 3189 5412 3146 5390 3142 5390 3137 5390 3133 5390 3090 5412 3059 5390 3055 5390 3051 5390 3046 5390 2895 5412 2864 5390 2860 5390 2856 5390 2851 5390 2847 5390 2795 5412 2552 5390 2548 5390 2543 5390 2478 5412 2340 5390 2335 5390 2331 5390 2283 5412 2049 5390 2045 5390 1902 5412 1833 5390 1828 5390 1824 5390 1716 5412 1651 5390 1646 5390 1642 5390 1638 5390 1581 5412 602 5403 602 5477"/>
+                        </Shape>
+                        <String CONTENT="braids folded up on each side (Fig. 205). Others braided the hair on each side"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l19" HPOS="593" VPOS="5525" WIDTH="2887" HEIGHT="104" BASELINE="598 5590 3480 5598" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5590 593 5620 3471 5629 3480 5598 3475 5533 598 5525 598 5590"/>
+                        </Shape>
+                        <String CONTENT="in two braids, those of each side being tied together at their ends."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l20" HPOS="806" VPOS="5624" WIDTH="3341" HEIGHT="117" BASELINE="810 5702 4147 5711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 5702 806 5733 4138 5741 4147 5711 4147 5650 4082 5624 4078 5624 4073 5624 3956 5646 3844 5624 3839 5624 3527 5646 3419 5624 3415 5624 3410 5624 3354 5646 3202 5624 3198 5624 2938 5646 2890 5624 2886 5624 2882 5624 2747 5646 2686 5624 2682 5624 2678 5624 2673 5624 2626 5646 2591 5624 2587 5624 2582 5624 810 5624 810 5702"/>
+                        </Shape>
+                        <String CONTENT="Warriors tied the front hair on one side in a knot, while the opposite side"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l21" HPOS="598" VPOS="5754" WIDTH="3540" HEIGHT="126" BASELINE="602 5824 4138 5832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 5824 598 5850 1217 5876 1222 5876 2361 5858 2396 5880 2400 5880 2405 5880 2409 5880 4134 5858 4138 5832 4130 5754 602 5754 602 5824"/>
+                        </Shape>
+                        <String CONTENT="was left loose or braided into a queue (Fig. 206). This style was employed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l22" HPOS="598" VPOS="5867" WIDTH="3545" HEIGHT="108" BASELINE="602 5945 4143 5936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 5945 602 5975 4138 5971 4143 5936 4130 5867 598 5884 602 5945"/>
+                        </Shape>
+                        <String CONTENT="on the war-path, as well as under ordinary circumstances. The top-knot of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l23" HPOS="602" VPOS="5984" WIDTH="3541" HEIGHT="113" BASELINE="602 6058 4143 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6058 602 6097 4143 6097 4143 6058 4138 5984 602 5993 602 6058"/>
+                        </Shape>
+                        <String CONTENT="warriors was frequently decorated with from one to four large tail-feathers of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l24" HPOS="598" VPOS="6084" WIDTH="3536" HEIGHT="130" BASELINE="602 6166 4134 6179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6166 598 6201 4125 6214 4134 6179 4130 6118 3991 6092 3987 6092 2769 6110 2739 6088 2734 6088 2730 6088 2726 6088 2626 6110 2600 6088 2595 6088 2591 6088 2587 6088 1937 6110 1893 6088 1889 6088 1885 6088 1781 6110 1750 6084 1746 6084 1742 6084 1737 6084 1577 6105 1369 6084 1365 6084 1360 6084 1278 6105 1204 6084 1200 6084 1196 6084 1191 6084 1144 6105 957 6084 953 6084 949 6084 897 6110 710 6110 680 6084 676 6084 671 6084 667 6084 663 6084 602 6101 602 6166"/>
+                        </Shape>
+                        <String CONTENT="the eagle or hawk, or with a bunch of small feathers, and daubed with red ochre."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l25" HPOS="806" VPOS="6209" WIDTH="3332" HEIGHT="135" BASELINE="810 6287 4138 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 6287 806 6313 1378 6339 1382 6339 2374 6322 2478 6344 2483 6344 4134 6322 4138 6296 4134 6231 810 6209 810 6287"/>
+                        </Shape>
+                        <String CONTENT="Warriors used also the following styles of hair-dress, which were often"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-067_l26" HPOS="602" VPOS="6322" WIDTH="3541" HEIGHT="130" BASELINE="602 6409 4143 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6409 602 6452 4143 6452 4143 6409 4143 6344 3696 6322 3692 6322 3384 6344 3332 6322 3328 6322 3324 6322 3124 6344 3064 6322 3059 6322 3055 6322 3051 6322 3007 6344 2960 6322 2955 6322 2951 6322 2947 6322 2860 6344 2747 6322 2743 6322 2604 6344 2543 6322 2539 6322 2535 6322 2387 6344 2340 6322 2335 6322 2331 6322 2171 6344 2119 6322 2114 6322 2110 6322 1997 6344 1950 6322 1945 6322 1941 6322 1937 6322 1863 6344 1720 6322 1716 6322 1503 6344 1447 6322 1443 6322 1438 6322 1434 6322 1360 6344 1300 6322 1295 6322 1291 6322 1287 6322 1282 6322 1256 6344 1135 6322 1131 6322 1126 6322 1066 6344 1005 6322 1001 6322 996 6322 719 6344 650 6322 645 6322 641 6322 637 6322 632 6322 602 6339 602 6409"/>
+                        </Shape>
+                        <String CONTENT="decorated with feathers of the hawk and eagle. The hair on the top of the head"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

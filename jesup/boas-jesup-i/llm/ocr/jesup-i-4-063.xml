@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-063.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-063.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-063" HPOS="567" VPOS="1317" WIDTH="3571" HEIGHT="5204"><TextLine ID="mz_4-063_l2" HPOS="1018" VPOS="1317" WIDTH="2674" HEIGHT="104" BASELINE="1018 1386 3692 1386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1018 1339 1018 1386 1018 1421 3692 1421 3692 1386 3692 1317 1044 1317 1018 1339"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l1" HPOS="3922" VPOS="1317" WIDTH="190" HEIGHT="91" BASELINE="3926 1386 4112 1378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3926 1386 3926 1408 4112 1399 4112 1378 4099 1317 3922 1321 3926 1386"/>
+                        </Shape>
+                        <String CONTENT="221"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l3" HPOS="567" VPOS="1534" WIDTH="3554" HEIGHT="125" BASELINE="572 1625 4121 1616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 1555 741 1564 697 1568 654 1577 611 1581 567 1590 572 1625 572 1659 4117 1651 4121 1616 4112 1555 2353 1534 2348 1534 2344 1534 2340 1534 2314 1555 975 1538 970 1538 823 1547 784 1555"/>
+                        </Shape>
+                        <String CONTENT="ornamentation of buckskin moccasins, shirts, and all kinds of clothing, besides"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l4" HPOS="580" VPOS="1681" WIDTH="3545" HEIGHT="95" BASELINE="580 1741 4125 1741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 1741 580 1776 4125 1776 4125 1741 4125 1681 580 1681 580 1741"/>
+                        </Shape>
+                        <String CONTENT="many other articles. Long cloth leggings with a wide stiff fringe on the outside"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l5" HPOS="576" VPOS="1789" WIDTH="3541" HEIGHT="104" BASELINE="580 1854 4117 1863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 1854 576 1884 4108 1893 4117 1863 4112 1798 580 1789 580 1854"/>
+                        </Shape>
+                        <String CONTENT="of each leg, and short beaded leggings reaching to the knee, were introduced."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l6" HPOS="585" VPOS="1897" WIDTH="3532" HEIGHT="126" BASELINE="589 1971 4117 1984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 1971 585 1997 628 2023 632 2023 637 2023 4112 2014 4117 1984 4112 1919 589 1897 589 1971"/>
+                        </Shape>
+                        <String CONTENT="Woollen blankets largely took the place of skin robes; and large red sashes,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l7" HPOS="576" VPOS="2019" WIDTH="3549" HEIGHT="113" BASELINE="580 2088 4125 2097" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2088 576 2123 4117 2132 4125 2097 4121 2036 580 2019 580 2088"/>
+                        </Shape>
+                        <String CONTENT="blankets, cloth, ribbons, and beads of many colors, gave unwonted gaudiness to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l8" HPOS="576" VPOS="2158" WIDTH="3549" HEIGHT="95" BASELINE="576 2218 4125 2218" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2218 576 2253 4125 2253 4125 2218 4125 2158 576 2158 576 2218"/>
+                        </Shape>
+                        <String CONTENT="their costume. But these, in turn, have gone out of use, so that now the Indian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l9" HPOS="576" VPOS="2262" WIDTH="3554" HEIGHT="104" BASELINE="580 2322 4130 2331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2322 576 2357 4121 2366 4130 2331 4125 2270 580 2262 580 2322"/>
+                        </Shape>
+                        <String CONTENT="dress differs very little from that of the whites, except that some of the old people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l10" HPOS="576" VPOS="2379" WIDTH="1681" HEIGHT="104" BASELINE="580 2444 2257 2452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2444 576 2474 2249 2483 2257 2452 2253 2387 580 2379 580 2444"/>
+                        </Shape>
+                        <String CONTENT="have a different method of wearing it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l11" HPOS="780" VPOS="2496" WIDTH="3350" HEIGHT="117" BASELINE="784 2561 4130 2574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 2561 780 2595 801 2613 806 2613 810 2613 814 2613 4125 2600 4130 2574 4125 2509 784 2496 784 2561"/>
+                        </Shape>
+                        <String CONTENT="Blankets are still often used by the older people in the winter-time, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l12" HPOS="576" VPOS="2600" WIDTH="3549" HEIGHT="121" BASELINE="580 2682 4125 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2682 576 2708 4117 2721 4125 2691 4121 2630 3974 2604 3969 2604 3306 2626 3142 2604 3137 2604 3133 2604 3085 2630 2778 2630 2721 2604 2717 2604 2713 2604 2708 2604 2660 2630 2409 2630 2335 2600 2331 2600 2327 2600 2322 2600 2253 2621 2184 2600 2179 2600 2175 2600 2171 2600 2080 2621 1876 2600 1872 2600 1694 2621 1534 2600 1529 2600 1421 2621 1326 2600 1321 2600 1317 2600 1313 2600 1252 2621 1226 2600 1222 2600 1217 2600 1213 2600 1209 2600 1148 2621 680 2600 676 2600 580 2617 580 2682"/>
+                        </Shape>
+                        <String CONTENT="always over their other clothes. By the men they are often made into shirts,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l13" HPOS="580" VPOS="2747" WIDTH="3550" HEIGHT="104" BASELINE="580 2808 4130 2808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2808 580 2851 4130 2842 4130 2808 4130 2747 580 2747 580 2808"/>
+                        </Shape>
+                        <String CONTENT="pantaloons, and leggings; and buckskin shirts and pantaloons are worn occasion-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l14" HPOS="580" VPOS="2842" WIDTH="3550" HEIGHT="117" BASELINE="580 2929 4130 2929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2929 580 2955 4125 2959 4130 2929 4130 2864 4065 2842 4060 2842 4056 2842 3887 2864 2561 2842 2556 2842 2552 2842 2500 2868 2162 2868 2010 2842 2006 2842 1677 2864 1573 2842 1568 2842 1326 2864 879 2842 875 2842 762 2864 645 2842 641 2842 637 2842 580 2864 580 2929"/>
+                        </Shape>
+                        <String CONTENT="ally. Moccasins are the general footwear of both men and women, especially"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l15" HPOS="580" VPOS="2955" WIDTH="3550" HEIGHT="121" BASELINE="585 3046 4130 3037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3046 585 3076 4125 3068 4130 3037 4121 2981 3904 2955 3900 2955 3896 2955 3891 2955 3861 2981 3350 2981 3220 2955 3215 2955 3211 2955 3207 2955 3176 2981 2947 2981 2804 2955 2799 2955 2795 2955 2734 2977 2617 2955 2613 2955 2452 2977 2379 2955 2374 2955 2370 2955 2366 2955 2361 2955 2331 2981 2244 2959 2240 2959 2236 2959 1915 2981 940 2959 936 2959 580 2985 585 3046"/>
+                        </Shape>
+                        <String CONTENT="among the Upper Thompsons, who live in a dry climate. They never go bare-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l16" HPOS="580" VPOS="3089" WIDTH="3545" HEIGHT="117" BASELINE="585 3150 4125 3163" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3150 580 3180 645 3206 650 3206 654 3206 4121 3193 4125 3163 4121 3102 585 3089 585 3150"/>
+                        </Shape>
+                        <String CONTENT="foot. Square pieces of blanket are generally worn inside of the moccasins."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l17" HPOS="589" VPOS="3202" WIDTH="3541" HEIGHT="108" BASELINE="593 3271 4130 3280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 3271 589 3302 4121 3310 4130 3280 4125 3219 593 3202 593 3271"/>
+                        </Shape>
+                        <String CONTENT="Buckskin coats and vests are sometimes worn by the men of the Spences Bridge"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l18" HPOS="585" VPOS="3310" WIDTH="3540" HEIGHT="121" BASELINE="585 3397 4125 3397" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3397 585 3427 4121 3431 4125 3397 4125 3336 3995 3310 3991 3310 3987 3310 3943 3332 3805 3310 3800 3310 3679 3332 3562 3310 3558 3310 3553 3310 3549 3310 3514 3332 2960 3310 2955 3310 2951 3310 2877 3332 2830 3310 2825 3310 2821 3310 2704 3332 2587 3310 2582 3310 2578 3310 2496 3332 2444 3310 2439 3310 2435 3310 2270 3332 2080 3310 2075 3310 1906 3332 1850 3310 1846 3310 1841 3310 1607 3332 1555 3310 1551 3310 1547 3310 1360 3332 1300 3310 1295 3310 1291 3310 1287 3310 1209 3332 1118 3310 1113 3310 1109 3310 1105 3310 1100 3310 1070 3332 1005 3310 1001 3310 996 3310 992 3310 949 3332 732 3310 728 3310 585 3332 585 3397"/>
+                        </Shape>
+                        <String CONTENT="and Nicola bands, and are often richly embroidered with silk thread. The skin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l19" HPOS="580" VPOS="3427" WIDTH="3545" HEIGHT="126" BASELINE="585 3518 4125 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3518 585 3553 4121 3553 4125 3509 4117 3449 2383 3427 2379 3427 2374 3427 2370 3427 2340 3449 680 3431 676 3431 671 3431 580 3453 585 3518"/>
+                        </Shape>
+                        <String CONTENT="robes and long leggings of former days have gone almost out of use. Woollen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l20" HPOS="580" VPOS="3544" WIDTH="3545" HEIGHT="126" BASELINE="585 3635 4125 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3635 585 3670 4121 3665 4125 3626 4121 3570 4047 3544 4043 3544 4039 3544 4034 3544 3948 3566 3900 3544 3896 3544 3891 3544 3887 3544 3844 3566 3761 3544 3757 3544 3753 3544 3748 3544 3683 3566 3571 3544 3566 3544 3562 3544 3519 3566 3445 3544 3441 3544 3436 3544 3432 3544 3428 3544 3393 3566 3315 3544 3311 3544 3306 3544 3302 3544 3254 3566 3129 3544 3124 3544 3120 3544 3064 3566 2921 3544 2916 3544 2344 3574 2054 3574 2006 3548 2002 3548 1997 3548 1880 3570 1798 3548 1794 3548 1789 3548 1677 3570 1538 3548 1534 3548 1529 3548 1447 3570 1378 3548 1373 3548 1369 3548 580 3561 585 3635"/>
+                        </Shape>
+                        <String CONTENT="blankets, generally of gaudy colors, are used altogether for the bed. Buckskin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l21" HPOS="585" VPOS="3691" WIDTH="3540" HEIGHT="100" BASELINE="585 3756 4125 3756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3756 585 3782 4121 3791 4125 3756 4125 3691 585 3691 585 3756"/>
+                        </Shape>
+                        <String CONTENT="and blanket leggings reaching to the knee are sometimes used. When hunting,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l22" HPOS="585" VPOS="3791" WIDTH="3540" HEIGHT="113" BASELINE="589 3865 4125 3873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 3865 585 3895 4117 3904 4125 3873 4117 3791 589 3795 589 3865"/>
+                        </Shape>
+                        <String CONTENT="or travelling any distance, the men always wear moccasins, and tie garters around"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l23" HPOS="589" VPOS="3925" WIDTH="3541" HEIGHT="96" BASELINE="589 3986 4130 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 3986 589 4016 4125 4021 4130 3986 4130 3925 589 3925 589 3986"/>
+                        </Shape>
+                        <String CONTENT="the legs below the knee, and around the ankles. This keeps the legs of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l24" HPOS="580" VPOS="4034" WIDTH="3537" HEIGHT="108" BASELINE="585 4099 4117 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4099 580 4129 4108 4142 4117 4112 4112 4047 585 4034 585 4099"/>
+                        </Shape>
+                        <String CONTENT="trousers close and tight, and is said to assist considerably in walking. Fur caps,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l25" HPOS="580" VPOS="4147" WIDTH="3550" HEIGHT="125" BASELINE="585 4229 4130 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4229 585 4272 4125 4268 4130 4220 4121 4164 875 4147 871 4147 580 4168 585 4229"/>
+                        </Shape>
+                        <String CONTENT="generally of fox, lynx, or beaver skin, are sometimes worn in the winter-time;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l26" HPOS="585" VPOS="4255" WIDTH="3549" HEIGHT="130" BASELINE="589 4346 4134 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 4346 589 4385 4130 4372 4134 4333 4125 4277 3042 4255 3038 4255 2925 4281 585 4281 589 4346"/>
+                        </Shape>
+                        <String CONTENT="but many of the older men wear only handkerchiefs on their heads, both summer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l27" HPOS="585" VPOS="4381" WIDTH="3545" HEIGHT="117" BASELINE="589 4467 4130 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 4467 589 4498 4125 4493 4130 4459 4121 4398 723 4381 719 4381 585 4402 589 4467"/>
+                        </Shape>
+                        <String CONTENT="and winter. Buckskin gloves are very commonly used in summer and winter by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l28" HPOS="589" VPOS="4515" WIDTH="2076" HEIGHT="104" BASELINE="589 4580 2665 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 4580 589 4619 2665 4619 2665 4580 2665 4519 589 4515 589 4580"/>
+                        </Shape>
+                        <String CONTENT="both sexes, and buckskin mittens in the winter."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l29" HPOS="788" VPOS="4632" WIDTH="3346" HEIGHT="104" BASELINE="793 4701 4134 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 4701 793 4736 4130 4727 4134 4693 4125 4632 788 4632 793 4701"/>
+                        </Shape>
+                        <String CONTENT="The young men of the Upper Thompsons, especially those of the Spences"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l30" HPOS="593" VPOS="4732" WIDTH="3541" HEIGHT="121" BASELINE="593 4818 4134 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 4818 593 4853 4134 4853 4134 4818 4134 4753 4043 4732 4039 4732 4034 4732 4030 4732 3969 4758 3666 4758 3631 4732 3627 4732 3623 4732 3618 4732 3514 4753 3441 4732 3436 4732 3432 4732 3428 4732 3337 4753 3311 4732 3306 4732 3302 4732 3298 4732 3194 4753 2921 4732 2916 4732 2756 4753 2686 4732 2682 4732 2678 4732 2522 4753 2361 4732 2357 4732 2353 4732 2257 4753 2062 4732 2058 4732 2054 4732 1993 4753 1859 4732 1854 4732 1742 4753 1651 4732 1646 4732 1642 4732 1542 4753 1469 4732 1464 4732 1460 4732 1456 4732 1412 4753 1365 4732 1360 4732 1356 4732 1352 4732 1287 4753 1239 4732 1235 4732 1230 4732 593 4745 593 4818"/>
+                        </Shape>
+                        <String CONTENT="Bridge and Nicola bands, affect the cowboy style of dress. Cowboy hats are the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l31" HPOS="589" VPOS="4875" WIDTH="3541" HEIGHT="99" BASELINE="589 4940 4130 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 4940 589 4974 4130 4974 4130 4940 4130 4875 589 4875 589 4940"/>
+                        </Shape>
+                        <String CONTENT="common headwear, and the horses are saddled and bridled in cowboy fashion."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l32" HPOS="598" VPOS="4970" WIDTH="3536" HEIGHT="117" BASELINE="598 5052 4134 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5052 598 5087 4130 5087 4134 5052 4130 4996 3965 4970 3961 4970 3766 4992 3579 4970 3575 4970 3571 4970 3501 4992 3306 4970 3302 4970 3298 4970 3233 4992 3168 4970 3163 4970 3159 4970 2981 4992 2916 4970 2912 4970 2908 4970 2799 4992 2600 4970 2595 4970 2422 4992 2392 4970 2387 4970 2383 4970 2379 4970 2374 4970 2318 4992 598 4979 598 5052"/>
+                        </Shape>
+                        <String CONTENT="Most of the clothes of the men are bought ready-made from the neighbor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l33" HPOS="593" VPOS="5100" WIDTH="3541" HEIGHT="104" BASELINE="593 5174 4134 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5174 593 5200 4130 5204 4134 5174 4134 5113 593 5100 593 5174"/>
+                        </Shape>
+                        <String CONTENT="ing trading-stores; and the colored dress-stuffs and calicoes of the women,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l34" HPOS="593" VPOS="5204" WIDTH="3537" HEIGHT="121" BASELINE="593 5286 4130 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5286 593 5321 4121 5325 4130 5286 4121 5217 3449 5226 3393 5204 3389 5204 3384 5204 3380 5204 3376 5204 3341 5226 3276 5204 3272 5204 3267 5204 3263 5204 3202 5226 3012 5204 3007 5204 3003 5204 2921 5226 2765 5204 2760 5204 2656 5226 2496 5204 2491 5204 2379 5226 2175 5204 2171 5204 2058 5226 1993 5204 1989 5204 1984 5204 1811 5226 1716 5204 1711 5204 1707 5204 1586 5226 1482 5204 1477 5204 1365 5226 1269 5204 1265 5204 1261 5204 1092 5226 927 5204 923 5204 918 5204 862 5226 676 5204 671 5204 667 5204 593 5226 593 5286"/>
+                        </Shape>
+                        <String CONTENT="which they make, after the style of the whites, into skirts, jackets, gowns, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l35" HPOS="589" VPOS="5347" WIDTH="3545" HEIGHT="95" BASELINE="589 5408 4134 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 5408 589 5442 4134 5442 4134 5408 4134 5347 589 5347 589 5408"/>
+                        </Shape>
+                        <String CONTENT="dresses, are also bought there. Many of the women are very expert with their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l36" HPOS="589" VPOS="5434" WIDTH="1352" HEIGHT="125" BASELINE="593 5520 1941 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5520 589 5551 1932 5559 1941 5529 1937 5464 1599 5438 1594 5438 1464 5460 1395 5438 1391 5438 1386 5438 1382 5438 1287 5460 1135 5434 1131 5434 593 5451 593 5520"/>
+                        </Shape>
+                        <String CONTENT="needle and in cutting clothing."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l37" HPOS="793" VPOS="5581" WIDTH="3345" HEIGHT="100" BASELINE="793 5646 4138 5646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 5646 793 5681 4138 5681 4138 5646 4138 5581 793 5581 793 5646"/>
+                        </Shape>
+                        <String CONTENT="Almost the only head-dress worn by the women is a silk handkerchief, gen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l38" HPOS="585" VPOS="5694" WIDTH="3549" HEIGHT="117" BASELINE="589 5759 4134 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 5759 585 5785 775 5811 780 5811 4130 5793 4134 5767 4130 5702 589 5694 589 5759"/>
+                        </Shape>
+                        <String CONTENT="erally of gaudy colors. Moccasins are almost as much worn by them as by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l39" HPOS="589" VPOS="5811" WIDTH="3545" HEIGHT="104" BASELINE="593 5876 4134 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5876 589 5902 4125 5915 4134 5889 4130 5824 593 5811 593 5876"/>
+                        </Shape>
+                        <String CONTENT="men. In cold weather, or when there is much snow on the ground, some of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l40" HPOS="589" VPOS="5928" WIDTH="3419" HEIGHT="104" BASELINE="593 5993 4008 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5993 589 6023 4000 6032 4008 6001 4004 5936 593 5928 593 5993"/>
+                        </Shape>
+                        <String CONTENT="old women roll pieces of buckskin or of blanket around the leg, and tie them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l41" HPOS="788" VPOS="6049" WIDTH="3346" HEIGHT="104" BASELINE="788 6118 4134 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="788 6118 788 6153 4134 6153 4134 6118 4134 6053 788 6049 788 6118"/>
+                        </Shape>
+                        <String CONTENT="DECORATION OF CLOTHING. — In describing the styles of clothing I have inci-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l42" HPOS="589" VPOS="6149" WIDTH="3545" HEIGHT="125" BASELINE="589 6235 4134 6235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 6235 589 6274 4134 6274 4134 6235 4134 6175 3956 6149 3952 6149 3948 6149 3891 6170 3735 6149 3731 6149 3727 6149 3679 6170 3276 6149 3272 6149 3267 6149 3185 6170 3137 6149 3133 6149 3129 6149 2981 6170 2843 6149 2838 6149 2726 6170 2660 6149 2656 6149 2652 6149 2470 6170 2348 6149 2344 6149 2340 6149 2296 6170 2236 6149 2231 6149 2227 6149 2036 6170 1906 6149 1902 6149 1898 6149 1846 6170 1625 6149 1620 6149 1616 6149 1612 6149 1577 6170 1209 6149 1204 6149 957 6170 910 6149 905 6149 632 6149 628 6149 624 6149 619 6149 589 6166 589 6235"/>
+                        </Shape>
+                        <String CONTENT="dentally stated that buckskin fringe, designs painted in red, pinking, and perfora-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l43" HPOS="593" VPOS="6292" WIDTH="3541" HEIGHT="117" BASELINE="593 6357 4134 6357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 6357 593 6383 819 6409 823 6409 827 6409 832 6409 866 6387 1716 6387 1746 6409 1750 6409 1755 6409 1759 6409 2119 6387 2678 6409 2682 6409 2786 6387 3077 6409 3081 6409 3194 6387 3454 6409 3458 6409 4134 6387 4134 6357 4130 6292 593 6292 593 6357"/>
+                        </Shape>
+                        <String CONTENT="tions, were used for the purpose of decorating clothing. Fringe was placed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-063_l44" HPOS="593" VPOS="6404" WIDTH="3537" HEIGHT="117" BASELINE="593 6465 4130 6474" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 6465 593 6521 4125 6508 4130 6474 4125 6413 593 6404 593 6465"/>
+                        </Shape>
+                        <String CONTENT="particularly on seams. It was often decorated with glass and shell beads"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

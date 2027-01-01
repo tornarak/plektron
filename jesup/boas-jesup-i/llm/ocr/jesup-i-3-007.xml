@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-3-007.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-3-007.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+                <TextBlock ID="text_3-007" HPOS="397" VPOS="716" WIDTH="3555" HEIGHT="5287"><TextLine ID="mz_3-007_l1" HPOS="858" VPOS="716" WIDTH="2629" HEIGHT="90" BASELINE="858 776 3487 776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="858 776 858 806 3487 806 3487 776 3487 716 858 716 858 776"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l2" HPOS="3768" VPOS="720" WIDTH="150" HEIGHT="116" BASELINE="3776 795 3918 787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3885 727 3843 723 3840 720 3768 723 3776 795 3776 817 3836 836 3840 836 3843 836 3847 836 3918 813 3918 787 3907 727 3885 727"/>
+                        </Shape>
+                        <String CONTENT="131"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l3" HPOS="401" VPOS="933" WIDTH="3536" HEIGHT="117" BASELINE="405 1020 3937 1012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="438 956 401 956 405 1020 405 1050 3933 1050 3937 1012 3933 956 3847 933 3843 933 3840 933 3836 933 3780 956 3082 956 3011 933 3007 933 3003 933 2823 952 2658 933 2655 933 2418 952 2272 933 2268 933 2160 956 1796 937 1792 937 1788 937 1713 956 1635 937 1631 937 1627 937 1443 960 1072 960 1042 937 1038 937 1035 937 1031 937 926 956 468 952 438 956"/>
+                        </Shape>
+                        <String CONTENT="Indians report were used in the ceremonials performed by young men or by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l4" HPOS="401" VPOS="1050" WIDTH="3536" HEIGHT="127" BASELINE="405 1136 3937 1125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 1136 405 1177 3933 1155 3937 1125 3930 1072 3630 1050 3626 1050 3622 1050 3618 1050 3588 1072 3153 1072 3060 1050 3056 1050 3052 1050 3048 1050 3018 1072 2696 1072 2632 1053 2628 1053 2625 1053 2508 1072 2407 1053 2403 1053 2400 1053 2362 1072 2246 1053 2242 1053 2111 1072 2043 1053 2040 1053 2036 1053 2032 1053 2028 1053 2002 1072 1912 1053 1908 1053 1792 1072 1672 1053 1668 1053 1496 1076 787 1057 783 1057 780 1057 708 1076 588 1057 585 1057 401 1080 405 1136"/>
+                        </Shape>
+                        <String CONTENT="youths when reaching maturity. It is said that these youths were required to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l5" HPOS="405" VPOS="1173" WIDTH="2996" HEIGHT="113" BASELINE="405 1252 3401 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 1252 405 1286 3401 1286 3401 1252 3401 1196 2943 1173 2940 1173 2583 1192 2508 1173 2505 1173 2501 1173 2497 1173 2437 1192 2336 1173 2332 1173 2190 1192 2130 1173 2126 1173 2122 1173 2118 1173 2115 1173 2085 1196 1916 1196 1781 1173 1777 1173 1672 1192 1608 1173 1605 1173 1601 1173 1312 1192 1196 1173 1192 1173 1020 1192 843 1173 840 1173 836 1173 761 1192 697 1173 693 1173 690 1173 686 1173 682 1173 648 1196 405 1196 405 1252"/>
+                        </Shape>
+                        <String CONTENT="cover the distance from one bowlder to the other in a prescribed num-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l6" HPOS="401" VPOS="1297" WIDTH="551" HEIGHT="113" BASELINE="405 1361 952 1368" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 1361 401 1391 435 1410 438 1410 442 1410 948 1395 952 1368 948 1312 405 1297 405 1361"/>
+                        </Shape>
+                        <String CONTENT="ber of leaps."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l7" HPOS="600" VPOS="1402" WIDTH="2801" HEIGHT="113" BASELINE="600 1485 3401 1485" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="600 1485 600 1515 3401 1515 3401 1485 3401 1428 2988 1428 2891 1402 2887 1402 2883 1402 2880 1402 2876 1402 2835 1428 2625 1428 2595 1402 2591 1402 2587 1402 2422 1402 2418 1402 2415 1402 2355 1425 2295 1402 2291 1402 2287 1402 2283 1402 2280 1402 2242 1428 1946 1428 1751 1402 1747 1402 1743 1402 1695 1425 1443 1402 1440 1402 1436 1402 1432 1402 1402 1425 1312 1402 1308 1402 1305 1402 1132 1425 1106 1402 1102 1402 1098 1402 1095 1402 982 1421 930 1402 926 1402 922 1402 757 1425 648 1402 645 1402 641 1402 600 1421 600 1485"/>
+                        </Shape>
+                        <String CONTENT="About half a mile below Lytton, on the high gravel terrace on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l8" HPOS="397" VPOS="1518" WIDTH="3000" HEIGHT="113" BASELINE="401 1605 3397 1597" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="401 1605 401 1631 3393 1623 3397 1597 3390 1541 3266 1518 3262 1518 3258 1518 3213 1537 2951 1518 2947 1518 2943 1518 2883 1537 2835 1518 2831 1518 2827 1518 2823 1518 2820 1518 2793 1541 2452 1541 2396 1518 2392 1518 2388 1518 2257 1537 2193 1518 2190 1518 2186 1518 2182 1518 2178 1518 2152 1541 1860 1541 1762 1522 1758 1522 1226 1541 1053 1522 1050 1522 1046 1522 975 1541 907 1522 903 1522 900 1522 896 1522 851 1541 795 1522 791 1522 438 1522 435 1522 431 1522 427 1522 397 1537 401 1605"/>
+                        </Shape>
+                        <String CONTENT="the left bank of the Fraser River, was found a second village-site."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l9" HPOS="408" VPOS="1642" WIDTH="2993" HEIGHT="105" BASELINE="412 1721 3401 1713" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="412 1721 412 1747 3397 1740 3401 1713 3390 1642 408 1646 412 1721"/>
+                        </Shape>
+                        <String CONTENT="The Canadian Pacific Railroad cuts through the western portion of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l10" HPOS="405" VPOS="1755" WIDTH="2996" HEIGHT="112" BASELINE="405 1833 3401 1833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 1833 405 1867 3401 1867 3401 1833 3401 1777 3303 1755 3300 1755 3296 1755 3240 1773 3202 1755 3198 1755 3195 1755 2261 1773 2201 1755 2197 1755 2193 1755 2058 1773 2032 1755 2028 1755 2025 1755 1695 1755 1691 1755 1687 1755 1608 1773 1485 1755 1481 1755 1278 1773 1241 1755 1237 1755 1008 1755 1005 1755 1001 1755 937 1777 573 1777 446 1755 442 1755 438 1755 405 1770 405 1833"/>
+                        </Shape>
+                        <String CONTENT="this terrace, which is considerably higher than the one upon which the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l11" HPOS="401" VPOS="1871" WIDTH="3000" HEIGHT="109" BASELINE="401 1950 3401 1950" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="401 1950 401 1980 3401 1980 3401 1950 3401 1890 3360 1871 3356 1871 3352 1871 3348 1871 3296 1890 3247 1871 3243 1871 3240 1871 3146 1890 2925 1871 2921 1871 2733 1890 2673 1871 2670 1871 2666 1871 2456 1890 2400 1871 2396 1871 2392 1871 2388 1871 2385 1871 2351 1893 2133 1893 2077 1871 2073 1871 2070 1871 2066 1871 2062 1871 2036 1893 1803 1893 1710 1871 1706 1871 1605 1890 1548 1871 1545 1871 1541 1871 1346 1890 1267 1871 1263 1871 1260 1871 1256 1871 1215 1890 1158 1871 1155 1871 1151 1871 1001 1890 731 1871 727 1871 723 1871 675 1893 401 1893 401 1950"/>
+                        </Shape>
+                        <String CONTENT="town of Lytton is located. Scattered over the surface of the wind-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l12" HPOS="401" VPOS="1991" WIDTH="2996" HEIGHT="109" BASELINE="401 2070 3397 2070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="401 2070 401 2100 3397 2100 3397 2070 3397 2013 2516 1991 2512 1991 2272 2010 2111 1991 2107 1991 1826 2010 1698 1991 1695 1991 1605 2013 930 2013 858 1991 855 1991 851 1991 847 1991 776 2013 401 2013 401 2070"/>
+                        </Shape>
+                        <String CONTENT="swept sands are numerous evidences of former habitation; such as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l13" HPOS="397" VPOS="2103" WIDTH="3004" HEIGHT="113" BASELINE="397 2186 3401 2186" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="397 2186 397 2216 3401 2216 3401 2186 3401 2122 2865 2103 2861 2103 2857 2103 2853 2103 2827 2126 2373 2126 2227 2103 2223 2103 2220 2103 2216 2103 2190 2122 2073 2103 2070 2103 1901 2122 1845 2103 1841 2103 1837 2103 1702 2122 1646 2103 1642 2103 1638 2103 1635 2103 1631 2103 1605 2126 1451 2126 1376 2103 1372 2103 1368 2103 1365 2103 1316 2122 1263 2103 1260 2103 1256 2103 1125 2122 1076 2103 1072 2103 1068 2103 896 2122 836 2103 832 2103 828 2103 825 2103 783 2122 731 2103 727 2103 723 2103 581 2122 457 2103 453 2103 450 2103 397 2122 397 2186"/>
+                        </Shape>
+                        <String CONTENT="chips of glassy basalt, burned and crackled firestones, and the carved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l14" HPOS="397" VPOS="2220" WIDTH="2996" HEIGHT="112" BASELINE="401 2306 3393 2298" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="401 2306 401 2332 3390 2325 3393 2298 3386 2242 3292 2220 3288 2220 3165 2238 2846 2220 2842 2220 2838 2220 2797 2238 2737 2220 2733 2220 2730 2220 2726 2220 2722 2220 2696 2242 2523 2242 2460 2220 2456 2220 2452 2220 2358 2238 2257 2220 2253 2220 1882 2242 1743 2223 1740 2223 858 2242 716 2223 712 2223 708 2223 705 2223 671 2246 397 2246 401 2306"/>
+                        </Shape>
+                        <String CONTENT="stone object, apparently of foliaceous steatite, shown in Fig. 1. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l15" HPOS="401" VPOS="2336" WIDTH="1515" HEIGHT="109" BASELINE="405 2411 1916 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 2411 401 2437 1908 2445 1916 2418 1916 2358 1886 2340 1882 2340 1878 2340 1875 2340 1777 2358 1732 2340 1728 2340 1725 2340 1083 2355 1046 2336 1042 2336 1038 2336 405 2351 405 2411"/>
+                        </Shape>
+                        <String CONTENT="use of this object is undetermined."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l16" HPOS="607" VPOS="2452" WIDTH="3338" HEIGHT="113" BASELINE="607 2535 3945 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="607 2535 607 2565 3945 2565 3945 2535 3945 2475 3847 2452 3843 2452 3840 2452 3780 2471 3757 2452 3753 2452 3750 2452 3746 2452 3742 2452 3667 2471 3581 2452 3577 2452 3573 2452 3510 2471 3221 2452 3217 2452 3131 2471 3075 2452 3071 2452 3067 2452 3063 2452 3060 2452 3030 2475 2512 2475 2313 2452 2310 2452 2306 2452 2235 2471 2178 2452 2175 2452 2171 2452 2002 2471 1946 2452 1942 2452 1938 2452 1736 2471 1665 2452 1661 2452 1657 2452 1653 2452 1650 2452 1620 2475 1395 2475 1338 2452 1335 2452 1331 2452 1155 2471 1038 2452 1035 2452 1031 2452 975 2471 772 2452 768 2452 765 2452 712 2471 660 2452 656 2452 652 2452 648 2452 607 2471 607 2535"/>
+                        </Shape>
+                        <String CONTENT="A third village-site was located on the high terrace on the left bank of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l17" HPOS="401" VPOS="2568" WIDTH="3544" HEIGHT="113" BASELINE="405 2655 3945 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 2655 405 2681 3941 2673 3945 2647 3937 2595 3780 2595 3731 2568 3727 2568 3723 2568 3596 2591 3547 2568 3543 2568 3540 2568 3536 2568 3480 2595 3198 2595 3157 2568 3153 2568 3150 2568 3146 2568 3142 2568 3086 2591 2955 2568 2951 2568 2947 2568 2861 2591 2748 2568 2745 2568 2460 2591 2175 2568 2171 2568 2167 2568 2085 2595 2013 2572 2010 2572 2006 2572 1796 2595 1672 2572 1668 2572 1522 2595 1117 2572 1113 2572 1110 2572 1027 2595 847 2572 843 2572 401 2580 405 2655"/>
+                        </Shape>
+                        <String CONTENT="Fraser River, about two miles north of Lytton. The place is a meadow in an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l18" HPOS="401" VPOS="2688" WIDTH="3540" HEIGHT="120" BASELINE="401 2771 3941 2771" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="401 2771 401 2797 3937 2808 3941 2771 3941 2711 3813 2688 3810 2688 3678 2707 3555 2688 3551 2688 3547 2688 3487 2707 3243 2688 3240 2688 3236 2688 3195 2711 2985 2711 2763 2688 2760 2688 2756 2688 2688 2707 2621 2688 2617 2688 2613 2688 2610 2688 2531 2707 2433 2688 2430 2688 2426 2688 2370 2707 2313 2688 2310 2688 2306 2688 2302 2688 2298 2688 2268 2711 1545 2711 1391 2688 1387 2688 1383 2688 1338 2711 941 2711 873 2688 870 2688 866 2688 862 2688 783 2707 716 2688 712 2688 708 2688 401 2707 401 2771"/>
+                        </Shape>
+                        <String CONTENT="open pine forest east of the government road. South of it is a small brook, ending"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l19" HPOS="401" VPOS="2797" WIDTH="3544" HEIGHT="120" BASELINE="405 2887 3945 2876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 2887 405 2917 3941 2906 3945 2876 3937 2820 3772 2797 3768 2797 3765 2797 3727 2816 3566 2797 3562 2797 3558 2797 3521 2816 3390 2797 3386 2797 3240 2816 3082 2797 3078 2797 3075 2797 3007 2816 2625 2801 2621 2801 2617 2801 2613 2801 2583 2820 2486 2801 2482 2801 2478 2801 2430 2820 2216 2801 2212 2801 2208 2801 2160 2820 1968 2801 1965 2801 1841 2820 1496 2805 1492 2805 1488 2805 1485 2805 1458 2823 1365 2805 1361 2805 1256 2823 401 2816 405 2887"/>
+                        </Shape>
+                        <String CONTENT="lower down in a marsh. This may have determined the location of the site, since"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l20" HPOS="405" VPOS="2913" WIDTH="3543" HEIGHT="135" BASELINE="408 3003 3948 2992" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 3003 408 3030 1233 3048 1237 3048 1241 3048 1245 3048 1278 3030 2475 3045 2478 3045 2482 3045 2486 3045 2516 3026 3945 3026 3948 2992 3941 2940 3581 2940 3532 2913 3528 2913 3525 2913 3420 2940 3225 2940 3161 2913 3157 2913 3153 2913 2891 2936 2767 2913 2763 2913 2760 2913 2700 2940 2613 2917 2610 2917 2606 2917 2602 2917 2542 2940 2313 2917 2310 2917 2306 2917 2246 2940 2175 2917 2171 2917 2167 2917 1702 2940 1635 2917 1631 2917 1627 2917 1623 2917 1556 2940 1368 2921 1365 2921 1361 2921 1312 2943 1203 2921 1200 2921 967 2947 836 2947 798 2921 795 2921 791 2921 787 2921 405 2932 408 3003"/>
+                        </Shape>
+                        <String CONTENT="it affords a supply of fresh water high above the Fraser River. Here were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l21" HPOS="405" VPOS="3041" WIDTH="3547" HEIGHT="109" BASELINE="408 3120 3952 3108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 3120 408 3150 3948 3138 3952 3108 3941 3041 2092 3056 1638 3041 1635 3041 1631 3041 1578 3060 622 3045 618 3045 405 3063 408 3120"/>
+                        </Shape>
+                        <String CONTENT="remains of a large number of underground houses, apparently very old, as none of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l22" HPOS="401" VPOS="3150" WIDTH="3544" HEIGHT="120" BASELINE="405 3240 3945 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 3240 405 3270 3941 3270 3945 3228 3937 3172 3315 3150 3311 3150 3307 3150 3303 3150 3270 3172 2853 3172 2786 3150 2782 3150 2778 3150 2775 3150 2771 3150 2741 3172 1773 3153 1770 3153 1683 3172 1612 3153 1608 3153 1605 3153 1601 3153 1545 3176 1500 3157 1496 3157 1492 3157 1083 3176 907 3157 903 3157 900 3157 851 3176 600 3157 596 3157 592 3157 555 3176 446 3157 442 3157 438 3157 435 3157 401 3172 405 3240"/>
+                        </Shape>
+                        <String CONTENT="the house-timbers remained. Scattered about near them were chips of glassy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l23" HPOS="405" VPOS="3270" WIDTH="2403" HEIGHT="116" BASELINE="408 3356 2808 3348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 3356 408 3386 2805 3378 2808 3348 2801 3292 2531 3292 2508 3270 2505 3270 2501 3270 2497 3270 2493 3270 2448 3288 2328 3270 2325 3270 2321 3270 2276 3292 1747 3292 1702 3270 1698 3270 1695 3270 1575 3292 1548 3273 1545 3273 1541 3273 1537 3273 1533 3273 1485 3296 1053 3296 1035 3277 1035 3273 1031 3273 1027 3273 1023 3273 933 3292 911 3273 907 3273 903 3273 900 3273 405 3285 408 3356"/>
+                        </Shape>
+                        <String CONTENT="basalt, rubbed stones, and skin-scrapers made of stone."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l24" HPOS="611" VPOS="3401" WIDTH="3337" HEIGHT="97" BASELINE="615 3468 3948 3461" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 3468 615 3498 3945 3491 3948 3461 3941 3408 611 3401 615 3468"/>
+                        </Shape>
+                        <String CONTENT="There are a number of recent graves on a lower terrace between this village-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l25" HPOS="405" VPOS="3502" WIDTH="3543" HEIGHT="116" BASELINE="408 3588 3948 3581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 3588 408 3618 3945 3611 3948 3581 3941 3525 3487 3502 3483 3502 3300 3521 3251 3502 3247 3502 3243 3502 3086 3521 2947 3502 2943 3502 2940 3502 2898 3525 2538 3525 2381 3502 2377 3502 2145 3525 735 3506 731 3506 573 3525 461 3506 457 3506 453 3506 405 3525 408 3588"/>
+                        </Shape>
+                        <String CONTENT="site and the Fraser River, the little cemetery lying on a cultivated ranch between"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l26" HPOS="405" VPOS="3622" WIDTH="3547" HEIGHT="109" BASELINE="405 3701 3952 3701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 3701 405 3731 3952 3731 3952 3701 3952 3645 3862 3622 3858 3622 3855 3622 3780 3641 2921 3622 2917 3622 2913 3622 2835 3641 2767 3622 2763 3622 2760 3622 2756 3622 2692 3641 2580 3622 2576 3622 2418 3641 2287 3622 2283 3622 2280 3622 2216 3641 2122 3622 2118 3622 2115 3622 2111 3622 2081 3645 1886 3645 1807 3622 1803 3622 1800 3622 1687 3641 1623 3622 1620 3622 1616 3622 1612 3622 1575 3641 1518 3622 1515 3622 1511 3622 1380 3641 1312 3622 1308 3622 1305 3622 1301 3622 1233 3645 521 3645 461 3622 457 3622 453 3622 450 3622 405 3641 405 3701"/>
+                        </Shape>
+                        <String CONTENT="the government road and the river. At this point the Fraser has cut into the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l27" HPOS="401" VPOS="3738" WIDTH="3551" HEIGHT="113" BASELINE="405 3821 3952 3813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 3821 405 3851 3948 3843 3952 3813 3945 3761 3386 3761 3322 3738 3318 3738 3315 3738 3311 3738 3258 3761 2486 3761 2351 3738 2347 3738 2152 3761 1965 3742 1961 3742 1132 3761 783 3742 780 3742 776 3742 772 3742 742 3761 442 3746 438 3746 435 3746 401 3761 405 3821"/>
+                        </Shape>
+                        <String CONTENT="terrace, forming a steep bluff. Three wooden grave-posts carved to represent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l28" HPOS="405" VPOS="3862" WIDTH="3543" HEIGHT="105" BASELINE="408 3941 3948 3930" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 3941 408 3967 3945 3960 3948 3930 3937 3862 405 3866 408 3941"/>
+                        </Shape>
+                        <String CONTENT="human beings, and a rifle, marked the place. Several remains of underground"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l29" HPOS="408" VPOS="3982" WIDTH="3540" HEIGHT="101" BASELINE="408 4050 3948 4050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 4050 408 4083 3948 4083 3948 4050 3948 3993 408 3982 408 4050"/>
+                        </Shape>
+                        <String CONTENT="houses were found in the vicinity. These houses were probably more recent than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l30" HPOS="405" VPOS="4091" WIDTH="3540" HEIGHT="109" BASELINE="408 4170 3945 4162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 4170 408 4200 3941 4196 3945 4162 3937 4106 442 4091 438 4091 435 4091 431 4091 405 4102 408 4170"/>
+                        </Shape>
+                        <String CONTENT="those on the higher terraces, as the pits and embankments were less levelled by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l31" HPOS="401" VPOS="4200" WIDTH="3540" HEIGHT="120" BASELINE="405 4286 3941 4275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 4286 405 4320 3937 4320 3941 4275 3933 4222 3375 4200 3371 4200 3232 4218 3108 4200 3105 4200 3101 4200 3030 4218 2880 4200 2876 4200 2640 4222 2538 4203 2535 4203 2531 4203 2463 4222 2043 4203 2040 4203 1950 4222 1777 4203 1773 4203 1575 4226 933 4207 930 4207 795 4226 716 4207 712 4207 708 4207 551 4226 453 4207 450 4207 446 4207 401 4226 405 4286"/>
+                        </Shape>
+                        <String CONTENT="the action of wind and water. Near them were found points chipped from glassy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l32" HPOS="401" VPOS="4331" WIDTH="3544" HEIGHT="105" BASELINE="405 4410 3945 4395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 4410 405 4436 3941 4421 3945 4395 3937 4353 3225 4353 3161 4331 2985 4357 2883 4335 2793 4357 2433 4357 2370 4335 2167 4361 1833 4338 401 4350 405 4410"/>
+                        </Shape>
+                        <String CONTENT="basalt, stone pestles, and rubbed stones. About two miles farther up-stream, on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l33" HPOS="401" VPOS="4428" WIDTH="3544" HEIGHT="132" BASELINE="405 4526 3945 4507" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 4526 405 4556 3232 4560 3236 4560 3941 4537 3945 4507 3941 4451 3888 4428 3885 4428 3881 4428 3877 4428 3836 4451 3573 4451 3525 4428 3521 4428 3517 4428 3397 4447 3360 4428 3356 4428 3352 4428 3228 4451 2996 4432 2992 4432 2805 4451 2745 4432 2741 4432 2737 4432 2733 4432 2730 4432 2700 4455 2486 4455 1890 4436 1886 4436 1680 4458 1125 4440 1121 4440 1117 4440 1113 4440 1087 4458 900 4443 896 4443 892 4443 843 4462 446 4443 442 4443 438 4443 435 4443 401 4458 405 4526"/>
+                        </Shape>
+                        <String CONTENT="the verge of the high bluff overlooking the Fraser, and nearly opposite the mouth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l34" HPOS="405" VPOS="4552" WIDTH="3540" HEIGHT="113" BASELINE="408 4638 3945 4627" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 4638 408 4665 3941 4657 3945 4627 3933 4560 2617 4571 2553 4552 2550 4552 2546 4552 2388 4571 2261 4552 2257 4552 2171 4571 2100 4552 2096 4552 2092 4552 2088 4552 2021 4571 1890 4552 1886 4552 1882 4552 1878 4552 1848 4571 1545 4556 1541 4556 1537 4556 1481 4575 1421 4556 1417 4556 1413 4556 1286 4575 1226 4556 1222 4556 1218 4556 1080 4575 1020 4556 1016 4556 1012 4556 1008 4556 971 4575 821 4556 817 4556 813 4556 776 4575 480 4556 476 4556 472 4556 405 4578 408 4638"/>
+                        </Shape>
+                        <String CONTENT="of Stein Creek, a fourth site was found. Here there were many remains of old"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l35" HPOS="401" VPOS="4665" WIDTH="2910" HEIGHT="120" BASELINE="405 4755 3311 4743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 4755 405 4785 3307 4773 3311 4743 3303 4687 2640 4665 2636 4665 2632 4665 2628 4665 2598 4687 2430 4687 2370 4665 2366 4665 2362 4665 2358 4665 2313 4687 1968 4668 1965 4668 1961 4668 1957 4668 1931 4691 1755 4691 1691 4668 1687 4668 1683 4668 1680 4668 1601 4687 1545 4668 1541 4668 1537 4668 1365 4695 1095 4695 1068 4672 1065 4672 1061 4672 1057 4672 971 4691 945 4672 941 4672 937 4672 933 4672 401 4687 405 4755"/>
+                        </Shape>
+                        <String CONTENT="houses, rubbed stones, and other evidences of a prehistoric village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l36" HPOS="600" VPOS="4777" WIDTH="3345" HEIGHT="124" BASELINE="603 4871 3945 4856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="603 4871 603 4901 3941 4886 3945 4856 3937 4800 3521 4777 3517 4777 3513 4777 3453 4796 3401 4777 3397 4777 3393 4777 3390 4777 3386 4777 3352 4800 3146 4800 3116 4777 3112 4777 3108 4777 3105 4777 3101 4777 3045 4800 2598 4781 2595 4781 2591 4781 2587 4781 2557 4803 2268 4803 2212 4785 2208 4785 1995 4785 1991 4785 1987 4785 1983 4785 1957 4803 1882 4785 1878 4785 1875 4785 1642 4803 1338 4788 1335 4788 1331 4788 1327 4788 1293 4807 648 4788 645 4788 641 4788 600 4807 603 4871"/>
+                        </Shape>
+                        <String CONTENT="A fifth ancient village and a burial-place were located at the north side of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l37" HPOS="401" VPOS="4893" WIDTH="3544" HEIGHT="124" BASELINE="405 4991 3945 4976" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 4991 405 5017 3941 5006 3945 4976 3937 4920 3438 4920 3382 4893 3378 4893 3375 4893 3371 4893 3367 4893 3330 4920 3180 4920 3116 4893 3112 4893 3108 4893 3105 4893 3026 4920 2917 4897 2913 4897 2651 4920 2580 4897 2576 4897 2572 4897 2463 4916 2362 4897 2358 4897 2355 4897 2351 4897 2313 4920 1946 4901 1942 4901 1740 4923 1706 4901 1702 4901 1698 4901 1533 4901 1530 4901 1425 4923 1357 4901 1353 4901 1350 4901 1346 4901 1308 4920 1158 4905 1155 4905 1151 4905 1147 4905 1113 4927 1057 4905 1053 4905 1050 4905 1046 4905 978 4923 795 4905 791 4905 787 4905 712 4927 633 4905 630 4905 626 4905 401 4931 405 4991"/>
+                        </Shape>
+                        <String CONTENT="mouth of Stein Creek, which empties into the Fraser River from the west, at a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l38" HPOS="401" VPOS="5013" WIDTH="3540" HEIGHT="135" BASELINE="405 5107 3941 5096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 5107 405 5148 3937 5137 3941 5096 3933 5036 3806 5013 3802 5013 3266 5032 3236 5013 3232 5013 3228 5013 3045 5013 3041 5013 2898 5032 2831 5013 2827 5013 2823 5013 2820 5013 2752 5036 2587 5017 2583 5017 2580 5017 2523 5036 2085 5017 2081 5017 1882 5036 1683 5017 1680 5017 1548 5040 1481 5021 1477 5021 1473 5021 1470 5021 1402 5040 1222 5021 1218 5021 1023 5040 952 5021 948 5021 945 5021 783 5040 720 5021 716 5021 712 5021 708 5021 641 5040 528 5021 525 5021 401 5043 405 5107"/>
+                        </Shape>
+                        <String CONTENT="point about four miles above Lytton. This place is on the table-land overlooking"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l39" HPOS="401" VPOS="5133" WIDTH="3540" HEIGHT="113" BASELINE="405 5220 3941 5212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 5220 405 5246 3937 5238 3941 5212 3933 5156 3727 5133 3723 5133 2478 5152 2268 5133 2265 5133 2152 5160 1713 5160 1653 5137 1650 5137 1646 5137 1642 5137 1601 5160 1395 5160 1338 5137 1335 5137 1331 5137 1072 5156 907 5137 903 5137 742 5156 588 5137 585 5137 581 5137 517 5156 457 5137 453 5137 450 5137 446 5137 401 5156 405 5220"/>
+                        </Shape>
+                        <String CONTENT="the Fraser River, and near the cemetery of the present Indian village of Slame."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l40" HPOS="401" VPOS="5250" WIDTH="3544" HEIGHT="116" BASELINE="405 5340 3945 5328" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 5340 405 5366 3945 5355 3945 5328 3937 5268 2883 5250 2880 5250 2692 5268 2043 5253 2040 5253 401 5272 405 5340"/>
+                        </Shape>
+                        <String CONTENT="Here were human bones, fragments of pecten shells (probably parts of pendants"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l41" HPOS="401" VPOS="5362" WIDTH="3540" HEIGHT="124" BASELINE="405 5460 3941 5441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="405 5460 405 5486 3937 5467 3941 5441 3933 5385 3836 5362 3832 5362 3828 5362 3780 5381 3528 5362 3525 5362 3521 5362 3517 5362 3487 5385 3198 5385 2527 5366 2523 5366 2520 5366 2433 5388 1953 5370 1950 5370 1946 5370 1905 5388 1743 5373 1740 5373 1548 5392 1470 5373 1466 5373 1462 5373 1365 5392 1308 5373 1305 5373 1301 5373 1053 5396 930 5377 926 5377 922 5377 918 5377 892 5396 866 5377 862 5377 858 5377 660 5377 656 5377 401 5400 405 5460"/>
+                        </Shape>
+                        <String CONTENT="or rattles), fragments of steatite pipes, and wedges of antler, scattered by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l42" HPOS="405" VPOS="5478" WIDTH="3536" HEIGHT="124" BASELINE="408 5572 3941 5557" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 5572 408 5602 3937 5587 3941 5557 3933 5501 3686 5501 3645 5478 3641 5478 3637 5478 3498 5497 3446 5478 3442 5478 3438 5478 3330 5497 3240 5478 3236 5478 2977 5501 2347 5482 2343 5482 2340 5482 2295 5501 2227 5482 2223 5482 2220 5482 2216 5482 2178 5501 2085 5486 2081 5486 2077 5486 2073 5486 2043 5508 1833 5508 1762 5486 1758 5486 1755 5486 1751 5486 1747 5486 1713 5505 1380 5490 1376 5490 1252 5508 1128 5490 1125 5490 667 5508 483 5490 480 5490 476 5490 405 5512 408 5572"/>
+                        </Shape>
+                        <String CONTENT="wind. On the lower terrace, close to Stein Creek, are remains of ancient houses"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l43" HPOS="408" VPOS="5606" WIDTH="2194" HEIGHT="109" BASELINE="408 5681 2602 5681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="408 5681 408 5715 2602 5715 2602 5681 2602 5628 2460 5606 2456 5606 2452 5606 2392 5625 2276 5606 2272 5606 2186 5625 2115 5606 2111 5606 2107 5606 1961 5625 1890 5606 1886 5606 1882 5606 1878 5606 1875 5606 1848 5625 1683 5606 1680 5606 1500 5625 1327 5606 1323 5606 1320 5606 1316 5606 1316 5610 1297 5628 1158 5628 1095 5606 1091 5606 1087 5606 1083 5606 1080 5606 1080 5610 1061 5628 667 5628 648 5610 648 5606 645 5606 641 5606 487 5606 483 5606 480 5606 408 5625 408 5681"/>
+                        </Shape>
+                        <String CONTENT="which measure from fifty to sixty feet in diameter."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l44" HPOS="596" VPOS="5711" WIDTH="3345" HEIGHT="120" BASELINE="600 5801 3941 5790" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="600 5801 600 5831 3937 5823 3941 5790 3933 5722 3585 5711 3581 5711 3491 5730 3442 5711 3438 5711 3435 5711 3431 5711 3360 5730 3210 5711 3206 5711 3202 5711 3146 5730 3086 5711 3082 5711 3078 5711 2876 5730 2831 5711 2827 5711 2823 5711 2820 5711 2816 5711 2778 5733 2587 5715 2583 5715 2422 5733 2362 5715 2358 5715 2355 5715 2351 5715 2283 5733 2103 5715 2100 5715 2096 5715 2092 5715 2058 5737 1680 5737 1601 5718 1597 5718 1593 5718 1590 5718 1548 5741 1230 5741 1166 5718 1162 5718 1158 5718 727 5737 626 5718 622 5718 618 5718 615 5718 596 5733 600 5801"/>
+                        </Shape>
+                        <String CONTENT="Some attention was given to a sixth site, which is marked by burials and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_3-007_l45" HPOS="397" VPOS="5846" WIDTH="3544" HEIGHT="157" BASELINE="401 5917 3941 5906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="401 5917 401 6003 656 6000 660 6000 810 5940 1177 5970 1181 5970 1331 5940 1368 5958 1372 5958 1376 5958 1848 5940 2070 5973 2073 5973 2077 5973 2137 5943 2452 5958 2456 5958 2460 5958 2516 5940 2591 5958 2595 5958 2598 5958 2602 5958 2658 5940 2696 5958 2700 5958 2703 5958 2838 5936 2985 5955 2988 5955 3315 5936 3491 5970 3495 5970 3622 5943 3862 5958 3866 5958 3870 5958 3941 5936 3941 5906 3930 5846 397 5853 401 5917"/>
+                        </Shape>
+                        <String CONTENT="traces of habitations on the low sandy terraces on the west bank of the Fraser"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,9 @@
+{"ref": "4-191",
+ "reviewed": {"file": "mz/zones/jesup-i-4-191.xml", "bands_sha256": "8c773bd5f18965b139c731085f7a19d8aa9c9921e69a23ac755397b76134f4c6",
+              "lines_sha256": "f6f7ca58a2f3f41039ddaf9bd4e16accbf53de3f48221d9206ac640b2d0052f7"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins mid-sentence ('the morning, ...') and is flush at hpos 767, so this band continues a paragraph opened on the previous page; MainZone-P requires an indented first line"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,24 @@
+{
+  "ref": "4-232",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-232.xml",
+    "bands_sha256": "5694295a0b539fee04e3cdbf4faf4cd93fcb80a6648781b3a3b8cdcd1478d1d6",
+    "lines_sha256": "bf254b936cc8baba3195d78fd301709e2c73e5479f36910fe03a3060cade817a"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 ('pointed out that…') is flush at the margin (hpos 1438 against 1430-1451 for the rest of the block) and opens mid-sentence in lowercase, continuing the paragraph from the previous page: MainZone-Continued, not a paragraph start."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Line 10 ('in California. Isolated Athapascan tribes…') is flush at the margin (hpos 1438, same as line 9 at 1443 and the lines below) and continues the same sentence and paragraph as band 2; there is no indent and no paragraph break between lines 9 and 10, so the two MainZone-P bands are one paragraph band."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,39 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA.",
+      "note": "small ink speck between INDIANS and OF",
+      "class": "artifact"
+    },
+    "1": {
+      "text": "197"
+    },
+    "2": {
+      "text": "Where good bark was abundant, as in Botani Valley, these lodges were built on"
+    },
+    "3": {
+      "text": "the plan of the square type. Spruce, balsam fir, or black pine, in long strips"
+    },
+    "4": {
+      "text": "and as wide as possible, was spread over the poles with the smooth side of"
+    },
+    "5": {
+      "text": "the bark out. The Lower Thompsons use cedar-bark only. Frequently the"
+    },
+    "6": {
+      "text": "temporary lodges of the Lower Thompsons were only a single slanting roof,"
+    },
+    "7": {
+      "text": "similar in construction to the large shelter described before (Fig. 142), but much",
+      "note": "small irregular ink speck after much",
+      "class": "artifact"
+    },
+    "8": {
+      "text": "smaller."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{"ref": "4-220",
+ "reviewed": {"file": "mz/zones/jesup-i-4-220.xml", "bands_sha256": "dc26f0ef82164502826badc5d2b59c2e5eea05b62ab5aa482986fe6f672a59ae",
+              "lines_sha256": "63d20c6bb16adf748d4fb7d150b49118b44736656343b05befee49e4e3bfa65f"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 1 'in ceremonial implements…' is flush at hpos 1451 (≈1450 margin), opening a sentence mid-paragraph carried over from the previous page, so this band is a paragraph continuation, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

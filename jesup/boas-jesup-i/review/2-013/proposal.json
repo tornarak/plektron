@@ -326,7 +326,7 @@
     "Kᵘlēˊlias": "mark after ē may be ˊ"
    },
    "as_printed": {
-    "Ōmqʼōmkīˊlik˙a": "the scan shows qʼ, ō, kɪˊlik˙a",
+    "Ōmqʼōmkīˊlik˙a": "the scan prints it so; looked at beside the near word by the coordinator",
     "Aimalâˊôʟᴇla": "the scan prints it so; looked at beside the near word by the coordinator",
     "Aiʼumkiˊlik˙a": "the scan prints it so; looked at beside the near word by the coordinator",
     "Kᵘlēˊlias": "the scan prints it so; looked at beside the near word by the coordinator"
@@ -370,6 +370,9 @@
      "read": "ʟʼētsāˊaplēʟāna.",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "Āˊtʼmākᵘ": "the scan prints it so; looked at beside the near word by the coordinator"
    }
   },
   "37": {
@@ -409,6 +412,9 @@
      "read": "Qʼōˊmtsiwa,",
      "by": "model:claude-sonnet-5-6"
     }
+   },
+   "as_printed": {
+    "Ōmqʼōmkīˊlik˙a": "the scan prints it so; looked at beside the near word by the coordinator"
    }
   },
   "40": {

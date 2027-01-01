@@ -1,0 +1,207 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+      "as_printed": {
+        "ARCHÆOLOGY": "the scan prints the Æ ligature"
+      }
+    },
+    "1": {
+      "text": "133"
+    },
+    "2": {
+      "text": "minute rods with extinction angles up to 15°. The specific gravities are those of"
+    },
+    "3": {
+      "text": "typical jade: viz., 16/2971, 3.011; 16/2986, 2.985; 16/3080, 3.014; 16/3113, 3.010. They re-",
+      "second": {
+        "26": {
+          "read": "16/2971, 3.01",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "43": {
+          "read": "16/2986, 2.985",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "61": {
+          "read": "16/3080, 3.014;",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "16/3113, 3.010.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "semble Chinese jade in microscopic characters."
+    },
+    "5": {
+      "text": "16/2994 [Fig. 42] resembles in structure and optical properties the four just",
+      "second": {
+        "5": {
+          "read": "“ 16/2994",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "referred to, and looks just like them. Its specific gravity is, however, lower than"
+    },
+    "7": {
+      "text": "the values obtained for the others, and is 2.879. This is not a serious difference,"
+    },
+    "8": {
+      "text": "but some lighter foreign mineral may be present, although not detected in the"
+    },
+    "9": {
+      "text": "thin section. I believe the implement to be jade.”"
+    },
+    "10": {
+      "text": "Tons of green stones were seen along the Fraser and Thompson Rivers in"
+    },
+    "11": {
+      "text": "this vicinity. The parent outcrops are said to be in a creek tributary to the"
+    },
+    "12": {
+      "text": "Fraser River, some miles above Lytton."
+    },
+    "13": {
+      "text": "Siliceous sandstone of a rather coarse structure was used for making smooth-"
+    },
+    "14": {
+      "text": "ers for arrow-shafts, for stones for grinding grooves in serpentine in order to cut"
+    },
+    "15": {
+      "text": "it into convenient forms for implements, and for grinding-stones. Copper clay"
+    },
+    "16": {
+      "text": "was used for blue paint; and white calcareous and yellow earths and red ochre,"
+    },
+    "17": {
+      "text": "for paint of those respective colors."
+    },
+    "18": {
+      "text": "Of the source of the red ochre, Dr. Dawson,¹ in his ‘Notes on the Shuswap"
+    },
+    "19": {
+      "text": "People of British Columbia,’ writes as follows: —"
+    },
+    "20": {
+      "text": "There are within the country of the Shuswaps three notable and well-known"
+    },
+    "21": {
+      "text": "localities from which red ochre for paint was derived. One of these, named"
+    },
+    "22": {
+      "text": "Skwōˊ-kil-ow, is situated on the east side of Adams Lake, five miles from the lower",
+      "native": "Skwōˊ-kil-ow",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "doubt": {
+        "Skwōˊ-kil-ow": "the mark after ō may be the stress ˊ (U+02CA) rather than ʼ"
+      },
+      "second": {
+        "7": {
+          "read": "Skwōˊ-kil-ow,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "8": {
+          "read": "Skwōˊ-kil-ow,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "end of the lake. Another, named Tsulˊ-a-men, or ‘red paint,’ is the remarkable",
+      "native": "Tsulˊ-a-men",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Tsulˊ-a-men": "red paint"
+      },
+      "doubt": {
+        "Tsulˊ-a-men": "the mark after l may be the stress ˊ (U+02CA) rather than ʼ"
+      },
+      "second": {
+        "48": {
+          "read": "Tsulˊ-a-men,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "49": {
+          "read": "Tsulˊ-a-men,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "or ‘red",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "red bluff from which the Vermilion Forks of the Similkameen River is named,"
+    },
+    "25": {
+      "text": "the name of the north branch, Tulameen, representing the Indian word just"
+    },
+    "26": {
+      "text": "quoted. This bluff is about three miles above the Forks. The third locality is"
+    },
+    "27": {
+      "text": "on the Bonaparte, not far above the mouth of Hat Creek. This has not been"
+    },
+    "28": {
+      "text": "precisely identified nor was its name ascertained."
+    },
+    "29": {
+      "text": "“The paint-producing locality on Adams Lake is still widely known among"
+    },
+    "30": {
+      "text": "the Indians, and is said to have been resorted to from time immemorial. There"
+    },
+    "31": {
+      "text": "is here near the beach a shallow cave, which has evidently been somewhat enlarged"
+    },
+    "32": {
+      "text": "if not altogether formed by digging for ochre. It is hollowed along the strike of"
+    },
+    "33": {
+      "text": "some soft pyritous schists, kept damp by springs, and in which the decomposition"
+    },
+    "34": {
+      "text": "of the pyrites produces an abundance of yellow ochre. This is collected and"
+    },
+    "35": {
+      "text": "burnt, when it assumes a bright red colour. A black shining mineral was also"
+    },
+    "36": {
+      "text": "used in old times to paint the face. This was either micaceous iron or graphite,"
+    },
+    "37": {
+      "text": "probably the former. My informant did not know whence it was obtained, but"
+    },
+    "38": {
+      "text": "several places from which either mineral could be got are now known.’"
+    },
+    "39": {
+      "text": "Copper was made into various objects. Evidently it was much used for orna-"
+    },
+    "40": {
+      "text": "ments, such as bracelets (?) and anklets (?), and for the decoration of clothing,"
+    },
+    "41": {
+      "text": "as indicated by the copper stain on human bones, elk-tooth beads, and dentalium"
+    },
+    "42": {
+      "text": "shells. The copper may have been obtained from the mountains north of Lytton,"
+    },
+    "43": {
+      "text": "where native copper occurs."
+    },
+    "44": {
+      "text": "¹ Transactions of the Royal Society of Canada, Section II, 1891, p. 17."
+    }
+  }
+}

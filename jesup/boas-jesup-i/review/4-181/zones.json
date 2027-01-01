@@ -1,0 +1,29 @@
+{
+  "ref": "4-181",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-181.xml",
+    "bands_sha256": "4f320a37f56a358811ef6f937082613c8ff43649ea0dee2bf54581c1c39016d8",
+    "lines_sha256": "9c3328ba488539129847938752dddfd214dc42c9d5790a9ed94b6eead55dc23e"
+  },
+  "bands": 9,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush at hpos 754 with lines 3-4 (754, 767), and sentences continue the paragraph from the previous page through line 6: the band is a continuation, not a paragraph start."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "line 5 is flush (hpos 762) and continues the paragraph of lines 2-4, so band 3 is not a separate paragraph."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "line 6 is flush (hpos 762) and concludes the same paragraph, so band 4 is not a separate paragraph."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

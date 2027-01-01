@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-105.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-105.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-105" HPOS="1352" VPOS="1252" WIDTH="3577" HEIGHT="5295"><TextLine ID="mz_2-105_l1" HPOS="1829" VPOS="1252" WIDTH="2657" HEIGHT="104" BASELINE="1829 1317 4486 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1829 1317 1829 1356 4486 1356 4486 1317 4486 1252 1829 1252 1829 1317"/>
+                        </Shape>
+                        <String CONTENT="BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l2" HPOS="4738" VPOS="1252" WIDTH="178" HEIGHT="117" BASELINE="4738 1317 4916 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4738 1317 4738 1343 4851 1369 4855 1369 4859 1369 4916 1347 4916 1317 4916 1252 4738 1252 4738 1317"/>
+                        </Shape>
+                        <String CONTENT="125"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l3" HPOS="1352" VPOS="1460" WIDTH="3572" HEIGHT="139" BASELINE="1356 1555 4924 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 1555 1356 1581 2848 1599 2852 1599 2856 1599 2861 1599 2891 1577 3117 1577 3290 1599 3294 1599 3299 1599 3303 1599 3333 1577 3403 1599 3407 1599 3411 1599 3416 1599 3463 1577 3628 1599 3632 1599 3637 1599 3684 1577 3719 1599 3723 1599 3728 1599 3732 1599 3875 1573 3932 1594 3936 1594 3940 1594 4075 1573 4170 1594 4174 1594 4179 1594 4365 1573 4395 1594 4400 1594 4404 1594 4408 1594 4413 1594 4500 1573 4556 1594 4560 1594 4565 1594 4721 1573 4881 1594 4885 1594 4890 1594 4894 1594 4924 1568 4924 1542 4916 1486 4812 1460 4807 1460 4803 1460 4751 1486 4348 1486 4274 1460 4270 1460 4265 1460 3715 1486 3645 1464 3641 1464 3637 1464 3632 1464 3546 1486 3515 1464 3511 1464 3507 1464 3502 1464 3498 1464 3450 1486 3390 1464 3385 1464 3381 1464 3377 1464 3333 1486 3186 1464 3182 1464 3177 1464 3117 1486 2683 1464 2679 1464 2510 1490 1352 1477 1356 1555"/>
+                        </Shape>
+                        <String CONTENT="follow either father or mother, but that it had not the right to use the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l4" HPOS="1356" VPOS="1586" WIDTH="3568" HEIGHT="129" BASELINE="1361 1681 4924 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 1681 1361 1715 4920 1694 4924 1664 4916 1607 4040 1586 4036 1586 4031 1586 4027 1586 4001 1607 1413 1599 1408 1599 1404 1599 1356 1616 1361 1681"/>
+                        </Shape>
+                        <String CONTENT="property of both parents. It seems to my mind that the former method was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l5" HPOS="1361" VPOS="1707" WIDTH="3563" HEIGHT="121" BASELINE="1365 1798 4924 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 1798 1365 1828 4920 1815 4924 1785 4916 1724 2609 1707 2605 1707 2601 1707 2536 1728 1651 1711 1647 1711 1361 1733 1365 1798"/>
+                        </Shape>
+                        <String CONTENT="more likely to develop under the existing social conditions, and that to this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l6" HPOS="1361" VPOS="1832" WIDTH="3563" HEIGHT="117" BASELINE="1365 1919 4924 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 1919 1365 1949 4920 1936 4924 1906 4916 1850 2553 1832 2549 1832 2544 1832 2471 1854 2302 1837 2297 1837 1361 1858 1365 1919"/>
+                        </Shape>
+                        <String CONTENT="reason we must ascribe the development of an endogamic system among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l7" HPOS="1369" VPOS="1962" WIDTH="3555" HEIGHT="122" BASELINE="1369 2032 4924 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2032 1369 2062 1612 2084 1617 2084 1621 2084 1664 2062 1703 2084 1708 2084 1712 2084 3000 2062 3281 2084 3286 2084 3528 2062 3893 2084 3897 2084 3901 2084 3988 2062 4296 2084 4300 2084 4304 2084 4309 2084 4339 2062 4924 2062 4924 2032 4924 1975 1369 1962 1369 2032"/>
+                        </Shape>
+                        <String CONTENT="Bella Coola. The occurrence of endogamic marriage among this tribe is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l8" HPOS="1361" VPOS="2071" WIDTH="3563" HEIGHT="121" BASELINE="1365 2162 4924 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2162 1365 2192 4920 2179 4924 2149 4916 2088 2553 2071 2549 2071 2544 2071 2479 2093 1482 2075 1478 2075 1361 2097 1365 2162"/>
+                        </Shape>
+                        <String CONTENT="quite isolated on the Pacific coast. All the other tribes have exogamic insti-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l9" HPOS="1361" VPOS="2210" WIDTH="3563" HEIGHT="99" BASELINE="1365 2279 4924 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2279 1365 2309 4920 2301 4924 2270 4911 2210 1361 2214 1365 2279"/>
+                        </Shape>
+                        <String CONTENT="tutions, and by this means preserve their property rights. It is interesting to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l10" HPOS="1365" VPOS="2314" WIDTH="3559" HEIGHT="117" BASELINE="1369 2400 4924 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2400 1369 2431 4920 2422 4924 2392 4916 2327 1504 2314 1500 2314 1365 2335 1369 2400"/>
+                        </Shape>
+                        <String CONTENT="note that the southern Kwakiutl, who originally seem to have been organized"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l11" HPOS="1365" VPOS="2431" WIDTH="3559" HEIGHT="121" BASELINE="1369 2517 4924 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2517 1369 2552 4920 2543 4924 2509 4916 2452 3515 2431 3511 2431 1365 2452 1369 2517"/>
+                        </Shape>
+                        <String CONTENT="in village communities, have adopted exogamic institutions; but there is a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l12" HPOS="1365" VPOS="2552" WIDTH="3559" HEIGHT="121" BASELINE="1369 2639 4924 2630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2639 1369 2673 4920 2665 4924 2630 4916 2574 3208 2552 3203 2552 3199 2552 3134 2574 1504 2556 1500 2556 1365 2578 1369 2639"/>
+                        </Shape>
+                        <String CONTENT="notable difference, in the organization of the village community, between the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l13" HPOS="1365" VPOS="2669" WIDTH="3559" HEIGHT="121" BASELINE="1369 2760 4924 2751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2760 1369 2790 4920 2782 4924 2751 4916 2691 4573 2669 4569 2669 4565 2669 4560 2669 4526 2695 4040 2695 3988 2669 3984 2669 3979 2669 3975 2669 3919 2691 3828 2669 3823 2669 3819 2669 3815 2669 3745 2691 3524 2669 3520 2669 3420 2691 3368 2669 3364 2669 3359 2669 3121 2695 3000 2673 2995 2673 2991 2673 2947 2695 2783 2673 2778 2673 2549 2695 2471 2673 2466 2673 2462 2673 2345 2695 2250 2673 2245 2673 2241 2673 2236 2673 2167 2695 2141 2673 2137 2673 2132 2673 2128 2673 1365 2691 1369 2760"/>
+                        </Shape>
+                        <String CONTENT="Bella Coola and the Kwakiutl. Among the Bella Coola we generally find"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l14" HPOS="1361" VPOS="2816" WIDTH="3559" HEIGHT="96" BASELINE="1365 2881 4920 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2881 1365 2912 4916 2903 4920 2873 4907 2816 1361 2821 1365 2881"/>
+                        </Shape>
+                        <String CONTENT="four ancestors to each village, —usually three men and one woman. It is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l15" HPOS="1365" VPOS="2933" WIDTH="3564" HEIGHT="104" BASELINE="1369 3003 4929 2994" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 3003 1369 3037 4924 3029 4929 2994 4916 2933 1365 2938 1369 3003"/>
+                        </Shape>
+                        <String CONTENT="true that these are generally called brothers and sister, but they were created"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l16" HPOS="1365" VPOS="3037" WIDTH="3564" HEIGHT="122" BASELINE="1369 3124 4929 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 3124 1369 3159 4924 3150 4929 3115 4920 3050 1391 3037 1387 3037 1382 3037 1378 3037 1378 3042 1365 3050 1369 3124"/>
+                        </Shape>
+                        <String CONTENT="independently by Sᴇnx, and are therefore not necessarily considered as blood"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l17" HPOS="1361" VPOS="3159" WIDTH="3563" HEIGHT="117" BASELINE="1365 3245 4924 3237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 3245 1365 3276 4920 3267 4924 3237 4916 3180 3208 3159 3203 3159 3199 3159 3134 3180 1465 3163 1460 3163 1361 3185 1365 3245"/>
+                        </Shape>
+                        <String CONTENT="relations. Among the Kwakiutl the village community are considered the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l18" HPOS="1369" VPOS="3302" WIDTH="3555" HEIGHT="95" BASELINE="1369 3362 4924 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 3362 1369 3397 4924 3397 4924 3362 4924 3302 1369 3302 1369 3362"/>
+                        </Shape>
+                        <String CONTENT="descendants of one single being; consequently, among the latter tribe they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l19" HPOS="1361" VPOS="3401" WIDTH="3563" HEIGHT="117" BASELINE="1365 3488 4924 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 3488 1365 3518 4920 3509 4924 3475 4916 3418 2640 3401 2635 3401 1361 3427 1365 3488"/>
+                        </Shape>
+                        <String CONTENT="are all relatives, who are forbidden to intermarry; while among the Bella"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l20" HPOS="1365" VPOS="3544" WIDTH="2315" HEIGHT="95" BASELINE="1365 3605 3680 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 3605 1365 3639 3680 3639 3680 3605 3680 3544 1365 3544 1365 3605"/>
+                        </Shape>
+                        <String CONTENT="Coola they are not relatives, and may intermarry."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l21" HPOS="1565" VPOS="3635" WIDTH="3364" HEIGHT="121" BASELINE="1569 3726 4929 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1569 3726 1569 3756 4924 3748 4929 3717 4924 3661 4855 3635 4851 3635 4846 3635 4647 3657 4526 3635 4521 3635 4517 3635 4460 3657 4400 3635 4395 3635 4391 3635 4387 3635 4330 3661 3936 3661 3802 3635 3797 3635 3793 3635 3789 3635 3750 3661 3494 3661 3424 3635 3420 3635 3416 3635 3242 3661 3134 3639 3130 3639 3125 3639 3065 3661 2631 3639 2627 3639 2488 3661 2427 3639 2423 3639 2419 3639 2414 3639 2323 3661 2254 3639 2250 3639 2245 3639 2241 3639 2184 3661 1790 3639 1786 3639 1781 3639 1777 3639 1747 3661 1591 3639 1586 3639 1582 3639 1578 3639 1578 3644 1565 3652 1569 3726"/>
+                        </Shape>
+                        <String CONTENT="My inference is, therefore, that the curious social system of the Bella"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l22" HPOS="1361" VPOS="3761" WIDTH="3563" HEIGHT="117" BASELINE="1365 3843 4924 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 3843 1365 3878 4920 3869 4924 3834 4916 3778 1404 3761 1400 3761 1395 3761 1391 3761 1361 3774 1365 3843"/>
+                        </Shape>
+                        <String CONTENT="Coola developed through the influence of the customs of the Coast tribes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l23" HPOS="1361" VPOS="3882" WIDTH="3563" HEIGHT="117" BASELINE="1365 3969 4924 3956" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 3969 1365 3999 4920 3986 4924 3956 4916 3899 2687 3882 2683 3882 1361 3908 1365 3969"/>
+                        </Shape>
+                        <String CONTENT="upon the loose social unit of the Salish village community. The possession"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l24" HPOS="1361" VPOS="4021" WIDTH="3568" HEIGHT="100" BASELINE="1365 4086 4929 4077" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 4086 1365 4121 4924 4112 4929 4077 4916 4021 1361 4025 1365 4086"/>
+                        </Shape>
+                        <String CONTENT="of clan traditions was felt as a great advantage, and consequently the desire"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l25" HPOS="1361" VPOS="4129" WIDTH="3568" HEIGHT="143" BASELINE="1365 4212 4929 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 4212 1365 4272 1534 4242 1677 4268 1682 4268 1963 4242 2041 4268 2046 4268 2050 4268 2579 4238 3186 4238 3242 4264 3247 4264 3251 4264 3468 4238 4434 4259 4439 4259 4443 4259 4447 4259 4486 4233 4591 4259 4595 4259 4599 4259 4604 4259 4608 4259 4643 4233 4924 4233 4929 4199 4920 4142 1404 4129 1400 4129 1395 4129 1391 4129 1361 4142 1365 4212"/>
+                        </Shape>
+                        <String CONTENT="developed to possess clan traditions. These were acquired partly by inter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l26" HPOS="1365" VPOS="4259" WIDTH="3559" HEIGHT="104" BASELINE="1369 4329 4924 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 4329 1369 4363 4920 4350 4924 4316 4911 4259 1365 4268 1369 4329"/>
+                        </Shape>
+                        <String CONTENT="marriage with the Coast tribes, as is shown by the fact that many of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l27" HPOS="1365" VPOS="4381" WIDTH="3559" HEIGHT="104" BASELINE="1369 4454 4924 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 4454 1369 4485 4920 4472 4924 4441 4911 4381 1365 4389 1369 4454"/>
+                        </Shape>
+                        <String CONTENT="traditions are borrowed from these tribes, partly by independent invention."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l28" HPOS="1365" VPOS="4480" WIDTH="3559" HEIGHT="122" BASELINE="1369 4576 4924 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 4576 1369 4602 4920 4589 4924 4563 4920 4506 4820 4480 4816 4480 4812 4480 4569 4502 4526 4480 4521 4480 4517 4480 4513 4480 4508 4480 4473 4502 4417 4480 4413 4480 4408 4480 4404 4480 4361 4502 4179 4480 4174 4480 3697 4506 2748 4485 2744 4485 2549 4511 2475 4489 2471 4489 2466 4489 1365 4506 1369 4576"/>
+                        </Shape>
+                        <String CONTENT="The desire to guard the traditions which were once acquired led to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l29" HPOS="1361" VPOS="4606" WIDTH="3563" HEIGHT="121" BASELINE="1365 4697 4924 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 4697 1365 4727 4920 4714 4924 4684 4916 4623 2553 4606 2549 4606 2427 4628 1404 4610 1400 4610 1395 4610 1391 4610 1361 4623 1365 4697"/>
+                        </Shape>
+                        <String CONTENT="development of endogamic institutions, in order to prevent the spread of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l30" HPOS="1361" VPOS="4723" WIDTH="1474" HEIGHT="121" BASELINE="1365 4814 2835 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 4814 1365 4844 2830 4836 2835 4805 2826 4749 2453 4723 2449 4723 2445 4723 2401 4745 2354 4723 2349 4723 2345 4723 2171 4745 2119 4723 2115 4723 2111 4723 2106 4723 2102 4723 2067 4749 1526 4727 1521 4727 1361 4753 1365 4814"/>
+                        </Shape>
+                        <String CONTENT="traditions over the whole tribe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l31" HPOS="1573" VPOS="4840" WIDTH="3356" HEIGHT="126" BASELINE="1578 4935 4929 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 4935 1578 4966 4924 4957 4929 4927 4920 4866 4781 4840 4777 4840 4673 4862 4408 4840 4404 4840 4400 4840 4330 4862 4283 4840 4278 4840 4274 4840 4135 4862 4105 4840 4101 4840 4096 4840 3884 4840 3880 4840 3312 4862 3255 4840 3251 4840 3247 4840 2995 4866 2865 4844 2861 4844 2856 4844 2796 4866 2726 4844 2722 4844 2718 4844 1573 4862 1578 4935"/>
+                        </Shape>
+                        <String CONTENT="The jealousy with which the traditions are guarded has had the effect"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l32" HPOS="1365" VPOS="4974" WIDTH="3559" HEIGHT="113" BASELINE="1369 5057 4924 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5057 1369 5087 4920 5074 4924 5044 4916 4987 1452 4974 1447 4974 1443 4974 1365 4996 1369 5057"/>
+                        </Shape>
+                        <String CONTENT="of making each family try to prevent other families from knowing its own"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l33" HPOS="1365" VPOS="5083" WIDTH="3559" HEIGHT="121" BASELINE="1369 5178 4924 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5178 1369 5204 4920 5191 4924 5165 4916 5109 4248 5083 4244 5083 4114 5104 4005 5083 4001 5083 3997 5083 3992 5083 3958 5104 3897 5083 3893 5083 3888 5083 3723 5109 3507 5087 3502 5087 3242 5109 3173 5087 3169 5087 3164 5087 3052 5109 2943 5087 2939 5087 2934 5087 2891 5109 2141 5091 2137 5091 1976 5113 1755 5091 1751 5091 1569 5113 1434 5091 1430 5091 1426 5091 1365 5113 1369 5178"/>
+                        </Shape>
+                        <String CONTENT="clan tradition. For this reason the clan traditions of the whole tribe are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l34" HPOS="1365" VPOS="5200" WIDTH="3559" HEIGHT="130" BASELINE="1369 5299 4924 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5299 1369 5330 4920 5317 4924 5282 4916 5226 4521 5200 4517 5200 4513 5200 4508 5200 4469 5226 4231 5226 4183 5200 4179 5200 4174 5200 3979 5226 3949 5204 3945 5204 3940 5204 3936 5204 3932 5204 3875 5226 3429 5204 3424 5204 3420 5204 3325 5226 3225 5204 3221 5204 3216 5204 3138 5230 3104 5208 3099 5208 3095 5208 3091 5208 2843 5230 2679 5208 2674 5208 2501 5230 2258 5208 2254 5208 2250 5208 2245 5208 2215 5230 1634 5213 1630 5213 1365 5239 1369 5299"/>
+                        </Shape>
+                        <String CONTENT="remarkably inconsistent. We find, for instance, that the well-known"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l35" HPOS="1365" VPOS="5325" WIDTH="3559" HEIGHT="126" BASELINE="1369 5421 4924 5403" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4920 5399 4894 5338 3147 5325 3143 5325 3138 5325 3069 5347 2475 5330 2471 5330 1365 5356 1369 5421 1369 5451 4920 5438 4924 5403 4920 5395 4920 5399"/>
+                        </Shape>
+                        <String CONTENT="raven legend of the northern Coast tribes has been utilized by many families"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l36" HPOS="1369" VPOS="5477" WIDTH="3555" HEIGHT="95" BASELINE="1369 5538 4924 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5538 1369 5564 4920 5572 4924 5538 4924 5477 1369 5477 1369 5538"/>
+                        </Shape>
+                        <String CONTENT="as a family tradition. But while one family uses one part of the tradition,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l37" HPOS="1365" VPOS="5577" WIDTH="3564" HEIGHT="112" BASELINE="1369 5659 4929 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5659 1369 5689 4924 5681 4929 5650 4920 5594 1452 5577 1447 5577 1443 5577 1365 5598 1369 5659"/>
+                        </Shape>
+                        <String CONTENT="other families use other parts of the same tradition. Thus it happens that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l38" HPOS="1365" VPOS="5694" WIDTH="3559" HEIGHT="138" BASELINE="1369 5785 4924 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5785 1369 5811 1669 5832 1673 5832 1677 5832 1682 5832 1716 5811 2986 5824 2991 5824 3398 5802 3962 5824 3966 5824 3971 5824 3975 5824 4005 5802 4166 5819 4170 5819 4313 5798 4760 5819 4764 5819 4768 5819 4773 5819 4799 5798 4877 5819 4881 5819 4885 5819 4890 5819 4894 5819 4924 5793 4924 5767 4916 5707 2258 5694 2254 5694 2250 5694 2206 5715 1760 5698 1755 5698 1365 5720 1369 5785"/>
+                        </Shape>
+                        <String CONTENT="among the Bella Coola we find the most contradictory myths in regard to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l39" HPOS="1369" VPOS="5811" WIDTH="3555" HEIGHT="121" BASELINE="1374 5902 4924 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 5902 1374 5932 4920 5919 4924 5889 4916 5832 3741 5811 3736 5811 3732 5811 3671 5832 2705 5815 2700 5815 2523 5841 1369 5841 1374 5902"/>
+                        </Shape>
+                        <String CONTENT="important events in the world’s history. Some families maintain that the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l40" HPOS="1369" VPOS="5928" WIDTH="3555" HEIGHT="125" BASELINE="1374 6023 4924 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6023 1374 6053 4920 6040 4924 6006 4916 5949 4261 5928 4257 5928 4027 5949 3203 5932 3199 5932 3195 5932 3134 5958 1369 5958 1374 6023"/>
+                        </Shape>
+                        <String CONTENT="Raven liberated the sun, while, according to another one, the Mink was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l41" HPOS="1365" VPOS="6058" WIDTH="3564" HEIGHT="112" BASELINE="1369 6140 4929 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 6140 1369 6170 4929 6162 4929 6131 4920 6075 1647 6058 1643 6058 1365 6079 1369 6140"/>
+                        </Shape>
+                        <String CONTENT="essential in bringing about the present state of affairs. Still others say that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l42" HPOS="1374" VPOS="6170" WIDTH="3550" HEIGHT="139" BASELINE="1378 6261 4924 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 6261 1378 6292 3732 6309 3736 6309 3971 6287 4890 6305 4894 6305 4898 6305 4903 6305 4924 6283 4924 6248 4916 6192 4096 6170 4092 6170 3697 6196 1374 6196 1378 6261"/>
+                        </Shape>
+                        <String CONTENT="Tōtosōˊnx, during his travels, caused the sun to appear. The discrepancies"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l43" HPOS="1369" VPOS="6296" WIDTH="3551" HEIGHT="121" BASELINE="1374 6383 4920 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6383 1374 6409 4916 6417 4920 6374 4911 6313 1395 6296 1391 6296 1387 6296 1382 6296 1382 6300 1369 6309 1374 6383"/>
+                        </Shape>
+                        <String CONTENT="in the traditions referring to the visit of the Mink and Wasp to their father,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l44" HPOS="1369" VPOS="6417" WIDTH="3547" HEIGHT="130" BASELINE="1374 6500 4916 6491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6500 1374 6530 4872 6547 4877 6547 4881 6547 4885 6547 4916 6526 4916 6491 4907 6417 1421 6417 1417 6417 1413 6417 1369 6435 1374 6500"/>
+                        </Shape>
+                        <String CONTENT="the Sun, are also very remarkable. Although a considerable amount of"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

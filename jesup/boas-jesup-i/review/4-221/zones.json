@@ -1,0 +1,39 @@
+{
+  "ref": "4-221",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-221.xml",
+    "bands_sha256": "7517e1af34553bec78bfbc916c6050907d7ddce48760dbb39c9dafbee95007c2",
+    "lines_sha256": "4ffaf4c55e94c0ec6b3059b67401eb20bfc390355ce86e341f6b42dc0b0765ee"
+  },
+  "bands": 13,
+  "edits": [
+    {"op": "absorb", "line": 2, "into": "below",
+     "why": "line 2 ('under the bark. These are rubbed…') is flush with line 3 (hpos 615 vs 611) and opens lowercase, so it continues the paragraph from the previous page: it belongs to the Continued band below, not left loose."},
+    {"op": "absorb", "line": 11, "into": "above",
+     "why": "line 11 ('skulls as the beak of the woodpecker is in') stands mid-sentence between lines 10 and 12 at the same measure (hpos 615); it belongs to the paragraph band."},
+    {"op": "absorb", "line": 21, "into": "above",
+     "why": "line 21 ('on the holes of the tube shown in Fig. 284a') stands mid-sentence between lines 20 and 22 at the same measure (hpos 615); it belongs to the paragraph band."},
+    {"op": "merge", "band": 3,
+     "why": "line 5 '245). The lance-head…' is flush (hpos 619) and completes the sentence of line 4; no paragraph opens, so the P band splits one Continued paragraph and joins it."},
+    {"op": "merge", "band": 4,
+     "why": "line 8 'sent the ribs…' is flush and mid-paragraph with line 7; it is the same Continued paragraph."},
+    {"op": "merge", "band": 5,
+     "why": "band 5 is empty (no lines) and merely gaps between lines 8 and 9 inside the same paragraph; it has no reason to stand as a band."},
+    {"op": "merge", "band": 6,
+     "why": "line 9 'represents a woodpecker…' is flush (hpos 615) and continues the sentence of line 8; no paragraph opens."},
+    {"op": "merge", "band": 7,
+     "why": "line 10 'the axe is to be as powerful…' is flush (hpos 615) and continues the sentence of line 9; no paragraph opens."},
+    {"op": "merge", "band": 8,
+     "why": "lines 12-20 are flush (hpos 611-619) and run straight on from line 11; the band is the same Continued paragraph."},
+    {"op": "merge", "band": 9,
+     "why": "lines 22-24 are flush (hpos 615-619) and run on from line 21; the band is the same Continued paragraph."},
+    {"op": "merge", "band": 10,
+     "why": "line 25 'found on robes and pouches made of buf-' is flush and mid-sentence with line 24; same Continued paragraph."},
+    {"op": "merge", "band": 11,
+     "why": "line 26 'falo-skin. Its meaning is unknown.' completes the paragraph opened before the page; same Continued paragraph."},
+    {"op": "merge", "band": 12,
+     "why": "band 12 is empty (no lines) and sits in the vertical gap between lines 26 and the new paragraph at line 27; it has no reason to stand as a band."}
+  ],
+  "notes": [],
+  "questions": []
+}

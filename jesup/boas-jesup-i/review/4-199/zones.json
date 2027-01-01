@@ -1,0 +1,9 @@
+{"ref": "4-199",
+ "reviewed": {"file": "mz/zones/jesup-i-4-199.xml", "bands_sha256": "a11025bca58aa6917b29286b05df305998d3925586471d0d462063dec78817b0",
+              "lines_sha256": "74a495ac58e1e528977fb41c70eecdd02e6b0d6a2b2e85891f63233d5a362301"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 'for knowledge.' is flush at hpos 754 with line 3 (754), opening mid-sentence carried over from the previous page: no opening indent, so continuation, not paragraph start"}
+ ],
+ "notes": [],
+ "questions": []}

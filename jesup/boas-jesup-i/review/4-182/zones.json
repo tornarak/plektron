@@ -1,0 +1,19 @@
+{
+  "ref": "4-182",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-182.xml",
+    "bands_sha256": "e6144180b36da3ba92465beebdd2da80d868d874072aceade3f40c93bc83b69a",
+    "lines_sha256": "dbb634e20ec725f4445db7066f1cb7ea197d20f2e761de477b4278a49c7b6db8"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush with the following lines (hpos 1191 vs 1183, no opening indent) and begins mid-sentence 'Indians, but have never been seen...': a paragraph continuing from the previous page, not a paragraph start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

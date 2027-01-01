@@ -1,0 +1,10 @@
+{"ref": "4-225",
+ "reviewed": {"file": "mz/zones/jesup-i-4-225.xml",
+              "bands_sha256": "6681fd5c1b3d0b8466cc7ec8bb1e30eeed10666b5ac41abfc5c38b7cf9b4db7d",
+              "lines_sha256": "cf8acefcafb71147c9bf0a6c6852038d29d9c33c42a53544cf3d25c8200a0034"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 starts flush at hpos 589, level with line 3 (593), and reads 'field.' mid-sentence: a paragraph continued from the preceding page, not an opening indent, so MainZone-Continued"}
+ ],
+ "notes": [],
+ "questions": []}

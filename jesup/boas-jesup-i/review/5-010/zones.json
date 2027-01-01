@@ -1,0 +1,9 @@
+{"ref": "5-010",
+ "reviewed": {"file": "mz/zones/jesup-i-5-010.xml", "bands_sha256": "a477e7e34d7865c9cc910667b4bcc9b5f8d4bdc87159bc95e076db0950deb261",
+              "lines_sha256": "1f9a641c8ed5bd5977015e6da62cf7c7a3b0eebbd7b7e542967edfcff3e5eb69"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 'It is important for the reason...' is flush with lines 3-10 (hpos 900 vs 892-900) and opens mid-argument continuing the previous page: no opening indent, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

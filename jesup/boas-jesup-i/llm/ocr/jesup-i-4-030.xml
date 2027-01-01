@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-030.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-030.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-030" HPOS="1261" VPOS="1213" WIDTH="3553" HEIGHT="5261"><TextLine ID="mz_4-030_l1" HPOS="1278" VPOS="1213" WIDTH="243" HEIGHT="139" BASELINE="1282 1295 1521 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 1213 1343 1213 1282 1235 1282 1295 1278 1334 1287 1343 1291 1343 1291 1347 1295 1347 1300 1347 1404 1352 1408 1352 1412 1352 1516 1317 1521 1304 1521 1243 1408 1213 1369 1213"/>
+                        </Shape>
+                        <String CONTENT="188"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l2" HPOS="1703" VPOS="1235" WIDTH="2661" HEIGHT="108" BASELINE="1707 1304 4364 1313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4346 1295 4312 1239 1707 1235 1707 1304 1703 1334 4355 1343 4364 1313 4359 1304 4346 1295"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l3" HPOS="1269" VPOS="1464" WIDTH="3541" HEIGHT="126" BASELINE="1274 1551 4810 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4780 1486 4736 1482 4732 1477 1352 1464 1347 1464 1343 1464 1274 1482 1269 1529 1274 1551 1274 1590 4806 1581 4810 1542 4801 1486 4780 1486"/>
+                        </Shape>
+                        <String CONTENT="while the others which split irregularly, or are too short or too thin to be used for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l4" HPOS="1269" VPOS="1599" WIDTH="3541" HEIGHT="99" BASELINE="1274 1659 4810 1668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 1659 1269 1689 4801 1698 4810 1668 4806 1607 1274 1599 1274 1659"/>
+                        </Shape>
+                        <String CONTENT="that purpose, are put together in bundles of about a dozen each, to form the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l5" HPOS="1269" VPOS="1702" WIDTH="3537" HEIGHT="126" BASELINE="1274 1785 4806 1776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 1785 1274 1819 4797 1828 4806 1776 4797 1720 1378 1702 1373 1702 1269 1724 1274 1785"/>
+                        </Shape>
+                        <String CONTENT="coils. In weaving, these are kept continuous and of uniform thickness by adding"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l6" HPOS="1269" VPOS="1837" WIDTH="3537" HEIGHT="112" BASELINE="1269 1906 4806 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 1906 1269 1932 4797 1949 4806 1906 4801 1837 1269 1837 1269 1906"/>
+                        </Shape>
+                        <String CONTENT="fresh pieces as required, and the whole is covered by whip-stitching with the long"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l7" HPOS="1269" VPOS="1932" WIDTH="3537" HEIGHT="122" BASELINE="1269 2019 4806 2019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 2019 1269 2054 4801 2054 4806 2019 4801 1958 3922 1932 3917 1932 3701 1954 3610 1932 3605 1932 3601 1932 3419 1954 3285 1932 3280 1932 3276 1932 3189 1954 3129 1932 3124 1932 3120 1932 2999 1954 2929 1932 2925 1932 2921 1932 2678 1954 2405 1932 2400 1932 2396 1932 2314 1954 2158 1932 2153 1932 2149 1932 2067 1954 1997 1932 1993 1932 1989 1932 1772 1954 1703 1932 1698 1932 1694 1932 1690 1932 1603 1954 1477 1932 1473 1932 1269 1954 1269 2019"/>
+                        </Shape>
+                        <String CONTENT="regular pieces of splint already mentioned. The coils are laid around, one on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l8" HPOS="1274" VPOS="2071" WIDTH="3536" HEIGHT="100" BASELINE="1274 2132 4810 2132" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 2132 1274 2171 4806 2171 4810 2132 4806 2071 1274 2071 1274 2132"/>
+                        </Shape>
+                        <String CONTENT="top of another, and stitched over and under, commencing at the bottom of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l9" HPOS="1269" VPOS="2162" WIDTH="3541" HEIGHT="121" BASELINE="1269 2253 4810 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 2253 1269 2283 4810 2283 4810 2253 4810 2188 4710 2162 4706 2162 4702 2162 4697 2162 4641 2188 4598 2162 4593 2162 4589 2162 4585 2162 4580 2162 4502 2192 4238 2192 4190 2162 4186 2162 4182 2162 4177 2162 4034 2188 3783 2166 3779 2166 3579 2188 3536 2162 3532 2162 3527 2162 3523 2162 3315 2188 3185 2162 3181 2162 3176 2162 3116 2188 3081 2162 3077 2162 3072 2162 3068 2162 2843 2188 2765 2162 2760 2162 2756 2162 2752 2162 2695 2192 2569 2192 2535 2162 2530 2162 2526 2162 2331 2162 2327 2162 2322 2162 2318 2162 2283 2188 2188 2162 2184 2162 2179 2162 2175 2162 2106 2192 1841 2192 1772 2162 1768 2162 1655 2162 1651 2162 1646 2162 1642 2162 1607 2188 1456 2162 1451 2162 1269 2171 1269 2253"/>
+                        </Shape>
+                        <String CONTENT="basket (Fig. 131, a). With each stitch the awl is made to split part of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l10" HPOS="1265" VPOS="2279" WIDTH="3545" HEIGHT="121" BASELINE="1269 2370 4810 2357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 2370 1269 2400 4806 2387 4810 2357 4801 2296 2448 2279 2444 2279 2439 2279 2435 2279 2405 2301 1365 2283 1360 2283 1356 2283 1265 2305 1269 2370"/>
+                        </Shape>
+                        <String CONTENT="splint whipped around the lower coil. The bottom of the basket is made either"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l11" HPOS="1265" VPOS="2409" WIDTH="3536" HEIGHT="104" BASELINE="1269 2470 4801 2478" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 2470 1265 2504 4793 2513 4801 2478 4797 2418 1269 2409 1269 2470"/>
+                        </Shape>
+                        <String CONTENT="of coils worked in the ordinary manner, or of thin pieces of wood stitched over."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l12" HPOS="1265" VPOS="2526" WIDTH="1669" HEIGHT="104" BASELINE="1269 2591 2934 2600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 2591 1265 2621 2925 2630 2934 2600 2929 2535 1269 2526 1269 2591"/>
+                        </Shape>
+                        <String CONTENT="Most of these baskets are water-tight."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l13" HPOS="1464" VPOS="2639" WIDTH="3350" HEIGHT="108" BASELINE="1469 2708 4814 2717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 2708 1464 2738 4806 2747 4814 2717 4814 2652 1469 2639 1469 2708"/>
+                        </Shape>
+                        <String CONTENT="In another kind of basketry thin pliable strips of cedar-sap or other wood are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l14" HPOS="1261" VPOS="2738" WIDTH="3549" HEIGHT="126" BASELINE="1265 2821 4810 2834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2821 1261 2851 4801 2864 4810 2834 4810 2773 4723 2747 4719 2747 4715 2747 4320 2769 4290 2747 4286 2747 4281 2747 4021 2747 4017 2747 3718 2769 3614 2743 3610 2743 3605 2743 3467 2764 2903 2743 2899 2743 2734 2764 2678 2743 2673 2743 2669 2743 2539 2764 2357 2738 2353 2738 2188 2760 2145 2738 2140 2738 2136 2738 2132 2738 2084 2760 1863 2738 1859 2738 1854 2738 1811 2760 1768 2738 1763 2738 1759 2738 1755 2738 1690 2764 1508 2764 1477 2738 1473 2738 1469 2738 1464 2738 1265 2756 1265 2821"/>
+                        </Shape>
+                        <String CONTENT="used as coils instead of the bunches of split roots. These are stitched over in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l15" HPOS="1261" VPOS="2881" WIDTH="3549" HEIGHT="104" BASELINE="1265 2946 4810 2938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2946 1265 2985 4806 2977 4810 2938 4797 2881 1261 2886 1265 2946"/>
+                        </Shape>
+                        <String CONTENT="same manner and with the same material as the other kind, but are neither as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l16" HPOS="1261" VPOS="2981" WIDTH="2067" HEIGHT="117" BASELINE="1265 3068 3328 3059" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3068 1265 3098 3324 3094 3328 3059 3319 2998 1334 2981 1330 2981 1326 2981 1261 3003 1265 3068"/>
+                        </Shape>
+                        <String CONTENT="strong nor as durable, nor are they water-tight."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l17" HPOS="1460" VPOS="3107" WIDTH="3354" HEIGHT="108" BASELINE="1464 3172 4814 3180" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1464 3172 1460 3206 4806 3215 4814 3180 4810 3115 1464 3107 1464 3172"/>
+                        </Shape>
+                        <String CONTENT="Ornamentation in basketry is produced by hooking in strips of grass and bark"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l18" HPOS="1269" VPOS="3211" WIDTH="3545" HEIGHT="121" BASELINE="1269 3293 4814 3293" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 3293 1269 3332 4814 3332 4814 3293 4814 3237 4637 3211 4632 3211 4628 3211 4576 3232 4511 3211 4507 3211 4502 3211 4498 3211 4450 3232 4407 3211 4403 3211 4398 3211 4216 3232 3779 3211 3774 3211 3558 3232 3462 3211 3458 3211 3454 3211 3449 3211 3445 3211 3410 3237 3176 3237 3020 3211 3016 3211 3012 3211 3007 3211 2981 3232 2890 3211 2886 3211 2882 3211 2877 3211 2873 3211 2838 3237 2509 3237 2400 3211 2396 3211 2392 3211 2348 3232 2205 3211 2201 3211 2197 3211 2192 3211 2158 3237 1954 3237 1746 3211 1742 3211 1638 3232 1534 3211 1529 3211 1525 3211 1477 3232 1356 3211 1352 3211 1347 3211 1269 3232 1269 3293"/>
+                        </Shape>
+                        <String CONTENT="with the stitches, so that they cover the latter on the outside only. This is done"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l19" HPOS="1265" VPOS="3340" WIDTH="3549" HEIGHT="109" BASELINE="1265 3414 4814 3414" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3414 1265 3449 4814 3449 4814 3414 4814 3349 1265 3340 1265 3414"/>
+                        </Shape>
+                        <String CONTENT="by bringing the piece of grass over the outside of the last stitch, then doubling it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l20" HPOS="1265" VPOS="3436" WIDTH="3549" HEIGHT="121" BASELINE="1269 3518 4814 3527" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 3518 1265 3548 4806 3557 4814 3527 4810 3466 4576 3466 4541 3440 4537 3440 4533 3440 4528 3440 4524 3440 4442 3462 4320 3440 4316 3440 4060 3462 3948 3440 3943 3440 3813 3462 3688 3440 3683 3440 3679 3440 3631 3462 3588 3440 3584 3440 3579 3440 3163 3462 3107 3440 3103 3440 3098 3440 3094 3440 3046 3462 3007 3436 3003 3436 2999 3436 2994 3436 2886 3457 2808 3436 2804 3436 2799 3436 2795 3436 2739 3457 2604 3436 2600 3436 2595 3436 2548 3457 2517 3436 2513 3436 2509 3436 2504 3436 2379 3457 2322 3436 2318 3436 2314 3436 2309 3436 2257 3457 2153 3436 2149 3436 2145 3436 2088 3457 1945 3436 1941 3436 1937 3436 1841 3457 1664 3436 1659 3436 1655 3436 1612 3457 1269 3449 1269 3518"/>
+                        </Shape>
+                        <String CONTENT="back and catching the doubled end with the next stitch. The outsides of some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l21" HPOS="1265" VPOS="3566" WIDTH="3545" HEIGHT="112" BASELINE="1269 3635 4810 3648" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 3635 1265 3665 4801 3678 4810 3648 4806 3587 1269 3566 1269 3635"/>
+                        </Shape>
+                        <String CONTENT="baskets are completely covered in this manner, so that the whipped cedar-splints"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l22" HPOS="1261" VPOS="3670" WIDTH="3549" HEIGHT="134" BASELINE="1265 3752 4810 3765" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3752 1261 3787 1287 3804 1291 3804 1295 3804 1300 3804 4806 3791 4810 3765 4810 3700 4771 3678 4767 3678 4762 3678 4758 3678 4754 3678 4671 3700 4528 3678 4524 3678 3597 3696 3558 3674 3553 3674 3549 3674 3545 3674 2947 3696 2817 3674 2812 3674 2682 3696 2556 3674 2552 3674 2548 3674 2504 3696 2448 3670 2444 3670 2439 3670 2435 3670 2431 3670 2400 3691 2331 3670 2327 3670 2322 3670 2318 3670 2249 3691 2071 3670 2067 3670 2062 3670 2002 3696 1733 3696 1703 3670 1698 3670 1694 3670 1690 3670 1685 3670 1642 3691 1599 3670 1594 3670 1590 3670 1265 3687 1265 3752"/>
+                        </Shape>
+                        <String CONTENT="can only be seen from the inside. The grass used is that called nhoˊitlexîn. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l23" HPOS="1265" VPOS="3817" WIDTH="3541" HEIGHT="104" BASELINE="1265 3882 4806 3882" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3882 1265 3912 4801 3921 4806 3882 4806 3817 1265 3817 1265 3882"/>
+                        </Shape>
+                        <String CONTENT="is long, very smooth, and of a glossy yellow-white color. To make it whiter,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l24" HPOS="1261" VPOS="3921" WIDTH="3549" HEIGHT="121" BASELINE="1265 3986 4810 3999" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3986 1261 4016 1291 4038 1295 4038 1300 4038 1304 4042 4806 4042 4810 3999 4806 3934 1265 3921 1265 3986"/>
+                        </Shape>
+                        <String CONTENT="diatomaceous earth of the same kind as is used for cleaning and whitening"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l25" HPOS="1269" VPOS="4038" WIDTH="3541" HEIGHT="113" BASELINE="1269 4103 4810 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 4103 1269 4151 4806 4142 4810 4112 4806 4047 1269 4038 1269 4103"/>
+                        </Shape>
+                        <String CONTENT="goat’s hair is sometimes spread over it, and it is then beaten with a flat stick on a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l26" HPOS="1269" VPOS="4168" WIDTH="3537" HEIGHT="91" BASELINE="1269 4229 4806 4229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 4229 1269 4259 4801 4255 4806 4229 4801 4168 1269 4168 1269 4229"/>
+                        </Shape>
+                        <String CONTENT="mat or skin. The grass is seldom dyed, as the colors are said to fade soon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l27" HPOS="1269" VPOS="4264" WIDTH="3541" HEIGHT="112" BASELINE="1274 4337 4810 4346" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 4337 1269 4368 4801 4376 4810 4346 4806 4281 1274 4264 1274 4337"/>
+                        </Shape>
+                        <String CONTENT="The Upper Fraser and the Lytton bands sometimes use Elymus triticoides Nutt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l28" HPOS="1265" VPOS="4368" WIDTH="3545" HEIGHT="121" BASELINE="1269 4454 4810 4463" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 4454 1265 4480 4801 4489 4810 4463 4810 4394 4771 4372 4767 4372 4762 4372 4758 4372 4533 4394 4307 4372 4303 4372 4047 4394 3978 4372 3974 4372 3969 4372 3965 4372 3904 4394 3831 4372 3826 4372 3822 4372 3818 4372 3813 4372 3779 4394 3350 4372 3345 4372 3163 4394 3107 4372 3103 4372 3098 4372 3094 4372 3042 4394 2999 4368 2994 4368 2990 4368 2986 4368 2838 4389 2665 4368 2660 4368 2656 4368 2595 4389 2530 4368 2526 4368 2522 4368 2517 4368 2461 4389 2392 4368 2387 4368 2383 4368 2253 4389 1269 4376 1269 4454"/>
+                        </Shape>
+                        <String CONTENT="instead of this grass. The bark used is that of Prunus demissa Walpers, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l29" HPOS="1274" VPOS="4489" WIDTH="3536" HEIGHT="121" BASELINE="1274 4576 4810 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 4576 1274 4610 4806 4610 4810 4576 4810 4515 4754 4489 4749 4489 4745 4489 4741 4489 4736 4489 4702 4511 4554 4489 4550 4489 4450 4511 4364 4489 4359 4489 4355 4489 4351 4489 4303 4511 4195 4489 4190 4489 4026 4511 3965 4489 3961 4489 3956 4489 3952 4489 3900 4511 3800 4489 3796 4489 3792 4489 3744 4515 3506 4515 3458 4489 3454 4489 3449 4489 3445 4489 3384 4515 3068 4515 3038 4489 3033 4489 3029 4489 2786 4489 2782 4489 2778 4489 2773 4489 2743 4511 2543 4489 2539 4489 2240 4511 1919 4489 1915 4489 1911 4489 1863 4511 1820 4489 1815 4489 1811 4489 1274 4502 1274 4576"/>
+                        </Shape>
+                        <String CONTENT="is either left its natural light reddish-brown color, or is dyed by burying it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l30" HPOS="1265" VPOS="4619" WIDTH="3545" HEIGHT="113" BASELINE="1269 4697 4810 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 4697 1269 4732 4806 4727 4810 4684 4801 4628 1265 4619 1269 4697"/>
+                        </Shape>
+                        <String CONTENT="in damp earth. By thus keeping it underground for a short time, it assumes a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l31" HPOS="1265" VPOS="4740" WIDTH="2856" HEIGHT="100" BASELINE="1269 4801 4121 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 4801 1265 4831 4112 4840 4121 4810 4117 4749 1269 4740 1269 4801"/>
+                        </Shape>
+                        <String CONTENT="dark-brown color, while when kept longer it becomes quite black."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l32" HPOS="1473" VPOS="4849" WIDTH="3341" HEIGHT="112" BASELINE="1473 4922 4814 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 4922 1473 4961 4814 4961 4814 4922 4814 4866 1473 4849 1473 4922"/>
+                        </Shape>
+                        <String CONTENT="Large open-work baskets made of cedar-twigs (Fig. 131, b) are also used by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l33" HPOS="1265" VPOS="4961" WIDTH="3549" HEIGHT="117" BASELINE="1269 5044 4814 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 5044 1269 5078 4810 5070 4814 5035 4806 4961 1304 4961 1300 4961 1295 4961 1291 4961 1265 4974 1269 5044"/>
+                        </Shape>
+                        <String CONTENT="the Lower Thompson Indians, while they are unknown on the upper courses of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l34" HPOS="1269" VPOS="5100" WIDTH="3545" HEIGHT="95" BASELINE="1269 5161 4814 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 5161 1269 5195 4814 5195 4814 5161 4814 5100 1269 5100 1269 5161"/>
+                        </Shape>
+                        <String CONTENT="the rivers. These baskets are of the same make as those used on the coast. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l35" HPOS="1265" VPOS="5204" WIDTH="3549" HEIGHT="126" BASELINE="1269 5269 4814 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 5269 1265 5299 1802 5325 1807 5325 3038 5308 3094 5330 3098 5330 3103 5330 4810 5308 4814 5278 4810 5213 1269 5204 1269 5269"/>
+                        </Shape>
+                        <String CONTENT="rim is made by forming a coil out of the upper, free ends of the twigs, and whip-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l36" HPOS="1265" VPOS="5299" WIDTH="1361" HEIGHT="130" BASELINE="1269 5386 2626 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 5386 1265 5425 2617 5429 2626 5395 2626 5330 2543 5304 2539 5304 2535 5304 2392 5325 2210 5304 2205 5304 2201 5304 2153 5325 2036 5304 2032 5304 1802 5321 1772 5299 1768 5299 1763 5299 1759 5299 1269 5317 1269 5386"/>
+                        </Shape>
+                        <String CONTENT="ping it with another long twig."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l37" HPOS="1473" VPOS="5434" WIDTH="3341" HEIGHT="112" BASELINE="1477 5503 4814 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1477 5503 1477 5546 4810 5538 4814 5494 4806 5438 1473 5434 1477 5503"/>
+                        </Shape>
+                        <String CONTENT="Nowadays the Upper Fraser band occasionally make baskets from the stalks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l38" HPOS="1261" VPOS="5551" WIDTH="1152" HEIGHT="108" BASELINE="1265 5616 2413 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5616 1261 5650 2405 5659 2413 5624 2409 5559 1265 5551 1265 5616"/>
+                        </Shape>
+                        <String CONTENT="and leaves of Indian-corn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l39" HPOS="1469" VPOS="5663" WIDTH="3345" HEIGHT="122" BASELINE="1473 5733 4814 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 5733 1469 5767 1490 5785 1495 5785 1499 5785 1503 5785 4810 5767 4814 5741 4810 5676 1473 5663 1473 5733"/>
+                        </Shape>
+                        <String CONTENT="MATS. — The Upper Thompson Indians make a variety of mats of tule"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l40" HPOS="1265" VPOS="5763" WIDTH="3549" HEIGHT="143" BASELINE="1269 5850 4814 5858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 5850 1265 5889 1287 5906 1291 5906 1295 5906 1300 5906 4810 5889 4814 5858 4814 5793 4762 5767 4758 5767 4754 5767 3679 5789 3493 5767 3488 5767 3484 5767 3406 5789 3233 5767 3228 5767 3224 5767 3176 5789 3038 5763 3033 5763 2843 5785 2647 5763 2643 5763 2496 5785 2348 5763 2344 5763 2340 5763 2292 5785 2210 5763 2205 5763 2201 5763 1269 5780 1269 5850"/>
+                        </Shape>
+                        <String CONTENT="(Scirpus sp.) and bulrushes (Typha latifolia L.), which are woven or sewed with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l41" HPOS="1274" VPOS="5910" WIDTH="3536" HEIGHT="109" BASELINE="1274 5975 4810 5975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 5975 1274 6001 4801 6019 4810 5975 4806 5910 1274 5910 1274 5975"/>
+                        </Shape>
+                        <String CONTENT="twine made of the bark of Apocynum cannabinum L. The method of making"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l42" HPOS="1274" VPOS="6014" WIDTH="3536" HEIGHT="109" BASELINE="1274 6088 4810 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 6088 1274 6123 4806 6123 4810 6088 4806 6027 1274 6014 1274 6088"/>
+                        </Shape>
+                        <String CONTENT="large tent-mats is shown in Fig. 131, c. The end of the mat is made of rosewood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l43" HPOS="1274" VPOS="6127" WIDTH="3536" HEIGHT="130" BASELINE="1278 6201 4810 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 6201 1274 6227 3562 6257 3566 6257 4806 6235 4810 6209 4806 6144 1278 6127 1278 6201"/>
+                        </Shape>
+                        <String CONTENT="The reeds are strung on bark strings, and held in place by other bark strings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l44" HPOS="1269" VPOS="6240" WIDTH="3541" HEIGHT="112" BASELINE="1274 6322 4810 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 6322 1274 6352 4810 6344 4810 6313 4801 6257 1343 6240 1339 6240 1334 6240 1269 6261 1274 6322"/>
+                        </Shape>
+                        <String CONTENT="which pass around them near their ends. Mats made of young reeds and bul-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-030_l45" HPOS="1269" VPOS="6352" WIDTH="3537" HEIGHT="122" BASELINE="1274 6435 4806 6426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 6435 1274 6474 4806 6469 4806 6426 4797 6370 1408 6352 1404 6352 1269 6374 1274 6435"/>
+                        </Shape>
+                        <String CONTENT="rushes, which are used to cover the floor of the lodge and as table-mats, are"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

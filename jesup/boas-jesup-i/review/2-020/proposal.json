@@ -1,0 +1,635 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "40"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "said, “This is my home. I will go ashore here.” He went, and took along"
+    },
+    "3": {
+      "text": "the Salmon which he had captured. Ever since that time there are salmon"
+    },
+    "4": {
+      "text": "at Bella Bella. The others travelled on, and came to the mouth of"
+    },
+    "5": {
+      "text": "Bella Coola River. Then they threw all the various kinds of fish into the"
+    },
+    "6": {
+      "text": "water. The Salmon jumped, and began to ascend the river. Then Winwīˊna.",
+      "native": "Winwīˊna",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Winwīˊna": "curled ʼ, not acute ˊ"
+      },
+      "second": {
+        "93": {
+          "read": "Winwīˊna.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "arose in his canoe and told each at what season he was to arrive. He"
+    },
+    "8": {
+      "text": "scattered the berries over the mountains and through the valleys, and told"
+    },
+    "9": {
+      "text": "them at what season to ripen. After he had done so, he invited his com-"
+    },
+    "10": {
+      "text": "panions into his house, and gave them a feast."
+    },
+    "11": {
+      "text": "In this tradition the birds and animals are not called by their ordinary"
+    },
+    "12": {
+      "text": "names, but by mythical names. These names are as follows: —"
+    },
+    "13": {
+      "text": "ENGLISH."
+    },
+    "14": {
+      "text": "ORDINARY NAME."
+    },
+    "15": {
+      "text": "MYTHICAL NAME."
+    },
+    "16": {
+      "text": "Spring salmon"
+    },
+    "17": {
+      "text": "āmʟ",
+      "native": "āmʟ",
+      "resolved": "ā = a+U+0304 | ʟ = U+029F",
+      "meaning": {
+        "āmʟ": "Spring salmon"
+      },
+      "second": {
+        "50": {
+          "read": "āmʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "tʼōltʼōˊlx˙timōt",
+      "native": "tʼōltʼōˊlx˙timōt",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "tʼōltʼōˊlx˙timōt": "Spring salmon"
+      },
+      "second": {
+        "50": {
+          "read": "tʼōltʼōˊlx˙timōt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "Sockeye salmon"
+    },
+    "20": {
+      "text": "sāmʟ",
+      "native": "sāmʟ",
+      "resolved": "ā = a+U+0304 | ʟ = U+029F",
+      "meaning": {
+        "sāmʟ": "Sockeye salmon"
+      },
+      "second": {
+        "50": {
+          "read": "sāmʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "nanūtak˙anēᴇxtᴇnᴇˊm (“very long”)",
+      "native": "nanūtak˙anēᴇxtᴇnᴇˊm",
+      "resolved": "ū = u+U+0304 | ˙ = U+02D9 | ē = e+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "meaning": {
+        "nanūtak˙anēᴇxtᴇnᴇˊm": "very long"
+      },
+      "second": {
+        "29": {
+          "read": "nanūtak˙anēᴇxtᴇnᴇˊm",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "(“very long”)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Humpback salmon"
+    },
+    "23": {
+      "text": "k˙apʼaiˊ",
+      "native": "k˙apʼaiˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "meaning": {
+        "k˙apʼaiˊ": "Humpback salmon"
+      },
+      "as_printed": {
+        "k˙apʼaiˊ": "lowercase k, plain a, acute after i"
+      },
+      "second": {
+        "50": {
+          "read": "k˙apʼaiˊ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "anuk˙pᴇmaiˊx˙.",
+      "native": "anuk˙pᴇmaiˊx˙",
+      "resolved": "˙ = U+02D9 | ᴇ = U+1D07 | ˊ = U+02CA",
+      "meaning": {
+        "anuk˙pᴇmaiˊx˙": "Humpback salmon"
+      },
+      "second": {
+        "50": {
+          "read": "anuk˙pᴇmaiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Dog salmon"
+    },
+    "26": {
+      "text": "t!lī",
+      "native": "t!lī",
+      "resolved": "ī = i+U+0304",
+      "meaning": {
+        "t!lī": "Dog salmon"
+      },
+      "second": {
+        "50": {
+          "read": "t!lī",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "siaiaˊltoa (“fair weather”)",
+      "native": "siaiaˊltoa",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "siaiaˊltoa": "fair weather"
+      },
+      "second": {
+        "50": {
+          "read": "siaiaˊltoa (“fair weather”)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "Silver salmon"
+    },
+    "29": {
+      "text": "waˊîs",
+      "native": "waˊîs",
+      "resolved": "ˊ = U+02CA | î = i+U+0302",
+      "meaning": {
+        "waˊîs": "Silver salmon"
+      },
+      "second": {
+        "50": {
+          "read": "waˊîs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "k˙!pstōstōsaiˊlaix˙ (“making himself beautiful”)",
+      "native": "k˙!pstōstōsaiˊlaix˙",
+      "resolved": "˙ = U+02D9 | ō = o+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "k˙!pstōstōsaiˊlaix˙": "making himself beautiful"
+      },
+      "second": {
+        "96": {
+          "read": "beautiful”)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "37": {
+          "read": "k˙!pstōstōsaiˊlaix˙ (“making himself",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "beautiful”)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "Salmon (sp.?)"
+    },
+    "32": {
+      "text": "ōˊsipʼāq",
+      "native": "ōˊsipʼāq",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ā = a+U+0304",
+      "meaning": {
+        "ōˊsipʼāq": "Salmon (sp.?)"
+      },
+      "second": {
+        "50": {
+          "read": "ōˊsipʼāq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "Cloud"
+    },
+    "34": {
+      "text": "sk˙!ēˊnoas",
+      "native": "sk˙!ēˊnoas",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "sk˙!ēˊnoas": "Cloud"
+      },
+      "second": {
+        "50": {
+          "read": "sk˙!ēˊnoas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "tsaˊkoak˙ (“long hand”)",
+      "native": "tsaˊkoak˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "tsaˊkoak˙": "long hand"
+      },
+      "second": {
+        "50": {
+          "read": "tsaˊkoak˙ (“long hand”)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "Hawk (?)"
+    },
+    "37": {
+      "text": "stsīx˙tsʼᴇx",
+      "native": "stsīx˙tsʼᴇx",
+      "resolved": "ī = i+U+0304 | ˙ = U+02D9 | ʼ = U+02BC | ᴇ = U+1D07",
+      "meaning": {
+        "stsīx˙tsʼᴇx": "Hawk (?)"
+      },
+      "second": {
+        "50": {
+          "read": "stsīx˙tsʼᴇx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "anuk˙!k˙îqtsaix˙ (“looking down into water”)",
+      "native": "anuk˙!k˙îqtsaix˙",
+      "resolved": "˙ = U+02D9 | î = i+U+0302",
+      "meaning": {
+        "anuk˙!k˙îqtsaix˙": "looking down into water"
+      },
+      "second": {
+        "18": {
+          "read": "anuk˙!k˙îqtsaix˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "Wren"
+    },
+    "40": {
+      "text": "môxatʼaˊlaqa",
+      "native": "môxatʼaˊlaqa",
+      "resolved": "ô = o+U+0302 | ʼ = U+02BC | ˊ = U+02CA",
+      "meaning": {
+        "môxatʼaˊlaqa": "Wren"
+      },
+      "second": {
+        "50": {
+          "read": "môxatʼaˊlaqa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "ʟʼîk˙maˊluʟaix˙ (“jumper”)",
+      "native": "ʟʼîk˙maˊluʟaix˙",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | î = i+U+0302 | ˙ = U+02D9 | ˊ = U+02CA",
+      "meaning": {
+        "ʟʼîk˙maˊluʟaix˙": "jumper"
+      },
+      "second": {
+        "50": {
+          "read": "ʟʼîk˙maˊluʟaix˙ (“jumper”)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "Crane"
+    },
+    "43": {
+      "text": "xaqʼāˊns",
+      "native": "xaqʼāˊns",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "xaqʼāˊns": "Crane"
+      },
+      "second": {
+        "50": {
+          "read": "xaqʼāˊns",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "masaxēˊlian",
+      "native": "masaxēˊlian",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "masaxēˊlian": "Crane"
+      },
+      "second": {
+        "50": {
+          "read": "masaxēˊlian",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "45": {
+      "text": "Raven"
+    },
+    "46": {
+      "text": "qoaˊx",
+      "native": "qoaˊx",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "qoaˊx": "Raven"
+      },
+      "second": {
+        "50": {
+          "read": "qoaˊx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "47": {
+      "text": "ʟxoaˊxoaqsaiˊlaix˙ (“rising early”)",
+      "native": "ʟxoaˊxoaqsaiˊlaix˙",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "ʟxoaˊxoaqsaiˊlaix˙": "rising early"
+      },
+      "second": {
+        "50": {
+          "read": "ʟxoaˊxoaqsaiˊlaix˙ (“rising early”)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "48": {
+      "text": "Cormorant"
+    },
+    "49": {
+      "text": "ʟʼōˊpana",
+      "native": "ʟʼōˊpana",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "ʟʼōˊpana": "Cormorant"
+      },
+      "second": {
+        "50": {
+          "read": "ʟʼōˊpana",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "50": {
+      "text": "kʼoāˊkʼoag˙ila",
+      "native": "kʼoāˊkʼoag˙ila",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "kʼoāˊkʼoag˙ila": "Cormorant"
+      },
+      "doubt": {
+        "kʼoāˊkʼoag˙ila": "may be g with dot below as well (g̣˙)"
+      },
+      "second": {
+        "50": {
+          "read": "kʼoāˊkʼoag˙ila",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "51": {
+      "text": "Hermaphrodite"
+    },
+    "52": {
+      "text": "sx˙înts",
+      "native": "sx˙înts",
+      "resolved": "˙ = U+02D9 | î = i+U+0302",
+      "meaning": {
+        "sx˙înts": "Hermaphrodite"
+      },
+      "as_printed": {
+        "sx˙înts": "scan has lower-case s and raised dot after x"
+      },
+      "second": {
+        "50": {
+          "read": "sx˙înts",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "53": {
+      "text": "aʟaʼyaˊō",
+      "native": "aʟaʼyaˊō",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ˊ = U+02CA | ō = o+U+0304",
+      "meaning": {
+        "aʟaʼyaˊō": "Hermaphrodite"
+      },
+      "second": {
+        "50": {
+          "read": "aʟaʼyaˊō",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "54": {
+      "text": "According to the belief of the Bella Coola, Winwīˊna’s canoe arrives from",
+      "native": "",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "66": {
+          "read": "Winwīˊna’s",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "Winwīˊna’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "55": {
+      "text": "the country of the Salmon every year. It stays in the country of the Bella"
+    },
+    "56": {
+      "text": "Coola for nine months, and then returns to the country of the Salmon. At"
+    },
+    "57": {
+      "text": "the moment when it leaves, another canoe, which is named “Nōˊak˙nᴇm” or",
+      "native": "Nōˊak˙nᴇm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+      "as_printed": {
+        "Nōˊak˙nᴇm": "curled ʼ, not acute ˊ"
+      },
+      "second": {
+        "88": {
+          "read": "“Nōˊak˙nᴇm”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "58": {
+      "text": "“Nunuk˙auˊtsnᴇm,” which brings the kūˊsiut ceremonial, arrives from the",
+      "native": "Nunuk˙auˊtsnᴇm kūˊsiut",
+      "resolved": "˙ = U+02D9 | ˊ = U+02CA | ᴇ = U+1D07 | ū = u+U+0304",
+      "meaning": {
+        "kūˊsiut": "ceremonial"
+      },
+      "as_printed": {
+        "kūˊsiut": "curled ʼ, not acute ˊ"
+      },
+      "second": {
+        "54": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "“Nunuk˙auˊtsnᴇm,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "59": {
+      "text": "country Sʼanōk!ptaˊltua. The canoe reaches a distant point of land before",
+      "native": "Sʼanōk!ptaˊltua",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "21": {
+          "read": "Sʼanōk!ptaˊltua.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "60": {
+      "text": "the departure of the canoe of the Salmon. After four days it reaches a"
+    },
+    "61": {
+      "text": "nearer point of land. Four days more, and it is seen at the point of land"
+    },
+    "62": {
+      "text": "nearest to the mouth of Bella Coola River. Another four days, and it reaches"
+    },
+    "63": {
+      "text": "the mouth of the river. The Indians believe that there is a house named"
+    },
+    "64": {
+      "text": "Snōˊamʟtᴇnank˙ at this place. A post is standing in the water in front of",
+      "native": "Snōˊamʟtᴇnank˙",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F | ᴇ = U+1D07 | ˙ = U+02D9",
+      "second": {
+        "10": {
+          "read": "Snōˊamʟtᴇnank˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "65": {
+      "text": "the house. It is called Snutēxoalāaxtstᴇnaˊnk˙. In the house live three men",
+      "native": "Snutēxoalāaxtstᴇnaˊnk˙",
+      "resolved": "ē = e+U+0304 | ā = a+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "47": {
+          "read": "Snutēxoalāaxtstᴇnaˊnk˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "66": {
+      "text": "who are named Naapsuʟaaxaiˊx˙, Āˊmʟtag˙ilîs, and Tîx˙ti˙k˙ʼāˊnᴇmēm. The",
+      "native": "Naapsuʟaaxaiˊx˙ Āˊmʟtag˙ilîs Tîx˙ti˙k˙ʼāˊnᴇmēm",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | Ā = A+U+0304 | î = i+U+0302 | ʼ = U+02BC | ā = a+U+0304 | ᴇ = U+1D07 | ē = e+U+0304",
+      "doubt": {
+        "Tîx˙ti˙k˙ʼāˊnᴇmēm": "first i may be î (roof) rather than ĭ (breve)"
+      },
+      "second": {
+        "81": {
+          "read": "Tîx˙ti˙k˙ʼāˊnᴇmēm.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "40": {
+          "read": "Naapsuʟaaxaiˊx˙, Āˊmʟtag˙ilîs,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "Tîx˙ti˙k˙ʼāˊnᴇmēm.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "who are named",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "65": {
+          "read": "and",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "97": {
+          "read": "The",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "67": {
+      "text": "canoe is tied up in front of this house. As soon as it arrives, the kūˊsiut",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "kūˊsiut": "ceremonial"
+      },
+      "as_printed": {
+        "kūˊsiut": "curled ʼ, not acute ˊ"
+      },
+      "second": {
+        "95": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "68": {
+      "text": "ceremonial begins. At the head-waters of Bella Coola River, forming the"
+    },
+    "69": {
+      "text": "watershed between Bute Inlet and Bentinck Arm, is a mountain called"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "ref": "4-193",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-193.xml",
+    "bands_sha256": "8f8cf57c2fafd5270a3c896a57ac24c907c5da92d666c6372127b5a859c1c28a",
+    "lines_sha256": "32d73fceb0f152eb932cbd72f19885f82b523cf828677e6d1e3aec6471fefd6b"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 opens mid-sentence in lower case ('the purpose of fishing') and is flush with line 3 (hpos 650 vs 645), so it continues a paragraph opened on the previous page, not a paragraph start; lines 3-22 remain the same paragraph with no further indent"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

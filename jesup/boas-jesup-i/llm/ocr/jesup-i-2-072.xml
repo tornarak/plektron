@@ -278,11 +278,11 @@
                     </TextLine>
 
                     
-                    <TextLine ID="mz_2-072_l32" HPOS="1395" VPOS="4935" WIDTH="2420" HEIGHT="143" BASELINE="1400 5022 3815 5009" TAGREFS="TYPE_1">
+                    <TextLine ID="mz_2-072_l32" HPOS="1395" VPOS="4935" WIDTH="2465" HEIGHT="143" BASELINE="1395 5022 3860 5022" TAGREFS="TYPE_1">
                         <Shape>
-                            <Polygon POINTS="1400 5022 1400 5057 2106 5078 2111 5078 2115 5078 2119 5078 2119 5074 2141 5057 2497 5074 2501 5074 2609 5052 2631 5070 2631 5074 2635 5074 2640 5074 2644 5074 3377 5048 3567 5070 3572 5070 3576 5070 3619 5048 3684 5070 3689 5070 3693 5070 3697 5070 3702 5070 3723 5052 3745 5070 3750 5070 3754 5070 3758 5070 3763 5070 3815 5044 3815 5009 3802 4935 1395 4961 1400 5022"/>
+                            <Polygon POINTS="1395 4935 3860 4935 3860 5078 1395 5078"/>
                         </Shape>
-                        <String CONTENT="Raven retorted, singing, “How long your nose is!¹"/>
+                        <String CONTENT="Raven retorted, singing, “How long your nose is!”"/>
                     </TextLine>
 
                     

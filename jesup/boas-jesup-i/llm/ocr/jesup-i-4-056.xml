@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-056.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-056.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-056" HPOS="1356" VPOS="1464" WIDTH="3558" HEIGHT="5248"><TextLine ID="mz_4-056_l1" HPOS="1373" VPOS="1464" WIDTH="3095" HEIGHT="126" BASELINE="1378 1529 4468 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 1529 1373 1555 1495 1581 1499 1581 1503 1581 1573 1560 2305 1581 2309 1581 2314 1581 2357 1560 2400 1586 2405 1586 2409 1586 2413 1586 2877 1564 3280 1586 3285 1586 3289 1586 3345 1564 3532 1590 3536 1590 4463 1564 4468 1542 4463 1477 1378 1464 1378 1529"/>
+                        </Shape>
+                        <String CONTENT="214 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l2" HPOS="1356" VPOS="1689" WIDTH="3558" HEIGHT="122" BASELINE="1360 1780 4914 1772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 1733 1360 1780 1360 1811 4910 1806 4914 1772 4905 1707 3766 1689 3761 1689 3757 1689 3753 1689 3714 1715 3363 1715 3233 1689 3228 1689 3224 1689 3220 1689 3181 1711 2812 1694 2808 1694 2804 1694 2799 1694 2760 1720 2426 1720 2288 1694 2283 1694 2279 1694 2275 1694 2244 1715 2158 1694 2153 1694 2149 1694 1993 1715 1915 1694 1911 1694 1906 1694 1733 1715 1391 1694 1386 1694 1382 1694 1378 1694 1360 1707 1356 1733"/>
+                        </Shape>
+                        <String CONTENT="feathers and eagle-down; on the left side, an eagle-feather with tip dyed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l3" HPOS="1365" VPOS="1806" WIDTH="3549" HEIGHT="126" BASELINE="1369 1902 4914 1889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 1902 1369 1932 4910 1919 4914 1889 4910 1832 4819 1806 4814 1806 4810 1806 4806 1806 4762 1828 4541 1806 4537 1806 4533 1806 4528 1806 4498 1832 4325 1832 4173 1806 4169 1806 4056 1828 3991 1806 3987 1806 3982 1806 3822 1828 3770 1806 3766 1806 3761 1806 3757 1806 3675 1832 3605 1811 3601 1811 3597 1811 3592 1811 3540 1832 3033 1811 3029 1811 2817 1832 2652 1811 2647 1811 2409 1815 2405 1815 2400 1815 2370 1837 1945 1815 1941 1815 1807 1837 1729 1815 1724 1815 1720 1815 1568 1837 1495 1815 1490 1815 1486 1815 1365 1841 1369 1902"/>
+                        </Shape>
+                        <String CONTENT="red, and eagle-down. Warriors used buckskin bands painted in various de-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l4" HPOS="1360" VPOS="1928" WIDTH="3554" HEIGHT="121" BASELINE="1365 2019 4914 2010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 1988 1365 2019 1365 2049 4910 2040 4914 2010 4905 1954 4450 1954 4403 1928 4398 1928 4394 1928 4208 1949 4164 1928 4160 1928 4156 1928 4151 1928 4108 1949 4065 1928 4060 1928 4056 1928 3939 1949 3770 1928 3766 1928 3761 1928 3757 1928 3727 1949 3675 1928 3670 1928 3666 1928 3662 1928 3579 1949 3410 1928 3406 1928 3402 1928 3354 1949 2262 1932 2257 1932 2127 1954 1980 1932 1976 1932 1850 1954 1720 1932 1716 1932 1607 1954 1421 1932 1417 1932 1412 1932 1378 1945 1360 1988"/>
+                        </Shape>
+                        <String CONTENT="signs with ochre. Tail-feathers and down of the bald-headed eagle were at-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l5" HPOS="1365" VPOS="2045" WIDTH="3549" HEIGHT="121" BASELINE="1369 2132 4914 2123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2132 1369 2166 4910 2162 4914 2123 4905 2067 3237 2045 3233 2045 3129 2067 1512 2049 1508 2049 1365 2071 1369 2132"/>
+                        </Shape>
+                        <String CONTENT="tached to these (Fig. 181). Sometimes wing-feathers were used. The hunter’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l6" HPOS="1365" VPOS="2192" WIDTH="3545" HEIGHT="100" BASELINE="1365 2253 4910 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2253 1365 2292 4910 2292 4910 2253 4910 2192 1365 2192 1365 2253"/>
+                        </Shape>
+                        <String CONTENT="and warrior’s head-band often had a long streamer attached, which was also worn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l7" HPOS="1360" VPOS="2283" WIDTH="3550" HEIGHT="122" BASELINE="1365 2374 4910 2361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2374 1365 2405 4905 2400 4910 2361 4901 2301 2574 2283 2569 2283 2435 2305 1404 2288 1399 2288 1395 2288 1391 2288 1360 2301 1365 2374"/>
+                        </Shape>
+                        <String CONTENT="tied into the hair (Fig. 182). The specimen here figured is made of buckskin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l8" HPOS="1365" VPOS="2405" WIDTH="3545" HEIGHT="117" BASELINE="1369 2487 4910 2478" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2487 1369 2522 4905 2517 4910 2478 4901 2413 1408 2405 1404 2405 1399 2405 1395 2405 1365 2418 1369 2487"/>
+                        </Shape>
+                        <String CONTENT="daubed with red, and cut in the form of a snake. Pairs of feathers of the bald"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l9" HPOS="1360" VPOS="2517" WIDTH="3554" HEIGHT="126" BASELINE="1365 2613 4914 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2613 1365 2643 4910 2639 4914 2604 4910 2543 4819 2517 4814 2517 4810 2517 4806 2517 4754 2539 4706 2517 4702 2517 4697 2517 4693 2517 4645 2543 4437 2543 4403 2517 4398 2517 4394 2517 4390 2517 4286 2539 4242 2517 4238 2517 4234 2517 4229 2517 4225 2517 4199 2539 4156 2517 4151 2517 4147 2517 3974 2539 3930 2517 3926 2517 3653 2517 3649 2517 3644 2517 3584 2539 3523 2517 3519 2517 3514 2517 3510 2517 3458 2539 3402 2517 3397 2517 3393 2517 3389 2517 3345 2539 3155 2517 3150 2517 3146 2517 3081 2543 3029 2522 3025 2522 3020 2522 3016 2522 2964 2543 2830 2522 2825 2522 2821 2522 2756 2543 2405 2522 2400 2522 2240 2543 2049 2522 2045 2522 1612 2543 1534 2522 1529 2522 1525 2522 1360 2548 1365 2613"/>
+                        </Shape>
+                        <String CONTENT="eagle are attached to it, with tips dyed black in imitation of feathers of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l10" HPOS="1365" VPOS="2643" WIDTH="3540" HEIGHT="130" BASELINE="1369 2725 4905 2712" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2725 1369 2773 4901 2769 4905 2712 4897 2643 1486 2643 1482 2643 1365 2665 1369 2725"/>
+                        </Shape>
+                        <String CONTENT="golden eagle. The base of each feather is surrounded by yellow horsehair, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l11" HPOS="1360" VPOS="5373" WIDTH="3554" HEIGHT="134" BASELINE="1365 5477 4914 5460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5477 1365 5507 4910 5494 4914 5460 4901 5373 4797 5395 4073 5377 4069 5377 4065 5377 3995 5399 3246 5382 3241 5382 3116 5403 2305 5386 2301 5386 2296 5386 2210 5412 1360 5412 1365 5477"/>
+                        </Shape>
+                        <String CONTENT="wound with red wool. At the upper end are two chicken-hawk feathers and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l12" HPOS="1360" VPOS="5507" WIDTH="555" HEIGHT="135" BASELINE="1365 5598 1915 5590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5598 1365 5624 1880 5642 1885 5642 1889 5642 1893 5642 1915 5620 1915 5590 1906 5533 1659 5507 1655 5507 1651 5507 1646 5507 1646 5512 1620 5533 1534 5512 1529 5512 1525 5512 1360 5538 1365 5598"/>
+                        </Shape>
+                        <String CONTENT="eagle-down."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l13" HPOS="1568" VPOS="5611" WIDTH="3346" HEIGHT="135" BASELINE="1573 5715 4914 5698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1573 5715 1573 5746 4910 5733 4914 5698 4905 5637 4177 5611 4173 5611 4169 5611 4073 5637 4021 5616 4017 5616 4013 5616 3566 5637 3475 5616 3471 5616 3467 5616 3462 5616 3458 5616 3423 5642 3077 5642 3029 5620 3025 5620 3020 5620 3016 5620 2938 5642 2877 5620 2873 5620 2869 5620 2864 5620 2782 5642 2634 5620 2630 5620 2517 5642 2461 5620 2457 5620 2452 5620 1755 5646 1599 5624 1594 5624 1590 5624 1586 5624 1586 5629 1568 5642 1573 5715"/>
+                        </Shape>
+                        <String CONTENT="Shamans wear high head-bands, the upper rim of which is stiffened by means"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l14" HPOS="1360" VPOS="5741" WIDTH="3550" HEIGHT="126" BASELINE="1365 5837 4910 5819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5837 1365 5867 4905 5850 4910 5819 4901 5759 3185 5741 3181 5741 2743 5763 2305 5746 2301 5746 2296 5746 2240 5767 1443 5750 1438 5750 1434 5750 1360 5772 1365 5837"/>
+                        </Shape>
+                        <String CONTENT="of a hoop. In Fig. 183 a band of this kind is represented. In front are two eagle-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l15" HPOS="1360" VPOS="5858" WIDTH="3550" HEIGHT="126" BASELINE="1365 5949 4910 5932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 5889 1365 5949 1365 5984 4905 5967 4910 5932 4901 5858 3254 5858 3250 5858 3059 5880 2279 5863 2275 5863 2270 5863 2266 5863 2231 5884 1386 5867 1382 5867 1378 5867 1360 5889"/>
+                        </Shape>
+                        <String CONTENT="feathers with tips painted black. To the base of each is attached a feather of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l16" HPOS="1365" VPOS="5980" WIDTH="3545" HEIGHT="121" BASELINE="1369 6066 4910 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 6045 1369 6066 1369 6101 4905 6092 4910 6058 4901 5997 1417 5980 1412 5980 1408 5980 1386 5988 1365 6045"/>
+                        </Shape>
+                        <String CONTENT="the red-winged flicker, and horsehair dyed yellow, and the whole is wrapped in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l17" HPOS="1360" VPOS="6101" WIDTH="3545" HEIGHT="121" BASELINE="1365 6188 4905 6170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 6188 1365 6222 4901 6209 4905 6170 4892 6101 2231 6123 1482 6105 1477 6105 1360 6127 1365 6188"/>
+                        </Shape>
+                        <String CONTENT="red wool. Behind are two tassels of yellow horsehair and eagle-down, wrapped"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l18" HPOS="1360" VPOS="6209" WIDTH="3550" HEIGHT="130" BASELINE="1365 6309 4910 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 6309 1365 6339 4905 6322 4910 6292 4901 6231 4216 6209 4212 6209 3995 6231 3137 6214 3133 6214 3129 6214 3124 6214 3085 6235 2387 6218 2383 6218 1360 6240 1365 6309"/>
+                        </Shape>
+                        <String CONTENT="in red wool. Designs in red are painted on the sides,— on one side a star and a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l19" HPOS="1360" VPOS="6335" WIDTH="3550" HEIGHT="121" BASELINE="1365 6426 4910 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 6426 1365 6456 4905 6439 4910 6409 4901 6335 2309 6335 2305 6335 2301 6335 2227 6357 1664 6339 1659 6339 1360 6361 1365 6426"/>
+                        </Shape>
+                        <String CONTENT="man with a head-band; on the other, a star and a wolf (see Fig. 304). The wolf"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l20" HPOS="1360" VPOS="6461" WIDTH="3545" HEIGHT="112" BASELINE="1365 6543 4905 6530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 6543 1365 6573 4905 6560 4905 6530 4892 6461 1360 6474 1365 6543"/>
+                        </Shape>
+                        <String CONTENT="is the favorite guardian of the shaman. Sometimes four ermine-skins are attached"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-056_l21" HPOS="1365" VPOS="6569" WIDTH="3090" HEIGHT="143" BASELINE="1369 6656 4455 6647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 6656 1369 6690 2613 6712 2617 6712 4455 6681 4455 6647 4446 6591 2925 6569 2921 6569 2916 6569 2912 6569 2912 6573 2890 6591 1503 6573 1499 6573 1365 6595 1369 6656"/>
+                        </Shape>
+                        <String CONTENT="to head-bands of this description. They are also made of beaver-skin."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

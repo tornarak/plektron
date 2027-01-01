@@ -1,0 +1,11 @@
+{"ref": "4-196",
+ "reviewed": {"file": "mz/zones/jesup-i-4-196.xml",
+              "bands_sha256": "6af4d2cca6586665c747a0cf4a19090db9b12307476fa1abf23f536f3287fbf1",
+              "lines_sha256": "99a87e8ef931c1dc643f020d57cdb0f7716b543b0628f0224f2f9a3dbdb329ce"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at hpos 1187, the same margin as lines 3-6, and its sentence begins in the middle ('which they introduced into their prayers'): a paragraph carried over from the previous page, not a MainZone-P start"},
+   {"op": "split", "line": 34, "label": "MainZone-P", "why": "line 34 ('The ceremonial training necessary for becoming a shaman...') is indented to hpos 1382 against the flush 1178 of line 33, so it opens a new paragraph and must split the band that began at line 29"}
+ ],
+ "notes": [],
+ "questions": []}

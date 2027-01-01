@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-041.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-041.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-041" HPOS="511" VPOS="1265" WIDTH="3601" HEIGHT="5248"><TextLine ID="mz_4-041_l1" HPOS="953" VPOS="1265" WIDTH="2683" HEIGHT="108" BASELINE="957 1339 3636 1330" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3597 1274 3553 1274 3510 1274 3467 1274 3423 1274 3380 1274 3337 1274 3293 1274 3250 1274 3207 1274 3163 1269 3120 1269 3077 1269 3033 1269 2990 1269 2947 1269 2903 1269 2860 1269 2817 1269 2773 1269 2756 1265 957 1269 953 1278 957 1339 957 1373 3631 1365 3636 1330 3623 1274 3597 1274"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l2" HPOS="3870" VPOS="1278" WIDTH="182" HEIGHT="113" BASELINE="3874 1330 4052 1339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4047 1278 4004 1278 3961 1278 3917 1278 3874 1278 3874 1330 3870 1356 3956 1391 3961 1391 3965 1391 3969 1391 4047 1365 4052 1339 4047 1278 4047 1278"/>
+                        </Shape>
+                        <String CONTENT="199"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l3" HPOS="511" VPOS="1499" WIDTH="3554" HEIGHT="117" BASELINE="515 1586 4065 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 1503 598 1508 554 1512 511 1521 515 1586 515 1616 4060 1607 4065 1573 4056 1503 658 1499 641 1503"/>
+                        </Shape>
+                        <String CONTENT="to be stored. If these are berries or roots, they are placed in baskets, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l4" HPOS="520" VPOS="1612" WIDTH="3545" HEIGHT="116" BASELINE="520 1694 4065 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="520 1694 520 1728 4065 1728 4065 1694 4060 1625 2673 1633 2578 1612 2574 1612 2569 1612 2565 1612 2487 1633 2348 1612 2344 1612 2101 1633 1976 1612 1971 1612 1854 1633 1798 1612 1794 1612 1789 1612 1785 1612 1707 1633 1577 1612 1573 1612 1568 1612 1564 1612 1534 1633 1417 1612 1412 1612 1408 1612 1404 1612 1369 1633 1256 1612 1252 1612 927 1633 871 1612 866 1612 862 1612 520 1633 520 1694"/>
+                        </Shape>
+                        <String CONTENT="wrapped over with birch-bark. The roof is then put on. It consists of small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l5" HPOS="515" VPOS="1720" WIDTH="3550" HEIGHT="143" BASELINE="520 1819 4065 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="520 1819 520 1863 4060 1841 4065 1806 4060 1746 3987 1720 3982 1720 3978 1720 3974 1720 3969 1720 3939 1741 3909 1720 3904 1720 3900 1720 3896 1720 3389 1741 3337 1720 3332 1720 3328 1720 3324 1720 3319 1720 3289 1746 3094 1746 2999 1720 2994 1720 2990 1720 2986 1720 2873 1746 2704 1724 2700 1724 2695 1724 2647 1750 2292 1750 2218 1724 2214 1724 2210 1724 2205 1724 2201 1724 2171 1750 1833 1750 1707 1724 1703 1724 1698 1724 1694 1724 1659 1750 1551 1728 1547 1728 1542 1728 1482 1750 1200 1728 1196 1728 1191 1728 1118 1750 1083 1728 1079 1728 1074 1728 797 1728 793 1728 788 1728 784 1728 758 1750 637 1728 632 1728 515 1754 520 1819"/>
+                        </Shape>
+                        <String CONTENT="poles laid closely side by side across the excavation. Above these are laid in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l6" HPOS="524" VPOS="1871" WIDTH="3541" HEIGHT="96" BASELINE="524 1932 4065 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 1932 524 1967 4065 1967 4065 1932 4065 1871 524 1871 524 1932"/>
+                        </Shape>
+                        <String CONTENT="the same manner, but at right angles, another row of poles. The structure is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l7" HPOS="520" VPOS="1962" WIDTH="3549" HEIGHT="118" BASELINE="524 2049 4069 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2049 524 2080 4065 2071 4069 2040 4060 1967 563 1962 559 1962 554 1962 550 1962 520 1975 524 2049"/>
+                        </Shape>
+                        <String CONTENT="then covered with pine-needles and earth. An opening is left in the centre of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l8" HPOS="515" VPOS="2071" WIDTH="3550" HEIGHT="130" BASELINE="520 2166 4065 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="520 2166 520 2201 4060 2188 4065 2153 4056 2093 2899 2071 2895 2071 2890 2071 2886 2071 2856 2093 567 2080 563 2080 559 2080 515 2097 520 2166"/>
+                        </Shape>
+                        <String CONTENT="the poles for removing stored articles. This is generally closed by putting sticks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l9" HPOS="520" VPOS="2192" WIDTH="3545" HEIGHT="122" BASELINE="524 2275 4065 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2275 520 2301 4056 2314 4065 2283 4060 2223 3913 2197 3909 2197 3744 2218 2934 2197 2929 2197 2817 2218 2752 2197 2747 2197 2743 2197 2535 2218 2409 2197 2405 2197 2292 2218 2132 2192 2127 2192 2123 2192 2049 2214 1902 2192 1898 2192 1690 2214 1586 2192 1581 2192 1425 2214 1308 2192 1304 2192 1300 2192 1248 2218 897 2218 866 2192 862 2192 858 2192 853 2192 849 2192 793 2214 710 2192 706 2192 702 2192 524 2210 524 2275"/>
+                        </Shape>
+                        <String CONTENT="or bark across it, and covering them with earth. Sometimes these cellars,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l10" HPOS="524" VPOS="2305" WIDTH="3545" HEIGHT="126" BASELINE="528 2400 4069 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 2400 528 2431 4065 2422 4069 2392 4065 2331 3974 2305 3969 2305 3965 2305 3961 2305 3904 2327 3497 2305 3493 2305 3384 2327 3324 2305 3319 2305 3315 2305 3311 2305 3259 2327 3215 2305 3211 2305 3207 2305 3202 2305 3142 2327 3059 2305 3055 2305 3051 2305 3046 2305 3042 2305 3012 2327 2921 2305 2916 2305 2912 2305 2908 2305 2821 2327 2700 2305 2695 2305 2582 2327 2522 2305 2517 2305 2513 2305 2509 2305 2448 2327 2379 2305 2374 2305 2370 2305 2188 2331 1018 2309 1014 2309 1009 2309 962 2331 775 2309 771 2309 524 2335 528 2400"/>
+                        </Shape>
+                        <String CONTENT="especially those for storing fish, are made in the side of a bank, in which case the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l11" HPOS="528" VPOS="2426" WIDTH="3545" HEIGHT="122" BASELINE="528 2513 4073 2513" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 2513 528 2548 4073 2548 4073 2513 4073 2452 3545 2426 3540 2426 3319 2448 3250 2426 3246 2426 3241 2426 3237 2426 3233 2426 3202 2448 3103 2426 3098 2426 3094 2426 3090 2426 3051 2452 2327 2452 2223 2426 2218 2426 2054 2448 1880 2426 1876 2426 1750 2448 1625 2426 1620 2426 1508 2448 1451 2426 1447 2426 1443 2426 1438 2426 1373 2448 1157 2426 1152 2426 840 2448 780 2426 775 2426 771 2426 645 2448 576 2426 572 2426 567 2426 563 2426 559 2426 528 2444 528 2513"/>
+                        </Shape>
+                        <String CONTENT="door is generally in the side. The cache common among the Lower Thompsons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l12" HPOS="524" VPOS="2535" WIDTH="3545" HEIGHT="134" BASELINE="528 2634 4069 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 2634 528 2669 4065 2660 4069 2617 4060 2561 3779 2561 3748 2535 3744 2535 3740 2535 3735 2535 3471 2556 3423 2535 3419 2535 3415 2535 3176 2561 3124 2539 3120 2539 3116 2539 2548 2561 2478 2539 2474 2539 2470 2539 2145 2565 2058 2543 2054 2543 2049 2543 1945 2565 1629 2543 1625 2543 524 2561 528 2634"/>
+                        </Shape>
+                        <String CONTENT="is in the form of a large box, usually of boards, with a slanting roof sometimes on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l13" HPOS="528" VPOS="2656" WIDTH="3550" HEIGHT="126" BASELINE="533 2747 4078 2738" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 2747 533 2782 4073 2773 4078 2738 4069 2682 3930 2656 3926 2656 3922 2656 3874 2678 3809 2656 3805 2656 3800 2656 3796 2656 3744 2682 3519 2682 3488 2656 3484 2656 3480 2656 3475 2656 3471 2656 3410 2682 3046 2682 3016 2656 3012 2656 3007 2656 3003 2656 2296 2682 2231 2660 2227 2660 2223 2660 2218 2660 2162 2682 2132 2660 2127 2660 2123 2660 2119 2660 2114 2660 2041 2682 1733 2660 1729 2660 1724 2660 1664 2682 1564 2660 1560 2660 1555 2660 1473 2682 1330 2660 1326 2660 1321 2660 1235 2682 1144 2660 1139 2660 1135 2660 1018 2682 914 2660 910 2660 528 2673 533 2747"/>
+                        </Shape>
+                        <String CONTENT="both sides, like that of a house. It is generally raised on posts five or six feet"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l14" HPOS="528" VPOS="2777" WIDTH="3550" HEIGHT="122" BASELINE="533 2864 4078 2855" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 2864 533 2899 4073 2890 4078 2855 4069 2790 589 2777 585 2777 580 2777 528 2795 533 2864"/>
+                        </Shape>
+                        <String CONTENT="above the ground, has a small door in one of the gable ends, and is approached"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l15" HPOS="528" VPOS="2886" WIDTH="3545" HEIGHT="125" BASELINE="533 2981 4073 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 2981 533 3011 4069 3007 4073 2972 4065 2912 3948 2886 3943 2886 3939 2886 3935 2886 3900 2907 2509 2886 2504 2886 2500 2886 2418 2907 2301 2886 2296 2886 2292 2886 2184 2912 2136 2890 2132 2890 2127 2890 2123 2890 2062 2912 1053 2890 1048 2890 875 2912 819 2890 814 2890 810 2890 654 2912 559 2890 554 2890 550 2890 546 2890 541 2890 541 2894 528 2903 533 2981"/>
+                        </Shape>
+                        <String CONTENT="by a short ladder placed underneath (Plate XIV, Fig. 2). At the present day"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l16" HPOS="528" VPOS="3011" WIDTH="3545" HEIGHT="122" BASELINE="533 3098 4073 3085" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 3098 533 3133 4069 3124 4073 3085 4065 3016 866 3011 862 3011 528 3033 533 3098"/>
+                        </Shape>
+                        <String CONTENT="many of them are roofed with shingles instead of bark, and a roll of tin is nailed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l17" HPOS="533" VPOS="3124" WIDTH="2700" HEIGHT="126" BASELINE="537 3211 3233 3202" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 3211 537 3250 3228 3250 3233 3202 3224 3146 2106 3124 2101 3124 533 3150 537 3211"/>
+                        </Shape>
+                        <String CONTENT="around part of each post, to keep mice and other animals out."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l18" HPOS="741" VPOS="3254" WIDTH="3341" HEIGHT="108" BASELINE="741 3323 4082 3323" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="741 3323 741 3362 4082 3362 4082 3323 4082 3263 741 3254 741 3323"/>
+                        </Shape>
+                        <String CONTENT="The Upper Thompsons build scaffolds of poles, about five feet above the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l19" HPOS="528" VPOS="3358" WIDTH="3550" HEIGHT="130" BASELINE="533 3453 4078 3440" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 3453 533 3488 4073 3470 4078 3440 4069 3375 1776 3358 1772 3358 1768 3358 1703 3379 814 3362 810 3362 528 3384 533 3453"/>
+                        </Shape>
+                        <String CONTENT="ground, near their houses. They are used for storing cumbersome articles, such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l20" HPOS="537" VPOS="3470" WIDTH="1595" HEIGHT="126" BASELINE="537 3561 2132 3561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 3561 537 3592 2127 3596 2132 3561 2132 3492 2088 3470 2084 3470 2080 3470 2075 3470 2071 3470 2010 3496 1893 3470 1889 3470 1772 3496 1746 3475 1746 3470 1742 3470 1737 3470 1542 3470 1538 3470 1534 3470 1447 3496 1252 3470 1248 3470 1243 3470 1239 3470 1239 3475 1213 3501 944 3501 793 3470 788 3470 784 3470 780 3470 780 3475 754 3501 537 3501 537 3561"/>
+                        </Shape>
+                        <String CONTENT="as saddles, etc. (Plate XVI, Fig. 1)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l21" HPOS="736" VPOS="3587" WIDTH="3346" HEIGHT="122" BASELINE="736 3674 4082 3674" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="736 3674 736 3709 4082 3709 4082 3674 4082 3613 3930 3587 3926 3587 3155 3609 3025 3587 3020 3587 3016 3587 2929 3609 2856 3587 2851 3587 2847 3587 2843 3587 2760 3609 2647 3587 2643 3587 2504 3609 2288 3587 2283 3587 2279 3587 2275 3587 2249 3613 1911 3613 1776 3587 1772 3587 1768 3587 1694 3609 1642 3587 1638 3587 1633 3587 1508 3609 1447 3587 1443 3587 1438 3587 1434 3587 1430 3587 1399 3613 996 3613 940 3587 936 3587 931 3587 927 3587 871 3609 793 3587 788 3587 784 3587 780 3587 736 3609 736 3674"/>
+                        </Shape>
+                        <String CONTENT="At the present day the Thompson Indians live in villages of well-built log-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l22" HPOS="537" VPOS="3709" WIDTH="3545" HEIGHT="121" BASELINE="541 3795 4082 3782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="541 3795 541 3830 4078 3821 4082 3782 4069 3709 537 3722 541 3795"/>
+                        </Shape>
+                        <String CONTENT="houses, most of which are floored with lumber and have shingle roofs. Some of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l23" HPOS="541" VPOS="3821" WIDTH="3545" HEIGHT="122" BASELINE="546 3912 4086 3904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 3912 546 3943 4082 3934 4086 3904 4078 3843 2314 3821 2309 3821 2305 3821 2244 3843 585 3826 580 3826 576 3826 572 3826 541 3839 546 3912"/>
+                        </Shape>
+                        <String CONTENT="these buildings are inhabited the whole year round, others only at intervals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l24" HPOS="541" VPOS="3956" WIDTH="3537" HEIGHT="104" BASELINE="546 4021 4078 4029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 4021 541 4047 4069 4060 4078 4029 4073 3964 546 3956 546 4021"/>
+                        </Shape>
+                        <String CONTENT="throughout the year. The inhabitants often camp near their favorite hunting,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l25" HPOS="546" VPOS="4081" WIDTH="3540" HEIGHT="96" BASELINE="546 4142 4086 4142" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 4142 546 4177 4086 4177 4086 4142 4086 4081 546 4081 546 4142"/>
+                        </Shape>
+                        <String CONTENT="fishing, root-digging, or gold-mining resorts, or on their reserves, and engage in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l26" HPOS="541" VPOS="4177" WIDTH="3550" HEIGHT="117" BASELINE="546 4264 4091 4255" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 4264 546 4294 4086 4290 4091 4255 4082 4186 693 4177 689 4177 541 4199 546 4264"/>
+                        </Shape>
+                        <String CONTENT="agricultural pursuits. Many Indians, during the farming season, live in small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l27" HPOS="550" VPOS="4307" WIDTH="3545" HEIGHT="104" BASELINE="550 4376 4095 4376" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 4376 550 4411 4095 4411 4095 4376 4095 4316 550 4307 550 4376"/>
+                        </Shape>
+                        <String CONTENT="log-houses. There still remain a few Indians of the tribe who prefer to camp out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l28" HPOS="546" VPOS="4402" WIDTH="1811" HEIGHT="126" BASELINE="550 4480 2357 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 4480 546 4515 2348 4528 2357 4493 2353 4433 1768 4433 1755 4411 1750 4411 1750 4407 1746 4407 1742 4407 1737 4407 1248 4424 1157 4402 1152 4402 1148 4402 550 4415 550 4480"/>
+                        </Shape>
+                        <String CONTENT="in summer lodges during the entire year."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l29" HPOS="749" VPOS="4541" WIDTH="3346" HEIGHT="104" BASELINE="749 4610 4095 4610" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4091 4541 749 4541 749 4610 749 4645 4095 4645 4095 4610 4095 4554 4091 4541"/>
+                        </Shape>
+                        <String CONTENT="HOUSE-FURNISHINGS. — The Indians slept on a thick layer of brush or dry"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l30" HPOS="546" VPOS="4636" WIDTH="3558" HEIGHT="130" BASELINE="550 4736 4104 4723" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 4736 550 4766 4099 4758 4104 4723 4099 4662 4017 4636 4013 4636 4008 4636 4004 4636 3922 4658 3423 4636 3419 4636 3315 4658 3250 4636 3246 4636 3241 4636 3012 4658 2921 4636 2916 4636 2912 4636 2730 4662 2561 4641 2556 4641 1716 4667 1131 4645 1126 4645 546 4671 550 4736"/>
+                        </Shape>
+                        <String CONTENT="grass covered with skins or grass mats. The rolled-up ends of these, or skin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l31" HPOS="554" VPOS="4775" WIDTH="3545" HEIGHT="104" BASELINE="554 4840 4099 4840" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 4840 554 4879 4099 4879 4099 4840 4099 4779 554 4775 554 4840"/>
+                        </Shape>
+                        <String CONTENT="bags filled with down of bulrushes or of birds, served as pillows. Hammock beds"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l32" HPOS="550" VPOS="4888" WIDTH="3549" HEIGHT="99" BASELINE="554 4948 4099 4957" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 4948 550 4979 4091 4987 4099 4957 4095 4896 554 4888 554 4948"/>
+                        </Shape>
+                        <String CONTENT="were used inside of winter houses. These were made of buckskin stretched on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l33" HPOS="554" VPOS="5013" WIDTH="3541" HEIGHT="100" BASELINE="554 5078 4095 5078" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="554 5078 554 5104 4091 5113 4095 5078 4095 5013 554 5013 554 5078"/>
+                        </Shape>
+                        <String CONTENT="thongs, which were fastened to the beams or posts of the house. Other mats,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l34" HPOS="554" VPOS="5104" WIDTH="3545" HEIGHT="122" BASELINE="559 5195 4099 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="559 5195 559 5226 4095 5221 4099 5187 4091 5126 2452 5104 2448 5104 2296 5126 819 5109 814 5109 554 5130 559 5195"/>
+                        </Shape>
+                        <String CONTENT="spread on the ground at meal-times, served for tables. These measured about"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l35" HPOS="559" VPOS="5247" WIDTH="3545" HEIGHT="96" BASELINE="559 5308 4104 5308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="559 5308 559 5343 4104 5343 4104 5308 4104 5247 559 5247 559 5308"/>
+                        </Shape>
+                        <String CONTENT="three feet by five feet. The people squatted round the mat, helping themselves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l36" HPOS="554" VPOS="5334" WIDTH="3550" HEIGHT="121" BASELINE="559 5425 4104 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="559 5425 559 5455 4099 5451 4104 5416 4095 5360 3835 5334 3831 5334 3826 5334 3822 5334 3792 5360 3475 5360 3428 5334 3423 5334 3419 5334 3415 5334 3367 5360 2903 5360 2843 5334 2838 5334 2834 5334 2465 5356 2348 5334 2344 5334 2340 5334 2335 5334 2292 5360 1183 5338 1178 5338 1174 5338 1113 5360 1087 5338 1083 5338 1079 5338 888 5338 884 5338 879 5338 875 5338 845 5360 736 5338 732 5338 554 5364 559 5425"/>
+                        </Shape>
+                        <String CONTENT="to the food. When at home, they usually squatted or sat on the ground in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l37" HPOS="554" VPOS="5447" WIDTH="3554" HEIGHT="130" BASELINE="559 5546 4108 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="559 5546 559 5577 4104 5568 4108 5533 4099 5473 3852 5473 3822 5447 3818 5447 3813 5447 3809 5447 3805 5447 3748 5468 3718 5447 3714 5447 3709 5447 3705 5447 3545 5468 3497 5447 3493 5447 3488 5447 3484 5447 3428 5473 3068 5473 3016 5447 3012 5447 3007 5447 3003 5447 2895 5473 1958 5451 1954 5451 1950 5451 1854 5473 1742 5451 1737 5451 1733 5451 1642 5477 1555 5455 1551 5455 1547 5455 966 5477 702 5455 697 5455 554 5481 559 5546"/>
+                        </Shape>
+                        <String CONTENT="reclining attitude. The tribe still do so when in camp, but most of their houses"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l38" HPOS="563" VPOS="5594" WIDTH="1456" HEIGHT="100" BASELINE="563 5659 2019 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 5659 563 5694 2019 5694 2019 5659 2019 5594 563 5594 563 5659"/>
+                        </Shape>
+                        <String CONTENT="are now tolerably well furnished."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l39" HPOS="754" VPOS="5689" WIDTH="3358" HEIGHT="122" BASELINE="758 5776 4112 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="758 5776 758 5811 4108 5802 4112 5767 4104 5707 797 5689 793 5689 788 5689 784 5689 754 5702 758 5776"/>
+                        </Shape>
+                        <String CONTENT="Baskets and Bags. — Baskets and bags are used for storage as well as for carry-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l40" HPOS="559" VPOS="5819" WIDTH="3553" HEIGHT="117" BASELINE="563 5884 4112 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4091 5819 563 5819 563 5884 559 5919 580 5936 585 5936 589 5936 593 5936 4108 5919 4112 5893 4108 5867 4091 5819"/>
+                        </Shape>
+                        <String CONTENT="ing and various other purposes. The lower division of the tribe sell many of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l41" HPOS="559" VPOS="5923" WIDTH="3549" HEIGHT="117" BASELINE="563 6010 4108 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 6010 563 6040 4104 6036 4108 6001 4099 5936 602 5923 598 5923 593 5923 589 5923 559 5936 563 6010"/>
+                        </Shape>
+                        <String CONTENT="their cedar-root baskets to the upper division, so that they are quite often found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l42" HPOS="567" VPOS="6058" WIDTH="3541" HEIGHT="99" BASELINE="567 6123 4108 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 6123 567 6157 4108 6157 4108 6123 4104 6058 567 6058 567 6123"/>
+                        </Shape>
+                        <String CONTENT="among the latter. Large oblong baskets with lids are used for storing food and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l43" HPOS="559" VPOS="6149" WIDTH="3553" HEIGHT="125" BASELINE="563 6240 4112 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 6240 563 6274 4108 6270 4112 6231 4104 6170 2353 6149 2348 6149 2344 6149 2340 6149 2340 6153 2318 6170 619 6153 615 6153 611 6153 559 6170 563 6240"/>
+                        </Shape>
+                        <String CONTENT="clothing. Smaller ones of the same kind serve for holding sewing-materials and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l44" HPOS="567" VPOS="6270" WIDTH="3545" HEIGHT="121" BASELINE="567 6357 4112 6357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 6357 567 6391 4112 6391 4112 6357 4112 6296 3662 6270 3657 6270 3350 6292 3241 6270 3237 6270 3068 6292 2882 6270 2877 6270 2717 6292 2643 6270 2639 6270 2634 6270 2275 6292 1984 6270 1980 6270 1681 6292 1529 6270 1525 6270 1521 6270 1456 6292 1425 6270 1421 6270 1417 6270 1213 6270 1209 6270 1204 6270 1200 6270 1165 6292 1040 6270 1035 6270 819 6292 667 6270 663 6270 658 6270 567 6292 567 6357"/>
+                        </Shape>
+                        <String CONTENT="trinkets. Their lids slide up and down on a string, which at the same time serves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-041_l45" HPOS="563" VPOS="6378" WIDTH="3549" HEIGHT="135" BASELINE="567 6465 4112 6474" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 6465 563 6504 4104 6513 4112 6474 4112 6409 4017 6383 4013 6383 4008 6383 3883 6404 3779 6383 3774 6383 3770 6383 3709 6404 3384 6383 3380 6383 3211 6404 3163 6383 3159 6383 3155 6383 3150 6383 3068 6404 3020 6383 3016 6383 3012 6383 3007 6383 2947 6404 2890 6383 2886 6383 2882 6383 2782 6404 2695 6383 2691 6383 2686 6383 2556 6404 2426 6383 2422 6383 2418 6383 2344 6404 2218 6378 2214 6378 2210 6378 2162 6400 1993 6378 1989 6378 1984 6378 1937 6400 1902 6378 1898 6378 1893 6378 1889 6378 1750 6400 1672 6378 1668 6378 1664 6378 1659 6378 1607 6400 1534 6378 1529 6378 1525 6378 1521 6378 1456 6400 1248 6378 1243 6378 1239 6378 1174 6400 1018 6378 1014 6378 1009 6378 940 6400 801 6378 797 6378 793 6378 788 6378 758 6400 567 6400 567 6465"/>
+                        </Shape>
+                        <String CONTENT="as a handle. Recently the lids have been hinged to the baskets (Fig. 143). The"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

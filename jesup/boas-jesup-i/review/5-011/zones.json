@@ -1,0 +1,10 @@
+{"ref": "5-011",
+ "reviewed": {"file": "mz/zones/jesup-i-5-011.xml", "bands_sha256": "0e0b376946ecdd0a3c69bb6148ad036f4936a4fd958c87b34968d7da0e482230",
+              "lines_sha256": "c241e0a16a7a9030802e9b14a5344cc80f48244f1b3de2fb1c283b0e204d65f3"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 sits flush at hpos 416 (the 393-401 margin plus a hanging opening quote) and begins mid-sentence, '\"arrow-head\" pattern, derived from...', continuing a paragraph from the previous page: no opening indent, so MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

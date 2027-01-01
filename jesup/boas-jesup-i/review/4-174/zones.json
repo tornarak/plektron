@@ -1,0 +1,31 @@
+{
+  "ref": "4-174",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-174.xml",
+    "bands_sha256": "ae990584d811615ef5a7568fe3aac57295fd938472fbb9d5b10511bacf6be19b",
+    "lines_sha256": "53c68a388658e33b665608647fb69ee864c254a5ed46870fd3c666ba259af38d"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins mid-sentence ('is not safe, except...') at hpos 1144, flush with the following body lines, so this band continues a paragraph opened on the previous page rather than opening one (MainZone-Continued)."
+    },
+    {
+      "op": "split",
+      "line": 25,
+      "label": "MainZone-P",
+      "why": "line 25 is indented to hpos 1360 against the flush 1152 of line 24, opening the paragraph 'The name of a person recently deceased...' (MainZone-P); the band must split there."
+    },
+    {
+      "op": "split",
+      "line": 44,
+      "label": "MainZone-P",
+      "why": "line 44 is indented to hpos 1365 against the flush 1157 of line 43, opening the paragraph 'For a year they had to sleep...' (MainZone-P); the band must split there."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

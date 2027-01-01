@@ -1,0 +1,12 @@
+{"ref": "4-178",
+ "reviewed": {"file": "mz/zones/jesup-i-4-178.xml", "bands_sha256": "5a83179efb8c07959f6e579de07d44f3d3257a13061bbc3b8e86e43d9f210ace",
+              "lines_sha256": "659fc125a045026634242d5483a18c33688a0201d2b295b35f1d53f91f5e37dc"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens mid-sentence ('Bar, was made in the form of a man...') at hpos 1152, flush with lines 3-8: paragraph continued from the previous page, no indent, so MainZone-Continued not MainZone-P."},
+   {"op": "split", "line": 19, "label": "MainZone-P",
+    "why": "line 19 'In the same year the people at Spuzzum, while digging into a bank for gold,' is indented at hpos 1352 against the 1152 of the surrounding lines: it opens a new paragraph, so the band splits here (MainZone-P)."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-051.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-051.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-051" HPOS="524" VPOS="1278" WIDTH="3536" HEIGHT="5239"><TextLine ID="mz_4-051_l2" HPOS="966" VPOS="1282" WIDTH="2687" HEIGHT="109" BASELINE="970 1356 3653 1347" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="970 1356 970 1391 3649 1382 3653 1347 3640 1282 966 1287 970 1356"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l1" HPOS="3870" VPOS="1278" WIDTH="190" HEIGHT="108" BASELINE="3874 1347 4060 1339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3874 1347 3874 1386 4060 1386 4060 1339 4047 1278 3870 1282 3874 1347"/>
+                        </Shape>
+                        <String CONTENT="209"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l3" HPOS="524" VPOS="1499" WIDTH="3536" HEIGHT="147" BASELINE="528 1599 4060 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 1525 611 1529 567 1534 524 1538 528 1599 528 1646 4056 1620 4060 1581 4052 1525 3540 1499 3536 1499 3532 1499 3527 1499 3497 1521 3454 1499 3449 1499 3445 1499 3341 1521 3224 1499 3220 1499 3215 1499 3211 1499 3168 1525 3055 1503 3051 1503 3046 1503 2994 1529 2483 1529 2353 1503 2348 1503 2344 1503 2283 1529 1612 1508 1607 1508 1456 1529 1421 1508 1417 1508 1412 1508 1408 1508 1183 1534 1092 1512 1087 1512 1083 1512 866 1534 680 1516 654 1525"/>
+                        </Shape>
+                        <String CONTENT="ployees of the Hudson Bay Company. These were made of buckskin. From"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l4" HPOS="524" VPOS="1629" WIDTH="3536" HEIGHT="134" BASELINE="528 1715 4060 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 1698 528 1715 528 1750 4052 1763 4060 1707 4052 1646 576 1629 572 1629 567 1629 550 1633 524 1698"/>
+                        </Shape>
+                        <String CONTENT="the lower half of the thigh down, they were fringed, the fringe often increasing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l5" HPOS="1412" VPOS="3813" WIDTH="1062" HEIGHT="99" BASELINE="1412 3873 2474 3873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 3873 1412 3912 2474 3912 2474 3873 2474 3813 1412 3813 1412 3873"/>
+                        </Shape>
+                        <String CONTENT="in width as it neared the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l6" HPOS="1412" VPOS="3899" WIDTH="1053" HEIGHT="148" BASELINE="1417 3995 2465 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 3995 1417 4025 1820 4047 1824 4047 1828 4047 1833 4047 1833 4042 1854 4025 2058 4042 2062 4042 2171 4021 2197 4042 2201 4042 2205 4042 2210 4047 2405 4047 2405 4042 2409 4042 2465 4016 2465 3986 2461 3930 2374 3899 2370 3899 2366 3899 2361 3899 2357 3899 2327 3925 2223 3899 2218 3899 2214 3899 2084 3925 2058 3904 2058 3899 2054 3899 2049 3899 1963 3899 1958 3899 1954 3899 1950 3899 1950 3904 1915 3930 1646 3904 1642 3904 1638 3904 1633 3904 1633 3908 1607 3934 1516 3934 1456 3904 1451 3904 1447 3904 1443 3904 1438 3904 1438 3908 1412 3925 1417 3995"/>
+                        </Shape>
+                        <String CONTENT="feet (Fig. 168). Buck-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l7" HPOS="1417" VPOS="4055" WIDTH="1053" HEIGHT="87" BASELINE="1417 4112 2470 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 4112 1417 4142 2470 4142 2470 4112 2470 4055 1417 4055 1417 4112"/>
+                        </Shape>
+                        <String CONTENT="skin trousers as short"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l8" HPOS="1412" VPOS="4142" WIDTH="1053" HEIGHT="122" BASELINE="1417 4233 2465 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 4233 1417 4264 2461 4251 2465 4220 2457 4168 2132 4142 2127 4142 1980 4168 1932 4147 1928 4147 1924 4147 1720 4168 1668 4151 1664 4151 1659 4151 1655 4151 1651 4151 1651 4155 1629 4173 1451 4151 1447 4151 1443 4151 1438 4151 1412 4168 1417 4233"/>
+                        </Shape>
+                        <String CONTENT="as a breech-cloth were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l9" HPOS="1421" VPOS="4290" WIDTH="1049" HEIGHT="95" BASELINE="1421 4350 2470 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 4350 1421 4385 2470 4385 2470 4350 2470 4290 1421 4290 1421 4350"/>
+                        </Shape>
+                        <String CONTENT="also used; while others"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l10" HPOS="528" VPOS="4407" WIDTH="1942" HEIGHT="99" BASELINE="528 4467 2470 4467" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="745 4407 702 4411 658 4411 615 4415 572 4420 528 4420 528 4467 528 4506 2470 4506 2470 4467 2470 4407 788 4407 745 4407"/>
+                        </Shape>
+                        <String CONTENT="reached below the knee, and were worn with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l11" HPOS="528" VPOS="4502" WIDTH="668" HEIGHT="139" BASELINE="533 4589 1196 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 4589 533 4619 1118 4641 1122 4641 1126 4641 1196 4610 1196 4580 1187 4524 576 4502 572 4502 567 4502 563 4502 528 4519 533 4589"/>
+                        </Shape>
+                        <String CONTENT="short leggings."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l12" HPOS="732" VPOS="4615" WIDTH="1733" HEIGHT="134" BASELINE="736 4701 2465 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="736 4701 736 4727 1577 4749 1581 4749 1586 4749 1590 4749 1590 4745 1594 4745 1612 4723 1768 4745 1772 4745 2461 4723 2465 4693 2461 4641 2370 4615 2366 4615 2361 4615 2236 4636 2006 4615 2002 4615 1997 4615 1932 4636 732 4636 736 4701"/>
+                        </Shape>
+                        <String CONTENT="The Indians wore moccasins. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l13" HPOS="528" VPOS="4740" WIDTH="1937" HEIGHT="122" BASELINE="533 4823 2465 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 4823 533 4862 2461 4849 2465 4810 2457 4753 611 4740 606 4740 602 4740 528 4762 533 4823"/>
+                        </Shape>
+                        <String CONTENT="soles of all moccasins are made of unsmoked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l14" HPOS="528" VPOS="4870" WIDTH="1937" HEIGHT="104" BASELINE="533 4940 2465 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 4940 533 4974 2461 4966 2465 4931 2457 4870 528 4870 533 4940"/>
+                        </Shape>
+                        <String CONTENT="buckskin. Skin of the black-tailed deer (Car-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l15" HPOS="524" VPOS="4966" WIDTH="1941" HEIGHT="130" BASELINE="528 5061 2465 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 5061 528 5096 2461 5083 2465 5048 2457 4992 2171 4966 2166 4966 2162 4966 2093 4987 2049 4966 2045 4966 2041 4966 1859 4987 1824 4966 1820 4966 1815 4966 1811 4966 1807 4966 1703 4992 1434 4970 1430 4970 1425 4970 1347 4992 1304 4970 1300 4970 1295 4970 1161 4996 1131 4974 1126 4974 1122 4974 1118 4974 628 4996 567 4974 563 4974 559 4974 554 4974 550 4974 524 4987 528 5061"/>
+                        </Shape>
+                        <String CONTENT="iacus Columbianus), obtained from the Lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l16" HPOS="533" VPOS="5100" WIDTH="1954" HEIGHT="121" BASELINE="537 5174 2487 5182" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 5174 533 5204 554 5221 559 5221 563 5221 567 5221 2483 5204 2487 5182 2483 5117 537 5100 537 5174"/>
+                        </Shape>
+                        <String CONTENT="Thompsons, is best adapted for making"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l17" HPOS="528" VPOS="5208" WIDTH="1937" HEIGHT="122" BASELINE="533 5299 2465 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 5299 533 5330 2461 5321 2465 5291 2457 5230 1651 5208 1646 5208 528 5234 533 5299"/>
+                        </Shape>
+                        <String CONTENT="moccasins. The leg-piece is made of smoked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l18" HPOS="528" VPOS="5330" WIDTH="1937" HEIGHT="117" BASELINE="533 5412 2465 5403" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 5412 533 5447 2461 5438 2465 5403 2457 5347 563 5330 559 5330 554 5330 550 5330 528 5343 533 5412"/>
+                        </Shape>
+                        <String CONTENT="doeskin. They are sewed with thread made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l19" HPOS="524" VPOS="5442" WIDTH="1941" HEIGHT="139" BASELINE="528 5529 2465 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 5529 528 5559 1040 5581 1044 5581 1811 5555 2145 5577 2149 5577 2153 5577 2231 5555 2253 5577 2257 5577 2262 5577 2266 5581 2435 5581 2435 5577 2439 5577 2444 5577 2444 5572 2465 5551 2465 5520 2457 5464 2136 5442 2132 5442 2127 5442 2123 5442 2088 5468 1824 5468 1768 5442 1763 5442 1759 5442 1755 5442 1668 5464 1594 5442 1590 5442 1586 5442 1464 5468 1256 5447 1252 5447 1248 5447 1243 5447 1243 5451 1222 5473 1009 5473 931 5447 927 5447 923 5447 780 5468 706 5447 702 5447 697 5447 693 5447 689 5447 658 5468 606 5447 602 5447 598 5447 593 5447 524 5468 528 5529"/>
+                        </Shape>
+                        <String CONTENT="of deer-sinew. The style of moccasin used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l20" HPOS="524" VPOS="5568" WIDTH="1941" HEIGHT="117" BASELINE="528 5650 2465 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 5650 528 5685 2461 5676 2465 5642 2457 5585 580 5568 576 5568 572 5568 524 5585 528 5650"/>
+                        </Shape>
+                        <String CONTENT="about fifty or sixty years ago differed from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l21" HPOS="524" VPOS="5685" WIDTH="1937" HEIGHT="117" BASELINE="528 5772 2461 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 5772 528 5802 2457 5793 2461 5759 2452 5702 1165 5685 1161 5685 1157 5685 1061 5707 554 5689 550 5689 546 5689 541 5689 524 5702 528 5772"/>
+                        </Shape>
+                        <String CONTENT="the one prevailing at the present time. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l22" HPOS="533" VPOS="5828" WIDTH="1937" HEIGHT="91" BASELINE="533 5884 2470 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 5884 533 5919 2470 5919 2470 5884 2470 5828 533 5828 533 5884"/>
+                        </Shape>
+                        <String CONTENT="former times the whole moccasin up to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l23" HPOS="528" VPOS="5919" WIDTH="1916" HEIGHT="121" BASELINE="533 6006 2444 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 6006 533 6040 2439 6040 2444 6001 2435 5941 637 5919 632 5919 528 5941 533 6006"/>
+                        </Shape>
+                        <String CONTENT="ankle was made of a single piece (Fig. 169)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l24" HPOS="537" VPOS="6049" WIDTH="1933" HEIGHT="104" BASELINE="537 6118 2470 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 6118 537 6153 2470 6153 2470 6118 2470 6062 537 6049 537 6118"/>
+                        </Shape>
+                        <String CONTENT="There was no seam at the inner side, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l25" HPOS="528" VPOS="6157" WIDTH="1942" HEIGHT="113" BASELINE="533 6240 2470 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 6240 533 6270 2470 6261 2470 6231 2461 6157 554 6157 550 6157 546 6157 541 6157 541 6162 528 6170 533 6240"/>
+                        </Shape>
+                        <String CONTENT="the skin was turned over the foot and cut off"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l26" HPOS="524" VPOS="6279" WIDTH="1937" HEIGHT="112" BASELINE="528 6361 2461 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 6361 528 6391 2457 6383 2461 6348 2452 6292 554 6279 550 6279 546 6279 541 6279 524 6287 528 6361"/>
+                        </Shape>
+                        <String CONTENT="to conform to its shape, and so that the seam"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-051_l27" HPOS="537" VPOS="6413" WIDTH="1928" HEIGHT="104" BASELINE="537 6469 2465 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 6469 537 6517 2465 6517 2465 6469 2465 6413 537 6413 537 6469"/>
+                        </Shape>
+                        <String CONTENT="would extend along the toes and backward"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

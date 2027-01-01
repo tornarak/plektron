@@ -1,0 +1,11 @@
+{"ref": "4-198",
+ "reviewed": {"file": "mz/zones/jesup-i-4-198.xml",
+              "bands_sha256": "fec58da036edd045da2fd954580f0ebe81e500cb55752088757382bec2d164cb",
+              "lines_sha256": "c9a5b3a5a6e60ae6a1ff6f426a03e68fb52c49346325eb3aa5c1e6b381a7ca2e"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens mid-sentence (\"colors seem to have been black…\") and is flush at hpos 1135, level with lines 3 and 4; no indent, so a paragraph opened on the previous page — MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

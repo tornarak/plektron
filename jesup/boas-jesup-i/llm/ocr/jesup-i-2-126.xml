@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-2-126.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-2-126.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-126" HPOS="1495" VPOS="2036" WIDTH="3269" HEIGHT="3766"><TextLine ID="mz_2-126_l1" HPOS="2258" VPOS="2036" WIDTH="1756" HEIGHT="113" BASELINE="2258 2114 4014 2114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2258 2114 2258 2149 4014 2149 4014 2114 4014 2036 2258 2036 2258 2114"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATION OF PLATE XI."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l2" HPOS="1894" VPOS="2513" WIDTH="2679" HEIGHT="100" BASELINE="1894 2569 4573 2578" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4539 2526 4495 2522 4491 2517 1894 2513 1894 2569 1894 2613 4569 2608 4573 2578 4569 2526 4539 2526"/>
+                        </Shape>
+                        <String CONTENT="⁂ Cross-hachure indicates black; vertical hachure, red; horizontal, blue; dots, orange; white, natural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l3" HPOS="1716" VPOS="2578" WIDTH="1548" HEIGHT="100" BASELINE="1721 2634 3264 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1721 2634 1716 2673 3255 2678 3264 2639 3260 2582 1721 2578 1721 2634"/>
+                        </Shape>
+                        <String CONTENT="color of wood, except in cases where the whole mask is black."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l4" HPOS="1508" VPOS="3055" WIDTH="3256" HEIGHT="95" BASELINE="1508 3115 4764 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 3115 1508 3150 4764 3150 4764 3115 4764 3055 1508 3055 1508 3115"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1. — Mask representing the thunder-bird (front and profile). Black, red. Height,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l5" HPOS="1907" VPOS="3133" WIDTH="1075" HEIGHT="130" BASELINE="1911 3215 2982 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1911 3215 1907 3241 1933 3258 1937 3258 1942 3258 1946 3258 2093 3241 2271 3263 2276 3263 2978 3245 2982 3228 2978 3167 2505 3137 2501 3137 2332 3159 2232 3133 2228 3133 2223 3133 1911 3150 1911 3215"/>
+                        </Shape>
+                        <String CONTENT="11½ inches. Cat. No. 16/1443."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l6" HPOS="1504" VPOS="3310" WIDTH="3260" HEIGHT="100" BASELINE="1508 3379 4764 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 3379 1508 3410 4760 3401 4764 3371 4751 3310 1504 3315 1508 3379"/>
+                        </Shape>
+                        <String CONTENT="Fig. 2. — Mask representing Aʟxulāˊtᴇnum (front and profile). Ornamented with red"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l7" HPOS="1898" VPOS="3410" WIDTH="2393" HEIGHT="117" BASELINE="1903 3470 4291 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1903 3470 1898 3492 2163 3522 2167 3522 2973 3501 3108 3527 3112 3527 3277 3505 4244 3527 4248 3527 4252 3527 4257 3527 4287 3501 4291 3479 4287 3418 1903 3410 1903 3470"/>
+                        </Shape>
+                        <String CONTENT="cedar-bark. Orange, blue. Height, 12 inches. Cat. No. 16/1447."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l8" HPOS="1504" VPOS="3574" WIDTH="3256" HEIGHT="100" BASELINE="1508 3639 4760 3631" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 3639 1508 3674 4755 3674 4760 3631 4747 3574 1504 3579 1508 3639"/>
+                        </Shape>
+                        <String CONTENT="Fig. 3. — Mask representing the rabbit. Set with mountain-goat skin. Natural color,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l9" HPOS="1907" VPOS="3670" WIDTH="1565" HEIGHT="108" BASELINE="1911 3730 3472 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1911 3730 1907 3761 1929 3778 1933 3778 1937 3778 1942 3778 3468 3769 3472 3748 3468 3687 1911 3670 1911 3730"/>
+                        </Shape>
+                        <String CONTENT="black. Height, 13 inches. Cat. No. 16/1454."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l10" HPOS="1504" VPOS="3830" WIDTH="3139" HEIGHT="100" BASELINE="1508 3895 4643 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 3895 1504 3917 4634 3930 4643 3908 4638 3843 1508 3830 1508 3895"/>
+                        </Shape>
+                        <String CONTENT="Fig. 4. — Mask representing the owl. Black, red. Height, 12 inches. Cat. No. 16/1456."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l11" HPOS="1508" VPOS="3995" WIDTH="3247" HEIGHT="91" BASELINE="1508 4055 4755 4055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 4055 1508 4086 4755 4086 4755 4055 4755 3995 1508 3995 1508 4055"/>
+                        </Shape>
+                        <String CONTENT="Fig. 5. — Mask representing ʟōˊqots (the mountain). Natural color, black. Height, 19 1/2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l12" HPOS="1907" VPOS="4073" WIDTH="867" HEIGHT="117" BASELINE="1911 4142 2774 4164" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1911 4142 1907 4168 2765 4190 2774 4164 2770 4103 2427 4073 2423 4073 1911 4077 1911 4142"/>
+                        </Shape>
+                        <String CONTENT="inches. Cat. No. 16/1446."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l13" HPOS="1504" VPOS="4251" WIDTH="3256" HEIGHT="95" BASELINE="1508 4316 4760 4307" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 4316 1508 4346 4755 4337 4760 4307 4751 4251 1504 4251 1508 4316"/>
+                        </Shape>
+                        <String CONTENT="Fig. 6. — Mask representing the raindrop. On top of the mask is a long switch set with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l14" HPOS="1903" VPOS="4355" WIDTH="2852" HEIGHT="91" BASELINE="1903 4411 4755 4411" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1903 4411 1903 4446 4755 4446 4755 4411 4755 4355 1903 4355 1903 4411"/>
+                        </Shape>
+                        <String CONTENT="feathers, only the lower part of which is shown. Natural color, black."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l15" HPOS="1907" VPOS="4441" WIDTH="1309" HEIGHT="130" BASELINE="1911 4502 3216 4524" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1911 4502 1907 4541 1916 4550 1920 4550 1920 4554 1924 4554 1929 4554 2171 4558 2176 4558 2679 4541 2700 4558 2700 4563 2705 4563 2709 4563 2713 4563 2852 4545 3151 4571 3156 4571 3160 4571 3212 4545 3216 4524 3212 4463 1911 4441 1911 4502"/>
+                        </Shape>
+                        <String CONTENT="Height, 10 inches. Cat. No. 16/1450."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l16" HPOS="1504" VPOS="4589" WIDTH="3256" HEIGHT="130" BASELINE="1508 4680 4760 4667" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 4680 1508 4706 4729 4719 4734 4719 4738 4719 4742 4719 4742 4714 4760 4697 4760 4667 4751 4610 3697 4589 3693 4589 3585 4610 2939 4593 2934 4593 1504 4615 1508 4680"/>
+                        </Shape>
+                        <String CONTENT="Fig. 7. — Bird-shaped implement worn by a companion of the thunder-bird. It is filled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l17" HPOS="1916" VPOS="4719" WIDTH="2839" HEIGHT="91" BASELINE="1916 4775 4755 4775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1916 4775 1916 4810 4755 4810 4755 4775 4755 4719 1916 4719 1916 4775"/>
+                        </Shape>
+                        <String CONTENT="with eagle-down. During the dance it is shaken, and the down flies out of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l18" HPOS="1911" VPOS="4814" WIDTH="2844" HEIGHT="95" BASELINE="1911 4875 4755 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1911 4875 1911 4909 4755 4909 4755 4875 4755 4818 1911 4814 1911 4875"/>
+                        </Shape>
+                        <String CONTENT="holes in the lower part of the implement and from the back. Length, 18"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l19" HPOS="1898" VPOS="4909" WIDTH="872" HEIGHT="113" BASELINE="1903 4970 2770 4987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1903 4970 1898 4992 2119 5022 2124 5022 2765 5009 2770 4987 2765 4927 1903 4909 1903 4970"/>
+                        </Shape>
+                        <String CONTENT="inches. Cat. No. 16/1452."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l20" HPOS="1504" VPOS="5065" WIDTH="3251" HEIGHT="113" BASELINE="1508 5126 4755 5139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 5126 1504 5156 1521 5174 1521 5178 1526 5178 1530 5178 1534 5178 4751 5165 4755 5139 4751 5078 1508 5065 1508 5126"/>
+                        </Shape>
+                        <String CONTENT="Fig. 8. — Mask representing the sea-monster K˙ʼîˊlx˙ta. Red, blue, black. Height, 19"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l21" HPOS="1898" VPOS="5156" WIDTH="872" HEIGHT="122" BASELINE="1903 5230 2770 5243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1903 5230 1898 5260 1924 5278 1929 5278 1933 5278 1937 5278 2765 5265 2770 5243 2765 5182 2527 5182 2488 5156 2484 5156 2479 5156 2475 5156 1903 5165 1903 5230"/>
+                        </Shape>
+                        <String CONTENT="inches. Cat. No. 16/1502."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l22" HPOS="1500" VPOS="5321" WIDTH="3255" HEIGHT="100" BASELINE="1504 5390 4755 5382" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 5390 1504 5421 4751 5412 4755 5382 4742 5321 1500 5321 1504 5390"/>
+                        </Shape>
+                        <String CONTENT="Fig. 9. — Mask representing the spirit ʟaʟaiāˊiʟ. Black, orange, set with bear-skin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l23" HPOS="1903" VPOS="5425" WIDTH="1235" HEIGHT="95" BASELINE="1907 5486 3138 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1907 5486 1903 5512 3130 5520 3138 5494 3134 5434 1907 5425 1907 5486"/>
+                        </Shape>
+                        <String CONTENT="Height, 9 inches. Cat. No. 16/1529."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l24" HPOS="1495" VPOS="5577" WIDTH="3265" HEIGHT="104" BASELINE="1500 5646 4760 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 5646 1500 5681 4755 5676 4760 5637 4747 5577 1495 5577 1500 5646"/>
+                        </Shape>
+                        <String CONTENT="Fig. 10. — Mask representing the hermaphrodite (front and profile). Natural color, red,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-126_l25" HPOS="1903" VPOS="5672" WIDTH="1582" HEIGHT="130" BASELINE="1907 5733 3485 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1907 5733 1903 5776 1911 5785 1916 5785 1916 5789 1920 5789 1924 5789 1929 5789 2219 5767 2349 5793 2354 5793 2947 5776 3429 5802 3433 5802 3437 5802 3481 5776 3485 5750 3481 5689 1907 5672 1907 5733"/>
+                        </Shape>
+                        <String CONTENT="black. Height, 11 inches. Cat. No. 16/1522."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

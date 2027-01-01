@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-159.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-159.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-159" HPOS="819" VPOS="1525" WIDTH="3575" HEIGHT="5260"><TextLine ID="mz_4-159_l1" HPOS="1261" VPOS="1525" WIDTH="2669" HEIGHT="126" BASELINE="1265 1599 3930 1607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1599 1261 1629 1295 1651 1300 1651 1304 1651 1308 1651 3926 1633 3930 1607 3926 1534 1265 1525 1265 1599"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l2" HPOS="4160" VPOS="1529" WIDTH="191" HEIGHT="126" BASELINE="4169 1612 4351 1603" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4338 1547 4294 1534 4273 1529 4160 1534 4169 1612 4169 1638 4316 1655 4320 1655 4325 1655 4329 1655 4329 1651 4351 1625 4351 1603 4338 1547 4338 1547"/>
+                        </Shape>
+                        <String CONTENT="317"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l3" HPOS="1018" VPOS="1767" WIDTH="3350" HEIGHT="109" BASELINE="1022 1841 4368 1832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1022 1841 1022 1876 4364 1871 4368 1832 4355 1767 1018 1776 1022 1841"/>
+                        </Shape>
+                        <String CONTENT="She made a record of her offerings, and the ceremonies she had passed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l4" HPOS="819" VPOS="1876" WIDTH="3549" HEIGHT="121" BASELINE="823 1958 4368 1949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 1958 823 1997 4364 1988 4368 1949 4359 1884 858 1876 853 1876 849 1876 845 1876 819 1889 823 1958"/>
+                        </Shape>
+                        <String CONTENT="through, by painting pictures of them with red paint on bowlders and on small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l5" HPOS="823" VPOS="2014" WIDTH="3541" HEIGHT="100" BASELINE="823 2080 4364 2080" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 2080 823 2114 4364 2114 4364 2080 4364 2014 823 2014 823 2080"/>
+                        </Shape>
+                        <String CONTENT="stones placed at the ends of her trenches. This was believed to insure long life."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l6" HPOS="832" VPOS="2110" WIDTH="3536" HEIGHT="117" BASELINE="836 2188 4368 2197" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 2188 832 2218 4359 2227 4368 2197 4364 2132 836 2110 836 2188"/>
+                        </Shape>
+                        <String CONTENT="The pictures were generally all of the same character, and consisted of fir-branches,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l7" HPOS="823" VPOS="2236" WIDTH="3549" HEIGHT="108" BASELINE="827 2301 4372 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2301 823 2335 4364 2344 4372 2309 4364 2236 827 2236 827 2301"/>
+                        </Shape>
+                        <String CONTENT="cross-trails, lodges, mats, men, etc., and were put on toward the end of her period"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l8" HPOS="823" VPOS="2335" WIDTH="3549" HEIGHT="126" BASELINE="827 2426 4372 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2426 827 2461 4368 2452 4372 2418 4364 2361 3839 2335 3835 2335 3722 2357 3644 2335 3640 2335 3636 2335 3631 2335 3579 2357 3549 2335 3545 2335 3540 2335 3536 2335 3532 2335 3527 2335 3493 2361 3111 2361 3059 2335 3055 2335 3051 2335 2825 2357 2669 2335 2665 2335 2660 2335 2591 2361 2565 2340 2561 2340 2556 2340 2552 2340 2548 2340 2465 2361 2049 2340 2045 2340 1919 2361 1893 2340 1889 2340 1885 2340 1369 2340 1365 2340 1360 2340 1356 2340 1326 2361 905 2340 901 2340 897 2340 823 2366 827 2426"/>
+                        </Shape>
+                        <String CONTENT="of training (Plate XIX). She painted pictures of men, symbolic of her future"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l9" HPOS="823" VPOS="2465" WIDTH="3545" HEIGHT="113" BASELINE="827 2539 4368 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2539 823 2565 4359 2578 4368 2548 4364 2483 827 2465 827 2539"/>
+                        </Shape>
+                        <String CONTENT="husband. Children were forbidden to go near her hut or to converse with her,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l10" HPOS="823" VPOS="2565" WIDTH="1499" HEIGHT="139" BASELINE="827 2652 2322 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2652 823 2686 845 2704 849 2704 853 2704 858 2704 2318 2686 2322 2660 2322 2591 2296 2569 2292 2569 2288 2569 2283 2569 2145 2591 1993 2569 1989 2569 1984 2569 1928 2591 1911 2574 1911 2569 1906 2569 1902 2569 1898 2569 1893 2569 1820 2591 1785 2569 1781 2569 1776 2569 1772 2569 1443 2587 1382 2565 1378 2565 1373 2565 827 2582 827 2652"/>
+                        </Shape>
+                        <String CONTENT="as they might get sick if they did."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l11" HPOS="1027" VPOS="2712" WIDTH="3354" HEIGHT="100" BASELINE="1027 2773 4381 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1027 2773 1027 2812 4381 2812 4381 2773 4381 2712 1027 2712 1027 2773"/>
+                        </Shape>
+                        <String CONTENT="After being isolated for four months, she was allowed to live with the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l12" HPOS="827" VPOS="2808" WIDTH="3550" HEIGHT="130" BASELINE="827 2894 4377 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="827 2894 827 2938 4377 2920 4377 2894 4377 2825 4169 2808 4164 2808 3978 2829 3922 2808 3917 2808 3913 2808 3909 2808 3826 2829 3735 2808 3731 2808 3727 2808 3510 2829 3436 2808 3432 2808 3428 2808 3146 2829 3007 2808 3003 2808 2856 2829 2708 2808 2704 2808 2582 2829 2370 2808 2366 2808 2223 2829 2075 2808 2071 2808 2067 2808 2010 2829 1833 2808 1828 2808 1668 2829 1469 2808 1464 2808 1460 2808 1412 2829 1265 2808 1261 2808 1131 2829 1048 2808 1044 2808 1040 2808 827 2829 827 2894"/>
+                        </Shape>
+                        <String CONTENT="people. She had to help her mother with cooking, sewing, other household"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l13" HPOS="836" VPOS="2946" WIDTH="3541" HEIGHT="100" BASELINE="836 3007 4377 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 3007 836 3046 4377 3046 4377 3007 4377 2946 836 2946 836 3007"/>
+                        </Shape>
+                        <String CONTENT="work, root-digging, etc. She washed herself morning and evening. Her dress is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l14" HPOS="827" VPOS="3055" WIDTH="893" HEIGHT="104" BASELINE="832 3115 1720 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 3115 827 3146 1711 3159 1720 3128 1716 3068 832 3055 832 3115"/>
+                        </Shape>
+                        <String CONTENT="described on p. 217."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l15" HPOS="1040" VPOS="3154" WIDTH="3345" HEIGHT="122" BASELINE="1040 3241 4385 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 3241 1040 3276 4385 3276 4385 3241 4385 3180 3874 3180 3844 3154 3839 3154 3835 3154 3831 3154 3675 3180 3363 3180 3315 3154 3311 3154 3306 3154 3302 3154 3246 3176 3215 3154 3211 3154 3207 3154 3202 3154 3198 3154 3133 3176 3090 3154 3085 3154 3081 3154 2934 3176 2899 3154 2895 3154 2890 3154 2886 3154 2678 3176 2509 3154 2504 3154 2500 3154 2431 3180 2119 3180 2080 3154 2075 3154 2071 3154 2067 3154 1807 3176 1040 3167 1040 3241"/>
+                        </Shape>
+                        <String CONTENT="The Indians say that long ago the period of isolation extended over a year"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l16" HPOS="836" VPOS="3289" WIDTH="3545" HEIGHT="108" BASELINE="836 3358 4381 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 3358 836 3397 4381 3397 4381 3358 4381 3289 836 3289 836 3358"/>
+                        </Shape>
+                        <String CONTENT="instead of four months, and that fourteen days elapsed before the girl was allowed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l17" HPOS="836" VPOS="3401" WIDTH="3545" HEIGHT="104" BASELINE="840 3466 4381 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 3466 836 3496 4372 3505 4381 3475 4377 3410 840 3401 840 3466"/>
+                        </Shape>
+                        <String CONTENT="to wash for the first time. In rare instances the girls sweat-bathed toward the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l18" HPOS="836" VPOS="3518" WIDTH="3536" HEIGHT="117" BASELINE="840 3579 4372 3587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 3579 836 3613 866 3635 871 3635 875 3635 879 3635 4368 3618 4372 3587 4368 3527 840 3518 840 3579"/>
+                        </Shape>
+                        <String CONTENT="end of their training period, if that period extended to six months or a year."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l19" HPOS="845" VPOS="3626" WIDTH="3536" HEIGHT="117" BASELINE="845 3709 4381 3709" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 3709 845 3743 4377 3743 4381 3709 4377 3644 845 3626 845 3709"/>
+                        </Shape>
+                        <String CONTENT="They used a sweat-house constructed of four wands or of four fir-branches, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l20" HPOS="840" VPOS="3748" WIDTH="3537" HEIGHT="108" BASELINE="845 3813 4377 3826" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 3813 840 3843 4368 3856 4377 3826 4372 3761 845 3748 845 3813"/>
+                        </Shape>
+                        <String CONTENT="were covered over, of course; and they used four stones for heating the house."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l21" HPOS="840" VPOS="3860" WIDTH="3030" HEIGHT="113" BASELINE="845 3925 3870 3943" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 3925 840 3956 3861 3973 3870 3943 3865 3878 845 3860 845 3925"/>
+                        </Shape>
+                        <String CONTENT="This was done by girls who wished to be shamans or to become wise."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l22" HPOS="1044" VPOS="3960" WIDTH="3341" HEIGHT="130" BASELINE="1048 4055 4385 4047" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1048 4055 1048 4090 4381 4081 4385 4047 4377 3986 3012 3986 2981 3960 2977 3960 2973 3960 2968 3960 2964 3960 2916 3982 2665 3964 2660 3964 2656 3964 2652 3964 2630 3982 2608 3964 2604 3964 2600 3964 2595 3964 2591 3964 2539 3986 2448 3964 2444 3964 2439 3964 2305 3986 2236 3964 2231 3964 2227 3964 2036 3986 1919 3964 1915 3964 1911 3964 1850 3986 1802 3964 1798 3964 1794 3964 1044 3977 1048 4055"/>
+                        </Shape>
+                        <String CONTENT="The hut in which the girl had lived during her sequestration was allowed to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l23" HPOS="836" VPOS="4103" WIDTH="3549" HEIGHT="104" BASELINE="836 4173 4385 4173" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 4173 836 4207 4385 4207 4385 4173 4381 4103 836 4103 836 4173"/>
+                        </Shape>
+                        <String CONTENT="remain as it was until it fell down. The four branches over which she had stepped"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l24" HPOS="836" VPOS="4212" WIDTH="3549" HEIGHT="108" BASELINE="840 4277 4385 4290" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 4277 836 4307 4377 4320 4385 4290 4381 4225 840 4212 840 4277"/>
+                        </Shape>
+                        <String CONTENT="were thrown into the water. The dress which she had worn was taken to a hilltop"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l25" HPOS="840" VPOS="4342" WIDTH="2726" HEIGHT="95" BASELINE="840 4402 3566 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 4402 840 4437 3566 4437 3566 4402 3566 4342 840 4342 840 4402"/>
+                        </Shape>
+                        <String CONTENT="and burned, and the rest of her clothes were hung up in trees."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l26" HPOS="1053" VPOS="4433" WIDTH="3337" HEIGHT="125" BASELINE="1053 4519 4390 4519" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1053 4519 1053 4558 4385 4558 4390 4519 4385 4459 4034 4459 4008 4433 4004 4433 4000 4433 3995 4433 3991 4433 3943 4454 3878 4433 3874 4433 3870 4433 3865 4433 3818 4454 3770 4433 3766 4433 3761 4433 3653 4459 3220 4459 3189 4433 3185 4433 3181 4433 3176 4433 3172 4433 3124 4454 2964 4433 2960 4433 2955 4433 2860 4459 2647 4459 2617 4433 2613 4433 2608 4433 2604 4433 2435 4454 2197 4433 2192 4433 1958 4454 1872 4433 1867 4433 1863 4433 1859 4433 1785 4454 1664 4433 1659 4433 1473 4454 1438 4433 1434 4433 1430 4433 1425 4433 1274 4454 1053 4441 1053 4519"/>
+                        </Shape>
+                        <String CONTENT="The girl, during the training period, was allowed to eat any kind of roots or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l27" HPOS="836" VPOS="4563" WIDTH="3545" HEIGHT="112" BASELINE="840 4628 4381 4645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 4628 836 4654 4372 4675 4381 4645 4377 4580 840 4563 840 4628"/>
+                        </Shape>
+                        <String CONTENT="vegetables, also dried salmon and trout. She must not eat fresh salmon or trout,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l28" HPOS="836" VPOS="4662" WIDTH="3554" HEIGHT="126" BASELINE="840 4749 4390 4762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 4749 836 4775 4381 4788 4390 4762 4385 4697 3484 4671 3480 4671 3345 4693 3202 4667 3198 4667 2960 4688 2895 4667 2890 4667 2886 4667 2565 4688 2435 4667 2431 4667 2426 4667 2366 4688 2149 4667 2145 4667 2140 4667 2054 4688 1932 4662 1928 4662 840 4680 840 4749"/>
+                        </Shape>
+                        <String CONTENT="nor grouse or other birds until the day after they had been killed; she must not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l29" HPOS="836" VPOS="4801" WIDTH="3549" HEIGHT="100" BASELINE="840 4866 4385 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 4866 836 4892 4377 4901 4385 4875 4381 4810 840 4801 840 4866"/>
+                        </Shape>
+                        <String CONTENT="eat deer or other quadrupeds, either fresh or dried; nor berries until a month"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l30" HPOS="836" VPOS="4918" WIDTH="3554" HEIGHT="117" BASELINE="840 4983 4390 4992" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="840 4983 836 5009 892 5031 897 5031 901 5031 2478 5013 2617 5035 2621 5035 4385 5013 4390 4992 4385 4927 840 4918 840 4983"/>
+                        </Shape>
+                        <String CONTENT="after the first ones were ripe: else she would be liable to sickness or to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l31" HPOS="840" VPOS="5022" WIDTH="3550" HEIGHT="113" BASELINE="845 5096 4390 5104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 5096 840 5126 4381 5135 4390 5104 4385 5031 845 5022 845 5096"/>
+                        </Shape>
+                        <String CONTENT="bewitched. A young woman should never eat bear-meat; if she did, she would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l32" HPOS="840" VPOS="5139" WIDTH="3545" HEIGHT="117" BASELINE="845 5213 4385 5226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 5213 840 5239 4377 5256 4385 5226 4381 5161 845 5139 845 5213"/>
+                        </Shape>
+                        <String CONTENT="have no children. A man who had a maturing daughter should not hunt or trap"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l33" HPOS="845" VPOS="5260" WIDTH="3545" HEIGHT="109" BASELINE="845 5334 4390 5334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 5334 845 5369 4390 5369 4390 5334 4385 5260 845 5265 845 5334"/>
+                        </Shape>
+                        <String CONTENT="for about a month, as he would be unsuccessful. He should cut off the head of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l34" HPOS="840" VPOS="5373" WIDTH="3550" HEIGHT="130" BASELINE="845 5442 4390 5455" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 5442 840 5468 2054 5499 2058 5499 3189 5481 3215 5503 3220 5503 3224 5503 3228 5503 4385 5481 4390 5455 4381 5373 845 5377 845 5442"/>
+                        </Shape>
+                        <String CONTENT="the first grouse he snared, take out its eyes, and place two small roots of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l35" HPOS="840" VPOS="5481" WIDTH="3550" HEIGHT="135" BASELINE="845 5555 4390 5568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 5555 840 5585 888 5611 892 5611 897 5611 2023 5594 2067 5616 2071 5616 2075 5616 4385 5598 4390 5568 4385 5507 3241 5507 3215 5481 3211 5481 3207 5481 3202 5481 845 5490 845 5555"/>
+                        </Shape>
+                        <String CONTENT="Zygadenus elegans Pursh. in its orbits, and another in its mouth. It was then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l36" HPOS="840" VPOS="5603" WIDTH="3550" HEIGHT="112" BASELINE="845 5676 4390 5689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 5676 840 5702 4381 5715 4390 5689 4385 5624 845 5603 845 5676"/>
+                        </Shape>
+                        <String CONTENT="hung above or near his pillow. If this were not done, he would not be able to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l37" HPOS="840" VPOS="5733" WIDTH="3545" HEIGHT="104" BASELINE="845 5798 4385 5806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 5798 840 5824 4377 5837 4385 5806 4381 5741 845 5733 845 5798"/>
+                        </Shape>
+                        <String CONTENT="snare any more grouse or other small game. Other hunters would not give any"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l38" HPOS="840" VPOS="5845" WIDTH="3550" HEIGHT="109" BASELINE="845 5906 4390 5919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 5906 840 5941 4381 5954 4390 5919 4385 5858 845 5845 845 5906"/>
+                        </Shape>
+                        <String CONTENT="deer-meat to the father of a maturing girl, and he generally did not give any to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l39" HPOS="840" VPOS="5945" WIDTH="650" HEIGHT="117" BASELINE="845 6032 1490 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 6032 845 6062 1490 6053 1490 6023 1482 5962 936 5945 931 5945 927 5945 840 5967 845 6032"/>
+                        </Shape>
+                        <String CONTENT="other hunters."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l40" HPOS="1040" VPOS="6079" WIDTH="3354" HEIGHT="117" BASELINE="1044 6144 4394 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1044 6144 1040 6170 1317 6196 1321 6196 4390 6179 4394 6153 4390 6079 1044 6079 1044 6144"/>
+                        </Shape>
+                        <String CONTENT="Puberty of Boys. — The ceremonies which boys had to perform depended"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l41" HPOS="845" VPOS="6183" WIDTH="3549" HEIGHT="126" BASELINE="849 6253 4394 6270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 6253 845 6283 892 6309 897 6309 901 6309 4390 6300 4394 6270 4390 6209 3610 6209 3506 6183 3501 6183 849 6188 849 6253"/>
+                        </Shape>
+                        <String CONTENT="upon their aspirations. Those who desired to become great hunters had to prac-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l42" HPOS="845" VPOS="6309" WIDTH="3549" HEIGHT="108" BASELINE="849 6374 4394 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 6374 845 6404 4385 6417 4394 6387 4390 6322 849 6309 849 6374"/>
+                        </Shape>
+                        <String CONTENT="tise hunting and shooting in a ceremonial way. Those who desired to be warriors"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l43" HPOS="845" VPOS="6426" WIDTH="3549" HEIGHT="108" BASELINE="849 6495 4394 6508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 6495 845 6530 4385 6534 4394 6508 4390 6439 849 6426 849 6495"/>
+                        </Shape>
+                        <String CONTENT="prayed to the Sun to give them their wish, and performed mimic battles. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l44" HPOS="849" VPOS="6539" WIDTH="3545" HEIGHT="117" BASELINE="853 6604 4394 6621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 6604 849 6638 4385 6656 4394 6621 4390 6547 853 6539 853 6604"/>
+                        </Shape>
+                        <String CONTENT="would-be gambler danced, and played with gambling-sticks. Only warriors prayed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-159_l45" HPOS="849" VPOS="6660" WIDTH="3541" HEIGHT="125" BASELINE="853 6720 4390 6738" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 6720 849 6755 918 6781 923 6781 927 6781 1672 6764 1802 6785 1807 6785 4385 6772 4390 6738 4385 6677 853 6660 853 6720"/>
+                        </Shape>
+                        <String CONTENT="to the Sun. The others prayed to the Dawn of the Day. If a boy wanted to"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

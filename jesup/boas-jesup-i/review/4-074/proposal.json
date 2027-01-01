@@ -1,0 +1,313 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "232"
+    },
+    "1": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "2": {
+      "text": "Smith, Lewisia rediviva Pursh., Hydrophyllum occidentale Gray, Cnicus undulatus",
+      "as_printed": {
+        "Cnicus": "italic Cnicus, C-n-i-c-u-s (no h)"
+      },
+      "second": {
+        "83": {
+          "read": "Cnicus",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "Gray. The following roots, used by this division of the tribe, could not be"
+    },
+    "4": {
+      "text": "determined: xalaˊuxôza, wêˊtsamat, hatceˊus, xenaxain, sxaiˊim, upōˊpûqxîn,",
+      "native": "xalaˊuxôza wêˊtsamat hatceˊus xenaxain sxaiˊim upōˊpûqxîn",
+      "resolved": "ˊ = U+02CA | ô = o+U+0302 | ê = e+U+0302 | ō = o+U+0304 | û = u+U+0302 | î = i+U+0302",
+      "second": {
+        "92": {
+          "read": "upōˊpûqxîn,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "23": {
+          "read": "determined: xalaˊuxôza, wêˊtsamat,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "65": {
+          "read": "hatceˊus, xenaxain, sxaiˊim,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "sxwisêˊnak, kakwaˊmtca, qaˊlqîl. This last is said to grow under the ordinary",
+      "native": "sxwisêˊnak kakwaˊmtca qaˊlqîl",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "36": {
+          "read": "qaˊlqîl.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "15": {
+          "read": "sxwisêˊnak, kakwaˊmtca,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "root of Ferula dissoluta, and to be sweet, while the latter is bitter. The Lower"
+    },
+    "7": {
+      "text": "Fraser band use also roots of"
+    },
+    "8": {
+      "text": "Pteris aquilina L., var. lanu-"
+    },
+    "9": {
+      "text": "ginosa (Bory) Hook., and of"
+    },
+    "10": {
+      "text": "the following undetermined"
+    },
+    "11": {
+      "text": "plants: smîlmêˊl, sxyaiīˊam,",
+      "native": "smîlmêˊl sxyaiīˊam",
+      "resolved": "î = i+U+0302 | ê = e+U+0302 | ˊ = U+02CA | ī = i+U+0304",
+      "second": {
+        "44": {
+          "read": "smîlmêˊl,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "plants:",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "sxyaiīˊam,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "sciˊtco, tsiˊkwa. These last-",
+      "native": "sciˊtco tsiˊkwa",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "40": {
+          "read": "sciˊtco, tsiˊkwa. These",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "These last-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "named species were not much"
+    },
+    "14": {
+      "text": "in demand among the upper"
+    },
+    "15": {
+      "text": "division, who traded consid-"
+    },
+    "16": {
+      "text": "erable quantities of roots of"
+    },
+    "17": {
+      "text": "Lewisia rediviva Pursh. to"
+    },
+    "18": {
+      "text": "the lower band. The roots"
+    },
+    "19": {
+      "text": "of Typha latifolia L. are"
+    },
+    "20": {
+      "text": "occasionally eaten."
+    },
+    "21": {
+      "text": "Both the upper and lower"
+    },
+    "22": {
+      "text": "divisions used the fruit of"
+    },
+    "23": {
+      "text": "the following plants: service-"
+    },
+    "24": {
+      "text": "berry (Amelanchier alnifolia"
+    },
+    "25": {
+      "text": "Nutt.), of which six different"
+    },
+    "26": {
+      "text": "varieties are distinguished"
+    },
+    "27": {
+      "text": "(called stcûqemʼōˊe, sihuˊs,",
+      "native": "stcûqemʼōˊe sihuˊs",
+      "resolved": "û = u+U+0302 | ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "stcûqemʼōˊe,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "(called",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "sihuˊs,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "taxtexoˊxsa¹ or nqiêppuˊp-",
+      "native": "taxtexoˊxsa nqiêppuˊp-",
+      "resolved": "ˊ = U+02CA | ¹ = U+00B9 | ê = e+U+0302",
+      "second": {
+        "23": {
+          "read": "taxtexoˊxsa¹",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "nqiêppuˊp-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "sa, spîqpûˊq, and ʟîxihüˊza);",
+      "native": "sa spîqpûˊq ʟîxihüˊza",
+      "resolved": "î = i+U+0302 | û = u+U+0302 | ˊ = U+02CA | ʟ = U+029F | ü = u+U+0308",
+      "second": {
+        "29": {
+          "read": "sa, spîqpûˊq,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "81": {
+          "read": "ʟîxihüˊza);",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "5": {
+          "read": "sa, spîqpûˊq",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "whortleberrry (Vaccinium",
+      "misprint": {
+        "whortleberrry": "whortleberry"
+      }
+    },
+    "31": {
+      "text": "Myrtillus L., var. microphyl-",
+      "second": {
+        "55": {
+          "read": "L., var.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "lum Hook.); gooseberry",
+      "second": {
+        "95": {
+          "read": "rry",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "(Ribes sp.); Ribes lacustre"
+    },
+    "34": {
+      "text": "Poir; soapberry (Shepherdia Canadensis Nutt.); Oregon grape; Vaccinium mem-"
+    },
+    "35": {
+      "text": "branaceum Dougl.; choke-cherry (Prunus demissa Walpers), of which two"
+    },
+    "36": {
+      "text": "varieties are distinguished; bird-cherry (spaˊzsus¹); salmon-berry (Rubus Nutkanus",
+      "native": "spaˊzsus",
+      "resolved": "ˊ = U+02CA | ¹ = U+00B9",
+      "note": "small stray ink mark between 'are' and 'distinguished'",
+      "class": "artifact",
+      "second": {
+        "57": {
+          "read": "spaˊzsus¹);",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "Moç.); raspberry (Rubus sp.); Rubus leucodermis Dougl.; strawberry (Fra-",
+      "resolved": "ç = c+U+0327",
+      "second": {
+        "4": {
+          "read": "Moç.);",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "garia Californica Cham. and Schlecht); currant (Ribes Hudsonianum Rich.¹);",
+      "resolved": "¹ = U+00B9",
+      "second": {
+        "28": {
+          "read": "Cham.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "Cornus pubescens Nutt.; Sorbus sambucifolia (C. and S.) Roem; Lonicera in-"
+    },
+    "40": {
+      "text": "volucrata Banks (?); bearberry (Arctostaphylos Uva-ursi Spreng.); elderberry"
+    },
+    "41": {
+      "text": "(Sambucus Canadensis L.); Viburnum pauciflorum Pylaie; hawberry (Cratægus",
+      "resolved": "æ = U+00E6"
+    },
+    "42": {
+      "text": "rivularis Nutt.), of which two varieties are distinguished (aˊluska and nkwîˊtka);",
+      "native": "aˊluska nkwîˊtka",
+      "resolved": "ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "76": {
+          "read": "(aˊluska",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "nkwîˊtka);",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "Rosa gymnocarpa Nutt., of which three varieties are distinguished (stsᴇkaˊpᴇʟ,",
+      "native": "stsᴇkaˊpᴇʟ",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "92": {
+          "read": "(stsᴇkaˊpᴇʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "¹ Not much-used.",
+      "resolved": "¹ = U+00B9"
+    }
+  }
+}

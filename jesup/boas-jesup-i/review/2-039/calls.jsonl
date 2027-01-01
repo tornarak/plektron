@@ -9,3 +9,4 @@
 {"action": "zoom", "zoom": 2, "only": "3@99,39@99,40@99", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[3, 4077, 1583, 4776, 1730], [39, 4102, 6116, 4781, 6284], [40, 4115, 6237, 4785, 6410]], "reason": "check printed comma at line ends"}
 {"action": "zoom", "zoom": 4, "only": "38@88", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 4173, 5990, 4781, 6172]], "reason": "read Nuqai mark shape at 4x"}
 {"action": "pairs", "images": 1, "boxes": [["2-039", 38, 2512, 5990, 3116, 6172, 2], ["2-028", 54, 4214, 6363, 4998, 6514, 2]], "labels": ["38", "2-028"]}
+{"action": "pairs", "images": 1, "boxes": [["2-039", 38, 1730, 5990, 2513, 6172, 2], ["2-028", 53, 4661, 6276, 5200, 6427, 2]], "labels": ["38", "2-028"]}

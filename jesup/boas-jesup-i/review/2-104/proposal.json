@@ -1,0 +1,599 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "124"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "words of Kwakiutl derivation will become clear by a glance at the following"
+    },
+    "3": {
+      "text": "list, which contains words that can be proved to be of Kwakiutl origin: —"
+    },
+    "4": {
+      "text": "aˊʟokoala = shaman.",
+      "native": "aˊʟokoala",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F",
+      "meaning": {
+        "aˊʟokoala": "shaman"
+      },
+      "second": {
+        "55": {
+          "read": "=",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "24": {
+          "read": "aˊʟokoala =",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "81": {
+          "read": "shaman.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Alkᵘ = speaker.",
+      "native": "Alkᵘ",
+      "resolved": "ᵘ = U+1D58",
+      "meaning": {
+        "Alkᵘ": "speaker"
+      },
+      "second": {
+        "20": {
+          "read": "Alkᵘ =",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "speaker.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Ēˊmask˙în (p. 49) (Kwakiutl, Hēˊmask˙în) = Pōˊʟas.",
+      "native": "Ēˊmask˙în Hēˊmask˙în Pōˊʟas",
+      "resolved": "Ē = E+U+0304 | ē = e+U+0304 | ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | î = i+U+0302 | ʟ = U+029F",
+      "meaning": {
+        "Ēˊmask˙în": "the greatest chief",
+        "Hēˊmask˙în": "the greatest chief"
+      },
+      "note": "box spans two columns; Pōˊʟas. is a right-column entry",
+      "class": "layout",
+      "second": {
+        "13": {
+          "read": "Ēˊmask˙în (p. 49)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "ēˊmask˙în) =",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "46": {
+          "read": "(Kwakiutl,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "= Pōˊʟas.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "the greatest chief."
+    },
+    "8": {
+      "text": "Hauˊhau (p. 100) = a fabulous bird.",
+      "native": "Hauˊhau",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Hauˊhau": "a fabulous bird"
+      },
+      "second": {
+        "50": {
+          "read": "= a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "10": {
+          "read": "Hauˊhau",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "ʟʼāˊqoag˙ila = the copper maker.",
+      "native": "ʟʼāˊqoag˙ila",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "ʟʼāˊqoag˙ila": "the copper maker"
+      },
+      "second": {
+        "22": {
+          "read": "ʟʼāˊqoag˙ila =",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "ʟʼāˊqoag˙ila": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "10": {
+      "text": "ʟʼāˊqumêîks = sister of Masmasalāˊnîx (the",
+      "native": "ʟʼāˊqumêîks Masmasalāˊnîx",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA | ê = e+U+0302 | î = i+U+0302",
+      "meaning": {
+        "ʟʼāˊqumêîks": "sister of Masmasalāˊnîx"
+      },
+      "breakdown": {
+        "ʟʼāˊqumêîks": "ending, iks, designates “woman” in Kwakiutl"
+      },
+      "as_printed": {
+        "Masmasalāˊnîx": "scan shows nîx with circumflex",
+        "ʟʼāˊqumêîks": "the scan prints it so; looked at beside the near word by the coordinator"
+      },
+      "second": {
+        "73": {
+          "read": "Masmasalāˊnîx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "15": {
+          "read": "ʟʼāˊqumêîks =",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "52": {
+          "read": "of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "ending, îks, designates “woman” in Kwa-",
+      "native": "îks",
+      "meaning": {
+        "îks": "“woman”"
+      },
+      "second": {
+        "25": {
+          "read": "îks,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "resolved": "î = i+U+0302"
+    },
+    "12": {
+      "text": "kiutl)."
+    },
+    "13": {
+      "text": "ʟēqumaiiˊ = mythological name of deer.",
+      "native": "ʟēqumaiiˊ",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "ʟēqumaiiˊ": "mythological name of deer"
+      },
+      "second": {
+        "27": {
+          "read": "=",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "ʟēqumaiiˊ =",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "ʟēqumaiiˊ": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "14": {
+      "text": "Māˊlak˙ilaʟ.",
+      "native": "Māˊlak˙ilaʟ",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F",
+      "second": {
+        "50": {
+          "read": "Māˊlak˙ilaʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "Mᴇntsīˊt (p. 48).",
+      "native": "Mᴇntsīˊt",
+      "resolved": "ᴇ = U+1D07 | ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "24": {
+          "read": "Mᴇntsīˊt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Mīaˊltoa = the country of the salmon (p. 38)",
+      "native": "Mīaˊltoa",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Mīaˊltoa": "the country of the salmon"
+      },
+      "second": {
+        "21": {
+          "read": "= the",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "Mīaˊltoa = the",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "(Kwakiutl, mē) = salmon.",
+      "native": "mē",
+      "resolved": "ē = e+U+0304",
+      "meaning": {
+        "mē": "salmon"
+      },
+      "second": {
+        "56": {
+          "read": "mē) =",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "21": {
+          "read": "(Kwakiutl,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "salmon.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "Nōˊakila (pp. 49, 66).",
+      "native": "Nōˊakila",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "30": {
+          "read": "Nōˊakila (pp.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Nōˊakila": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "19": {
+      "text": "Ōˊʼmeaʟk˙as (p. 70) = the real Ōʼmeāʟ.",
+      "native": "Ōˊʼmeaʟk˙as Ōʼmeāʟ",
+      "resolved": "Ō = O+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ʟ = U+029F | ˙ = U+02D9 | ā = a+U+0304",
+      "meaning": {
+        "Ōˊʼmeaʟk˙as": "the real Ōˊmeäʟ"
+      },
+      "second": {
+        "14": {
+          "read": "Ōˊʼmeaʟk˙as (p.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "53": {
+          "read": "70) = the",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "Ōʼmeāʟ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "real",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Ōˊʼmeaʟk˙as": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "20": {
+      "text": "Ōˊʼmeaʟmai (p. 70).",
+      "native": "Ōˊʼmeaʟmai",
+      "resolved": "Ō = O+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ʟ = U+029F",
+      "second": {
+        "25": {
+          "read": "Ōˊʼmeaʟmai (p.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Ōmqʼōmkīˊlik˙a (p. 33) (Kwakiutl, Qʼōˊmqʼōm-",
+      "native": "Ōmqʼōmkīˊlik˙a Qʼōˊmqʼōm-",
+      "resolved": "Ō = O+U+0304 | ō = o+U+0304 | ī = i+U+0304 | ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "Ōmqʼōmkīˊlik˙a": "the wealthiest one"
+      },
+      "as_printed": {
+        "Ōmqʼōmkīˊlik˙a": "scan shows macron on i and stress after i"
+      },
+      "second": {
+        "16": {
+          "read": "Ōmqʼōmkīˊlik˙a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "(Kwakiutl, Qʼōˊmqʼōm-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "kilik˙a) = the wealthiest one.",
+      "native": "kilik˙a",
+      "resolved": "˙ = U+02D9",
+      "second": {
+        "32": {
+          "read": "= the",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "13": {
+          "read": "kilik˙a)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "Qanāatslaˊqs (p. 49).",
+      "native": "Qanāatslaˊqs",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "29": {
+          "read": "Qanāatslaˊqs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Qanāatslaˊqs": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "24": {
+      "text": "Qʼōmōˊqoa (p. 52) = the wealthy one.",
+      "native": "Qʼōmōˊqoa",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Qʼōmōˊqoa": "the wealthy one"
+      },
+      "second": {
+        "12": {
+          "read": "Qʼōmōˊqoa (p.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "51": {
+          "read": "52) = the",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Qʼōˊmqūtîs (p. 49) = rich at opposite side of",
+      "native": "Qʼōˊmqūtîs",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ū = u+U+0304 | î = i+U+0302",
+      "meaning": {
+        "Qʼōˊmqūtîs": "rich at opposite side of river"
+      },
+      "second": {
+        "11": {
+          "read": "Qʼōˊmqūtîs (p.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "43": {
+          "read": "49) =",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "river."
+    },
+    "27": {
+      "text": "Qʼōˊmtsiwa (p. 33) = wealthy at mouth of river.",
+      "native": "Qʼōˊmtsiwa",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Qʼōˊmtsiwa": "wealthy at mouth of river"
+      },
+      "second": {
+        "19": {
+          "read": "Qʼōˊmtsiwa (p. 33)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "41": {
+          "read": "(p. 33) =",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "Smaiˊyakila (p. 29) = the one who must be",
+      "native": "Smaiˊyakila",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Smaiˊyakila": "the one who must be worshipped"
+      },
+      "second": {
+        "50": {
+          "read": "29) = the",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "13": {
+          "read": "Smaiˊyakila (p.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "worshipped."
+    },
+    "30": {
+      "text": "sīˊsiuʟ = a fabulous fish or snake (pp. 28,",
+      "native": "sīˊsiuʟ",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "meaning": {
+        "sīˊsiuʟ": "a fabulous fish or snake"
+      },
+      "second": {
+        "10": {
+          "read": "sīˊsiuʟ =",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "44, 48)."
+    },
+    "32": {
+      "text": "Smayalōˊoʟla (p. 29).",
+      "native": "Smayalōˊoʟla",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "29": {
+          "read": "Smayalōˊoʟla (",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "Tʼōˊpewas (p. 97) = the fawn.",
+      "native": "Tʼōˊpewas",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Tʼōˊpewas": "the fawn"
+      },
+      "second": {
+        "64": {
+          "read": "97) = the",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "16": {
+          "read": "Tʼōˊpewas (p.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "Winwīˊna (p. 38) = war.",
+      "native": "Winwīˊna",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Winwīˊna": "war"
+      },
+      "second": {
+        "76": {
+          "read": "=",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "17": {
+          "read": "Winwīˊna (p.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "= war.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "Waˊk˙itᴇmai (p. 50) = the greatest river.",
+      "native": "Waˊk˙itᴇmai",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+      "meaning": {
+        "Waˊk˙itᴇmai": "the greatest river"
+      },
+      "second": {
+        "50": {
+          "read": "50) = the",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "13": {
+          "read": "Waˊk˙itᴇmai (p.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Waˊk˙itᴇmai": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "36": {
+      "text": "With these names and customs the clan traditions must have found their"
+    },
+    "37": {
+      "text": "way to the Bella Coola, but their social organization differed fundamentally"
+    },
+    "38": {
+      "text": "from that of the Bella Bella branch of the Kwakiutl. While the latter,"
+    },
+    "39": {
+      "text": "owing to intimate contact with the northern tribes, had adopted the four-clan"
+    },
+    "40": {
+      "text": "system with prevalent maternal descent, the Bella Coola were still distinctly"
+    },
+    "41": {
+      "text": "divided into village communities that were not exogamic. It seems very likely"
+    },
+    "42": {
+      "text": "that the jealousy with which the ownership of a clan tradition was guarded"
+    },
+    "43": {
+      "text": "by the Coast tribes was very early introduced among the Bella Coola. Two"
+    },
+    "44": {
+      "text": "means were available for preventing outsiders from acquiring the traditions."
+    },
+    "45": {
+      "text": "Among the Coast tribes with prevailing maternal institutions, among whom a"
+    },
+    "46": {
+      "text": "limited number of clans existed, the ordinary law of inheritance was sufficient"
+    },
+    "47": {
+      "text": "to retain the tradition inside of the clan. Not so among the Bella Coola."
+    },
+    "48": {
+      "text": "If their organization at an early time was similar to that of the Coast Salish,"
+    },
+    "49": {
+      "text": "it is likely that the child was counted as well a member of the father’s as"
+    },
+    "50": {
+      "text": "of the mother’s family, although the young woman generally moved to the"
+    },
+    "51": {
+      "text": "village occupied by her husband. If the child belonged to the families of"
+    },
+    "52": {
+      "text": "both parents, it had the right to use the tradition of either family; and"
+    },
+    "53": {
+      "text": "consequently in the course of a few generations, the traditions acquired by"
+    },
+    "54": {
+      "text": "each family would have spread practically over the whole tribe. There were"
+    },
+    "55": {
+      "text": "only two methods possible to avoid this result. The one was to prevent"
+    },
+    "56": {
+      "text": "marriages outside the village community; and this method would seem to"
+    },
+    "57": {
+      "text": "have been most natural for a tribe organized in village communities, members"
+    },
+    "58": {
+      "text": "of which were allowed to intermarry. The other method would have been"
+    },
+    "59": {
+      "text": "to regulate the laws of inheritance in such a way that the child had to"
+    }
+  }
+}

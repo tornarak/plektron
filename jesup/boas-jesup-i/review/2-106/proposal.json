@@ -1,0 +1,177 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "126"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "contradiction is inherent in all the mythologies of the North Pacific coast,"
+    },
+    "3": {
+      "text": "they nowhere reach such a degree as among the Bella Coola; and I presume"
+    },
+    "4": {
+      "text": "the fact that the traditions are kept secret by the various families accounts"
+    },
+    "5": {
+      "text": "for this curious condition."
+    },
+    "6": {
+      "text": "The prayers of the Bella Coola directed to Sᴇnx or Tāˊata bear a",
+      "native": "Sᴇnx Tāˊata",
+      "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "70": {
+          "read": "Sᴇnx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "84": {
+          "read": "Tāˊata",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "remarkable resemblance to the prayers of the Tsimshian addressed to Laxha,"
+    },
+    "8": {
+      "text": "the sky. In both tribes we find the idea that when the Sun wipes his face"
+    },
+    "9": {
+      "text": "it will be clear weather, and man will be happy; consequently the prayer to"
+    },
+    "10": {
+      "text": "the deity “to wipe his face” occurs quite often."
+    },
+    "11": {
+      "text": "One of the most important customs that the Bella Coola borrowed from"
+    },
+    "12": {
+      "text": "the Coast tribes is the kūˊsiut ceremonial, with which are connected the",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA"
+    },
+    "13": {
+      "text": "various secret societies, particularly the custom of ceremonial cannibalism."
+    },
+    "14": {
+      "text": "The ceremonies and the paraphernalia used by the Bella Coola and by the"
+    },
+    "15": {
+      "text": "Kwakiutl are practically identical. I told above (p. 34) the legend explaining"
+    },
+    "16": {
+      "text": "the origin of cannibalism. Among the Bella Bella and Kwakiutl, another"
+    },
+    "17": {
+      "text": "tradition is told to explain the origin of this custom. The tradition tells of a"
+    },
+    "18": {
+      "text": "spirit called Baxbakualanuxsīˊwaē, who lives in the forest, and who initiates the",
+      "native": "Baxbakualanuxsīˊwaē",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "doubt": {
+        "Baxbakualanuxsīˊwaē": "the barred vowel may be ɪ (U+026A) with macron rather than i"
+      },
+      "second": {
+        "29": {
+          "read": "Baxbakualanuxsīˊwaē,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "members of the Cannibal Society. The series of traditions clustering around"
+    },
+    "20": {
+      "text": "this being differ fundamentally from those referring to the Cannibal Society"
+    },
+    "21": {
+      "text": "of the Bella Coola. The custom has also spread to the Tsimshian, who say"
+    },
+    "22": {
+      "text": "that the secret societies were introduced by a hunter who was taken into the"
+    },
+    "23": {
+      "text": "inside of a cliff by a white bear. Inside he saw a house, in which the"
+    },
+    "24": {
+      "text": "various societies were performing their ceremonies. It appears, therefore,"
+    },
+    "25": {
+      "text": "that the same ritual which is practised by three distinct tribes is explained"
+    },
+    "26": {
+      "text": "by three fundamentally distinct myths; and we must conclude that in this"
+    },
+    "27": {
+      "text": "case the ritual is older than the myth,—that the latter has been invented in",
+      "second": {
+        "51": {
+          "read": "myth,—that",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "order to explain customs that were borrowed from foreign tribes, so that the"
+    },
+    "29": {
+      "text": "ritual is the primary phenomenon, while the myth is secondary.¹"
+    },
+    "30": {
+      "text": "These considerations explain some of the psychological motives for the"
+    },
+    "31": {
+      "text": "development of certain traditions and myths, as well as the curious incon-"
+    },
+    "32": {
+      "text": "sistency of the clan traditions of the Bella Coola. They do not, however,"
+    },
+    "33": {
+      "text": "explain the most fundamental characteristic of the traditions of the tribe. I",
+      "second": {
+        "94": {
+          "read": "tribe. I",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "pointed out in the third chapter of this paper, that, notwithstanding the"
+    },
+    "35": {
+      "text": "numerous contradictions contained in family legends, the conception of the"
+    },
+    "36": {
+      "text": "word and the functions of the various deities are so well defined that we"
+    },
+    "37": {
+      "text": "must consider the mythology of this tribe vastly superior to that of the"
+    },
+    "38": {
+      "text": "neighboring tribes. While the latter believe in a great many spirits which"
+    },
+    "39": {
+      "text": "are not co-ordinated, we have here a system of deities. The existence of a"
+    },
+    "40": {
+      "text": "systematic mythology among the Bella Coola proves that under favorable"
+    },
+    "41": {
+      "text": "conditions the advance from the lower forms of beliefs to higher forms may"
+    },
+    "42": {
+      "text": "be a very rapid one."
+    },
+    "43": {
+      "text": "¹ See Report of the U. S. National Museum for 1895, pp. 660 ff."
+    }
+  }
+}

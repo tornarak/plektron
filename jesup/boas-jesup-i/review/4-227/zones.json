@@ -1,0 +1,13 @@
+{"ref": "4-227",
+ "reviewed": {"file": "mz/zones/jesup-i-4-227.xml",
+              "bands_sha256": "9c260642e03bfc024a49fbae2fd901c371f43ec85d3c9d08a99c37372c8ef3e5",
+              "lines_sha256": "1423952161d0f53cf71b840719e43bbe0f6deaa2c99b929b7622a20386867302"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens at hpos 329, flush with line 3 (333) and line 4 (325) and the body margin: it continues a paragraph from the preceding page ('One song is called the cricket song'), so no opening indent and MainZone-Continued, per the type description."},
+   {"op": "split", "line": 5, "label": "MainZone-P",
+    "why": "line 5 'DANCING. — Some of their dances…' is indented to hpos 528 against the margin ~329: an indent measured in lines list, so it opens a paragraph (the small-capital head running into its paragraph is that paragraph's own first line, MainZone-P)."}
+ ],
+ "notes": [],
+ "questions": []}

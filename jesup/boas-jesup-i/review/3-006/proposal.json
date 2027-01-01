@@ -1,0 +1,173 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "130"
+    },
+    "1": {
+      "text": "SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+      "resolved": "Æ = U+00C6",
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature printed; old spelling, brief's own ARCHÆOLOGY"
+      }
+    },
+    "2": {
+      "text": "In July, 1897, the Jesup North Pacific Expedition made a series of explora-"
+    },
+    "3": {
+      "text": "tions in this vicinity. The following descriptions are based upon these explorations,"
+    },
+    "4": {
+      "text": "which were carried on by the writer. The accompanying illustrations are from"
+    },
+    "5": {
+      "text": "drawings by Mr. R. Weber. In the field, assistance was rendered by Mr. Charles"
+    },
+    "6": {
+      "text": "Hill-Tout of Vancouver, who for many years has been much interested in the"
+    },
+    "7": {
+      "text": "antiquities of British Columbia, and whose ‘Later Prehistoric Man in British"
+    },
+    "8": {
+      "text": "Columbia,’¹ is the first résumé of British Columbian archæology. Mr. J. J.",
+      "resolved": "é = e+U+0301",
+      "doubt": {
+        "résumé": "acute accent over both e's (e+U+0301), keyed with listed mark ˊ U+02CA"
+      },
+      "second": {
+        "38": {
+          "read": "résumé",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Oakes assisted in excavating, and explored the graves which he discovered on a"
+    },
+    "10": {
+      "text": "Chinaman’s ranch, finding several important specimens."
+    },
+    "11": {
+      "text": "The explorations were largely confined to the main burial-place and village-"
+    },
+    "12": {
+      "text": "site, situated on the sand-hill that is found along a terrace between the cañons of",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "93": {
+          "read": "cañons",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "the Fraser and Thompson Rivers and immediately to the north of their confluence"
+    },
+    "14": {
+      "text": "(Plate XIII). This is by far the most important site near Lytton. The hill is"
+    },
+    "15": {
+      "text": "about a hundred feet above the river, and is approximately five hundred feet in"
+    },
+    "16": {
+      "text": "length by two hundred feet in breadth. A large pine-tree is growing on the crest"
+    },
+    "17": {
+      "text": "of the hill, in the middle of the burial-place. An Indian trail passes to the west"
+    },
+    "18": {
+      "text": "of the area, and the government road bounds it on the east. No definite age can"
+    },
+    "19": {
+      "text": "be assigned to any of the remains secured, as the wind, which sweeps strongly up"
+    },
+    "20": {
+      "text": "the cañon of the Fraser River, is continually shifting the light, dry sand from",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "8": {
+          "read": "cañon",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "place to place. It uncovers the graves, disarranges them, and sometimes re-covers"
+    },
+    "22": {
+      "text": "the remains. Miners and Indians often camp at this site; and the objects left or"
+    },
+    "23": {
+      "text": "lost by them are scattered on the surface, and often covered by the blowing sand."
+    },
+    "24": {
+      "text": "All these objects must be distinguished from the undisturbed burials of the"
+    },
+    "25": {
+      "text": "prehistoric people. The surface is strewn with human bones which have been"
+    },
+    "26": {
+      "text": "uncovered by the wind. There are also scattered about shell beads, wedges"
+    },
+    "27": {
+      "text": "made of antler, scrapers and chipped points of stone such as are used for arrows"
+    },
+    "28": {
+      "text": "and knives, grinding-stones, celts, and other material similar to that found in the"
+    },
+    "29": {
+      "text": "graves. There is a large box at this place, in which the Indians deposit the"
+    },
+    "30": {
+      "text": "bones and objects as they are uncovered by the wind, but sometimes they bury"
+    },
+    "31": {
+      "text": "them. The bones they consider to be those of Indians, although they do not"
+    },
+    "32": {
+      "text": "know whether they are of their own ancestors or not. It is reasonably certain,"
+    },
+    "33": {
+      "text": "judging from the complete absence of European objects in the undisturbed"
+    },
+    "34": {
+      "text": "graves, that they antedate contact with the whites. A number of them must be"
+    },
+    "35": {
+      "text": "several hundred years old."
+    },
+    "36": {
+      "text": "Extending to the north from the hill, and on the same terrace, were found"
+    },
+    "37": {
+      "text": "old hearths, indicated by broken and crackled firestones, large slabs of grinding-"
+    },
+    "38": {
+      "text": "stones, and remains of underground houses. A few human bones were secured"
+    },
+    "39": {
+      "text": "from the edge of a gravel-pit made by miners near an Indian cemetery known to",
+      "note": "black ink speck above the e in 'edge'",
+      "class": "artifact"
+    },
+    "40": {
+      "text": "be modern by the portions of the fence which still remain."
+    },
+    "41": {
+      "text": "Southward from the sand-hill, on the level of the terrace, were found traces"
+    },
+    "42": {
+      "text": "of similar hearths, charcoal, and rolls of birch-bark partly burned. Here were"
+    },
+    "43": {
+      "text": "also remains of underground houses. There were two large bowlders which the"
+    },
+    "44": {
+      "text": "¹ Transactions of the Royal Society of Canada, Second Series, Vol. I, Section II, 1895, pp. 103-122."
+    }
+  }
+}

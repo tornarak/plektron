@@ -1,0 +1,190 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "154"
+    },
+    "1": {
+      "text": "SMITH, ARCHÆOLOGY OF LYTTON, BRITISH COLUMBIA.",
+      "as_printed": {
+        "ARCHÆOLOGY": "ligature Æ"
+      }
+    },
+    "2": {
+      "text": "two others are marked on one of the flat sides with cross-lines. They are called"
+    },
+    "3": {
+      "text": "‘men.’ . . . One of them is tied with a small string in the middle. . . . The",
+      "second": {
+        "6": {
+          "read": "‘men.’ . . .",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "8": {
+          "read": "‘men.’ . . .",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "middle. . . .",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "86": {
+          "read": "middle. . . .",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "game is played by two persons. According to the value of the stakes,"
+    },
+    "5": {
+      "text": "thirty or forty sticks are placed between the players. One begins to"
+    },
+    "6": {
+      "text": "throw. When all the marked faces are either up or down he wins"
+    },
+    "7": {
+      "text": "two sticks. If the faces of the two ‘men’",
+      "second": {
+        "93": {
+          "read": "two ‘men’",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "are up, of the two ‘women’ down, or vice",
+      "second": {
+        "56": {
+          "read": "‘women’",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "versâ, he wins one stick. When the face of the",
+      "resolved": "â = a+U+0302",
+      "second": {
+        "7": {
+          "read": "versâ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "[marked tooth] is up, all others down, or vice"
+    },
+    "11": {
+      "text": "versâ, he wins four sticks. Whoever wins a",
+      "resolved": "â = a+U+0302",
+      "second": {
+        "7": {
+          "read": "versâ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "stick goes on playing. When one of the play-"
+    },
+    "13": {
+      "text": "ers has obtained all the sticks he has won the"
+    },
+    "14": {
+      "text": "stake.”"
+    },
+    "15": {
+      "text": "The astragalus bone of the deer (Fig. 101)"
+    },
+    "16": {
+      "text": "is frequently found, and possibly it was used by"
+    },
+    "17": {
+      "text": "these people, as it was farther east, for dice in"
+    },
+    "18": {
+      "text": "gambling."
+    },
+    "19": {
+      "text": "The tube with a hole in the side, made of a bird bone, and"
+    },
+    "20": {
+      "text": "shown in Fig. 102, may have been used as a whistle"
+    },
+    "21": {
+      "text": "or as a drinking-tube. If for the latter purpose, it"
+    },
+    "22": {
+      "text": "may have been attached to the owner by a string"
+    },
+    "23": {
+      "text": "fastened into this hole. The smaller end is worn"
+    },
+    "24": {
+      "text": "smooth, while the larger end shows how the bone"
+    },
+    "25": {
+      "text": "was partly cut through and then broken"
+    },
+    "26": {
+      "text": "off. A number of small tubes made of"
+    },
+    "27": {
+      "text": "bird bones were also found. They vary"
+    },
+    "28": {
+      "text": "from one to five inches in length, and"
+    },
+    "29": {
+      "text": "some of them bear one or more rows of"
+    },
+    "30": {
+      "text": "notches or tally-marks. Some of the"
+    },
+    "31": {
+      "text": "ends have been partly cut through and"
+    },
+    "32": {
+      "text": "then broken off, and a few are worn"
+    },
+    "33": {
+      "text": "smooth, the bone being polished for a"
+    },
+    "34": {
+      "text": "little distance along its surface. Sticks"
+    },
+    "35": {
+      "text": "of a similar shape are used in gambling"
+    },
+    "36": {
+      "text": "among the coast Indians."
+    },
+    "37": {
+      "text": "Fragments of the shells of Pecten"
+    },
+    "38": {
+      "text": "caurinus may be parts of rattles similar"
+    },
+    "39": {
+      "text": "to those used in the dances of the coast"
+    },
+    "40": {
+      "text": "Indians of to-day, and it is possible that"
+    },
+    "41": {
+      "text": "the perforated specimens shown in Figs."
+    },
+    "42": {
+      "text": "92 and 93 were also strung for use as"
+    },
+    "43": {
+      "text": "rattles."
+    },
+    "44": {
+      "text": "The practice of smoking is indicated"
+    }
+  }
+}

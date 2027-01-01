@@ -1,0 +1,316 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE VII."
+    },
+    "1": {
+      "text": "Cross-hachure indicates black; vertical hachure. red; horizontal, blue; diagonal, green; dots, orange:",
+      "misprint": {
+        "hachure.": "hachure,"
+      },
+      "note": "asterism of three asterisks at line head",
+      "class": "print",
+      "second": {
+        "8": {
+          "read": "⁂ Cross-hachure",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "white, natural color of wood."
+    },
+    "3": {
+      "text": "Fig. 1. — Mask representing Sᴇnx (front and profile). Natural color, nostrils red, eye-",
+      "native": "Sᴇnx",
+      "resolved": "ᴇ = U+1D07",
+      "as_printed": {
+        "representing": "the scan prints n before g"
+      },
+      "second": {
+        "23": {
+          "read": "representing",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "34": {
+          "read": "Sᴇnx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "brows black. Height, 29 inches. Cat. No. 16/1398.",
+      "second": {
+        "91": {
+          "read": "16/1398.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Fig. 2. — Mask representing Aʟkʼuntāˊm (front and profile). Natural color, nostrils red,",
+      "native": "Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "Fig. 2. — Mask representing {Al_ka_1unta='m} (front and profile). Natural color, nostrils red,",
+      "second": {
+        "37": {
+          "read": "Aʟkʼuntāˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "eyebrows black. Height, 30 inches. Cat. No. 16/1399.",
+      "second": {
+        "92": {
+          "read": "16/1399.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Fig. 3. — Mask representing the Singer of the House of Myths. Blue, red, black."
+    },
+    "8": {
+      "text": "Height, 15 inches. Cat. No. 16/1424.",
+      "second": {
+        "88": {
+          "read": "16/1424.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Fig. 4. — Mask representing Snūʟkʼulx˙āˊls (front and profile). Natural color, black.",
+      "native": "Snūʟkʼulx˙āˊls",
+      "resolved": "ū = u+U+0304 | ʟ = U+029F | ʼ = U+02BC | ˙ = U+02D9 | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "13": {
+          "read": "4.—Mask",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "41": {
+          "read": "Snūʟkʼulx˙āˊls",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Height, 23 inches. Cat. No. 16/1423.",
+      "second": {
+        "88": {
+          "read": "16/1423.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "Fig. 5. — Mask representing K˙x˙êx˙êk˙nêˊm (front and profile). Natural color, black.",
+      "native": "K˙x˙êx˙êk˙nêˊm",
+      "resolved": "˙ = U+02D9 | ê = e+U+0302 | ˊ = U+02CA",
+      "as_typed": "Fig. 5. — Mask representing {?K*x*e+x*e+k*ne+'m} (front and profile). Natural color, black.",
+      "second": {
+        "41": {
+          "read": "K˙x˙êx˙êk˙nêˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "Height, 13 inches. Cat. No. 16/1422.",
+      "second": {
+        "88": {
+          "read": "Cat. No. 16/1422.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "Fig. 6. — Mask representing Sîx˙sēk˙îlaiˊx˙ (front and profile). Natural color, black.",
+      "native": "Sîx˙sēk˙îlaiˊx˙",
+      "resolved": "î = i+U+0302 | ˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA",
+      "as_typed": "Fig. 6. — Mask representing {?Si+x*se=k*i+lai'x*} (front and profile). Natural color, black.",
+      "second": {
+        "41": {
+          "read": "Sîx˙sēk˙îlaiˊx˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Height, 31 inches. Cat. No. 16/1415.",
+      "second": {
+        "88": {
+          "read": "16/1415.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "Fig. 7. — Double mask representing Nusnēˊneqʼals (opened, closed, and profile of inner",
+      "native": "Nusnēˊneqʼals",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ʼ = U+02BC",
+      "second": {
+        "48": {
+          "read": "Nusnēˊneqʼals",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "mask). Inner face, red, blue, and black; inner side of wings, black and red;"
+    },
+    "17": {
+      "text": "outer face, black, red, blue. Height, 14 inches. Cat. No. 16/1416.",
+      "second": {
+        "93": {
+          "read": "16/1416.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "Fig. 8. — Mask representing Snoōˊlᴇxᴇlts Aʟkʼuntāˊm (the deer). Nostrils and mouth,",
+      "native": "Snoōˊlᴇxᴇlts Aʟkʼuntāˊm",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304",
+      "meaning": {
+        "Snoōˊlᴇxᴇlts Aʟkʼuntāˊm": "the deer"
+      },
+      "as_typed": "Fig. 8. — Mask representing {?Snoo='le_xe_lts} {Al_ka_1unta='m} (the deer). Nostrils and mouth,",
+      "second": {
+        "47": {
+          "read": "Snoōˊlᴇxᴇlts Aʟkʼuntāˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "red; forehead and eye region, blue; eyebrows, eyes, nose, black; rest, natural"
+    },
+    "20": {
+      "text": "color. Height, 9 inches. Cat. No. 16/1426.",
+      "second": {
+        "90": {
+          "read": "16/1426.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "Fig. 9. — Mask representing Snîtsmaˊna. Natural color, black, spots blue, lines red.",
+      "native": "Snîtsmaˊna",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA",
+      "as_typed": "Fig. 9. — Mask representing {?Sni+tsma'na}. Natural color, black, spots blue, lines red.",
+      "second": {
+        "40": {
+          "read": "Snîtsmaˊna.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Height, 9 1/2 inches. Cat. No. 16/1419.",
+      "second": {
+        "27": {
+          "read": "Height, 9½ inches.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "89": {
+          "read": "Cat. No. 16/1419.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "Fig. 10. — Mask representing Aiaʟilāˊaxa (front and profile). Black, blue, red. Height,",
+      "native": "Aiaʟilāˊaxa",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "39": {
+          "read": "Aiaʟilāˊaxa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "10 1/2 inches. Cat. No. 16/1420.",
+      "second": {
+        "9": {
+          "read": "10½ inches.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "Cat. No. 16/1420.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Fig. 11. — Mask representing Aiaʟilāˊaxa (front and profile). Red, green, black. Height,",
+      "native": "Aiaʟilāˊaxa",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "Fig. 11. — Mask representing {?Aial_ila='axa} (front and profile). Red, green, black. Height,",
+      "second": {
+        "39": {
+          "read": "Aiaʟilāˊaxa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "10 inches. Cat. No. 16/1421.",
+      "second": {
+        "85": {
+          "read": "1̄ 1/4 6/2 1̄.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "Fig. 12. — Mask representing Sʼanōʟx˙muʟaˊlt. Natural color, black, orange. Height,",
+      "native": "Sʼanōʟx˙muʟaˊlt",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ʟ = U+029F | ˙ = U+02D9 | ˊ = U+02CA",
+      "as_typed": "Fig. 12. — Mask representing {?Sa_1ano=l_x*mul_a'lt}. Natural color, black, orange. Height,",
+      "second": {
+        "44": {
+          "read": "Sʼanōʟx˙muʟaˊlt.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "9 inches. Cat. No. 16/1417.",
+      "second": {
+        "85": {
+          "read": "1̄ 1/4 6/1 7̄.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "Fig. 13. — Mask representing Sʼanōʟx˙muʟaˊlt. Blue, black, red, natural color. Height,",
+      "native": "Sʼanōʟx˙muʟaˊlt",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ʟ = U+029F | ˙ = U+02D9 | ˊ = U+02CA",
+      "as_typed": "Fig. 13. — Mask representing {?Sa_1ano=l_x*mul_a'lt}. Blue, black, red, natural color. Height,",
+      "second": {
+        "43": {
+          "read": "Sʼanōʟx˙muʟaˊlt.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "10 inches. Cat. No. 16/1418.",
+      "second": {
+        "85": {
+          "read": "1̄ 1/4 6/1 8̄.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

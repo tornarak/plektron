@@ -1,0 +1,139 @@
+{
+ "ref": "5-016",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-5-016.xml",
+  "bands_sha256": "fab64de616175733264ff5bf97a2fa2284e1b24fc1cb3e7fe2f0aed4a47eb3a7",
+  "lines_sha256": "e9feceef34f5c3a9a35307fe9885b18e77741efc5621f8f082197dbae38df20b"
+ },
+ "bands": 23,
+ "edits": [
+  {
+   "op": "split",
+   "line": 3,
+   "label": "MainZone-Other",
+   "why": "The explanation of a plate sets each Fig. entry as a band of its own; line 3 opens FIG. 2 inside the band holding lines 1-10."
+  },
+  {
+   "op": "split",
+   "line": 5,
+   "label": "MainZone-Other",
+   "why": "Each Fig. entry is a band of its own; line 5 opens FIG. 3 inside the band holding lines 1-10."
+  },
+  {
+   "op": "split",
+   "line": 7,
+   "label": "MainZone-Other",
+   "why": "Each Fig. entry is a band of its own; line 7 opens FIG. 4 inside the band holding lines 1-10."
+  },
+  {
+   "op": "split",
+   "line": 9,
+   "label": "MainZone-Other",
+   "why": "Each Fig. entry is a band of its own; line 9 opens FIG. 5 inside the band holding lines 1-10."
+  },
+  {
+   "op": "relabel",
+   "band": 4,
+   "label": "MainZone-Other",
+   "why": "Lines 11-14 are the single FIG. 6 entry of the plate explanation, a MainZone-Other band, not a paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 5,
+   "why": "Line 13 continues the FIG. 6 entry begun at line 11; merge into the FIG. 6 band above."
+  },
+  {
+   "op": "merge",
+   "band": 6,
+   "why": "Line 14 continues the FIG. 6 entry begun at line 11; merge into the FIG. 6 band above."
+  },
+  {
+   "op": "relabel",
+   "band": 7,
+   "label": "MainZone-Other",
+   "why": "Lines 15-17 are the single FIG. 7 entry of the plate explanation, a MainZone-Other band, not a paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 8,
+   "why": "Line 16 continues the FIG. 7 entry begun at line 15; merge into the FIG. 7 band above."
+  },
+  {
+   "op": "merge",
+   "band": 9,
+   "why": "Line 17 continues the FIG. 7 entry begun at line 15; merge into the FIG. 7 band above."
+  },
+  {
+   "op": "relabel",
+   "band": 11,
+   "label": "MainZone-Other",
+   "why": "Lines 20-22 are the single FIG. 9 entry of the plate explanation, a MainZone-Other band, not a paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 12,
+   "why": "Line 21 continues the FIG. 9 entry begun at line 20; merge into the FIG. 9 band above."
+  },
+  {
+   "op": "merge",
+   "band": 13,
+   "why": "Line 22 continues the FIG. 9 entry begun at line 20; merge into the FIG. 9 band above."
+  },
+  {
+   "op": "relabel",
+   "band": 14,
+   "label": "MainZone-Other",
+   "why": "Lines 23-24 are the single FIG. 10 entry of the plate explanation, a MainZone-Other band, not a paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 15,
+   "why": "Line 24 continues the FIG. 10 entry begun at line 23; merge into the FIG. 10 band above."
+  },
+  {
+   "op": "relabel",
+   "band": 16,
+   "label": "MainZone-Other",
+   "why": "Lines 25-27 are the single FIG. 11 entry of the plate explanation, a MainZone-Other band, not a paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 17,
+   "why": "Lines 26-27 continue the FIG. 11 entry begun at line 25; merge into the FIG. 11 band above."
+  },
+  {
+   "op": "relabel",
+   "band": 19,
+   "label": "MainZone-Other",
+   "why": "Lines 30-32 are the single FIG. 13 entry of the plate explanation, a MainZone-Other band, not a paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 20,
+   "why": "Line 31 continues the FIG. 13 entry begun at line 30; merge into the FIG. 13 band above."
+  },
+  {
+   "op": "merge",
+   "band": 21,
+   "why": "Line 32 continues the FIG. 13 entry begun at line 30; merge into the FIG. 13 band above."
+  },
+  {
+   "op": "relabel",
+   "band": 22,
+   "label": "MainZone-Other",
+   "why": "Lines 33-34 are the single FIG. 14 entry of the plate explanation, a MainZone-Other band, not a paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 23,
+   "why": "Line 34 continues the FIG. 14 entry begun at line 33; merge into the FIG. 14 band above."
+  },
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "Empty: only a printed rule. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

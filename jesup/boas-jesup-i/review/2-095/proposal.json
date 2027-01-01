@@ -1,0 +1,271 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "footnotes": {
+    "note": "Note 1's reference mark is on the preceding page; note 2 is referenced on line 5."
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "115"
+    },
+    "2": {
+      "text": "tradition of the Awīˊk˙ʼenôx as an explanation of the ceremonial. The only",
+      "native": "Awīˊk˙ʼenôx",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ô = o+U+0302",
+      "as_printed": {
+        "Awīˊk˙ʼenôx": "ī with macron, e short with no macron"
+      },
+      "second": {
+        "30": {
+          "read": "Awīˊk˙ʼenôx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "modification which I note in this tradition is that the Cannibal’s wife is"
+    },
+    "4": {
+      "text": "described as sucking out through their ears the brains of children, —an incident"
+    },
+    "5": {
+      "text": "which I heard related of the mother of Aʟkʼuntāˊm.² He calls him “Beck-",
+      "native": "Aʟkʼuntāˊm Beck-",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "note": "Beck- is printed at the end of this line and again as the start of the next line's Beck-Kvalanit",
+      "class": "print",
+      "second": {
+        "63": {
+          "read": "Aʟkʼuntāˊm.²",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "“Beck-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Beck-Kvalanit, and in the Bella Coola dialect, Päh-Päh Kualanusiva.” This",
+      "native": "Beck-Kvalanit Päh-Päh Kualanusiva",
+      "resolved": "ä = a+U+0308",
+      "language": {
+        "Päh-Päh": "blc",
+        "Kualanusiva": "blc"
+      },
+      "meaning": {
+        "Beck-Kvalanit": "the one who eats human flesh at the mouth of the river (or at the north end of the world)"
+      },
+      "second": {
+        "10": {
+          "read": "Beck-Kvalanit,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "79": {
+          "read": "Päh-Päh Kualanusiva.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "word is decidedly of Kwakiutl origin, meaning “the one who eats human"
+    },
+    "8": {
+      "text": "flesh at the mouth of the river (or at the north end of the world).” Neither"
+    },
+    "9": {
+      "text": "have I been able to find any mask representing this being among the Bella"
+    },
+    "10": {
+      "text": "Coola tribe. The masks which they use in connection with the Cannibal"
+    },
+    "11": {
+      "text": "ceremony are of quite a different character (Plate XII, Figs. 1-8). I am"
+    },
+    "12": {
+      "text": "the more inclined to think that Mr. Jacobsen did not clearly distinguish"
+    },
+    "13": {
+      "text": "between the customs and traditions of various tribes, since he introduces"
+    },
+    "14": {
+      "text": "“Ganikilla Ko” (Qāˊnig˙ilakᵘ) in the traditions of the Bella Coola, while it",
+      "native": "Ganikilla Ko Qāˊnig˙ilakᵘ",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ᵘ = U+1D58",
+      "second": {
+        "29": {
+          "read": "(Qāˊnig˙ilakᵘ)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "“Ganikilla Ko”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "is distinctively a legend of the Kwakiutl tribes of the extreme northwest of"
+    },
+    "16": {
+      "text": "Vancouver Island. Jacobsen does not distinguish clearly between the sisauˊk˙",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+    },
+    "17": {
+      "text": "and the kūˊsiut, stating that the kūˊsiut dances are performed during the",
+      "native": "kūˊsiut kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "16": {
+          "read": "kūˊsiut,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "45": {
+          "read": "that the kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "sisauˊk˙ in the same way as, among the Kwakiutl, a ʟaōˊlaxa may be cele-",
+      "native": "sisauˊk˙ ʟaōˊlaxa",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F | ō = o+U+0304",
+      "second": {
+        "6": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "a ʟaōˊlaxa",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "brated during the tsʼēˊtsʼaēqa. This may be, but theoretically the two",
+      "native": "tsʼēˊtsʼaēqa",
+      "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "35": {
+          "read": "tsʼēˊtsʼaēqa.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "ceremonials must be considered entirely distinct. According to the infor-"
+    },
+    "21": {
+      "text": "mation which I received, sisauˊk˙ dances may be held in summer, in which",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "40": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "case the kūˊsiut could not possibly form part of the sisauˊk˙ ceremonial.",
+      "native": "kūˊsiut sisauˊk˙",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ˙ = U+02D9"
+    },
+    "23": {
+      "text": "When, on the other hand, the sisauˊk˙ takes place during the kūˊsiut period,",
+      "native": "sisauˊk˙ kūˊsiut",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ū = u+U+0304",
+      "second": {
+        "85": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "it would naturally be accompanied by kūˊsiut dances.",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "78": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "As stated before, the sisauˊk˙ is a ceremonial in which the legend of the",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+    },
+    "26": {
+      "text": "clan is illustrated by means of dramatic performances. At the same time"
+    },
+    "27": {
+      "text": "valuable presents are distributed among the guests who are invited to witness"
+    },
+    "28": {
+      "text": "the ceremonial. The value of the gifts amounts often to several thousand"
+    },
+    "29": {
+      "text": "dollars. At this time the family legend is told in general outlines, but the"
+    },
+    "30": {
+      "text": "details of the legend are kept a secret, and are transmitted only to those who"
+    },
+    "31": {
+      "text": "are initiated in the sisauˊk˙ of the clan. It seems that we must consider the",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+    },
+    "32": {
+      "text": "transmission of the sisauˊk˙ legend in the following manner: At any given",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "33": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "time it is the property of the chief of the family, who, at the time of the"
+    },
+    "34": {
+      "text": "celebration, transfers his rights to his successor, generally to his son. The"
+    },
+    "35": {
+      "text": "full tradition is kept secret by the owner. It seems that there is a close"
+    },
+    "36": {
+      "text": "analogy between the conditions prevailing in the northwest and those found"
+    },
+    "37": {
+      "text": "among the southwestern Indians, among whom certain priests are guardians"
+    },
+    "38": {
+      "text": "of traditions. Among the tribes of the northwest coast the chief of a family"
+    },
+    "39": {
+      "text": "is the guardian and owner of the family tradition, while among the south-"
+    },
+    "40": {
+      "text": "western tribes the priest is the guardian of the tradition belonging to a clan"
+    },
+    "41": {
+      "text": "or to a fraternity. My impression is, however, that among the northwestern"
+    },
+    "42": {
+      "text": "¹ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1891, p. 394."
+    },
+    "43": {
+      "text": "² Ibid., 1894, p. 292."
+    }
+  }
+}

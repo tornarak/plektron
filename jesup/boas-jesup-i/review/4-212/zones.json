@@ -1,0 +1,43 @@
+{
+  "ref": "4-212",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-212.xml",
+    "bands_sha256": "2ea29e149783dd6a9c27b1e2c461e8f968fd6d22265acda89d956e88382b9ec5",
+    "lines_sha256": "8a62797b1d6ae2ea0e3033789efea1e2236f2bca6eb4ee66c2c122c1ae3b102b"
+  },
+  "bands": 10,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Lines 2-4 are running body prose, not a table or heading: line 2 starts flush at hpos 1447 and continues the paragraph from the preceding page."
+    },
+    {
+      "op": "split",
+      "line": 5,
+      "label": "MainZone-P",
+      "why": "Line 5 is indented to hpos 1646 (~200 px from the 1447 margin): the run-in head 'For Blisters on the Feet.' opens a new paragraph."
+    },
+    {
+      "op": "split",
+      "line": 8,
+      "label": "MainZone-P",
+      "why": "Line 8 is indented to hpos 1655 (~200 px from the margin): 'Used for Various Other Medicinal Purposes.' opens a new paragraph."
+    },
+    {
+      "op": "split",
+      "line": 15,
+      "label": "MainZone-P",
+      "why": "Line 15 is indented to hpos 1651 (~200 px from the margin): 'Poison.' opens a new paragraph."
+    },
+    {
+      "op": "split",
+      "line": 33,
+      "label": "MainZone-P",
+      "why": "Line 33 is indented to hpos 1659, flush with the other paragraph indents: 'Removing Warts.' opens a new paragraph inside band 7."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,236 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "168"
+    },
+    "1": {
+      "text": "TEIT THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "2": {
+      "text": "“the real white men,” a name also applied by a few Indians to French-speaking"
+    },
+    "3": {
+      "text": "people."
+    },
+    "4": {
+      "text": "DIVISIONS OF THE TRIBE. — Their territory may be divided into two parts; the"
+    },
+    "5": {
+      "text": "dividing-line being near Lytton, at the junction of Thompson and Fraser Rivers."
+    },
+    "6": {
+      "text": "Here the latter enters a deep cañon, through which it rushes with impetuous",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "44": {
+          "read": "cañon,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "force, until it emerges at Yale, some fifty-seven miles farther down, having cut its"
+    },
+    "8": {
+      "text": "way through the Coast Range. The country on either side is extremely rugged."
+    },
+    "9": {
+      "text": "Towering mountains, which reach beyond the snow-line, extend on every hand."
+    },
+    "10": {
+      "text": "The valleys are very deep and narrow, often merely gorges. The rainfall is"
+    },
+    "11": {
+      "text": "abundant, especially in the southwestern part of this district, and therefore the"
+    },
+    "12": {
+      "text": "whole country is clad with heavy timber, mostly fir and cedar. As might be ex-"
+    },
+    "13": {
+      "text": "pected, agricultural and pasture land is scarce; game is also rather scarce: so"
+    },
+    "14": {
+      "text": "that the Indians depend mainly on the products of the streams for their livelihood."
+    },
+    "15": {
+      "text": "The winters are short, but there are occasionally heavy falls of snow. Such is the"
+    },
+    "16": {
+      "text": "country of the Lower Thompson Indians."
+    },
+    "17": {
+      "text": "The country north and east of Lytton, and immediately east of the Coast"
+    },
+    "18": {
+      "text": "Range, is of a totally different character. Although it is rugged and hilly, the"
+    },
+    "19": {
+      "text": "contours of the mountains are round, and their slopes gentle. They are inter-"
+    },
+    "20": {
+      "text": "sected by numerous deep and narrow valleys, while still farther east rolling hills"
+    },
+    "21": {
+      "text": "or plateaus prevail."
+    },
+    "22": {
+      "text": "The valleys and lower parts of the country are covered with sagebrush,"
+    },
+    "23": {
+      "text": "grease-wood, etc.,— evidences of a dry climate; while the higher grounds and",
+      "second": {
+        "21": {
+          "read": "etc.,—",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "mountain-tops are covered with grass and scattering timber, mostly pine. The"
+    },
+    "25": {
+      "text": "conditions are favorable for stock-raising, and patches of arable land are found."
+    },
+    "26": {
+      "text": "Game, especially deer, is much more abundant here than in the lower section, and"
+    },
+    "27": {
+      "text": "there is much greater facility for engaging in agricultural pursuits. The climate is"
+    },
+    "28": {
+      "text": "extremely dry, with hot summers and moderately cold winters, the latter generally"
+    },
+    "29": {
+      "text": "short and accompanied by slight snowfalls."
+    },
+    "30": {
+      "text": "The country below Lytton is named Utāˊmqt (meaning “below,” or “to the",
+      "native": "Utāˊmqt",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Utāˊmqt": "below, or to the south"
+      },
+      "as_typed": "The country below Lytton is named {?Uta='mqt} (meaning “below,” or “to the",
+      "second": {
+        "53": {
+          "read": "Utāˊmqt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "south”), while that above Lytton is called Nkuˊkûma (meaning “above,” or “to",
+      "native": "Nkuˊkûma",
+      "resolved": "ˊ = U+02CA | û = u+U+0302",
+      "meaning": {
+        "Nkuˊkûma": "above, or to the north"
+      },
+      "as_typed": "south”), while that above Lytton is called {?Nku'ku+ma} (meaning “above,” or “to",
+      "second": {
+        "62": {
+          "read": "Nkuˊkûma",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "the north”). By adding “-mux” (“people”) to the previously mentioned names,",
+      "native": "-mux",
+      "meaning": {
+        "-mux": "people"
+      },
+      "second": {
+        "34": {
+          "read": "“-mux”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "we have the designations by which the inhabitants of the two sections are known;"
+    },
+    "34": {
+      "text": "viz., Utāˊmqtamux (“people below”) and Nkuˊkûmamux (“people above”).",
+      "native": "Utāˊmqtamux Nkuˊkûmamux",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | û = u+U+0302",
+      "meaning": {
+        "Utāˊmqtamux": "people below",
+        "Nkuˊkûmamux": "people above"
+      },
+      "breakdown": {
+        "Utāˊmqtamux": "Utāˊmqt (“below”) + -mux (“people”)",
+        "Nkuˊkûmamux": "Nkuˊkûma (“above”) + -mux (“people”)"
+      },
+      "note": "small detached slanting ink tick under the ā of Utāˊmqtamux; not a listed mark",
+      "class": "artifact",
+      "as_typed": "viz., {?Uta='mqtamux} (“people below”) and {?Nku'ku+mamux} (“people above”).",
+      "second": {
+        "65": {
+          "read": "Nkuˊkûmamux",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "16": {
+          "read": "Utāˊmqtamux",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "The former name especially is often used without the “-mux.” These two",
+      "native": "-mux",
+      "second": {
+        "80": {
+          "read": "“-mux.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "divisions are the “Lower Thompsons” or “Cañon Indians” and “Upper",
+      "resolved": "ñ = n+U+0303",
+      "second": {
+        "65": {
+          "read": "or “Cañon",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "Thompsons” of the whites, by which terms I shall designate them."
+    },
+    "38": {
+      "text": "The Lower Thompson Indians have their villages at favorable spots along"
+    },
+    "39": {
+      "text": "the banks of Fraser River, from a little below the village of Siˊska in the north,",
+      "native": "Siˊska",
+      "resolved": "ˊ = U+02CA",
+      "as_typed": "the banks of Fraser River, from a little below the village of {Si'ska} in the north,",
+      "second": {
+        "79": {
+          "read": "Siˊska",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "to a few miles below Spuzzum in the south. Their hunting-grounds extend west-"
+    },
+    "41": {
+      "text": "ward to Harrison Lake and the mountains east of the lower course of Lillooet"
+    },
+    "42": {
+      "text": "River, southward to the head waters of Nooksack and Skagit Rivers, and eastward"
+    },
+    "43": {
+      "text": "to the head waters of Tulameen and Coldwater Rivers. Along this line they"
+    },
+    "44": {
+      "text": "come into contact with the Lower Lillooet; the Coast Salish, whose villages and"
+    }
+  }
+}

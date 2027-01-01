@@ -1,0 +1,19 @@
+{
+  "ref": "4-176",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-176.xml",
+    "bands_sha256": "430a38b0c7308855fa2db8193b85c10afe7c1c37add6a5e316c3283edc794ee4",
+    "lines_sha256": "ccedaf86287df9530f625e88f34c8110853c4940c7477ea244719493c78720f4"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 starts flush at hpos 1157, matching the following lines, and continues the paragraph from the previous page; MainZone-P requires an opening indent."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,9 @@
+{"ref": "4-190",
+ "reviewed": {"file": "mz/zones/jesup-i-4-190.xml", "bands_sha256": "83b651a44a39c7b2dce67f3be020be08c9e9a300cbca1e187a9a2a156548e3ca",
+              "lines_sha256": "9b1c0a1937f99057a4c52fbeff925078c3b71a0688f57f7d36446c7fef746ac9"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush with the body margin (hpos 1183, vs 1170 for lines below) and opens mid-sentence ('and thrown into the water.'): a paragraph continued from the previous page, no opening indent"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-4-246.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-4-246.xml; in.bands_sha256: 3ab8697279e470dc161fc43c288ed3df604b5bfd10b867cdf64f3e91333b0468; in.bands_by: harness zones predict --decode dp; in.verdict: review/4-246/zones.json; in.verdict_sha256: a6d348249842ea3c0594ac32489e7ccd3176aaf5c869cbc81c4f99bb44697790; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+        <TextBlock HPOS="1564" VPOS="1439" WIDTH="3548" HEIGHT="173" ID="dp_4-246_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1564 1439 5112 1439 5112 1612 1564 1612"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1564" VPOS="5391" WIDTH="3548" HEIGHT="416" ID="dp_4-246_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1564 5391 5112 5391 5112 5807 1564 5807"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

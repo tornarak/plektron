@@ -1,0 +1,13 @@
+{"ref": "4-172",
+ "reviewed": {"file": "mz/zones/jesup-i-4-172.xml",
+              "bands_sha256": "6ae254557c8d1ec2ffe38f64bb291b55aa302b014e9e4c2be4ac223118f65c63",
+              "lines_sha256": "36664008719a8a3e77f575bdb12feb45c2c65cfc384e23f527250e099922bdf3"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 begins flush at hpos 1131 with no opening indent and continues the sentence from the previous page, so the band is a paragraph continuation, not MainZone-P."},
+   {"op": "split", "line": 32, "label": "MainZone-P",
+    "why": "line 32 ('Bodies of Indians...') is indented to hpos 1334 against the 1131 flush margin of lines 33-39, opening a new paragraph inside band 6."}
+ ],
+ "notes": [],
+ "questions": []}

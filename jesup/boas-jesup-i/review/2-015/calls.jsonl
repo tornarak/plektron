@@ -8,3 +8,4 @@
 {"action": "pairs", "images": 1, "boxes": [["2-015", 4, 4080, 1713, 4717, 1890, 2], ["2-015", 37, 4261, 5856, 4663, 6046, 4]], "labels": ["4", "37"]}
 {"action": "zoom", "zoom": 4, "only": "37@95", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 4386, 5856, 4721, 6046]], "reason": "check line end after sunrise for printed comma"}
 {"action": "zoom", "zoom": 4, "only": "37@99", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 4392, 5856, 4733, 6046]], "reason": "inspect very end of line 37 for comma"}
+{"action": "pairs", "images": 1, "boxes": [["2-015", 38, 3008, 5977, 3430, 6154, 2], ["2-029", 71, 3946, 4937, 4616, 5097, 2]], "labels": ["38", "2-029"]}

@@ -1,0 +1,264 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "116"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "Indians the tradition is considered much more clearly the property of the"
+    },
+    "3": {
+      "text": "person who has it in charge than it is among the southwestern Indians. A"
+    },
+    "4": {
+      "text": "description of the sisauˊk˙ ceremonial has been given by Jacobsen in the",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "as_typed": "description of the {sisau'k*} ceremonial has been given by Jacobsen in the",
+      "second": {
+        "32": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "paper above referred to.¹"
+    },
+    "6": {
+      "text": "A clan legend which is illustrated in the sisauˊk˙ ceremonial is called",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "as_typed": "A clan legend which is illustrated in the {sisau'k*} ceremonial is called"
+    },
+    "7": {
+      "text": "by the Bella Coola “Sᴇmsma” or “Smāˊyusta.” These traditions are the",
+      "native": "Sᴇmsma Smāˊyusta",
+      "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA",
+      "language": {
+        "Sᴇmsma": "blc",
+        "Smāˊyusta": "blc"
+      },
+      "as_typed": "by the Bella Coola “{?Se_msma}” or “{?Sma='yusta}.” These traditions are the",
+      "second": {
+        "33": {
+          "read": "“Sᴇmsma”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "54": {
+          "read": "“Smāˊyusta.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "exclusive property of each clan. The laws according to which they descend"
+    },
+    "9": {
+      "text": "from generation to generation differ from the laws prevailing among the other"
+    },
+    "10": {
+      "text": "Coast tribes. The inhabitants of each Bella Coola village are not subdivided"
+    },
+    "11": {
+      "text": "into clans, gentes, or septs; but each village community forms a unit, and"
+    },
+    "12": {
+      "text": "possesses the same tradition. In order to keep the tradition in the tribe, the"
+    },
+    "13": {
+      "text": "law requires that no person shall marry outside of his own village community."
+    },
+    "14": {
+      "text": "Thus the clan tradition is kept the exclusive property of the village com-"
+    },
+    "15": {
+      "text": "munity by means of endogamy. I have made very careful inquiries in regard"
+    },
+    "16": {
+      "text": "to this point, and all the old men make substantially the same statement."
+    },
+    "17": {
+      "text": "Even marriages among near relatives are permitted; and although marriages"
+    },
+    "18": {
+      "text": "of people who are distantly related, or not related at all, are preferred, it"
+    },
+    "19": {
+      "text": "even happens that cousins marry, or that an uncle marries his niece, in order"
+    },
+    "20": {
+      "text": "to keep the clan tradition from being acquired by another village community."
+    },
+    "21": {
+      "text": "It seems, however, that, owing to the influence of the Coast tribes, the"
+    },
+    "22": {
+      "text": "endogamic system has begun to give way to an exogamic system. Powerful"
+    },
+    "23": {
+      "text": "and wealthy chiefs marry outside of their own village community, in order"
+    },
+    "24": {
+      "text": "to secure an additional clan legend through marriage. This new system"
+    },
+    "25": {
+      "text": "agrees with the one prevalent among the Kwakiutl tribes."
+    },
+    "26": {
+      "text": "The kūˊsiut, as stated before, is a religious ceremony in which all the",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "kūˊsiut": "a religious ceremony in which all the deities of heaven are personified"
+      },
+      "as_typed": "The {ku='siut}, as stated before, is a religious ceremony in which all the",
+      "second": {
+        "11": {
+          "read": "kūˊsiut, as",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "deities of heaven are personified. The members of various clans are initiated"
+    },
+    "28": {
+      "text": "according to their clan traditions; but the same societies and the same deities"
+    },
+    "29": {
+      "text": "appear in the traditions of all the various clans. From what little I have"
+    },
+    "30": {
+      "text": "been able to learn, it seems that there is an elaborate opening of the whole"
+    },
+    "31": {
+      "text": "ceremonial, corresponding to the opening of the ceremonial among the"
+    },
+    "32": {
+      "text": "Kwakiutl.² I received the following description of the opening ceremony: —"
+    },
+    "33": {
+      "text": "The person who invites to the kūˊsiut, that is to say, the man whose",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "as_typed": "The person who invites to the {ku='siut}, that is to say, the man whose",
+      "second": {
+        "50": {
+          "read": "kūˊsiut,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "son is to be initiated into one of the secret societies according to the tradition"
+    },
+    "35": {
+      "text": "of his clan, requests a person who is called Ēˊxēm to invite the nine brothers",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "as_typed": "of his clan, requests a person who is called {E='xe=m} to invite the nine brothers",
+      "second": {
+        "61": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "and their sister, who reside in the House of Myths, and in whose charge the"
+    },
+    "37": {
+      "text": "kūˊsiut is placed. The names of the brothers are Xēmxēmalâˊoʟla, Xēˊmtsiwa,",
+      "native": "kūˊsiut Xēmxēmalâˊoʟla Xēˊmtsiwa",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ē = e+U+0304 | â = a+U+0302 | ʟ = U+029F",
+      "as_typed": "{ku='siut} is placed. The names of the brothers are {Xe=mxe=mala+'ol_la}, {?Xe='mtsiwa},",
+      "as_printed": {
+        "Xēˊmtsiwa": "printed without hyphen; 2-041 prints Xēˊm-"
+      },
+      "second": {
+        "92": {
+          "read": "Xēˊmtsiwa,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "5": {
+          "read": "kūˊsiut",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "Xēmxēmalâˊoʟla, Xēˊmtsiwa,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "Ōmqʼōmkīˊlik˙a, Qʼōˊmtsiwa, Aimalâˊôʟla, Aiˊumkiˊlik˙a, Kᵘlēˊlias, Qʼulaxāˊwa,",
+      "native": "Ōmqʼōmkīˊlik˙a Qʼōˊmtsiwa Aimalâˊôʟla Aiˊumkiˊlik˙a Kᵘlēˊlias Qʼulaxāˊwa",
+      "resolved": "Ō = O+U+0304 | ʼ = U+02BC | ō = o+U+0304 | ī = i+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | â = a+U+0302 | ô = o+U+0302 | ʟ = U+029F | ᵘ = U+1D58 | ē = e+U+0304 | ā = a+U+0304",
+      "second": {
+        "17": {
+          "read": "Ōmqʼōmkīˊlik˙a, Qʼōˊmtsiwa,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "Kᵘlēˊlias, Qʼulaxāˊwa,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "53": {
+          "read": "Aimalâˊôʟla, Aiˊumkiˊlik˙a,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Aiˊumkiˊlik˙a": "the scan prints it so; looked at beside the near word by the coordinator",
+        "Aimalâˊôʟla": "the scan prints it so; looked at beside the near word by the coordinator"
+      }
+    },
+    "39": {
+      "text": "Ātʼmākᵘ; and that of their sister, ʟʼētsāˊaplēʟāna (see p. 33). In the rear",
+      "native": "Ātʼmākᵘ ʟʼētsāˊaplēʟāna",
+      "resolved": "Ā = A+U+0304 | ʼ = U+02BC | ā = a+U+0304 | ᵘ = U+1D58 | ē = e+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "as_typed": "{?A=ta_1ma=ku_2}; and that of their sister, {l_a_1e=tsa='aple=l_a=na} (see p. 33). In the rear",
+      "as_printed": {
+        "Ātʼmākᵘ": "printed without stress after Ā; 2-014 has Āˊtʼmākᵘ"
+      },
+      "second": {
+        "5": {
+          "read": "Ātʼmākᵘ;",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "56": {
+          "read": "ʟʼētsāˊaplēʟāna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "of the house an elevated room is prepared for Ēˊxēm, in which he lies down.",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "as_typed": "of the house an elevated room is prepared for {E='xe=m}, in which he lies down.",
+      "second": {
+        "65": {
+          "read": "Ēˊxēm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "He is covered with rings made of red cedar-bark. For four days he stays"
+    },
+    "42": {
+      "text": "¹ Ymer, 1895, pp. 1-23."
+    },
+    "43": {
+      "text": "² I have described this fully in the Annual Report of the U. S. National Museum for 1895, pp. 500ff."
+    }
+  }
+}

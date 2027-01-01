@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "36@100,42@100", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[36, 4379, 5570, 5049, 5717], [42, 4379, 6263, 5049, 6436]], "reason": "check whether comma is printed at line ends"}
 {"action": "pairs", "images": 1, "boxes": [["2-082", 8, 2633, 2203, 2971, 2350, 4]], "labels": ["8"]}
 {"action": "pairs", "images": 1, "boxes": [["2-082", 8, 2633, 2203, 2971, 2350, 4]], "labels": ["8"]}
+{"action": "pairs", "images": 1, "boxes": [["2-082", 8, 2633, 2203, 2971, 2350, 4]], "labels": ["8"]}

@@ -1,0 +1,278 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "118"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "them. Let the chief give them red cedar-bark.” The people take small"
+    },
+    "3": {
+      "text": "pieces of blankets, and sew red cedar-bark on to them in designs corre-"
+    },
+    "4": {
+      "text": "sponding to the paintings on the faces of these deities, and they give these to"
+    },
+    "5": {
+      "text": "the deities in order to appease them. Then they throw grease into the fire."
+    },
+    "6": {
+      "text": "During all this time Ēˊxēm stands in the rear of the house; and when a",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "as_typed": "During all this time {E='xe=m} stands in the rear of the house; and when a",
+      "second": {
+        "34": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "painting has been finished, the man who offers it to the deity shouts,"
+    },
+    "8": {
+      "text": "“Xēmxēmalâˊôʟla tʼaix˙tauˊ!” (“This is Xēmxēmalâˊôʟla.”) And Ēˊxēm",
+      "native": "Xēmxēmalâˊôʟla tʼaix˙tauˊ Xēmxēmalâˊôʟla Ēˊxēm",
+      "resolved": "ē = e+U+0304 | â = a+U+0302 | ˊ = U+02CA | ô = o+U+0302 | ʟ = U+029F | ʼ = U+02BC | ˙ = U+02D9 | Ē = E+U+0304",
+      "as_typed": "“{?Xe=mxe=mala+'o+l_la} tʼaix˙tauˊ!” (“This is {?Xe=mxe=mala+'o+l_la}.”) And {E='xe=m}",
+      "as_printed": {
+        "Xēmxēmalâˊôʟla": "print shows a circumflex over the o; the form on 2-014 has plain o"
+      },
+      "second": {
+        "12": {
+          "read": "“Xēmxēmalâˊôʟla",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "21": {
+          "read": "“Xēmxēmalâˊôʟla tʼaix˙tauˊ!”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "72": {
+          "read": "Xēmxēmalâˊôʟla.”)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "Ēˊxēm",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "50": {
+          "read": "(“This is",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "And",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "sings, “Yayak˙lamētsʼēk˙a wa kʼwaʟtᴇnaiˊx˙aʟ tʼaix˙ taiˊya; aʟtʼaʟʼōˊmataxstūs",
+      "native": "Yayak˙lamētsʼēk˙a wa kʼwaʟtᴇnaiˊx˙aʟ tʼaix˙ taiˊya aʟtʼaʟʼōˊmataxstūs",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ʼ = U+02BC | ʟ = U+029F | ᴇ = U+1D07 | ˊ = U+02CA | ō = o+U+0304 | ū = u+U+0304",
+      "second": {
+        "20": {
+          "read": "“Yayak˙lamētsʼēk˙a",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "51": {
+          "read": "kʼwaʟtᴇnaiˊx˙aʟ tʼaix˙",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "aʟtʼaʟʼōˊmataxstūs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "4": {
+          "read": "sings,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "taiˊya;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "nusk˙asiūtstaaiˊx˙ asᴇlkulatūtitaˊya.” As soon as he has finished his song, a",
+      "native": "nusk˙asiūtstaaiˊx˙ asᴇlkulatūtitaˊya",
+      "resolved": "˙ = U+02D9 | ū = u+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "as_typed": "{?nusk*asiu=tstaai'x*} {?ase_lkulatu=tita'ya}.” As soon as he has finished his song, a",
+      "second": {
+        "25": {
+          "read": "nusk˙asiūtstaaiˊx˙ asᴇlkulatūtitaˊya.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "loud noise is heard on the roof, as though a heavy stone were falling down."
+    },
+    "12": {
+      "text": "Ēˊxēm arises and performs a dance, while the noise of whistles is heard",
+      "native": "Ēˊxēm",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "as_typed": "{E='xe=m} arises and performs a dance, while the noise of whistles is heard",
+      "second": {
+        "4": {
+          "read": "Ēˊxēm aris",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "proceeding from him."
+    },
+    "14": {
+      "text": "I am not familiar with the details of the ceremonial, and shall proceed"
+    },
+    "15": {
+      "text": "to record the principal characteristics of the various societies. The Cannibal"
+    },
+    "16": {
+      "text": "is initiated in the House of Myths by Bāˊᴇxōʟla. I recorded above (p. 34)",
+      "native": "Bāˊᴇxōʟla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F",
+      "as_typed": "is initiated in the House of Myths by {Ba='e_xo=l_la}. I recorded above (p. 34)",
+      "second": {
+        "59": {
+          "read": "Bāˊᴇxōʟla.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "how a young man was initiated by this spirit, and how he was returned to"
+    },
+    "18": {
+      "text": "his friends. The return of the Cannibal is accompanied by ceremonies similar"
+    },
+    "19": {
+      "text": "to those recorded in this tradition. It seems that the ceremonies of the"
+    },
+    "20": {
+      "text": "Cannibals of various families are much alike, each having a tradition of its"
+    },
+    "21": {
+      "text": "own referring to the initiation. It is believed that all the Cannibals, during"
+    },
+    "22": {
+      "text": "their initiation, go up to the sky. I was told that on this journey they have"
+    },
+    "23": {
+      "text": "to take human flesh along for food. It is said that in former times the chiefs"
+    },
+    "24": {
+      "text": "held a council the night preceding the beginning of the ceremonies, and any"
+    },
+    "25": {
+      "text": "one who wanted to show his liberality offered one of his slaves to be killed"
+    },
+    "26": {
+      "text": "in order to serve as food for Bāˊᴇxōʟla. The offer was accepted, and a",
+      "native": "Bāˊᴇxōʟla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F",
+      "as_typed": "in order to serve as food for {Ba='e_xo=l_la}. The offer was accepted, and a",
+      "second": {
+        "50": {
+          "read": "Bāˊᴇxōʟla,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "payment made for the slave. The latter was killed, and the members of the"
+    },
+    "28": {
+      "text": "Bāˊᴇxōʟla order devoured one-half of the body before the departure of the",
+      "native": "Bāˊᴇxōʟla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F",
+      "as_typed": "{Ba='e_xo=l_la} order devoured one-half of the body before the departure of the"
+    },
+    "29": {
+      "text": "novice to the woods."
+    },
+    "30": {
+      "text": "The spirit appears to the novice while he is in the woods, and takes him"
+    },
+    "31": {
+      "text": "up to the House of Myths, where he is initiated. Early one morning he"
+    },
+    "32": {
+      "text": "returns, and is heard outside of the houses. He has lost all his hair except"
+    },
+    "33": {
+      "text": "a little in the median line of the head. It is believed that it has been torn"
+    },
+    "34": {
+      "text": "off by the strong wind blowing in the higher regions. Some Cannibals do"
+    },
+    "35": {
+      "text": "not devour human flesh, but tear dogs to pieces or devour raw salmon. The"
+    },
+    "36": {
+      "text": "ceremonial consists in pacifying the Cannibal, and exorcising the spirit that"
+    },
+    "37": {
+      "text": "possesses him. This is the object of the kūˊsiut ceremonial. After a Cannibal",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "as_typed": "possesses him. This is the object of the {ku='siut} ceremonial. After a Cannibal"
+    },
+    "38": {
+      "text": "has returned, the people try to capture him. When he is first heard to"
+    },
+    "39": {
+      "text": "approach, the speaker, whose face is painted black, and who wears a cedar-"
+    },
+    "40": {
+      "text": "bark ring, and is covered with eagle-down, shouts, “Tîx˙maˊtsʼᴇn tak˙ʼaxtaˊʟiʟ",
+      "native": "Tîx˙maˊtsʼᴇn tak˙ʼaxtaˊʟiʟ",
+      "resolved": "î = i+U+0302 | ˙ = U+02D9 | ˊ = U+02CA | ʼ = U+02BC | ᴇ = U+1D07 | ʟ = U+029F",
+      "as_typed": "bark ring, and is covered with eagle-down, shouts, “{?Ti+x*ma'tsa_1e_n} {?tak*a_1axta'l_il_}",
+      "second": {
+        "82": {
+          "read": "“Tîx˙maˊtsʼᴇn tak˙ʼaxtaˊʟiʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "taaʟʼaiˊōtsʼai. Pʼalx˙êxtsalatstᴇnaiˊ tîx˙maˊtsʼᴇn tasiswalōˊʟīʟ tʼaʟʼaiōtstʼaiˊ!”",
+      "native": "taaʟʼaiˊōtsʼai Pʼalx˙êxtsalatstᴇnaiˊ tîx˙maˊtsʼᴇn tasiswalōˊʟīʟ tʼaʟʼaiōtstʼaiˊ",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9 | ê = e+U+0302 | ᴇ = U+1D07 | î = i+U+0302 | ī = i+U+0304",
+      "as_typed": "{?taal_a_1ai'o=tsa_1ai}. {?Pa_1alx*e+xtsalatste_nai'} {?ti+x*ma'tsa_1e_n} {?tasiswalo='l_i=l_} {?ta_1al_a_1aio=tsta_1ai'}!”",
+      "second": {
+        "30": {
+          "read": "taaʟʼaiˊōtsʼai. Pʼalx˙êxtsalatstᴇnaiˊ tîx˙maˊtsʼᴇn",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "81": {
+          "read": "tasiswalōˊʟīʟ tʼaʟʼaiōtstʼaiˊ!”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "(“Arise, it may be our Cannibal. Awake!”) The Cannibal is accompanied"
+    },
+    "43": {
+      "text": "by four assistants, who are called Aʟîʟpa, and who from time to time utter",
+      "native": "Aʟîʟpa",
+      "resolved": "ʟ = U+029F | î = i+U+0302",
+      "as_typed": "by four assistants, who are called {?Al_i+l_pa}, and who from time to time utter",
+      "second": {
+        "52": {
+          "read": "Aʟîʟpa,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

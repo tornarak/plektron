@@ -30,11 +30,11 @@
     <Layout>
         <Page WIDTH="4950" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="page_0">
             <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="7050">
-                <TextBlock ID="text_1-016" HPOS="1187" VPOS="736" WIDTH="3574" HEIGHT="5291"><TextLine ID="mz_1-016_l1" HPOS="2500" VPOS="736" WIDTH="897" HEIGHT="94" BASELINE="2500 799 3397 799" TAGREFS="TYPE_1">
+                <TextBlock ID="text_1-016" HPOS="1187" VPOS="736" WIDTH="3574" HEIGHT="5291"><TextLine ID="mz_1-016_l1" HPOS="1190" VPOS="736" WIDTH="2207" HEIGHT="94" BASELINE="1190 799 3397 799" TAGREFS="TYPE_1">
                         <Shape>
-                            <Polygon POINTS="3374 736 2508 736 2500 740 2500 799 2500 830 3397 830 3397 799 3397 759 3374 736"/>
+                            <Polygon POINTS="1190 736 3397 736 3397 830 1190 830"/>
                         </Shape>
-                        <String CONTENT="INTRODUCTION."/>
+                        <String CONTENT="4 INTRODUCTION."/>
                     </TextLine>
 
                     

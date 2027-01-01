@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-054.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-054.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-054" HPOS="1178" VPOS="1304" WIDTH="3550" HEIGHT="5222"><TextLine ID="mz_4-054_l1" HPOS="1191" VPOS="1304" WIDTH="3090" HEIGHT="121" BASELINE="1191 1369 4281 1369" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4268 1313 4238 1304 1191 1304 1191 1369 1191 1399 1642 1399 1672 1421 1677 1421 1681 1421 1685 1425 2123 1425 2123 1421 2127 1421 2132 1421 2153 1399 2197 1421 2201 1421 2205 1425 2669 1425 2669 1421 2673 1421 2678 1421 2700 1399 2730 1421 2734 1421 2739 1421 2743 1425 3098 1425 3098 1421 3103 1421 3107 1421 3133 1399 3185 1421 3189 1421 3194 1421 3198 1421 3285 1399 3337 1421 3341 1421 3345 1421 3722 1399 3852 1421 3857 1421 4281 1395 4281 1369 4277 1356 4268 1313"/>
+                        </Shape>
+                        <String CONTENT="212 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l2" HPOS="1386" VPOS="1521" WIDTH="3337" HEIGHT="130" BASELINE="1391 1616 4723 1603" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 1616 1391 1651 4719 1638 4723 1603 4715 1542 3610 1521 3605 1521 3454 1547 1386 1547 1391 1616"/>
+                        </Shape>
+                        <String CONTENT="The moccasins were occasionally ornamented with porcupine-quills, goose-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l3" HPOS="1183" VPOS="1668" WIDTH="3540" HEIGHT="95" BASELINE="1183 1728 4723 1728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1728 1183 1763 4723 1763 4723 1728 4723 1668 1183 1668 1183 1728"/>
+                        </Shape>
+                        <String CONTENT="feathers, or horsehair, either dyed or undyed. In place of socks or stockings,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l4" HPOS="1178" VPOS="1776" WIDTH="3545" HEIGHT="117" BASELINE="1183 1858 4723 1837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1858 1183 1893 4719 1867 4723 1837 4710 1776 1178 1793 1183 1858"/>
+                        </Shape>
+                        <String CONTENT="grass or sagebrush-bark was put inside the moccasins. In winter the wealthier"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l5" HPOS="1183" VPOS="1884" WIDTH="3536" HEIGHT="135" BASELINE="1187 1975 4719 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1975 1187 2019 4715 1993 4719 1958 4710 1897 2071 1884 2067 1884 1183 1910 1187 1975"/>
+                        </Shape>
+                        <String CONTENT="people substituted bear, buffalo, or other skin, with the hair side next the feet."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l6" HPOS="1183" VPOS="2006" WIDTH="3540" HEIGHT="117" BASELINE="1187 2088 4723 2075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2088 1187 2123 4719 2110 4723 2075 4715 2019 1209 2006 1204 2006 1200 2006 1196 2006 1196 2010 1183 2019 1187 2088"/>
+                        </Shape>
+                        <String CONTENT="Some of these bits of skin were sewed into the form of socks. Buffalo and bear"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l7" HPOS="1187" VPOS="2132" WIDTH="3536" HEIGHT="108" BASELINE="1187 2201 4723 2201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2201 1187 2240 4719 2240 4723 2201 4719 2145 1187 2132 1187 2201"/>
+                        </Shape>
+                        <String CONTENT="hair, sagebrush-bark, and grass were used for weaving socks. Some of these have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l8" HPOS="1183" VPOS="2253" WIDTH="3540" HEIGHT="104" BASELINE="1187 2318 4723 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2318 1187 2357 4719 2348 4723 2309 4710 2253 1183 2257 1187 2318"/>
+                        </Shape>
+                        <String CONTENT="closed heels, are laced in front, and padded with loose sagebrush-bark; while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l9" HPOS="1178" VPOS="2357" WIDTH="3541" HEIGHT="117" BASELINE="1183 2444 4719 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2444 1183 2474 4715 2461 4719 2426 4710 2370 2067 2357 2062 2357 2058 2357 2015 2379 1269 2361 1265 2361 1261 2361 1178 2383 1183 2444"/>
+                        </Shape>
+                        <String CONTENT="others are open at the heel, and have a tongue in front (Fig. 174). They also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l10" HPOS="1187" VPOS="2470" WIDTH="3536" HEIGHT="125" BASELINE="1191 2561 4723 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 2561 1191 2595 4719 2587 4723 2552 4715 2491 3020 2470 3016 2470 3012 2470 2947 2491 1603 2474 1599 2474 1187 2496 1191 2561"/>
+                        </Shape>
+                        <String CONTENT="wore stockings reaching to the knee, usually made of the leg-skin of the deer, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l11" HPOS="1191" VPOS="2600" WIDTH="3524" HEIGHT="117" BASELINE="1191 2678 4715 2678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 2678 1191 2712 4710 2717 4715 2678 4715 2617 1191 2600 1191 2678"/>
+                        </Shape>
+                        <String CONTENT="hair being inside. Poor people also wore long boots made of sagebrush-bark,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l12" HPOS="1191" VPOS="5213" WIDTH="3537" HEIGHT="121" BASELINE="1191 5304 4728 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4702 5230 4658 5226 4615 5226 4606 5221 4585 5234 4533 5217 4528 5217 4485 5217 4481 5213 4372 5234 4247 5213 4242 5213 4238 5213 4186 5234 3640 5213 3636 5213 3631 5213 3553 5234 3345 5213 3341 5213 3337 5213 3272 5239 2821 5239 2691 5213 2686 5213 2552 5234 2327 5213 2322 5213 2201 5234 2149 5213 2145 5213 2140 5213 2136 5213 2132 5213 2093 5239 1798 5239 1742 5213 1737 5213 1733 5213 1729 5213 1672 5234 1612 5213 1607 5213 1603 5213 1599 5213 1594 5213 1564 5239 1382 5239 1243 5213 1239 5213 1235 5213 1191 5234 1191 5304 1191 5334 4723 5334 4728 5304 4728 5239 4702 5230 4702 5230"/>
+                        </Shape>
+                        <String CONTENT="that reached up to the thighs. These were padded with loose sagebrush-bark."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l13" HPOS="1200" VPOS="5343" WIDTH="3523" HEIGHT="112" BASELINE="1200 5421 4723 5421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5421 1200 5455 4723 5455 4723 5421 4723 5360 1200 5343 1200 5421"/>
+                        </Shape>
+                        <String CONTENT="The upper part was decorated with two feathers hanging down from behind."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l14" HPOS="1196" VPOS="5468" WIDTH="3523" HEIGHT="109" BASELINE="1200 5538 4719 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5538 1200 5577 4715 5577 4719 5529 4710 5473 1196 5468 1200 5538"/>
+                        </Shape>
+                        <String CONTENT="Recently they have begun to use knit stockings of their own manufacture. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l15" HPOS="1187" VPOS="5577" WIDTH="3541" HEIGHT="117" BASELINE="1191 5659 4728 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5659 1191 5694 4723 5689 4728 5650 4719 5585 1516 5577 1512 5577 1187 5598 1191 5659"/>
+                        </Shape>
+                        <String CONTENT="are made of coarse wool of two colors, and show the same designs as were used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l16" HPOS="1183" VPOS="5698" WIDTH="1339" HEIGHT="139" BASELINE="1187 5767 2522 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5767 1183 5798 1750 5832 1755 5832 1759 5832 1841 5811 1945 5832 1950 5832 2062 5811 2080 5832 2084 5832 2084 5837 2088 5837 2093 5837 2097 5837 2101 5837 2162 5815 2205 5837 2210 5837 2214 5837 2517 5819 2522 5780 2513 5698 1187 5698 1187 5767"/>
+                        </Shape>
+                        <String CONTENT="for decorating bags (Fig. 175)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l17" HPOS="1399" VPOS="5819" WIDTH="3329" HEIGHT="109" BASELINE="1399 5893 4728 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1399 5893 1399 5923 4723 5928 4728 5893 4728 5832 1399 5819 1399 5893"/>
+                        </Shape>
+                        <String CONTENT="Formerly gloves were not used, but in winter the Indians wore mittens,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l18" HPOS="1187" VPOS="5954" WIDTH="3541" HEIGHT="95" BASELINE="1187 6014 4728 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6014 1187 6049 4728 6049 4728 6014 4728 5954 1187 5954 1187 6014"/>
+                        </Shape>
+                        <String CONTENT="which were fastened round the neck by a long string. These mittens were also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l19" HPOS="1191" VPOS="6045" WIDTH="3025" HEIGHT="121" BASELINE="1191 6131 4216 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 6131 1191 6166 4216 6166 4216 6131 4216 6066 4134 6045 4130 6045 4125 6045 4013 6066 3956 6045 3952 6045 3948 6045 3644 6066 3588 6045 3584 6045 3579 6045 3575 6045 3514 6066 3406 6045 3402 6045 3397 6045 3324 6071 2843 6071 2791 6045 2786 6045 2782 6045 2778 6045 2773 6045 2747 6071 2513 6071 2444 6045 2439 6045 2435 6045 2431 6045 2335 6066 2188 6045 2184 6045 2179 6045 2084 6066 1950 6045 1945 6045 1833 6066 1763 6045 1759 6045 1755 6045 1750 6045 1681 6066 1534 6045 1529 6045 1525 6045 1438 6066 1365 6045 1360 6045 1356 6045 1191 6066 1191 6131"/>
+                        </Shape>
+                        <String CONTENT="made of the leg-skin of the deer, and were worn with the hair inside."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l20" HPOS="1395" VPOS="6175" WIDTH="3333" HEIGHT="112" BASELINE="1399 6240 4728 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1399 6240 1395 6270 4719 6287 4728 6253 4723 6188 1399 6175 1399 6240"/>
+                        </Shape>
+                        <String CONTENT="Most of the Indians wore a plain or twisted narrow band of skin encircling"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l21" HPOS="1187" VPOS="6305" WIDTH="3528" HEIGHT="99" BASELINE="1187 6365 4715 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6365 1187 6396 4710 6404 4715 6365 4715 6305 1187 6305 1187 6365"/>
+                        </Shape>
+                        <String CONTENT="the head. More recently head-bands made of cloth have been worn (Fig. 176)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-054_l22" HPOS="1191" VPOS="6422" WIDTH="3537" HEIGHT="104" BASELINE="1191 6482 4728 6482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 6482 1191 6526 4723 6526 4728 6482 4723 6422 1191 6422 1191 6482"/>
+                        </Shape>
+                        <String CONTENT="Often the long hair was gathered behind and tied with a thong which was at-"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

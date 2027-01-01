@@ -1,0 +1,15 @@
+{"ref": "5-012",
+ "reviewed": {"file": "mz/zones/jesup-i-5-012.xml",
+              "bands_sha256": "92023ca58884c13cd034da9d6e950e41dd4bf9eabea90de567b6e9e0b0ea490e",
+              "lines_sha256": "d0d860e5554634c03c641d42c7ec16e13ec627c2a0e793b3eee072481cf0eee4"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 is flush (hpos 903, line 3 hpos 911) and reads 'modification of a cross made up of small squares' with lower-case start, continuing a paragraph from the previous page, so it is no MainZone-P paragraph start"},
+   {"op": "merge", "band": 3,
+    "why": "line 4 'by others is regarded as represent-' continues the sentence of line 3 '...is also called \"star\" by some, but'; the column merely narrows beside the figure (hpos 2902), and the convention says a paragraph beside a figure is not cut where the column narrows or widens"},
+   {"op": "split", "line": 44, "label": "MainZone-P",
+    "why": "line 44 is indented (hpos 1117 against 903, ~214 px) and opens a new paragraph 'The interpretation of Plate XXIII, Fig. 7...'"}
+ ],
+ "notes": [],
+ "questions": []}

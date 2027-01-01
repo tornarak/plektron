@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-010.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-010.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-010" HPOS="1061" VPOS="1230" WIDTH="3563" HEIGHT="5278"><TextLine ID="mz_4-010_l1" HPOS="1079" VPOS="1230" WIDTH="242" HEIGHT="135" BASELINE="1079 1317 1321 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 1230 1148 1230 1079 1252 1079 1317 1079 1343 1096 1360 1096 1365 1100 1365 1105 1365 1109 1365 1321 1334 1321 1317 1321 1256 1191 1230 1165 1230"/>
+                        </Shape>
+                        <String CONTENT="168"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l2" HPOS="1521" VPOS="1256" WIDTH="2648" HEIGHT="109" BASELINE="1525 1326 4169 1321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 1326 1525 1365 4164 1365 4169 1321 4156 1256 1521 1256 1525 1326"/>
+                        </Shape>
+                        <String CONTENT="TEIT THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l3" HPOS="1074" VPOS="1464" WIDTH="3541" HEIGHT="148" BASELINE="1079 1551 4615 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 1551 1074 1581 1165 1607 1170 1607 1174 1612 4611 1612 4615 1568 4611 1499 3887 1477 3883 1477 3731 1499 3397 1473 3393 1473 3280 1495 3224 1473 3220 1473 3215 1473 3055 1495 2903 1473 2899 1473 2895 1473 2890 1473 2864 1495 2830 1469 2825 1469 2821 1469 2817 1469 2812 1469 2721 1490 2452 1469 2448 1469 2444 1469 2439 1469 2409 1495 2054 1495 2006 1469 2002 1469 1997 1469 1993 1469 1989 1469 1958 1490 1664 1464 1659 1464 1655 1464 1564 1486 1482 1464 1477 1464 1473 1464 1469 1464 1464 1464 1430 1486 1079 1486 1079 1551"/>
+                        </Shape>
+                        <String CONTENT="“the real white men,” a name also applied by a few Indians to French-speaking"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l4" HPOS="1061" VPOS="1612" WIDTH="356" HEIGHT="108" BASELINE="1066 1685 1417 1676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 1685 1066 1720 1412 1715 1417 1676 1404 1612 1061 1616 1066 1685"/>
+                        </Shape>
+                        <String CONTENT="people."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l5" HPOS="1261" VPOS="1702" WIDTH="3358" HEIGHT="130" BASELINE="1265 1802 4619 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1802 1265 1832 4615 1819 4619 1789 4615 1728 4515 1702 4511 1702 4507 1702 4502 1702 4455 1728 3870 1728 3740 1702 3735 1702 3731 1702 3727 1702 3696 1724 3588 1702 3584 1702 3579 1702 3575 1702 3553 1724 3506 1702 3501 1702 3497 1702 3493 1702 3441 1728 3354 1707 3350 1707 3345 1707 3341 1707 3285 1733 2968 1733 2912 1707 2908 1707 2903 1707 2734 1728 2665 1707 2660 1707 2656 1707 2652 1707 2647 1707 2613 1728 2483 1707 2478 1707 2474 1707 2370 1733 1291 1711 1287 1711 1282 1711 1278 1711 1278 1715 1261 1728 1265 1802"/>
+                        </Shape>
+                        <String CONTENT="DIVISIONS OF THE TRIBE. — Their territory may be divided into two parts; the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l6" HPOS="1066" VPOS="1824" WIDTH="3549" HEIGHT="130" BASELINE="1070 1919 4615 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 1919 1070 1954 4611 1945 4615 1910 4606 1845 3922 1824 3917 1824 3913 1824 3909 1824 3878 1850 3423 1850 3237 1824 3233 1824 3081 1845 3016 1824 3012 1824 3007 1824 2765 1850 2682 1828 2678 1828 2673 1828 2669 1828 2600 1850 2140 1828 2136 1828 1833 1850 1646 1828 1642 1828 1638 1828 1568 1850 1456 1828 1451 1828 1447 1828 1382 1850 1118 1828 1113 1828 1109 1828 1066 1845 1070 1919"/>
+                        </Shape>
+                        <String CONTENT="dividing-line being near Lytton, at the junction of Thompson and Fraser Rivers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l7" HPOS="1074" VPOS="1967" WIDTH="3545" HEIGHT="100" BASELINE="1074 2032 4619 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 2032 1074 2067 4619 2067 4619 2032 4619 1971 1074 1967 1074 2032"/>
+                        </Shape>
+                        <String CONTENT="Here the latter enters a deep cañon, through which it rushes with impetuous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l8" HPOS="1066" VPOS="2062" WIDTH="3549" HEIGHT="126" BASELINE="1070 2153 4615 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 2153 1070 2188 4611 2175 4615 2140 4606 2080 2249 2062 2244 2062 2071 2084 1092 2067 1087 2067 1083 2067 1079 2067 1079 2071 1066 2080 1070 2153"/>
+                        </Shape>
+                        <String CONTENT="force, until it emerges at Yale, some fifty-seven miles farther down, having cut its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l9" HPOS="1066" VPOS="2184" WIDTH="3549" HEIGHT="117" BASELINE="1070 2270 4615 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 2270 1070 2301 4611 2292 4615 2262 4606 2201 1317 2184 1313 2184 1066 2205 1070 2270"/>
+                        </Shape>
+                        <String CONTENT="way through the Coast Range. The country on either side is extremely rugged."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l10" HPOS="1079" VPOS="2314" WIDTH="3536" HEIGHT="104" BASELINE="1083 2383 4615 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 2383 1083 2418 4611 2413 4615 2374 4606 2314 1079 2314 1083 2383"/>
+                        </Shape>
+                        <String CONTENT="Towering mountains, which reach beyond the snow-line, extend on every hand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l11" HPOS="1079" VPOS="2431" WIDTH="3536" HEIGHT="121" BASELINE="1083 2500 4615 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 2500 1083 2530 1547 2552 1551 2552 1854 2530 2019 2552 2023 2552 2028 2552 2071 2530 2253 2552 2257 2552 2262 2552 2266 2552 2305 2526 2838 2548 2843 2548 2847 2548 2851 2548 2890 2526 3406 2548 3410 2548 4611 2522 4615 2487 4606 2431 1079 2431 1083 2500"/>
+                        </Shape>
+                        <String CONTENT="The valleys are very deep and narrow, often merely gorges. The rainfall is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l12" HPOS="1066" VPOS="2530" WIDTH="3553" HEIGHT="122" BASELINE="1070 2613 4619 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 2613 1070 2652 4615 2643 4619 2604 4611 2548 1126 2530 1122 2530 1118 2530 1066 2548 1070 2613"/>
+                        </Shape>
+                        <String CONTENT="abundant, especially in the southwestern part of this district, and therefore the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l13" HPOS="1066" VPOS="2643" WIDTH="3553" HEIGHT="126" BASELINE="1070 2734 4619 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 2734 1070 2769 4615 2756 4619 2721 4611 2660 2253 2643 2249 2643 1841 2665 1157 2647 1152 2647 1148 2647 1066 2669 1070 2734"/>
+                        </Shape>
+                        <String CONTENT="whole country is clad with heavy timber, mostly fir and cedar. As might be ex-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l14" HPOS="1061" VPOS="2773" WIDTH="3558" HEIGHT="121" BASELINE="1066 2860 4619 2838" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 2860 1066 2894 4615 2868 4619 2838 4606 2773 1061 2790 1066 2860"/>
+                        </Shape>
+                        <String CONTENT="pected, agricultural and pasture land is scarce; game is also rather scarce: so"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l15" HPOS="1070" VPOS="2894" WIDTH="3545" HEIGHT="109" BASELINE="1074 2964 4615 2955" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 2964 1074 3003 4611 2994 4615 2955 4602 2894 1070 2899 1074 2964"/>
+                        </Shape>
+                        <String CONTENT="that the Indians depend mainly on the products of the streams for their livelihood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l16" HPOS="1070" VPOS="3016" WIDTH="3549" HEIGHT="104" BASELINE="1074 3085 4619 3076" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 3085 1074 3120 4615 3111 4619 3076 4611 3016 1070 3016 1074 3085"/>
+                        </Shape>
+                        <String CONTENT="The winters are short, but there are occasionally heavy falls of snow. Such is the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l17" HPOS="1066" VPOS="3111" WIDTH="1833" HEIGHT="121" BASELINE="1070 3202 2899 3193" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 3189 1070 3202 1070 3232 2895 3224 2899 3193 2890 3133 2045 3111 2041 3111 2036 3111 1971 3133 1503 3115 1499 3115 1087 3137 1066 3189"/>
+                        </Shape>
+                        <String CONTENT="country of the Lower Thompson Indians."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l18" HPOS="1274" VPOS="3245" WIDTH="3350" HEIGHT="104" BASELINE="1278 3315 4624 3306" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 3315 1278 3349 4619 3340 4624 3306 4615 3245 1274 3245 1278 3315"/>
+                        </Shape>
+                        <String CONTENT="The country north and east of Lytton, and immediately east of the Coast"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l19" HPOS="1070" VPOS="3336" WIDTH="3549" HEIGHT="130" BASELINE="1074 3431 4619 3418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 3431 1074 3466 4615 3453 4619 3418 4611 3358 3462 3336 3458 3336 3454 3336 3449 3336 3423 3358 2513 3340 2509 3340 1070 3362 1074 3431"/>
+                        </Shape>
+                        <String CONTENT="Range, is of a totally different character. Although it is rugged and hilly, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l20" HPOS="1061" VPOS="3466" WIDTH="3558" HEIGHT="113" BASELINE="1066 3553 4619 3540" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 3553 1066 3579 4619 3566 4619 3540 4611 3479 1256 3466 1252 3466 1061 3488 1066 3553"/>
+                        </Shape>
+                        <String CONTENT="contours of the mountains are round, and their slopes gentle. They are inter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l21" HPOS="1061" VPOS="3570" WIDTH="3554" HEIGHT="134" BASELINE="1066 3670 4615 3652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 3670 1066 3704 4611 3687 4615 3652 4606 3592 3727 3570 3722 3570 3718 3570 3653 3592 2851 3574 2847 3574 2843 3574 2838 3574 2804 3596 2010 3579 2006 3579 1061 3605 1066 3670"/>
+                        </Shape>
+                        <String CONTENT="sected by numerous deep and narrow valleys, while still farther east rolling hills"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l22" HPOS="1070" VPOS="3717" WIDTH="858" HEIGHT="100" BASELINE="1070 3778 1928 3778" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 3778 1070 3817 1928 3817 1928 3778 1928 3717 1070 3717 1070 3778"/>
+                        </Shape>
+                        <String CONTENT="or plateaus prevail."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l23" HPOS="1269" VPOS="3830" WIDTH="3346" HEIGHT="100" BASELINE="1274 3899 4615 3891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 3899 1274 3930 4611 3925 4615 3891 4606 3830 1269 3830 1274 3899"/>
+                        </Shape>
+                        <String CONTENT="The valleys and lower parts of the country are covered with sagebrush,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l24" HPOS="1061" VPOS="3930" WIDTH="3554" HEIGHT="125" BASELINE="1066 4021 4615 4003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 4021 1066 4055 4611 4038 4615 4003 4606 3938 2067 3930 2062 3930 1941 3951 1490 3934 1486 3934 1061 3956 1066 4021"/>
+                        </Shape>
+                        <String CONTENT="grease-wood, etc.,— evidences of a dry climate; while the higher grounds and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l25" HPOS="1070" VPOS="4068" WIDTH="3545" HEIGHT="96" BASELINE="1070 4125 4615 4125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 4125 1070 4164 4615 4164 4615 4125 4615 4068 1070 4068 1070 4125"/>
+                        </Shape>
+                        <String CONTENT="mountain-tops are covered with grass and scattering timber, mostly pine. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l26" HPOS="1066" VPOS="4160" WIDTH="3549" HEIGHT="121" BASELINE="1070 4246 4615 4238" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 4246 1070 4281 4611 4272 4615 4238 4606 4177 1265 4160 1261 4160 1066 4181 1070 4246"/>
+                        </Shape>
+                        <String CONTENT="conditions are favorable for stock-raising, and patches of arable land are found."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l27" HPOS="1061" VPOS="4277" WIDTH="3554" HEIGHT="121" BASELINE="1066 4363 4615 4355" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 4363 1066 4398 4611 4389 4615 4355 4606 4281 1105 4277 1100 4277 1096 4277 1092 4277 1061 4290 1066 4363"/>
+                        </Shape>
+                        <String CONTENT="Game, especially deer, is much more abundant here than in the lower section, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l28" HPOS="1066" VPOS="4394" WIDTH="3549" HEIGHT="121" BASELINE="1070 4480 4615 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 4480 1070 4515 4611 4506 4615 4472 4606 4411 1118 4394 1113 4394 1109 4394 1066 4411 1070 4480"/>
+                        </Shape>
+                        <String CONTENT="there is much greater facility for engaging in agricultural pursuits. The climate is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l29" HPOS="1066" VPOS="4506" WIDTH="3549" HEIGHT="126" BASELINE="1070 4593 4615 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 4537 1070 4593 1070 4632 4611 4623 4615 4584 4606 4528 2864 4506 2860 4506 2856 4506 2851 4506 2825 4528 1425 4511 1421 4511 1066 4532 1066 4537"/>
+                        </Shape>
+                        <String CONTENT="extremely dry, with hot summers and moderately cold winters, the latter generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l30" HPOS="1061" VPOS="4623" WIDTH="1886" HEIGHT="126" BASELINE="1066 4714 2947 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 4714 1066 4749 2942 4740 2947 4706 2938 4645 2041 4623 2036 4623 1893 4645 1122 4628 1118 4628 1113 4628 1061 4645 1066 4714"/>
+                        </Shape>
+                        <String CONTENT="short and accompanied by slight snowfalls."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l31" HPOS="1278" VPOS="4758" WIDTH="3341" HEIGHT="104" BASELINE="1278 4827 4619 4827" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 4827 1278 4862 4619 4862 4619 4827 4619 4762 1278 4758 1278 4827"/>
+                        </Shape>
+                        <String CONTENT="The country below Lytton is named Utāˊmqt (meaning “below,” or “to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l32" HPOS="1066" VPOS="4849" WIDTH="3545" HEIGHT="130" BASELINE="1070 4944 4611 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 4944 1070 4979 4606 4966 4611 4931 4602 4875 4307 4875 4255 4849 4251 4849 4247 4849 4069 4870 4026 4849 4021 4849 4017 4849 4013 4849 3965 4870 3913 4849 3909 4849 3904 4849 3796 4870 3735 4849 3731 4849 3727 4849 3523 4870 3493 4849 3488 4849 3484 4849 3480 4849 3475 4849 3419 4875 2895 4853 2890 4853 2886 4853 2882 4853 2847 4875 2760 4853 2756 4853 2752 4853 2639 4875 2578 4853 2574 4853 2569 4853 2426 4875 2249 4853 2244 4853 2240 4853 2236 4853 2201 4879 1265 4857 1261 4857 1066 4883 1070 4944"/>
+                        </Shape>
+                        <String CONTENT="south”), while that above Lytton is called Nkuˊkûma (meaning “above,” or “to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l33" HPOS="1066" VPOS="4970" WIDTH="3545" HEIGHT="130" BASELINE="1070 5061 4611 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 5061 1070 5100 4606 5100 4611 5052 4602 4992 2851 4970 2847 4970 2843 4970 2838 4970 2804 4992 1118 4974 1113 4974 1109 4974 1066 4992 1070 5061"/>
+                        </Shape>
+                        <String CONTENT="the north”). By adding “-mux” (“people”) to the previously mentioned names,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l34" HPOS="1066" VPOS="5087" WIDTH="3549" HEIGHT="139" BASELINE="1070 5178 4615 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 5178 1070 5226 4611 5217 4615 5169 4606 5109 2847 5087 2843 5087 2838 5087 2743 5109 1230 5091 1226 5091 1066 5113 1070 5178"/>
+                        </Shape>
+                        <String CONTENT="we have the designations by which the inhabitants of the two sections are known;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l35" HPOS="1070" VPOS="5200" WIDTH="3532" HEIGHT="130" BASELINE="1074 5299 4602 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 5299 1074 5330 4598 5321 4602 5286 4598 5226 4546 5200 4541 5200 4537 5200 4533 5200 4455 5221 4073 5200 4069 5200 3861 5221 3787 5200 3783 5200 3779 5200 3774 5200 3770 5200 3740 5226 3371 5226 3293 5204 3289 5204 3285 5204 3280 5204 3211 5226 2960 5204 2955 5204 2782 5226 2752 5204 2747 5204 2743 5204 2400 5204 2396 5204 2392 5204 2387 5204 2353 5226 2283 5204 2279 5204 2275 5204 2270 5204 2266 5204 2223 5230 2119 5208 2114 5208 1716 5230 1313 5208 1308 5208 1304 5208 1222 5230 1144 5208 1139 5208 1135 5208 1131 5208 1070 5230 1074 5299"/>
+                        </Shape>
+                        <String CONTENT="viz., Utāˊmqtamux (“people below”) and Nkuˊkûmamux (“people above”)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l36" HPOS="1074" VPOS="5317" WIDTH="3537" HEIGHT="143" BASELINE="1079 5412 4611 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 5412 1079 5438 1950 5438 2088 5460 2093 5460 2353 5455 2357 5455 2361 5455 2392 5434 2817 5434 2847 5455 2851 5455 2856 5455 2860 5455 3051 5434 3189 5455 3194 5460 3402 5460 3402 5455 3406 5455 3410 5455 3436 5429 3467 5451 3471 5451 3475 5451 3480 5451 3614 5429 3744 5451 3748 5451 4606 5429 4611 5399 4602 5343 4242 5343 4212 5317 4208 5317 4203 5317 4199 5317 4086 5338 3995 5317 3991 5317 3987 5317 3982 5317 3917 5343 3558 5343 3497 5317 3493 5317 3488 5317 3484 5317 3423 5343 3237 5321 3233 5321 3081 5343 3025 5321 3020 5321 3016 5321 3012 5321 2934 5343 2643 5321 2639 5321 2634 5321 2552 5343 2461 5321 2457 5321 2452 5321 2145 5347 1074 5338 1079 5412"/>
+                        </Shape>
+                        <String CONTENT="The former name especially is often used without the “-mux.” These two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l37" HPOS="1066" VPOS="5442" WIDTH="3545" HEIGHT="135" BASELINE="1070 5529 4611 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 5529 1070 5551 2231 5572 2236 5572 2240 5572 2348 5546 2734 5572 2739 5572 3198 5546 3237 5572 3241 5572 3246 5572 3250 5577 3428 5577 3428 5572 3432 5572 3532 5542 3688 5568 3692 5572 3883 5572 3883 5568 3887 5568 3891 5568 3922 5542 4026 5568 4030 5568 4034 5572 4169 5572 4169 5568 4173 5568 4177 5568 4212 5542 4342 5568 4346 5568 4606 5546 4611 5516 4602 5455 1109 5442 1105 5442 1100 5442 1096 5442 1066 5455 1070 5529"/>
+                        </Shape>
+                        <String CONTENT="divisions are the “Lower Thompsons” or “Cañon Indians” and “Upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l38" HPOS="1079" VPOS="5572" WIDTH="2912" HEIGHT="104" BASELINE="1079 5642 3991 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 5642 1079 5676 3987 5676 3991 5642 3987 5577 1079 5572 1079 5642"/>
+                        </Shape>
+                        <String CONTENT="Thompsons” of the whites, by which terms I shall designate them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l39" HPOS="1274" VPOS="5668" WIDTH="3337" HEIGHT="138" BASELINE="1278 5750 4611 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 5750 1274 5785 1308 5806 1313 5806 1317 5806 1321 5806 4606 5802 4611 5759 4606 5698 4442 5672 4437 5672 4433 5672 4346 5698 4039 5698 4000 5672 3995 5672 3991 5672 3987 5672 3813 5694 3194 5672 3189 5672 3185 5672 3107 5694 3046 5672 3042 5672 3038 5672 3033 5672 2990 5694 2951 5668 2947 5668 2942 5668 2938 5668 2934 5668 2886 5689 2691 5668 2686 5668 2682 5668 2630 5689 2491 5668 2487 5668 2483 5668 2409 5689 2353 5668 2348 5668 2344 5668 2340 5668 2275 5694 1950 5694 1924 5668 1919 5668 1915 5668 1911 5668 1789 5694 1581 5694 1551 5668 1547 5668 1542 5668 1538 5668 1534 5668 1477 5689 1278 5685 1278 5750"/>
+                        </Shape>
+                        <String CONTENT="The Lower Thompson Indians have their villages at favorable spots along"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l40" HPOS="1066" VPOS="5789" WIDTH="3536" HEIGHT="126" BASELINE="1066 5876 4602 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 5876 1066 5910 4593 5915 4602 5876 4602 5815 4541 5789 4537 5789 4533 5789 4528 5789 4437 5811 3675 5789 3670 5789 3480 5811 3397 5789 3393 5789 3389 5789 3228 5811 3185 5789 3181 5789 3176 5789 3007 5811 2947 5789 2942 5789 2938 5789 2934 5789 2895 5811 2860 5789 2856 5789 2851 5789 2847 5789 2843 5789 2773 5811 2595 5789 2591 5789 2587 5789 2582 5789 2552 5815 2353 5815 2292 5789 2288 5789 2283 5789 2106 5811 1984 5789 1980 5789 1802 5811 1607 5789 1603 5789 1469 5811 1421 5789 1417 5789 1412 5789 1313 5811 1269 5789 1265 5789 1261 5789 1256 5789 1174 5811 1131 5789 1126 5789 1122 5789 1118 5789 1066 5811 1066 5876"/>
+                        </Shape>
+                        <String CONTENT="the banks of Fraser River, from a little below the village of Siˊska in the north,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l41" HPOS="1066" VPOS="5906" WIDTH="3545" HEIGHT="126" BASELINE="1070 5997 4611 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 5997 1070 6032 4606 6023 4611 5988 4602 5932 3059 5906 3055 5906 2934 5928 2873 5906 2869 5906 2864 5906 2734 5932 2600 5910 2595 5910 2591 5910 2526 5932 2461 5910 2457 5910 2452 5910 2448 5910 2400 5936 2119 5936 2023 5910 2019 5910 2015 5910 2010 5910 2006 5910 1976 5932 1547 5910 1542 5910 1538 5910 1447 5932 1300 5910 1295 5910 1066 5936 1070 5997"/>
+                        </Shape>
+                        <String CONTENT="to a few miles below Spuzzum in the south. Their hunting-grounds extend west-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l42" HPOS="1061" VPOS="6027" WIDTH="3558" HEIGHT="117" BASELINE="1066 6118 4619 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 6118 1066 6144 4619 6136 4619 6110 4611 6049 2843 6027 2838 6027 2721 6049 1261 6032 1256 6032 1061 6053 1066 6118"/>
+                        </Shape>
+                        <String CONTENT="ward to Harrison Lake and the mountains east of the lower course of Lillooet"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l43" HPOS="1070" VPOS="6157" WIDTH="3545" HEIGHT="109" BASELINE="1074 6235 4615 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 6235 1074 6266 4615 6253 4615 6222 4602 6157 1070 6162 1074 6235"/>
+                        </Shape>
+                        <String CONTENT="River, southward to the head waters of Nooksack and Skagit Rivers, and eastward"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l44" HPOS="1066" VPOS="6261" WIDTH="3545" HEIGHT="126" BASELINE="1070 6352 4611 6339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 6352 1070 6387 4606 6378 4611 6339 4602 6279 2257 6261 2253 6261 1066 6287 1070 6352"/>
+                        </Shape>
+                        <String CONTENT="to the head waters of Tulameen and Coldwater Rivers. Along this line they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-010_l45" HPOS="1066" VPOS="6387" WIDTH="3545" HEIGHT="121" BASELINE="1070 6469 4611 6456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 6469 1070 6508 4611 6500 4611 6456 4602 6387 1334 6387 1330 6387 1066 6409 1070 6469"/>
+                        </Shape>
+                        <String CONTENT="come into contact with the Lower Lillooet; the Coast Salish, whose villages and"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

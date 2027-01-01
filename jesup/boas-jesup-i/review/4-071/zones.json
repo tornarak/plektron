@@ -1,0 +1,432 @@
+{
+ "ref": "4-071",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-4-071.xml",
+  "bands_sha256": "a3dddd68107b6fb80c317affa4b4516e7b69112384e758c7514542fcbff9e1e5",
+  "lines_sha256": "b71dfebd63e83549f53f4e8f75fae409bae0fef1228390d7c7f8634ccbe70b4e"
+ },
+ "bands": 4,
+ "edits": [
+  {
+   "op": "drop-line",
+   "line": 9,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 10,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 11,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 12,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 13,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 15,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 16,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 17,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 18,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 19,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 20,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 21,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 22,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 23,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 24,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 25,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 26,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 27,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 28,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 29,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 30,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 31,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 32,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 33,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 34,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 35,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 36,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 37,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 38,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 39,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 40,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 41,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 42,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 43,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 44,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 45,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 46,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 47,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 48,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 49,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 50,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 51,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 52,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 53,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 54,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 55,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "omit",
+   "x0": 3000,
+   "y0": 4243,
+   "x1": 3400,
+   "y1": 4286,
+   "why": "The printed rule under the table. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "drop-line",
+   "line": 56,
+   "why": "Cut across the columns and without their dashes: one line a printed row. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 2462,
+   "x1": 4095,
+   "y1": 2548,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 2548,
+   "x1": 4095,
+   "y1": 2626,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 2625,
+   "x1": 4095,
+   "y1": 2710,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 2791,
+   "x1": 4095,
+   "y1": 2870,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 2870,
+   "x1": 4095,
+   "y1": 2952,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 2952,
+   "x1": 4095,
+   "y1": 3032,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3032,
+   "x1": 4095,
+   "y1": 3113,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3112,
+   "x1": 4095,
+   "y1": 3194,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3194,
+   "x1": 4095,
+   "y1": 3272,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3273,
+   "x1": 4095,
+   "y1": 3352,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3353,
+   "x1": 4095,
+   "y1": 3433,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3433,
+   "x1": 4095,
+   "y1": 3515,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3516,
+   "x1": 4095,
+   "y1": 3594,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3594,
+   "x1": 4095,
+   "y1": 3677,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3677,
+   "x1": 4095,
+   "y1": 3756,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3756,
+   "x1": 4095,
+   "y1": 3837,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 563,
+   "y0": 3868,
+   "x1": 1335,
+   "y1": 3950,
+   "why": "The name braced against two rows. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1405,
+   "y0": 3837,
+   "x1": 4095,
+   "y1": 3917,
+   "why": "The first of the two rows braced by Nose. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 1405,
+   "y0": 3917,
+   "x1": 4095,
+   "y1": 3998,
+   "why": "The second of the two rows braced by Nose. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 3998,
+   "x1": 4095,
+   "y1": 4078,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 4077,
+   "x1": 4095,
+   "y1": 4157,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  },
+  {
+   "op": "add-line",
+   "x0": 560,
+   "y0": 4157,
+   "x1": 4095,
+   "y1": 4240,
+   "why": "A printed row of the table, whole. (The coordinator, off the scan.)"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

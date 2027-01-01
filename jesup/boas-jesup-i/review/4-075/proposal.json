@@ -1,0 +1,299 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "233"
+    },
+    "2": {
+      "text": "sqûqwaˊu,¹ and kokîmaˊuz¹). Perhaps these last are different species of roses.",
+      "native": "sqûqwaˊu kokîmaˊuz",
+      "resolved": "û = u+U+0302 | ˊ = U+02CA | î = i+U+0302",
+      "second": {
+        "6": {
+          "read": "sqûqwaˊu,¹",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "27": {
+          "read": "kokîmaˊuz¹).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "The following are undetermined: taxpäˊ, qazᴇxîˊn,¹ sxwîˊsa.",
+      "native": "taxpäˊ qazᴇxîˊn sxwîˊsa",
+      "resolved": "ä = a+U+0308 | ˊ = U+02CA | ᴇ = U+1D07 | î = i+U+0302",
+      "second": {
+        "83": {
+          "read": "qazᴇxîˊn,¹ sxwîˊsa.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "14": {
+          "read": "The following are",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "48": {
+          "read": "undetermined : taxpäˊ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "The lower division of the tribe used, besides, the following undetermined"
+    },
+    "5": {
+      "text": "kinds of fruit: qeˊqweʟ, skāˊu, qwōˊqwōx, kumtcêˊns (cranberry ?), stseˊyuk,",
+      "native": "qeˊqweʟ skāˊu qwōˊqwōx kumtcêˊns stseˊyuk",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304 | ō = o+U+0304 | ê = e+U+0302",
+      "meaning": {
+        "kumtcêˊns": "cranberry?"
+      },
+      "second": {
+        "78": {
+          "read": "(cranberry ?),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "3": {
+          "read": "kinds",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "27": {
+          "read": "fruit : qeˊqweʟ, skāˊu,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "55": {
+          "read": "qwōˊqwōx, kumtcêˊns",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "stseˊyuk,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "tîqtakāˊlas, kokooˊza, x˙wri˙ˊxwek, lîˊtse, sîmaxîˊtsxîn, cîˊni (sweet Oregon grape?),",
+      "native": "tîqtakāˊlas kokooˊza x˙wri˙ˊxwek lîˊtse sîmaxîˊtsxîn cîˊni",
+      "resolved": "î = i+U+0302 | ā = a+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "cîˊni": "sweet Oregon grape?"
+      },
+      "second": {
+        "7": {
+          "read": "tîqtakāˊlas,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "46": {
+          "read": "x˙wri˙ˊxwek, lîˊtse, sîmaxîˊtsxîn,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "cîˊni (sweet",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "20": {
+          "read": "kokooˊza,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "sweet Oregon grape ?),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "koxwaˊp (crabapple?), and also the salal-berry (Gaultheria).",
+      "native": "koxwaˊp",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "koxwaˊp": "crabapple?"
+      },
+      "second": {
+        "6": {
+          "read": "koxwaˊp",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "The stalks of Heracleum lanatum Michx., of a plant called ʟaˊqo, and also",
+      "native": "ʟaˊqo",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA",
+      "second": {
+        "83": {
+          "read": "ʟaˊqo,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "the peeled stems of Balsamorrhiza sagittata Nutt., were eaten raw. The last-",
+      "as_printed": {
+        "peeled": "the first e is a broken sort, left curve with detached right fragment"
+      },
+      "second": {
+        "9": {
+          "read": "peeled",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "named were soaked in water for one night before being eaten. The lower"
+    },
+    "11": {
+      "text": "division also ate sprouts of"
+    },
+    "12": {
+      "text": "Epilobium angustifolium L.,"
+    },
+    "13": {
+      "text": "of various kinds of Rubus,"
+    },
+    "14": {
+      "text": "and also of two undetermined"
+    },
+    "15": {
+      "text": "plants (aˊkama and tsewêˊta).",
+      "native": "aˊkama tsewêˊta",
+      "resolved": "ˊ = U+02CA | ê = e+U+0302",
+      "second": {
+        "24": {
+          "read": "plants (aˊkama",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "tsewêˊta).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "Alectoria jubata L. was much"
+    },
+    "17": {
+      "text": "eaten, particularly by the",
+      "second": {
+        "12": {
+          "read": "eaten,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "lower division."
+    },
+    "19": {
+      "text": "The cambium layer of the black pine (Pinus contorta Dougl.), yellow pine"
+    },
+    "20": {
+      "text": "(Pinus ponderosa Dougl.), spruce (Picea sp.), balsam-fir (Abies grandis Lindl.),"
+    },
+    "21": {
+      "text": "cottonwood (Populus tremuloides Michx.), and Douglas spruce (Pseudotsuga"
+    },
+    "22": {
+      "text": "Douglasii Carr), was much sought after in spring for the same purpose. That"
+    },
+    "23": {
+      "text": "of the yellow pine was often dried for winter use. The cambium of Alnus rubra"
+    },
+    "24": {
+      "text": "Bong. was also sometimes eaten. To separate the bark from the tree, a short"
+    },
+    "25": {
+      "text": "piece of horn or wood was used, and the cambium was scraped off with an imple-"
+    },
+    "26": {
+      "text": "ment of bone or horn sharpened to an edge. Such implements were similar in"
+    },
+    "27": {
+      "text": "shape and size to those now used by the Athapascan tribes of the northern"
+    },
+    "28": {
+      "text": "interior (Fig. 214). At the present day, knives are used for scraping. The"
+    },
+    "29": {
+      "text": "heart or inside part of the cactus (Opuntia sp.) was utilized by the Spences",
+      "as_printed": {
+        "Opuntia": "the letter after n is an italic t with its crossbar"
+      },
+      "second": {
+        "52": {
+          "read": "(Opuntia",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "51": {
+          "read": "(Opuntia",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "Bridge band, and was cooked in the ordinary ground ovens, or steamed. Two"
+    },
+    "31": {
+      "text": "kinds of mushrooms were peeled and eaten raw, or were slightly roasted before"
+    },
+    "32": {
+      "text": "the fire. Nutlets from the cones of the Pinus albicaulis Eng. were a favorite"
+    },
+    "33": {
+      "text": "food among the upper divisions of the tribe. These nutlets, after being cooked"
+    },
+    "34": {
+      "text": "in ovens or roasted in ashes, were sometimes crushed, mixed with dried service-"
+    },
+    "35": {
+      "text": "berries, and put into sacks for winter use. The yellow-pine nutlets were some-"
+    },
+    "36": {
+      "text": "times gathered. The Lower Thompson band used hazel-nuts, which they sold"
+    },
+    "37": {
+      "text": "to the upper bands. The seeds of Balsamorrhiza sagittata Nutt. were also",
+      "as_printed": {
+        "Balsamorrhiza": "the letter before final a is z"
+      },
+      "second": {
+        "54": {
+          "read": "Balsamorrhiza",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "eaten."
+    },
+    "39": {
+      "text": "The Indians seldom drank pure water when eating, but they substituted for it"
+    },
+    "40": {
+      "text": "the water in which meat or fish had been boiled. The stalks and leaves of wild"
+    },
+    "41": {
+      "text": "celery and of a plant called “Hudson Bay tea” or “Labrador tea,” fir-twigs, rose-",
+      "second": {
+        "76": {
+          "read": "or “Labrador tea,” fir-twigs,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "bush leaves and stalks, bearberry stalks and leaves, were dried, and used for"
+    },
+    "43": {
+      "text": "preparing drinks."
+    },
+    "44": {
+      "text": "¹ Not much used."
+    }
+  }
+}

@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-037.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-037.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-037" HPOS="563" VPOS="1222" WIDTH="3593" HEIGHT="5182"><TextLine ID="mz_4-037_l1" HPOS="1048" VPOS="1222" WIDTH="2679" HEIGHT="117" BASELINE="1053 1291 3727 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3696 1243 3653 1243 3610 1243 3566 1243 3523 1243 3480 1239 3436 1239 3393 1239 3350 1239 3306 1239 3263 1239 3220 1239 3176 1239 3137 1235 3055 1235 3046 1235 3003 1235 2960 1235 2916 1235 2873 1235 2830 1235 2812 1230 1087 1222 1053 1243 1053 1291 1048 1321 3718 1339 3727 1308 3722 1243 3696 1243"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l2" HPOS="3965" VPOS="1248" WIDTH="178" HEIGHT="112" BASELINE="3969 1308 4143 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4099 1248 4056 1248 4013 1248 3969 1248 3969 1308 3965 1330 4052 1360 4056 1360 4060 1360 4065 1360 4138 1339 4143 1317 4138 1248 4099 1248"/>
+                        </Shape>
+                        <String CONTENT="195"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l3" HPOS="611" VPOS="1469" WIDTH="3545" HEIGHT="112" BASELINE="611 1542 4156 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="741 1473 697 1477 654 1482 611 1486 611 1542 611 1581 4156 1581 4156 1542 4156 1482 775 1469 741 1473"/>
+                        </Shape>
+                        <String CONTENT="houses during the winter, but by degrees the ordinary log-houses of the whites"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l4" HPOS="606" VPOS="1573" WIDTH="3545" HEIGHT="121" BASELINE="611 1655 4151 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 1655 606 1685 4143 1694 4151 1664 4147 1603 4039 1577 3337 1577 3332 1577 3328 1577 3324 1577 3285 1603 2864 1603 2791 1577 2786 1577 2782 1577 2778 1577 2700 1599 1993 1599 1945 1573 1941 1573 1937 1573 1932 1573 1880 1594 1811 1573 1807 1573 1802 1573 1659 1599 1464 1599 1430 1573 1425 1573 1421 1573 1417 1573 1170 1594 611 1581 611 1655"/>
+                        </Shape>
+                        <String CONTENT="have superseded them. The last one went out of use among the Spences Bridge"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l5" HPOS="615" VPOS="1698" WIDTH="3532" HEIGHT="113" BASELINE="615 1776 4147 1776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 1776 615 1811 4147 1811 4147 1776 4147 1715 615 1698 615 1776"/>
+                        </Shape>
+                        <String CONTENT="band about 1890. Plate XV shows the remains of an underground house in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l6" HPOS="606" VPOS="1819" WIDTH="3541" HEIGHT="109" BASELINE="611 1889 4147 1897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 1889 606 1919 4138 1928 4147 1897 4143 1832 611 1819 611 1889"/>
+                        </Shape>
+                        <String CONTENT="Nicola Valley, as it appeared in 1897. After these dwellings were deserted, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l7" HPOS="598" VPOS="1923" WIDTH="3549" HEIGHT="122" BASELINE="602 2010 4147 2001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 2010 602 2045 4143 2040 4147 2001 4138 1945 2444 1923 2439 1923 2296 1949 598 1949 602 2010"/>
+                        </Shape>
+                        <String CONTENT="framework disappeared, and a circular hole remained. Great numbers of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l8" HPOS="606" VPOS="2058" WIDTH="3545" HEIGHT="104" BASELINE="606 2127 4151 2127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4134 2058 606 2058 606 2127 606 2162 4151 2162 4151 2127 4147 2097 4134 2058"/>
+                        </Shape>
+                        <String CONTENT="are found throughout the country (see Part III, Plate XIII). The Indians of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l9" HPOS="611" VPOS="2153" WIDTH="3532" HEIGHT="122" BASELINE="615 2236 4143 2244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 2236 611 2266 4134 2275 4143 2244 4138 2179 615 2153 615 2236"/>
+                        </Shape>
+                        <String CONTENT="Yale constructed a few of these dwellings shortly before 1858, but ordinarily"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l10" HPOS="598" VPOS="2288" WIDTH="3545" HEIGHT="121" BASELINE="602 2353 4143 2361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 2353 598 2379 728 2405 732 2405 2244 2387 2470 2409 2474 2409 4138 2387 4143 2361 4138 2296 602 2288 602 2353"/>
+                        </Shape>
+                        <String CONTENT="they lived in large lodges made of split planks. Only one single instance is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l11" HPOS="602" VPOS="2400" WIDTH="3545" HEIGHT="109" BASELINE="602 2474 4147 2474" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 2474 602 2509 4147 2509 4147 2474 4147 2409 602 2400 602 2474"/>
+                        </Shape>
+                        <String CONTENT="known of a lodge of this kind being built in Spuzzum. It was constructed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l12" HPOS="598" VPOS="2522" WIDTH="2713" HEIGHT="121" BASELINE="602 2582 3311 2595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 2582 598 2613 1529 2643 1534 2643 3306 2626 3311 2595 3306 2535 602 2522 602 2582"/>
+                        </Shape>
+                        <String CONTENT="about forty years ago, by people related to the Coast Indians."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l13" HPOS="806" VPOS="2634" WIDTH="3341" HEIGHT="109" BASELINE="806 2704 4147 2704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 2704 806 2743 4147 2743 4147 2704 4147 2634 806 2634 806 2704"/>
+                        </Shape>
+                        <String CONTENT="Throughout the year, excepting the three coldest months, the abode of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l14" HPOS="598" VPOS="2769" WIDTH="3549" HEIGHT="95" BASELINE="598 2825 4147 2825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2825 598 2864 4147 2864 4147 2825 4147 2769 598 2769 598 2825"/>
+                        </Shape>
+                        <String CONTENT="the Indians was the summer lodge, — a framework of poles, covered with mats"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l15" HPOS="593" VPOS="2873" WIDTH="3545" HEIGHT="99" BASELINE="598 2938 4138 2946" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2938 593 2964 4130 2972 4138 2946 4134 2881 598 2873 598 2938"/>
+                        </Shape>
+                        <String CONTENT="or bark. These lodges were square or round. The latter was the kind common"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l16" HPOS="598" VPOS="2998" WIDTH="3545" HEIGHT="100" BASELINE="598 3059 4143 3059" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 3059 598 3098 4143 3098 4143 3059 4143 2998 598 2998 598 3059"/>
+                        </Shape>
+                        <String CONTENT="among the Nicola and Spences Bridge bands. Elsewhere the square lodge was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l17" HPOS="593" VPOS="3102" WIDTH="2926" HEIGHT="117" BASELINE="598 3167 3519 3180" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 3167 593 3202 615 3219 619 3219 624 3219 628 3219 3514 3211 3519 3180 3514 3115 598 3102 598 3167"/>
+                        </Shape>
+                        <String CONTENT="universally used. The construction of either kind was very simple."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l18" HPOS="797" VPOS="3219" WIDTH="3346" HEIGHT="109" BASELINE="797 3293 4143 3293" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 3293 797 3328 4143 3328 4143 3293 4143 3228 797 3219 797 3293"/>
+                        </Shape>
+                        <String CONTENT="The square lodge was built as follows: A flat piece of ground was selected"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l19" HPOS="585" VPOS="3349" WIDTH="3553" HEIGHT="95" BASELINE="585 3410 4138 3410" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4117 3349 585 3349 585 3410 585 3444 4138 3444 4138 3410 4138 3397 4117 3349"/>
+                        </Shape>
+                        <String CONTENT="and cleared of obstructions. Two pairs of stout poles (Fig. 137, a) were tied"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l20" HPOS="585" VPOS="3462" WIDTH="3545" HEIGHT="99" BASELINE="589 3527 4130 3535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 3527 585 3553 4121 3561 4130 3535 4125 3470 589 3462 589 3527"/>
+                        </Shape>
+                        <String CONTENT="together with willow withes at their small ends, and set up about ten feet apart,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l21" HPOS="585" VPOS="3574" WIDTH="3549" HEIGHT="126" BASELINE="589 3635 4134 3644" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 3635 585 3670 875 3696 879 3696 2357 3678 2535 3700 2539 3700 4130 3678 4134 3644 4130 3583 589 3574 589 3635"/>
+                        </Shape>
+                        <String CONTENT="forming the gable ends of the lodge. They were held in position by three or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l22" HPOS="585" VPOS="3704" WIDTH="3549" HEIGHT="96" BASELINE="585 3765 4134 3765" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3765 585 3800 4134 3800 4134 3765 4134 3709 585 3704 585 3765"/>
+                        </Shape>
+                        <String CONTENT="four cross-poles (b) on each side, reaching horizontally from one pair to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l23" HPOS="580" VPOS="3817" WIDTH="3550" HEIGHT="100" BASELINE="585 3878 4130 3886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3878 580 3908 4121 3917 4130 3886 4125 3826 585 3817 585 3878"/>
+                        </Shape>
+                        <String CONTENT="other. Two or three poles running parallel with the two pairs of poles (a) were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l24" HPOS="585" VPOS="3943" WIDTH="3549" HEIGHT="95" BASELINE="585 4003 4134 4003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4003 585 4038 4134 4038 4134 4003 4134 3943 585 3943 585 4003"/>
+                        </Shape>
+                        <String CONTENT="sometimes tied to these. The gable ends were formed by placing several short"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l25" HPOS="580" VPOS="4038" WIDTH="3550" HEIGHT="126" BASELINE="580 4125 4130 4125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4125 580 4160 4125 4164 4130 4125 4130 4064 4004 4038 4000 4038 3995 4038 3913 4060 3831 4038 3826 4038 3822 4038 3818 4038 3753 4060 3449 4038 3445 4038 3441 4038 3436 4038 3402 4060 3345 4038 3341 4038 3337 4038 3332 4038 3289 4060 3237 4038 3233 4038 3228 4038 2908 4060 2739 4038 2734 4038 2730 4038 2726 4038 2695 4064 2028 4064 1963 4038 1958 4038 1954 4038 1785 4060 1317 4038 1313 4038 1308 4038 1252 4060 1122 4038 1118 4038 1014 4060 897 4038 892 4038 888 4038 823 4060 702 4038 697 4038 580 4060 580 4125"/>
+                        </Shape>
+                        <String CONTENT="poles (c) with their lower ends set out some distance and their tops leaning"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l26" HPOS="585" VPOS="4181" WIDTH="3545" HEIGHT="96" BASELINE="585 4242 4130 4242" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4242 585 4277 4130 4277 4130 4242 4130 4181 585 4181 585 4242"/>
+                        </Shape>
+                        <String CONTENT="against the two main poles. The doorway, or entrance, to the lodge was in one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l27" HPOS="585" VPOS="4294" WIDTH="3545" HEIGHT="95" BASELINE="585 4355 4130 4355" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4355 585 4389 4130 4389 4130 4355 4130 4294 585 4294 585 4355"/>
+                        </Shape>
+                        <String CONTENT="of the gable ends. Over the bottom of this framework, around the circumfer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l28" HPOS="580" VPOS="4415" WIDTH="3550" HEIGHT="96" BASELINE="580 4476 4130 4476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4476 580 4511 4130 4511 4130 4476 4130 4415 580 4415 580 4476"/>
+                        </Shape>
+                        <String CONTENT="ence, were spread long reed mats, measuring about five by twelve feet. An-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l29" HPOS="580" VPOS="4524" WIDTH="3545" HEIGHT="108" BASELINE="580 4589 4125 4589" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4589 580 4632 4125 4632 4125 4589 4121 4524 580 4528 580 4589"/>
+                        </Shape>
+                        <String CONTENT="other row of mats, slightly overlapping the lower ones, was laid above these, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l30" HPOS="576" VPOS="4628" WIDTH="3549" HEIGHT="117" BASELINE="580 4714 4125 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4104 4645 2457 4628 2452 4628 2340 4649 879 4632 875 4632 576 4654 580 4714 580 4745 4121 4740 4125 4706 4121 4688 4104 4645"/>
+                        </Shape>
+                        <String CONTENT="so on to within about three feet of the point where the poles met. The space"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l31" HPOS="572" VPOS="4749" WIDTH="3549" HEIGHT="117" BASELINE="576 4836 4121 4827" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 4836 576 4866 4117 4862 4121 4827 4112 4766 628 4749 624 4749 619 4749 572 4766 576 4836"/>
+                        </Shape>
+                        <String CONTENT="above was left open for the exit of smoke and the admittance of light. This"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l32" HPOS="576" VPOS="4862" WIDTH="3549" HEIGHT="125" BASELINE="580 4953 4125 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4953 580 4987 4121 4979 4125 4944 4117 4883 2418 4862 2413 4862 2409 4862 2340 4883 879 4866 875 4866 576 4888 580 4953"/>
+                        </Shape>
+                        <String CONTENT="type of lodge, covered with strips of cedar-bark, was also used by the Lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l33" HPOS="585" VPOS="4992" WIDTH="554" HEIGHT="125" BASELINE="589 5057 1139 5065" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 5057 585 5087 862 5117 866 5117 1135 5096 1139 5065 1135 5005 589 4992 589 5057"/>
+                        </Shape>
+                        <String CONTENT="Thompsons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l34" HPOS="775" VPOS="5117" WIDTH="3346" HEIGHT="104" BASELINE="775 5182 4121 5182" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 5182 775 5221 4121 5221 4121 5182 4121 5122 775 5117 775 5182"/>
+                        </Shape>
+                        <String CONTENT="In a common variety of the square type, the four corner poles were made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l35" HPOS="576" VPOS="5243" WIDTH="3541" HEIGHT="95" BASELINE="576 5304 4117 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 5304 576 5338 4117 5338 4117 5304 4117 5243 576 5243 576 5304"/>
+                        </Shape>
+                        <String CONTENT="to converge at the top to within about two feet of one another, where they were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l36" HPOS="572" VPOS="5330" WIDTH="3540" HEIGHT="125" BASELINE="576 5421 4112 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 5421 576 5455 4108 5447 4112 5412 4108 5356 4052 5330 4047 5330 4043 5330 3865 5356 3579 5356 3549 5330 3545 5330 3540 5330 3536 5330 3532 5330 3527 5330 3493 5351 3306 5330 3302 5330 3298 5330 3293 5330 3259 5351 3085 5330 3081 5330 3077 5330 3016 5351 2925 5330 2921 5330 2916 5330 2912 5330 2864 5351 2578 5330 2574 5330 2231 5360 1837 5360 1802 5334 1798 5334 1794 5334 1789 5334 1785 5334 1724 5356 1542 5334 1538 5334 1534 5334 1473 5356 1382 5334 1378 5334 1373 5334 1369 5334 1300 5356 1196 5334 1191 5334 572 5343 576 5421"/>
+                        </Shape>
+                        <String CONTENT="held in position by four short cross-pieces, just as in the winter house. This"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l37" HPOS="572" VPOS="5447" WIDTH="3545" HEIGHT="151" BASELINE="576 5542 4117 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 5542 576 5598 732 5577 1690 5594 1694 5594 1833 5572 2765 5590 2769 5590 2990 5568 4112 5568 4117 5529 4108 5473 3909 5447 3904 5447 3900 5447 3896 5447 3861 5473 3644 5473 3610 5447 3605 5447 3601 5447 3597 5447 3007 5468 2951 5447 2947 5447 2942 5447 2938 5447 2934 5447 2903 5473 2656 5451 2652 5451 2647 5451 2595 5473 2491 5451 2487 5451 2483 5451 2435 5473 2166 5451 2162 5451 2158 5451 2093 5473 2049 5451 2045 5451 2041 5451 1568 5477 1395 5455 1391 5455 1230 5477 1105 5455 1100 5455 572 5464 576 5542"/>
+                        </Shape>
+                        <String CONTENT="kind of lodge (Fig. 139) looked almost circular, and very much like a winter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l38" HPOS="572" VPOS="5581" WIDTH="3540" HEIGHT="113" BASELINE="576 5650 4112 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 5650 572 5681 4104 5694 4112 5663 4108 5598 576 5581 576 5650"/>
+                        </Shape>
+                        <String CONTENT="house covered with mats, excepting that the ends of the four poles protruded,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l39" HPOS="567" VPOS="5681" WIDTH="3524" HEIGHT="147" BASELINE="572 5772 4091 5785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 5772 567 5802 589 5819 593 5819 598 5819 602 5819 1616 5802 1759 5824 1763 5828 4086 5828 4091 5785 4082 5698 3961 5715 3891 5689 3887 5689 3527 5689 3523 5689 3519 5689 3514 5689 3480 5715 3272 5689 3267 5689 3263 5689 3189 5715 3137 5689 3133 5689 3129 5689 2968 5715 2903 5685 2899 5685 2895 5685 2444 5711 2361 5685 2357 5685 2353 5685 2218 5711 2179 5685 2175 5685 2171 5685 2010 5685 2006 5685 1872 5711 1828 5685 1824 5685 1820 5685 1815 5685 1703 5702 1651 5681 1646 5681 1642 5681 1638 5681 1633 5681 1599 5711 1109 5711 1066 5681 1061 5681 1057 5681 1053 5681 1048 5681 975 5707 940 5681 936 5681 931 5681 927 5681 923 5681 918 5681 879 5707 849 5681 845 5681 840 5681 836 5681 832 5681 767 5707 736 5681 732 5681 728 5681 723 5681 719 5681 715 5681 676 5707 572 5707 572 5772"/>
+                        </Shape>
+                        <String CONTENT="and that there was no ladder visible. In some (Fig. 138; Plate XVI, Fig. 3)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l40" HPOS="567" VPOS="5815" WIDTH="3541" HEIGHT="126" BASELINE="572 5884 4108 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 5884 567 5915 689 5941 693 5941 4104 5923 4108 5893 4099 5815 572 5819 572 5884"/>
+                        </Shape>
+                        <String CONTENT="the two sets of poles were tied together as in the ordinary square lodge, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l41" HPOS="572" VPOS="5941" WIDTH="3371" HEIGHT="104" BASELINE="576 6006 3943 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 6006 572 6036 3935 6045 3943 6014 3939 5949 576 5941 576 6006"/>
+                        </Shape>
+                        <String CONTENT="were set slanting toward one another to within three or four feet of meeting."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l42" HPOS="767" VPOS="6058" WIDTH="3341" HEIGHT="104" BASELINE="771 6131 4108 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="771 6131 771 6162 4108 6153 4108 6123 4099 6084 3111 6084 3051 6058 2882 6084 2830 6058 2791 6084 2582 6084 2509 6058 2396 6088 2210 6062 1989 6088 1794 6062 1737 6088 1694 6062 767 6079 771 6131"/>
+                        </Shape>
+                        <String CONTENT="In building circular lodges, which were larger than the square ones, a dozen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l43" HPOS="563" VPOS="6183" WIDTH="3541" HEIGHT="100" BASELINE="567 6253 4104 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 6253 567 6283 4099 6279 4104 6244 4091 6183 563 6188 567 6253"/>
+                        </Shape>
+                        <String CONTENT="or more long poles were placed some distance apart, with their butts upon"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-037_l44" HPOS="563" VPOS="6279" WIDTH="3541" HEIGHT="125" BASELINE="567 6365 4104 6357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 6365 567 6404 4104 6396 4104 6357 4095 6300 2370 6279 2366 6279 2361 6279 2357 6279 2318 6300 606 6283 602 6283 598 6283 593 6283 563 6296 567 6365"/>
+                        </Shape>
+                        <String CONTENT="the ground, outside the cleared space, forming a complete circle from fifteen"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-011.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-011.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-011" HPOS="663" VPOS="1287" WIDTH="3562" HEIGHT="5256"><TextLine ID="mz_4-011_l2" HPOS="1135" VPOS="1291" WIDTH="2696" HEIGHT="108" BASELINE="1139 1369 3831 1360" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 1369 1139 1399 3826 1391 3831 1360 3818 1291 1135 1295 1139 1369"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l1" HPOS="4026" VPOS="1287" WIDTH="195" HEIGHT="125" BASELINE="4034 1356 4221 1343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4203 1304 4160 1295 4130 1287 4026 1291 4034 1356 4034 1391 4195 1412 4199 1412 4203 1412 4208 1412 4208 1408 4212 1408 4221 1391 4221 1343 4212 1304 4203 1304"/>
+                        </Shape>
+                        <String CONTENT="169"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l3" HPOS="671" VPOS="1516" WIDTH="3554" HEIGHT="130" BASELINE="676 1607 4225 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="676 1607 676 1646 4221 1638 4225 1599 4216 1538 2530 1516 2526 1516 2422 1542 671 1542 676 1607"/>
+                        </Shape>
+                        <String CONTENT="hunting-grounds are confined to the immediate vicinity of Fraser River, while the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l4" HPOS="676" VPOS="1655" WIDTH="3549" HEIGHT="108" BASELINE="680 1733 4225 1720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 1733 680 1763 4225 1750 4225 1720 4212 1655 676 1655 680 1733"/>
+                        </Shape>
+                        <String CONTENT="Thompson Indians hunt in the mountains a few miles to the south; the Klickitat;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l5" HPOS="671" VPOS="1785" WIDTH="867" HEIGHT="99" BASELINE="671 1845 1538 1845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 1845 671 1884 1538 1884 1538 1845 1538 1785 671 1785 671 1845"/>
+                        </Shape>
+                        <String CONTENT="and the Okanagon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l6" HPOS="879" VPOS="1871" WIDTH="3342" HEIGHT="130" BASELINE="884 1967 4221 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="884 1967 884 2001 4216 1993 4221 1958 4212 1897 3956 1897 3926 1871 3922 1871 3917 1871 3913 1871 3909 1871 3861 1897 3562 1897 3532 1871 3527 1871 3523 1871 3519 1871 3514 1871 3436 1893 3306 1871 3302 1871 3298 1871 3241 1897 2778 1897 2743 1871 2739 1871 2734 1871 2561 1871 2556 1871 2552 1871 2548 1871 2548 1876 2522 1902 2192 1902 2166 1876 2162 1876 2158 1876 2153 1876 1997 1897 1794 1876 1789 1876 1785 1876 1720 1897 1651 1876 1646 1876 1642 1876 1464 1897 1248 1876 1243 1876 879 1889 884 1967"/>
+                        </Shape>
+                        <String CONTENT="The villages of the Lower Thompson Indians seem to have been much more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l7" HPOS="667" VPOS="1993" WIDTH="3554" HEIGHT="126" BASELINE="671 2084 4221 2075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 2084 671 2119 4216 2110 4221 2075 4212 2014 2552 1993 2548 1993 2431 2014 840 1997 836 1997 667 2019 671 2084"/>
+                        </Shape>
+                        <String CONTENT="stationary than those of the upper division of the tribe. Many families wintered for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l8" HPOS="671" VPOS="2140" WIDTH="3550" HEIGHT="109" BASELINE="671 2201 4221 2201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 2201 671 2249 4221 2231 4221 2201 4221 2140 671 2140 671 2201"/>
+                        </Shape>
+                        <String CONTENT="generations, in fact as long as can be remembered, at the same spot. Since the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l9" HPOS="667" VPOS="2227" WIDTH="3554" HEIGHT="130" BASELINE="671 2322 4221 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 2322 671 2357 4216 2344 4221 2309 4216 2253 4125 2227 4121 2227 4117 2227 3995 2249 3883 2227 3878 2227 3874 2227 3870 2227 3835 2249 3683 2227 3679 2227 3675 2227 3631 2249 2990 2231 2986 2231 2981 2231 2921 2253 2838 2231 2834 2231 2830 2231 2825 2231 2773 2253 2296 2231 2292 2231 2101 2253 1906 2231 1902 2231 1898 2231 1841 2257 758 2236 754 2236 749 2236 667 2262 671 2322"/>
+                        </Shape>
+                        <String CONTENT="advent of the whites some of the smaller village-sites have been abandoned. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l10" HPOS="663" VPOS="2361" WIDTH="3558" HEIGHT="117" BASELINE="667 2444 4221 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 2444 667 2478 4216 2461 4221 2426 4208 2361 663 2366 667 2444"/>
+                        </Shape>
+                        <String CONTENT="inhabitants removed to the larger villages, which happened to be near settlements"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l11" HPOS="667" VPOS="2465" WIDTH="3554" HEIGHT="130" BASELINE="671 2561 4221 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4199 2487 4065 2465 4060 2465 4056 2465 4008 2487 3735 2465 3731 2465 3727 2465 3679 2491 3389 2491 3358 2465 3354 2465 3350 2465 3345 2465 3341 2465 3298 2487 3254 2465 3250 2465 3246 2465 3241 2465 3168 2487 3077 2465 3072 2465 3068 2465 2882 2487 2830 2465 2825 2465 2504 2465 2500 2465 2496 2465 2435 2491 2296 2470 2292 2470 2188 2491 1811 2470 1807 2470 1802 2470 1798 2470 1768 2496 1512 2496 1382 2470 1378 2470 1252 2491 1044 2470 1040 2470 1035 2470 940 2491 749 2470 745 2470 741 2470 667 2496 671 2561 671 2595 4216 2587 4221 2552 4216 2530 4199 2487"/>
+                        </Shape>
+                        <String CONTENT="of the whites. Decrease in the number of inhabitants has been one of the prime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l12" HPOS="671" VPOS="2617" WIDTH="863" HEIGHT="95" BASELINE="671 2678 1534 2678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 2678 671 2712 1534 2712 1534 2678 1534 2617 671 2617 671 2678"/>
+                        </Shape>
+                        <String CONTENT="causes of removals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l13" HPOS="879" VPOS="2721" WIDTH="3333" HEIGHT="117" BASELINE="884 2795 4212 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="884 2795 884 2838 4208 2838 4212 2786 4203 2725 879 2721 884 2795"/>
+                        </Shape>
+                        <String CONTENT="The present villages of the Lower Thompson Indians, from south to north,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l14" HPOS="667" VPOS="2855" WIDTH="806" HEIGHT="91" BASELINE="667 2912 1473 2912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 2912 667 2946 1473 2946 1473 2912 1473 2855 667 2855 667 2912"/>
+                        </Shape>
+                        <String CONTENT="are as follows: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l15" HPOS="1365" VPOS="3059" WIDTH="290" HEIGHT="108" BASELINE="1369 3137 1655 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 3137 1369 3167 1655 3163 1655 3128 1646 3076 1408 3059 1404 3059 1399 3059 1365 3076 1369 3137"/>
+                        </Shape>
+                        <String CONTENT="Name."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l16" HPOS="3068" VPOS="3081" WIDTH="355" HEIGHT="95" BASELINE="3068 3137 3423 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3415 3085 3397 3081 3285 3081 3241 3085 3198 3089 3155 3094 3111 3098 3068 3098 3068 3137 3068 3176 3423 3176 3423 3137 3423 3094 3415 3085"/>
+                        </Shape>
+                        <String CONTENT="Location."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l17" HPOS="715" VPOS="3228" WIDTH="1525" HEIGHT="100" BASELINE="715 3289 2240 3289" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 3228 2240 3228 2240 3328 715 3328"/>
+                        </Shape>
+                        <String CONTENT="1. Spôˊzêm (“little flat”) Spuzzum"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-3228-2240" HPOS="2240" VPOS="3228" WIDTH="1981" HEIGHT="100" BASELINE="2240 3289 4221 3289"><Shape><Polygon POINTS="2240 3228 4221 3228 4221 3328 2240 3328"/></Shape><String HPOS="2240" VPOS="3228" WIDTH="1981" HEIGHT="100" CONTENT="West side of Fraser River, about 9 miles above Yale,"/></TextLine><TextLine ID="mz_4-011_l18" HPOS="2353" VPOS="3319" WIDTH="1863" HEIGHT="99" BASELINE="2357 3384 4216 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2357 3384 2357 3418 4212 3405 4216 3371 4203 3319 2353 3328 2357 3384"/>
+                        </Shape>
+                        <String CONTENT="2 miles below Spuzzum station, C. P. R., and 110"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l19" HPOS="2348" VPOS="3414" WIDTH="945" HEIGHT="100" BASELINE="2353 3475 3293 3483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2353 3475 2348 3505 3285 3514 3293 3483 3289 3423 2353 3414 2353 3475"/>
+                        </Shape>
+                        <String CONTENT="miles from Pacific Ocean."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l20" HPOS="710" VPOS="3501" WIDTH="1526" HEIGHT="108" BASELINE="715 3583 2236 3570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 3583 715 3609 2236 3596 2236 3570 2227 3501 827 3501 823 3501 710 3522 715 3583"/>
+                        </Shape>
+                        <String CONTENT="2. Tiˊkwalus, known as Chapman’s Bar"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l21" HPOS="875" VPOS="3618" WIDTH="1365" HEIGHT="95" BASELINE="875 3674 2240 3674" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="875 3618 2240 3618 2240 3713 875 3713"/>
+                        </Shape>
+                        <String CONTENT="among the whites"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-3618-2240" HPOS="2240" VPOS="3618" WIDTH="1976" HEIGHT="95" BASELINE="2240 3674 4216 3674"><Shape><Polygon POINTS="2240 3618 4216 3618 4216 3713 2240 3713"/></Shape><String HPOS="2240" VPOS="3618" WIDTH="1976" HEIGHT="95" CONTENT="East side of Fraser River, about 13 miles above Yale."/></TextLine><TextLine ID="mz_4-011_l22" HPOS="723" VPOS="3696" WIDTH="1517" HEIGHT="125" BASELINE="723 3778 2240 3778" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 3696 2240 3696 2240 3821 723 3821"/>
+                        </Shape>
+                        <String CONTENT="3. Skoxwāˊk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-3696-2240" HPOS="2240" VPOS="3696" WIDTH="1976" HEIGHT="125" BASELINE="2240 3778 4216 3778"><Shape><Polygon POINTS="2240 3696 4216 3696 4216 3821 2240 3821"/></Shape><String HPOS="2240" VPOS="3696" WIDTH="1976" HEIGHT="125" CONTENT="West side of Fraser River, about 15 miles above Yale."/></TextLine><TextLine ID="mz_4-011_l23" HPOS="728" VPOS="3791" WIDTH="1512" HEIGHT="117" BASELINE="728 3878 2240 3878" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 3791 2240 3791 2240 3908 728 3908"/>
+                        </Shape>
+                        <String CONTENT="4. Tcêˊtawe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-3791-2240" HPOS="2240" VPOS="3791" WIDTH="1972" HEIGHT="117" BASELINE="2240 3878 4212 3878"><Shape><Polygon POINTS="2240 3791 4212 3791 4212 3908 2240 3908"/></Shape><String HPOS="2240" VPOS="3791" WIDTH="1972" HEIGHT="117" CONTENT="East side of Fraser River, about 16½ miles above Yale."/></TextLine><TextLine ID="mz_4-011_l24" HPOS="728" VPOS="3908" WIDTH="1512" HEIGHT="95" BASELINE="728 3964 2240 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="728 3908 2240 3908 2240 4003 728 4003"/>
+                        </Shape>
+                        <String CONTENT="5. Noiêˊltsi (“burnt body”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-3908-2240" HPOS="2240" VPOS="3908" WIDTH="1955" HEIGHT="95" BASELINE="2240 3964 4195 3964"><Shape><Polygon POINTS="2240 3908 4195 3908 4195 4003 2240 4003"/></Shape><String HPOS="2240" VPOS="3908" WIDTH="1955" HEIGHT="95" CONTENT="West side of Fraser River, about 23 miles above Yale."/></TextLine><TextLine ID="mz_4-011_l25" HPOS="719" VPOS="4003" WIDTH="1521" HEIGHT="96" BASELINE="719 4060 2240 4060" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="719 4003 2240 4003 2240 4099 719 4099"/>
+                        </Shape>
+                        <String CONTENT="6. Kalulaāˊꞁᴇx (“small house of owl”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-4003-2240" HPOS="2240" VPOS="4003" WIDTH="1968" HEIGHT="96" BASELINE="2240 4060 4208 4060"><Shape><Polygon POINTS="2240 4003 4208 4003 4208 4099 2240 4099"/></Shape><String HPOS="2240" VPOS="4003" WIDTH="1968" HEIGHT="96" CONTENT="East side of Fraser River, about 24 miles above Yale."/></TextLine><TextLine ID="mz_4-011_l26" HPOS="723" VPOS="4099" WIDTH="1495" HEIGHT="104" BASELINE="723 4160 2218 4160" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="723 4160 723 4203 2218 4194 2218 4160 2218 4099 723 4099 723 4160"/>
+                        </Shape>
+                        <String CONTENT="7. Koiaˊum (“to pick berries”), called by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l27" HPOS="866" VPOS="4194" WIDTH="1374" HEIGHT="96" BASELINE="866 4259 2240 4259" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 4194 2240 4194 2240 4290 866 4290"/>
+                        </Shape>
+                        <String CONTENT="the whites Boston Bar"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-4194-2240" HPOS="2240" VPOS="4194" WIDTH="1976" HEIGHT="96" BASELINE="2240 4259 4216 4259"><Shape><Polygon POINTS="2240 4194 4216 4194 4216 4290 2240 4290"/></Shape><String HPOS="2240" VPOS="4194" WIDTH="1976" HEIGHT="96" CONTENT="East side of Fraser River, about 25 miles above Yale."/></TextLine><TextLine ID="mz_4-011_l28" HPOS="715" VPOS="4294" WIDTH="1525" HEIGHT="104" BASELINE="715 4355 2240 4355" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 4294 2240 4294 2240 4398 715 4398"/>
+                        </Shape>
+                        <String CONTENT="8. Ntsuwiˊēk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-4294-2240" HPOS="2240" VPOS="4294" WIDTH="1968" HEIGHT="104" BASELINE="2240 4355 4208 4355"><Shape><Polygon POINTS="2240 4294 4208 4294 4208 4398 2240 4398"/></Shape><String HPOS="2240" VPOS="4294" WIDTH="1968" HEIGHT="104" CONTENT="West side of Fraser River, about 27 miles above Yale."/></TextLine><TextLine ID="mz_4-011_l29" HPOS="715" VPOS="4394" WIDTH="1512" HEIGHT="95" BASELINE="715 4454 2227 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="715 4454 715 4489 2227 4485 2227 4454 2227 4394 715 4394 715 4454"/>
+                        </Shape>
+                        <String CONTENT="9. Kapatciˊtcin (“sandy shore”), called"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l30" HPOS="862" VPOS="4485" WIDTH="1378" HEIGHT="99" BASELINE="862 4550 2240 4550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 4485 2240 4485 2240 4584 862 4584"/>
+                        </Shape>
+                        <String CONTENT="by the whites North Bend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-4485-2240" HPOS="2240" VPOS="4485" WIDTH="1950" HEIGHT="99" BASELINE="2240 4550 4190 4550"><Shape><Polygon POINTS="2240 4485 4190 4485 4190 4584 2240 4584"/></Shape><String HPOS="2240" VPOS="4485" WIDTH="1950" HEIGHT="99" CONTENT="West side of Fraser River, about 28 miles above Yale."/></TextLine><TextLine ID="mz_4-011_l31" HPOS="684" VPOS="4589" WIDTH="1534" HEIGHT="95" BASELINE="684 4645 2218 4645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4645 684 4684 2218 4684 2218 4645 2218 4589 684 4589 684 4645"/>
+                        </Shape>
+                        <String CONTENT="10. Npîktîˊm or Sʼînpûktîˊm (“white hol-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l32" HPOS="871" VPOS="4688" WIDTH="1369" HEIGHT="96" BASELINE="871 4745 2240 4745" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="871 4688 2240 4688 2240 4784 871 4784"/>
+                        </Shape>
+                        <String CONTENT="low”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-4688-2240" HPOS="2240" VPOS="4688" WIDTH="1950" HEIGHT="96" BASELINE="2240 4745 4190 4745"><Shape><Polygon POINTS="2240 4688 4190 4688 4190 4784 2240 4784"/></Shape><String HPOS="2240" VPOS="4688" WIDTH="1950" HEIGHT="96" CONTENT="East side of Fraser River, about 30 miles above Yale."/></TextLine><TextLine ID="mz_4-011_l33" HPOS="684" VPOS="4792" WIDTH="1556" HEIGHT="87" BASELINE="684 4844 2240 4844" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4792 2240 4792 2240 4879 684 4879"/>
+                        </Shape>
+                        <String CONTENT="11. Tsaˊumâk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-4792-2240" HPOS="2240" VPOS="4792" WIDTH="975" HEIGHT="87" BASELINE="2240 4844 3215 4844"><Shape><Polygon POINTS="2240 4792 3215 4792 3215 4879 2240 4879"/></Shape><String HPOS="2240" VPOS="4792" WIDTH="975" HEIGHT="87" CONTENT="East side of Fraser River."/></TextLine><TextLine ID="mz_4-011_l34" HPOS="680" VPOS="4875" WIDTH="1560" HEIGHT="104" BASELINE="680 4940 2240 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 4875 2240 4875 2240 4979 680 4979"/>
+                        </Shape>
+                        <String CONTENT="12. Sîntaˊkʟ (“reached the bottom”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-4875-2240" HPOS="2240" VPOS="4875" WIDTH="975" HEIGHT="104" BASELINE="2240 4940 3215 4940"><Shape><Polygon POINTS="2240 4875 3215 4875 3215 4979 2240 4979"/></Shape><String HPOS="2240" VPOS="4875" WIDTH="975" HEIGHT="104" CONTENT="West side of Fraser River."/></TextLine><TextLine ID="mz_4-011_l35" HPOS="684" VPOS="4953" WIDTH="1556" HEIGHT="121" BASELINE="684 5044 2240 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 4953 2240 4953 2240 5074 684 5074"/>
+                        </Shape>
+                        <String CONTENT="13. Spaˊim (“flat land” or “open flat”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-4953-2240" HPOS="2240" VPOS="4953" WIDTH="975" HEIGHT="121" BASELINE="2240 5044 3215 5044"><Shape><Polygon POINTS="2240 4953 3215 4953 3215 5074 2240 5074"/></Shape><String HPOS="2240" VPOS="4953" WIDTH="975" HEIGHT="121" CONTENT="East side of Fraser River."/></TextLine><TextLine ID="mz_4-011_l36" HPOS="689" VPOS="5078" WIDTH="1551" HEIGHT="91" BASELINE="689 5130 2240 5130" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5078 2240 5078 2240 5169 689 5169"/>
+                        </Shape>
+                        <String CONTENT="14. Skwaˊuyix"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-5078-2240" HPOS="2240" VPOS="5078" WIDTH="971" HEIGHT="91" BASELINE="2240 5130 3211 5130"><Shape><Polygon POINTS="2240 5078 3211 5078 3211 5169 2240 5169"/></Shape><String HPOS="2240" VPOS="5078" WIDTH="971" HEIGHT="91" CONTENT="West side of Fraser River."/></TextLine><TextLine ID="mz_4-011_l37" HPOS="693" VPOS="5152" WIDTH="1547" HEIGHT="113" BASELINE="693 5234 2240 5234" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 5152 2240 5152 2240 5265 693 5265"/>
+                        </Shape>
+                        <String CONTENT="15. Kîmuˊs (“brow” or “edge”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-5152-2240" HPOS="2240" VPOS="5152" WIDTH="975" HEIGHT="113" BASELINE="2240 5234 3215 5234"><Shape><Polygon POINTS="2240 5152 3215 5152 3215 5265 2240 5265"/></Shape><String HPOS="2240" VPOS="5152" WIDTH="975" HEIGHT="113" CONTENT="East side of Fraser River."/></TextLine><TextLine ID="mz_4-011_l38" HPOS="684" VPOS="5269" WIDTH="1556" HEIGHT="95" BASELINE="684 5325 2240 5325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="684 5269 2240 5269 2240 5364 684 5364"/>
+                        </Shape>
+                        <String CONTENT="16. Sʼūk (“valley” or “depression”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-5269-2240" HPOS="2240" VPOS="5269" WIDTH="967" HEIGHT="95" BASELINE="2240 5325 3207 5325"><Shape><Polygon POINTS="2240 5269 3207 5269 3207 5364 2240 5364"/></Shape><String HPOS="2240" VPOS="5269" WIDTH="967" HEIGHT="95" CONTENT="East side of Fraser River."/></TextLine><TextLine ID="mz_4-011_l39" HPOS="689" VPOS="5373" WIDTH="1551" HEIGHT="91" BASELINE="689 5429 2240 5429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5373 2240 5373 2240 5464 689 5464"/>
+                        </Shape>
+                        <String CONTENT="17. Nkattsîˊm"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-5373-2240" HPOS="2240" VPOS="5373" WIDTH="1976" HEIGHT="91" BASELINE="2240 5429 4216 5429"><Shape><Polygon POINTS="2240 5373 4216 5373 4216 5464 2240 5464"/></Shape><String HPOS="2240" VPOS="5373" WIDTH="1976" HEIGHT="91" CONTENT="East side of Fraser River, about 38 miles above Yale;"/></TextLine><TextLine ID="mz_4-011_l40" HPOS="2340" VPOS="5460" WIDTH="1876" HEIGHT="99" BASELINE="2344 5525 4216 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2344 5525 2344 5559 4216 5551 4216 5516 4203 5460 2340 5464 2344 5525"/>
+                        </Shape>
+                        <String CONTENT="near Keefers station, C. P. R., but on the opposite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l41" HPOS="2340" VPOS="5555" WIDTH="628" HEIGHT="100" BASELINE="2344 5616 2968 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2344 5616 2340 5646 2960 5655 2968 5624 2964 5564 2344 5555 2344 5616"/>
+                        </Shape>
+                        <String CONTENT="side of the river."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l42" HPOS="676" VPOS="5659" WIDTH="1555" HEIGHT="91" BASELINE="676 5715 2231 5715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="676 5715 676 5750 2231 5750 2231 5715 2231 5659 676 5659 676 5715"/>
+                        </Shape>
+                        <String CONTENT="18. Staxēhaˊni (“this side of the ear or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l43" HPOS="862" VPOS="5754" WIDTH="1378" HEIGHT="91" BASELINE="862 5811 2240 5811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 5754 2240 5754 2240 5845 862 5845"/>
+                        </Shape>
+                        <String CONTENT="cliff”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-5754-2240" HPOS="2240" VPOS="5754" WIDTH="984" HEIGHT="91" BASELINE="2240 5811 3224 5811"><Shape><Polygon POINTS="2240 5754 3224 5754 3224 5845 2240 5845"/></Shape><String HPOS="2240" VPOS="5754" WIDTH="984" HEIGHT="91" CONTENT="East side of Fraser River."/></TextLine><TextLine ID="mz_4-011_l44" HPOS="680" VPOS="5854" WIDTH="1521" HEIGHT="113" BASELINE="680 5915 2201 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="680 5915 680 5945 710 5967 715 5967 719 5967 723 5967 728 5967 810 5941 901 5967 905 5967 910 5967 1213 5962 1217 5962 1222 5962 1222 5958 1239 5945 1278 5967 1282 5967 1287 5967 1291 5967 1295 5967 1300 5967 1343 5941 1477 5967 1482 5967 1486 5967 1547 5941 2158 5967 2162 5967 2166 5967 2171 5967 2201 5941 2201 5915 2201 5854 680 5854 680 5915"/>
+                        </Shape>
+                        <String CONTENT="19. ʟîqʟaˊqᴇtîn (“ferry” or “crossing-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l45" HPOS="866" VPOS="5936" WIDTH="1374" HEIGHT="113" BASELINE="866 6014 2240 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 5936 2240 5936 2240 6049 866 6049"/>
+                        </Shape>
+                        <String CONTENT="place”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-011-5936-2240" HPOS="2240" VPOS="5936" WIDTH="1950" HEIGHT="113" BASELINE="2240 6014 4190 6014"><Shape><Polygon POINTS="2240 5936 4190 5936 4190 6049 2240 6049"/></Shape><String HPOS="2240" VPOS="5936" WIDTH="1950" HEIGHT="113" CONTENT="East side of Fraser River, about 3 miles below Siˊska."/></TextLine><TextLine ID="mz_4-011_l46" HPOS="871" VPOS="6179" WIDTH="3345" HEIGHT="108" BASELINE="871 6248 4216 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="871 6248 871 6287 4216 6287 4216 6248 4216 6188 871 6179 871 6248"/>
+                        </Shape>
+                        <String CONTENT="In this list detached houses have been grouped with the nearest village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l47" HPOS="667" VPOS="6283" WIDTH="3541" HEIGHT="121" BASELINE="671 6361 4208 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 6361 667 6391 4199 6404 4208 6374 4203 6305 671 6283 671 6361"/>
+                        </Shape>
+                        <String CONTENT="Some Indians think that Siˊska ought to be included with the Lower Thompsons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-011_l48" HPOS="875" VPOS="6413" WIDTH="3333" HEIGHT="130" BASELINE="879 6478 4208 6495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4199 6426 879 6413 879 6478 875 6517 892 6534 892 6539 897 6539 901 6539 905 6539 1252 6521 1711 6543 1716 6543 4203 6530 4208 6495 4203 6439 4199 6426"/>
+                        </Shape>
+                        <String CONTENT="In 1858 Koiaˊum (Boston Bar) was the largest and most populous village."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

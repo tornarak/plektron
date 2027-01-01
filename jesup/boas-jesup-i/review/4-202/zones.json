@@ -1,0 +1,10 @@
+{"ref": "4-202",
+ "reviewed": {"file": "mz/zones/jesup-i-4-202.xml", "bands_sha256": "c5a02f2c68c57349588bd5f2110bff638d0c2a920ba8ba80507725b5d4ffeaf8",
+              "lines_sha256": "fa20e83b0b7c32597f316f40b93c4cd7dcbbbf8050748fce99e28d734d68142a"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush with the measure (hpos 1542, like lines 3-8 at 1547-1551) and begins mid-sentence ('are either extinguished...'), continuing a paragraph from the previous page: no opening indent, so MainZone-Continued."},
+   {"op": "split", "line": 15, "label": "MainZone-P", "why": "line 15 'The soul may leave the body...' is indented (hpos 1755 against 1534-1547 for the flush lines around it): a paragraph start, MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,452 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "169"
+    },
+    "2": {
+      "text": "hunting-grounds are confined to the immediate vicinity of Fraser River, while the"
+    },
+    "3": {
+      "text": "Thompson Indians hunt in the mountains a few miles to the south; the Klickitat;"
+    },
+    "4": {
+      "text": "and the Okanagon."
+    },
+    "5": {
+      "text": "The villages of the Lower Thompson Indians seem to have been much more"
+    },
+    "6": {
+      "text": "stationary than those of the upper division of the tribe. Many families wintered for"
+    },
+    "7": {
+      "text": "generations, in fact as long as can be remembered, at the same spot. Since the"
+    },
+    "8": {
+      "text": "advent of the whites some of the smaller village-sites have been abandoned. The"
+    },
+    "9": {
+      "text": "inhabitants removed to the larger villages, which happened to be near settlements"
+    },
+    "10": {
+      "text": "of the whites. Decrease in the number of inhabitants has been one of the prime"
+    },
+    "11": {
+      "text": "causes of removals."
+    },
+    "12": {
+      "text": "The present villages of the Lower Thompson Indians, from south to north,"
+    },
+    "13": {
+      "text": "are as follows: —"
+    },
+    "14": {
+      "text": "Name."
+    },
+    "15": {
+      "text": "Location."
+    },
+    "16": {
+      "text": "1. Spôˊzêm (“little flat”) Spuzzum",
+      "native": "Spôˊzêm",
+      "resolved": "ô = o+U+0302 | ˊ = U+02CA | ê = e+U+0302",
+      "meaning": {
+        "Spôˊzêm": "little flat"
+      },
+      "as_typed": "1. {Spo+'ze+m} (“little flat”) Spuzzum",
+      "second": {
+        "19": {
+          "read": "1. Spôˊzêm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "West side of Fraser River, about 9 miles above Yale,"
+    },
+    "18": {
+      "text": "2 miles below Spuzzum station, C. P. R., and 110"
+    },
+    "19": {
+      "text": "miles from Pacific Ocean."
+    },
+    "20": {
+      "text": "2. Tiˊkwalus, known as Chapman’s Bar",
+      "native": "Tiˊkwalus",
+      "resolved": "ˊ = U+02CA",
+      "as_typed": "2. {?Ti'kwalus}, known as Chapman’s Bar",
+      "second": {
+        "22": {
+          "read": "2. Tiˊkwalus,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "among the whites"
+    },
+    "22": {
+      "text": "East side of Fraser River, about 13 miles above Yale."
+    },
+    "23": {
+      "text": "3. Skoxwāˊk",
+      "native": "Skoxwāˊk",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "as_typed": "3. {?Skoxwa='k}",
+      "second": {
+        "63": {
+          "read": "wāˊk",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "West side of Fraser River, about 15 miles above Yale."
+    },
+    "25": {
+      "text": "4. Tcêˊtawe",
+      "native": "Tcêˊtawe",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA",
+      "as_typed": "4. {?Tce+'tawe}",
+      "second": {
+        "63": {
+          "read": "awe",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "East side of Fraser River, about 16½ miles above Yale."
+    },
+    "27": {
+      "text": "5. Noiêˊltsi (“burnt body”)",
+      "native": "Noiêˊltsi",
+      "resolved": "ê = e+U+0302 | ˊ = U+02CA",
+      "meaning": {
+        "Noiêˊltsi": "burnt body"
+      },
+      "as_typed": "5. {?Noie+'ltsi} (“burnt body”)",
+      "second": {
+        "55": {
+          "read": "Noiêˊltsi (“burnt body”)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "West side of Fraser River, about 23 miles above Yale."
+    },
+    "29": {
+      "text": "6. Kalulaāˊꞁᴇx (“small house of owl”)",
+      "native": "Kalulaāˊꞁᴇx",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ꞁ = U+A781 | ᴇ = U+1D07",
+      "meaning": {
+        "Kalulaāˊꞁᴇx": "small house of owl"
+      },
+      "second": {
+        "23": {
+          "read": "Kalulaāˊꞁᴇx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "East side of Fraser River, about 24 miles above Yale."
+    },
+    "31": {
+      "text": "7. Koiaˊum (“to pick berries”), called by",
+      "native": "Koiaˊum",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Koiaˊum": "to pick berries"
+      },
+      "as_typed": "7. {?Koia'um} (“to pick berries”), called by",
+      "second": {
+        "16": {
+          "read": "Koiaˊum",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "the whites Boston Bar"
+    },
+    "33": {
+      "text": "East side of Fraser River, about 25 miles above Yale."
+    },
+    "34": {
+      "text": "8. Ntsuwiˊēk",
+      "native": "Ntsuwiˊēk",
+      "resolved": "ˊ = U+02CA | ē = e+U+0304",
+      "as_typed": "8. {?Ntsuwi'e=k}",
+      "second": {
+        "62": {
+          "read": "iˊēk",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "West side of Fraser River, about 27 miles above Yale."
+    },
+    "36": {
+      "text": "9. Kapatciˊtcin (“sandy shore”), called",
+      "native": "Kapatciˊtcin",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Kapatciˊtcin": "sandy shore"
+      },
+      "as_typed": "9. {Kapatci'tcin} (“sandy shore”), called",
+      "second": {
+        "23": {
+          "read": "9. Kapatciˊtcin",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "by the whites North Bend"
+    },
+    "38": {
+      "text": "West side of Fraser River, about 28 miles above Yale."
+    },
+    "39": {
+      "text": "10. Npîktîˊm or Sʼînpûktîˊm (“white hol-",
+      "native": "Npîktîˊm Sʼînpûktîˊm",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA | ʼ = U+02BC | û = u+U+0302",
+      "meaning": {
+        "Npîktîˊm": "white hol-low",
+        "Sʼînpûktîˊm": "white hol-low"
+      },
+      "second": {
+        "54": {
+          "read": "or Sʼînpûktîˊm",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "20": {
+          "read": "10. Npîktîˊm or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "(“white hol-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "low”)"
+    },
+    "41": {
+      "text": "East side of Fraser River, about 30 miles above Yale."
+    },
+    "42": {
+      "text": "11. Tsaˊumâk",
+      "native": "Tsaˊumâk",
+      "resolved": "ˊ = U+02CA | â = a+U+0302",
+      "as_typed": "11. {?Tsa'uma+k}",
+      "second": {
+        "66": {
+          "read": "k",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "East side of Fraser River."
+    },
+    "44": {
+      "text": "12. Sîntaˊkʟ (“reached the bottom”)",
+      "native": "Sîntaˊkʟ",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+      "meaning": {
+        "Sîntaˊkʟ": "reached the bottom"
+      },
+      "as_typed": "12. {?Si+nta'kl_} (“reached the bottom”)",
+      "second": {
+        "23": {
+          "read": "Sîntaˊkʟ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "45": {
+      "text": "West side of Fraser River."
+    },
+    "46": {
+      "text": "13. Spaˊim (“flat land” or “open flat”)",
+      "native": "Spaˊim",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Spaˊim": "flat land or open flat"
+      },
+      "as_typed": "13. {?Spa'im} (“flat land” or “open flat”)",
+      "second": {
+        "18": {
+          "read": "13. Spaˊim",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "47": {
+      "text": "East side of Fraser River."
+    },
+    "48": {
+      "text": "14. Skwaˊuyix",
+      "native": "Skwaˊuyix",
+      "resolved": "ˊ = U+02CA",
+      "as_typed": "14. {?Skwa'uyix}",
+      "second": {
+        "65": {
+          "read": "yix",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "49": {
+      "text": "West side of Fraser River."
+    },
+    "50": {
+      "text": "15. Kîmuˊs (“brow” or “edge”)",
+      "native": "Kîmuˊs",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA",
+      "meaning": {
+        "Kîmuˊs": "brow or edge"
+      },
+      "as_typed": "15. {?Ki+mu's} (“brow” or “edge”)",
+      "second": {
+        "24": {
+          "read": "Kîmuˊs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "51": {
+      "text": "East side of Fraser River."
+    },
+    "52": {
+      "text": "16. Sʼūk (“valley” or “depression”)",
+      "native": "Sʼūk",
+      "resolved": "ʼ = U+02BC | ū = u+U+0304",
+      "meaning": {
+        "Sʼūk": "valley or depression"
+      },
+      "second": {
+        "17": {
+          "read": "16. Sʼūk",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "53": {
+      "text": "East side of Fraser River."
+    },
+    "54": {
+      "text": "17. Nkattsîˊm",
+      "native": "Nkattsîˊm",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA",
+      "as_typed": "17. {?Nkattsi+'m}",
+      "second": {
+        "65": {
+          "read": "îˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "55": {
+      "text": "East side of Fraser River, about 38 miles above Yale;"
+    },
+    "56": {
+      "text": "near Keefers station, C. P. R., but on the opposite"
+    },
+    "57": {
+      "text": "side of the river."
+    },
+    "58": {
+      "text": "18. Staxēhaˊni (“this side of the ear or",
+      "native": "Staxēhaˊni",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Staxēhaˊni": "this side of the ear or cliff"
+      },
+      "as_typed": "18. {?Staxe=ha'ni} (“this side of the ear or",
+      "second": {
+        "22": {
+          "read": "18. Staxēhaˊni",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "59": {
+      "text": "cliff”)"
+    },
+    "60": {
+      "text": "East side of Fraser River."
+    },
+    "61": {
+      "text": "19. ʟîqʟaˊqᴇtîn (“ferry” or “crossing-",
+      "native": "ʟîqʟaˊqᴇtîn",
+      "resolved": "ʟ = U+029F | î = i+U+0302 | ˊ = U+02CA | ᴇ = U+1D07",
+      "meaning": {
+        "ʟîqʟaˊqᴇtîn": "ferry or crossing-place"
+      },
+      "as_typed": "19. {?l_i+ql_a'qe_ti+n} (“ferry” or “crossing-",
+      "second": {
+        "25": {
+          "read": "19. ʟîqʟaˊqᴇtîn",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "62": {
+      "text": "place”)"
+    },
+    "63": {
+      "text": "East side of Fraser River, about 3 miles below Siˊska.",
+      "native": "Siˊska",
+      "resolved": "ˊ = U+02CA",
+      "as_typed": "East side of Fraser River, about 3 miles below {Si'ska}.",
+      "second": {
+        "93": {
+          "read": "below Siˊska.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "64": {
+      "text": "In this list detached houses have been grouped with the nearest village."
+    },
+    "65": {
+      "text": "Some Indians think that Siˊska ought to be included with the Lower Thompsons.",
+      "native": "Siˊska",
+      "resolved": "ˊ = U+02CA",
+      "as_typed": "Some Indians think that {Si'ska} ought to be included with the Lower Thompsons.",
+      "second": {
+        "35": {
+          "read": "Siˊska",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "66": {
+      "text": "In 1858 Koiaˊum (Boston Bar) was the largest and most populous village.",
+      "native": "Koiaˊum",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Koiaˊum": "to pick berries"
+      },
+      "as_typed": "In 1858 {?Koia'um} (Boston Bar) was the largest and most populous village.",
+      "second": {
+        "16": {
+          "read": "Koiaˊum",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

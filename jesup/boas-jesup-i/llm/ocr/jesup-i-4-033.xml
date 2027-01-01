@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-033.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-033.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-033" HPOS="650" VPOS="1508" WIDTH="3579" HEIGHT="3718"><TextLine ID="mz_4-033_l2" HPOS="1096" VPOS="1512" WIDTH="2696" HEIGHT="108" BASELINE="1100 1590 3792 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 1538 1100 1590 1100 1620 3787 1607 3792 1577 3779 1512 1109 1521 1096 1538"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l1" HPOS="3995" VPOS="1508" WIDTH="187" HEIGHT="121" BASELINE="4000 1577 4182 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4000 1577 4000 1599 4078 1629 4082 1629 4086 1629 4091 1629 4182 1594 4182 1568 4169 1508 3995 1512 4000 1577"/>
+                        </Shape>
+                        <String CONTENT="191"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l3" HPOS="849" VPOS="1746" WIDTH="3341" HEIGHT="121" BASELINE="853 1832 4190 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="853 1832 853 1867 4186 1867 4190 1819 4182 1759 892 1746 888 1746 884 1746 879 1746 849 1763 853 1832"/>
+                        </Shape>
+                        <String CONTENT="At the present day rag mats or rugs are often made from scraps of cloth,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l4" HPOS="650" VPOS="1863" WIDTH="3389" HEIGHT="117" BASELINE="654 1945 4039 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 1945 654 1980 4034 1971 4039 1936 4030 1880 749 1863 745 1863 741 1863 650 1884 654 1945"/>
+                        </Shape>
+                        <String CONTENT="calico, etc. The patterns on these are mostly the same as those on basketry."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l5" HPOS="845" VPOS="1967" WIDTH="3350" HEIGHT="147" BASELINE="849 2062 4195 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="849 2062 849 2093 1456 2114 1460 2114 1464 2114 1469 2114 1499 2093 2613 2106 2617 2106 2912 2084 2964 2106 2968 2106 2973 2110 3280 2110 3280 2106 3285 2106 3289 2106 3319 2084 3818 2101 3822 2101 3826 2101 3874 2080 3896 2101 3900 2101 3904 2101 3909 2106 4130 2106 4130 2101 4134 2101 4195 2071 4195 2045 4186 1988 3727 1967 3722 1967 3345 1988 2947 1971 2942 1971 845 1993 849 2062"/>
+                        </Shape>
+                        <String CONTENT="The weaving of blankets was an important industry among the Lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l6" HPOS="663" VPOS="2080" WIDTH="3527" HEIGHT="134" BASELINE="667 2179 4190 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 2179 667 2214 4186 2197 4190 2162 4186 2106 4134 2080 4130 2080 4125 2080 4121 2080 4073 2101 4030 2080 4026 2080 4021 2080 4017 2080 4013 2080 3974 2106 3779 2106 3744 2080 3740 2080 3735 2080 3731 2080 3519 2101 3467 2080 3462 2080 3458 2080 3454 2080 3406 2101 3358 2080 3354 2080 3350 2080 3345 2080 3341 2080 3298 2106 3215 2084 3211 2084 3207 2084 3202 2084 3159 2106 3055 2084 3051 2084 3046 2084 3003 2106 2925 2084 2921 2084 2916 2084 2752 2106 2704 2084 2700 2084 2695 2084 2530 2106 2236 2088 2231 2088 2227 2088 2223 2088 2192 2110 1980 2088 1976 2088 1542 2114 1386 2093 1200 2093 1196 2093 1191 2093 1187 2093 1157 2114 663 2101 667 2179"/>
+                        </Shape>
+                        <String CONTENT="Thompson Indians. The Coast Salish utilized both dog-hair and goat-hair"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l7" HPOS="654" VPOS="2205" WIDTH="2336" HEIGHT="126" BASELINE="658 2292 2990 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 2292 658 2331 2986 2322 2990 2283 2981 2227 1820 2205 1815 2205 1811 2205 1750 2231 654 2231 658 2292"/>
+                        </Shape>
+                        <String CONTENT="in their manufacture, but the Thompson Indians seem"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l8" HPOS="650" VPOS="2327" WIDTH="2349" HEIGHT="112" BASELINE="654 2409 2999 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 2409 654 2439 2994 2426 2999 2396 2990 2331 801 2327 797 2327 650 2348 654 2409"/>
+                        </Shape>
+                        <String CONTENT="to have used the latter only. Sometimes the wool"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l9" HPOS="654" VPOS="2439" WIDTH="2340" HEIGHT="135" BASELINE="658 2526 2994 2513" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 2526 658 2556 1560 2552 1854 2574 1859 2574 1863 2574 1919 2552 2010 2574 2015 2574 2019 2574 2023 2574 2028 2574 2028 2569 2049 2552 2990 2552 2994 2513 2981 2439 654 2465 658 2526"/>
+                        </Shape>
+                        <String CONTENT="was made whiter or cleaned by mixing a quantity of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l10" HPOS="663" VPOS="2569" WIDTH="2331" HEIGHT="113" BASELINE="663 2643 2994 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 2643 663 2669 2990 2682 2994 2643 2994 2578 663 2569 663 2643"/>
+                        </Shape>
+                        <String CONTENT="baked white diatomaceous earth with it and beating"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l11" HPOS="654" VPOS="2669" WIDTH="2345" HEIGHT="121" BASELINE="658 2760 2999 2751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 2760 658 2782 2994 2790 2999 2751 2990 2695 2864 2669 2860 2669 2739 2691 2591 2669 2587 2669 2582 2669 2530 2695 2058 2695 1928 2669 1924 2669 1919 2669 1820 2695 1785 2673 1781 2673 1776 2673 1772 2673 1313 2695 1191 2673 1187 2673 1183 2673 1096 2695 910 2673 905 2673 762 2695 706 2673 702 2673 697 2673 693 2673 689 2673 654 2691 658 2760"/>
+                        </Shape>
+                        <String CONTENT="the whole with a flat stick. The manner of making"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l12" HPOS="654" VPOS="2782" WIDTH="2340" HEIGHT="134" BASELINE="658 2877 2994 2864" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 2877 658 2903 2968 2916 2973 2916 2977 2916 2981 2916 2981 2912 2986 2912 2994 2899 2994 2864 2986 2808 2457 2782 2452 2782 2292 2803 2244 2782 2240 2782 2236 2782 2231 2782 2227 2782 2192 2812 1724 2812 1672 2786 1668 2786 1664 2786 1659 2786 1599 2808 1512 2786 1508 2786 1503 2786 1499 2786 1434 2808 879 2790 875 2790 762 2812 702 2790 697 2790 693 2790 689 2790 684 2790 654 2808 658 2877"/>
+                        </Shape>
+                        <String CONTENT="the thread is exactly the same as that described by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l13" HPOS="658" VPOS="2903" WIDTH="2332" HEIGHT="121" BASELINE="663 2994 2990 2985" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 2994 663 3024 2986 3016 2990 2985 2981 2903 1993 2903 1989 2903 1811 2925 676 2907 671 2907 667 2907 663 2907 663 2912 658 2912 663 2994"/>
+                        </Shape>
+                        <String CONTENT="Dr. Boas as the process employed by the Songish.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l14" HPOS="663" VPOS="3016" WIDTH="2327" HEIGHT="134" BASELINE="667 3111 2990 3098" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 3111 667 3141 2981 3150 2990 3098 2981 3037 2847 3016 2843 3016 2838 3016 2834 3016 2795 3042 663 3042 667 3111"/>
+                        </Shape>
+                        <String CONTENT="The loom and spindle are also the same, excepting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l15" HPOS="663" VPOS="3137" WIDTH="2322" HEIGHT="121" BASELINE="663 3224 2985 3224" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="663 3137 2985 3137 2985 3258 663 3258"/>
+                        </Shape>
+                        <String CONTENT="that both disk and shaft of the latter are of wood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l16" HPOS="654" VPOS="3254" WIDTH="2319" HEIGHT="125" BASELINE="658 3340 2973 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="658 3340 658 3371 2968 3379 2973 3332 2960 3254 1750 3276 936 3258 931 3258 654 3280 658 3340"/>
+                        </Shape>
+                        <String CONTENT="cannot describe the exact manner of weaving, as I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l17" HPOS="1646" VPOS="3379" WIDTH="2557" HEIGHT="122" BASELINE="1651 3449 4203 3436" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1651 3449 1651 3475 2392 3501 2396 3501 2400 3501 2500 3475 2626 3496 2630 3496 3280 3475 3341 3496 3345 3496 3350 3496 3649 3470 4052 3492 4056 3492 4203 3462 4203 3436 4190 3379 1646 3388 1651 3449"/>
+                        </Shape>
+                        <String CONTENT="never saw it done; but the whole process of blanket-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l18" HPOS="1651" VPOS="3483" WIDTH="2544" HEIGHT="122" BASELINE="1655 3570 4195 3553" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 3570 1655 3605 4190 3587 4195 3553 4186 3496 2283 3483 2279 3483 2275 3483 2270 3483 2236 3505 1785 3488 1781 3488 1651 3509 1655 3570"/>
+                        </Shape>
+                        <String CONTENT="making, and the implements used, are said to be exactly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l19" HPOS="1651" VPOS="3596" WIDTH="2548" HEIGHT="134" BASELINE="1655 3691 4199 3665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 3691 1655 3717 2487 3730 2491 3730 2604 3709 2856 3730 2860 3730 2864 3730 2929 3704 2947 3722 2947 3726 2951 3726 2955 3726 2960 3730 3246 3730 3246 3726 3250 3726 3254 3726 3254 3722 3276 3704 3441 3722 3445 3722 3449 3722 3519 3700 3549 3722 3553 3722 3558 3722 3562 3726 3770 3726 3770 3722 3774 3722 3826 3696 3900 3717 3904 3717 3909 3722 4169 3722 4169 3717 4173 3717 4177 3717 4177 3713 4199 3691 4199 3665 4190 3613 3345 3596 3341 3596 3337 3596 3332 3596 3302 3622 2912 3622 1672 3613 1668 3613 1664 3613 1659 3613 1659 3618 1655 3618 1651 3618 1655 3691"/>
+                        </Shape>
+                        <String CONTENT="the same as those found among the Lower Fraser"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l20" HPOS="1655" VPOS="3709" WIDTH="2544" HEIGHT="125" BASELINE="1659 3800 4199 3787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 3800 1659 3834 4195 3821 4199 3787 4190 3730 3354 3709 3350 3709 3345 3709 3341 3709 3341 3713 3319 3730 2548 3713 2543 3713 2539 3713 2491 3739 1655 3739 1659 3800"/>
+                        </Shape>
+                        <String CONTENT="Indians. Most blankets had a fringe of tassels, six to nine"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l21" HPOS="1651" VPOS="3830" WIDTH="2552" HEIGHT="121" BASELINE="1655 3917 4203 3904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 3917 1655 3951 4199 3938 4203 3904 4195 3847 2500 3830 2496 3830 2491 3830 2435 3852 1668 3834 1664 3834 1659 3834 1655 3834 1655 3839 1651 3839 1655 3917"/>
+                        </Shape>
+                        <String CONTENT="inches in length, along one end. Black bear’s hair made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l22" HPOS="1651" VPOS="3938" WIDTH="2578" HEIGHT="135" BASELINE="1655 4038 4229 4016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 4038 1655 4073 4225 4051 4229 4016 4221 3960 3714 3938 3709 3938 3705 3938 3701 3938 3701 3943 3696 3943 3683 3960 3371 3943 3367 3943 3185 3964 2730 3947 2726 3947 2721 3947 2673 3969 2361 3951 2357 3951 1651 3973 1655 4038"/>
+                        </Shape>
+                        <String CONTENT="into threads, and spun threads of goat’s hair dyed either"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l23" HPOS="1651" VPOS="4055" WIDTH="2552" HEIGHT="139" BASELINE="1655 4155 4203 4138" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 4155 1655 4194 4199 4168 4203 4138 4195 4081 3597 4081 3571 4055 3566 4055 3562 4055 3558 4055 3553 4055 3484 4081 3423 4060 3419 4060 3415 4060 3103 4081 2990 4060 2986 4060 2981 4060 2908 4086 2843 4064 2838 4064 2834 4064 2830 4064 2825 4064 2825 4068 2804 4090 2387 4090 2292 4064 2288 4064 2283 4064 2279 4064 2205 4090 2158 4068 2153 4068 2149 4068 1954 4090 1759 4068 1755 4068 1750 4068 1651 4094 1655 4155"/>
+                        </Shape>
+                        <String CONTENT="yellow with lichens or red with alder-bark, were woven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l24" HPOS="1655" VPOS="4173" WIDTH="2544" HEIGHT="130" BASELINE="1659 4268 4199 4251" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 4268 1659 4303 4195 4285 4199 4251 4190 4194 3818 4173 3813 4173 1655 4203 1659 4268"/>
+                        </Shape>
+                        <String CONTENT="into the blankets in patterns similar to those used in bas-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l25" HPOS="1651" VPOS="4290" WIDTH="2552" HEIGHT="130" BASELINE="1655 4385 4203 4368" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 4385 1655 4420 4199 4402 4203 4368 4195 4311 3822 4290 3818 4290 3553 4311 2288 4298 2283 4298 2279 4298 2227 4324 1651 4324 1655 4385"/>
+                        </Shape>
+                        <String CONTENT="ketry. The Indians of Spuzzum continue to make these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l26" HPOS="1651" VPOS="4411" WIDTH="1226" HEIGHT="126" BASELINE="1655 4502 2877 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 4502 1655 4537 2873 4532 2877 4493 2869 4433 2721 4411 2717 4411 1651 4433 1655 4502"/>
+                        </Shape>
+                        <String CONTENT="blankets at the present day."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l27" HPOS="1854" VPOS="4532" WIDTH="2354" HEIGHT="135" BASELINE="1859 4615 4208 4602" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1859 4615 1859 4641 2634 4667 2639 4667 2643 4667 2647 4667 2682 4641 3016 4641 3055 4662 3059 4662 3064 4662 3068 4662 3072 4662 3133 4641 3289 4658 3293 4658 3718 4636 3969 4658 3974 4658 4208 4628 4208 4602 4199 4545 1872 4532 1867 4532 1863 4532 1859 4532 1859 4537 1854 4537 1859 4615"/>
+                        </Shape>
+                        <String CONTENT="For making nets, thread of the bark of Apocynum"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l28" HPOS="1651" VPOS="4641" WIDTH="2544" HEIGHT="125" BASELINE="1655 4736 4195 4723" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1655 4736 1655 4766 4190 4753 4195 4723 4190 4667 4108 4641 4104 4641 4099 4641 3631 4662 3549 4641 3545 4641 3540 4641 3337 4667 3194 4645 3189 4645 3185 4645 3181 4645 3181 4649 3159 4671 2947 4671 2895 4645 2890 4645 2886 4645 2765 4667 2713 4645 2708 4645 2704 4645 2700 4645 2639 4667 1928 4649 1924 4649 1651 4675 1655 4736"/>
+                        </Shape>
+                        <String CONTENT="cannabinum L. was used. A wooden netting-stick (Fig."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l29" HPOS="1664" VPOS="4749" WIDTH="2535" HEIGHT="147" BASELINE="1668 4862 4199 4836" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1668 4862 1668 4883 2899 4896 2903 4896 2908 4896 2912 4896 2938 4875 3337 4892 3341 4892 3345 4892 3406 4870 3636 4888 3640 4888 4199 4862 4199 4836 4190 4775 4013 4749 4008 4749 4004 4749 4000 4749 4000 4753 3978 4775 3826 4775 3774 4749 3770 4749 3766 4749 3761 4749 3757 4749 3718 4775 3627 4753 3623 4753 3618 4753 3614 4753 3562 4775 3371 4753 3367 4753 3363 4753 3358 4753 3315 4779 3120 4758 3116 4758 2921 4784 2535 4762 2530 4762 2526 4762 2522 4762 2483 4788 2153 4766 2149 4766 1664 4797 1668 4862"/>
+                        </Shape>
+                        <String CONTENT="134) served for making the meshes of equal size. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l30" HPOS="1655" VPOS="4879" WIDTH="1712" HEIGHT="121" BASELINE="1659 4966 3367 4957" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1659 4966 1659 5000 3363 4992 3367 4957 3358 4901 2578 4879 2574 4879 2569 4879 2500 4901 1833 4883 1828 4883 1655 4905 1659 4966"/>
+                        </Shape>
+                        <String CONTENT="meshes were made with a double knot."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l31" HPOS="793" VPOS="5031" WIDTH="3415" HEIGHT="112" BASELINE="797 5100 4208 5083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4199 5057 4195 5031 793 5044 797 5100 797 5143 4208 5122 4208 5083 4203 5070 4199 5057"/>
+                        </Shape>
+                        <String CONTENT="¹ Ninth Report of the Committee of the British Association for the Advancement of Science, on the Northwestern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-033_l32" HPOS="667" VPOS="5122" WIDTH="949" HEIGHT="104" BASELINE="671 5178 1616 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="671 5178 667 5217 1607 5226 1616 5187 1612 5130 671 5122 671 5178"/>
+                        </Shape>
+                        <String CONTENT="Tribes of Canada, 1894, p. 567."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

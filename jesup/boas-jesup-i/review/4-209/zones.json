@@ -1,0 +1,10 @@
+{"ref": "4-209",
+ "reviewed": {"file": "mz/zones/jesup-i-4-209.xml", "bands_sha256": "0b0cf3e1f23df7faf6a769b095d32f785972e00633b4ea1b4995a067e941d4d0",
+              "lines_sha256": "34af23d78a3c1b3fa2ef3989a019a0490a689c87f68dbef4053fdd96ff7745b7"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 opens the band flush at hpos 576, level with lines 3-17 (576-602), so it continues a paragraph from the previous page, no opening indent; MainZone-P contradicts the scan."},
+   {"op": "split", "line": 18, "label": "MainZone-P", "why": "line 18 is indented to hpos 771 against 576 for the lines above and below: a paragraph start, so the band splits here."}
+ ],
+ "notes": [],
+ "questions": []}

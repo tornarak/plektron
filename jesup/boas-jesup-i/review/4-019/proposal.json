@@ -1,0 +1,167 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "177"
+    },
+    "2": {
+      "text": "DECREASE."
+    },
+    "3": {
+      "text": "Deaths"
+    },
+    "4": {
+      "text": "Infants and children born after 1884 25",
+      "second": {
+        "9": {
+          "read": "Infants and",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Children born before 1884"
+    },
+    "6": {
+      "text": "Adults under 60 years"
+    },
+    "7": {
+      "text": "37"
+    },
+    "8": {
+      "text": "Adults over 60 years",
+      "as_printed": {
+        "Adults": "the scan prints Adults; the draft's T is the group brace at the left"
+      },
+      "second": {
+        "15": {
+          "read": "Adults over 60 years",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "72"
+    },
+    "10": {
+      "text": "Removal of Indians to other villages"
+    },
+    "11": {
+      "text": "17"
+    },
+    "12": {
+      "text": "Total decrease"
+    },
+    "13": {
+      "text": "89"
+    },
+    "14": {
+      "text": "The resulting decrease during this period is therefore 36, leaving a population"
+    },
+    "15": {
+      "text": "of 108.¹"
+    },
+    "16": {
+      "text": "It will be seen from the above that although there was a very high death-"
+    },
+    "17": {
+      "text": "rate, the birth-rate was also high, and that the principal cause of the band’s"
+    },
+    "18": {
+      "text": "decrease was the great mortality among children. At the present time about"
+    },
+    "19": {
+      "text": "thirty-three per cent of the people composing this band are about fifty-five years"
+    },
+    "20": {
+      "text": "of age or upwards, and therefore were adults when the white miners first came to"
+    },
+    "21": {
+      "text": "the country. In the nearest neighboring band there are twenty-five per cent who"
+    },
+    "22": {
+      "text": "may be placed in the same category."
+    },
+    "23": {
+      "text": "The heavy death-rate is attributable principally to two causes, — epidemics"
+    },
+    "24": {
+      "text": "and consumption. Epidemics such as measles, influenza, etc., fall far more heavily"
+    },
+    "25": {
+      "text": "on them than on the whites. Measles especially carries off a large number of"
+    },
+    "26": {
+      "text": "children. The majority of deaths between the ages of eighteen and fifty are"
+    },
+    "27": {
+      "text": "from consumption. Some deaths among the young people are directly due to"
+    },
+    "28": {
+      "text": "venereal diseases (originally introduced by the whites), and to the use of whiskey"
+    },
+    "29": {
+      "text": "and its concomitant evils; but the percentage of such deaths is relatively quite"
+    },
+    "30": {
+      "text": "small, although these vices are the indirect cause of many deaths. To this cause"
+    },
+    "31": {
+      "text": "are also attributed, to a great extent, the birth of weak children, and sterility"
+    },
+    "32": {
+      "text": "among some of the women. If the Indian Department would provide for resi-"
+    },
+    "33": {
+      "text": "dent physicians for the Indians, these conditions might be materially improved."
+    },
+    "34": {
+      "text": "During the last few years there has been a slight improvement in some"
+    },
+    "35": {
+      "text": "places. In a few of the more remote villages the birth-rate has risen, and the rate"
+    },
+    "36": {
+      "text": "of mortality among children has fallen. In these places the population seems"
+    },
+    "37": {
+      "text": "now to be about holding its own or is slowly increasing. Places such as North"
+    },
+    "38": {
+      "text": "Bend, which are situated close to towns, and where there is much association with"
+    },
+    "39": {
+      "text": "the whites, still show a very high mortality."
+    },
+    "40": {
+      "text": "The birth-rate among the Lower Thompsons seems to be higher than among"
+    },
+    "41": {
+      "text": "the upper division of the tribe, while the mortality of children seems to be lower."
+    },
+    "42": {
+      "text": "During the last years there has been a preponderance of surviving male children"
+    },
+    "43": {
+      "text": "among the upper division, and of surviving female children among the lower"
+    },
+    "44": {
+      "text": "division, of the tribe."
+    },
+    "45": {
+      "text": "Little care is taken of the children during a certain age. From their birth"
+    },
+    "46": {
+      "text": "until they are able to walk they are generally wrapped up, and, we might say, even"
+    },
+    "47": {
+      "text": "¹ For statistics for 1894-99 see Note 1, at the end of this paper."
+    }
+  }
+}

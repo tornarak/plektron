@@ -1,0 +1,14 @@
+{"ref": "4-195",
+ "reviewed": {"file": "mz/zones/jesup-i-4-195.xml", "bands_sha256": "6b10f4f6380f41ab159daef89a6ee437ac41fd525eabc037d49659174ae94154",
+              "lines_sha256": "b62b7bc0f84dab144e1310d1037191bc3d76cb9ceed8547e4dda4d3e40ede688"},
+ "bands": 9,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts mid-sentence ('know the exact meaning') at hpos 645, flush with lines 3-7: a paragraph opened on the previous page, not a paragraph start, so it contradicts MainZone-P and takes MainZone-Continued."},
+   {"op": "merge", "band": 5,
+    "why": "line 26 ('ing, “This I ask from thee.”...') hpos 650 is flush and split across the hyphen from line 25 ('He concluded by say-'), so lines 26-31 continue the paragraph band 4 opened at line 16; the band boundary cuts a paragraph mid-sentence."},
+   {"op": "merge", "band": 7,
+    "why": "line 34 ('took a large pipe...') hpos 650 is flush and continues the sentence of line 33 ('...ceremonial smoke. The chief'), so lines 34-38 are the same paragraph band 6 opened at line 32; the band boundary cuts a paragraph mid-sentence."}
+ ],
+ "notes": [],
+ "questions": []}

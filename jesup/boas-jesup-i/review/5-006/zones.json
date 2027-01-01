@@ -1,0 +1,17 @@
+{"ref": "5-006",
+ "reviewed": {"file": "mz/zones/jesup-i-5-006.xml",
+              "bands_sha256": "3954b37b359a372baa860d6625e39bbac23a627e716e3967134f7bd1a2599bfc",
+              "lines_sha256": "fd2dd05c9abd833c04a6f564eeb410d7b99a46a8f78247e4bd04aa7cfc2e139d"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 is flush at hpos 1170, matching the body left margin (~1166), so this band continues a paragraph from the previous page rather than opening one."},
+   {"op": "split", "line": 17, "label": "MainZone-P",
+    "why": "line 17 is indented to hpos 1342 (~180 px from the margin) and opens a new paragraph inside band 3."},
+   {"op": "omit", "x0": 1140, "y0": 2875, "x1": 1260, "y1": 2980,
+    "why": "the isolated irregular ink speck at line 16 is a smudge, not printed type."},
+   {"op": "drop-line", "line": 16,
+    "why": "line number 16 sits on that smudge; no printed character is there."}
+ ],
+ "notes": [],
+ "questions": []}
