@@ -163,6 +163,7 @@ How far each page has got is `harness corpus state --all --tally --root jesup/jo
   with its `¹` (the editor, 2026-12-31).
 - **`Ɵ` is a letter of this book**, the capital of `ɵ` (1-285, 2-487); the small capital N that ends `Kičhɪn` on 2-228 is the
   printer's slip, keyed `n` (the editor, 2026-12-31).
+- **Cover**, the editor's choice, 2026-12-31: Plate XII, Fig. 1, the village guardian among sacrificed antlers (1-137).
 
 ## Waiting on the editor
 

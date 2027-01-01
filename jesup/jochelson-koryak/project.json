@@ -2,6 +2,9 @@
   "stem": "koryak",
   "prose_langs": ["en", "ru", "de", "fr", "la"],
   "native_langs": ["kpy", "ckt", "itl", "krk", "yux", "eve", "evn", "sah", "ypk", "niv"],
+  "image": {"image": "fig:koryak-1-137/001",
+            "image-caption": "Village Guardian, with Sacrificial Reindeer-Antlers. Plate XII, Fig. 1."},
+  "cover": {"crop": [56, 62, 3796, 2656]},
   "dpi": 600,
   "parts": [
     {"n": 1, "pdf": "M10Pt01", "scan_dpi": 300},
