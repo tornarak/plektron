@@ -1,0 +1,402 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "81"
+  },
+  "2": {
+   "text": "“I will carry it for you.” He said,"
+  },
+  "3": {
+   "text": "“No, I will carry it myself.” They"
+  },
+  "4": {
+   "text": "went away with their (pack-sledges, — a"
+  },
+  "5": {
+   "text": "whole) train. Still before they vanished"
+  },
+  "6": {
+   "text": "from sight, (he began to eat). He ate"
+  },
+  "7": {
+   "text": "the whole day long of that reindeer-"
+  },
+  "8": {
+   "text": "carcass, and pecked at it."
+  },
+  "9": {
+   "text": "“Aˊmᴇn mɪnleteˊt˙-hɪr.” Iˊwkwiᵋ, “Gŭm-",
+   "native": "Aˊmᴇn mɪnleteˊt˙-hɪr Iˊwkwiᵋ Gŭm-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ˙ = U+02D9 | ᵋ = U+1D4B | ŭ = u+U+0306",
+   "as_printed": {
+    "Gŭmnaˊn": "Gŭm- / naˊn: capital G with no dot under it, looked at twice"
+   },
+   "second": {
+    "9": {
+     "read": "“Aˊmᴇn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "naˊn činiˊt.” Eˊnmen muˊulqätyäᵋt.",
+   "native": "naˊn činiˊt Eˊnmen muˊulqätyäᵋt",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | č = c+U+030C | ä = a+U+0308"
+  },
+  "11": {
+   "text": "Eˊčhi amêčaˊtyaᵋt, ɪm-ɪloˊñêt g̣aqamɪˊt-",
+   "native": "Eˊčhi amêčaˊtyaᵋt ɪm-ɪloˊñêt g̣aqamɪˊt-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | č = c+U+030C | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323"
+  },
+  "12": {
+   "text": "valên aiˊmakɪk, g̣ŭpiˊtkulin.",
+   "native": "valên aiˊmakɪk g̣ŭpiˊtkulin",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "13": {
+   "text": "After that he passed a night there"
+  },
+  "14": {
+   "text": "near the carcass. While eating, he"
+  },
+  "15": {
+   "text": "was also defecating upon the carcass."
+  },
+  "16": {
+   "text": "The son came to see him, and looked"
+  },
+  "17": {
+   "text": "on at his doings. “What are you"
+  },
+  "18": {
+   "text": "doing?” — “Oh, I am tired out! I"
+  },
+  "19": {
+   "text": "have worked till this moment.”"
+  },
+  "20": {
+   "text": "Eˊnmen kiˊwkwiᵋ ᴇˊn˙kɪ qaaˊnmiok. 5",
+   "native": "Eˊnmen kiˊwkwiᵋ ᴇˊn˙kɪ qaaˊnmiok",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ˙ = U+02D9 | ᵋ = U+1D4B"
+  },
+  "21": {
+   "text": "Čaˊma liˊen˙ aiˊmakɪk naᵋlaiˊoqên qa-",
+   "native": "Čaˊma liˊen˙ aiˊmakɪk naᵋlaiˊoqên qa-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9 | ᵋ = U+1D4B | Č = C+U+030C | ê = e+U+0302"
+  },
+  "22": {
+   "text": "mɪˊtvama. Eˊkketä peˊg̣čig̣nin, luᵋˊnin.",
+   "native": "mɪˊtvama Eˊkketä peˊg̣čig̣nin luᵋˊnin",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | č = c+U+030C | g̣ = g+U+0323 | ä = a+U+0308"
+  },
+  "23": {
+   "text": "“Nreˊq-i-g̣ɪt?” — “G̣uq, nênalvaˊw-ê-ŭm.",
+   "native": "Nreˊq-i-g̣ɪt G̣uq nênalvaˊw-ê-ŭm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302 | g̣ = g+U+0323 | G̣ = G+U+0323"
+  },
+  "24": {
+   "text": "Ñeˊwäk ninemɪrkeˊw-i-ŭm.”",
+   "native": "Ñeˊwäk ninemɪrkeˊw-i-ŭm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | Ñ = N+U+0303 | ä = a+U+0308",
+   "as_printed": {
+    "Ñeˊwäk": "the last letter is k"
+   },
+   "second": {
+    "12": {
+     "read": "Ñeˊwäk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "“Well, let me bring a sledge!” The"
+  },
+  "26": {
+   "text": "son departed. (He came home) and"
+  },
+  "27": {
+   "text": "said to his mother, “Oh, your husband"
+  },
+  "28": {
+   "text": "has made the whole reindeer-carcass"
+  },
+  "29": {
+   "text": "into mere excrement.” The mother"
+  },
+  "30": {
+   "text": "said, “Oh, he will come all alone (i. e.,"
+  },
+  "31": {
+   "text": "empty-handed)!” (The Raven’s son)"
+  },
+  "32": {
+   "text": "hauled the sledge, and came (to the"
+  },
+  "33": {
+   "text": "father). “Oh, you have come?” (said"
+  },
+  "34": {
+   "text": "the Raven,) and he had almost con-"
+  },
+  "35": {
+   "text": "sumed the (whole) carcass. “Where is"
+  },
+  "36": {
+   "text": "the carcass?” — “There it is!” — “Is",
+   "note": "a fragment of ink on the baseline after the first closing quote, taken as a speck",
+   "class": "artifact"
+  },
+  "37": {
+   "text": "it?” said the son."
+  },
+  "38": {
+   "text": "“Aˊmᴇn ŭm moˊrg̣untaaᵋk.” E- 10",
+   "native": "Aˊmᴇn ŭm moˊrg̣untaaᵋk E-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ᵋ = U+1D4B | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "39": {
+   "text": "wkweˊtyiᵋ. ᴇʟaˊ iˊunin, “Amᴇn ŭm ᴇʟoˊn",
+   "native": "wkweˊtyiᵋ ᴇʟaˊ iˊunin Amᴇn ŭm ᴇʟoˊn",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ᵋ = U+1D4B | ʟ = U+029F | ŭ = u+U+0306",
+   "as_printed": {
+    "wkweˊtyiᵋ": "second half of a word broken after E- on the line above"
+   },
+   "second": {
+    "12": {
+     "read": "wkweˊtyiᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "wot uwäᵋˊqučitä aiˊmak em eᵋˊlu g̣eteiˊ-",
+   "native": "wot uwäᵋˊqučitä aiˊmak em eᵋˊlu g̣eteiˊ-",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | č = c+U+030C | g̣ = g+U+0323 | ä = a+U+0308",
+   "as_printed": {
+    "g̣eteiˊkɪlin": "kɪlin on the next line: barred ɪ then dotted i"
+   },
+   "second": {
+    "90": {
+     "read": "eᵋˊlu g̣eteiˊ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "kɪlin.” ᴇʟaˊta iˊunin: “G̣uq, ŭm liˊen˙",
+   "native": "kɪlin ᴇʟaˊta iˊunin G̣uq ŭm liˊen˙",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ˙ = U+02D9 | ʟ = U+029F | ŭ = u+U+0306 | G̣ = G+U+0323",
+   "as_printed": {
+    "ᴇʟaˊta": "ends in ta, clear"
+   },
+   "second": {
+    "29": {
+     "read": "ᴇʟaˊta",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "reˊetyäᵋ.” G̣uq, eˊnmen org̣unlataˊtyêᵋ,",
+   "native": "reˊetyäᵋ G̣uq eˊnmen org̣unlataˊtyêᵋ",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ê = e+U+0302 | g̣ = g+U+0323 | G̣ = G+U+0323 | ä = a+U+0308",
+   "as_printed": {
+    "reˊetyäᵋ": "begins with r, no t before it"
+   },
+   "second": {
+    "11": {
+     "read": "reˊetyäᵋ.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "eˊnmen pŭkiˊrg̣iᵋ: “G̣o, yeˊtɪ?” Eˊun 15",
+   "native": "eˊnmen pŭkiˊrg̣iᵋ G̣o yeˊtɪ Eˊun",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ŭ = u+U+0306 | g̣ = g+U+0323 | G̣ = G+U+0323"
+  },
+  "44": {
+   "text": "g̣atkoˊññolên ŭm aiˊmak. “Eˊmɪ",
+   "native": "g̣atkoˊññolên ŭm aiˊmak Eˊmɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323",
+   "as_printed": {
+    "Eˊmɪ": "capital E, stress, m, barred ɪ"
+   },
+   "second": {
+    "93": {
+     "read": "“Eˊmɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "aiˊmak?” — “ᴇnqaˊn ŭm.” — “Ee!”",
+   "native": "aiˊmak ᴇnqaˊn ŭm Ee",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306"
+  },
+  "46": {
+   "text": "(kmiˊñä niniˊuqin).",
+   "native": "kmiˊñä niniˊuqin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308"
+  },
+  "47": {
+   "text": "They went away, and came (to the"
+  },
+  "48": {
+   "text": "house). “Mitiˊ!” She paid no attention.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "Mitiˊ": "ends in a dotted i with the stress, no u"
+   },
+   "second": {
+    "29": {
+     "read": "“Mitiˊ!”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "49": {
+   "text": "“Oh, I have a slaughtered reindeer!”"
+  },
+  "50": {
+   "text": "(Still) she paid no attention. “Are you"
+  },
+  "51": {
+   "text": "not glad?” Then the wife gave utter-"
+  },
+  "52": {
+   "text": "ance. “For what should I be glad?” —"
+  },
+  "53": {
+   "text": "“Oh, here is a slaughtered reindeer!”"
+  },
+  "54": {
+   "text": "— “What reindeer?” — “The fawnless"
+  },
+  "55": {
+   "text": "doe!” — “But it seems that you have"
+  },
+  "56": {
+   "text": "brought only the skeleton, mere bones.”"
+  },
+  "57": {
+   "text": "— “Oh, look here, come out! It is",
+   "note": "an ink blot over the second o of look",
+   "class": "artifact"
+  },
+  "58": {
+   "text": "simply white with fat!” But in reality"
+  },
+  "59": {
+   "text": "it was his excrement, which looked white"
+  },
+  "60": {
+   "text": "G̣uq, ewkweˊtyäᵋt, pŭkiˊrg̣äᵋt. “Mi-",
+   "native": "G̣uq ewkweˊtyäᵋt pŭkiˊrg̣äᵋt Mi-",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ŭ = u+U+0306 | g̣ = g+U+0323 | G̣ = G+U+0323 | ä = a+U+0308",
+   "note": "a small speck above the second w of ewkweˊtyäᵋt, taken as dirt, not a mark",
+   "class": "artifact"
+  },
+  "61": {
+   "text": "teiˊ!”¹ Aaˊlomkᴇlên. “G̣o, g̣aqaaˊnmê- 20",
+   "native": "teiˊ Aaˊlomkᴇlên G̣o g̣aqaaˊnmê-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ê = e+U+0302 | G̣ = G+U+0323 | g̣ = g+U+0323",
+   "doubt": {
+    "Aaˊlomkᴇlên": "a bowl over the ᴇ"
+   },
+   "second": {
+    "34": {
+     "read": "Aaˊlomkᴇ̆lên.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "62": {
+   "text": "ŭm.” Aaˊlomkᴇlên. “Akorg̣auˊkᴇlê-",
+   "native": "ŭm Aaˊlomkᴇlên Akorg̣auˊkᴇlê-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ê = e+U+0302 | g̣ = g+U+0323",
+   "doubt": {
+    "Aaˊlomkᴇlên": "a bowl over the ᴇ",
+    "Akorg̣auˊkᴇlê-": "a bowl over the ᴇ; the mark before k is a curled turned comma, keyed as the stress ˊ"
+   },
+   "second": {
+    "32": {
+     "read": "Aaˊlomkᴇ̆lên.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "79": {
+     "read": "“Akorg̣au“kᴇ̆lê-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "63": {
+   "text": "g̣ɪt.” Eˊnmen ñeˊwän waloˊmg̣ê. “Ra-",
+   "native": "g̣ɪt Eˊnmen ñeˊwän waloˊmg̣ê Ra-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ñ = n+U+0303 | g̣ = g+U+0323 | ä = a+U+0308",
+   "as_printed": {
+    "waloˊmg̣ê": "the full stop follows ê, no raised ᵋ"
+   },
+   "second": {
+    "70": {
+     "read": "waloˊmg̣ê.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "64": {
+   "text": "qêˊtɪ-m mɪkorg̣aˊwkwaᵋk?” — “G̣o,",
+   "native": "qêˊtɪ-m mɪkorg̣aˊwkwaᵋk G̣o",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ê = e+U+0302 | g̣ = g+U+0323 | G̣ = G+U+0323"
+  },
+  "65": {
+   "text": "qaaˊnmio-m wot.” — “Ra-qaaˊnmi?” —",
+   "native": "qaaˊnmio-m wot Ra-qaaˊnmi",
+   "resolved": "ˊ = U+02CA"
+  },
+  "66": {
+   "text": "“Kuwêᵋˊlɪ-qaaˊnmi.” — “Tiˊwkwäᵋk, em- 25",
+   "native": "Kuwêᵋˊlɪ-qaaˊnmi Tiˊwkwäᵋk em-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ê = e+U+0302 | ä = a+U+0308"
+  },
+  "67": {
+   "text": "aᵋmyiˊwkun rɪˊtčɪäᵋn, em-aᵋˊttɪm.” —",
+   "native": "aᵋmyiˊwkun rɪˊtčɪäᵋn em-aᵋˊttɪm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | č = c+U+030C | ä = a+U+0308"
+  },
+  "68": {
+   "text": "“Aˊnɪ quˊnum, qantoˊêᵋ. Liˊen˙ êlhɪpê-",
+   "native": "Aˊnɪ quˊnum qantoˊêᵋ Liˊen˙ êlhɪpê-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9 | ᵋ = U+1D4B | ê = e+U+0302"
+  },
+  "69": {
+   "text": "raˊrkɪn eˊče.” Qäʟiˊi ᴇniˊn eᵋˊleᵋl, niˊlhä-",
+   "native": "raˊrkɪn eˊče Qäʟiˊi ᴇniˊn eᵋˊleᵋl niˊlhä-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ᵋ = U+1D4B | ʟ = U+029F | č = c+U+030C | ä = a+U+0308",
+   "as_printed": {
+    "niˊlhä": "n without tilde, then dotted i"
+   },
+   "second": {
+    "91": {
+     "read": "eᵋˊleᵋl, niˊlhä-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "70": {
+   "text": "¹ This is a vocative of Mitiˊ, the name of Raven’s wife.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Mitiˊ": "the name of Raven’s wife"
+   }
+  }
+ }
+}

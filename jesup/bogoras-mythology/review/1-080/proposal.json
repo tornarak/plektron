@@ -1,0 +1,392 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "78"
+  },
+  "1": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "2": {
+   "text": "Her father made a public call for suitors."
+  },
+  "3": {
+   "text": "Everybody assembled, suitors from"
+  },
+  "4": {
+   "text": "every land, — the Wolf, the Wolverene,"
+  },
+  "5": {
+   "text": "the Bear, the Wild Reindeer, the Mouse,"
+  },
+  "6": {
+   "text": "the Fox."
+  },
+  "7": {
+   "text": "ŭm iˊme räᵋˊnut g̣enuˊmekeulin, g̣eˊmg̣e-",
+   "native": "ŭm iˊme räᵋˊnut g̣enuˊmekeulin g̣eˊmg̣e-",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323",
+   "as_printed": {
+    "g̣enuˊmekeulin": "stress after genu, none on the eu"
+   },
+   "second": {
+    "59": {
+     "read": "ut g̣enuˊmekeulin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "nuteˊkin ñeund˙us˙qiˊulɪn, ᵉiᵋˊnɪ, keˊper,",
+   "native": "nuteˊkin ñeund˙us˙qiˊulɪn ᵉiᵋˊnɪ keˊper",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ˙ = U+02D9 | ɪ = U+026A | ᵉ = U+1D49 | ᵋ = U+1D4B"
+  },
+  "9": {
+   "text": "keiˊñɪn, ɪlvɪluˊ, pipᴇˊkɪlhɪn, rêqoqaˊlhɪn.",
+   "native": "keiˊñɪn ɪlvɪluˊ pipᴇˊkɪlhɪn rêqoqaˊlhɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ê = e+U+0302",
+   "as_printed": {
+    "keiˊñɪn": "kei with no m, stress after the i"
+   },
+   "second": {
+    "8": {
+     "read": "keiˊñɪn, ɪlvɪl",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "The Hares also heard of the news."
+  },
+  "11": {
+   "text": "They spoke thus: “Oh, let us also go"
+  },
+  "12": {
+   "text": "and be suitors!” (One of them said,)"
+  },
+  "13": {
+   "text": "“Oh, no! Why, I have no sledge!”"
+  },
+  "14": {
+   "text": "— “Oh, well, do try!” Then he"
+  },
+  "15": {
+   "text": "consented."
+  },
+  "16": {
+   "text": "Mêlotaˊlhɪt namñɪlaˊtɪnat. Niˊwkwäᵋn",
+   "native": "Mêlotaˊlhɪt namñɪlaˊtɪnat Niˊwkwäᵋn",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "17": {
+   "text": "ᴇˊn˙ñot: “G̣uq, muˊri mɪnñeus˙qiˊurkɪn.”",
+   "native": "ᴇˊn˙ñot G̣uq muˊri mɪnñeus˙qiˊurkɪn",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | G̣ = G+U+0323 | ɪ = U+026A"
+  },
+  "18": {
+   "text": "5"
+  },
+  "19": {
+   "text": "— “G̣o, čaˊmam. Miˊñkri oˊrg̣ukäl-ê-",
+   "native": "G̣o čaˊmam Miˊñkri oˊrg̣ukäl-ê-",
+   "resolved": "G̣ = G+U+0323 | č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ä = a+U+0308 | ê = e+U+0302"
+  },
+  "20": {
+   "text": "ŭm!” — “E, g̣uˊnä, aˊttau.” Eˊnmen",
+   "native": "ŭm E g̣uˊnä aˊttau Eˊnmen",
+   "resolved": "ŭ = u+U+0306 | g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308",
+   "as_printed": {
+    "aˊttau": "stress on the first a, none after the u"
+   },
+   "second": {
+    "63": {
+     "read": "aˊttau.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "waˊlomg̣ê.",
+   "native": "waˊlomg̣ê",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302"
+  },
+  "22": {
+   "text": "They came to the place. A rod"
+  },
+  "23": {
+   "text": "(was set down as a target for a shooting-"
+  },
+  "24": {
+   "text": "contest among the suitors). Then the"
+  },
+  "25": {
+   "text": "others began to shoot. The Wolf shot,"
+  },
+  "26": {
+   "text": "and could not (hit the mark). Then"
+  },
+  "27": {
+   "text": "the Wolverene shot, and could not (hit"
+  },
+  "28": {
+   "text": "the mark). Then the Fox also could"
+  },
+  "29": {
+   "text": "not (hit the mark). Then the Mouse"
+  },
+  "30": {
+   "text": "shot, and could not (hit the mark)."
+  },
+  "31": {
+   "text": "Eˊnmen ᴇnqaˊn uˊttɪg̣ pŭkiˊrg̣äᵋt,",
+   "native": "Eˊnmen ᴇnqaˊn uˊttɪg̣ pŭkiˊrg̣äᵋt",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | g̣ = g+U+0323 | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "32": {
+   "text": "eˊnmen quˊtɪnä nɪlqäineuˊnin, ᵉiᵋˊg̣ä, 10",
+   "native": "eˊnmen quˊtɪnä nɪlqäineuˊnin ᵉiᵋˊg̣ä",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308 | ᵉ = U+1D49 | ᵋ = U+1D4B | g̣ = g+U+0323",
+   "as_printed": {
+    "quˊtɪnä": "two dots over the last a"
+   },
+   "second": {
+    "26": {
+     "read": "quˊtɪnä",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "meteuˊnin; ᴇnřaˊq keˊperä, neˊme me-",
+   "native": "meteuˊnin ᴇnřaˊq keˊperä neˊme me-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ř = r+U+030C | ä = a+U+0308"
+  },
+  "34": {
+   "text": "teuˊnin, ᴇnřäˊq riquqeˊtä, neˊme meteuˊ-",
+   "native": "teuˊnin ᴇnřäˊq riquqeˊtä neˊme meteuˊ-",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ř = r+U+030C | ä = a+U+0308",
+   "as_printed": {
+    "ᴇnřäˊq": "two dots over the a, looked at at 2x"
+   },
+   "second": {
+    "30": {
+     "read": "uˊnin, ᴇnřäˊq ri",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "nin, ᴇnřaˊq pipᴇˊkɪlhä qäineuˊnin, me-",
+   "native": "nin ᴇnřaˊq pipᴇˊkɪlhä qäineuˊnin me-",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308"
+  },
+  "36": {
+   "text": "teuˊnin.",
+   "native": "teuˊnin",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "After that the Hare shot with a bow"
+  },
+  "38": {
+   "text": "of grass. He hit the rod, and it fell"
+  },
+  "39": {
+   "text": "down. Then they scrambled to see"
+  },
+  "40": {
+   "text": "who was the strongest; and all said,"
+  },
+  "41": {
+   "text": "“Oh, let her sit down first on my"
+  },
+  "42": {
+   "text": "sledge!” The Wolf said, “Let her (sit"
+  },
+  "43": {
+   "text": "down) first with me!” But (the sledge)"
+  },
+  "44": {
+   "text": "broke down."
+  },
+  "45": {
+   "text": "ᴇnřaˊq miluteˊtä, veᵋˊg̣in ĭriˊt, eˊun 15",
+   "native": "ᴇnřaˊq miluteˊtä veᵋˊg̣in ĭriˊt eˊun",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | g̣ = g+U+0323 | ĭ = i+U+0306",
+   "as_printed": {
+    "ĭriˊt": "bowl over a barred i, then r, dotted i, stress, t"
+   },
+   "second": {
+    "71": {
+     "read": "ɪ̆riˊt,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "čuwiˊrkɪnin, ottɪˊyñɪn rɪpêkag̣taˊnnên.",
+   "native": "čuwiˊrkɪnin ottɪˊyñɪn rɪpêkag̣taˊnnên",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302 | g̣ = g+U+0323"
+  },
+  "47": {
+   "text": "Eˊnmen napênřɪčêˊtyaᵋn, ᴇn˙qaˊm qat-",
+   "native": "Eˊnmen napênřɪčêˊtyaᵋn ᴇn˙qaˊm qat-",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ř = r+U+030C | ɪ = U+026A | č = c+U+030C | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "48": {
+   "text": "vɪyaˊn nɪteˊrmɪčɪñqin, iˊwkwäᵋt ᴇn˙ñoˊt:",
+   "native": "vɪyaˊn nɪteˊrmɪčɪñqin iˊwkwäᵋt ᴇn˙ñoˊt",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303 | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "49": {
+   "text": "“G̣uq, g̣ŭmɪˊk yaˊnɵt nɪñeˊlqiwkwäᵋn.”",
+   "native": "G̣uq g̣ŭmɪˊk yaˊnɵt nɪñeˊlqiwkwäᵋn",
+   "resolved": "G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306 | ɪ = U+026A | ˊ = U+02CA | ɵ = U+0275 | ñ = n+U+0303 | ä = a+U+0308 | ᵋ = U+1D4B",
+   "as_printed": {
+    "g̣ŭmɪˊk": "stress after the ɪ, bowl on the u"
+   },
+   "second": {
+    "25": {
+     "read": "g̣ŭmɪˊk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "50": {
+   "text": "ᴇnřaˊq ᵉiᵋˊnɪ iˊwkwiᵋ: “G̣uq, g̣ŭmɪˊk 20",
+   "native": "ᴇnřaˊq ᵉiᵋˊnɪ iˊwkwiᵋ G̣uq g̣ŭmɪˊk",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ᵉ = U+1D49 | ᵋ = U+1D4B | ɪ = U+026A | G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306"
+  },
+  "51": {
+   "text": "yaˊnɵt!” Ninemleˊqäet.",
+   "native": "yaˊnɵt Ninemleˊqäet",
+   "resolved": "ˊ = U+02CA | ɵ = U+0275 | ä = a+U+0308"
+  },
+  "52": {
+   "text": "Then the Wolverene said, “Oh, with"
+  },
+  "53": {
+   "text": "me!” (The sledge) again broke down."
+  },
+  "54": {
+   "text": "Then the Hare also said, “Oh, with"
+  },
+  "55": {
+   "text": "me too!” His sledge was of grass."
+  },
+  "56": {
+   "text": "Still, though she sat down upon it with"
+  },
+  "57": {
+   "text": "a thump, it did not break."
+  },
+  "58": {
+   "text": "ᴇnřaˊq keˊperä iˊunin, “G̣uq, g̣ŭmɪˊk!”",
+   "native": "ᴇnřaˊq keˊperä iˊunin G̣uq g̣ŭmɪˊk",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ˊ = U+02CA | ä = a+U+0308 | G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306 | ɪ = U+026A"
+  },
+  "59": {
+   "text": "Neˊme ninemleˊqäet. G̣ɪk, ᴇnřaq ŭm",
+   "native": "Neˊme ninemleˊqäet G̣ɪk ᴇnřaq ŭm",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | G̣ = G+U+0323 | ɪ = U+026A | ᴇ = U+1D07 | ř = r+U+030C | ŭ = u+U+0306",
+   "as_printed": {
+    "ᴇnřaq": "no stress mark, looked at at 2x"
+   },
+   "second": {
+    "83": {
+     "read": "ᴇnřaq",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "60": {
+   "text": "mêlotaˊlhɪn, “G̣uq, attauˊ g̣ŭmɪˊk.”",
+   "native": "mêlotaˊlhɪn G̣uq attauˊ g̣ŭmɪˊk",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306"
+  },
+  "61": {
+   "text": "Veᵋˊg̣in oˊrg̣oor, eˊnmen waqɵˊs˙qêčat- 25",
+   "native": "Veᵋˊg̣in oˊrg̣oor eˊnmen waqɵˊs˙qêčat-",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | g̣ = g+U+0323 | ɵ = U+0275 | ˙ = U+02D9 | ê = e+U+0302 | č = c+U+030C"
+  },
+  "62": {
+   "text": "yêᵋ, luñ-ɪmleˊta.",
+   "native": "yêᵋ luñ-ɪmleˊta",
+   "resolved": "ê = e+U+0302 | ᵋ = U+1D4B | ñ = n+U+0303 | ɪ = U+026A | ˊ = U+02CA"
+  },
+  "63": {
+   "text": "So he married her. He took her"
+  },
+  "64": {
+   "text": "home. They came to his mother. The"
+  },
+  "65": {
+   "text": "mother was staying simply under a"
+  },
+  "66": {
+   "text": "heap of drifted snow. They had no"
+  },
+  "67": {
+   "text": "house. “Oh, there! I have brought"
+  },
+  "68": {
+   "text": "a woman.”"
+  },
+  "69": {
+   "text": "G̣u, ñaˊwtɪñg̣ê. Eˊnmen ñaunraˊg̣-",
+   "native": "G̣u ñaˊwtɪñg̣ê Eˊnmen ñaunraˊg̣-",
+   "resolved": "G̣ = G+U+0323 | ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302"
+  },
+  "70": {
+   "text": "tatyê, ᴇʟaˊqai yôˊnen. Lɪˊñkɪ-yiˊñkɪ lien˙",
+   "native": "tatyê ᴇʟaˊqai yôˊnen Lɪˊñkɪ-yiˊñkɪ lien˙",
+   "resolved": "ê = e+U+0302 | ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA | ô = o+U+0302 | ɪ = U+026A | ñ = n+U+0303 | ˙ = U+02D9",
+   "as_printed": {
+    "yôˊnen": "roof on the o, none on the e",
+    "lien˙": "no stress mark, raised dot after n"
+   },
+   "second": {
+    "42": {
+     "read": "ʟaˊqai yôˊnen.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "ɪ-yiˊñkɪ lien˙",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "71": {
+   "text": "nɪtvaˊqên ᴇʟaˊqai, uiˊñä aaˊraka. “G̣ɪk,",
+   "native": "nɪtvaˊqên ᴇʟaˊqai uiˊñä aaˊraka G̣ɪk",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ᴇ = U+1D07 | ʟ = U+029F | ñ = n+U+0303 | ä = a+U+0308 | G̣ = G+U+0323"
+  },
+  "72": {
+   "text": "eˊnmen vai ñeˊus˙qät treˊtyäᵋn!”",
+   "native": "eˊnmen vai ñeˊus˙qät treˊtyäᵋn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "73": {
+   "text": "30"
+  },
+  "74": {
+   "text": "Then the mother began to sing,"
+  },
+  "75": {
+   "text": "“Strange-ers’ daughte-er simply under"
+  },
+  "76": {
+   "text": "Eˊnmen tɪpaiñaˊññoêᵋ ᴇʟaˊqai: “Tumg̣i-",
+   "native": "Eˊnmen tɪpaiñaˊññoêᵋ ᴇʟaˊqai Tumg̣i-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302 | ᵋ = U+1D4B | ᴇ = U+1D07 | ʟ = U+029F | g̣ = g+U+0323"
+  },
+  "77": {
+   "text": "iˊn ñaakkaiñɪ-ɪˊn liˊen˙ liˊñkɪ-yiñkɪ-ɪˊ!”",
+   "native": "iˊn ñaakkaiñɪ-ɪˊn liˊen˙ liˊñkɪ-yiñkɪ-ɪˊ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9"
+  }
+ }
+}

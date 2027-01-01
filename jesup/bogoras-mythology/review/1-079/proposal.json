@@ -1,0 +1,365 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "77"
+  },
+  "2": {
+   "text": "you, eh!” Still it was (no woman),"
+  },
+  "3": {
+   "text": "but his own body and tattooed face."
+  },
+  "4": {
+   "text": "mɪmataˊg̣ɪr, va?” Qäʟiˊi ᴇniˊn uwiˊk",
+   "native": "mɪmataˊg̣ɪr va Qäʟiˊi ᴇniˊn uwiˊk",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | ʟ = U+029F | ᴇ = U+1D07"
+  },
+  "5": {
+   "text": "činiˊtkin, luᵋˊlqäl ᵉiᵋñkeliˊlɪn.",
+   "native": "činiˊtkin luᵋˊlqäl ᵉiᵋñkeliˊlɪn",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ᵋ = U+1D4B | ä = a+U+0308 | ᵉ = U+1D49 | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "6": {
+   "text": "“Shall I bring my tent, eh?” Then"
+  },
+  "7": {
+   "text": "he called out to himself, “She consents,"
+  },
+  "8": {
+   "text": "she consents!” After that he went"
+  },
+  "9": {
+   "text": "home. He began to break down his"
+  },
+  "10": {
+   "text": "tent. His wife said, “What are you"
+  },
+  "11": {
+   "text": "doing?” — “Be silent!” — “Oh, but"
+  },
+  "12": {
+   "text": "it is only your (own) face, that is tat-"
+  },
+  "13": {
+   "text": "tooed!” — “Oh, you are jealous, you"
+  },
+  "14": {
+   "text": "are jealous!” — “Really, your face is"
+  },
+  "15": {
+   "text": "tattooed!” — “What do you want,"
+  },
+  "16": {
+   "text": "what do you want?”"
+  },
+  "17": {
+   "text": "“G̣uq, yaraˊñɪ mɪg̣tɪˊg̣äᵋn, va?” Eˊur",
+   "native": "G̣uq yaraˊñɪ mɪg̣tɪˊg̣äᵋn va Eˊur",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "18": {
+   "text": "ŭm ᴇnqaˊn: “Valoˊmɪrkɪn, valoˊmɪrkɪn!”",
+   "native": "ŭm ᴇnqaˊn Valoˊmɪrkɪn valoˊmɪrkɪn",
+   "resolved": "ŭ = u+U+0306 | ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A"
+  },
+  "19": {
+   "text": "ᴇnaˊn činiˊt eˊur. Eˊnmen raˊgtɪêᵋ.",
+   "native": "ᴇnaˊn činiˊt eˊur Eˊnmen raˊgtɪêᵋ",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B",
+   "as_printed": {
+    "raˊgtɪêᵋ": "no dot under the g at 2x"
+   },
+   "second": {
+    "86": {
+     "read": "n raˊgtɪêᵋ. 5",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "5"
+  },
+  "21": {
+   "text": "Yaraˊñɪ rɪrɪtkoˊññonên, ñeˊwänä: “ᴇn-",
+   "native": "Yaraˊñɪ rɪrɪtkoˊññonên ñeˊwänä ᴇn-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ê = e+U+0302 | ä = a+U+0308 | ᴇ = U+1D07"
+  },
+  "22": {
+   "text": "řaˊq reˊqärkɪn?” — “Equˊlikä qatvaˊr-",
+   "native": "řaˊq reˊqärkɪn Equˊlikä qatvaˊr-",
+   "resolved": "ř = r+U+030C | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A"
+  },
+  "23": {
+   "text": "kɪn!” — “G̣ᵉiᵋñkeliˊy-g̣ɪr, aˊttau.” —",
+   "native": "kɪn G̣ᵉiᵋñkeliˊy-g̣ɪr aˊttau",
+   "resolved": "ɪ = U+026A | G̣ = G+U+0323 | ᵉ = U+1D49 | ᵋ = U+1D4B | ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323",
+   "as_printed": {
+    "aˊttau": "stress on the first a, none on the u"
+   },
+   "second": {
+    "80": {
+     "read": "aˊttau.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "“Kɪñeˊerkɪn, kɪñeˊerkɪn.” — “G̣uˊnä,",
+   "native": "Kɪñeˊerkɪn kɪñeˊerkɪn G̣uˊnä",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | G̣ = G+U+0323 | ä = a+U+0308"
+  },
+  "25": {
+   "text": "g̣ᵉiᵋñkeliˊy-g̣ɪr ᴇnqaˊn.” — “Raqɪnoˊêᵋ, 10",
+   "native": "g̣ᵉiᵋñkeliˊy-g̣ɪr ᴇnqaˊn Raqɪnoˊêᵋ",
+   "resolved": "g̣ = g+U+0323 | ᵉ = U+1D49 | ᵋ = U+1D4B | ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ê = e+U+0302"
+  },
+  "26": {
+   "text": "raqɪnoˊêᵋ?”",
+   "native": "raqɪnoˊêᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "27": {
+   "text": "Oh, he carried away the flat stone"
+  },
+  "28": {
+   "text": "(anvil), together with the stone hammer.¹"
+  },
+  "29": {
+   "text": "Again he came and looked down."
+  },
+  "30": {
+   "text": "“Here you are!” Still it is his own"
+  },
+  "31": {
+   "text": "former face. He put down the flat"
+  },
+  "32": {
+   "text": "stone. It went under. Then the stone"
+  },
+  "33": {
+   "text": "hammer. It also went under. “Oh, I"
+  },
+  "34": {
+   "text": "have married a wife from the Reindeer"
+  },
+  "35": {
+   "text": "tribe! She accepted them!” Oh, now"
+  },
+  "36": {
+   "text": "the poles, they floated on the surface."
+  },
+  "37": {
+   "text": "“Those she has refused! Now the"
+  },
+  "38": {
+   "text": "tent-cover!” It was carried down by"
+  },
+  "39": {
+   "text": "the stream. “Now it is my turn.”"
+  },
+  "40": {
+   "text": "G̣uq, eˊnmen imtiˊlqätyiᵋ, êlh-uˊkwut,",
+   "native": "G̣uq eˊnmen imtiˊlqätyiᵋ êlh-uˊkwut",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ê = e+U+0302"
+  },
+  "41": {
+   "text": "eˊur rɪpeˊñɪ. Neˊme pŭkiˊrg̣ɪ, eeˊtkui.",
+   "native": "eˊur rɪpeˊñɪ Neˊme pŭkiˊrg̣ɪ eeˊtkui",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323"
+  },
+  "42": {
+   "text": "“ᴇˊn˙kɪ nɪtvaiˊ-g̣ɪr.” Peˊnin ᴇniˊn iˊg̣ɪtkin",
+   "native": "ᴇˊn˙kɪ nɪtvaiˊ-g̣ɪr Peˊnin ᴇniˊn iˊg̣ɪtkin",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9 | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "43": {
+   "text": "luᵋˊlqäl. Elh-uˊkwut rɪkeñkeleˊuninet. 15",
+   "native": "luᵋˊlqäl Elh-uˊkwut rɪkeñkeleˊuninet",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "44": {
+   "text": "ɪrg̣eweˊtyäᵋt. ᴇnřaˊq rɪpeˊñɪ. Neˊme",
+   "native": "ɪrg̣eweˊtyäᵋt ᴇnřaˊq rɪpeˊñɪ Neˊme",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ř = r+U+030C | ñ = n+U+0303"
+  },
+  "45": {
+   "text": "ɪrg̣eweˊtyiᵋ. “G̣uq, čaučuwaˊ-ñaw tɪmaˊ-",
+   "native": "ɪrg̣eweˊtyiᵋ G̣uq čaučuwaˊ-ñaw tɪmaˊ-",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ᵋ = U+1D4B | G̣ = G+U+0323 | č = c+U+030C | ñ = n+U+0303",
+   "as_printed": {
+    "ɪrg̣eweˊtyiᵋ": "begins with a barred small capital i, no e"
+   },
+   "second": {
+    "14": {
+     "read": "ɪrg̣eweˊtyiᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "taaᵋn, kɪmčoˊčêrkɪnat. G̣uq, ᴇnqaˊn",
+   "native": "taaᵋn kɪmčoˊčêrkɪnat G̣uq ᴇnqaˊn",
+   "resolved": "ᵋ = U+1D4B | ɪ = U+026A | č = c+U+030C | ˊ = U+02CA | ê = e+U+0302 | G̣ = G+U+0323 | ᴇ = U+1D07"
+  },
+  "47": {
+   "text": "ŭm uˊttämɪt.” Puulqeˊwkwäᵋt. “G̣o,",
+   "native": "ŭm uˊttämɪt Puulqeˊwkwäᵋt G̣o",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ä = a+U+0308 | ɪ = U+026A | ᵋ = U+1D4B | G̣ = G+U+0323"
+  },
+  "48": {
+   "text": "ᴇˊnku lɪˊg̣ninet. G̣ɪ, ᴇnřaq, retteˊm.” 20",
+   "native": "ᴇˊnku lɪˊg̣ninet G̣ɪ ᴇnřaq retteˊm",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | G̣ = G+U+0323 | ř = r+U+030C"
+  },
+  "49": {
+   "text": "Neˊme nanlɪplaˊtyaᵋn. “G̣u, g̣ŭm raq",
+   "native": "Neˊme nanlɪplaˊtyaᵋn G̣u g̣ŭm raq",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | G̣ = G+U+0323 | g̣ = g+U+0323 | ŭ = u+U+0306"
+  },
+  "50": {
+   "text": "ŭm.”",
+   "native": "ŭm",
+   "resolved": "ŭ = u+U+0306"
+  },
+  "51": {
+   "text": "When he was in the water, his head"
+  },
+  "52": {
+   "text": "grew giddy, and he also floated on"
+  },
+  "53": {
+   "text": "the surface. The stream carried him"
+  },
+  "54": {
+   "text": "down the river. “Oh, the skies are"
+  },
+  "55": {
+   "text": "moving!” Still it was the stream that"
+  },
+  "56": {
+   "text": "was carrying him away. “Oh, oh!"
+  },
+  "57": {
+   "text": "the skies are swinging!” Then he was"
+  },
+  "58": {
+   "text": "drowned."
+  },
+  "59": {
+   "text": "Eˊnmen leˊur reliˊnin mêmlɪčɪkouˊtɪ,",
+   "native": "Eˊnmen leˊur reliˊnin mêmlɪčɪkouˊtɪ",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C",
+   "as_printed": {
+    "leˊur": "begins with l, then e",
+    "reliˊnin": "begins with r"
+   },
+   "second": {
+    "26": {
+     "read": "leˊur",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "47": {
+     "read": "reliˊnin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "60": {
+   "text": "eˊnmen wuˊrri puulqeˊwkwiᵋ. Pɪˊlɪla",
+   "native": "eˊnmen wuˊrri puulqeˊwkwiᵋ Pɪˊlɪla",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A"
+  },
+  "61": {
+   "text": "veˊemä nênaˊnlɪplatqên. “G̣uq, eᵋˊen",
+   "native": "veˊemä nênaˊnlɪplatqên G̣uq eᵋˊen",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ê = e+U+0302 | ɪ = U+026A | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "62": {
+   "text": "iluleˊerkɪn.” Qaʟiˊi ᴇʟoˊn veˊemä 25",
+   "native": "iluleˊerkɪn Qaʟiˊi ᴇʟoˊn veˊemä",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ʟ = U+029F | ᴇ = U+1D07 | ä = a+U+0308",
+   "as_printed": {
+    "Qaʟiˊi": "no dots over the a"
+   },
+   "second": {
+    "47": {
+     "read": "Qaʟiˊi",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "63": {
+   "text": "nênaˊnlɪplatqên. “Qaˊko, qaˊko, eᵋˊen",
+   "native": "nênaˊnlɪplatqên Qaˊko qaˊko eᵋˊen",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "as_printed": {
+    "Qaˊko": "begins with Q, its tail plain"
+   },
+   "second": {
+    "55": {
+     "read": "“Qaˊko,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "64": {
+   "text": "yɪkɪrg̣alaˊarkɪn.” Qän˙veˊr pɪlqäˊtyiᵋ.",
+   "native": "yɪkɪrg̣alaˊarkɪn Qän˙veˊr pɪlqäˊtyiᵋ",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ä = a+U+0308 | ˙ = U+02D9 | ᵋ = U+1D4B"
+  },
+  "65": {
+   "text": "Told by Qoˊtirg̣ɪn, a Maritime Chukchee man, in the village of Mɪˊs˙qᴀn, November, 1900.",
+   "native": "Qoˊtirg̣ɪn Mɪˊs˙qᴀn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ᴀ = U+1D00"
+  },
+  "66": {
+   "text": "14. A Tale of the Raven Kuˊurkɪl² (Kuˊurkɪl Lŭˊmñɪl).",
+   "native": "Kuˊurkɪl Kuˊurkɪl Lŭˊmñɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ŭ = u+U+0306 | ñ = n+U+0303",
+   "meaning": {
+    "Kuˊurkɪl": "the Raven"
+   }
+  },
+  "67": {
+   "text": "Once (upon a time) there was a"
+  },
+  "68": {
+   "text": "(young) girl, a daughter of Kuˊurkɪl.²",
+   "native": "Kuˊurkɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "69": {
+   "text": "Eˊnmen ñeˊus˙qät, Kuˊurkɪlin ñeˊekɪk,",
+   "native": "Eˊnmen ñeˊus˙qät Kuˊurkɪlin ñeˊekɪk",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308 | ɪ = U+026A"
+  },
+  "70": {
+   "text": "ᴇʟɪˊg̣ä g̣eiñeˊlin g̣eñeˊund˙ulin. Aˊmᴇn",
+   "native": "ᴇʟɪˊg̣ä g̣eiñeˊlin g̣eñeˊund˙ulin Aˊmᴇn",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | ñ = n+U+0303 | ˙ = U+02D9"
+  },
+  "71": {
+   "text": "¹ These are the appurtenances of the Chukchee hearth and home (cf. Vol. VII of this series, p. 188)."
+  },
+  "72": {
+   "text": "² The mythical name of Raven. It is pronounced in different ways, according to the localities: Kuˊrkɪl,",
+   "native": "Kuˊrkɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Kuˊrkɪl": "The mythical name of Raven"
+   }
+  },
+  "73": {
+   "text": "Kuˊurkɪl, Quˊurkil, Quˊurqɪl (cf. Vol. VII of this series, p. 315, Footnote 2).",
+   "native": "Kuˊurkɪl Quˊurkil Quˊurqɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  }
+ }
+}
