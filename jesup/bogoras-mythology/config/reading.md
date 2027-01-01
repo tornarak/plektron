@@ -1,0 +1,48 @@
+## *Chukchee Mythology*
+
+Bogoras, 1910. Chukchee tales, incantations, songs, proverbs and riddles with their English (1-009 to
+1-151), then tales in English alone (1-153 to 1-199). The letters are *The Chukchee*'s. Rules marked *
+are how the editor keyed that book, by the same printer. The rest are a model's, not yet the editor's,
+but where they say so.
+
+**How a page is set**
+
+- **Glossed** (1-009 to 1-066, 1-126 to 1-129, 1-140 to 1-151): Chukchee with a small English word under
+  each of its own. A row of gloss is a line of its own, keyed as printed: the glosses in their order, one
+  space between them. A second small row is another line. Which gloss belongs to which word is not asked.
+- A row of gloss is English, but it repeats a word it does not translate, `keˊlet`, `Aiˊwan`: that word is
+  native there too.
+- The draft puts a stray `—`, `I`, `A`, `p`, `1` or `7` in the wide gaps between glosses. Key only print.
+- **Two columns** (1-066 to 1-125, 1-129 to 1-139): English on the left, Chukchee on the right. Each box is
+  one column's row. The line printed between the columns is no letter: the draft may give it as `|`, `[`
+  or `l` at a row's end or beginning.
+- **The numbers 1, 5, 10 in the right margin** count the rows of Chukchee. Key one where it stands, after
+  the row, one space before it. The draft reads them as `I`, `l0`, `⁵`.
+
+**Native words**
+
+- **`ɪ` or `i`**: `ɪ` has a bar across its head and its foot, and no dot; `i` has its dot. `“ɪ!”`, "yes", is
+  that letter alone, and the draft reads it as the figure `1`.
+- **`ᴀ`, `ᴇ`, `ʟ`** are small capitals, inside a word or at its end.
+- **`g̣` and `ʟ̣`**: the dot stands under the letter, and the draft sometimes drops it. The scan has specks of
+  its own: one that sits off the letter's middle, or under a letter that takes no dot, is not type.
+- **`˙` is a raised dot after its letter**, and part of the word: `ᴇn˙qaˊm`, `ñeˊus˙qät`.
+- **`ˊ` is a straight stroke leaning right**, and marks stress. A curled comma inside a Chukchee word is a
+  slip of the printer's for it: key `ˊ`, and say so in a `doubt`. `Ya’nɵt` on 1-101 is the one known (the editor).
+- **`ᵋ`** is small and raised, and may stand before the stress: `luᵋˊnin`.
+- **`ê`, `ĕ`, `ĭ`, `ŭ`**: a roof or a bowl over the letter. No letter here has the accent of `é`.
+- **`š`** is in the speech of women, in some songs.
+- A name keeps its stress before an English ending: `Uˊmqäqäi’s`.
+- **Any letter keyed because it is the usual one gets a `doubt`**, with no exception.
+- Some songs are partly in Eskimo. Give a word's `language` only where the page says it.
+
+**Print**
+
+- **A dash keeps its printed spaces**: ` — ` nearly everywhere.
+- **A range takes the hyphen**, though its mark is longer: `pp. 144-146`.*
+- A footnote's mark is a raised figure, `¹ ² ³`, tight against what it follows and with one space after it
+  where it opens the note.
+- The running title and the page number are one line or two, as the boxes have them. Key what is in each box.
+- **Small capitals in English are keyed as capitals.***
+- A printer's sheet signature is keyed as printed: `9—JESUP NORTH PACIFIC EXPED., VOL. VIII.`
+- Words in parentheses and in square brackets are the translator's, and are keyed with them: `[themselves]`.

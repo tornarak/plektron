@@ -1,0 +1,15 @@
+{
+  "_about": "Where this book's drafts are known to go wrong, as places for a reader to look at (harness/brief.py). `find` is matched in each native word of the draft, NFD. `ask` names every letter it may be and never which: two readers given an answer would give it back.",
+  "places": [
+    {
+      "find": "é",
+      "ask": "An `e` with a mark over it. Is it `ê`, `ĕ` or `ē`, or an `e` with the stress `ˊ` after it? Look at the shape of the mark.",
+      "_why": "The draft of 1-064 has `euˊrrekélin`, and the notation has no acute over a letter (2027-01-01)."
+    },
+    {
+      "find": "[|\\[\\]]",
+      "ask": "An upright stroke at a Chukchee word. Is it a printed `[` or `]`, the figure `1`, the letter `l`, or the line between the columns, which is not keyed?",
+      "_why": "On 1-070 the draft read the line between the columns as `[`, and on 1-128 a margin number as `]⁵` (2027-01-01)."
+    }
+  ]
+}
