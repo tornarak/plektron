@@ -34,6 +34,7 @@ from .refs import norm_ref
 
 DIFFER = "two readings differ here"
 ONCE = "a native word, read once"
+UNREADABLE = re.compile(r"\?+/\?+")
 #: A form on so many lines is asked about where it first stands.
 OFTEN = 4
 #: Claude's credits for one place read blind: 1,700 for 68 places (2026-12-30).
@@ -80,6 +81,10 @@ def ruled(mine: list[str], theirs: list[str]) -> bool:
         return True
     if re.search(r"\d", a) and a.translate(DASHES) == b.translate(DASHES):
         return True
+    # A museum number the scan cannot hold is keyed `(??/????)`; a reader told nothing gives
+    # digits for it, and no two give the same.
+    if UNREADABLE.search(a):
+        return True
     # A word or a numeral in small capitals: keyed as capitals, and the draft has some small.
     return (a.isascii() and len(a) == len(b)
             and a.translate(SMALL).casefold() == b.translate(SMALL).casefold()
@@ -94,15 +99,26 @@ def once(text: str, at: int, n: int) -> str:
     return " ".join(w[lo:hi])
 
 
+def heads(ref: str, root: Path) -> set[int]:
+    """The lines of the page's running head."""
+    from .lines import alto_for_lines, page_lines
+    f = alto_for_lines(ref, root, "mz/ocr")
+    return {r["index"] for r in page_lines(f, root, ref=ref)
+            if r.get("zone") == "RunningTitleZone"} if f.exists() else set()
+
+
 def disputes(ref: str, lines: dict, root: Path) -> list[dict]:
     """Where the reading and the draft part, and no rule says which: `{line, form, mine, theirs,
-    at}`."""
-    draft, out = _drafted(ref, root), []
+    at}`. Of a running head only its number is asked: its words are on every page."""
+    draft, out, head = _drafted(ref, root), [], heads(ref, root)
+
+    def settled(k: str, m: list[str], t: list[str]) -> bool:
+        return ruled(m, t) or (int(k) in head and not re.search(r"\d", " ".join((*m, *t))))
     for k in sorted(lines, key=int):
         mine, theirs = _nfd(lines[k].get("text")), _nfd(draft.get(int(k)))
         if mine and theirs and mine != theirs:
             out += [{"line": k, "form": once(mine, at, len(m)), "mine": m, "theirs": t, "at": at}
-                    for m, t, at in places(mine, theirs) if not ruled(m, t)]
+                    for m, t, at in places(mine, theirs) if not settled(k, m, t)]
     return out
 
 
@@ -140,7 +156,10 @@ def marks(refs: list[str], root: Path, commit: bool = False, tick=None) -> list[
     often = Counter(w for r in refs for k, at in where[r].items()
                     for w in {_bare(_nfd(pages[r][1]["lines"][k]["text"]).split()[i])
                               for i in at})
-    had, out = set(), []
+    # What was asked the last time is asked already, wherever it stands.
+    had = {_bare(w) for _, doc in pages.values() for v in doc["lines"].values()
+           for form, why in _doubts(v).items() if why == ONCE for w in _nfd(form).split()}
+    out = []
     for r in ptrack(refs, tick):
         src, doc = pages[r]
         lines, n, edits = doc["lines"], Counter(), []
@@ -177,22 +196,31 @@ def marks(refs: list[str], root: Path, commit: bool = False, tick=None) -> list[
 
 def prompts(refs: list[str], root: Path) -> list[str]:
     """Cut the strips of every place nobody has read over, and say what each blind reader is
-    told: `strips.A_READER` places to a reader, over as many pages as that takes."""
-    pages = []
+    told: `strips.A_READER` places to a reader, over as many pages as that takes. The book is
+    named by its whole path, since an agent starts wherever its dispatcher stands."""
+    root, pages = Path(root).resolve(), []
     for r in refs:
         words = list({w["place"]: w for w in strips.kept(r, root) if w["agrees"] is None}.values())
         for i in range(0, len(words), strips.A_READER):
             part = words[i:i + strips.A_READER]
             sheets, _ = strips.write_blind(r, root, part)
             pages.append((r, part, sheets))
-    batches, size = [], 0
-    for x in pages:
-        if not batches or size + len(x[1]) > strips.A_READER:
-            batches.append([])
-            size = 0
-        batches[-1].append(x)
-        size += len(x[1])
-    return [strips.prompts(b, root) for b in batches]
+    return [strips.prompts(b, root) for b in packed(pages)]
+
+
+def packed(pages: list[tuple]) -> list[list[tuple]]:
+    """These `(ref, places, sheets)` told off to readers, the fullest first, each to the first
+    reader with room. No reader has two lots of one page: a prompt names a page once."""
+    out: list[list[tuple]] = []
+    for x in sorted(pages, key=lambda x: -len(x[1])):
+        for b in out:
+            if (sum(len(y[1]) for y in b) + len(x[1]) <= strips.A_READER
+                    and x[0] not in {y[0] for y in b}):
+                b.append(x)
+                break
+        else:
+            out.append([x])
+    return out
 
 
 # --------------------------------------------------------- what the third reader saw
@@ -240,15 +268,21 @@ def follow(rec: dict, swaps: list[tuple[str, str]], root: Path) -> None:
                                  if (w := swap.get(x, x)) in t)
     for f in ("doubt", "as_printed", "misprint", "meaning", "language", "breakdown"):
         if isinstance(rec.get(f), dict):
-            rec[f] = {k: v for a, v in rec[f].items() if (k := swap.get(a, a)) in t}
+            rec[f] = {k: v for a, v in rec[f].items() if (k := swap.get(a, a)) in t
+                      # Called a misprint, and printed right after all.
+                      and not (f == "misprint" and _nfd(v) in t
+                               and k not in t.replace(_nfd(v), ""))}
         if f in rec and not rec[f]:
             del rec[f]
     named = set(_notation_codepoints(t, rules(root)))
     if named or "resolved" in rec:
         units = dict.fromkeys(u for u in re.findall(r"\w[\u0300-\u036f]*|[^\w\s]", t)
                               if any(ord(c) in named for c in u))
-        rec["resolved"] = " | ".join(f"{u} = " + "+".join(
-            c if c.isascii() else f"U+{ord(c):04X}" for c in u) for u in units)
+        said = [f"{u} = " + "+".join(c if c.isascii() else f"U+{ord(c):04X}" for c in u)
+                for u in units if not u.isascii()]
+        # A capital inside a word is asked for too, since it may be a small one of the notation.
+        said += [f"{chr(c)} = U+{c:04X}" for c in sorted(named) if c < 128]
+        rec["resolved"] = " | ".join(said)
         if not rec["resolved"]:
             del rec["resolved"]
 
@@ -309,6 +343,9 @@ def take(refs: list[str], root: Path, commit: bool = False, tick=None
                 else:
                     left.append({"ref": r, "line": k, "form": form, "draft": "", "blind": read or "",
                                  "why": "unread" if read is None else "a native word, otherwise"})
+            # And what was asked though a rule settles it, by a rule written since.
+            clear += [f for f, why in _doubts(rec).items() if why == DIFFER
+                      and f not in {d["form"] for d in by.get(k, ())}]
             gone = [f for f in clear if _doubts(rec).get(f) in (DIFFER, ONCE)]
             if gone or swaps:
                 was = rec["text"]
@@ -323,3 +360,45 @@ def take(refs: list[str], root: Path, commit: bool = False, tick=None
             _write_json(proposal_path(r, root), doc, src,
                         {"by": "reading settle --take", "field": "text", "edits": edits})
     return dict(n), sorted(left, key=lambda x: (x["ref"], key_order((x["line"], None))))
+
+
+def seen(table: str, root: Path, commit: bool = False) -> list[dict]:
+    """Settle what was left, by a look at the scan: a row a place, `REF LINE | FORM | WHAT IS
+    PRINTED`, the last empty where the form stands as it is. Every row is checked before any
+    is written: a form not on its line, or on it twice, is an error."""
+    rows, docs = [], {}
+    for n, x in enumerate(table.splitlines(), 1):
+        if not x.strip() or x.startswith("#"):
+            continue
+        bare = x.strip()
+        if bare.startswith("|"):                        # a table's own bars, either end
+            bare = bare[1:].removesuffix("|")
+        cells = [_nfd(c) for c in bare.split("|")]
+        at = cells[0].split()
+        if len(cells) != 3 or len(at) != 2:
+            raise ValueError(f"row {n} is not `REF LINE | FORM | WHAT IS PRINTED`: {x.strip()}")
+        ref, k, form, read = norm_ref(at[0]), at[1], cells[1], cells[2] or cells[1]
+        if ref not in docs:
+            docs[ref] = (*_load(ref, root), [])
+        rec = docs[ref][1]["lines"].get(k)
+        found = _nfd((rec or {}).get("text")).count(form)
+        if not form or found != 1:
+            raise ValueError(f"row {n}: `{form}` stands {found} times on {ref} line {k}")
+        was = _nfd(rec["text"])
+        rec["text"] = was.replace(form, read)
+        # What was asked of this place is answered; its reader's own doubts are not ours.
+        rec["doubt"] = {f: why for f, why in _doubts(rec).items()
+                        if why not in (DIFFER, ONCE) or not (f in form or form in f)}
+        if not rec["doubt"]:
+            del rec["doubt"]
+        if read != form:
+            a, b = form.split(), read.split()
+            follow(rec, list(zip(a, b, strict=True)) if len(a) == len(b) else [(form, read)], root)
+        docs[ref][2].append({"line": k, "from": was, "to": rec["text"]})
+        rows.append({"ref": ref, "line": k, "form": form,
+                     "now": read if read != form else "(stands)"})
+    if commit:
+        for ref, (src, doc, edits) in docs.items():
+            _write_json(proposal_path(ref, root), doc, src,
+                        {"by": "reading settle --seen", "field": "text", "edits": edits})
+    return rows

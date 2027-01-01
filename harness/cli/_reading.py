@@ -549,6 +549,9 @@ def register(cli):
             "for a look at the scan. Report by default")
     refs_arg(p, all_="every page holding a proposal and no gt/ocr/ page")
     opt(p, "--take", is_flag=True, help="lay in what the blind readers settled")
+    opt(p, "--seen", default=None, metavar="FILE", help="lay in what you saw on the scan at the "
+        "places left: a row each, `REF LINE | FORM | WHAT IS PRINTED`, the last empty where "
+        "the form stands")
     opt(p, "--commit", is_flag=True, help="write review/PP-NNN/proposal.json, and without "
         "--take cut the strips; report otherwise")
 
@@ -1354,6 +1357,15 @@ def run_blind(a) -> int:
 def run_settle(a) -> int:
     from .. import settle
     from ..accept import waiting
+    if a.seen:
+        if a.all or a.ref or a.take:
+            raise click.UsageError("--seen goes alone: its table names the pages")
+        try:
+            rows = settle.seen(Path(a.seen).read_text(encoding="utf-8"), a.root, a.commit)
+        except (OSError, ValueError) as e:
+            raise click.ClickException(str(e)) from None
+        out(a, rows, name="seen")
+        return 0
     refs = waiting(a.root) if a.all else _proposals(a)
     if a.take:
         with progress("settling") as tick:

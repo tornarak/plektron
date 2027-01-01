@@ -1732,11 +1732,14 @@ LINE                             the line's index
 **Reads** `review/PP-NNN/proposal.json`, `mz/ocr/`.
 **Writes** under `--commit`, `review/PP-NNN/proposal.json` and the strips in `blind/`; and prints on stderr a prompt for each blind-reader, 25 places to one over as many pages as that takes.
 **Exit** always 0.
-**Note** **`--take` after they have answered**: the reading's words stand where the blind reader saw them, the draft's go in where it saw those, and letter by letter where two of three agree. What is `left` is for a look at the scan, and stays a doubt until `reading set` mends it. The page's own reader's doubts are asked too and are never cleared here.
+**Note** **`--take` after they have answered**: the reading's words stand where the blind reader saw them, the draft's go in where it saw those, and letter by letter where two of three agree. What is `left` is for a look at the scan, and `--seen` takes the answers, all in one table and all or none. The page's own reader's doubts are asked too and are never cleared here.
 **Note** send blind readers of another model than the reader: two of one model share what they cannot see.
 ```
 --all     every page holding a proposal and no gt/ocr/ page
 --take    lay in what the blind readers settled [off]
+--seen F  lay in what you saw on the scan at the places left: a row each,
+          `REF LINE | FORM | WHAT IS PRINTED`, the last empty where the form
+          stands. Alone, without a REF [none]
 --commit  write it [off]
 --root --json --toon --pager
 ```

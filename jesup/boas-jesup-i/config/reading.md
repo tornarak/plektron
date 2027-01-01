@@ -32,5 +32,6 @@ Tsimshian, Lillooet and their neighbours. Rules marked * are how the editor keye
   the note.
 - **Small capitals in English, a heading or an author's name, are keyed as capitals**, and an English name has no native
   letter in it.*
+- **`Æ` and `æ` are keyed as the one letter they print as**, in capitals too: `ARCHÆOLOGY`, `vertebræ`.
 - A printer's signature is keyed as printed: `7—MEM. AM. MUS. NAT. HIST., VOL. II.`
 - **Words lost under the black blot** on 6-009 and 6-010 are not guessed: key what can be seen and give a `doubt`.

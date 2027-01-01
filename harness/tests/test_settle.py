@@ -72,6 +72,24 @@ def test_asked_again_it_asks_nothing_twice(book):
     assert S.marks([A], root, commit=True)[0]["differ"] == 0
 
 
+def test_a_word_asked_where_it_first_stands_is_asked_nowhere_else_the_next_time(book):
+    root, page = book
+    page(A, *[("the Qamaˊits say", "the Qamaˊits say")] * 5)
+    assert S.marks([A], root, commit=True)[0]["native"] == 1
+    assert S.marks([A], root, commit=True)[0]["native"] == 0
+
+
+def test_of_a_running_head_only_the_number_is_asked(book, monkeypatch):
+    root, page = book
+    monkeypatch.setattr(S, "heads", lambda ref, root: {0, 1})
+    page(A, ("SMITH, ARCHEOLOGY OF LYTTON", "SMITH, ARCHÆOLOGY OF LYTTON"), ("145", "146"),
+         ("the archeology of it", "the archæology of it"))
+    S.marks([A], root, commit=True)
+    assert "doubt" not in line(root, 0)
+    assert line(root, 1)["doubt"] == {"146": S.DIFFER}
+    assert line(root, 2)["doubt"] == {nfd("archæology"): S.DIFFER}
+
+
 def test_a_word_printed_twice_is_asked_with_its_neighbour(book):
     root, page = book
     page(A, ("the man and tbe dog", "the man and the dog"))
@@ -114,6 +132,15 @@ def test_a_settled_word_takes_its_lists_with_it(book):
     assert got["resolved"] == nfd("ā = a+U+0304 | ˊ = U+02CA")
 
 
+def test_a_misprint_that_was_the_readers_slip_is_none(book):
+    root, page = book
+    page(A, ("Mr. Teit says", "Mr Teit says"), l0={"misprint": {"Mr": "Mr."}})
+    S.marks([A], root, commit=True)
+    answer(root, {"Mr": "Mr."})
+    S.take([A], root, commit=True)
+    assert line(root, 0)["text"] == "Mr. Teit says" and "misprint" not in line(root, 0)
+
+
 def test_a_native_word_both_have_alike_is_asked_as_well(book):
     """One started from the other, so their agreeing says little."""
     root, page = book
@@ -152,6 +179,49 @@ def test_the_readers_own_doubt_is_asked_and_never_cleared(book):
     assert line(root, 0)["doubt"] == {"worn": "the o is broken"}
 
 
+def test_a_museum_number_the_scan_cannot_hold_is_never_given_its_digits(book):
+    """6-041: blind readers gave digits for them, and the scan has none to give."""
+    root, page = book
+    page(A, ("(16/2804) Grave 1", "(??/????) Grave 1"),
+         l0={"doubt": {"(??/????)": S.DIFFER}})             # asked before the rule was here
+    assert S.marks([A], root, commit=True)[0]["differ"] == 0
+    answer(root, {"(??/????)": "(16/2804)"})
+    assert S.take([A], root, commit=True) == ({}, [])
+    assert line(root, 0)["text"] == "(??/????) Grave 1" and "doubt" not in line(root, 0)
+
+
 def test_small_capitals_are_keyed_as_capitals():
     assert S.ruled(["XIV"], ["XɪV"]) and S.ruled(["NOTE"], ["NOTE"])
     assert not S.ruled(["tribe"], ["tribc"])
+
+
+def test_readers_are_filled_and_none_has_a_page_twice():
+    pages = [("1-002", [0] * 2, []), ("1-003", [0] * 25, []), ("1-003", [0] * 8, []),
+             ("1-004", [0] * 10, []), ("1-005", [0] * 5, []), ("1-005", [0] * 1, [])]
+    got = S.packed(pages)
+    assert len(got) == 3 and sum(len(b) for b in got) == len(pages)
+    assert all(sum(len(x[1]) for x in b) <= strips.A_READER for b in got)
+    assert all(len({x[0] for x in b}) == len(b) for b in got)
+
+
+def test_what_was_seen_on_the_scan_goes_in_by_one_table_or_not_at_all(book):
+    root, page = book
+    page(A, ("he saw Qamaˊits there", "he saw Qamaʼits there"), ("the hairs, or", "the hairs or"))
+    S.marks([A], root, commit=True)
+    table = f"# seen\n| {A} 0 | Qamaʼits | Qamāˊits |\n{A} 1 | hairs or |\n"
+    with pytest.raises(ValueError, match="stands 0 times"):
+        S.seen(table + f"{A} 1 | no such word | x\n", root, commit=True)
+    assert line(root, 0)["text"] == nfd("he saw Qamaʼits there")
+    S.seen(table, root, commit=True)
+    assert line(root, 0)["text"] == nfd("he saw Qamāˊits there") and "doubt" not in line(root, 0)
+    assert line(root, 1)["text"] == "the hairs or" and "doubt" not in line(root, 1)
+
+
+def test_a_heading_in_capitals_names_its_plain_capitals_too(book):
+    """`reading check` asks for an `E` inside a word, which may be the notation's small one."""
+    from harness.keying import rules
+    from harness.proposal_check import _notation_codepoints, _stated_codepoints
+    root, _ = book
+    rec = {"text": nfd("TRADITION OF NUSĒˊÊX."), "resolved": "x"}
+    S.follow(rec, [("a", "b")], root)
+    assert set(_notation_codepoints(rec["text"], rules(root))) <= _stated_codepoints(rec["resolved"])
