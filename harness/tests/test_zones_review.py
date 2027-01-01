@@ -208,6 +208,21 @@ def test_a_split_may_fall_on_a_loose_line_a_merge_spans(root):
     assert 762 + 25 < got[2]["y1"] == got[3]["y0"] < 824 + 25
 
 
+def test_a_band_is_cut_again_between_its_lines_by_a_merge_and_a_split(root):
+    """`bogoras-mythology` 1-149: the machine's band held the top half of a title."""
+    base = zones_review.baseline(REF, root)
+    first = min((r for r in base["lines"] if zones_review.line_band(r, base["zones"]) == 2),
+                key=lambda r: r["vpos"])
+    split = {"op": "split", "line": first["index"], "label": "MainZone-P", "why": "b"}
+    _verdict(root, [split])
+    assert "conflict" in rules(root)
+    _verdict(root, [{"op": "merge", "band": 3, "why": "a"}, split])
+    assert rules(root) == []
+    got = applied(root)
+    assert got[1]["y1"] == got[2]["y0"] < first["vpos"] + first["height"] / 2
+    assert got[2]["label"] == "MainZone-P"
+
+
 def test_a_split_on_a_loose_line_no_merge_spans_is_refused(root):
     _verdict(root, [{"op": "split", "line": 6, "label": "MainZone-Other", "why": "b"}])
     assert "conflict" in rules(root)

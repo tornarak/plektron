@@ -477,7 +477,9 @@ def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict
         elif op == "split":
             if member[ln] is None and not spanned(ln):
                 err("conflict", f"{at}: line {ln} is in no band; absorb it instead")
-            elif ln in openers:
+            # Merged into the one above, its first line opens nothing, and the cut falls between
+            # the lines: how a band that holds half a title is put right.
+            elif ln in openers and member[ln] + 1 not in across:
                 err("conflict", f"{at}: line {ln} already opens band {member[ln] + 1}")
             if ln in split_at:
                 err("conflict", f"{at}: two splits at line {ln}")

@@ -75,9 +75,6 @@ def rows(ref: str, edits: list[tuple[int, dict]], lines: list[dict], root: Path,
         return got
 
     ids = {r["line_id"] for r in lines}
-    if edits and fixes.in_text(ref, root):
-        return [], [], [f"edit {edits[0][0]}: the page is read, and a line of it is no longer "
-                        "yours to change: say in a note what is wrong"]
     cuts: dict[int, list[tuple[int, dict]]] = {}
     changed: dict[int, str] = {}
     moved, dropped = [], []
@@ -176,4 +173,13 @@ def rows(ref: str, edits: list[tuple[int, dict]], lines: list[dict], root: Path,
         if corr.holds_alone(ink, was, held):
             err(k, e, f"line {index} has print no other line holds: give that a line, or `omit` "
                       "it if it is no type")
+    if edits and fixes.in_text(ref, root):
+        # What was put into the text before the page was read stands.
+        known = [fixes.said(r) for r in fixes.load(ref, root)]
+        inked = [[r.get(f) for f in FIELDS["omit"]]
+                 for r in corr.load_ink_exempt(root).get(ref, [])]
+        if errors or any(fixes.said(r) not in known for r in out) or any(
+                [o[f] for f in FIELDS["omit"]] not in inked for o in omits):
+            return [], [], [f"edit {edits[0][0]}: the page is read, and a line of it is no longer "
+                            "yours to change: say in a note what is wrong"]
     return out, omits, errors

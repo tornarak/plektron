@@ -97,7 +97,8 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
   2. `merge` — band N joins the band above it and takes that band's label. Loose lines
      between the two come with it; absorb them as well, either way, and say why.
   3. `split` — a new band from line N to the band's end, with the given label; the part
-     above keeps its label. Not at a line that already opens its band.
+     above keeps its label. Not at a line that already opens its band, unless the
+     band is merged: a merge and a split there cut it again between the lines.
   4. `absorb` — a line in no band joins the band `above` or `below` it. A line you add is
      named by `"y0"`, its top, in place of `line`.
   5. `add` — a new band where there is none, over loose lines or uncovered ink. `y0` and

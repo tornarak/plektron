@@ -160,6 +160,24 @@ def test_a_page_that_is_read_keeps_its_lines(root):
     assert "say in a note" in said(review(root, {"op": "omit", **MISSED}))
 
 
+def test_what_a_review_put_right_before_the_page_was_read_stands(root):
+    machine(root, [BOXES[0], (100, 300, 500, 340), BOXES[2]])
+    edits = ({"op": "box-line", "line": 1, "x0": 100, "y0": 300, "x1": 1100, "y1": 340},
+             {"op": "omit", **MISSED})
+    rec = review(root, *edits)
+    fixes.write(REF, rec["rows"], root, "model:m")
+    corr.set_ink_exempt(REF, rec["omits"], root, "model:m")
+    (root / "llm/ocr").mkdir(parents=True)
+    (root / "llm/ocr" / f"chukchi-{REF}.xml").write_bytes(
+        (root / "mz/ocr" / f"chukchi-{REF}.xml").read_bytes())
+    # Read again off its own file, as `zones check` does: the fixes are in already.
+    assert Z.issues(REF, root)["errors"] == []
+    v = json.loads(verdict_path(REF, root).read_text(encoding="utf-8"))
+    v["edits"].append({"op": "drop-line", "line": 2, "why": "w"})
+    verdict_path(REF, root).write_text(json.dumps(v), encoding="utf-8")
+    assert "say in a note" in said(Z.issues(REF, root))
+
+
 def test_check_judges_the_review_until_the_editor_saves_the_page(root, capsys):
     from harness import zones
     from harness.cli import main
