@@ -121,15 +121,27 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 
 ## Where it stands, 2027-01-01
 
-**The reading is done**: all 449 text pages are in the text. Next, in order: the plates (bd `plektron-xyr`), `/rule-pages`, entries, `tei generate`.
+**The reading is done**: all 449 text pages are in the text. **The rulings** are round `jesup1`, over all but the 18
+explanation leaves: words by DeepSeek, layout by Claude. All 56 word batches are in, and Claude has read the rows over
+but for those of the last four, 31, 32, 35 and 38 (`ruling review jesup1`: about 175, all Bella Coola, hyphens to look at first).
+The 28 doubts that say `patch:` stay open until their table, list or verse is set; 4-084, a page with a caption alone, has
+the one page turn still to settle. DeepSeek's languages and meanings were sound. Its hyphens were not: it kept 21 that are line breaks (`Pseu-dotsuga`) and dropped 8 that are
+compounds (`buffalo-robes`). `data/opens.json` has 8 first lines flush that the scan shows indented (1-029, 1-033,
+3-016, 4-091, 4-168, 4-171, 4-200, 4-222), each ruled `fresh`.
+
+**Stopped here by the editor, 2027-01-01.** Next, in order: those rows; `ruling reconcile jesup1`; tables and verse
+(structure patches); the plates (bd `plektron-xyr`; the first, 1-041, is one picture with its title for a caption, and its
+explanation keyed a paragraph to a figure); entries; `tei generate`.
+
+`scratch/jesup-i/words_ds.py` sends word batches to DeepSeek. Its agents' copy reads this book's live `project.json`:
+**do not change that file while a run is out** (2027-01-01: 23 batches lost their commands for ten minutes).
 
 **The cover** is the painting on a boulder near Spences Bridge, Plate XIX, Fig. 1 (4-246), whole (the editor, 2027-01-01).
 
 ## Waiting on the editor
 
-- **Languages**: `blc`, `thp`, `lil`, `hai` and `tsi` are in (the editor, 2027-01-01). Another goes in when a
-  word of it is found, each shown to the editor with its line: Shuswap, Okanagan, Kwakiutl, Heiltsuk, Tlingit,
-  Chilcotin, Carrier, Quinault, Chinook Jargon.
-- **A small capital `ᴍ`**, in `Tsʼᴇᴍʼâˊs` (1-037, line 25). It is in neither key, and is keyed `M`.
+- **Languages** go in when a word of one is found, each shown to the editor with its line. `project.json` has those
+  that are in; the Nicola Athapascan names (`Stuwix˙`, `Nkwalaˊ`) stay `und`. None has turned up yet of
+  Heiltsuk, Chilcotin, Carrier, Quinault or Chinook Jargon.
 - **Lost under ink**, and keyed as far as can be seen: 2-024 line 42, 6-009 line 28, 6-010 line 28.
 - The header's publication details, a model's reading of the covers, 1-003 and 1-005.

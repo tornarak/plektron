@@ -64,6 +64,8 @@ LANGS: dict[str, str] = {
     "kwk": "Kwak’wala (the book's “Kwakiutl”)",
     "oka": "Okanagan (the book's “Okanagon”)",
     "shs": "Secwepemctsín (the book's “Shuswap”)",
+    "hur": "Halkomelem (the book's “Indians of the Fraser Delta”)",
+    "str": "Straits Salish (the book's “Lkuˊñgᴇn”)",
     # Peoples *The Koryak* compares, each by a word or a name or two (the editor, 2027-01-01).
     # `syd` is a family's code: the book says "the Samoyed" and no more.
     "ain": "Ainu",

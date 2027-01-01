@@ -142,7 +142,8 @@ A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.
 | `blc` | Nuxalk ("Bella Coola") | | `hai` | Haida |
 | `thp` | Nlaka’pamux ("Thompson") | | `tsi` | Tsimshian |
 | `kwk` | Kwak’wala ("Kwakiutl") | | `oka` | Okanagan ("Okanagon") |
-| `shs` | Secwepemctsín ("Shuswap") | | | |
+| `shs` | Secwepemctsín ("Shuswap") | | `hur` | Halkomelem ("Fraser Delta") |
+| `str` | Straits Salish ("Lkuˊñgᴇn") | | | |
 | `lil` | St’át’imcets ("Lillooet") | | `ykg` | Tundra Yukaghir |
 | `tli` | Tlingit | | `ain` | Ainu |
 | `txc` | Tsetsaut | | `bua` | Buryat |
@@ -566,7 +567,8 @@ Chukchee is turned round here too: an unmarked form is `kpy`**, a name, a term, 
 
 `jesup/boas-jesup-i`, 1898–1900: six parts, and **which people a part is about says whose an unmarked
 form is**. Chukchee is none of its languages. The codes are `blc` Bella Coola, `thp` Thompson, `hai`
-Haida, `tsi` Tsimshian, `tli` Tlingit, `kwk` Kwakiutl, `lil` Lillooet, `oka` Okanagon, `shs` Shuswap.
+Haida, `tsi` Tsimshian, `tli` Tlingit, `kwk` Kwakiutl, `lil` Lillooet, `oka` Okanagon, `shs` Shuswap,
+`hur` the Indians of the Fraser Delta, `str` the Lkuˊñgᴇn of south-eastern Vancouver Island.
 
 - **Part I, Boas's facial paintings** (pages `1-`): Haida, Tsimshian and Tlingit words side by side, so
   each needs its line. A plate's entry says who used the painting and, in parentheses, which chief or
