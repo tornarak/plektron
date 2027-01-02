@@ -68,7 +68,8 @@ def _local(said: str) -> str:
 
 
 def _why_not(r: dict) -> str:
-    what, _, files = r["message"].partition(f"\n{db.FILES}")
+    what, *more = r["message"].split("\n")
+    files = next((x.removeprefix(db.FILES) for x in more if x.startswith(db.FILES)), "")
     if r["committer"] == "harness" or r["parents"] != 1 or what in ("tables", db._CHANGED) \
             or ": a column for " in what:
         return f"the newest save is the harness's own, and not one of yours ({what})"
@@ -78,6 +79,9 @@ def _why_not(r: dict) -> str:
         return (f"it changed {files} too, which this cannot put back: change it where it was "
                 "changed, the line in `reading edit`, the paragraph in `zones edit`, the English or "
                 "the entry on its own screen")
+    if db.PARTED in more:
+        return ("another save came into the middle of it, and it is in parts: undone, its first part "
+                f"would stay. Change it by hand ({what})")
     return ""
 
 
@@ -172,13 +176,14 @@ def last(root: Path, keyed: bool = False) -> Last:
                 for row, x in zip(rows, moved, strict=True)]
     return Last(commit=r["commit_hash"], made=_local(r["date"]), pushed=pushed, refused=why,
                 book=", ".join(dict.fromkeys(x["book"] for x in moved)), rows=rows,
-                what=r["message"].partition(f"\n{db.FILES}")[0],
+                what=r["message"].split("\n")[0],
                 pages=[] if why else _pages(books, moved))
 
 
 def undo(root: Path, commit: str) -> dict:
     """Take back the save `commit`, which `last` showed, and build again the pages it reached.
-    Refused where it is not the newest any more, and nothing is changed."""
+    Refused where it is not the newest any more, and nothing is changed. Once it is taken back
+    nothing raises: `unbuilt` says which pages could not be built, and why."""
     was = last(root)
     if was.refused:
         raise UndoError(was.refused)
@@ -201,8 +206,14 @@ def undo(root: Path, commit: str) -> dict:
                 db._sql(d, f"call dolt_reset('--hard', {db._q(r['head'])});")
                 raise UndoError(f"it could not be taken back, and nothing was changed: {e}") from None
         db._reread(d)
-    here, built = Path(root).resolve(), []
+    here, built, unbuilt = Path(root).resolve(), [], []
     for book in dict.fromkeys(b for b, _ in was.pages):
-        at = issues._build(book, {ref for b, ref in was.pages if b == book})
+        refs = {ref for b, ref in was.pages if b == book}
+        try:
+            at = issues._build(book, refs)
+        except Exception as e:                  # whatever it was, the save is undone
+            unbuilt.append(f"{layout.stem(book)} {' '.join(sorted(refs))}: {e}")
+            continue
         built += at if book.resolve() == here else [f"{layout.stem(book)}-{ref}" for ref in at]
-    return {"undone": commit, "what": was.what, "book": was.book, "pages": built, "pushed": pushed}
+    return {"undone": commit, "what": was.what, "book": was.book, "pages": built, "pushed": pushed,
+            "unbuilt": "; ".join(unbuilt)}

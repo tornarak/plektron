@@ -3,14 +3,17 @@ names the files it wrote: what `ruling undo` goes by."""
 from __future__ import annotations
 
 import shutil
+import threading
 
 import pytest
 
-from harness import doubts, entity_edit, hand
+from harness import doubts, entity_edit, hand, undo
 from harness import issues as I
 from harness import rulings_db as db
+from harness.cli import main
 from harness.tests.test_issues import LINES, M, book, filed  # noqa: F401
 from harness.tests.test_lexicon_tokens import nfd
+from harness.tests.test_rulings_db import git
 
 pytestmark = pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
 
@@ -140,3 +143,73 @@ def test_nothing_saved_is_no_save(book):  # noqa: F811
     with db.one_save(book) as save:
         save.wrote(book / "project.json")
     assert len(log(book)) == n
+
+
+# --- where it does not go smoothly ----------------------------------------------------------
+
+@pytest.fixture
+def checkout(book, tmp_path_factory):  # noqa: F811
+    """The same book in a second checkout of its repository, which shares the database."""
+    top, other = book.parent, tmp_path_factory.mktemp("other") / "checkout"
+    (top / ".gitignore").write_text("rulings/\n")
+    for argv in (["init", "-q"], ["add", "."], ["commit", "-qm", "x"],
+                 ["worktree", "add", "-q", str(other)]):
+        git(top, *argv)
+    root = other / "one"
+    assert db.home(root) == db.home(book)
+    return root
+
+
+def test_a_fix_in_a_file_goes_in_whole_from_a_second_checkout(checkout):
+    filed(checkout, "teh", reads="the", kind="misreading")
+    I.accept(checkout, 1, "ed")
+    assert I.get(checkout, 1)["state"] == "fixed" and files(checkout).startswith(db.FILES + "one/")
+
+
+def test_an_entry_is_renamed_from_a_second_checkout(checkout):
+    db.rule(checkout, "entity_link", {"line": line_id(checkout), "form": "spring",
+                                      "entity": "event:thaw", "note": ""})
+    assert main(["entity", "rename", "event:thaw", "event:spring", "--commit",
+                 "--root", str(checkout)]) == 0
+    assert db.stored(checkout, "entity_link")[0]["entity"] == "event:spring"
+
+
+def test_a_rename_the_database_refuses_leaves_the_files(book, monkeypatch):  # noqa: F811
+    def no(*_):
+        raise db.DbError("no")
+    monkeypatch.setattr(db, "renamed", no)
+    assert main(["entity", "rename", "event:thaw", "event:spring", "--commit",
+                 "--root", str(book)]) != 0
+    there = book / "edition/entities/event"
+    assert (there / "thaw.md").exists() and not (there / "spring.md").exists()
+
+
+def test_an_action_another_save_came_into_says_it_is_in_parts(book, monkeypatch):  # noqa: F811
+    filed(book, "teh", reads="the", kind="misprint")
+    filed(book, "dog")
+    build = I._build
+
+    def meanwhile(root, refs):
+        done = threading.Thread(target=I.reply, args=(root, 2, "meanwhile", "ed"))
+        done.start()
+        done.join()
+        return build(root, refs)
+    # The reply is another press, on another thread, and not part of this one.
+    monkeypatch.setattr(I, "_build", meanwhile)
+    I.accept(book, 1, "ed")
+    assert db.PARTED in log(book)[0][1]
+    was = undo.last(book)
+    assert "parts" in was.refused
+    with pytest.raises(undo.UndoError):
+        undo.undo(book, was.commit)
+    assert I.get(book, 1)["state"] == "fixed" and db.stored(book, "misprint")
+
+
+def test_several_settled_by_one_command_are_one_save(book):  # noqa: F811
+    filed(book, "teh")
+    filed(book, "dog")
+    n = len(log(book))
+    assert main(["issue", "answer", "1", "2", "--dismiss", "no", "--by", "ed", "--commit",
+                 "--root", str(book)]) == 0
+    assert len(log(book)) == n + 1
+    assert {x["state"] for x in I.load(book)} == {"dismissed"}

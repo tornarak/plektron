@@ -189,3 +189,18 @@ def test_the_time_is_the_editors_own(book, monkeypatch):  # noqa: F811
     finally:
         monkeypatch.undo()
         time.tzset()
+
+
+def test_a_page_that_cannot_be_built_does_not_make_it_a_refusal(book, monkeypatch, capsys):  # noqa: F811
+    """It is undone: told that it failed, one would press again and take back the next."""
+    filed(book, "teh", reads="the", kind="misprint")
+    I.accept(book, 1, "ed")
+    at = U.last(book).commit
+
+    def broken(*_):
+        raise RuntimeError("no such zone")
+    monkeypatch.setattr(I, "_build", broken)
+    got = U.undo(book, at)
+    assert got["undone"] == at and got["pages"] == []
+    assert "1-021" in got["unbuilt"] and "no such zone" in got["unbuilt"]
+    assert I.get(book, 1)["state"] == "open"

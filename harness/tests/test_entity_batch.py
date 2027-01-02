@@ -334,3 +334,12 @@ def test_a_note_of_the_editors_holds_the_entry_it_links(book):
     rulings_db.rule(book, "editorial_note", {"page": "1-022", "src": "0123456789abcdef",
                     "after": "", "says": "See [[place:markova]]."}, by="ed", commit=True, put=False)
     assert [x for x in E.pointing("place:markova", book) if "note of the editor's on 1-022" in x]
+
+
+def test_a_batch_of_the_editors_says_it_wrote_entries(book):
+    """Its rows are in the database and its entries are files: undone, it would be in half."""
+    from harness import undo
+    assert main(["entity", "add", batch(book, NEW, SPELL, NONE), "--by", "ed", "--commit",
+                 "--root", str(book)]) == 0
+    was = undo.last(book)
+    assert "stadukhin.md" in was.refused and "markova.md" in was.refused

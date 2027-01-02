@@ -300,12 +300,13 @@ def _answer_each(a) -> int:
     else:
         state, why = _state(a)
         got = []
-        for i in dict.fromkeys(a.ids):
-            try:
-                got.append({"issue": I.settle(a.root, i, state, a.by, prose(a, why, "why"),
-                                              a.commit), "pages": [], "refused": ""})
-            except I.IssueError as e:
-                got.append({"issue": I.get(a.root, i), "pages": [], "refused": str(e)})
+        with I.db.one_save(a.root):
+            for i in dict.fromkeys(a.ids):
+                try:
+                    got.append({"issue": I.settle(a.root, i, state, a.by, prose(a, why, "why"),
+                                                  a.commit), "pages": [], "refused": ""})
+                except I.IssueError as e:
+                    got.append({"issue": I.get(a.root, i), "pages": [], "refused": str(e)})
     out(a, [{**_row(g["issue"]), "pages": " ".join(g["pages"]), "refused": g["refused"]}
             for g in got])
     return int(any(g["refused"] for g in got))

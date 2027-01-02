@@ -383,6 +383,8 @@ def run_undo(a) -> int:
     if a.commit:
         got = U.undo(a.root, was.commit)
         out(a, {"undone": got["what"], "built": " ".join(got["pages"])}, "undone", heading=True)
+        if got["unbuilt"]:
+            click.echo(f"undone, but these pages could not be built: {got['unbuilt']}", err=True)
     return 0
 
 

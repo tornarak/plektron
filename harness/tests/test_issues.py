@@ -2,6 +2,7 @@
 a fix written where its kind lives."""
 from __future__ import annotations
 
+import dataclasses
 import json
 import shutil
 from pathlib import Path
@@ -606,3 +607,21 @@ def test_the_command_deletes_with_commit_and_says_what_stays(book, capsys):
     assert cli(book, "delete", "1", "--commit") == 0 and I.load(book) == []
     assert "file it again" in capsys.readouterr().err
     assert cli(book, "delete", "1") != 0
+
+
+def test_no_trace_is_promised_only_of_this_books_last_save_unpushed(book, monkeypatch):
+    from harness import undo
+    filed(book, "teh", "a")
+    x, was = I.get(book, 1), undo.last(book)
+    assert "no trace" in I.leaves(book, x)[0]
+    for other in ({"book": "koryak"}, {"pushed": True}):
+        monkeypatch.setattr(undo, "last", lambda _, o=other: dataclasses.replace(was, **o))
+        assert "no trace" not in I.leaves(book, x)[0]
+
+
+def test_a_reply_whose_issue_is_gone_hides_no_other(book):
+    """Deleted here and replied to in another clone, the two are merged without a conflict."""
+    filed(book, "teh", "a")
+    db._sql(db.home(book), db._commit(["insert into `issue_note` values ('chukchi', 7, 1, 'ed', "
+                                       "'late', '2027-01-01');"], "merged", "ed"))
+    assert [x["id"] for x in I.load(book)] == [1]

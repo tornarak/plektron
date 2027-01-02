@@ -535,10 +535,14 @@ def run_rename(a) -> int:
         # generator's.
         pages, rulings = [], 0
         if a.commit:
-            lay(files)
-            with rulings_db.one_save(a.root) as save:
-                save.wrote(*files)
-                rulings = rulings_db.renamed(a.root, old, new)
+            was = lay(files)
+            try:
+                with rulings_db.one_save(a.root) as save:
+                    save.wrote(*files)
+                    rulings = rulings_db.renamed(a.root, old, new)
+            except BaseException:
+                lay(was)
+                raise
             pages = rebuild(a.root, {old, new}, store, _store(a))
     out(a, {"old": old, "new": new, "canonical": canonical, "filed_as_alias": filed,
             "repointed": len(others), "rulings": rulings,

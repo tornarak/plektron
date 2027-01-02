@@ -242,7 +242,8 @@ def file(request: Request, body: File):
             found = (r for r in dict.fromkeys([target, *body.refs])
                      if I.find(root, r, body.quote, body.before, body.after))
             target = next(found, target)
-        got = I.file(root, body.on, target, body.says, "ed", **said)
+        with _WRITING:                          # no save comes into the middle of an accept
+            got = I.file(root, body.on, target, body.says, "ed", **said)
     except WORDED as e:
         raise _refused(e) from None
     print(f"issue #{got['id']} filed: {got['ref'] or got['target']}")
@@ -254,7 +255,8 @@ def file(request: Request, body: File):
 def reply(request: Request, body: Say):
     root = _root(request)
     try:
-        return {"id": I.reply(root, body.id, body.text, "ed")["id"]}
+        with _WRITING:
+            return {"id": I.reply(root, body.id, body.text, "ed")["id"]}
     except WORDED as e:
         raise _refused(e) from None
 
@@ -264,7 +266,8 @@ def reply(request: Request, body: Say):
 def settle(request: Request, body: Settle):
     root = _root(request)
     try:
-        got = I.settle(root, body.id, body.state, "ed", body.why)
+        with _WRITING:
+            got = I.settle(root, body.id, body.state, "ed", body.why)
     except WORDED as e:
         raise _refused(e) from None
     print(f"issue #{body.id}: {got['state']}")
@@ -292,7 +295,8 @@ def leaves(request: Request, id: int, note: int | None = None):
 def delete(request: Request, body: Gone):
     root = _root(request)
     try:
-        I.remove(root, body.id, body.note)
+        with _WRITING:
+            I.remove(root, body.id, body.note)
     except WORDED as e:
         raise _refused(e) from None
     print(f"issue #{body.id}" + ("" if body.note is None else f": reply {body.note}") + " deleted")

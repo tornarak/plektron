@@ -495,19 +495,25 @@ def _commit(statements: list[str], message: str, by: str) -> str:
 #: What begins the last line of the message of a save that wrote files too, which an undo of
 #: the database would leave as they are.
 FILES = "files: "
+#: What ends that of an action somebody else's save came into the middle of: an undo would
+#: take back its last part alone.
+PARTED = "parted"
 
 
 class Save:
     """One action of somebody's, while it runs: the commits it has made, and the files."""
 
     def __init__(self, d: Path, top: Path):
+        #: `top` is where the text is, which a second checkout's database is not.
         self.d, self.top = d, top.resolve()
         self.made: list[str] = []
         self.files: dict[str, None] = {}
 
     def wrote(self, *paths: Path) -> None:
-        """A file git tracks that this action changed."""
-        self.files |= dict.fromkeys(str(Path(p).resolve().relative_to(self.top)) for p in paths)
+        """A file git tracks that this action changed. Never raises: the file is written."""
+        at = (Path(p).resolve() for p in paths)
+        self.files |= dict.fromkeys(
+            str(p.relative_to(self.top) if p.is_relative_to(self.top) else p) for p in at)
 
 
 _SAVING = threading.local()                     # a screen's requests are threads
@@ -520,12 +526,12 @@ def one_save(root: Path) -> Iterator[Save]:
 
     **The database is not held meanwhile**: accepting builds pages. Where somebody else has
     saved in between, or some of it is in the git remote already, its commits stay as they
-    are."""
+    are, and the last says so (`PARTED`)."""
     d, outer = home(root), getattr(_SAVING, "save", None)
     if outer is not None and outer.d == d:
         yield outer
         return
-    save = _SAVING.save = Save(d, _top(root))
+    save = _SAVING.save = Save(d, layout.workspace_root(root) or Path(root))
     try:
         yield save
     finally:
@@ -540,19 +546,20 @@ def _as_one(root: Path, save: Save) -> None:
         copy = _COPIES.get(d)
         fresh = copy is not None and copy.token == _token(d)
         top = _sql(d, f"select commit_hash, committer, message from dolt_log limit {n + 1};")
-        whole = [r["commit_hash"] for r in top[:n]] == save.made[::-1]
-        if whole and len(top) > n and not _published(d, save.made):
-            author = _q(f"{top[0]['committer']} <harness@example.invalid>")
-            _sql(d, f"call dolt_reset('--soft', {_q(top[n]['commit_hash'])}); call dolt_commit("
-                    f"'-Am', {_q(top[0]['message'] + named)}, "
-                    f"{_q('--allow-empty' if named else '--skip-empty')}, '--author', {author});")
-        elif named:
-            # On a commit of its own, so that an undo still comes to it first.
-            last = _sql(d, "select committer, message from dolt_log where commit_hash = "
-                           f"{_q(save.made[-1])};")[0]
+        ours = not _published(d, save.made)
+        whole = ours and [r["commit_hash"] for r in top[:n]] == save.made[::-1]
+        if not whole and n > 1:
+            named = f"\n{PARTED}{named}"
+        if whole or (ours and top[0]["commit_hash"] == save.made[-1]):
+            last, to = top[0], top[n if whole else 1]["commit_hash"]
+        else:                                   # a commit of its own, which an undo comes to first
+            last, to = _sql(d, "select committer, message from dolt_log where commit_hash = "
+                               f"{_q(save.made[-1])};")[0], ""
+        if whole or named:
             author = _q(f"{last['committer']} <harness@example.invalid>")
-            _sql(d, f"call dolt_commit('-Am', {_q(last['message'] + named)}, '--allow-empty', "
-                    f"'--author', {author});")
+            _sql(d, (f"call dolt_reset('--soft', {_q(to)}); " if to else "")
+                 + f"call dolt_commit('-Am', {_q(last['message'] + named)}, "
+                   f"{_q('--allow-empty' if named else '--skip-empty')}, '--author', {author});")
         if copy is not None and fresh:
             copy.token = _token(d) or b""       # no row has moved
 

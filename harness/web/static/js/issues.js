@@ -374,7 +374,14 @@ async function undoing(said = '') {
     const all = UNDO.querySelectorAll('button');
     all.forEach(x => { x.disabled = true; });
     try {
-      await post('/undo', {commit: UNDO.dataset.commit});
+      const j = await post('/undo', {commit: UNDO.dataset.commit});
+      if (j.unbuilt) {
+        // It is undone: nothing here may ask for it again.
+        UNDO.querySelector('form').replaceChildren(...[
+          ['h4', 'It is undone'], ['p', `But these pages could not be built again: ${j.unbuilt}`]]
+          .map(([tag, text]) => Object.assign(document.createElement(tag), {textContent: text})));
+        return;
+      }
       if (location.hash.startsWith('#issue-')) history.replaceState(null, '', location.pathname + location.search);
       location.reload();
     } catch (e) {

@@ -135,8 +135,10 @@ def _all(root: Path) -> dict[int, dict]:
                     books.setdefault(r["book"], {})[int(r["id"])] = {
                         **{c: r.get(c) or "" for c in _COLUMNS}, "id": int(r["id"]), "notes": []}
                 for n in notes:
-                    books[n["book"]][int(n["issue"])]["notes"].append(
-                        {"n": int(n["n"]), **{c: n.get(c) or "" for c in ("by", "text", "made")}})
+                    # One deleted here and replied to in another clone leaves its reply.
+                    if x := books.get(n["book"], {}).get(int(n["issue"])):
+                        x["notes"].append({"n": int(n["n"]), **{
+                            c: n.get(c) or "" for c in ("by", "text", "made")}})
         kept = _KEPT[d] = token, books
     return kept[1].get(layout.stem(root), {})
 
@@ -410,7 +412,9 @@ def leaves(root: Path, x: dict, note: int | None = None) -> list[str]:
     """What deleting an issue, or its reply `note`, does not take away, to be said first."""
     from .undo import last
     row = f"#{x['id']}" if note is None else f"#{x['id']}, reply {note}"
-    newest = [(r["row"], r["did"]) for r in last(root).rows] == [(row, "added")]
+    was = last(root)
+    newest = (was.book == layout.stem(root) and not was.pushed
+              and [(r["row"], r["did"]) for r in was.rows] == [(row, "added")])
     out = ["It is the last save: undone, it leaves no trace (`ruling undo`). Deleted, its text "
            "stays in the history." if newest else
            "Its text stays in the history, which is public once it is pushed."]

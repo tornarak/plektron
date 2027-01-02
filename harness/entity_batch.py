@@ -535,8 +535,11 @@ def file(root: Path, paths: list[Path], by: str, round_: str = "", commit: bool 
         if done:
             was = b.write()
             try:
-                if rows and (late := db.write(root, rows, by, round_)["errors"]):
-                    raise db.DbError("; ".join(late))
+                with db.one_save(root) as save:
+                    if by == "ed":
+                        save.wrote(*was)
+                    if rows and (late := db.write(root, rows, by, round_)["errors"]):
+                        raise db.DbError("; ".join(late))
                 if round_:
                     came_back(root, round_, paths, {"entries": b.made, "spellings": b.added})
             except BaseException:
