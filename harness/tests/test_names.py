@@ -206,6 +206,18 @@ def test_a_printed_word_with_no_key_may_be_typed_exactly():
     assert expand("the т҃ц there", MATERIALS).refused != []
 
 
+def test_a_word_with_brackets_in_it_is_its_own_name_where_the_book_prints_it(tmp_path):
+    """The *Materials*' `јӓӄа-(ј)ак` (1-182) has no key, so no ruling could name it."""
+    small(tmp_path, "The noun is doubled, keˊlᴇ-(k)eˊlᴇ.")
+    word = nfd("keˊlᴇ-(k)eˊlᴇ")
+    assert key_of(word, tmp_path) == ""
+    assert anywhere(tmp_path, word) == anywhere(tmp_path, f"{{{word}}}") == word
+    with pytest.raises(Unnamed):
+        anywhere(tmp_path, nfd("keˊlᴇ-(t)eˊlᴇ"))
+    with pytest.raises(Unnamed):                    # one that has a key is still named by it
+        anywhere(tmp_path, nfd("keˊlᴇ"))
+
+
 def test_notation_already_stored_there_may_stand(tmp_path):
     small(tmp_path, *LINES)
     assert expand("so Zoˊñɪk is", tmp_path, allowed="old Zoˊñɪk, note").refused == []

@@ -389,7 +389,13 @@ def on_line(root: Path, ref: str, line: str, name: str, printed: bool = False) -
 
 
 def anywhere(root: Path, name: str) -> str:
-    """The form `name` names in the book, wherever it stands."""
+    """The form `name` names in the book, wherever it stands. One that can have no key, for
+    the brackets in it, is its own name, as it is `on_line`."""
+    from .detectors import EDGE_PUNCT
+    from .text import book
+    if (whole := _unbraced(name)) and not key_of(whole, root) and any(
+            w.strip(EDGE_PUNCT) == whole for _, ws in _runs(book(root)) for w in ws):
+        return whole
     name = _bare(name, root)
     where = layout.stem(root)
     forms = _fits(root, name)
