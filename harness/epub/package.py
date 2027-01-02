@@ -145,11 +145,11 @@ def title_page(book: dict, address: str) -> Part:
 
 def _translated(address: str) -> Part:
     """What the English is, in the words the site says it in."""
-    p = _make("p", "This is a good-faith attempt at AI transcription and translation, supervised "
-                   "by an individual with no working knowledge of Russian or Chukchi. Do NOT cite "
-                   "this in serious academic work, and consult ")
+    p = _make("p", "The Russian was transcribed by AI from two OCR copies, and checked against "
+                   "the scans where they differed. The English is a machine translation that no "
+                   "reader of Russian has checked. Before citing either, consult ")
     p.append(_make("ref", "the original scans", target=address))
-    p[0].tail = " if something looks doubtful!"
+    p[0].tail = "."
     return own_page("translation", "The translation", p)
 
 

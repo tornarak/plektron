@@ -650,11 +650,10 @@ into English", authored by this edition at `#llm`, licensed with the apparatus,
 in `edition/translations/`. The editor reads neither Russian nor Chukchi, so a
 human Save over it would be a stamp and not a check (`docs/decisions.md`,
 "Russian prose is on English's tier"). **It stays `#llm` for good**, and every
-page and run that sets English, and the text's index, carry the editor's
-disclaimer, which is the Chukchi dictionaries' (2026-12-30): "This is a good-faith
-attempt at AI transcription and translation, supervised by an individual with no
-working knowledge of Russian or Chukchi. Do NOT cite this in serious academic work, and
-consult the original scan if something looks doubtful!" It shows where a block says a
+page and run that sets English, and the text's index, carry a disclaimer in the words the
+editor approved (2027-01-02): "The Russian was transcribed by AI from two OCR copies, and
+checked against the scans where they differed. The English is a machine translation that no
+reader of Russian has checked. Before citing either, consult the original scans." It shows where a block says a
 model made it (`translation.disclaimer_models`).
 
 **A unit is a block, keyed by its source text.** Each `<p>`, `<note>` and smaller
