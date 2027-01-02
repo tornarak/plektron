@@ -110,3 +110,12 @@ def test_a_reading_is_set_against_the_draft_and_never_against_itself(page, capsy
     assert main([*diff, "gt"]) == 1
     assert "independent witness" in capsys.readouterr().err
     assert main([*diff, "mz"]) == 0
+
+
+def test_a_proposal_with_a_line_left_out_does_not_pass_its_check(page):
+    from harness.proposal_check import check
+    _proposal(page, ["human one"])
+    p = page / "review/1-060/proposal.json"
+    assert "1 of 2 lines are not in the file" in [i["issue"] for i in check(p, "1-060", page)]
+    _proposal(page, ["human one", "human two"])
+    assert not any("not in the file" in i["issue"] for i in check(p, "1-060", page))

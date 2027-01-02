@@ -170,3 +170,30 @@ def test_a_round_is_sent_under_the_model_s_own_name(book, capsys):
     assert main(ask) == 2
     assert main([*ask, "--round", "e1"]) == 0
     assert "nothing sent" in capsys.readouterr().err
+
+
+def test_one_batch_s_refusal_is_not_said_of_another(book, monkeypatch, tmp_path):
+    """The batch whose agent ends files those before it, and is held to its own errors."""
+    import dataclasses
+    import os
+    p = B.pass_of("entry", "e1")
+    copy = tmp_path / "copy"
+    for root in (copy, book):
+        (p._round(root) / "back").mkdir(parents=True, exist_ok=True)
+    for n, b in enumerate("abc"):
+        f = p._round(copy) / "back" / b
+        f.write_text("")
+        os.utime(f, (n + 1, n + 1))
+    monkeypatch.setattr(B.Entries, "_file", lambda self, ref, *a: ["a's own"] if ref == "a" else [])
+    p = dataclasses.replace(p, done={})
+    p.home("c", copy, book)
+    p.home("b", copy, book)
+    with pytest.raises(B.Refused, match="a's own"):
+        p.home("a", copy, book)
+
+
+def test_a_batch_the_book_has_back_is_not_offered(book):
+    p, one = B.pass_of("entry", "e1"), batches(book)["Stadukhin"]
+    (p._round(book) / "back").mkdir(parents=True, exist_ok=True)
+    (p._round(book) / "back" / one).write_text("")
+    assert one not in p.waiting(book)

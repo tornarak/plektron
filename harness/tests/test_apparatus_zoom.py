@@ -7,6 +7,8 @@ misread folio.
 """
 from __future__ import annotations
 
+import pytest
+
 from harness.cli._reading import apparatus_hits
 from harness.lines import parse_spans
 from harness.refs import FOLIO_ZONES
@@ -32,8 +34,7 @@ def test_body_lines_are_untouched():
     assert apparatus_hits(ORDINARY, parse_spans("2@40,3@60")) == []
 
 
-def test_one_apparatus_line_in_a_batch_refuses_the_whole_call():
-    """The call is one image, so it cannot be partly served."""
+def test_one_apparatus_line_in_a_batch_is_found():
     assert apparatus_hits(ORDINARY, parse_spans("1@50,2@40")) == [1]
 
 
@@ -65,3 +66,18 @@ def test_a_line_the_page_does_not_have_is_not_apparatus():
 def test_a_zone_the_page_does_not_label_is_not_apparatus():
     """An unlabelled line is a gap in the segmentation."""
     assert apparatus_hits([{"index": 0, "zone": None}], parse_spans("0@0")) == []
+
+
+def test_the_other_places_of_a_call_are_zoomed(monkeypatch, capsys):
+    from types import SimpleNamespace
+
+    from harness import lines
+    from harness.cli import _reading as R
+    monkeypatch.setattr(lines, "page_lines", lambda *a, **k: ORDINARY)
+    monkeypatch.setattr(R, "alto_for_lines", lambda *a: None)
+    monkeypatch.setattr(R, "_store_dir", lambda a: "mz/ocr")
+    a = SimpleNamespace(root=None)
+    assert R._without_apparatus("1-048", "1@50,2@40,3@10-60", a) == "2@40,3@10-60"
+    assert "left out: line 1," in capsys.readouterr().err
+    with pytest.raises(ValueError, match="is refused"):
+        R._without_apparatus("1-048", "1@50", a)

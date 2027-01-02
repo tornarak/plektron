@@ -786,7 +786,7 @@ The spec above is long because the failure catalogue is long, and none of it
 changes what a turn costs. Before your first image:
 
 - **Batch before you look.** Read the sheets, collect every doubt into one list
-  of places, and render them together — never the folio: one refuses the whole call. A
+  of places, and render them together — never the folio, which is left out. A
   reader that zooms one line at a time dies at the turn cap with nothing written;
   the one that batched over a hundred tool uses into its eighty turns finished.
 - **Batch at 2×, aim at 4×.** The two rules pull against each other: a sheet holds

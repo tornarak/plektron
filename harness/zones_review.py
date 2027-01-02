@@ -383,9 +383,11 @@ def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict
     if "bands_sha256" not in rev:
         err("stale", "names no bands_sha256: review the page again")
         return errors
-    if any(rev.get(k, base[k]) != base[k] for k in ("bands_sha256", "lines_sha256")):
-        err("stale", f"the zones or the lines of {base['file']}'s page have changed under the "
-                     "verdict, so its numbers mean nothing: review the page again")
+    if off := [k for k in ("bands_sha256", "lines_sha256") if rev.get(k, base[k]) != base[k]]:
+        err("stale", "; ".join(f"{k} is {rev[k]!r} here and {base[k]!r} in `zones bands`"
+                               for k in off)
+            + f". Either it is miscopied, or the page of {base['file']} has changed under the "
+              "verdict, whose numbers then mean nothing: review the page again")
         return errors
     n = len(base["zones"])
     if v.get("bands") != n:

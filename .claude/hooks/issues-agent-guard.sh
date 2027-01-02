@@ -92,6 +92,8 @@ if [ "$(printf '%s\n' "$ROOTS" | grep -c .)" != 1 ] || printf '%s' "$ROOTS" | gr
 fi
 HERE=$(book "$ROOTS")
 if is '^uv run harness issue claim '; then
+  # A second claim takes another agent's pages: one read pages-45 so, and never its own.
+  [ -z "$PLEKTRON_CLAIMED_ROUND" ] || block "your batch is claimed: it is in your first message."
   R=$(printf '%s' "$COMMAND" | sed -nE 's/^uv run harness issue claim ([A-Za-z0-9_.-]+) .*/\1/p')
   [ -n "$R" ] || block "it is: uv run harness issue claim ROUND --root ROOT"
   [ -z "$ROUND" ] || { [ "$R" = "$ROUND" ] && [ "$HERE" = "$BOOK" ]; } \

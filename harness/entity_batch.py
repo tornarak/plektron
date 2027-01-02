@@ -291,7 +291,8 @@ class Batch:
     def _file(self, ident: str) -> EntryFile | None:
         if E.split_id(ident)[0] == E.DISAMBIG:
             raise ValueError(f"{ident}: a word's card is the editor's to write, not an entry: "
-                             "give each spelling to the entry it means, or leave a doubt")
+                             "give each spelling to the entry it means, or file one spelling "
+                             "and leave a doubt for the other")
         p = E.path_for(ident, self.root)
         if p not in self.files:
             if not p.exists():
@@ -532,9 +533,12 @@ def file(root: Path, paths: list[Path], by: str, round_: str = "", commit: bool 
             rep = db.write(root, rows, by, round_, commit=False, known=b.made)
             errors += rep["errors"]
         done = commit and not errors
+        also, alike = [], []
         if done:
             was = b.write()
             try:
+                # These read the whole store again, and a file it cannot read is put back.
+                also, alike = b.also(), b.alike(given)
                 with db.one_save(root) as save:
                     if by == "ed":
                         save.wrote(*was)
@@ -545,9 +549,11 @@ def file(root: Path, paths: list[Path], by: str, round_: str = "", commit: bool 
             except BaseException:
                 _lay(was)
                 raise
+        else:
+            also, alike = b.also(), b.alike(given)
     return {"entries": len(b.made), "spellings": len(b.added), "rulings": rep["new"],
-            "there_already": rep["same"], "committed": bool(done), "also": b.also(),
-            "alike": b.alike(given), "errors": errors,
+            "there_already": rep["same"], "committed": bool(done), "also": also,
+            "alike": alike, "errors": errors,
             "read": [{"spelling": keyed(f, root), **x} for f, ls in read.items()
                      if len(ls) <= LINES for x in ls]}
 

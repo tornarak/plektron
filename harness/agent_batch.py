@@ -114,6 +114,7 @@ class Pass:
     extra: Callable[[Path], str]
     pack: Callable[[str, str, Path, Path], list[dict]]
     faults: Callable[[str, Path], list[str]]
+    bars: Callable[[str, Path], str] = lambda ref, root: ""
 
     def agent(self, root: Path) -> Path:
         return self.track(root).agent
@@ -172,9 +173,13 @@ class Pass:
         return self.pack(ref, block["page_block"], copy, cwd)
 
     def ended(self, ref: str, copy: Path) -> bool:
-        """Whether the work is done however the session ended. Never: a reading starts from
-        the draft, and holds every line from the first."""
+        """Whether the work is done however the session ended, by what is in the copy. Never:
+        that a file is whole does not say its agent was done with it (`checked`)."""
         return False
+
+    def unfit(self, ref: str, root: Path) -> str:
+        """Why no agent could have this page accepted, or `""`: it is then not sent."""
+        return self.bars(ref, root)
 
     def heard(self, ref: str, said: str, root: Path) -> None:
         """Keep what the agent said at its end, where that is wanted."""
@@ -229,7 +234,7 @@ class Entries:
         if round_["by"] != mine:
             raise D.DeepSeekError(f"round {self.round} is {round_['by']}'s: queue it --by {mine}")
         return {b["id"]: "" for b in round_["batches"] if self._mine(b)
-                and not (self._round(root) / "claims" / b["id"]).exists()}
+                and not any((self._round(root) / d / b["id"]).exists() for d in ("claims", "back"))}
 
     def mark(self, ref: str, root: Path) -> Path:
         return self._round(root) / "claims" / ref
@@ -268,6 +273,9 @@ class Entries:
         return [_text(f"ROOT is {os.path.relpath(copy, cwd)}, and the round is {self.round}. Your "
                       f"batch, {ref}, as `ruling claim` prints it:\n\n{q.stdout.strip()}")]
 
+    def unfit(self, ref: str, root: Path) -> str:
+        return ""
+
     def ended(self, ref: str, copy: Path) -> bool:
         """Filing is the last of its work, and takes all of it or nothing."""
         return (self._round(copy) / "back" / ref).exists()
@@ -286,12 +294,16 @@ class Entries:
         with self.lock:
             back = self._round(root) / "back"
             when = {p.name: p.stat().st_mtime for p in (self._round(copy) / "back").iterdir()
-                    if p.name in self.done or not (back / p.name).exists()}
+                    if p.name in {*self.done, ref} or not (back / p.name).exists()}
             errors: list[str] = []
             for b in sorted((b for b in when if when[b] <= when[ref]), key=when.__getitem__):
-                if self.done.get(b) != when[b] and not (errors := self._file(b, copy, root)):
+                if self.done.get(b) == when[b]:
+                    continue
+                if bad := self._file(b, copy, root):
+                    errors = bad if b == ref else errors    # another's are said of the other
+                else:
                     self.done[b] = when[b]
-        if errors:                                      # its own, which was the last
+        if errors:
             raise Refused(f"filed in the copy, and the book refused {R.file_of(self.round, ref)}: "
                           + "; ".join(errors))
 
@@ -582,13 +594,22 @@ def _reading_faults(ref: str, copy: Path) -> list[str]:
     return []
 
 
+def _reading_bars(ref: str, root: Path) -> str:
+    """Print no line holds: an agent may neither give it a line nor say what it is."""
+    from .accept import lost_print
+    try:
+        return lost_print(ref, root, "mz/ocr")
+    except (ValueError, OSError):                       # no scan or no draft: said as it is packed
+        return ""
+
+
 PASS = {p.name: p for p in (
     Pass("zones", lambda root: dispatch.ZONING,
          ("llm/zones", "llm/lines", "llm/ocr", "gt/zones", "gt/lines", "gt/ocr"), LEAF,
          ("zones.json",), _zoning_extra, _pack_zones, _zone_faults),
     Pass("reading", dispatch.reading_track, ("llm/ocr", "gt/ocr"), T._BEFORE,
          ("proposal.json", "lines.json", "calls.jsonl", "lookups.jsonl"), _reading_extra,
-         _pack_reading, _reading_faults),
+         _pack_reading, _reading_faults, _reading_bars),
     Entries("entry", _entry_extra), Issues("issues", _issues_extra))}
 #: The passes that are sent a round and not a queue, each with the group that queues it.
 ROUNDS = {"entry": "ruling", "issues": "issue"}
@@ -696,22 +717,55 @@ def _strings(x) -> list[str]:
         if isinstance(x, list) else []
 
 
-def blocked_by(s: D.Session, cwd: Path) -> str:
-    """The file the session's last harness command stopped on, and what was wrong with it, where
-    it is one that every agent's commands read; else `""`. A page's own files, and an agent's
-    drafts, are its to mend, and another page's may be half written."""
+def _commands(s: D.Session):
+    """The session's harness commands, the last first: `(its two words, what it printed)`."""
     for c in reversed(s.calls):
-        if not any("harness " in x for x in _strings(c.get("rawInput"))):
+        if m := next((m for x in _strings(c.get("rawInput"))
+                      if (m := re.search(r"uv run harness (\S+ \S+)", x))), None):
+            yield m[1], "\n".join(_strings([c.get("rawOutput"), c.get("content")]))
+
+
+def blocked_by(s: D.Session, cwd: Path) -> str:
+    """The file a command of the session stopped on, and what was wrong with it, where it is one
+    that every agent's commands read and the same command never ran after; else `""`. A page's own
+    files, and an agent's drafts, are its to mend, and another page's may be half written."""
+    ran = set()
+    for verb, said in _commands(s):
+        if verb in ran or "Blocked:" in said:
             continue
-        for x in _strings([c.get("rawOutput"), c.get("content")]):
-            if m := re.search(r"^ERROR: ([^\s:]+): (.*)", x, re.M):
-                p = (cwd / m[1]).resolve()
-                if p.is_file() and p.is_relative_to(cwd.resolve()):
-                    at = p.relative_to(cwd.resolve())
-                    if not {"review", "scratch"} & set(at.parts):
-                        return f"{at}: {m[2]}"
-        return ""
+        if m := re.search(r"^ERROR: (\[Errno (?:13|28|30)\] .*)", said, re.M):
+            return m[1]                                 # no agent can make a folder writable
+        if m := re.search(r"^ERROR: ([^\s:]+): (.*)", said, re.M):
+            p = (cwd / m[1]).resolve()
+            if p.is_file() and p.is_relative_to(cwd.resolve()):
+                at = p.relative_to(cwd.resolve())
+                if not {"review", "scratch"} & set(at.parts):
+                    return f"{at}: {m[2]}"
+        elif "ERROR:" not in said:
+            ran.add(verb)
     return ""
+
+
+#: The commands that change a proposal, and the one that passes it.
+KEYING, CHECKING = ("reading set", "reading replace"), "reading check"
+
+
+def checked(s: D.Session) -> bool:
+    """Whether the agent had its page's reading pass `reading check`, and changed nothing after.
+    **Such a page is done though its session was cut off**: two of Jesup Volume I's, 1-052 and
+    2-019, were stopped as they checked once more, and were read again from nothing."""
+    for c in reversed(s.calls):
+        given = _strings(c.get("rawInput"))
+        if any(x.endswith("proposal.json") and " " not in x for x in given) \
+                and not str(c.get("title", "")).lower().startswith("read"):
+            return False                                # written whole, or edited
+        line = next((x for x in given if "harness " in x), "")
+        if any(f"harness {v}" in line for v in KEYING):
+            return False
+        if f"harness {CHECKING}" in line:
+            return bool(re.search(r"^exit: 0$", "\n".join(
+                _strings([c.get("rawOutput"), c.get("content")])), re.M))
+    return False
 
 
 class Batch:
@@ -799,6 +853,10 @@ class Batch:
         return free_gb() - AN_AGENT * (len(self.started) + 1) >= SPARE
 
     def _page(self, ref: str) -> None:
+        if why := self.p.unfit(ref, self.root):
+            self.out[ref] = f"not sent: {why}"
+            self.say(f"{ref} is not sent: {why}")
+            return
         mark = self.p.mark(ref, self.root)
         mark.parent.mkdir(parents=True, exist_ok=True)
         if not dispatch.take(mark):
@@ -810,7 +868,8 @@ class Batch:
                 blocks = self.p.first(ref, self.notes[ref], self.root, self.copy, self.cwd)
             s = self._session(blocks)
             self.p.heard(ref, s.said, self.root)
-            why = "" if s.done or self.p.ended(ref, self.copy) else f"{s.ended}: {s.why}"
+            why = "" if s.done or self.p.ended(ref, self.copy) or (
+                self.p.name == "reading" and checked(s)) else f"{s.ended}: {s.why}"
             if not why:
                 with self.packing:
                     why = "; ".join(self.p.faults(ref, self.copy))
@@ -832,6 +891,8 @@ class Batch:
                 self.stopped = ("every agent's commands stop on one file, which none of them may "
                                 f"mend: {bad[:300]}")
             elif why and again and self.tries[ref] < TRIES:
+                self.notes[ref] = "; ".join(x for x in (
+                    self.notes[ref], f"an agent before you did not finish: {why[:300]}") if x)
                 self.todo.append(ref)
             n = sum(self.ends.values())
             if why or n % 20 == 0:

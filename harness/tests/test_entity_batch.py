@@ -343,3 +343,16 @@ def test_a_batch_of_the_editors_says_it_wrote_entries(book):
                  "--root", str(book)]) == 0
     was = undo.last(book)
     assert "stadukhin.md" in was.refused and "markova.md" in was.refused
+
+
+def test_a_batch_that_leaves_the_store_unreadable_is_put_back(book, monkeypatch):
+    """It was filed, and called a failure, and sent out once more."""
+    from harness.entity_batch import Batch
+
+    def broken(self):
+        raise E.Malformed("x.md: a card's heading is wrong")
+    f = batch(book, NEW, SPELL)
+    monkeypatch.setattr(Batch, "also", broken)
+    was = {p: p.read_text() for p in E.ent_dir(book).rglob("*.md")}
+    assert ent(book, "add", f, "--by", A, "--commit") != 0
+    assert {p: p.read_text() for p in E.ent_dir(book).rglob("*.md")} == was

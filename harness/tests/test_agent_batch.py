@@ -267,6 +267,10 @@ def test_the_copy_of_a_batch_that_is_running_is_not_taken_away(book):
     ({"file_path": "{live}/jesup/book/review/1-002/zones.json"}, True),
     ({"file_path": "{copy}/jesup/book/review/../../../../../x"}, True),
     ({"command": "uv run harness zones check 1-002 --root {live}/jesup/book"}, True),
+    ({"command": "uv run harness zones check 1-002 --root jesup/book", "workdir": "{live}"}, True),
+    ({"command": "uv run harness zones check 1-002 --root jesup/book", "workdir": "{copy}"}, False),
+    ({"command": "uv run harness zones check 1-002 --root jesup/book",
+      "justification": "it stopped on {live}/jesup/rulings/harness.lock"}, False),
     ({"file_path": "{copy}/jesup/book/review/1-002/numbered.png"}, False),
     ({"command": "uv run harness zones check 1-002 --root jesup/book"}, False)])
 def test_no_path_leads_back_to_the_live_book(tmp_path, call, held):
@@ -334,3 +338,48 @@ def test_every_pass_is_on_the_flex_tier():
     for cfg in (REPO / "jesup").rglob("config/deepseek.json"):
         for name, one in json.loads(cfg.read_text(encoding="utf-8"))["passes"].items():
             assert one["model"].endswith("-flex"), f"{cfg}: {name}"
+
+
+def _call(command: str, said: str) -> dict:
+    return {"title": "bash", "rawInput": {"command": f"uv run harness {command}"},
+            "rawOutput": {"output": said}}
+
+
+def test_a_shared_file_s_fault_is_seen_past_a_command_that_does_not_read_it(tmp_path):
+    (tmp_path / "jesup/edition").mkdir(parents=True)
+    (tmp_path / "jesup/edition/x.md").write_text("")
+    bad = _call("entity add f.md", f"ERROR: {tmp_path}/jesup/edition/x.md: no heading")
+    other, again = _call("ruling list", "[0]:"), _call("entity add f.md", "committed: true")
+    assert "no heading" in B.blocked_by(D.Session(calls=[bad, other]), tmp_path)
+    assert B.blocked_by(D.Session(calls=[bad, again, other]), tmp_path) == ""   # mended since
+    lock = _call("ruling add f.md", "ERROR: [Errno 30] Read-only file system: '/x/harness.lock'")
+    assert "Read-only" in B.blocked_by(D.Session(calls=[lock, other]), tmp_path)
+
+
+def test_a_reading_that_passed_its_check_is_done_though_it_was_cut_off():
+    wrote = {"title": "write", "rawInput": {"file_path": "x/review/1-002/proposal.json"}}
+    looked = {"title": "read", "rawInput": {"file_path": "x/review/1-002/proposal.json"}}
+    good = _call("reading check 1-002 --path x/review/1-002/proposal.json", "# verdict\nexit: 0\n")
+    bad = _call("reading check 1-002", "# verdict\nexit: 1\n")
+    keyed = _call("reading set 1-002 4 --value x", "ok")
+    for calls, done in (([wrote, good, looked], True), ([wrote, good, keyed], False),
+                        ([good, wrote], False), ([wrote, bad], False), ([wrote], False),
+                        ([keyed, good, {**_call("reading check 1-002", ""), "rawOutput": None}],
+                         False)):
+        assert B.checked(D.Session(calls=calls)) is done
+
+
+def test_a_page_no_agent_could_have_accepted_is_not_sent(book, monkeypatch):
+    monkeypatch.setitem(B.PASS, "zones", dataclasses.replace(
+        B.PASS["zones"], bars=lambda ref, root: "a blot" if ref == "1-003" else ""))
+    got = send(book, monkeypatch)
+    assert got["by"] == {"1-002": "home", "1-003": "not sent: a blot", "1-004": "home"}
+    assert waiting(book) == ["1-003"] and not any(r["ref"] == "1-003" for r in B.runs(book))
+
+
+def test_the_next_agent_is_told_why_the_last_one_s_work_was_not_taken(book, monkeypatch):
+    notes, real = [], B.Pass.first
+    monkeypatch.setattr(B.Pass, "first", lambda self, ref, note, *a: (
+        notes.append(note), real(self, ref, note, *a))[1])
+    send(book, monkeypatch, r1_002="once")
+    assert [n for n in notes if "an agent before you did not finish" in n]

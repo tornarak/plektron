@@ -93,7 +93,14 @@ def test_a_page_is_given_as_a_reader_sees_it_with_what_is_already_said_of_it(lin
     assert "spirits went there" in text                 # a word the line broke is whole
     assert "#1" in text and "is this right?" in text and "the editor's" in text
     assert "#2" in text and "it is meant" in text
+    assert "The editor's own, #1, is open" in text
     assert R.claim(linked, "r1") is None
+
+
+def test_no_issue_of_the_editor_s_is_looked_for_where_there_is_none(linked):
+    filed(linked, "in the spring", "a wrong season", M)
+    queued(linked, "pages")
+    assert "the editor has no open issue here" in given(linked)[1]
 
 
 def test_a_misprint_is_shown_corrected_with_the_print_beside_it(book):  # noqa: F811

@@ -740,23 +740,31 @@ def discard_hits(recs, asked) -> list[int]:
     return [i for i in sorted(asked) if zoned.get(i) in DISCARD_ZONES]
 
 
-def _refuse_apparatus(ref: str, spec: str | None, a) -> None:
-    """Refuse a zoom aimed at the head line, the folio, a signature mark (`FOLIO_ZONES`),
-    or a line in a DiscardZone.
+def _without_apparatus(ref: str, spec: str | None, a) -> str | None:
+    """What of `spec` is to be zoomed: not the head line, the folio, a signature mark
+    (`FOLIO_ZONES`), or a line in a DiscardZone. What is left out is said, and where nothing
+    is left the zoom is refused.
 
     A folio is two or three ASCII digits in plain type, and a crop says nothing about it
     that the numbered page has not. Readers told not to zoom it kept doing so, at great
     token cost, so it is refused; the message names what to use instead.
     """
     if not spec:
-        return
+        return spec
     from ..lines import page_lines
     try:
         recs = page_lines(alto_for_lines(ref, a.root, _store_dir(a)), a.root, ref=ref)
     except Exception:
-        return          # a page whose lines will not load has a louder problem
+        return spec     # a page whose lines will not load has a louder problem
     asked = parse_spans(spec)
     gone = discard_hits(recs, asked)
+    out_of_it = {*gone, *apparatus_hits(recs, asked)}
+    if out_of_it and (left := [i for i in asked if i not in out_of_it]):
+        click.echo(f"left out: line{'s' if len(out_of_it) > 1 else ''} "
+                   f"{', '.join(map(str, sorted(out_of_it)))}, a running title, folio, signature "
+                   "mark or text not transcribed. `lines numbered` shows it whole.", err=True)
+        return ",".join(f"{i}@{lo}" if lo == hi else f"{i}@{lo}-{hi}"
+                        for i in left for lo, hi in asked[i])
     if gone:
         raise ValueError(
             f"line{'s' if len(gone) > 1 else ''} {', '.join(map(str, sorted(gone)))} "
@@ -766,7 +774,7 @@ def _refuse_apparatus(ref: str, spec: str | None, a) -> None:
             "empty at restore")
     hit = apparatus_hits(recs, asked)
     if not hit:
-        return
+        return spec
     which = ", ".join(str(i) for i in hit)
     raise ValueError(
         f"line{'s' if len(hit) > 1 else ''} {which} of {ref} "
@@ -783,7 +791,7 @@ def _refuse_apparatus(ref: str, spec: str | None, a) -> None:
 def run_zoom(a) -> int:
     refs, spec = ref_and_spec(a)
     one_page_only(a, {"out": "--out"}, refs)
-    _refuse_apparatus(refs[0], spec, a)
+    spec = _without_apparatus(refs[0], spec, a)
     # Whether this page has ever been zoomed, asked *before* this call is logged:
     # the standing guidance below prints once per page, not once per crop.
     first = not any(c.get("action") == "zoom" for c in read_calls(refs[0], a.root))

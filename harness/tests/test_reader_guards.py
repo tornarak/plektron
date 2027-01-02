@@ -946,3 +946,10 @@ def test_the_general_reader_may_ask_for_its_brief_and_no_other_reader_may():
 def test_the_general_reader_is_held_as_the_others_are(cmd):
     blocked(PAGE_GUARD, "Bash", command=cmd)
     blocked(PAGE_GUARD, "Read", file_path="/r/jesup/b/llm/ocr/eskimo-1-014.xml")
+
+
+def test_an_agent_sent_with_its_batch_claims_no_other(tmp_path, monkeypatch):
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    monkeypatch.setenv("PLEKTRON_CLAIMED_ROUND", "r1")
+    monkeypatch.setenv("PLEKTRON_CLAIMED_IN", str(REPO / "jesup/bogoras-chukchee"))
+    blocked((ISSUES_GUARD,), "Bash", command=f"uv run harness issue claim r1 {ROOT}")

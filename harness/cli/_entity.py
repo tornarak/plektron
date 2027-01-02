@@ -433,8 +433,30 @@ def run_list(a) -> int:
     return 0
 
 
+def _show_cards(a, store: dict, ids: list[str]) -> None:
+    """A word that means several entries: its card's file, or what the links make of it."""
+    from ..entities import alias_index, card_claims, card_members, cards, disambiguations
+    authored = cards(a.root)
+    card_claims(store, authored)
+    derived = disambiguations(alias_index(store))
+    if missing := [i for i in ids if i not in authored and i not in derived]:
+        raise ValueError(f"no such entity: {', '.join(missing)}")
+    for i in ids:
+        card, d = authored.get(i), derived.get(i, {"forms": [], "ids": []})
+        out(a, {"id": i, "means": "one of several entries: the word alone does not say which",
+                "members": " ".join(card_members(card, d["ids"])),
+                "forms": ", ".join(keyed(f, a.root) for f in d["forms"]),
+                "gloss": keyed((card or {}).get("gloss") or "", a.root)}, name=i, heading=True)
+
+
 def run_show(a) -> int:
     store = _store(a)
+    if words := [i for i in map(str, a.idents or ()) if split_id(i)[0] == DISAMBIG]:
+        # A copy of the store, since the cards lend it their claims.
+        _show_cards(a, _store(a), words)
+        a.idents = [i for i in a.idents if str(i) not in words]
+        if not a.idents and not getattr(a, "all", False):
+            return 0
     ids = _resolve(a, store)
     for i in ids:
         r = store[i]

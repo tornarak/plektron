@@ -1890,9 +1890,10 @@ def check(root: Path = Path("."), tick: Callable | None = None,
             errors.append(
                 f"{d['id']} is the address of more than one contested spelling "
                 f"({', '.join(repr(f) for f in d['forms'])}), so one card lists "
-                f"{', '.join(d['ids'])}. Rename one claimant's alias, or make "
-                f"them one word: a card file under `{DISAMBIG}/` listing both "
-                f"as its forms")
+                f"{', '.join(d['ids'])}. An agent files one of "
+                f"the spellings and leaves a doubt for the other. The editor may rename one "
+                f"claimant's alias, or make them one word: a card file under `{DISAMBIG}/` "
+                f"listing both as its forms")
 
     # **A card's account links only what resolves.** Its forms and members
     # were held to the store above, before they were lent.

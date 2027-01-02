@@ -125,6 +125,16 @@ def land(refs: list[str], root: Path, by: str, store: str = "mz/ocr") -> dict:
     return {"landed": {t: len(rs) for t, rs in given.items()}, "left": left}
 
 
+def lost_print(ref: str, root: Path, store: str) -> str:
+    """Where the scan shows print that none of the page's lines holds, or `""`."""
+    if not (lost := missing_print(ref, root, store)):
+        return ""
+    at = ", ".join(f"y {b['vpos']} ({b['width']}x{b['height']} px)" for b in lost[:6])
+    return (f"print no line holds, at {at}{', …' if len(lost) > 6 else ''}. A line may be "
+            f"missing from the text: give it a box with `harness lines add {ref}`, or say what "
+            "the mark is with `lines omit`")
+
+
 def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
          texts: dict[int, str] | None = None) -> dict:
     """Write the page's reading into `to`, keeping `store`'s geometry: every line has
@@ -187,12 +197,8 @@ def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
 
     # Nobody has looked for a line the segmenter missed, and the draft and the reading
     # lack it together.
-    if lost := missing_print(ref, root, store):
-        at = ", ".join(f"y {b['vpos']} ({b['width']}x{b['height']} px)" for b in lost[:6])
-        raise ValueError(
-            f"{ref}: print no line holds, at {at}{', …' if len(lost) > 6 else ''}. A line may "
-            f"be missing from the text: give it a box with `harness lines add {ref}`, or "
-            "say what the mark is with `lines omit`")
+    if why := lost_print(ref, root, store):
+        raise ValueError(f"{ref}: {why}")
 
     rules = keying.rules(root)
     if bad := [f"line {i}: {h['mark']} on {h['base']} (licensed on {h['licensed_on']}) in "

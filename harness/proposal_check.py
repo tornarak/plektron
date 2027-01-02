@@ -1051,6 +1051,7 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
         out += _added_end_issues(added_ends(data.get("lines", {}), ref, root),
                                  DEFECT if reading else ADVISORY)
     if reading:
+        out += _unread_issues(data.get("lines", {}), ref, root)
         out += _changed_word_issues(changed_words(data.get("lines", {}), ref, root))
     for idx, rec in sorted(data.get("lines", {}).items(), key=key_order):
         # A line with no `text` key is not a blank line, which is keyed `""`: some other
@@ -1163,6 +1164,22 @@ def _draft(ref: str, root: Path) -> dict[str, str]:
         return {}
     return {str(r["index"]): (r.get("text") or "").rstrip()
             for r in page_lines(alto, root, ref=ref)}
+
+
+def _unread_issues(lines: dict, ref: str, root: Path) -> list[dict]:
+    """The page's lines the proposal leaves out, as one defect: `reading accept` refuses them.
+    Seven agents wrote only what they had changed, and were told the page was clean."""
+    from .lines import alto_for_lines, page_lines
+    from .recognize import MZDIR
+    from .refs import DISCARD_ZONES
+    if not lines or not (alto := alto_for_lines(ref, root, MZDIR)).exists():
+        return []
+    recs = page_lines(alto, root, ref=ref)
+    gone = [str(r["index"]) for r in recs
+            if r.get("zone") not in DISCARD_ZONES and str(r["index"]) not in lines]
+    return [issue(gone[0], f"{len(gone)} of {len(recs)} lines are not in the file",
+                  detail=f"lines {', '.join(gone[:12])}{', …' if len(gone) > 12 else ''}: every "
+                         "line goes in, changed or not")] if gone else []
 
 
 def added_ends(lines: dict, ref: str, root: Path) -> list[dict]:

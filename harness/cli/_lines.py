@@ -399,7 +399,9 @@ def run_list(a) -> int:
             # to the verbose nested form (see emit.py).
             drop = ("baseline", "points", *(() if any(r["fixed"] for r in recs) else ("fixed",)))
             recs = [{k: v for k, v in rec.items() if k not in drop} for rec in recs]
-        return recs
+        # The text last: with a column after it, the table's comma reads as the line's own.
+        return [{**{k: v for k, v in rec.items() if k != "text"}, "text": rec["text"]}
+                for rec in recs]
 
     with progress("reading lines") as tick:
         pairs = [(r, one(r)) for r in ptrack(_store_refs(a), tick)]

@@ -17,6 +17,7 @@ from __future__ import annotations
 import random
 import re
 import shutil
+import textwrap
 from collections import Counter
 from pathlib import Path
 
@@ -282,7 +283,10 @@ def _entries_file(root: Path, id_: str) -> Path:
         by.setdefault(cls, []).append(
             slug if name.casefold().replace(" ", "-") == slug else f"{slug} ({name})")
     at = FILES.absolute() / f"{id_}-entries.md"
-    at.write_text(I._nfd("\n\n".join(f"{c}: {', '.join(s)}" for c, s in by.items())) + "\n",
+    # DeepSeek's `read` cuts a line at 2,000 characters, and a class ran to 7,000.
+    at.write_text(I._nfd("\n\n".join(
+        textwrap.fill(f"{c}: {', '.join(s)}", 1000, break_long_words=False,
+                      break_on_hyphens=False) for c, s in by.items())) + "\n",
                   encoding="utf-8")
     return at
 
@@ -326,8 +330,11 @@ def _said(root: Path, refs: list[str]) -> list[str]:
     rows = I.listed(root, {*refs}, ())
     if not rows:
         return []
-    out = ["# Filed on these pages already\n", "None of it is to be filed again. One of the "
-           "editor's that is open is for you to look into and reply to.\n"]
+    mine = [f"#{x['id']}" for x in rows if x["by"] == "ed" and x["state"] == I.OPEN]
+    out = ["# Filed on these pages already\n", "None of it is to be filed again. " + (
+        f"The editor's own, {', '.join(mine)}, {'are' if len(mine) > 1 else 'is'} open: look into "
+        f"{'each' if len(mine) > 1 else 'it'} and reply.\n" if mine else
+        "None of it waits for you: the editor has no open issue here.\n")]
     for x in rows:
         whose = "the editor's" if x["by"] == "ed" else "an agent's"
         state = x["state"] + (f": {x['why']}" if x["why"] else "")
