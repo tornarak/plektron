@@ -47,7 +47,10 @@ body.landing footer a:hover, body.landing footer a:focus-visible { color:var(--f
 .text-cover figcaption { margin-top:.3rem; color:var(--dim); font-size:.8rem }
 .text-title { display:block; font-size:1.75rem; line-height:1.2; margin-bottom:.35rem }
 .text-by, .text-state { display:block }
-.text-state { color:var(--dim); font-size:.9rem }
+.text-state { margin-top:.35rem; font-size:1.25rem }
+/* A book that is not public is faded, its bars with it, and is itself again when it is read. */
+.text-draft { opacity:.75; filter:saturate(.75) }
+.text-draft:is(:hover, :focus-within) { opacity:1; filter:none }
 /* How far a book has got: a table of bars, a stage a bar and a rank a colour, its words on it.
    White on dark in both themes, the part not done too. */
 .stages { flex:1 1 100%; list-style:none; margin:0; padding:0; border:1px solid var(--fg);

@@ -126,7 +126,7 @@ def test_a_text_that_declares_nothing_is_not_published(repo, tmp_path):
     assert not (tmp_path / "out" / TWO).exists()
     # Its line is on the front page, and nothing there leads to it.
     html = (tmp_path / "out" / "index.html").read_text("utf-8")
-    assert "text-two" in html and "In preparation" in html
+    assert "text-two" in html and "In progress" in html
     assert f'href="/{TWO}' not in html and f'src="/{TWO}' not in html
 
 
@@ -538,7 +538,7 @@ def _rows(repo: Path, *names: str) -> list[tuple[str, list[str], list[str]]]:
     at = lambda el, cls: [a.get("href") for a in el.xpath(
         f'.//div[@class="{cls}"]//a[@class="text-title"]')]
     return [(" ".join("".join(li.xpath('.//div[@class="text-vol"]//text()')).split()),
-             ["Not started"] if li.xpath('.//div[@class="text-none"]') else at(li, "text"),
+             ["TBD"] if li.xpath('.//div[@class="text-none"]') else at(li, "text"),
              at(li, "text text-under")) for li in tree.xpath("//ol/li")]
 
 
@@ -556,10 +556,10 @@ def test_a_series_stands_in_its_order_with_its_gaps(repo):
     _workspace(repo, series=SERIES)
     assert _rows(repo, ONE, TWO) == [
         ("Volume I", [f"/{TWO}/"], []),
-        ("Volume II Part I", ["Not started"], []),
-        ("Volume II Part II", ["Not started"], []),
+        ("Volume II Part I", ["TBD"], []),
+        ("Volume II Part II", ["TBD"], []),
         ("Volume II Part III", [f"/{ONE}/"], []),
-        ("Volume III", ["Not started"], [])]
+        ("Volume III", ["TBD"], [])]
 
 
 def test_a_text_of_no_volume_stands_small_under_another(repo):
@@ -571,7 +571,7 @@ def test_a_text_of_no_volume_stands_small_under_another(repo):
     html = landing_html(repo, [repo / ONE, repo / TWO])
     assert 'alt="A plate." title="A plate."' in html and "<figcaption>" not in html
     # Where the one it goes under is not on the page, it comes after the series.
-    assert _rows(repo, TWO) == [("Volume I", ["Not started"], []), ("", [f"/{TWO}/"], [])]
+    assert _rows(repo, TWO) == [("Volume I", ["TBD"], []), ("", [f"/{TWO}/"], [])]
 
 
 def test_a_text_set_under_one_that_is_not_there_is_refused(repo):
