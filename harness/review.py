@@ -152,6 +152,8 @@ def load_proposal(ref: str, root: Path = Path(".")) -> dict[int, dict]:
     doc = _read(p)
     if "lines" not in doc:
         raise ValueError(f"{p} is damaged: it holds no `lines`")
+    from .judgements import unpacked
+    unpacked(doc["lines"])
     return {int(k): v for k, v in doc["lines"].items()}
 
 

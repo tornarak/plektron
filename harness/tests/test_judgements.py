@@ -162,3 +162,21 @@ def test_the_next_line_is_the_one_read_next(root):
     assert "already has 2 before 1" in i["detail"]
     doc = json.loads(write(root, {0: {"misprint": {"nearer": "never"}}}, lines).read_text())["lines"]
     assert jd.issues(doc, root, [0, 2, 1]) == [] and jd.issues(doc, root)
+
+
+def test_pairs_are_taken_as_the_file_has_them_and_as_the_command_does(root, capsys):
+    """46 readers were refused by one and 17 by the other, each for the other's way."""
+    pairs = {"teh": "the", "tree": "trees"}
+    p = write(root, {0: {"misprint": "teh => the | tree => trees"}})
+    assert not [i for i in check(p, None, root) if "misprint" in i["issue"]]
+    fix(p, root)
+    assert json.loads(p.read_text())["lines"]["0"]["misprint"] == pairs
+    from harness.review import load_proposal
+    write(root, {0: {"misprint": "teh => the"}})
+    assert load_proposal("1-048", root)[0]["misprint"] == {"teh": "the"}
+    write(root, {})
+    assert main(["reading", "set", "1-048", "0", "--field", "misprint", "--value",
+                 json.dumps(pairs), "--root", str(root)]) == 0
+    assert json.loads(p.read_text())["lines"]["0"]["misprint"] == pairs
+    assert jd.parse("{ke'let} => a spirit") == {"{ke'let}": "a spirit"}
+    assert "not a set of pairs" in found(root, {0: {"misprint": "teh"}})[0][2]

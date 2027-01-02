@@ -266,9 +266,11 @@ def kept(ref: str, root: Path) -> list[dict]:
     reader made of it: `agrees` is None until one has looked."""
     if not proposal_path(ref, root).exists():
         return []
+    from .judgements import unpacked
     out = []
-    for i, rec in sorted(json.loads(proposal_path(ref, root).read_text(
-            encoding="utf-8")).get("lines", {}).items(), key=key_order):
+    lines = json.loads(proposal_path(ref, root).read_text(encoding="utf-8")).get("lines", {})
+    unpacked(lines)
+    for i, rec in sorted(lines.items(), key=key_order):
         text = rec.get("text") or ""
         for form, why in {**(rec.get("as_printed") or {}), **(rec.get("doubt") or {})}.items():
             at = place(i, text, form)

@@ -110,3 +110,15 @@ def test_fix_writes_nfd_even_when_the_text_was_precomposed(tmp_path):
     fix(p)
     after = json.loads(p.read_text(encoding="utf-8"))["lines"]["7"]["text"]
     assert after == "n\u0303ex\u0325"
+
+
+def test_a_word_all_in_capitals_owes_no_account_of_its_letters():
+    """`SNĒNĒˊÎQ` was refused for its plain E and I, and its reader timed out over it."""
+    from conftest import jesup_rules
+
+    from harness.proposal_check import _notation_codepoints as owed
+    rules = jesup_rules()
+    assert {chr(c) for c in owed("NAˊUS", rules)} == {"ˊ"}
+    assert not {ord("E"), ord("I")} & set(owed("SNĒNĒˊÎQ", rules))
+    assert ord("E") in owed("SNĒNĒˊÎQ ŭwEˊlen", rules)
+    assert ord("A") in owed("KAˊ", rules)               # too short to say

@@ -23,7 +23,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from . import strips
+from . import judgements, strips
 from .brief import native_lines
 from .detectors import EDGE_PUNCT
 from .dispatch import _drafted
@@ -157,7 +157,9 @@ def natives(lines: dict, root: Path) -> dict[str, list[int]]:
 
 def _load(ref: str, root: Path) -> tuple[str, dict]:
     src = proposal_path(ref, root).read_text(encoding="utf-8")
-    return src, json.loads(src)
+    doc = json.loads(src)
+    judgements.unpacked(doc.get("lines", {}))
+    return src, doc
 
 
 def _doubts(rec: dict) -> dict:

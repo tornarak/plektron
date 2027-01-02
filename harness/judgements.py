@@ -17,6 +17,8 @@ those that become rulings once the page is accepted.
 """
 from __future__ import annotations
 
+import contextlib
+import json
 import re
 import unicodedata
 from pathlib import Path
@@ -39,7 +41,12 @@ def _nfd(s: str) -> str:
 
 
 def parse(value: str) -> dict[str, str]:
-    """`printed => corrected | printed => corrected` as the pairs it stands for."""
+    """`printed => corrected | printed => corrected` as the pairs it stands for, or the
+    object a proposal holds them as, `{"printed": "corrected"}`."""
+    if value.lstrip().startswith("{"):
+        with contextlib.suppress(json.JSONDecodeError):     # a `{key}` opens with one too
+            if isinstance(got := json.loads(value), dict):
+                return got
     out = {}
     for part in value.split(" | ") if value.strip() else ():
         left, arrow, right = part.partition(" => ")
@@ -47,6 +54,20 @@ def parse(value: str) -> dict[str, str]:
             raise ValueError(f"{part!r}: write each as `what the line prints => what you say "
                              "of it`, several with ` | ` between them")
         out[left.strip()] = right.strip()
+    return out
+
+
+def unpacked(lines: dict) -> list[tuple[str, str, str]]:
+    """Every field of pairs that a reader wrote into the file as `reading set` takes it,
+    `teh => the`, made the object the file holds, in place: `(line, field, as written)` of
+    each. What does not read as pairs is left for `issues` to refuse."""
+    out = []
+    for idx, rec in lines.items():
+        for f in PAIRS if isinstance(rec, dict) else ():
+            if isinstance(said := rec.get(f), str):
+                with contextlib.suppress(ValueError):
+                    rec[f] = parse(said)
+                    out.append((idx, f, said))
     return out
 
 

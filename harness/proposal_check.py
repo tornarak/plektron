@@ -24,6 +24,7 @@ from .atomic import tmp_for
 from .codepoints import spot_check
 from .detectors import (
     EDGE_PUNCT,
+    TOKEN,
     apostrophe_flags,
     footnote_report,
     medial_cap_positions,
@@ -96,6 +97,10 @@ def _cps(codepoints) -> str:
     return " ".join(sorted(f"U+{c:04X}" for c in codepoints))
 
 
+#: What a plain capital inside a word is most often a slip for.
+SMALL_CAP = {"A": "ᴀ", "E": "ᴇ", "I": "ɪ", "L": "ʟ"}
+
+
 def _notation_codepoints(text: str, rules: keying.Rules) -> list[int]:
     """Codepoints a `resolved` field is expected to name.
 
@@ -113,15 +118,24 @@ def _notation_codepoints(text: str, rules: keying.Rules) -> list[int]:
 
     A word-medial ASCII A/E/I/L (`detectors.MEDIAL_CAPS`) counts too. A plain 'A' typed
     for ᴀ is invisible to the checks above, so on a line with another slip (`1-100` line
-    37) `fix()` would see a false 1-for-1 and swap the wrong pair.
+    37) `fix()` would see a false 1-for-1 and swap the wrong pair. **Not in a word all in
+    capitals**, `SNĒNĒˊÎQ`, where it is the letter it looks like.
     """
     nfd = unicodedata.normalize("NFD", text)
     notation = rules.inventory | {DOTLESS_I}
     codepoints = [ord(ch) for i, ch in enumerate(nfd)
                  if (ch in notation or unicodedata.category(ch) == "Mn")
                  and not (i and nfd[i - 1] in rules.orthographic_bases.get(ch, ""))]
-    codepoints += [ord(nfd[i]) for i in medial_cap_positions(nfd, rules)]
-    return codepoints
+    return codepoints + [ord(c) for c in _asked_capitals(nfd, rules)]
+
+
+def _asked_capitals(nfd: str, rules: keying.Rules) -> list[str]:
+    """The capitals inside a word that may be small ones keyed wrong."""
+    words = [(m.start(), m.end()) for m in TOKEN.finditer(nfd)
+             if any(unicodedata.category(c) == "Ll" for c in m.group())
+             or sum(c.isupper() for c in m.group()) < 3]
+    return [nfd[i] for i in medial_cap_positions(nfd, rules)
+            if any(a <= i < b for a, b in words)]
 
 
 def _stated_codepoints(resolved: str) -> set[int]:
@@ -1015,6 +1029,8 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
                  "mistyped stress)",
     }
     data = json.loads(path.read_text(encoding="utf-8"))
+    from .judgements import unpacked
+    unpacked(data.get("lines", {}))
     out = []
     # A word the reader looked at and kept is not asked about again on this page.
     kept = _kept(data.get("lines", {}))
@@ -1120,6 +1136,10 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
             sides = []
             if extra_in_text:
                 sides.append(f"in text not resolved: {_cps(extra_in_text)}")
+                sides += [f"a plain capital {chr(c)} stands inside a word: key the small one, "
+                          f"`{SMALL_CAP[chr(c)]}`, if that is printed, or write "
+                          f"`{chr(c)} = U+{c:04X}`" for c in sorted(extra_in_text)
+                          if chr(c) in SMALL_CAP]
             if extra_in_resolved:
                 sides.append(f"in resolved not text: {_cps(extra_in_resolved)}")
             out.append(issue(idx, "resolved/text mismatch",
@@ -1384,6 +1404,10 @@ def fix(path: Path, root: Path | None = None) -> dict:
         # would delete the finding along with the field.
         del data["segmenter_missed"]
         changed.append({"line": "-", "replaced": "segmenter_missed", "with": ""})
+    for idx, f, said in judgements.unpacked(data.get("lines", {})):
+        edits.append({"line": idx, "from": said, "to": data["lines"][idx][f]})
+        changed.append({"line": idx, "replaced": said,
+                        "with": json.dumps(data["lines"][idx][f], ensure_ascii=False)})
     # Handles are expanded here as well as in `set_field`, because readers write the whole
     # `proposal.json` at once and a `{key}` typed there would reach the store as a brace.
     # Before the codepoint swap below, which must not compare a handle to a codepoint list.
