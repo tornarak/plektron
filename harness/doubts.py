@@ -180,6 +180,7 @@ def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
 
     from lxml import etree
 
+    from . import rulings_db as db
     from .detectors import unlicensed_marks
     from .line_order import lay_text, write_tree
     from .readings import GT_STORE
@@ -212,7 +213,10 @@ def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
     # Written even where the text stands: the page built from it now says whose it is.
     if not boxed:
         write_tree(tree, path)
-    _keep_as_printed(ref, line, rec["line_id"], now, root)
+    with db.one_save(root) as save:
+        if now != was:
+            save.wrote(path)
+        _keep_as_printed(ref, line, rec["line_id"], now, root)
     return rep | {"line": line, "written": True}
 
 
@@ -256,8 +260,11 @@ def dismiss(ref: str, line: int, root: Path, form: str, commit: bool = False) ->
         said = {p: c for p, c in (mine.get("misprint") or {}).items()
                 if form in (_nfd(p), whole_word(p, c, mine.get("text") or "")[0])}
     if commit:
-        for t, r in gone:
-            db.withdraw_row(root, t, r, "ed")
+        with db.one_save(root) as save:
+            for t, r in gone:
+                db.withdraw_row(root, t, r, "ed")
+            if said:
+                save.wrote(path)
     if commit and said:
         was = mine["misprint"]
         left = {p: c for p, c in was.items() if p not in said}
@@ -291,9 +298,10 @@ def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = ""
                {"line": line_id, "printed": left, "corrected": right, "note": note})
         if not meant and (why := db.misplaced(root, new, row)):
             raise ValueError(f"{ref} line {line}: {why}")
-        for r in gone if commit else ():
-            db.withdraw_row(root, old, r, "ed")
-        done = db.rule(root, new, row, commit=commit)["committed"]
+        with db.one_save(root):
+            for r in gone if commit else ():
+                db.withdraw_row(root, old, r, "ed")
+            done = db.rule(root, new, row, commit=commit)["committed"]
         out.append({"ref": ref, "line": line, "table": new, "printed": left, "said": right,
                     "withdrawn": len(gone), "written": bool(done)})
     return out

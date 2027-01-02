@@ -158,7 +158,7 @@ def _write(root: Path, sql: list[str], what: str, by: str) -> None:
             db._sql(d, SCHEMA)
         before = db._COPIES.get(d)
         fresh = before is not None and before.token == db._token(d)
-        db._sql(d, db._commit(sql, f"{layout.stem(root)} {what}", by))
+        db._put(d, sql, f"{layout.stem(root)} {what}", by)
         if before is not None and fresh:
             # No ruling moved, so the copy the run reads stands for the database as it is now.
             before.token = db._token(d) or b""
@@ -607,8 +607,9 @@ def _link(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]:
     if not x.get("spelling"):
         raise NoSpelling(reads, form, pages, others[0]["text"] if len(others) == 1 else "")
     if commit:
-        with entity_edit.lock(root):
+        with entity_edit.lock(root), db.one_save(root) as save:
             entity_edit.lay({p: text})
+            save.wrote(p)
     return set(pages)
 
 
@@ -659,6 +660,9 @@ def _english(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]
                       "hand" if by == "ed" else "edit", commit=commit)
     if why := got["errors"].get(src):
         raise IssueError("; ".join(why))
+    if commit:
+        with db.one_save(root) as save:
+            save.wrote(translation.path_for(root, ref))
     return set()                                    # no page is built from the English
 
 
@@ -698,9 +702,11 @@ def _layout(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]:
     else:                               # the first of a zone said to run on, below a picture
         now = [{**here, "label": "MainZone-P"}]
     if commit:
-        zones.save_zones(at.ref, [z for z in kept if z is not here] + now, root)
+        put = zones.save_zones(at.ref, [z for z in kept if z is not here] + now, root)
         # What is said of how the page opens is of its zones as they are (`data/opens.json`).
         zones.measure_opens(at.ref, root, load_config(root))
+        with db.one_save(root) as save:
+            save.wrote(Path(put["path"]))
     return _beside(root, at.ref)
 
 
@@ -745,10 +751,11 @@ def accept(root: Path, id_: int, by: str, reads: str = "", kind: str = "",
     `reads` and `kind` where whoever accepts says otherwise than whoever filed it;
     `spelling` lets a link add its words to the entry, which is else asked (`NoSpelling`);
     `here` sends the one name in them there on this line alone."""
-    x, refs = _written(Path(root), id_, by, reads, kind, commit, spelling, here)
-    if not commit:
-        return {"issue": x, "pages": sorted(refs)}
-    return _called_fixed(Path(root), x, refs, _build(Path(root), refs), by)
+    with db.one_save(root):
+        x, refs = _written(Path(root), id_, by, reads, kind, commit, spelling, here)
+        if not commit:
+            return {"issue": x, "pages": sorted(refs)}
+        return _called_fixed(Path(root), x, refs, _build(Path(root), refs), by)
 
 
 def accept_all(root: Path, ids: Sequence[int], by: str, reads: str = "", kind: str = "",
@@ -766,17 +773,18 @@ def accept_each(root: Path, asked: Sequence[tuple[int, str, str]], by: str, comm
     filed, the pages built once, after the last is written: `{issue, pages, refused}`, a refused
     one left as it was."""
     root, did, out = Path(root), {}, {}
-    for id_, kind, reads in ptrack(asked, tick):
-        try:
-            did[id_] = _written(root, id_, by, reads, kind, commit, spelling, here)
-        except ValueError as e:
-            out[id_] = {"issue": get(root, id_), "pages": [], "refused": str(e)}
-    built = _build(root, set().union(*(r for _, r in did.values()))) if commit and did else []
-    for id_, (x, refs) in did.items():
-        got = (_called_fixed(root, x, refs, [r for r in built if r in refs], by) if commit
-               else {"issue": x, "pages": sorted(refs)})
-        out[id_] = {**got, "refused": ""}
-    return [out[i] for i, *_ in asked]
+    with db.one_save(root):
+        for id_, kind, reads in ptrack(asked, tick):
+            try:
+                did[id_] = _written(root, id_, by, reads, kind, commit, spelling, here)
+            except ValueError as e:
+                out[id_] = {"issue": get(root, id_), "pages": [], "refused": str(e)}
+        built = _build(root, set().union(*(r for _, r in did.values()))) if commit and did else []
+        for id_, (x, refs) in did.items():
+            got = (_called_fixed(root, x, refs, [r for r in built if r in refs], by) if commit
+                   else {"issue": x, "pages": sorted(refs)})
+            out[id_] = {**got, "refused": ""}
+        return [out[i] for i, *_ in asked]
 
 
 def _written(root: Path, id_: int, by: str, reads: str, kind: str, commit: bool,

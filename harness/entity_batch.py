@@ -585,7 +585,9 @@ def by_hand(root: Path, form: str, given: dict[str, str]) -> list[str]:
                         "auto": given.get("auto") or "yes", "note": key_text(given.get("note", ""), root)}]
         b.put("ed")
         if not b.errors:
-            b.write()
+            with db.one_save(root) as save:
+                b.write()
+                save.wrote(E.path_for(ident, root))
         return b.errors
 
 

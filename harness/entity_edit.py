@@ -227,7 +227,9 @@ def _made(root: Path, old: str, new: str, text: str | None) -> dict:
     was = lay(files)
     try:
         if new and new != old:
-            db.renamed(root, old, new)
+            with db.one_save(root) as save:
+                save.wrote(*files)
+                db.renamed(root, old, new)
     except BaseException:
         lay(was)
         raise

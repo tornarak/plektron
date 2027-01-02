@@ -536,7 +536,9 @@ def run_rename(a) -> int:
         pages, rulings = [], 0
         if a.commit:
             lay(files)
-            rulings = rulings_db.renamed(a.root, old, new)
+            with rulings_db.one_save(a.root) as save:
+                save.wrote(*files)
+                rulings = rulings_db.renamed(a.root, old, new)
             pages = rebuild(a.root, {old, new}, store, _store(a))
     out(a, {"old": old, "new": new, "canonical": canonical, "filed_as_alias": filed,
             "repointed": len(others), "rulings": rulings,

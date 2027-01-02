@@ -214,6 +214,7 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
     could not go in, whose line is saved all the same; `moved` says a line has a new index,
     so a page opened before this names the wrong ones; `strange`, what looks a slip in what
     was typed, which went in all the same (`names.strange`)."""
+    from . import rulings_db as db
     was = page(ref, root)
     ref, root, lines = was["ref"], Path(root), {x["index"]: x for x in was["lines"]}
     texts = _read(ref, edits, lines, root)
@@ -226,42 +227,44 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
             for e in edits if not e.get("dismiss") and not e.get("unsure")}
     finish = finish and not was["checked"]
     held = {i: dict(v) for i, v in load_decisions(ref, root).items()}
-    _dismiss(ref, [e for e in edits if e.get("dismiss")], lines, held, root)
-    for e in edits:
-        if e.get("unsure"):
-            put_aside(ref, int(e["index"]), root, e["unsure"])
-    if finish:
-        whole = {i: texts.get(i, x["text"]) for i, x in lines.items()}
-        # Every check of the page, before anything of it is written.
-        _lay(ref, root, was["store"], commit=False, to=GT_STORE, texts=whole)
-        texts_in = whole
-    else:
-        texts_in = texts
-    waiting = {i for i in texts_in if finish or lines[i]["waits"]}
-    for i in waiting:
-        held[i] = {"text": texts_in[i],
-                   **(said.get(i) or {k: lines[i][k] for k in ("note", *RULED)})}
-    if waiting:
-        save_decisions(ref, held, root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
-    for i in sorted(set(texts_in) - waiting):
-        answer(ref, i, root, texts_in[i], said[i]["note"], commit=True)
-    if finish:
-        _lay(ref, root, was["store"], commit=True, to=GT_STORE, texts=whole)
-    at = {x["line_id"]: x["index"] for x in page(ref, root)["lines"]}
-    now = {i: at[x["line_id"]] for i, x in lines.items()}
-    refused, strange = [], [{"line": now[i], "why": w} for i, why in odd.items() for w in why]
-    for i, x in sorted((held if finish else said).items()):
-        for k in RULED if finish or i not in waiting else ():
-            for printed, given in judgements.parse(x.get(k) or "").items():
-                # `as_printed` wants to know how: where nothing was typed, they looked.
-                pair = f"{printed} => {given or 'the editor, at the scan'}"
-                try:
-                    rule(ref, now[i], root, pair, meant=k == "meant", commit=True)
-                    if k == "misprint":
-                        strange += [{"line": now[i], "why": w}
-                                    for w in _strange(given, lines[i]["text"], root)]
-                except ValueError as e:
-                    refused.append({"line": now[i], "said": pair, "why": str(e)})
+    with db.one_save(root) as press:
+        _dismiss(ref, [e for e in edits if e.get("dismiss")], lines, held, root)
+        for e in edits:
+            if e.get("unsure"):
+                put_aside(ref, int(e["index"]), root, e["unsure"])
+        if finish:
+            whole = {i: texts.get(i, x["text"]) for i, x in lines.items()}
+            # Every check of the page, before anything of it is written.
+            _lay(ref, root, was["store"], commit=False, to=GT_STORE, texts=whole)
+            texts_in = whole
+        else:
+            texts_in = texts
+        waiting = {i for i in texts_in if finish or lines[i]["waits"]}
+        for i in waiting:
+            held[i] = {"text": texts_in[i],
+                       **(said.get(i) or {k: lines[i][k] for k in ("note", *RULED)})}
+        if waiting:
+            save_decisions(ref, held, root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+        for i in sorted(set(texts_in) - waiting):
+            answer(ref, i, root, texts_in[i], said[i]["note"], commit=True)
+        if finish:
+            _lay(ref, root, was["store"], commit=True, to=GT_STORE, texts=whole)
+            press.wrote(text_source(ref, root)[0])
+        at = {x["line_id"]: x["index"] for x in page(ref, root)["lines"]}
+        now = {i: at[x["line_id"]] for i, x in lines.items()}
+        refused, strange = [], [{"line": now[i], "why": w} for i, why in odd.items() for w in why]
+        for i, x in sorted((held if finish else said).items()):
+            for k in RULED if finish or i not in waiting else ():
+                for printed, given in judgements.parse(x.get(k) or "").items():
+                    # `as_printed` wants to know how: where nothing was typed, they looked.
+                    pair = f"{printed} => {given or 'the editor, at the scan'}"
+                    try:
+                        rule(ref, now[i], root, pair, meant=k == "meant", commit=True)
+                        if k == "misprint":
+                            strange += [{"line": now[i], "why": w}
+                                        for w in _strange(given, lines[i]["text"], root)]
+                    except ValueError as e:
+                        refused.append({"line": now[i], "said": pair, "why": str(e)})
     return {"ref": ref, "lines": len(texts_in), "texts": texts, "finished": finish,
             "refused": refused, "strange": strange,
             "moved": any(i != n for i, n in now.items()),

@@ -29,6 +29,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 import unicodedata
 from collections.abc import Iterable, Iterator
 from contextlib import AbstractContextManager, contextmanager
@@ -489,6 +490,87 @@ def _commit(statements: list[str], message: str, by: str) -> str:
     return "\n".join(["start transaction;", *statements,
                       f"call dolt_commit('-Am', {_q(message)}, '--skip-empty', '--author', "
                       f"{_q(by + ' <harness@example.invalid>')});"])
+
+
+#: What begins the last line of the message of a save that wrote files too, which an undo of
+#: the database would leave as they are.
+FILES = "files: "
+
+
+class Save:
+    """One action of somebody's, while it runs: the commits it has made, and the files."""
+
+    def __init__(self, d: Path, top: Path):
+        self.d, self.top = d, top.resolve()
+        self.made: list[str] = []
+        self.files: dict[str, None] = {}
+
+    def wrote(self, *paths: Path) -> None:
+        """A file git tracks that this action changed."""
+        self.files |= dict.fromkeys(str(Path(p).resolve().relative_to(self.top)) for p in paths)
+
+
+_SAVING = threading.local()                     # a screen's requests are threads
+
+
+@contextmanager
+def one_save(root: Path) -> Iterator[Save]:
+    """All that is saved inside is one commit, so that one undo takes it back. Inside another
+    it is part of that one.
+
+    **The database is not held meanwhile**: accepting builds pages. Where somebody else has
+    saved in between, or some of it is in the git remote already, its commits stay as they
+    are."""
+    d, outer = home(root), getattr(_SAVING, "save", None)
+    if outer is not None and outer.d == d:
+        yield outer
+        return
+    save = _SAVING.save = Save(d, _top(root))
+    try:
+        yield save
+    finally:
+        _SAVING.save = outer
+        if len(save.made) > 1 or (save.made and save.files):
+            _as_one(root, save)
+
+
+def _as_one(root: Path, save: Save) -> None:
+    n, named = len(save.made), f"\n{FILES}{', '.join(save.files)}" if save.files else ""
+    with _alone(root) as d:
+        copy = _COPIES.get(d)
+        fresh = copy is not None and copy.token == _token(d)
+        top = _sql(d, f"select commit_hash, committer, message from dolt_log limit {n + 1};")
+        whole = [r["commit_hash"] for r in top[:n]] == save.made[::-1]
+        if whole and len(top) > n and not _published(d, save.made):
+            author = _q(f"{top[0]['committer']} <harness@example.invalid>")
+            _sql(d, f"call dolt_reset('--soft', {_q(top[n]['commit_hash'])}); call dolt_commit("
+                    f"'-Am', {_q(top[0]['message'] + named)}, "
+                    f"{_q('--allow-empty' if named else '--skip-empty')}, '--author', {author});")
+        elif named:
+            # On a commit of its own, so that an undo still comes to it first.
+            last = _sql(d, "select committer, message from dolt_log where commit_hash = "
+                           f"{_q(save.made[-1])};")[0]
+            author = _q(f"{last['committer']} <harness@example.invalid>")
+            _sql(d, f"call dolt_commit('-Am', {_q(last['message'] + named)}, '--allow-empty', "
+                    f"'--author', {author});")
+        if copy is not None and fresh:
+            copy.token = _token(d) or b""       # no row has moved
+
+
+def _published(d: Path, made: list[str]) -> bool:
+    """Whether any of these commits is in the git remote, as last heard from."""
+    there = f"remotes/origin/{_BRANCH}"
+    return bool(_sql(d, f"select name from dolt_remote_branches where name = {_q(there)};")
+                and _sql(d, f"select commit_hash from dolt_log('origin/{_BRANCH}') where "
+                            f"commit_hash in ({', '.join(map(_q, made))});"))
+
+
+def _put(d: Path, statements: list[str], message: str, by: str) -> None:
+    """One transaction and one commit, which is part of the action that is running."""
+    got = _sql(d, _commit(statements, message, by))
+    save = getattr(_SAVING, "save", None)
+    if save is not None and save.d == d and got and got[0].get("hash"):
+        save.made.append(got[0]["hash"])
 
 
 def create(root: Path, empty: bool = False) -> str:
@@ -1286,8 +1368,8 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                                        f"({', '.join(map(_q, new_forms))}) order by form, book;")
         if commit and sql and not errors:
             what = ", ".join(f"{t} {len(touched[t])}" for t in asked if touched[t])
-            _sql(d, _commit(sql, f"{f'round {round_}: ' if round_ else ''}"
-                                 f"{'change ' if change else ''}{book} {what}", by))
+            _put(d, sql, f"{f'round {round_}: ' if round_ else ''}"
+                                 f"{'change ' if change else ''}{book} {what}", by)
             _reread(d)
             rep["committed"] = True
     return rep
@@ -1428,8 +1510,8 @@ def renamed(root: Path, old: str, new: str) -> int:
                for r in rows if old in (r["entity"], *r["seen"].split())]
         if now:
             late = _late(c, "entity_link", now)
-            _sql(d, _commit([_update("entity_link", r, late) for r in now],
-                            f"{old} is {new}", "ed"))
+            _put(d, [_update("entity_link", r, late) for r in now],
+                            f"{old} is {new}", "ed")
             _reread(d)
     return n
 
@@ -1469,8 +1551,8 @@ def ratify(root: Path, table: str, names: list[str], commit: bool = True) -> dic
             {"seen": seen(table, r) or r["seen"]} if table in SEEN and r["seen"] else {})}) != r]
         done = bool(commit and (rows or doubts) and not errors)
         if done:
-            _sql(d, _commit([*doubts, *(_update(table, r, _late(c, table, rows)) for r in rows)],
-                            f"ratify {layout.stem(root)} {table} {len(rows)}", "ed"))
+            _put(d, [*doubts, *(_update(table, r, _late(c, table, rows)) for r in rows)],
+                            f"ratify {layout.stem(root)} {table} {len(rows)}", "ed")
             _reread(d)
     return {"ratified": len(rows), "errors": errors, "committed": done}
 
@@ -1484,8 +1566,8 @@ def review(root: Path, by: str, table: str, names: list[str], commit: bool = Tru
         rows = [{**r, "review": by} for r in rows if r["review"] not in ("ed", by)]
         done = bool(commit and rows and not errors)
         if done:
-            _sql(d, _commit([_update(table, r, _late(c, table, rows)) for r in rows],
-                            f"review {layout.stem(root)} {table} {len(rows)}", by))
+            _put(d, [_update(table, r, _late(c, table, rows)) for r in rows],
+                            f"review {layout.stem(root)} {table} {len(rows)}", by)
             _reread(d)
     return {"reviewed": len(rows), "errors": errors, "committed": done}
 
@@ -1565,8 +1647,8 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
         rows.sort(key=lambda r: not r.get("word"))              # spellings before their word
         done = bool(commit and rows and not errors)
         if done:
-            _sql(d, _commit([f"delete from `{table}` where {_where(table, r)};" for r in rows],
-                            f"withdraw {layout.stem(root)} {table} {len(rows)}", by))
+            _put(d, [f"delete from `{table}` where {_where(table, r)};" for r in rows],
+                            f"withdraw {layout.stem(root)} {table} {len(rows)}", by)
             _reread(d)
     return {"withdrawn": len(rows), "errors": errors, "committed": done}
 
@@ -1656,9 +1738,9 @@ def set_round(root: Path, id_: str, by: str = "harness", commit: bool = True,
         row = {"id": id_, "what": "", "faults": "", **(was or {}), **given}
         done = commit and row != was
         if done:
-            _sql(d, _commit([f"replace into `round` ({', '.join(_ROUND)}) values "
+            _put(d, [f"replace into `round` ({', '.join(_ROUND)}) values "
                              f"({', '.join(_q(row[c]) for c in _ROUND)});"],
-                            f"{'faults of' if was else 'open'} round {id_}", by))
+                            f"{'faults of' if was else 'open'} round {id_}", by)
             _reread(d)
     return {**row, "committed": bool(done)}
 

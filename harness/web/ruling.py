@@ -141,24 +141,26 @@ def save(request: Request, body: Save):
     from ..answers import answer, dismiss, doubted
     from ..entity_batch import by_hand
     from ..names import expand
+    from ..rulings_db import one_save
     root = _root(request)
     took, refused = [], []
-    for i, a in enumerate(body.answers):
-        try:
-            got = by_hand(root, expand(a.row, root).text, a.set) if a.table == "entry" else \
-                answer(root, a.table, [a.row], a.set, commit=True, typed=True)["errors"]
-        except ValueError as e:
-            got = [str(e)]
-        if got:
-            refused += [e.removeprefix(f"{a.table} {a.row}: ") for e in got]
-        else:
-            took.append(i)
-    for a in body.dismiss:
-        refused += dismiss(root, a.table, [a.row], commit=True)["errors"]
-    # A name given its entry is answered, whatever was doubted of its needing one.
-    if not refused and any(a.table == "entry" for a in body.answers) and any(
-            (q["table"], q["row"]) == (body.table, body.row) for q in doubted(root)):
-        refused += dismiss(root, body.table, [body.row], commit=True)["errors"]
+    with one_save(root):
+        for i, a in enumerate(body.answers):
+            try:
+                got = by_hand(root, expand(a.row, root).text, a.set) if a.table == "entry" else \
+                    answer(root, a.table, [a.row], a.set, commit=True, typed=True)["errors"]
+            except ValueError as e:
+                got = [str(e)]
+            if got:
+                refused += [e.removeprefix(f"{a.table} {a.row}: ") for e in got]
+            else:
+                took.append(i)
+        for a in body.dismiss:
+            refused += dismiss(root, a.table, [a.row], commit=True)["errors"]
+        # A name given its entry is answered, whatever was doubted of its needing one.
+        if not refused and any(a.table == "entry" for a in body.answers) and any(
+                (q["table"], q["row"]) == (body.table, body.row) for q in doubted(root)):
+            refused += dismiss(root, body.table, [body.row], commit=True)["errors"]
     s = _sitting(request)
     if not refused:
         s.answered(body.kind, body.table, body.row)
