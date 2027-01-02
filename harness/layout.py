@@ -30,6 +30,7 @@ import re
 from collections.abc import Iterable
 from functools import cache
 from pathlib import Path
+from typing import Any
 
 from . import picture_names
 from .langs import NOT_LANGUAGES, base, is_known
@@ -143,6 +144,9 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
         _refuse(p, f"`reader` names the agent this text's reading pass dispatches, "
                    f"by its file's name, or absent for {DEFAULT_READER}; "
                    f"got {rec['reader']!r}")
+    if "issues_before" in rec and not _is_before(rec["issues_before"]):
+        _refuse(p, "`issues_before` is {\"n\": how many, \"until\": \"YYYY-MM-DD\", "
+                   f"\"basis\": what it was worked out from}}; got {rec['issues_before']!r}")
     for field_ in ("masterless", "omit"):
         for ref in rec.get(field_, ()):
             if not (isinstance(ref, str) and REF_RE.match(ref)):
@@ -597,6 +601,20 @@ def publish(root: Path) -> str | None:
     """What the manifest says about putting this text on the public site. A text that
     says nothing stays off it."""
     return project(root).get("publish")
+
+
+def _is_before(said: Any) -> bool:
+    return (isinstance(said, dict) and set(said) == {"n", "until", "basis"}
+            and type(said["n"]) is int and said["n"] > 0
+            and re.fullmatch(r"\d{4}-\d\d-\d\d", str(said["until"])) is not None
+            and isinstance(said["basis"], str) and bool(said["basis"].strip()))
+
+
+def issues_before(root: Path) -> dict | None:
+    """What the editor found in this text before there was a tracker to file it in, worked out
+    once from the record: `{n, until, basis}`. The one count on the front page nothing
+    recounts."""
+    return project(root).get("issues_before")
 
 
 def epub(root: Path) -> bool:

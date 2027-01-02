@@ -13,14 +13,12 @@
 >
 > — [Aristotle, *Politics* 1253b (trans. William Ellis, adapted)](https://www.gutenberg.org/cache/epub/6762/pg6762-images.html#link2HCH0004)
 
-Annotated digital editions of public-domain ethnographies:
-the text reproduced as printed,
-with its entities -
-people, places, rivers, species, institutions -
-identified and cross-referenced, native-language forms indexed,
-and the whole linked outward to modern databases, taxonomies, and gazetteers.
+Plectrum Press publishes public-domain ethnographies as annotated web editions.
+Each book is transcribed from scans and set anew for the screen.
+An encyclopedia covers the people, places and things it names, and a lexicon its native words.
+Entries link to Wikidata, Wikipedia and GeoNames.
 
-In order to produce
+The aim is to produce
 
 1. Quality editions of the originals that read, spread, and index well on the Web,
 providing inline all necessary context for their comprehension.

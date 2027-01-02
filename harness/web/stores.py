@@ -131,7 +131,7 @@ def _work(root: str, _key: bytes) -> dict:
     if not p.exists():
         return {"title": Path(root).resolve().name, "short": Path(root).resolve().name,
                 "author": "", "date": "",
-                "sources": [], "licences": [], "subtitle": "", "author_parts": [],
+                "scans": [], "sources": [], "licences": [], "subtitle": "", "author_parts": [],
                 "origin": "", "licence_urls": [], "publishers": [], "places": [],
                 "series": [], "parts": {}}
     doc = etree.parse(str(p))
@@ -181,10 +181,14 @@ def _work(root: str, _key: bytes) -> dict:
                                    else attr(b, f"{tei}date", "when")}
                       for b in doc.iterfind(f".//{tei}listBibl[@type='parts']/{tei}bibl")
                       if b.get("n")},
-            # What this edition grants sits in a `<licence>`; a paragraph of
-            # `<availability>` itself is what the edition took from someone else.
-            "sources": [_header_html(el) for el in doc.iterfind(
-                f".//{tei}availability/{tei}p")],
+            # What this edition grants sits in a `<licence>`; a `<bibl>` in a paragraph of
+            # `<availability>` itself is what the edition took from someone else: of type
+            # `scans`, what the book was read from. A paragraph with none only leads in.
+            "scans": [_header_html(el) for el in doc.iterfind(f".//{tei}availability/{tei}p")
+                      if el.find(f"{tei}bibl[@type='scans']") is not None],
+            "sources": [_header_html(el) for el in doc.iterfind(f".//{tei}availability/{tei}p")
+                        if el.find(f"{tei}bibl") is not None
+                        and el.find(f"{tei}bibl[@type='scans']") is None],
             "licences": [_header_html(el) for el in doc.iterfind(
                 f".//{tei}availability/{tei}licence//{tei}p")]}
 

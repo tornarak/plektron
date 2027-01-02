@@ -62,6 +62,7 @@
   {% if cover %}{{ pic.picture(cover, cover.caption or work.title, 'index-cover') }}{% endif %}
   {% for href, words in epubs %}<p class='download'><a href='{{ href }}' download>Download the edition as an EPUB{{ words }}</a></p>{% endfor %}
   {% if tei %}<p class='download'><a href='{{ tei }}' download>Download the text as TEI XML</a></p>{% endif %}
+  {% if home %}<p class='download'><a href='{{ home }}#sources'>Sources and licences</a></p>{% endif %}
 </div>
 {{ tr.disclaimer(translators) }}
 {% if refs %}

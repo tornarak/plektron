@@ -189,11 +189,14 @@ def page_state(ref: str, root: Path = Path("."),
 
 def survey(refs: list[str], root: Path = Path("."),
            tick: Callable | None = None) -> list[dict]:
-    """`page_state` over many refs, reading the split lists once."""
+    """`page_state` over many refs, reading each list once."""
+    from .look import look
     from .parallel import ptrack
     from .zones import agents_kinds, load_splits
     splits, agents = load_splits(root), agents_kinds(root)
-    return [page_state(r, root, splits, agents) for r in ptrack(refs, tick)]
+    # `readings` asks for the lists again on every page: twenty seconds of *The Koryak*.
+    with look():
+        return [page_state(r, root, splits, agents) for r in ptrack(refs, tick)]
 
 
 def tally(rows: list[dict]) -> list[dict]:

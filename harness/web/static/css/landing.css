@@ -26,18 +26,20 @@ body.landing footer a:hover, body.landing footer a:focus-visible { color:var(--f
             stroke:var(--sel); stroke-width:1.5; pointer-events:none }
 .texts { list-style:none; margin:0; padding:0 }
 .texts li { margin:0 0 1.5rem }
-/* A series' volumes down the margin, a volume with no text here a grey box in its place. */
+/* A series' volumes down the margin, a volume nobody has begun a grey box in its place. */
 .numbered li { display:grid; grid-template-columns:3.5rem minmax(0,1fr); column-gap:1rem }
 .text-vol { font-size:1.75rem; line-height:1.2; text-align:right }
 .text-part { display:block; color:var(--dim); font-size:.9rem }
 .blank .text-vol { color:var(--dim) }
-.text-tbd { display:grid; place-items:center; max-width:18rem; height:5rem; color:var(--dim);
+.text-none { display:grid; place-items:center; max-width:18rem; height:5rem; color:var(--dim);
             letter-spacing:.1em; background:color-mix(in srgb, var(--dim) 20%, transparent) }
 .text { display:flex; flex-wrap:wrap; gap:1rem 1.25rem; align-items:flex-start }
 .text + .text { margin-top:1.25rem }
 .text-about { flex:1 1 11rem; min-width:0 }
 .text-cover { flex:0 1 18rem; margin:0; max-width:100% }
-.text-under { flex-wrap:nowrap; gap:1rem; font-size:.9rem }
+/* The title shares a row with its small picture, and the bars go under both. */
+.text-under { gap:1rem; font-size:.9rem }
+.text-under .text-about { flex-basis:calc(100% - 8rem) }
 .text-under .text-title { font-size:1.1rem; margin-bottom:.2rem }
 .text-thumb { flex:0 0 7rem }
 .text-cover img, .text-thumb img { display:block; width:100%; height:auto; border:1px solid var(--rule);
@@ -46,6 +48,27 @@ body.landing footer a:hover, body.landing footer a:focus-visible { color:var(--f
 .text-title { display:block; font-size:1.75rem; line-height:1.2; margin-bottom:.35rem }
 .text-by, .text-state { display:block }
 .text-state { color:var(--dim); font-size:.9rem }
+/* How far a book has got: a table of bars, a stage a bar and a rank a colour, its words on it.
+   White on dark in both themes, the empty part of a bar too. */
+.stages { flex:1 1 100%; list-style:none; margin:0; padding:0; border:1px solid var(--fg);
+          font:700 .85rem/1.3 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace }
+p.stages { border:0 }
+.texts .stages li { display:flex; align-items:center; position:relative; min-height:2.25rem;
+                    margin:0; padding:.3rem .5rem; color:#fff; background:#3b3b3b }
+.texts .stages li + li { border-top:1px solid #fff }
+.bar { position:absolute; inset:0; display:flex }
+.bar i { flex:none }
+.label { position:relative }
+.by-ed { background:#a8123e }
+.by-gt { background:#0b6431 }
+.by-llm { background:#1a43ad }
+.by-mz { background:#7d4300 }
+.key { color:var(--dim); font-size:.85rem }
+.key b { padding:.1rem .3rem; color:#fff; font-family:ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace }
+#sources { font-size:.9rem }
+#sources h3 { margin:1.25rem 0 .25rem; font-size:1rem }
+#sources p { margin:.5rem 0 }
+.whose { font-style:italic }
 .text-notes { margin-top:1.5rem; color:var(--dim); font-size:.85rem }
 .text-notes + .text-notes { margin-top:.5rem }
 .text-notes summary { cursor:pointer }

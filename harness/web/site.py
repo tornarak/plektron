@@ -1,6 +1,7 @@
 """`site build` — every published text, and the landing page above them.
 
-`OUT/index.html` lists the texts; each sits at `OUT/<workspace>/<text>/`, the
+`OUT/index.html` lists every text of a workspace that publishes one, with how far each has got
+(`harness/progress.py`); each published one sits at `OUT/<workspace>/<text>/`, the
 prefix `layout.site_base` gives it, written by `build.build` unchanged. A text says
 it is published in its own manifest (`layout.publish`), so the choice is tracked.
 
@@ -38,7 +39,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from .. import layout, tei_html
+from .. import layout, progress
 from . import STATIC, mapshots, meta, stores, templates
 from .build import OUT_MARK, _stub, build
 
@@ -319,14 +320,70 @@ def _sitemaps(out: Path, published: list[Path]) -> None:
         + f"\nSitemap: {root_url[0]}//{root_url[2]}/sitemap.xml\n", encoding="utf-8")
 
 
-def landing_html(repo: Path, texts: list[Path]) -> str:
-    """The page that lists these texts by workspace: the public ones for a build, and every
-    one of the workspace for the live server (`shelf`), where one that is not public says so.
+#: Where the front page keeps the picture of a text the site does not hold.
+COVERS = Path("static") / "covers"
+
+
+def _unserved(root: Path, bases: set[str], out: Path | None) -> dict | None:
+    """The picture of a text the site does not hold, written beside the front page, and its
+    credit's link gone where that leads to a page the site has not got. None where there is
+    no picture to cut: a text in preparation stops no build."""
+    from .. import edition_ui, pictures
+    from .edition import COVER_WIDTHS, declared
+
+    pic = declared(root, layout.site_base(root))
+    if pic is None or not pic.get("local"):
+        return pic
+    path = pictures.source_path(pic["image"], root)
+    if path is None:
+        return None
+    name = f"{layout.stem(root)}-{COVER_WIDTHS[0]}.jpg"
+    try:
+        data = edition_ui.leaf_thumb(path, COVER_WIDTHS[0])
+    except OSError:
+        return None
+    if out is not None:
+        (out / COVERS).mkdir(parents=True, exist_ok=True)
+        (out / COVERS / name).write_bytes(data)
+    there = not pic.get("inside") or any(pic["page"].startswith(f"{b}/") for b in bases)
+    return pic | {"thumb": f"/{(COVERS / name).as_posix()}", "page": pic["page"] if there else ""}
+
+
+def _stages(got: dict | None) -> list[dict] | None:
+    """A text's count as the page prints it."""
+    if got is None:
+        return None
+    total = got["pages"]
+    return [{"name": s["name"], "bar": progress.bar(s, total),
+             "label": progress.label(s, total)} for s in got["stages"]]
+
+
+def _alike(texts: list[dict], field_: str) -> list[dict]:
+    """What the texts' headers state, `{html, books}`, one that several word alike said once.
+    `books` names whose it is where it is not all of theirs; one they word apart is there as
+    each has it, so that the difference shows."""
+    whose: dict[str, list[str]] = {}
+    for t in texts:
+        for html in t["work"][field_]:
+            whose.setdefault(html, []).append(t["work"]["short"])
+    return [{"html": h, "books": [] if len(b) == len(texts) else b} for h, b in whose.items()]
+
+
+def landing_html(repo: Path, texts: list[Path], counts: dict[Path, dict] | None = None,
+                 out: Path | None = None) -> str:
+    """The page that lists these texts by workspace, with how far each has got by `counts`
+    (`progress.count`'s; one not there is still being counted).
+
+    With `out` it is the public page, written there: a text that is not published is shown
+    and not linked. Without, it is the live server's (`shelf`), which has them all.
 
     A text's picture is the one it serves itself (`edition.cover`), and its place in its
     series is `_slots`'."""
     from .edition import declared
 
+    public = [r for r in texts if layout.publish(r)]
+    bases = {layout.site_base(r) for r in public}
+    counts = counts or {}
     prose = Path(repo) / LANDING_PROSE
     if not prose.is_file():
         raise ValueError(f"{prose}: the landing page's prose is not there")
@@ -334,15 +391,16 @@ def landing_html(repo: Path, texts: list[Path]) -> str:
     for root in texts:
         # `build_site` refuses one in no workspace; the live server may have it alone.
         ws = layout.workspace_root(root) or root
-        pages = tei_html.readable(root)
+        linked = out is None or root in public
         groups.setdefault(ws, {"title": _workspace(ws).get("title") or ws.name,
                                "name": ws.name, "texts": []})["texts"].append({
             "stem": layout.stem(root),
-            "image": declared(root, layout.site_base(root)),
-            "url": layout.site_base(root) + "/",
+            "image": (declared(root, layout.site_base(root)) if linked
+                      else _unserved(root, bases, out)),
+            "url": layout.site_base(root) + "/" if linked else "",
             "work": stores.work(root),
-            "pages": len(pages),
-            "public": bool(layout.publish(root)),
+            "public": root in public,
+            "progress": _stages(counts.get(root)),
         })
     for ws, group in groups.items():
         group["rows"] = _slots(ws, group["texts"])
@@ -350,9 +408,9 @@ def landing_html(repo: Path, texts: list[Path]) -> str:
         group["texts"] = [t for row in group["rows"] for t in [*row["texts"], *row["under"]]]
     text = prose.read_text(encoding="utf-8")
     # The site's address, where every published text's header agrees on one.
-    origins = {stores.work(r)["origin"] for r in texts} - {""}
+    origins = {stores.work(r)["origin"] for r in public} - {""}
     origin = origins.pop() if len(origins) == 1 else ""
-    pictured = next((p for r in texts
+    pictured = next((p for r in public
                      if (p := declared(r, layout.site_base(r)))), None)
     site_meta = {
         "description": meta.clip(meta.lead(meta.first_paragraph(text))),
@@ -363,17 +421,27 @@ def landing_html(repo: Path, texts: list[Path]) -> str:
         "site_name": meta.SITE_NAME,
     }
     return templates.env.get_template("site/index.html").render(
-        prose=text, meta=site_meta,
-        workspaces=[groups[ws] for ws in sorted(groups)])
+        prose=text, meta=site_meta, workspaces=[groups[ws] for ws in sorted(groups)],
+        said={f: _alike([t for ws in sorted(groups) for t in groups[ws]["texts"] if t["url"]], f)
+              for f in ("licences", "scans", "sources")})
 
 
-def _landing(repo: Path, out: Path, published: list[Path]) -> None:
-    """The landing page, its assets and the sitemaps. Rewritten every run, since the
-    counts on it change without any text needing a rebuild."""
-    html = landing_html(repo, published)
-    # Nothing writes this folder, but the site root is never cleared, so one left by an
-    # older build would go on being uploaded.
-    shutil.rmtree(out / "static" / "covers", ignore_errors=True)
+def _counted(published: list[Path]) -> dict[Path, dict]:
+    """Every text the front page lists, each counted again: a count moves without its text
+    needing a rebuild. **Before any text is built**: keeping one may make a text's `mz/`,
+    which after its build would be something newer than it."""
+    counts = {}
+    for root in sorted({t for r in published for t in layout.workspace_texts(r)}):
+        counts[root] = progress.count(root)
+        progress.keep(root, counts[root])
+    return counts
+
+
+def _landing(repo: Path, out: Path, published: list[Path], counts: dict[Path, dict]) -> None:
+    """The landing page, its assets and the sitemaps. Rewritten every run."""
+    # The site root is never cleared, so a cover no longer shown would go on being uploaded.
+    shutil.rmtree(out / COVERS, ignore_errors=True)
+    html = landing_html(repo, list(counts), counts, out)
     (out / "index.html").write_text(html, encoding="utf-8")
     (out / "404.html").write_text(templates.env.get_template("site/404.html").render(),
                                   encoding="utf-8")
@@ -430,6 +498,7 @@ def build_site(repo: Path, out: Path, force: bool = False, jobs: int | None = No
     rep = SiteReport(out=out)
     dests = {r: out / layout.site_base(r).lstrip("/") for r in published}
     _withdraw(out, {d.resolve() for d in dests.values()}, rep)
+    counts = _counted(published)
 
     for root in roots:
         name = layout.site_base(root).lstrip("/")
@@ -455,5 +524,5 @@ def build_site(repo: Path, out: Path, force: bool = False, jobs: int | None = No
         (dest / STAMP).write_text(_stamp_text(base), encoding="utf-8")
         rep.rows.append({"text": name, "state": "built", "why": why})
 
-    _landing(repo, out, published)
+    _landing(repo, out, published, counts)
     return rep

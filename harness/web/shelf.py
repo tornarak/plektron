@@ -104,13 +104,19 @@ class Shelf:
     def _front(self, path: str) -> Response:
         """What belongs to no one book: the page that lists them, which is the public site's
         (`site.landing_html`), and their rows for the omnibar."""
+        from .. import progress
         from . import omnibar, stores
         from .site import landing_html
         if path == "/favicon.ico":
             return FileResponse(STATIC / "site" / "favicon.ico")
         books = self.books()
         if path == "/":
-            return HTMLResponse(landing_html(layout.repo_root(), list(books.values())),
+            roots = list(books.values())
+            counts = {r: got for r in roots if (got := progress.kept(r))}
+            # Only the server a person runs: a count is minutes of every core.
+            if self.server is not None:
+                progress.refresh(roots)
+            return HTMLResponse(landing_html(layout.repo_root(), roots, counts),
                                 headers={"cache-control": "no-cache"})
         works = [(base, root, stores.work(root)) for base, root in books.items()]
         # By the name its own pages have at the top, then its title where that is another.

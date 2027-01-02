@@ -181,8 +181,10 @@ def _hyphens(root: Path, refs: list[str]) -> list[dict]:
     out: dict[str, dict] = {}
     for r in unsettled(root, [r for r in refs if r in have]):
         name = keyed(r["word"], root)
-        out.setdefault(name.lower(), {"row": name.replace("{", "").replace("}", ""), **r,
-                                      "write_as": name})
+        row = out.setdefault(name.lower(), {"row": name.replace("{", "").replace("}", ""), **r,
+                                            "write_as": name, "refs": []})
+        if r["ref"] not in row["refs"]:
+            row["refs"].append(r["ref"])
     return list(out.values())
 
 

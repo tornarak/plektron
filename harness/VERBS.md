@@ -2899,11 +2899,11 @@ PP-NNN           page refs, any number
 
 ## site
 
-The public site: every published text, under one landing page. A repo-level group,
+The public site: every published text, under one landing page that shows how far every book has got. A repo-level group,
 because it has no single text to be run inside; `--root` names the repo.
 
 ### site build OUT
-**Does** write the public site to `OUT`: `index.html`, the landing page (the prose in `site/landing.html`, then each workspace and its texts, with each text's page counts and the sources, then the licences, of its header), and each text whose `project.json` says `publish` at `OUT/<workspace>/<text>/`, as `edition build` writes it. `"publish": "edition"` publishes the text's `tei/`; absent keeps it off the site. `"image": {"image": "fig:BOOK-PP-NNN/key", "image-caption": …}`, a picture named as every one is (`docs/edition.md`, "Pictures"), is the text's own — on the landing page, at the head of the text's own index, and as the link-preview image of the index, its pages, and any chapter `edition/chapter_images.json` gives none of its own (same shape, keyed by ToC id, served at `<base>/cover/<toc-id>-1200.jpg`), all served by the text at `<base>/cover-{640,1200}.jpg`; a declared figure with no crop refuses the run before anything builds. An entity's preview is its map, at `<base>/map/<id>.png`, which needs `node` and Chromium on `PATH`; without them it has none, and is otherwise its own picture.
+**Does** write the public site to `OUT`: `index.html`, the landing page (the prose in `site/landing.html`, then every text of each workspace that publishes one, published or not, with how far it has got, `site progress`'s count made afresh; then the licences, scans and sources of the published ones' headers, what several word alike said once), and each text whose `project.json` says `publish` at `OUT/<workspace>/<text>/`, as `edition build` writes it. `"publish": "edition"` publishes the text's `tei/`; absent keeps it off the site. `"image": {"image": "fig:BOOK-PP-NNN/key", "image-caption": …}`, a picture named as every one is (`docs/edition.md`, "Pictures"), is the text's own — on the landing page, at the head of the text's own index, and as the link-preview image of the index, its pages, and any chapter `edition/chapter_images.json` gives none of its own (same shape, keyed by ToC id, served at `<base>/cover/<toc-id>-1200.jpg`), all served by the text at `<base>/cover-{640,1200}.jpg`; a declared figure with no crop refuses the run before anything builds. An entity's preview is its map, at `<base>/map/<id>.png`, which needs `node` and Chromium on `PATH`; without them it has none, and is otherwise its own picture.
 **Reads** what `edition build` reads for each stale text, `project.json` and `workspace.json`, `site/landing.html`, and the mtime of everything upstream. **Writes** `OUT`, derived: no `--commit`. **Exit** 0 clean / 1 if any text's build refused anything, which means do not upload this.
 **Note** **`OUT` is never cleared.** It refuses a non-empty `OUT` without `.edition-site`, the mark a site build leaves, and an `OUT` inside a text, a workspace or `harness/`. Each stale text clears only its own folder. A folder holding `.edition-build` that no text publishes now is removed and reported `withdrawn`; a folder without that mark is left alone.
 **Note** **a text is fresh** only with a `.edition-built` stamp, which only a build with no refused row leaves, recording this run's base and drafts, and with every upstream path strictly older than its `.edition-build` mark, which goes down before the build reads anything. A tie rebuilds. **Upstream** is the whole text less `train/` and `pdfs/`, its workspace less `models/` and the other texts, and `harness/` less `tests/` and `harness/web/static/`, plus `uv.lock`; `__pycache__` never counts. Directories count, so a deletion is seen. `harness/web/site.py` says why the set is that wide. No render reads `harness/web/static/`, so a fresh text takes a new copy of it each run and an edit there rebuilds nothing; a file gone from it does rebuild, since a page may still link it.
@@ -2914,6 +2914,18 @@ because it has no single text to be run inside; `--root` names the repo.
 OUT       the directory to write the site into
 --force   rebuild every published text, whatever the timestamps say
 --jobs N  worker **processes** for the crawl; 1 crawls in this process and builds no pool [cores, capped]
+--root --json --toon --pager
+```
+**Note** a text that is not published is on the landing page with its title, author, date, picture and count, and no link to anything the site does not hold. Its picture is written to `OUT/static/covers/`; one that cannot be cut is left out and refuses nothing.
+
+### site progress [TEXT ...]
+**Does** counts how far each book has got, in the words of the front page: the pages of text zoned, transcribed, ruled, translated where the book keeps translations, and proofread, with how much each rank did: `802/802 zoned (1 #gt, 801 #llm)`. About a minute for the longest book.
+**Reads** what `corpus state` reads; what `ruling open` reads, for the pages built; `tei/`, for the rank of each mark; `review/_rounds/issues/`, which is not in git; the issues; `issues_before` in `project.json`. **Writes** the count to each book's `mz/progress.json`, derived: no `--commit`. **Exit** always 0. Measurement never gates.
+**Note** **a page is ruled** where it is built and no `band`, `page_join`, `note_runover`, `compound`, `word`, `hyphen` or `which_entry` question stands on it, counted against every page it stands on. `no_entry` is not one: a name without an entry is no backlog. The ranks beside it are of marks (`@resp`), not pages.
+**Note** **`proofread` is the pages agents' rounds have been over**, and the ranks beside it are of the issues filed: the editor's own reading leaves no record. `no round recorded` is said of a machine without the rounds as of a book that has had none.
+```
+TEXT   a text's folder; any number
+--all  every text
 --root --json --toon --pager
 ```
 

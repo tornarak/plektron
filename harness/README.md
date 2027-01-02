@@ -1206,9 +1206,11 @@ request bodies. Five things in it are load-bearing:
 `publish` (`layout.publish`), built by `harness/web/build.py` at its own prefix, under
 a landing page from `harness/web/templates/site/index.html` and the prose in
 `site/landing.html`. That page sets a workspace's texts in the order of their series, a
-numbered grey box for a volume with none here: `workspace.json` gives the `series` its
+numbered grey box, *Not started*, for a volume with none here: `workspace.json` gives the `series` its
 `title` and how many `volumes`, each text's header its volume and part, and `under`,
 `{stem: stem}`, sets a text of no volume small beneath another.
+Every text of a workspace that publishes one is there, one that is not published without a
+link; `out` tells `landing_html` it is writing the public page.
 It rebuilds a text only if something upstream is newer than the last clean build.
 The rule and what it cannot see are in its docstring. It also writes the sitemaps
 and `robots.txt`, from the pages on disk rather than the crawl, so a fresh text's
@@ -1467,6 +1469,11 @@ corrected since inside one cell is followed, `_followed`), or
 that would cut something the generator marked in two. `report` is `ruling patch`:
 drafts in `review/PP-NNN/patches/`, checked as the store checks them, installed
 with `--commit`.
+
+**`progress.py`** — how far each book has got, for the front page and `site progress`. It counts
+nothing a second way: stages are `pipeline.survey`'s, open questions `questions.ask`'s. The live
+server shows the last count, kept in `mz/progress.json`, and has another made in a process of
+its own, because a count holds the book still (`text.held`) while saves come in.
 
 **`pipeline.py`** — the lifecycle census: where each page has got to across every
 store at once, on one ladder (`scanned` → `zoned-mz` → `zoned-gt` → `ocr-mz` →

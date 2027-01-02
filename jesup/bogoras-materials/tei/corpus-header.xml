@@ -60,9 +60,9 @@
         The words below are printed by the site and the EPUB, so they are written
         for a reader and name no file. CC BY covers the TEI encoding and structural
         decisions, edition/translations/, the entity records, the indices and the
-        annotation layer. The full list of geodata sources, and what each obliges,
-        is in The Chukchee's header and in edition/geo/SOURCES.md; the three here
-        oblige attribution wherever the data is shown, and the reading view shows it.
+        annotation layer. The list of sources is The Chukchee's, word for word, since the
+        two share the encyclopedia and the atlas; edition/geo/SOURCES.md says what each
+        obliges.
       -->
       <authority>Plectrum Press</authority>
       <ptr target="https://plectrum.press/"/>
@@ -78,18 +78,26 @@
             the lexicon, the indices, the links and the mark-up. Where the two cannot be told apart, credit
             the edition.</p>
         </licence>
-        <p>The maps and the positions of places come from the sources below, among others,
-          each on its own terms.</p>
+        <p>
+          <bibl type="scans"><title>Materials for the Study of the Chukchi Language and Folklore</title>
+          was read from Google Books' scans of the Oxford copy,
+          <ref target="https://books.google.com/books?id=62pLCLgygl0C">books.google.com/books?id=62pLCLgygl0C</ref>,
+          with the University of California's beside them,
+          <ref target="https://books.google.com/books?id=pF5AAQAAMAAJ">books.google.com/books?id=pF5AAQAAMAAJ</ref>.</bibl>
+        </p>
+        <p>The maps, the positions of places and the encyclopedia's pictures come from the
+          sources below, each on its own terms.</p>
         <p>
           <bibl><title>Atlas of the World's Languages</title>, 2nd edn., ed.
           <author>R. E. Asher</author> and <author>Christopher J. Moseley</author>,
-          Routledge <date>2007</date>, via Glottography
-          <ref target="https://github.com/Glottography/asher2007world">asher2007world</ref>.
+          Routledge <date>2007</date>, by way of Glottography's
+          <ref target="https://github.com/Glottography/asher2007world">asher2007world</ref>: where each
+          language is spoken.
           <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>.</bibl>
         </p>
         <p>
           <bibl><title>GeoNames</title>,
-          <ref target="https://www.geonames.org/">geonames.org</ref>.
+          <ref target="https://www.geonames.org/">geonames.org</ref>: positions of places.
           <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>.</bibl>
         </p>
         <p>
@@ -101,8 +109,34 @@
         <p>
           <bibl><title>OpenStreetMap</title>,
           <ref target="https://www.openstreetmap.org/">openstreetmap.org</ref>,
-          © OpenStreetMap contributors.
+          © OpenStreetMap contributors: a check on positions found by hand.
           <hi rend="bold"><ref target="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Wikidata</title>,
+          <ref target="https://www.wikidata.org/">wikidata.org</ref>: positions of places, and
+          which picture goes with an entry.
+          <hi rend="bold"><ref target="https://creativecommons.org/publicdomain/zero/1.0/">CC0
+          1.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Wikimedia Commons</title>,
+          <ref target="https://commons.wikimedia.org/">commons.wikimedia.org</ref>: the
+          encyclopedia's pictures, which are not part of this edition. Each has its own
+          licence, given with its author beneath the picture.</bibl>
+        </p>
+        <p>
+          <bibl><title>Operational Navigation Charts</title>, US Defense Mapping
+          Agency, sheets C-7, C-8, D-8, D-9, D-10 and E-10, as scanned by the
+          Perry-Castañeda Library Map Collection, University of Texas,
+          <ref target="https://maps.lib.utexas.edu/maps/onc/">maps.lib.utexas.edu/maps/onc/</ref>:
+          positions read off by hand. A work of the United States Government,
+          <hi rend="bold">not under copyright</hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Natural Earth</title>,
+          <ref target="https://www.naturalearthdata.com/">naturalearthdata.com</ref>: coastlines,
+          regions and seas. <hi rend="bold">Public domain</hi>.</bibl>
         </p>
       </availability>
     </publicationStmt>

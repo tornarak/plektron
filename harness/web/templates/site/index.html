@@ -6,11 +6,21 @@
 <title>Plectrum Press</title>
 {% import "edition/_picture.html" as pic %}
 {% macro about(t) %}<div class="text-about">
-      <a class="text-title" href="{{ t.url }}">{{ t.work.title }}</a>
+      {% if t.url %}<a class="text-title" href="{{ t.url }}">{{ t.work.title }}</a>{% else
+        %}<span class="text-title">{{ t.work.title }}</span>{% endif %}
       {% if t.work.author or t.work.date %}<span class="text-by">{{ t.work.author }}{%
         if t.work.author and t.work.date %}, {% endif %}{{ t.work.date }}</span>{% endif %}
-      <span class="text-state">{{ t.pages }} page{{ '' if t.pages == 1 else 's' }}{% if not t.public %} · not on the public site{% endif %}</span>
+      {% if not t.public %}<span class="text-state">In preparation{%
+        if t.url %} · not on the public site{% endif %}</span>{% endif %}
       </div>{% endmacro %}
+{# How far a book has got: a bar a stage, and on it in words all that the bar says. #}
+{% macro stages(t) %}{% if t.progress %}<ul class="stages">
+      {% for s in t.progress %}<li><span class="bar">{% for rank, share in s.bar
+        %}<i class="by-{{ rank }}" style="width:{{ share }}%"></i>{% endfor %}</span><span class="label">{{ s.label }}</span></li>
+      {% endfor %}</ul>{% else %}<p class="stages text-state">Counting its pages. Reload in a few minutes.</p>{% endif %}{% endmacro %}
+{% macro cover(t, img) %}{% if t.url %}<a href="{{ t.url }}">{{ img }}</a>{% else %}{{ img }}{% endif %}{% endmacro %}
+{# A header's statement, and whose it is where it is not every book's. #}
+{% macro stated(s) %}<p>{% if s.books %}<span class="whose">{{ s.books | join(', ') }}:</span> {% endif %}{{ s.html | safe }}</p>{% endmacro %}
 {# `site._landing`'s; an absent field prints no tag. #}
 {% if meta.description %}<meta name="description" content="{{ meta.description }}">
 <meta property="og:description" content="{{ meta.description }}">{% endif %}
@@ -40,48 +50,52 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
 {% for ws in workspaces %}
 <section id="{{ ws.name }}">
   <h2>{{ ws.title }}</h2>
+  <p class="key"><b class="by-ed">#ed</b> by the editor, <b class="by-gt">#gt</b> checked by a person against the scan,
+    <b class="by-llm">#llm</b> by a model, <b class="by-mz">#mz</b> by rule.</p>
   <ol class="texts{% if ws.rows[0].vol %} numbered{% endif %}">
   {% for row in ws.rows %}
     <li{% if not row.texts %} class="blank"{% endif %}>
       {% if row.vol %}<div class="text-vol"><span class="visually-hidden">Volume </span>{{ row.vol }}{%
         if row.part %} <span class="text-part">Part {{ row.part }}</span>{% endif %}</div>{% endif %}
       <div class="text-slot">
-      {% if not row.texts %}<div class="text-tbd">TBD</div>{% endif %}
+      {% if not row.texts %}<div class="text-none">Not started</div>{% endif %}
       {% for t in row.texts %}
       <div class="text">
-      {% if t.image %}<figure class="text-cover"><a href="{{ t.url }}"><img src="{{ t.image.thumb }}"
-        alt="{{ t.image.alt or t.image.caption or t.work.title }}"></a><figcaption>{{ pic.credit(t.image) }}</figcaption></figure>{% endif %}
+      {% if t.image %}{% set img %}<img src="{{ t.image.thumb }}"
+        alt="{{ t.image.alt or t.image.caption or t.work.title }}">{% endset %}<figure class="text-cover">{{ cover(t, img) }}<figcaption>{{ pic.credit(t.image) }}</figcaption></figure>{% endif %}
       {{ about(t) }}
+      {{ stages(t) }}
       </div>
       {% endfor %}
       {# A smaller row. Its caption is in the `alt` and the `title`, after what the picture shows. #}
       {% for t in row.under %}
-      {% set said = [t.image.alt, t.image.caption] | select | join(' ') if t.image else '' %}
+      {% set shown = [t.image.alt, t.image.caption] | select | join(' ') if t.image else '' %}
       <div class="text text-under">
-      {% if t.image %}<a class="text-thumb" href="{{ t.url }}"><img src="{{ t.image.thumb }}"
-        alt="{{ said or t.work.title }}"{% if said %} title="{{ said }}"{% endif %}></a>{% endif %}
+      {% if t.image %}{% set img %}<img src="{{ t.image.thumb }}"
+        alt="{{ shown or t.work.title }}"{% if shown %} title="{{ shown }}"{% endif %}>{% endset %}<div class="text-thumb">{{ cover(t, img) }}</div>{% endif %}
       {{ about(t) }}
+      {{ stages(t) }}
       </div>
       {% endfor %}
       </div>
     </li>
   {% endfor %}
   </ol>
-  {% for t in ws.texts %}{% if t.work.sources %}
-  <details class="text-notes">
-    <summary>Sources: {{ t.work.title }}</summary>
-    {% for p in t.work.sources %}<p>{{ p | safe }}</p>
-    {% endfor %}
-  </details>
-  {% endif %}{% if t.work.licences %}
-  <details class="text-notes">
-    <summary>Licences: {{ t.work.title }}</summary>
-    {% for p in t.work.licences %}<p>{{ p | safe }}</p>
-    {% endfor %}
-  </details>
-  {% endif %}{% endfor %}
 </section>
 {% endfor %}
+<section id="sources">
+  <h2>Sources and licences</h2>
+  {% for s in said.licences %}{{ stated(s) }}
+  {% endfor %}
+  {% if said.scans %}<h3>Scans</h3>
+  {% for s in said.scans %}<p>{{ s.html | safe }}</p>
+  {% endfor %}{% endif %}
+  {% if said.sources %}<details class="text-notes">
+    <summary>Maps, places and pictures: {{ said.sources | length }} source{{ '' if said.sources | length == 1 else 's' }}, each on its own terms</summary>
+    {% for s in said.sources %}{{ stated(s) }}
+    {% endfor %}
+  </details>{% endif %}
+</section>
 <footer><a href="https://github.com/tornarak/plektron" target="_blank" rel="noopener noreferrer"
   aria-label="The source, on GitHub" title="The source, on GitHub"><svg viewBox="0 0 16 16" width="28" height="28"
   aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38

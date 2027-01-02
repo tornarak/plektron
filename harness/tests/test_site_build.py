@@ -124,7 +124,10 @@ def test_a_text_that_declares_nothing_is_not_published(repo, tmp_path):
     rep = build_site(repo, tmp_path / "out", jobs=1)
     assert _states(rep) == {ONE: "built", TWO: "unpublished"}
     assert not (tmp_path / "out" / TWO).exists()
-    assert "text-two" not in (tmp_path / "out" / "index.html").read_text("utf-8")
+    # Its line is on the front page, and nothing there leads to it.
+    html = (tmp_path / "out" / "index.html").read_text("utf-8")
+    assert "text-two" in html and "In preparation" in html
+    assert f'href="/{TWO}' not in html and f'src="/{TWO}' not in html
 
 
 
@@ -337,9 +340,9 @@ def test_the_licence_text_is_the_headers_own_words_with_its_links(repo, tmp_path
     assert "The Koryak" in html and "Waldemar Jochelson, 1908" in html
     assert 'Applies to p &amp; more. See <a href="https://y.example/">here</a>.' in html
     assert "not for readers" not in html
-    # Two blocks, sources first, whatever order the header states them in.
-    sources, licences = html.index("Sources: The Koryak"), html.index("Licences: The Koryak")
-    assert sources < html.index("A Gazetteer") < licences < html.index("Applies to p")
+    # The licences in view, then the sources, whatever order the header states them in.
+    at = html.index('<section id="sources"')
+    assert at < html.index("Applies to p") < html.index("A Gazetteer")
 
 
 def test_the_marks_are_where_the_upload_rule_expects_them(repo, tmp_path):
@@ -535,7 +538,7 @@ def _rows(repo: Path, *names: str) -> list[tuple[str, list[str], list[str]]]:
     at = lambda el, cls: [a.get("href") for a in el.xpath(
         f'.//div[@class="{cls}"]//a[@class="text-title"]')]
     return [(" ".join("".join(li.xpath('.//div[@class="text-vol"]//text()')).split()),
-             ["TBD"] if li.xpath('.//div[@class="text-tbd"]') else at(li, "text"),
+             ["Not started"] if li.xpath('.//div[@class="text-none"]') else at(li, "text"),
              at(li, "text text-under")) for li in tree.xpath("//ol/li")]
 
 
@@ -553,10 +556,10 @@ def test_a_series_stands_in_its_order_with_its_gaps(repo):
     _workspace(repo, series=SERIES)
     assert _rows(repo, ONE, TWO) == [
         ("Volume I", [f"/{TWO}/"], []),
-        ("Volume II Part I", ["TBD"], []),
-        ("Volume II Part II", ["TBD"], []),
+        ("Volume II Part I", ["Not started"], []),
+        ("Volume II Part II", ["Not started"], []),
         ("Volume II Part III", [f"/{ONE}/"], []),
-        ("Volume III", ["TBD"], [])]
+        ("Volume III", ["Not started"], [])]
 
 
 def test_a_text_of_no_volume_stands_small_under_another(repo):
@@ -568,10 +571,82 @@ def test_a_text_of_no_volume_stands_small_under_another(repo):
     html = landing_html(repo, [repo / ONE, repo / TWO])
     assert 'alt="A plate." title="A plate."' in html and "<figcaption>" not in html
     # Where the one it goes under is not on the page, it comes after the series.
-    assert _rows(repo, TWO) == [("Volume I", ["TBD"], []), ("", [f"/{TWO}/"], [])]
+    assert _rows(repo, TWO) == [("Volume I", ["Not started"], []), ("", [f"/{TWO}/"], [])]
 
 
 def test_a_text_set_under_one_that_is_not_there_is_refused(repo):
     _workspace(repo, under={"two": "three"})
     with pytest.raises(ValueError, match="`under` names three"):
         _rows(repo, ONE, TWO)
+
+
+def _header(root: Path, title: str, *paragraphs: str, licence: str = "Free.") -> None:
+    (root / "tei").mkdir(exist_ok=True)
+    (root / "tei" / "corpus-header.xml").write_text(
+        '<teiHeader xmlns="http://www.tei-c.org/ns/1.0"><fileDesc><titleStmt>'
+        f'<title type="main">{title}</title></titleStmt><publicationStmt><availability>'
+        f'<licence target="https://x.example/"><p>{licence}</p></licence>'
+        + "".join(f"<p>{p}</p>" for p in paragraphs)
+        + "</availability></publicationStmt></fileDesc></teiHeader>", encoding="utf-8")
+
+
+SCANS = '<bibl type="scans"><title>{}</title> was read from a library.</bibl>'
+GAZETTEER = "<bibl><title>A Gazetteer</title>: places.</bibl>"
+
+
+def test_a_source_two_books_share_is_said_once_and_one_they_word_apart_twice(repo, tmp_path):
+    _header(repo / ONE, "First", SCANS.format("First"), "The maps come from these.", GAZETTEER,
+            "<bibl><title>An Atlas</title>: shapes.</bibl>")
+    _header(repo / TWO, "Second", SCANS.format("Second"), GAZETTEER,
+            "<bibl><title>An Atlas</title>: coasts.</bibl>", licence="Free, with credit.")
+    _age(repo)
+    build_site(repo, tmp_path / "out", jobs=1)
+    html = (tmp_path / "out" / "index.html").read_text("utf-8")
+    assert html.count("A Gazetteer") == 1 and html.count("An Atlas") == 2
+    assert html.count("was read from a library") == 2
+    assert "The maps come from these" not in html       # the section has words of its own
+    assert "Free." in html and "Free, with credit." in html
+
+
+def test_a_book_not_public_adds_no_source_and_a_contents_page_links_to_them(repo, tmp_path):
+    _header(repo / ONE, "First", GAZETTEER)
+    _header(repo / TWO, "Second", SCANS.format("Second"), licence="Its own.")
+    _publish(repo / TWO, None)
+    _age(repo)
+    build_site(repo, tmp_path / "out", jobs=1)
+    html = (tmp_path / "out" / "index.html").read_text("utf-8")
+    assert "Second" in html and "was read from" not in html and "Its own." not in html
+    index = tmp_path / "out" / ONE / "index.html"
+    assert "href='/#sources'" in index.read_text("utf-8")
+    build(repo / ONE, tmp_path / "alone", base=f"/{ONE}")
+    assert "#sources" not in (tmp_path / "alone" / "index.html").read_text("utf-8")
+
+
+def test_a_book_not_public_shows_its_cover_from_the_front_pages_own_folder(repo, tmp_path):
+    _declare_image(repo / TWO, "two")
+    _publish(repo / TWO, None)
+    out = tmp_path / "out"
+    build_site(repo, out, jobs=1)
+    html = (out / "index.html").read_text("utf-8")
+    assert 'src="/static/covers/two-640.jpg"' in html and "A plate." in html
+    assert (out / "static" / "covers" / "two-640.jpg").is_file()
+    assert f"/{TWO}/" not in html                       # the credit would lead there
+    # One with no crop is shown without, and stops nothing.
+    (repo / TWO / "scans" / "fig-crops" / "two-1-021-001.png").unlink()
+    build_site(repo, out, jobs=1)
+    assert "covers/two" not in (out / "index.html").read_text("utf-8")
+    assert not (out / "static" / "covers").exists()
+
+
+def test_the_front_page_has_each_books_stages(repo, tmp_path):
+    _publish(repo / TWO, None)
+    build_site(repo, tmp_path / "out", jobs=1)
+    html = (tmp_path / "out" / "index.html").read_text("utf-8")
+    assert html.count("/1 transcribed") == 2 and "scanned" not in html
+    assert html.count("proofread: no round recorded") == 2
+
+
+def test_a_page_with_nothing_counted_yet_says_so(repo):
+    from harness.web.site import landing_html
+    html = landing_html(repo, [repo / ONE])
+    assert "Counting" in html and "transcribed" not in html

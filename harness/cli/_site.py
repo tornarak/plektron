@@ -9,7 +9,7 @@ from __future__ import annotations
 import sys
 
 from ..render import progress
-from ._common import JOBS_HELP_CRAWL, action, add_jobs, arg, group, opt, out
+from ._common import JOBS_HELP_CRAWL, action, add_jobs, arg, group, opt, out, require_exactly_one
 
 
 def register(cli):
@@ -29,6 +29,15 @@ def register(cli):
     opt(p, "--force", is_flag=True,
         help="rebuild every published text, whatever the timestamps say")
     add_jobs(p, processes=True, help=JOBS_HELP_CRAWL)
+
+    p = action(g, "progress", run_progress,
+               help="how far each book has got, as the front page says it: the pages "
+               "zoned, transcribed, ruled, translated and proofread, and how much each "
+               "rank did. It counts afresh and keeps the count in the book's `mz/progress.json`, which the live front page "
+               "shows. Always exit 0",
+               constraints=(require_exactly_one("texts", "all"),))
+    arg(p, "texts", metavar="TEXT", nargs=-1, help="a text's folder")
+    opt(p, "--all", is_flag=True, help="every text")
 
 
 def run_build(a) -> int:
@@ -55,3 +64,18 @@ def run_build(a) -> int:
         print(f"{log['text']}: the workers wrote {log['stderr_lines']} line(s) to "
               f"stderr: {log['stderr_log']}", file=sys.stderr)
     return 1 if rep.refused else 0
+
+
+def run_progress(a) -> int:
+    from pathlib import Path
+
+    from .. import layout
+    from .. import progress as P
+
+    rows = []
+    for root in [Path(t).resolve() for t in a.texts] or layout.texts(a.root):
+        got = P.count(root)
+        P.keep(root, got)
+        rows += [{"text": root.name, "said": P.label(s, got["pages"])} for s in got["stages"]]
+    out(a, rows, name="progress")
+    return 0

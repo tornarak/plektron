@@ -173,7 +173,7 @@ def test_the_front_page_has_every_book_and_says_which_is_not_public(two, shelf):
     layout._project.cache_clear()
     c = at(shelf)
     text = c.get("/").text
-    shown = {b: text[text.index(f'href="{site_base(b)}/"'):][:900].partition("</li>")[0] for b in two}
+    shown = {b: text[text.index(f'href="{site_base(b)}/"'):][:2500].partition("</li>")[0] for b in two}
     assert "not on the public site" in shown[other] and "not on the public" not in shown[one]
     assert "<h1>" in text
     ws = site_base(one).split("/")[1]

@@ -7,6 +7,8 @@
   "image": {"image": "fig:chukchi-1-227/005",
             "image-caption": "Chukchee Winter House at Mariinsky Post in Course of Construction. Plate XV, Fig. 3."},
   "cover": {"crop": [10, 12, 1342, 1030]},
+  "issues_before": {"n": 40, "until": "2026-12-28",
+                    "basis": "commits that say the editor found the fault (15), and the words, caption and links of the chapter read, 00f029ef4 (25), which the editor takes for their own; its 18 zones are left out"},
   "parts": [
     {
       "n": 1,
