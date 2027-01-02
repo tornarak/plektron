@@ -134,7 +134,7 @@ def run_batch(a) -> int:
     from ..dispatch import Unready
     from ..rounds import NoRound
     if (a.what in ROUNDS) != bool(a.round_):
-        raise click.UsageError("--round names the round of `entry` or `issues`, and of no other pass")
+        raise click.UsageError("--round names the round of `entry`, `words` or `issues`, and of no other pass")
     try:
         if a.jobs is not None and a.jobs < 1:
             raise click.UsageError("--jobs is how many agents at once: 1 or more")

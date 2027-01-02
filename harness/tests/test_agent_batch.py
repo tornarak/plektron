@@ -383,3 +383,10 @@ def test_the_next_agent_is_told_why_the_last_one_s_work_was_not_taken(book, monk
         notes.append(note), real(self, ref, note, *a))[1])
     send(book, monkeypatch, r1_002="once")
     assert [n for n in notes if "an agent before you did not finish" in n]
+
+
+@pytest.mark.parametrize("extra,has", [
+    (B._entry_extra, "entity list|show|add"), (B._words_extra, "ruling claim|add|change"),
+    (B._issues_extra, "issue claim|new|reply")])
+def test_an_agent_is_told_its_commands_as_its_guard_has_them(extra, has):
+    assert has in extra(Path("x"))

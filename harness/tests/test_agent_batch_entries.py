@@ -197,3 +197,24 @@ def test_a_batch_the_book_has_back_is_not_offered(book):
     (p._round(book) / "back").mkdir(parents=True, exist_ok=True)
     (p._round(book) / "back" / one).write_text("")
     assert one not in p.waiting(book)
+
+
+LANGUAGE = """| form | lang | note |
+|---|---|---|
+| Uwe'len | ckt | "the fair of {Uwe'len} where they met" |
+"""
+
+
+def test_a_round_of_words_goes_out_and_comes_home(book, monkeypatch):
+    from harness import rulings_db as db
+    line = nfd("In spring he came to the fair of Uweˊlen where they met.")
+    stores(book, "1-023", [("MainZone-P", lines_at([line]))])
+    assert run(book, "queue", "w1", "1-023", "--agent", "word", "--what", "x", "--by", MODEL,
+               "--commit") == 0
+    of = [b["id"] for b in R.load(book, "w1")["batches"]]
+    monkeypatch.setenv("STANDIN_TABLES", json.dumps({of[0]: LANGUAGE}))
+    monkeypatch.setenv("STANDIN", "{}")
+    got = B.Batch("words", book, 1, ahead=0, round_="w1").run()
+    assert [r["state"] for r in got["pages"]] == ["home"], got
+    assert [r["form"] for r in db.read(book, "language")] == [nfd("Uweˊlen")]
+    assert B.runs(book)[-1]["pass"] == "words"

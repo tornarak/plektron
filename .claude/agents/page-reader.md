@@ -129,7 +129,7 @@ which letter it is.
 
 ## Writing it
 
-`Write` the file once, whole; after that change it only with `reading set`.
+`Write` the file once, whole, every line of the page in it, changed or not; after that change it only with `reading set`.
 
 ```json
 {"contamination": {"blind": true},

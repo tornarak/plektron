@@ -91,7 +91,8 @@ A fault that is an entry's, not the page's, is filed on the entry (`issue new pl
 once, however many pages show it.
 
 **The editor's own issues on your pages** are for you to look into: open the scan, search the
-book, and say what you found with `issue reply ID '…'`. Closing one is theirs.
+book, and say what you found with
+`uv run harness issue reply ID '…' --by model:NAME --commit --root ROOT`. Closing one is theirs.
 
 # What is not yours
 

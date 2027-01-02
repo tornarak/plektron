@@ -412,6 +412,10 @@ def anywhere(root: Path, name: str) -> str:
     if not forms and name in _broken(root):
         raise Unnamed(f"{{{name}}} is part of a word broken at the end of a line: name the "
                       "whole word")
+    if not forms and (shut := next((n for i, ch in enumerate(name) if ch == "-"
+                                    and _fits(root, n := name[:i] + name[i + 1:])), "")):
+        raise Unnamed(f"{{{name}}} names no word of {where}, which has {{{shut}}}: if its hyphen "
+                      "was ruled the line's, that is its name")
     return _one(name, forms, where)
 
 

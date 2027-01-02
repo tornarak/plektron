@@ -94,7 +94,7 @@ def _size(rows: object) -> int:
 
 def _words(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[dict]]]:
     """The word agent's batches: words in the order they first occur, and the hyphens shared
-    out among them."""
+    out among them. **A word whose hyphen is asked about waits for the next round** (`cut`)."""
     words = Q.full("word", asked["word"], root)
     runs: list[list[dict]] = []
     for w in words:
@@ -178,6 +178,11 @@ def cut(root: Path, id_: str, refs: list[str], by: str, tick=None,
         if lost := sorted(names - found):
             raise NoRound(f"nothing is asked of {', '.join(lost)}: `ruling open --kind "
                           "no_entry` has each name as it is asked")
+    # A hyphen ruled `close` takes the hyphened form out of the book, and the rows another batch
+    # had written of it then named no word: all 31 such words of one round were dealt apart.
+    broken = {r["word"] for r in asked["hyphen"]}
+    held = [r for r in asked["word"] if r["form"] in broken]
+    asked["word"] = [r for r in asked["word"] if r["form"] not in broken]
     # Nobody says what a picture shows who has not seen it.
     away = [r["row"] for r in asked["picture_text"] if not r["look"]]
     asked["picture_text"] = [r for r in asked["picture_text"] if r["look"]]
@@ -193,7 +198,7 @@ def cut(root: Path, id_: str, refs: list[str], by: str, tick=None,
                 "asks": {k: [_row(root, k, r) for r in rows]
                          for k, rows in given.items()}})
     return {"round": id_, "by": by, "refs": refs, "batches": batches, "not_here": away,
-            "elsewhere": sum(map(len, skipped.values()))}
+            "after_hyphen": [r["form"] for r in held], "elsewhere": sum(map(len, skipped.values()))}
 
 
 def queue(root: Path, cut_: dict, under: Path = DIR) -> None:

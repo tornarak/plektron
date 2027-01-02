@@ -74,7 +74,7 @@ stands in, each wanting a row of its own. A meaning given without quotation mark
 neither list. Where it stands elsewhere in the
 book, by its key:
 
-    uv run harness reading lookup "{Uwe'len}" --context 2 --root jesup/bogoras-chukchee
+    uv run harness reading lookup "{Uwe'len}" "{ke'let}" --context 2 --root jesup/bogoras-chukchee
 
 # Its language
 
@@ -199,7 +199,8 @@ book gives in different places are not strung together**: `gloss` is blank, and
   2026-12-27). These languages build and inflect whole phrases, so no part of the
   translation shows what one word means by itself, however plainly the two seem to line
   up, and even where the page renders them literally, word for word. Give the phrase a row in both
-  tables, its words' keys one space apart, a comma between them kept (`{Ni_me'leu
+  tables, its words' keys as the line has them, **with every mark and every other word printed between them kept**
+  (`{Ni_me'leu
   mi_tvala'iki_n, Vahi_'yn~i_n}`), `gloss` the whole translation:
   `а̂́тты-ра́мкычһын ва́јєнӄат ва́ркын` is `собачій народъ поближе есть`. Its words never
   take that gloss or a piece of it: each has only what the book says of it alone, and
@@ -399,7 +400,7 @@ its tables; leave out a table you have no row for:
   turns it into the book's characters, and refuses a file that types them. A form
   inside any other cell is `{key}`, as the lines of your batch already have it; the
   other book's is `{chukchi:key}` or `{chukchi-materials:key}`. A hyphen row's `word` is its
-  `write_as`. A form whose `key` is blank gets no row: put it in the report. Each row is
+  `write_as`, copied exactly, in braces or without: `{pa'-nena}`, but `cat’s-cradle`. A form whose `key` is blank gets no row: put it in the report. Each row is
   decided, and written, one word at a time.
 - **The first table's `note` quotes the words that decided the language**, in straight
   double quotes, as the page sets them: three words or more, or two holding the form

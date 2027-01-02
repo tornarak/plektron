@@ -25,6 +25,14 @@ unedited. `--by` names the model they run on. A round is one book's; any number 
 once, and a question one has out is left to it. If the agent type is not available, the
 session is older than its file: ask the editor to restart it.
 
+**The words may go to DeepSeek**: queue them alone, `--agent word --by model:` and the name of
+the model in `config/deepseek.json`, without its tier. Then
+
+    uv run harness agents batch words --round ROUND --root ROOT             what it should cost
+    uv run harness agents batch words --round ROUND --commit --root ROOT    sends it
+
+A word whose hyphen is asked about is left for the next round, so queue once more after it.
+
     uv run harness ruling reconcile ROUND --root ROOT
 
 says which batches are back. One whose agent is gone is offered again with

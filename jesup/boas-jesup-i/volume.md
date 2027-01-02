@@ -133,8 +133,8 @@ compounds (`buffalo-robes`). `data/opens.json` has 8 first lines flush that the 
 (structure patches); the plates (bd `plektron-xyr`; the first, 1-041, is one picture with its title for a caption, and its
 explanation keyed a paragraph to a figure); entries; `tei generate`.
 
-`scratch/jesup-i/words_ds.py` sends word batches to DeepSeek. Its agents' copy reads this book's live `project.json`:
-**do not change that file while a run is out** (2027-01-01: 23 batches lost their commands for ten minutes).
+`harness agents batch words --round ROUND` sends word batches to DeepSeek. It takes the place of `scratch/jesup-i/words_ds.py`,
+whose agents read this book's live `project.json`: 23 batches lost their commands for ten minutes (2027-01-01).
 
 **The cover** is the painting on a boulder near Spences Bridge, Plate XIX, Fig. 1 (4-246), whole (the editor, 2027-01-01).
 

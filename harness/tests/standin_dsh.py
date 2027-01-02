@@ -57,7 +57,7 @@ def enter(batch, text):
     """A round's batch filed with the command its claim printed, if the guard has nothing against."""
     table = json.loads(os.environ["STANDIN_TABLES"])[batch]
     Path(re.search(r"^ *write: \"?([^\"\n]+)", text, re.M)[1]).write_text(table, encoding="utf-8")
-    then = re.search(r"uv run harness (entity add [^\"\n]+)", text)[1]
+    then = re.search(r"uv run harness ((?:entity|ruling) add [^\"\n]+)", text)[1]
     said = hooked({"tool_name": "bash", "tool_input": {"command": f"uv run harness {then}"},
                    "session_id": NOW[0]})
     assert said == "<TextLine/>", said

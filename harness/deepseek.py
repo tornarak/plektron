@@ -27,7 +27,7 @@ from .layout import shared
 from .usage import PRICES
 
 CONFIG = "config/deepseek.json"
-PASSES = ("zones", "reading", "entry", "issues")
+PASSES = ("zones", "reading", "entry", "issues", "words")
 #: Of a pass: the model's whole name, how hard it thinks, and when its session is stopped.
 FIELDS = {"model": str, "effort": str, "jobs": int, "minutes": (int, float), "calls": int}
 #: The provider's words when the account has nothing left. Every later page would fail the same way.

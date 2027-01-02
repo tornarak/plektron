@@ -251,3 +251,13 @@ def test_a_word_on_hundreds_of_lines_is_claimed_with_some_of_them():
     assert 501 in at and at == sorted(at) and at[0] < 50 and at[-1] > 850
     few = {"word": [{"key": "a", "occurrences": lines[:5]}]}
     assert R._in_one_print(few) is few
+
+
+def test_a_word_waits_until_its_hyphen_is_ruled(tmp_path, monkeypatch):
+    asked = {"word": [{"row": f, "form": f} for f in ("dog-skin", "sled")],
+             "hyphen": [{"row": "dog-skin", "word": "dog-skin"}]}
+    monkeypatch.setattr(R.Q, "ask", lambda *a: asked)
+    monkeypatch.setattr(R.Q, "full", lambda kind, rows, root: rows)
+    got = R.cut(tmp_path, "r1", ["1-001"], A)
+    assert got["after_hyphen"] == ["dog-skin"]
+    assert [b["asks"] for b in got["batches"]] == [{"word": ["sled"], "hyphen": ["dog-skin"]}]

@@ -216,8 +216,11 @@ class Entries:
     done: dict[str, float] = field(default_factory=dict)
     lock: threading.Lock = field(default_factory=threading.Lock)
 
+    #: Whose questions of the round these are.
+    asks = "entry"
+
     def agent(self, root: Path) -> Path:
-        return Path(".claude/agents/entry-agent.md")
+        return Path(f".claude/agents/{self.asks}-agent.md")
 
     def _round(self, root: Path) -> Path:
         return R.folder(root, self.round)
@@ -226,7 +229,7 @@ class Entries:
         return R.load(root, self.round)
 
     def _mine(self, batch: dict) -> bool:
-        return batch["agent"] == "entry"
+        return batch["agent"] == self.asks
 
     def waiting(self, root: Path) -> dict[str, str]:
         round_ = self._load(root)
@@ -265,7 +268,7 @@ class Entries:
         (at / "shown" / ref).unlink(missing_ok=True)
         (cwd / R.BATCHES).mkdir(parents=True, exist_ok=True)
         (cwd / R.file_of(self.round, ref)).unlink(missing_ok=True)
-        q = subprocess.run([sys.executable, "-m", "harness", "ruling", "claim", self.round, "entry",
+        q = subprocess.run([sys.executable, "-m", "harness", "ruling", "claim", self.round, self.asks,
                             "--batch", ref, "--root", os.path.relpath(copy, cwd)],
                            cwd=cwd, env=D.environment(cwd), text=True, capture_output=True)
         if q.returncode:
@@ -307,8 +310,11 @@ class Entries:
             raise Refused(f"filed in the copy, and the book refused {R.file_of(self.round, ref)}: "
                           + "; ".join(errors))
 
-    def _file(self, ref: str, copy: Path, root: Path) -> list[str]:
+    def _put(self, root: Path, path: Path) -> list[str]:
         from .entity_batch import file
+        return file(root, [path], self._load(root)["by"], self.round, commit=True)["errors"]
+
+    def _file(self, ref: str, copy: Path, root: Path) -> list[str]:
         name = R.file_of(self.round, ref)
         up = 1 if workspace_root(root) else 0           # the repository's top, here as there
         to = root.parents[up] / name
@@ -318,7 +324,17 @@ class Entries:
         if (shown := self._round(copy) / "shown" / ref).exists():
             (at := self._round(root) / "shown").mkdir(exist_ok=True)
             shutil.copyfile(shown, at / ref)
-        return file(root, [to], R.load(root, self.round)["by"], self.round, commit=True)["errors"]
+        return self._put(root, to)
+
+
+@dataclass(frozen=True)
+class Words(Entries):
+    """A round's batches for the word agent, which files rulings alone."""
+    asks = "word"
+
+    def _put(self, root: Path, path: Path) -> list[str]:
+        from .rulings_db import file
+        return file(root, [path], self._load(root)["by"], self.round, commit=True)["errors"]
 
 
 @dataclass(frozen=True)
@@ -538,6 +554,18 @@ def _pack_reading(ref: str, block: str, copy: Path, cwd: Path) -> list[dict]:
     return blocks
 
 
+def _surface(guard: str, agent: str = "") -> str:
+    """The commands an agent has, as its guard names them: it learned them by being refused, two
+    or three calls in every session."""
+    text = (repo_root() / f".claude/hooks/{guard}-guard.sh").read_text(encoding="utf-8")
+    m = (re.search(rf"^\s*{agent}\)\s+VERBS=.*\n\s*SAID='([^']*)'", text, re.M) if agent
+         else re.search(r"exactly: uv run harness \{([^}]*)\}", text))
+    return (f"**Your shell is `uv run harness` and one of these, and nothing else**: {m[1]}. Each "
+            "takes `--root`, and a `timeoutMs` of 300000, since it may wait for another's. No "
+            "pipe, no `ls`, no `cat`, no `--help`: `verbs show GROUP ACTION` says what a command "
+            "takes. There is nothing to look round for: what you need is in your first message.\n")
+
+
 def _zoning_extra(copy: Path) -> str:
     return (f"\n# The book\n\n{dispatch.zoning_prompt(copy).strip()}\n\n# This run\n\n"
             "**Your page is claimed, and it is one page**: its groundwork is in your first "
@@ -557,8 +585,7 @@ def _reading_extra(copy: Path) -> str:
 def _entry_extra(copy: Path) -> str:
     return ("\n# This run\n\n**Your batch is claimed**, and your first message has what `ruling "
             "claim` printed: do not claim another. Name files and ROOT as you are given them "
-            "there. One plain command a call. `entity add` reads the whole book, and may wait for "
-            "another's: give it a `timeoutMs` of 300000.\n\n**Most entries have a blank `description`.** The "
+            "there.\n\n" + _surface("rulings-agent", "entry") + "\n**Most entries have a blank `description`.** The "
             "first agents here retold the book's lines in nearly every one, and it was cut: where a "
             "place lies, who lived there, which note names the bird. Write one only to tell two "
             "things apart, to say that the book's word means something else today, or that the "
@@ -571,8 +598,15 @@ def _issues_extra(copy: Path) -> str:
     return ("\n# This run\n\n**Your batch is claimed**: your first message has what `issue claim` "
             "printed, the file it names, whole, and each scan or sheet, smaller than it is. Do not "
             "claim another, and do not read the file again. Look closer with `reading zoom`. Name "
-            "ROOT as you are given it there. One plain command a call. When `issue done … --commit` "
-            "has taken your batch, give your report and stop.\n")
+            "ROOT as you are given it there. When `issue done … --commit` has taken your batch, "
+            "give your report and stop.\n\n" + _surface("issues-agent"))
+
+
+def _words_extra(copy: Path) -> str:
+    return ("\n# This run\n\n**Your batch is claimed**, and your first message has what `ruling "
+            "claim` printed: do not claim another. Name files and ROOT as you are given them "
+            "there. When `ruling add --commit` has taken your file, give your report and stop.\n\n"
+            + _surface("rulings-agent", "word"))
 
 
 # -------------------------------------------------------- what came of it
@@ -610,9 +644,10 @@ PASS = {p.name: p for p in (
     Pass("reading", dispatch.reading_track, ("llm/ocr", "gt/ocr"), T._BEFORE,
          ("proposal.json", "lines.json", "calls.jsonl", "lookups.jsonl"), _reading_extra,
          _pack_reading, _reading_faults, _reading_bars),
-    Entries("entry", _entry_extra), Issues("issues", _issues_extra))}
+    Entries("entry", _entry_extra), Issues("issues", _issues_extra),
+    Words("words", _words_extra))}
 #: The passes that are sent a round and not a queue, each with the group that queues it.
-ROUNDS = {"entry": "ruling", "issues": "issue"}
+ROUNDS = {"entry": "ruling", "issues": "issue", "words": "ruling"}
 
 
 def pass_of(name: str, round_: str = "") -> Pass | Entries:

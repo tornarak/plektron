@@ -3338,7 +3338,7 @@ transcripts, and DeepSeek Harness's logs of the agents run there, and writes not
 **Note** the session is discovered from `--root`, whose path Claude Code slugs into the transcript directory name; the newest session *that has transcripts* wins, since a session that dispatched nothing has a `tasks/` directory too and picking it would report the empty batch as the batch.
 
 ### agents batch PASS
-**Does** sends a queue of pages to DeepSeek, a page an agent, or a round's names or lists, a batch an agent, which is then the "page" below (`harness/agent_batch.py`): the queue `zones queue`, `reading queue`, `ruling queue --agent entry` or `issue queue` wrote, by the agent file and under the guard a Claude agent has. Without `--commit`, what it should cost: the pages times the mean of such pages before, failed tries counted, with the middle one and the middle eight tenths. No such page before, no figure.
+**Does** sends a queue of pages to DeepSeek, a page an agent, or a round's names or lists, a batch an agent, which is then the "page" below (`harness/agent_batch.py`): the queue `zones queue`, `reading queue`, `ruling queue --agent entry`, `ruling queue --agent word` (the pass `words`) or `issue queue` wrote, by the agent file and under the guard a Claude agent has. Without `--commit`, what it should cost: the pages times the mean of such pages before, failed tries counted, with the middle one and the middle eight tenths. No such page before, no figure.
 **Reads** `review/_queue.txt` or the zoning queue, `config/deepseek.json` (the model and tier of each pass, how many at once, and a `limit_usd` if one is set), `data/agent_runs.jsonl`.
 **Writes** under `--commit`: `review/PP-NNN/zones.json`, or `proposal.json` with the numbers and records beside it; for `entry` the entries and the rulings, by `entity add`, and each agent's report in `review/_rounds/ROUND/said/`; `data/agent_runs.jsonl`, a line a session; and while it runs a copy of the book under `scratch/`.
 **Exit** 0 every page home, or an estimate; 1 a page left, nothing queued, or a guard that did not hold; 2 usage.
@@ -3349,9 +3349,9 @@ transcripts, and DeepSeek Harness's logs of the agents run there, and writes not
 **Note** **nothing more is sent once an agent fails on a file they all read**: a command of its stopped on one that is no page's and no draft, such as a book's `project.json` or an entry, and never ran again after. No agent may mend it, so each would work to the end and file nothing. Those out finish; `stopped` names the file and what is wrong with it.
 **Note** `reading check` and `reading accept` are still to be run, as after any batch.
 ```
-WHAT      zones, reading, entry, issues
+WHAT      zones, reading, entry, issues, words
 --commit  send them [off]
---round ROUND  the round, of `entry` and `issues` only
+--round ROUND  the round, of `entry`, `words` and `issues` only
 --jobs N  how many agents at once [config/deepseek.json's]
 --root --json --toon --pager
 ```

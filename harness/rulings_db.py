@@ -1192,7 +1192,8 @@ def _bad_words(rows: dict[tuple, dict], touched: set[tuple], ruled: set[str] | N
         r = rows[k]
         head = rows.get((r["word"],))
         if ruled is not None and r["form"] not in ruled:
-            out[k] = "no language is ruled for it in this book: rule that first"
+            out[k] = ("no language is ruled for it in this book: rule that first, or mend its "
+                      "language row, if one in this file was refused")
         elif not (any(r[c] for c in (*TABLES["dictionary"].answer, "note")) or r["form"] in named):
             out[k] = ("the row says nothing: give a word, a tag, a gloss or a description, or, "
                       "where the book says nothing of the word, a note of what it does say")
@@ -1380,6 +1381,17 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
             _reread(d)
             rep["committed"] = True
     return rep
+
+
+def file(root: Path, paths: list[Path], by: str, round_: str = "", change: bool = False,
+         commit: bool = False) -> dict:
+    """Agents' batch files put in, whole or not at all, and the round told that they are back."""
+    rows, errors = parse(root, paths)
+    rep = write(root, rows, by, round_, change, commit=commit and not errors)
+    if round_ and commit and not (errors or rep["errors"]):
+        from .rounds import came_back
+        came_back(root, round_, paths)
+    return {**rep, "errors": errors + rep["errors"]}
 
 
 def _plates(root: Path, table: str) -> frozenset[str]:

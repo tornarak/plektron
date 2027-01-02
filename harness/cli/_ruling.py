@@ -346,15 +346,8 @@ def run_pull(a) -> int:
 
 
 def _batch(a, change: bool) -> int:
-    rows, errors = db.parse(a.root, [Path(b) for b in a.batches])
-
-    def put() -> dict:
-        rep = db.write(a.root, rows, a.by, a.round_, change, commit=a.commit and not errors)
-        if a.round_ and a.commit and not (errors or rep["errors"]):
-            from ..rounds import came_back
-            came_back(a.root, a.round_, [Path(b) for b in a.batches])
-        return {**rep, "errors": errors + rep["errors"]}
-    return _reported(a, put())
+    return _reported(a, db.file(a.root, [Path(b) for b in a.batches], a.by, a.round_, change,
+                                a.commit))
 
 
 def run_add(a) -> int:
@@ -485,6 +478,9 @@ def run_queue(a) -> int:
                   file=sys.stderr)
         if got["elsewhere"]:
             print(f"{got['elsewhere']} question(s) another round has out", file=sys.stderr)
+        if got["after_hyphen"]:
+            print(f"{len(got['after_hyphen'])} word(s) wait for the next round, when their hyphen "
+                  "is ruled", file=sys.stderr)
         if got["not_here"]:
             print(f"{len(got['not_here'])} picture(s) with no file here, dealt to nobody: "
                   f"{', '.join(got['not_here'])}", file=sys.stderr)
