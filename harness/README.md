@@ -1213,7 +1213,7 @@ volumes with no text here (`_shelves`). `workspace.json` gives the `series` its
 Every text of a workspace that publishes one is there, one that is not published without a
 link; `out` tells `landing_html` it is writing the public page.
 It rebuilds a text only if something upstream is newer than the last clean build.
-The rule and what it cannot see are in its docstring. It also writes the sitemaps
+The rule and what it cannot see are in its docstring. It also writes `_headers` (for `harness/web/iiif.py`'s manifests) and the sitemaps
 and `robots.txt`, from the pages on disk rather than the crawl, so a fresh text's
 are whole.
 

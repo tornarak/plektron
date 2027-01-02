@@ -40,7 +40,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from .. import layout, progress
-from . import STATIC, mapshots, meta, stores, templates
+from . import STATIC, iiif, mapshots, meta, stores, templates
 from .build import OUT_MARK, _stub, build
 
 #: What marks a directory as a site's own. A withdrawal deletes under it, so it has to be
@@ -332,6 +332,16 @@ def _sitemaps(out: Path, published: list[Path]) -> None:
         + f"\nSitemap: {root_url[0]}//{root_url[2]}/sitemap.xml\n", encoding="utf-8")
 
 
+def _headers(out: Path, published: list[Path]) -> None:
+    """`_headers`, the host's own file of response headers: a viewer on another site may
+    fetch a manifest and the scans it names, which a browser otherwise refuses it."""
+    rules = [f"{layout.site_base(r)}/{at}\n  Access-Control-Allow-Origin: *\n"
+             for r in published if iiif.offered(r) for at in (iiif.NAME, "page/*")]
+    (out / "_headers").unlink(missing_ok=True)
+    if rules:
+        (out / "_headers").write_text("".join(rules), encoding="utf-8")
+
+
 #: Where the front page keeps the picture of a text the site does not hold.
 COVERS = Path("static") / "covers"
 
@@ -468,6 +478,7 @@ def _landing(repo: Path, out: Path, published: list[Path], counts: dict[Path, di
     for name in {layout.site_base(r).strip("/").split("/")[0] for r in published}:
         (out / name / "index.html").write_text(_stub(f"/#{name}"), encoding="utf-8")
     _sitemaps(out, published)
+    _headers(out, published)
     (out / ".assetsignore").write_text(ASSETS_IGNORE, encoding="utf-8")
     css = out / "static" / "css"
     css.mkdir(parents=True, exist_ok=True)

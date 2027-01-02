@@ -59,7 +59,7 @@ from ..folios import key as folio_key
 from ..refs import norm_ref, parse_ref
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
 from ..validate import CORPUS_HEADER
-from . import Editor, issues, mapshots, omnibar, register, screen, stores, templates
+from . import Editor, iiif, issues, mapshots, omnibar, register, screen, stores, templates
 from . import meta as M
 from .cache import frozen
 from .errors import fetched
@@ -427,6 +427,7 @@ def index(request: Request):
         _ctx(request, refs=refs, here=here,
              rows=_outline(request), cover=cover,
              tei=f"{_base(request)}/{layout.stem(root)}.xml" if text else "",
+             iiif=f"{_base(request)}/{iiif.NAME}" if iiif.offered(root) else "",
              # No link where the file could not be checked, and so could not be made.
              epubs=([(f"{_base(request)}/{make.file_name(root, t)}", _epub_name(t))
                      for t in make.texts(root)]
@@ -448,6 +449,17 @@ def tei_book(request: Request, name: str):
         raise HTTPException(500, str(e)) from None
     return Response(body, media_type="application/xml", headers={
         "Content-Disposition": f'attachment; filename="{name}.xml"'})
+
+
+@router.get("/manifest.json")
+def iiif_manifest(request: Request):
+    """The scans as a IIIF manifest, where the text is published."""
+    root = _root(request)
+    if not iiif.offered(root):
+        raise HTTPException(404, "no manifest: this text is not published, so it has no "
+                                 "address for one to state")
+    return Response(json.dumps(iiif.manifest(root), ensure_ascii=False, separators=(",", ":")),
+                    media_type="application/json")
 
 
 def _epub_name(text: str) -> str:

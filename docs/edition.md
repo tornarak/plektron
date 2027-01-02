@@ -1677,6 +1677,11 @@ it handed them out, so the crawl follows links, refuses and writes exactly as
 the serial one does. `--jobs 1` is that serial crawl, and the two build the
 same bytes.
 
+**A published text has a IIIF manifest**, `manifest.json`, linked from its index, so that a
+library's own viewer can open the scans beside its own. `harness/web/iiif.py` makes it out of the
+page names, the printed Contents and the header's scan credit. It has no zoom tiles, which would
+pass the host's limit on files, and the transcription is not in it yet.
+
 ### The public site is those builds under one page
 
 `harness site build OUT` writes `OUT/index.html` and runs that build for each text

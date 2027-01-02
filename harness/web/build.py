@@ -53,7 +53,7 @@ from ..annotations import ANNOTATION_CLASSES
 from ..entities import ENTITY_CLASSES
 from ..epub import make, package
 from ..epub.make import NO_CHECKER
-from . import STATIC, cache, stores
+from . import STATIC, cache, iiif, stores
 
 #: The file that marks a directory as a build's own to clear.
 OUT_MARK = ".edition-build"
@@ -276,6 +276,9 @@ def _fetch(client: TestClient, url: str, base: str) -> _Fetched:
     if r.status_code == 200 or (html and r.status_code in (300, 404)):
         links = (_links(r.text, base) if html
                  else _shapes(r.json(), base) if url == f"{base}/geo/atlas.json"
+                 # Its addresses are absolute, and every scan it names has to be there.
+                 else [f"{base}/page/{c['id'].rsplit('/', 1)[1]}.png" for c in r.json()["items"]]
+                 if url == f"{base}/{iiif.NAME}"
                  else [])
         return _Fetched(html, ctype, r.content, links)
     return _Fetched(html, ctype, b"", [],
