@@ -178,6 +178,24 @@ def test_a_name_put_right_takes_its_link_in_the_correction(tmp_path):
                 if "ref=" in e or "PROVENANCE" in e]
 
 
+def test_a_ruling_on_the_line_outranks_the_rule_in_a_correction_too(tmp_path):
+    """Opuka, who told a tale, was linked to the river (*The Koryak*, 1-328)."""
+    from harness.tests.test_entities import entry
+    entry(tmp_path, "river:opuka", aliases=[("Opuka", True)])
+    entry(tmp_path, "place:opuka")
+    ids = _page(tmp_path, [("MainZone-P", lines_at(
+        ["Told by Opuka an old man,", "in Opuka an old village,", "on Opuka an old river."]))])
+    ruled(tmp_path, "misprint", *(f"{i} | Opuka an | Opuka, an" for i in ids), by="ed")
+    ruled(tmp_path, "entity_link", f"{ids[0]} | Opuka | none", f"{ids[1]} | Opuka | place:opuka",
+          by="model:x")
+    doc, _ = gen.build("1-021", tmp_path)
+    told, village, river = doc.split('<corr resp="#gt">')[1:]
+    assert told.startswith("Opuka, an</corr>")
+    assert 'ref="place:opuka" resp="#llm">Opuka</name>, an</corr>' in village
+    assert 'ref="river:opuka" resp="#mz">Opuka</name>, an</corr>' in river
+    assert rulings.dead(tmp_path, ["1-021"])["summary"]["entity_link"] == "2/2 live"
+
+
 def test_a_reference_ruled_another_works_is_not_marked(tmp_path):
     _page(tmp_path, CITES)
     ruled(tmp_path, "reference_here", "1-021 | Fig. 525 | none", note="another book's")

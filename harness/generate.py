@@ -1373,13 +1373,27 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
 
 
 def _names_in(text: str, start: int, end: int, ents: dict, autos: dict,
-              once: set[str]) -> list[tuple]:
-    """The links a rule sets on the names standing whole between two places of a text. Read
-    in all of it, so part of a longer name is not the shorter one."""
+              once: set[str], ruled: Callable[[dict], tuple | None] = lambda _: None,
+              verdicts: dict | None = None) -> list[tuple]:
+    """The links on the names standing whole between two places of a text, read in all of it,
+    so part of a longer name is not the shorter one. A ruling on the line outranks the rule
+    here as it does in the print (`_entity_spans`)."""
     from .entities import rule_links
-    here = [h for h in match(text, ents) if start <= h["start"] and h["end"] <= end]
-    return [(h["start"], h["end"], *link_tags(link_owner(h, autos), resp=rank_of([h])))
-            for h in rule_links(here, autos, once)]
+    here, out = [], []
+    for h in match(text, ents):
+        if not (start <= h["start"] and h["end"] <= end):
+            continue
+        at = h.get("core", (h["start"],))[0]
+        if (rule := ruled(dict(h, said=text[at:h["end"]]))) is None:
+            here.append(h)
+            continue
+        key, o = rule
+        if verdicts is not None:
+            verdicts[key] = None
+        if o.entity != "none":
+            out.append((at, h["end"], *link_tags(o.entity, resp=o.rank)))
+    return out + [(h["start"], h["end"], *link_tags(link_owner(h, autos), resp=rank_of([h])))
+                  for h in rule_links(here, autos, once)]
 
 
 def _asks(hit: dict) -> str:
@@ -1876,11 +1890,15 @@ def build(ref: str, root: Path = Path("."),
         rest = (heads or []) + spans + links + references(full)
         # First in the list, so a correction over exactly a link contains it (`_emit`
         # keeps list order among spans of one extent).
+        corrected: dict = {}
         fixes, done, refused = _errata_spans(
             rows, offsets, by_index, page_errata, rest, lang_of, references,
             lambda text, s, to: [] if any(a <= s < b for a, b in headings)
-            else _names_in(text, s, to, ents, autos, once), cuts)
+            else _names_in(text, s, to, ents, autos, once, ruled, corrected), cuts)
         rep["errata"] += len(done)
+        rep["occurrences_ruled"] += len(corrected)
+        if consulted is not None:
+            consulted.occurrences |= set(corrected)
         if consulted is not None:
             consulted.errata.update(done)
             consulted.errata_refused.update(refused)
