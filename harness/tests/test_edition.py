@@ -6,6 +6,7 @@ The renderer must show what the file says is unfinished. The server writes
 """
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import unicodedata
@@ -13,7 +14,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import pytest
-from conftest import write_zones
+from conftest import write_project, write_zones
 from markupsafe import escape
 from test_entities import entry
 
@@ -1729,6 +1730,26 @@ def test_every_field_of_a_transcluded_authority_reaches_the_card():
     shown = {f for f, _ in edition_ui.AUTHORITY_FIELDS} | AUTHORITY_BY_NAME
     keys = {k for w in works for k in w}
     assert keys <= shown, f"nothing displays {sorted(keys - shown)}"
+
+
+def test_a_work_only_another_book_lists_is_named_by_its_key(tmp_path):
+    """The entries are the workspace's and each list is its book's: Parry's second voyage,
+    which *The Koryak* alone cites, stopped the build of *The Chukchee* (2027-01-01)."""
+    (tmp_path / "ws").mkdir()
+    (tmp_path / "ws" / "workspace.json").write_text('{"title": "W"}')
+    for stem, key in (("one", "a1900"), ("two", "b1900")):
+        root = write_project(tmp_path / "ws" / stem, stem=stem)
+        (root / "edition").mkdir()
+        (root / "edition" / "authorities.json").write_text(json.dumps({"authorities": [
+            {"key": key, "title": "T", "folio": 3, "ref": "1-003"}]}))
+        (root / "edition" / "runs.json").write_text(json.dumps({"runs": [
+            {"id": "works", "kind": "authorities", "title": "Works", "refs": ["1-003"],
+             "source": "edition/authorities.json"}]}))
+    one = tmp_path / "ws" / "one"
+    assert edition_ui._authority_rows("b1900", one) == [
+        {"kind": "authority", "label": "authority", "id": "b1900", "title": ""}]
+    with pytest.raises(KeyError, match="c1900"):
+        edition_ui._authority_rows("c1900", one)
 
 
 def test_a_ranked_url_carries_its_rank_onto_the_card():

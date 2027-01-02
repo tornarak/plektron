@@ -24,7 +24,7 @@ from html import escape
 from io import BytesIO
 from pathlib import Path
 
-from . import addresses, geo, pictures
+from . import addresses, geo, layout, pictures
 from .entities import (
     DISAMBIG,
     GEO_CLASSES,
@@ -565,9 +565,13 @@ def _authority_rows(key: str, root: Path) -> list[dict]:
 
     # Not `authorities.load`: a text that prints no Authorities Quoted (the 1900
     # *Materials*) has no bibliography, and its card carries the key alone. A text that
-    # does keep one still raises on a key it lacks.
+    # does keep one raises on a key it lacks, unless another book of the workspace, whose
+    # entries these are too, lists the work: then the key alone again, since what that list
+    # says of it, its page above all, is not this book's.
     works = _authorities(root)
-    got = authorities.record(works, key) if works else None
+    elsewhere = bool(works) and all(w["key"] != key for w in works) and any(
+        w["key"] == key for t in layout.workspace_texts(root) for w in _authorities(t))
+    got = authorities.record(works, key) if works and not elsewhere else None
     rows = [{"kind": "authority", "label": "authority", "id": key,
              "title": got.get("title", "") if got else ""}]
     if not got:
