@@ -2800,6 +2800,17 @@ TEXT      what is said
 --root --json --toon
 ```
 
+### issue delete ID
+**Does** takes out an issue with its replies, or one reply. Says what that leaves: its text in the history, and what it fixed. Of the last save it says so, since `ruling undo` leaves no trace of one that was not pushed. **The editor's to run.** One that is no fault is dismissed, with the reason, so that no round files it again (`issue answer`).
+**Reads** the rulings database. **Writes** it under `--commit`. **Exit** 0 / 1 where there is no such issue or reply.
+**Note** the number is not given to another issue: a ruling's note may cite it.
+```
+ID         the issue's number
+--reply N  only this reply, by its number in `issue show` [the issue and every reply]
+--commit   take it out; report otherwise
+--root --json --toon
+```
+
 ### issue answer ID [ID ...]
 **Does** settle an issue. `--accept` writes what it should read where its kind lives (a misprint, a link, a language or a page join as a ruling, a misreading as the line's text, English as the block's, `¶ ` and the first words of a paragraph the page runs on as a cut in its zone), builds the pages that reaches, and calls it fixed. Where a fix would run over a line end it is made on the words that differ. The other kinds have no store behind them: mend it, then say what was done with `--fixed`.
 **Reads** the rulings database, the text. **Writes** under `--commit` the store the fix belongs to, the pages it reaches, the rulings database. **Exit** 1 where a fix is refused, the issue staying as it was.

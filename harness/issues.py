@@ -136,7 +136,7 @@ def _all(root: Path) -> dict[int, dict]:
                         **{c: r.get(c) or "" for c in _COLUMNS}, "id": int(r["id"]), "notes": []}
                 for n in notes:
                     books[n["book"]][int(n["issue"])]["notes"].append(
-                        {c: n.get(c) or "" for c in ("by", "text", "made")})
+                        {"n": int(n["n"]), **{c: n.get(c) or "" for c in ("by", "text", "made")}})
         kept = _KEPT[d] = token, books
     return kept[1].get(layout.stem(root), {})
 
@@ -357,7 +357,7 @@ def file(root: Path, on: str, target: str, says: str, by: str, *, quote: str = "
             if x["state"] in (OPEN, YOURS) and all(x[c] == row[c] for c in same) and (
                     reads or x["says"] == says):
                 raise IssueError(f"#{x['id']} says that already")
-        got = {"id": max((x["id"] for x in load(root)), default=0) + 1, **row}
+        got = {"id": max(_deleted(root), *(x["id"] for x in load(root)), 0) + 1, **row}
         if commit:
             _write(root, [f"insert into `issue` (book, {', '.join(f'`{c}`' for c in got)}) "
                           f"values ({db._q(layout.stem(root))}, "
@@ -379,6 +379,48 @@ def reply(root: Path, id_: int, text: str, by: str, commit: bool = True) -> dict
     return x
 
 
+def _deleted(root: Path) -> int:
+    """The highest number of a deleted issue, which a ruling's note may still cite."""
+    said = re.compile(rf"{re.escape(layout.stem(root))} issue (\d+) deleted")
+    with db._alone(root) as d:
+        got = db._sql(d, "select message from dolt_log where message like '% deleted';")
+    return max((int(m[1]) for r in got if (m := said.fullmatch(r["message"]))), default=0)
+
+
+def remove(root: Path, id_: int, note: int | None = None, commit: bool = True) -> dict:
+    """Take out an issue with its replies, or the one reply `note`: the editor's alone. The
+    issue as it was. What it fixed stays, and so does its text in the history."""
+    root = Path(root)
+    with db._alone(root):
+        x = get(root, id_)
+        if note is not None and note not in {n["n"] for n in x["notes"]}:
+            raise IssueError(f"#{id_} has no reply {note}")
+        at = f"where book = {db._q(layout.stem(root))} and"
+        sql = [f"delete from `issue_note` {at} `issue` = {x['id']}"
+               + (";" if note is None else f" and `n` = {int(note)};")]
+        if note is None:
+            sql.append(f"delete from `issue` {at} `id` = {x['id']};")
+        if commit:
+            _write(root, sql, f"issue {x['id']} deleted" if note is None else
+                   f"issue {x['id']}: reply {note} deleted", "ed")
+    return x
+
+
+def leaves(root: Path, x: dict, note: int | None = None) -> list[str]:
+    """What deleting an issue, or its reply `note`, does not take away, to be said first."""
+    from .undo import last
+    row = f"#{x['id']}" if note is None else f"#{x['id']}, reply {note}"
+    newest = [(r["row"], r["did"]) for r in last(root).rows] == [(row, "added")]
+    out = ["It is the last save: undone, it leaves no trace (`ruling undo`). Deleted, its text "
+           "stays in the history." if newest else
+           "Its text stays in the history, which is public once it is pushed."]
+    if note is None and x["state"] == DISMISSED:
+        out.append("It was dismissed: with it gone, a later round may file it again.")
+    if note is None and x["state"] == FIXED:
+        out.append("What it fixed stays as it is.")
+    return out
+
+
 def forget(root: Path, round_: str) -> None:
     """Take out what one batch filed, `r1/pages-02`, with what was said of it: for a copy of the
     book, where a batch that broke off is done again."""
@@ -398,8 +440,9 @@ def second(x: dict) -> str:
 
 
 def _noted(root: Path, x: dict, text: str, by: str) -> str:
+    n = max((n["n"] for n in x["notes"]), default=0) + 1
     return ("insert into `issue_note` (book, `issue`, `n`, `by`, `text`, `made`) values "
-            f"({db._q(layout.stem(root))}, {x['id']}, {len(x['notes']) + 1}, {db._q(by)}, "
+            f"({db._q(layout.stem(root))}, {x['id']}, {n}, {db._q(by)}, "
             f"{db._q(text)}, {db._q(_now())});")
 
 

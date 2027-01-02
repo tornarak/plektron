@@ -100,6 +100,13 @@ def register(cli):
     opt(p, "--by", metavar="WHO", required=True, help=_BY)
     opt(p, "--commit", is_flag=True, help="keep it; report otherwise")
 
+    p = action(g, "delete", run_delete,
+               help="the editor's: take out an issue with its replies, or one reply" + _ID)
+    arg(p, "id", type=int, metavar="ID")
+    opt(p, "--reply", type=int, metavar="N", default=None,
+        help="only this reply, by its number in `issue show` [the issue and every reply]")
+    opt(p, "--commit", is_flag=True, help="take it out; report otherwise")
+
     p = action(g, "answer", run_answer, constraints=(
         require_exactly_one("accept", "fixed", "dismiss", "yours", "reopen"),),
         help="settle an issue: write its fix where that belongs and build the pages again, or "
@@ -267,6 +274,20 @@ def run_new(a) -> int:
 def run_reply(a) -> int:
     got = I.reply(a.root, a.id, prose(a, a.text, "TEXT"), a.by, a.commit)
     out(a, {**_row(got), "committed": a.commit})
+    return 0
+
+
+def run_delete(a) -> int:
+    x = I.remove(a.root, a.id, a.reply, commit=False)
+    said = I.leaves(a.root, x, a.reply)
+    if a.commit:
+        I.remove(a.root, a.id, a.reply)
+    gone = [n for n in x["notes"] if a.reply in (None, n["n"])]
+    if a.reply is None:
+        out(a, {**_row(x), "committed": a.commit}, "issue")
+    out(a, [{"id": x["id"], **n} for n in gone], "replies", heading=True)
+    for line in said:
+        click.echo(line, err=True)
     return 0
 
 

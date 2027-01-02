@@ -544,3 +544,65 @@ def test_the_last_words_of_a_passage_are_found_and_run_on_to_no_page(book):
     got = I.find(book, "1-021", "at the man.")
     assert got is not None and (got.words, got.onto) == ("at the man.", "")
     assert filed(book, "at the man.", "which man?")["quote"] == "at the man."
+
+
+# --- taken out ----------------------------------------------------------------------------
+
+def test_a_deleted_issue_takes_its_replies_and_keeps_its_number(book):
+    filed(book, "teh", "a")
+    I.reply(book, 1, "b", "ed")
+    gone = I.remove(book, 1)
+    assert (gone["id"], [n["text"] for n in gone["notes"]]) == (1, ["b"])
+    assert I.load(book) == [] and filed(book, "teh", "a")["id"] == 2
+    assert I.get(book, 2)["notes"] == []
+
+
+def test_an_undone_issue_gives_its_number_back(book):
+    from harness import undo
+    filed(book, "teh", "a")
+    undo.undo(book, undo.last(book).commit)
+    assert filed(book, "teh", "a")["id"] == 1
+
+
+def test_a_reply_after_one_deleted_from_the_middle(book):
+    filed(book, "teh", "a")
+    for t in "xyz":
+        I.reply(book, 1, t, "ed")
+    I.remove(book, 1, note=2)
+    I.reply(book, 1, "w", "ed")
+    assert [(n["n"], n["text"]) for n in I.get(book, 1)["notes"]] == [(1, "x"), (3, "z"), (4, "w")]
+
+
+def test_what_is_not_there_is_not_deleted(book):
+    filed(book, "teh", "a")
+    with pytest.raises(I.IssueError, match="no issue #2"):
+        I.remove(book, 2)
+    with pytest.raises(I.IssueError, match="no reply 1"):
+        I.remove(book, 1, note=1)
+    assert len(I.load(book)) == 1
+
+
+def test_a_fix_outlives_its_issue(book):
+    filed(book, "teh", reads="the", kind="misprint")
+    I.accept(book, 1, "ed")
+    I.remove(book, 1)
+    assert I.load(book) == [] and len(db.stored(book, "misprint")) == 1
+
+
+def test_the_command_deletes_with_commit_and_says_what_stays(book, capsys):
+    filed(book, "teh", "a slip")
+    I.reply(book, 1, "so it is", "ed")
+    capsys.readouterr()
+    assert cli(book, "delete", "1") == 0 and len(I.load(book)) == 1
+    said = capsys.readouterr()
+    assert "so it is" in said.out and "stays in the history" in said.err
+    assert "ruling undo" not in said.err                        # the reply is newer
+    assert cli(book, "delete", "1", "--reply", "1") == 0
+    assert "ruling undo" in capsys.readouterr().err             # the last save is that reply
+    assert cli(book, "delete", "1", "--reply", "1", "--commit") == 0
+    assert I.get(book, 1)["notes"] == []
+    I.settle(book, 1, "dismissed", "ed", "no")
+    capsys.readouterr()
+    assert cli(book, "delete", "1", "--commit") == 0 and I.load(book) == []
+    assert "file it again" in capsys.readouterr().err
+    assert cli(book, "delete", "1") != 0
