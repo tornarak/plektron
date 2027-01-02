@@ -997,12 +997,15 @@ def compound_candidates(root: Path, refs: list[str], tick=None) -> list[dict]:
     lex, native, langs = _base_lexicon(root), native_langs(root), languages(root)
     ruled = {*compounds(root), *(f for f, (code, _) in langs.items()
                                  if not any(is_tier1(c, native) for c in code.split()))}
+    # A misprint is asked about as the word it should be, which is the one a ruling names.
+    fixed = {(ref_of_line(r["line"]), r["printed"]): r["corrected"]
+             for r in stored(root, "misprint")}
     acc: dict[str, dict] = {}
     for done, ref in enumerate(refs, 1):
         if tick is not None:
             tick(ref, done, len(refs))
         for t in tier1_terms(ref, root, keys=False, printed=True):
-            form = t["text"]
+            form = fixed.get((ref, t["text"]), t["text"])
             if "-" not in form or form in ruled:
                 continue
             parts = form.strip(".,;:").split("-")
@@ -1157,6 +1160,13 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
     titles = {e["id"]: e["title"] for e in toc}
     fidx = folio_index(root)
     fixed = {(r["line"], r["printed"]): r["corrected"] for r in stored(root, "misprint")}
+    # A word the print parts with a space (`3-134`'s `Eˊrmeč ɪn`) is its first piece's, and
+    # the other pieces are no words.
+    parted: dict[tuple[str, str], str] = {}
+    for (line, printed), corrected in [*fixed.items()]:
+        if len(pieces := printed.split()) > 1 and len(corrected.split()) == 1:
+            parted |= {(line, x.strip(EDGE_PUNCT)): "" for x in pieces[1:]}
+            parted[line, pieces[0].strip(EDGE_PUNCT)] = corrected
     sounds, stem = keying.rules(root), stemmer(root)
     acc: dict[str, dict] = {}
     for done, ref in enumerate(refs, 1):
@@ -1188,7 +1198,9 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
             rec = by_idx.get(t["line"])
             lid = rec.get("line_id") if rec else t["line"]
             on = lid if rec else f"fig:{ref}/{lid.removeprefix('fig:')}"
-            if now := fixed.get((on, form)):
+            if parted.get((on, form)) == "":
+                continue
+            if now := fixed.get((on, form)) or parted.get((on, form)):
                 now = stem(now.strip(EDGE_PUNCT))
                 if tier2(now, sounds) or not bears_inventory(now, sounds):
                     continue

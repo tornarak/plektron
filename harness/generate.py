@@ -2460,10 +2460,13 @@ def build(ref: str, root: Path = Path("."),
                 if consulted is not None:
                     consulted.notes.add((ref, line_ids[head]))
             elif not n:
-                if consulted is not None:
+                opening = next((r["text"] for r in recs if r["index"] == head), "")
+                # One that opens with a star has a mark, if none this module can place
+                # (the *Materials*' `1-015`): it is no note running over.
+                if consulted is not None and not opening.lstrip().startswith("*"):
                     consulted.unmarked.append(
                         {"ref": ref, "line": line_ids.get(head) or "",
-                         "text": next((r["text"] for r in recs if r["index"] == head), "")})
+                         "text": opening})
                 body.append(
                     '      <!-- note (no marker): no marker at the head of this '
                     'note. Either the recognizer dropped it, which is a gt/ocr/ '
