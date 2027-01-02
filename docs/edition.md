@@ -1687,8 +1687,8 @@ figure and a caption, and nothing picks one by rule. The landing page shows a
 downscaled copy linking to the text. In the licence text, `<hi rend="bold">` in the
 header is what shows bold, so the header stays the one statement of it.
 
-**A book's progress is a table of bars, a stage a bar and a rank a colour**, the ranks in order and
-the figures printed on it (the editor, 2027-01-01). `VERBS.md`, `site progress`, says what counts. Being scanned is no
+**A book's progress is a table of bars, a stage a bar and a rank a colour**, the ranks in order; a
+part says what it is when pointed at (the editor, 2027-01-01). `VERBS.md`, `site progress`, says what counts. Being scanned is no
 stage, since it takes minutes and every book here has been. What the editor found before there was a
 tracker is `issues_before` in the manifest, worked out once.
 

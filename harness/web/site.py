@@ -355,7 +355,7 @@ def _stages(got: dict | None) -> list[dict] | None:
         return None
     total = got["pages"]
     return [{"name": s["name"], "bar": progress.bar(s, total),
-             "label": progress.label(s, total)} for s in got["stages"]]
+             "title": progress.title(s, total)} for s in got["stages"]]
 
 
 def _alike(texts: list[dict], field_: str) -> list[dict]:

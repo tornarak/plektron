@@ -49,22 +49,30 @@ body.landing footer a:hover, body.landing footer a:focus-visible { color:var(--f
 .text-by, .text-state { display:block }
 .text-state { color:var(--dim); font-size:.9rem }
 /* How far a book has got: a table of bars, a stage a bar and a rank a colour, its words on it.
-   White on dark in both themes, the empty part of a bar too. */
+   White on dark in both themes, the part not done too. */
 .stages { flex:1 1 100%; list-style:none; margin:0; padding:0; border:1px solid var(--fg);
           font:700 .85rem/1.3 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace }
 p.stages { border:0 }
 .texts .stages li { display:flex; align-items:center; position:relative; min-height:2.25rem;
-                    margin:0; padding:.3rem .5rem; color:#fff; background:#3b3b3b }
+                    margin:0; padding:.3rem .5rem; color:#fff }
 .texts .stages li + li { border-top:1px solid #fff }
 .bar { position:absolute; inset:0; display:flex }
-.bar i { flex:none }
-.label { position:relative }
+/* A share too small to see is still there to point at. */
+.bar i { flex:0 1 auto; min-width:4px; font-style:normal }
+.bar i:hover, .bar i:focus { outline:2px solid #fff; outline-offset:-2px }
+/* The words let what is under them be pointed at. */
+.label { position:relative; pointer-events:none }
+/* Against the whole bar and not its part, so that it never leaves the page. */
+.said { display:none; position:absolute; left:0; bottom:calc(100% + 2px); z-index:2; max-width:100%;
+        box-sizing:border-box; padding:.35rem .5rem; color:#fff; background:#000;
+        border:2px solid #fff; pointer-events:none }
+.bar i:hover .said, .bar i:focus .said { display:block }
+.bar:hover i:focus:not(:hover) .said { display:none }
 .by-ed { background:#a8123e }
 .by-gt { background:#0b6431 }
 .by-llm { background:#1a43ad }
 .by-mz { background:#7d4300 }
-.key { color:var(--dim); font-size:.85rem }
-.key b { padding:.1rem .3rem; color:#fff; font-family:ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace }
+.by-none { background:#0a0a0a }
 #sources { font-size:.9rem }
 #sources h3 { margin:1.25rem 0 .25rem; font-size:1rem }
 #sources p { margin:.5rem 0 }

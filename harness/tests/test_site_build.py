@@ -642,7 +642,7 @@ def test_the_front_page_has_each_books_stages(repo, tmp_path):
     _publish(repo / TWO, None)
     build_site(repo, tmp_path / "out", jobs=1)
     html = (tmp_path / "out" / "index.html").read_text("utf-8")
-    assert html.count("/1 transcribed") == 2 and "scanned" not in html
+    assert html.count("/1 transcribed<") == 2 and "scanned" not in html
     assert html.count("proofread: no round recorded") == 2
 
 

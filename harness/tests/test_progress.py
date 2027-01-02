@@ -142,15 +142,34 @@ def test_what_is_printed_on_a_bar():
 
 
 def test_a_bar_is_as_long_as_its_pages_and_divided_by_rank_in_order():
-    assert P.bar({"done": 5, "by": {"mz": 1, "llm": 2, "ed": 1}}, 10) == [
-        ("ed", 12.5), ("llm", 25.0), ("mz", 12.5)]
-    assert P.bar({"done": 5, "by": {"ed": 0, "llm": 3}}, 10) == [("llm", 50.0)]
+    bar = lambda **s: [(p["rank"], p["share"]) for p in P.bar({"name": "ruled"} | s, 10)]
+    assert bar(done=5, by={"mz": 1, "llm": 2, "ed": 1}) == [
+        ("ed", 12.5), ("llm", 25.0), ("mz", 12.5), ("none", 50.0)]
+    assert bar(done=10, by={"ed": 0, "llm": 3}) == [("llm", 100.0)]
     # What was found before the tracker was the editor's.
-    assert P.bar({"done": 10, "by": {"ed": 1, "llm": 5}, "before": 4}, 10) == [
-        ("ed", 50.0), ("llm", 50.0)]
-    for nothing in ({"done": None, "by": {"ed": 4}}, {"done": 0, "by": {}}, {"done": 3, "by": None},
-                    {"done": 3, "by": {"ed": 0, "llm": 0}}):
-        assert P.bar(nothing, 10) == []
+    assert bar(done=10, by={"ed": 1, "llm": 5}, before=4) == [("ed", 50.0), ("llm", 50.0)]
+    for nothing in ({"done": None, "by": {"ed": 4}}, {"done": 0, "by": {}}):
+        assert bar(**nothing) == [("none", 100.0)]
+
+
+def test_each_part_of_a_bar_says_what_it_is():
+    said = lambda total=10, **s: [p["said"] for p in P.bar(s, total)]
+    assert said(name="zoned", done=10, by={"gt": 1, "llm": 9}) == [
+        "1 page, checked by a person against the scan (#gt)",
+        "9 pages, by a model (#llm)"]
+    assert said(name="ruled", done=4, of="marks", by={"ed": 1, "mz": 1999}) == [
+        "1 of 2,000 marks, by the editor (#ed)", "1,999 of 2,000 marks, by rule (#mz)",
+        "6 pages not done"]
+    assert said(name="proofread", done=10, of="issues", by={"ed": 1, "llm": 9}, before=40) == [
+        "41 issues, found by the editor (#ed), at least 40 of them before there was a tracker",
+        "9 issues, found by a model (#llm)"]
+    assert said(name="proofread", done=None, of="issues", by={"ed": 4, "llm": 0}) == [
+        "No agent has proofread it on record. 4 issues, found by the editor (#ed)"]
+
+
+def test_the_bar_itself_says_only_how_far():
+    assert P.title({"name": "ruled", "done": 444, "by": {"llm": 3}}, 802) == "444/802 ruled"
+    assert P.title({"name": "proofread", "done": None, "by": None}, 802) == "proofread: no round recorded"
 
 
 def test_the_count_is_kept_and_read_back(book, monkeypatch):

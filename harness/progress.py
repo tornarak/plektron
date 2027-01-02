@@ -107,22 +107,50 @@ def _proofread(root: Path, here: set[str]) -> dict:
 
 # --- as it is shown ----------------------------------------------------------------------
 
-def bar(stage: dict, total: int) -> list[tuple[str, float]]:
-    """`[(rank, percent of the whole bar)]`, in the order of `RANKS`: together as long as the
-    stage's pages, and divided as what was done was."""
-    by = dict(stage["by"] or {})
+#: What each rank is, to somebody who has not met its name.
+MEANS = {"ed": "by the editor",
+         "gt": "checked by a person against the scan",
+         "llm": "by a model", "mz": "by rule"}
+
+
+def bar(stage: dict, total: int) -> list[dict]:
+    """The parts of a stage's bar, `{rank, share, said}`: the ranks in the order of `RANKS`,
+    together as long as the stage's pages and divided as what was done was, then `none`, the
+    pages not done. `share` is a percent of the whole bar, `said` what the part is in words."""
+    by = {w: n for w in RANKS if (n := (stage["by"] or {}).get(w))}
     if stage.get("before"):
-        by["ed"] = by.get("ed", 0) + stage["before"]
-    whole = sum(by.values())
-    if not total or not whole or not stage["done"]:
-        return []
-    return [(w, round(100 * stage["done"] / total * by[w] / whole, 2)) for w in RANKS if by.get(w)]
+        by = {"ed": by.pop("ed", 0) + stage["before"], **by}
+    whole, done = sum(by.values()), stage["done"] or 0
+    out = [{"rank": w, "share": round(100 * done / total * n / whole, 2),
+            "said": _said(stage, w, n, whole)} for w, n in by.items()] if total and done else []
+    if done < total:
+        rest = f"{total - done:,} page{'' if total - done == 1 else 's'} not done"
+        if stage["done"] is None:
+            rest = ". ".join(["No agent has proofread it on record",
+                              *(_said(stage, w, n, whole) for w, n in by.items())])
+        out.append({"rank": "none", "share": round(100 * (total - done) / total, 2), "said": rest})
+    return out
+
+
+def _said(stage: dict, rank: str, n: int, whole: int) -> str:
+    of = stage.get("of", "pages")
+    what = of.removesuffix("s") if n == 1 and of != "marks" else of
+    if of == "issues":
+        out = f"{n:,} {what}, found {MEANS[rank]} (#{rank})"
+        before = stage.get("before") if rank == "ed" else None
+        return out + (f", at least {before:,} of them before there was a tracker" if before else "")
+    return f"{n:,}{f' of {whole:,}' if of == 'marks' else ''} {what}, {MEANS[rank]} (#{rank})"
+
+
+def title(stage: dict, total: int) -> str:
+    """What is printed on the bar: `802/802 zoned`."""
+    return (f"{stage['name']}: no round recorded" if stage["done"] is None else
+            f"{stage['done']:,}/{total:,} {stage['name']}")
 
 
 def label(stage: dict, total: int) -> str:
-    """What is printed on the bar: `802/802 zoned (1 #gt, 801 #llm)`."""
-    out = (f"{stage['name']}: no round recorded" if stage["done"] is None else
-           f"{stage['done']:,}/{total:,} {stage['name']}")
+    """`title`, and how much each rank did: `802/802 zoned (1 #gt, 801 #llm)`."""
+    out = title(stage, total)
     if not stage["by"]:
         return out
     who = [f"{n:,} #{w}" for w in RANKS if (n := stage["by"].get(w)) is not None]

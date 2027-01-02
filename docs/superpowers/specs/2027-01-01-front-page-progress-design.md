@@ -17,7 +17,7 @@ It would be a failure if a book nobody has checked looked finished, or if a coun
 
 ## Approaches
 
-1. **A bar a stage, its pages and ranks printed on it** (picked). Says how far a book is, and on whose word.
+1. **A bar a stage, divided by rank** (picked). Says how far a book is, and on whose word.
 2. One "pages read" bar. Every text page of all six books is read, so all would be full.
 3. "In preparation" alone. Hides how far each has got.
 
@@ -30,7 +30,9 @@ For the sources:
 ## Progress
 
 - **A table of tall bars with nothing between them**, each divided by provenance, a dark saturated colour a rank,
-  in the order `#ed`, `#gt`, `#llm`, `#mz`, with its label on it in white: `802/802 zoned (1 #gt, 801 #llm)`.
+  in the order `#ed`, `#gt`, `#llm`, `#mz`, what is not done near black. On it in white, only how far: `802/802 zoned`.
+- **Pointing at a part outlines it in white and says what it is**, by CSS alone; so does a tap, or the tab key. There is
+  no key and no breakdown on the page beside that (the editor, 2027-01-02).
 - The stages, in the README's order: **zoned, transcribed, ruled, translated, proofread**. Translated is only for a
   text that keeps translations. Scanning is no stage: it takes minutes, and every book here has been through it.
 - The total is the text's pages of text: no plates, blanks, covers, maps or apparatus.
@@ -47,13 +49,12 @@ For the sources:
   an entry are no backlog. Nor do `spelling`, which proofreading settles, and `picture_text`.
 - Its provenance counts marks and not pages, since one page holds marks of every rank; the row says so.
 - **Proofread is never complete as the others are**, and the editor's own reading leaves no record: the bar is the
-  agents' coverage, and the label counts issues. No command marks a page as proofread.
+  agents' coverage, and its parts count issues. No command marks a page as proofread.
 - The rounds that list those pages are not in git. With none on the machine the label says "no round
   recorded", and not 0.
 - What the editor found in *The Chukchee* before the tracker is one number in its `project.json`, worked out once
-  from beads and commits and approved by the editor. The label says it apart. It is the one count not made afresh.
+  from beads and commits and approved by the editor. What the part says has it apart. It is the one count not made afresh.
 - An open question counts against every page it stands on, not only the first.
-- One line under the heading says what the ranks mean.
 - Counted on every build by the code that already answers each question (`corpus state`, `ruling open`), never
   a second count and never typed in. The live front page must not wait on a count.
 - A public book links, as now. One that is not public shows its cover, title, author, date, steps and
