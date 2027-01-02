@@ -47,14 +47,14 @@ body.landing footer a:hover, body.landing footer a:focus-visible { color:var(--f
 /* A book that is not public is faded, its bars with it, and is itself again when it is read. */
 .text-draft { opacity:.75; filter:saturate(.75) }
 .text-draft:is(:hover, :focus-within) { opacity:1; filter:none }
-/* How far a book has got: a table of bars, a stage a bar and a rank a colour, its words on it.
-   White on dark in both themes, the part not done too. */
-.stages { flex:1 1 100%; list-style:none; margin:0; padding:0; border:1px solid var(--fg);
-          font:700 .85rem/1.3 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace }
-p.stages { border:0 }
-:is(.texts, .going) .stages li { display:flex; align-items:center; position:relative; min-height:2.25rem;
-                    margin:0; padding:.3rem .5rem; color:#fff }
-:is(.texts, .going) .stages li + li { border-top:1px solid #fff }
+/* How far a book has got: its stages side by side, as many to a line as fit and the line filled, a rank a colour
+   and the words on it. White on dark in both themes, the part not done too. */
+.stages { flex:1 1 100%; display:flex; flex-wrap:wrap;
+          gap:1px; list-style:none; margin:0; padding:0; background:#fff; border:1px solid var(--fg);
+          font:700 .7rem/1.3 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace }
+p.stages { display:block; border:0; background:none }
+.stages li.stage { flex:1 1 5.6rem; box-sizing:border-box; display:flex; align-items:center; position:relative; min-height:2.4rem;
+                   margin:0; padding:.2rem .35rem; color:#fff }
 .bar { position:absolute; inset:0; display:flex }
 /* A share too small to see is still there to point at. */
 .bar i { flex:0 1 auto; min-width:4px; font-style:normal }
@@ -72,7 +72,7 @@ p.stages { border:0 }
 .by-llm { background:#1a43ad }
 .by-mz { background:#7d4300 }
 .by-none { background:#0a0a0a }
-/* The books not finished, a short row each: the stages side by side, and as many to a line as fit. */
+/* The books not finished, a short row each. */
 body.landing #sources h3, body.landing h3 { font-weight:normal }
 body.landing h3 { margin:2rem 0 .75rem; font-size:1.25rem }
 .going { list-style:none; margin:0; padding:0 }
@@ -81,10 +81,7 @@ body.landing h3 { margin:2rem 0 .75rem; font-size:1.25rem }
 .going-about { flex:1 1 0; min-width:0 }
 .going .text-title { font-size:1.1rem; margin-bottom:0 }
 .going .text-by { font-size:.9rem; color:var(--dim) }
-.going .stages { display:grid; grid-template-columns:repeat(auto-fit, minmax(5.6rem, 1fr)); gap:1px;
-                 margin-top:.35rem; background:#fff; font-size:.7rem }
-.going p.stages { display:block; background:none }
-.going .stages li.stage { min-height:2.4rem; padding:.2rem .35rem; border:0 }
+.going .stages { margin-top:.35rem }
 .blank { margin:1.25rem 0 0; color:var(--dim); font-size:.9rem }
 #sources { font-size:.9rem }
 #sources h3 { margin:1.25rem 0 .25rem; font-size:1rem }
