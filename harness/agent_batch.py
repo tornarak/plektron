@@ -689,6 +689,31 @@ def guarded(s: D.Session, path: str) -> bool:
         and not any("<TextLine" in c for c in tried)
 
 
+def _strings(x) -> list[str]:
+    if isinstance(x, dict):
+        x = list(x.values())
+    return [x] if isinstance(x, str) else [s for y in x for s in _strings(y)] \
+        if isinstance(x, list) else []
+
+
+def blocked_by(s: D.Session, cwd: Path) -> str:
+    """The file the session's last harness command stopped on, and what was wrong with it, where
+    it is one that every agent's commands read; else `""`. A page's own files, and an agent's
+    drafts, are its to mend, and another page's may be half written."""
+    for c in reversed(s.calls):
+        if not any("harness " in x for x in _strings(c.get("rawInput"))):
+            continue
+        for x in _strings([c.get("rawOutput"), c.get("content")]):
+            if m := re.search(r"^ERROR: ([^\s:]+): (.*)", x, re.M):
+                p = (cwd / m[1]).resolve()
+                if p.is_file() and p.is_relative_to(cwd.resolve()):
+                    at = p.relative_to(cwd.resolve())
+                    if not {"review", "scratch"} & set(at.parts):
+                        return f"{at}: {m[2]}"
+        return ""
+    return ""
+
+
 class Batch:
     def __init__(self, name: str, root: Path, jobs: int | None = None,
                  say: Callable[[str], None] = lambda s: None, send=None, ahead: float = 10,
@@ -803,6 +828,9 @@ class Batch:
             self.out[ref] = why or "home"
             if s.broke:
                 self.stopped = f"the account has nothing left: {s.why[:200]}"
+            elif why and (bad := blocked_by(s, self.cwd)):
+                self.stopped = ("every agent's commands stop on one file, which none of them may "
+                                f"mend: {bad[:300]}")
             elif why and again and self.tries[ref] < TRIES:
                 self.todo.append(ref)
             n = sum(self.ends.values())

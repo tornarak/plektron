@@ -52,8 +52,32 @@ def test_a_dry_run_reports_the_halves_and_writes_nothing(tmp_path):
 
 def test_a_cut_through_ink_is_refused_and_says_where_the_paper_is_bare(tmp_path):
     _page(tmp_path)
-    with pytest.raises(ValueError, match=r"bare runs .* 1201–1559"):
+    with pytest.raises(ValueError, match=r"nearest places .* 1205–1555"):
         split_line(REF, 1, 900, "9. Č", tmp_path)
+
+
+#: A table's cells either side of a printed rule, each nearer to it than a cut's clear strip.
+CELLS = ((585, 2511, 1200, 2561), (1211, 2511, 2350, 2561))
+
+
+def _mask(tmp_path, *ink):
+    from harness.lines import ink_mask
+    return ink_mask(write_scan(tmp_path, REF, ink=(*CELLS, *ink)))
+
+
+def test_a_printed_column_rule_may_be_cut_at(tmp_path):
+    from harness.corrections import cut_fault, cuts
+    box = (585, 2511, 2352, 2561)
+    mask = _mask(tmp_path, (1205, 2300, 1207, 2800))
+    assert cuts(mask, box, tmp_path) == [(1205, 1206)]
+    assert not cut_fault(mask, box, 1205, tmp_path)
+    assert "nearest places it may be cut are x 1205–1206" in cut_fault(mask, box, 900, tmp_path)
+
+
+def test_a_stroke_no_taller_than_its_line_is_a_letter(tmp_path):
+    from harness.corrections import cut_fault
+    mask = _mask(tmp_path, (1205, 2511, 1207, 2561))
+    assert "cut nowhere" in cut_fault(mask, (585, 2511, 2352, 2561), 1205, tmp_path)
 
 
 @pytest.mark.parametrize("before", ["X", "1. ", "“"])

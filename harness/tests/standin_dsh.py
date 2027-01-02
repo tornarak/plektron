@@ -1,7 +1,8 @@
 """A stand-in for DeepSeek Harness, for `test_agent_batch.py`: ACP on stdin and stdout, no model.
 
 What it does with a page is `STANDIN`, a JSON object in the environment, by ref: `good` (the
-default), `empty` (ends by itself and leaves nothing), `cut` (leaves a whole file and is cancelled),
+default), `empty` (ends by itself and leaves nothing), `blocked FILE` (the same, its last command
+stopped on that file), `cut` (leaves a whole file and is cancelled),
 `broke` (leaves a whole file, and the provider refuses the account), `once` (`empty` at the first
 try). The guard it runs is the one its hooks name, as the real program does.
 """
@@ -106,6 +107,12 @@ def prompt(text):
         mark = Path(os.environ["STANDIN_SEEN"]) / ref
         do = "good" if mark.exists() else "empty"
         mark.touch()
+    if do.startswith("blocked "):
+        update(sessionUpdate="tool_call", toolCallId="c2", title="bash",
+               rawInput={"command": "uv run harness entity list"})
+        update(sessionUpdate="tool_call_update", toolCallId="c2", status="completed", rawOutput={
+            "output": f"[stderr]\nERROR: {Path.cwd() / do.split()[1]}: it is malformed\n"})
+        do = "empty"
     if do != "empty":
         if of:
             (file_issues if "`issue claim`" in text else enter)(ref, text)

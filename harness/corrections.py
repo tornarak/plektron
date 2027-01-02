@@ -215,6 +215,9 @@ def add_line(ref: str, edges: dict[str, int], root: Path = Path("."),
 #: Half-width of the strip at the cut that must hold no ink: a cut through a
 #: letter would part a glyph between two lines.
 SPLIT_CLEAR_PX = 4
+#: The widest a printed column rule stands, its slant over a line's height with it: 5 px at
+#: 600 dpi on Jesup Volume I, 4-071.
+RULE_PX = 4
 
 
 def _inked(ref: str, root: Path, strips: dict[str, tuple[int, int, int, int]]):
@@ -230,11 +233,49 @@ def _inked(ref: str, root: Path, strips: dict[str, tuple[int, int, int, int]]):
 def cut_fault(mask, box: tuple, at: int, root: Path) -> str:
     """Why a line in `box` may not be cut at x `at`, or `""`: the scan's `mask` holds ink
     there, across the line."""
-    c, (_, y0, _, y1) = px(root, SPLIT_CLEAR_PX), box
-    if not mask[max(0, y0):y1, max(0, at - c):at + c + 1].any():
+    c = px(root, SPLIT_CLEAR_PX)
+    if not _type_at(mask, box, root)[max(0, at - c):at + c + 1].any():
         return ""
-    return (f"there is ink at x {at} across the line — a cut there parts a letter. The widest "
-            f"bare runs in the line are at x {_widest_bare(mask, box)}")
+    near = sorted(cuts(mask, box, root), key=lambda r: max(r[0] - at, at - r[1]))[:3]
+    return (f"there is ink at x {at} across the line — a cut there parts a letter. " + (
+        "The nearest places it may be cut are x " + ", ".join(f"{a}–{b}" for a, b in near)
+        if near else "It may be cut nowhere: leave it whole, and say so in a note"))
+
+
+def _runs(flags) -> list[tuple[int, int]]:
+    """Each unbroken run of true in `flags`, as `(first, last)`."""
+    runs, start = [], None
+    for i, v in enumerate([*flags, False]):
+        if v and start is None:
+            start = i
+        elif not v and start is not None:
+            runs.append((start, i - 1))
+            start = None
+    return runs
+
+
+def _type_at(mask, box, root: Path):
+    """Which columns of the scan hold type at the height of `box`. **A printed column rule is
+    none**: a table's cells stand nearer to it than `SPLIT_CLEAR_PX`, so with the rule for ink
+    no cut between two cells was allowed (4-071 of Jesup Volume I, line 13, where two agents
+    tried for one until they were stopped). It is told from a letter by running on, unbroken, for a line's height more."""
+    y0, y1 = max(0, box[1]), box[3]
+    top, slant = max(0, y0 - (y1 - y0)), px(root, 1)
+    held = mask[y0:y1].any(axis=0)
+    for a, b in _runs(held):
+        if b - a < px(root, RULE_PX):
+            down = mask[top:y1 + y1 - y0, max(0, a - slant):b + 1 + slant].any(axis=1)
+            if any(p <= y0 - top and q >= y1 - 1 - top and q - p + 1 >= 2 * (y1 - y0)
+                   for p, q in _runs(down)):
+                held[a:b + 1] = False
+    return held
+
+
+def cuts(mask, box, root: Path) -> list[tuple[int, int]]:
+    """Every run of x at which the line in `box` may be cut, left to right."""
+    c, (x0, _, x1, _) = px(root, SPLIT_CLEAR_PX), box
+    return [(x0 + a + c, x0 + b - c)
+            for a, b in _runs(~_type_at(mask, box, root)[x0:x1]) if b - a >= 2 * c]
 
 
 def holds_alone(mask, box, others) -> bool:
@@ -246,19 +287,6 @@ def holds_alone(mask, box, others) -> bool:
         here[max(0, round(b0) - y0):max(0, round(b1) - y0),
              max(0, round(a0) - x0):max(0, round(a1) - x0)] = False
     return bool(here.sum() > 0.1 * all_of_it)
-
-
-def _widest_bare(mask, box) -> str:
-    """Where the paper is bare across a line: the widest runs of inkless columns."""
-    x0, y0, x1, y1 = box
-    runs, start = [], None
-    for i, inked in enumerate([*mask[y0:y1, x0:x1].any(axis=0), True]):
-        if not inked and start is None:
-            start = i
-        elif inked and start is not None:
-            runs.append((i - start, x0 + start, x0 + i - 1))
-            start = None
-    return ", ".join(f"{a}–{b} ({n} px)" for n, a, b in sorted(runs)[::-1][:3])
 
 
 def _same_space(ref: str, root: Path) -> None:
@@ -294,7 +322,7 @@ def split_line(ref: str, index: int, at: int, before: str | None = None,
     already had is taken out (`dropped`), since it reads neither.
 
     **The cut must fall on bare paper**: no ink in the strip `SPLIT_CLEAR_PX` either side of
-    `at` across the line's height, on the scan. Report by default; `commit` writes.
+    `at` across the line's height, on the scan, a printed column rule aside. Report by default; `commit` writes.
     """
     import unicodedata
 

@@ -79,15 +79,10 @@ def _zones(ref: str, root: Path, shown: str) -> list[dict]:
 
 def bare_near(ref: str, box: tuple, at: int, root: Path) -> int:
     """The x nearest `at` where the line in `box` may be cut, else `at` itself."""
-    from .layout import px
     from .lines import ink_mask
     from .paths import scan_for
-    x0, y0, x1, y1 = box
-    clear = px(root, corr.SPLIT_CLEAR_PX)
-    inked = ink_mask(scan_for(ref, root))[max(0, y0):y1].any(axis=0)
-    bare = [x for x in range(x0 + clear + 1, x1 - clear)
-            if not inked[x - clear:x + clear + 1].any()]
-    return min(bare, key=lambda x: abs(x - at)) if bare else at
+    ends = corr.cuts(ink_mask(scan_for(ref, root)), box, root)
+    return min((min(max(at, a), b) for a, b in ends), key=lambda x: abs(x - at), default=at)
 
 
 def line_edit(ref: str, body: dict, root: Path = Path("."), cfg: dict | None = None) -> dict:

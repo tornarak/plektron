@@ -51,7 +51,8 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
    - Is every printed line in a band, and the right one? Text left outside every band
      would be missing from the page, and nothing later can see that.
    - **Has every printed line a number, and one number?** A line with none is missing from the
-     text; one number over two columns is two lines misread as one. Look at each `unlined`
+     text; one number over two columns of text is two lines misread as one, but a table's line
+     is its whole printed row. Look at each `unlined`
      row: it is a printed line, or it is no type.
    - Is a line read out of its place? Only what stands beside another can be: columns, a value
      against a brace.
@@ -110,10 +111,12 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
      - `add-line` — a printed line with no number, off its `unlined` row: a box round its type.
        It takes its place down the page by itself. Where it opens a new band, `split` there
        with `"y0"`, its top, in place of `line`.
-     - `split-line` — line N is two, side by side: cut at x `at`, on bare paper between them.
+     - `split-line` — line N is two, side by side: cut at x `at`, on bare paper between them,
+       or on a printed rule that parts two columns.
        The part left of the cut stays N and the part right of it is `"Nb"`; cut again, `"Nc"`.
        `lines list REF` gives a line's `hpos` and `width`, and a cut through a letter is
-       refused with where the paper is bare.
+       refused with the nearest places it may be cut. Take one that parts the two; where none
+       does, leave the line whole and say so in a note.
      - `move-line` — line N is read straight `before` or `after` another. Two columns read one
        after the other want this once their lines are split.
      - `box-line` — line N's box is not round its type, and part of the type is in no line: a

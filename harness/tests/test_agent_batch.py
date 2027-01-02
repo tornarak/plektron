@@ -133,6 +133,20 @@ def test_a_page_that_failed_once_is_sent_again(book, monkeypatch):
     assert [r["home"] for r in B.runs(book) if r["ref"] == "1-002"] == [False, True]
 
 
+def test_nothing_more_is_sent_once_a_shared_file_stops_every_command(book, monkeypatch):
+    got = send(book, monkeypatch, r1_002="blocked jesup/book/project.json")
+    assert "jesup/book/project.json: it is malformed" in got["stopped"]
+    assert got["by"]["1-003"] == got["by"]["1-004"] == "not sent"
+    assert waiting(book) == REFS
+
+
+def test_a_page_s_own_broken_file_stops_nobody_else(book, monkeypatch):
+    monkeypatch.setattr(B.Batch, "_guard", lambda self: (
+        self.copy / "review/1-002/proposal.json").write_text("{"))
+    got = send(book, monkeypatch, r1_002="blocked jesup/book/review/1-002/proposal.json")
+    assert not got["stopped"] and got["by"]["1-003"] == got["by"]["1-004"] == "home"
+
+
 def test_no_page_is_sent_to_an_account_with_nothing_left(book, monkeypatch):
     got = send(book, monkeypatch, **{"r1_003": "broke"})
     assert "nothing left" in got["stopped"]
