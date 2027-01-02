@@ -26,16 +26,16 @@
 ## summary
 
 Bogoras describes the people of this book in the vocabulary of nineteenth-century
-physical anthropology — cephalic indices, faces "strongly Mongolian in outline",
+physical anthropology: cephalic indices, faces "strongly Mongolian in outline",
 bodies measured against those of "Caucasians". **This framework is
 obsolete.** The measured traits do not divide human populations into types.
 Researchers now study the origins of northeast Siberians through genomes and
 linguistic reconstruction ([[sikora-2019]]; [[flegontov-2019]]).
 
-**Chapter II does not present a racial theory.** [[person:boas]] designed and
-directed the [[event:jesup-expedition]]. He explained resemblances between peoples
-by historical contact rather than race. Bogoras's comparisons consistently place
-the Chukchi closer to Europeans.
+[[person:boas]] designed and directed the [[event:jesup-expedition]] to explain resemblances between peoples
+by historical contact rather than race, against the "scientific" consensus of his time.
+The use of racial vocabulary should be understood as a compromise with contemporary attitudes,
+in what was ultimately an effort to dismantle them.
 
 ## full
 
@@ -59,8 +59,8 @@ region". These "Russians" are Russianized natives, mainly [[people:yukaghir]].
 Bogoras describes their decline on 1-058. Clans were dying out, many people stayed
 unmarried, and the old pursuits had been abandoned. Famine came every spring, and
 the people were "considering their tribe doomed to destruction". By "vital force"
-he means the will to live and to raise a family. He attributes its loss to this
-decline rather than to heredity.
+he means the will to live and to raise a family, whose loss he attributes to
+demoralization, not heredity.
 
 ### Modern Follow-Up
 
