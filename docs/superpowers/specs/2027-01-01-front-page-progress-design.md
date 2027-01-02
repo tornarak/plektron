@@ -60,7 +60,8 @@ For the sources:
 - The public books come first, whole, and link. The others follow under "In progress", a short row each: a small
   cover, title, volume, author, date. They are a little faded, the bars still in colour (the editor, 2027-01-02), with no link to anything the site does not hold, and no text. The live server links
   every book.
-- Every book, public or not, has its stages side by side in one strip (the editor, 2027-01-02).
+- Every book, public or not, has its stages side by side in one strip (the editor, 2027-01-02). The strip
+  names the stages; the counts are in what a part says when it is pointed at.
 - The volumes with no book in the workspace are one line at the end, "TBD".
 - Full steps never publish a book: `publish` is still the editor's act.
 

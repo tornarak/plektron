@@ -667,8 +667,9 @@ def test_the_front_page_has_each_books_stages(repo, tmp_path):
     _publish(repo / TWO, None)
     build_site(repo, tmp_path / "out", jobs=1)
     html = (tmp_path / "out" / "index.html").read_text("utf-8")
-    assert html.count("/1 transcribed<") == 2 and "scanned" not in html
-    assert html.count("proofread: no round recorded") == 2
+    assert html.count('class="label">transcribe<') == 2 and "scanned" not in html
+    assert 'class="said">1 page not done<' in html      # the whole bar, so no count before it
+    assert html.count('class="label">proofread<span class="visually-hidden"> N/A<') == 2
 
 
 def test_a_page_with_nothing_counted_yet_says_so(repo):

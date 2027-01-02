@@ -16,8 +16,8 @@
    pointed at, tapped or tabbed to. #}
 {% macro stages(t) %}{% if t.progress %}<ul class="stages">
       {% for s in t.progress %}<li class="stage"><span class="bar">{% for p in s.bar
-        %}<i class="by-{{ p.rank }}" style="width:{{ p.share }}%" tabindex="0"><span class="said">{{ p.said }}</span></i>{%
-        endfor %}</span><span class="label">{{ s.title }}</span></li>
+        %}<i class="by-{{ p.rank }}" style="width:{{ p.share }}%" tabindex="0"><span class="said">{% if s.count and not (p.share == 100 and ' page' in p.said) %}{{ s.count }} pages. {% endif %}{{ p.said }}</span></i>{%
+        endfor %}</span><span class="label">{{ s.name }}<span class="visually-hidden"> {{ s.count or "N/A" }}</span></span></li>
       {% endfor %}</ul>{% else %}<p class="stages">Counting its pages. Reload in a few minutes.</p>{% endif %}{% endmacro %}
 {% macro cover(t, img) %}{% if t.url %}<a href="{{ t.url }}">{{ img }}</a>{% else %}{{ img }}{% endif %}{% endmacro %}
 {# A small picture, its caption in the `alt` and the `title`, after what the picture shows. #}

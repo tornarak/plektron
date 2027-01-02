@@ -2922,7 +2922,7 @@ OUT       the directory to write the site into
 **Does** counts how far each book has got, in the words of the front page: the pages of text zoned, transcribed, ruled, translated where the book keeps translations, and proofread, with how much each rank did: `802/802 zoned (1 #gt, 801 #llm)`. About a minute for the longest book.
 **Reads** what `corpus state` reads; what `ruling open` reads, for the pages built; `tei/`, for the rank of each mark; `review/_rounds/issues/`, which is not in git; the issues; `issues_before` in `project.json`. **Writes** the count to each book's `mz/progress.json`, derived: no `--commit`. **Exit** always 0. Measurement never gates.
 **Note** **a page is ruled** where it is built and no `band`, `page_join`, `note_runover`, `compound`, `word`, `hyphen` or `which_entry` question stands on it, counted against every page it stands on. `no_entry` is not one: a name without an entry is no backlog. The ranks beside it are of marks (`@resp`), not pages.
-**Note** **`proofread` is the pages agents' rounds have been over**, and the ranks beside it are of the issues filed: the editor's own reading leaves no record. `no round recorded` is said of a machine without the rounds as of a book that has had none.
+**Note** **`proofread` is the pages agents' rounds have been over**, and the ranks beside it are of the issues filed: the editor's own reading leaves no record. `N/A` is said of a machine without the rounds as of a book that has had none.
 ```
 TEXT   a text's folder; any number
 --all  every text

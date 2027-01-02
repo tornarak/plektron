@@ -47,14 +47,20 @@ body.landing footer a:hover, body.landing footer a:focus-visible { color:var(--f
 /* A book that is not public is faded, its bars with it, and is itself again when it is read. */
 .text-draft { opacity:.75; filter:saturate(.75) }
 .text-draft:is(:hover, :focus-within) { opacity:1; filter:none }
-/* How far a book has got: its stages side by side, as many to a line as fit and the line filled, a rank a colour
-   and the words on it. White on dark in both themes, the part not done too. */
-.stages { flex:1 1 100%; display:flex; flex-wrap:wrap;
+/* How far a book has got: its stages side by side, a rank a colour and the words on it. They
+   are on one line or in pairs, and an odd last one has a line to itself. White on dark in
+   both themes, the part not done too. */
+.text-slot, .going-about { container-type:inline-size }
+.stages { flex:1 1 100%; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr);
           gap:1px; list-style:none; margin:0; padding:0; background:#fff; border:1px solid var(--fg);
           font:700 .7rem/1.3 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace }
+@container (max-width:30rem) {
+  .stages { grid-auto-flow:row; grid-template-columns:repeat(2, minmax(0, 1fr)) }
+  .stages li.stage:last-child:nth-child(odd) { grid-column:1 / -1 }
+}
 p.stages { display:block; border:0; background:none }
-.stages li.stage { flex:1 1 5.6rem; box-sizing:border-box; display:flex; align-items:center; position:relative; min-height:2.4rem;
-                   margin:0; padding:.2rem .35rem; color:#fff }
+.stages li.stage { display:flex; align-items:center; justify-content:center; position:relative;
+                   margin:0; padding:.2rem .25rem; color:#fff }
 .bar { position:absolute; inset:0; display:flex }
 /* A share too small to see is still there to point at. */
 .bar i { flex:0 1 auto; min-width:4px; font-style:normal }

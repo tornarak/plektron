@@ -361,13 +361,19 @@ def _unserved(root: Path, bases: set[str], out: Path | None) -> dict | None:
     return pic | {"thumb": f"/{(COVERS / name).as_posix()}", "page": pic["page"] if there else ""}
 
 
+#: A stage's name on its bar: the work, since a bar with none of it done has a name too.
+_WORK = {"zoned": "zone", "transcribed": "transcribe", "ruled": "rule",
+         "translated": "translate", "proofread": "proofread"}
+
+
 def _stages(got: dict | None) -> list[dict] | None:
     """A text's count as the page prints it."""
     if got is None:
         return None
     total = got["pages"]
-    return [{"name": s["name"], "bar": progress.bar(s, total),
-             "title": progress.title(s, total)} for s in got["stages"]]
+    return [{"name": _WORK[s["name"]], "bar": progress.bar(s, total),
+             "count": "" if s["done"] is None else f"{s['done']:,}/{total:,}"}
+            for s in got["stages"]]
 
 
 def _alike(texts: list[dict], field_: str) -> list[dict]:

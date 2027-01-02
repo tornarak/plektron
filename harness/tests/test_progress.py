@@ -137,8 +137,8 @@ def test_what_is_printed_on_a_bar():
     assert say(name="proofread", done=451, of="issues", by={"ed": 0, "llm": 642}) == \
         "451/802 proofread (0 #ed, 642 #llm issues)"
     assert say(name="proofread", done=None, of="issues", by={"ed": 4, "llm": 0}) == \
-        "proofread: no round recorded (4 #ed, 0 #llm issues)"
-    assert say(name="proofread", done=None, of="issues", by=None) == "proofread: no round recorded"
+        "proofread: N/A (4 #ed, 0 #llm issues)"
+    assert say(name="proofread", done=None, of="issues", by=None) == "proofread: N/A"
 
 
 def test_a_bar_is_as_long_as_its_pages_and_divided_by_rank_in_order():
@@ -169,7 +169,7 @@ def test_each_part_of_a_bar_says_what_it_is():
 
 def test_the_bar_itself_says_only_how_far():
     assert P.title({"name": "ruled", "done": 444, "by": {"llm": 3}}, 802) == "444/802 ruled"
-    assert P.title({"name": "proofread", "done": None, "by": None}, 802) == "proofread: no round recorded"
+    assert P.title({"name": "proofread", "done": None, "by": None}, 802) == "proofread: N/A"
 
 
 def test_the_count_is_kept_and_read_back(book, monkeypatch):

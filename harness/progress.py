@@ -143,8 +143,8 @@ def _said(stage: dict, rank: str, n: int, whole: int) -> str:
 
 
 def title(stage: dict, total: int) -> str:
-    """What is printed on the bar: `802/802 zoned`."""
-    return (f"{stage['name']}: no round recorded" if stage["done"] is None else
+    """How far a stage has got, in words: `802/802 zoned`."""
+    return (f"{stage['name']}: N/A" if stage["done"] is None else
             f"{stage['done']:,}/{total:,} {stage['name']}")
 
 
