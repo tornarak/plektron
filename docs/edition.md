@@ -1202,7 +1202,8 @@ teaches you not to bother.
 **The pinned map is not a card — it is a pane above the stack.** There is only
 ever one, and as a card like any other it could be pushed out of sight by the
 next three. So: one pane, at the top, shipped shut everywhere, and opened by the
-sitting's selection or by an entry's map button. Dismissal is "not this one" rather than a setting — nothing is
+sitting's selection or by an entry's map button. It is headed *Map* and framed as no card is,
+and what is on it is named under the heading. Dismissal is "not this one" rather than a setting — nothing is
 written down, and the next place put on it brings it back. An entity the atlas cannot
 draw leaves the pane alone: swapping a map you were reading for a sentence about
 an absence loses more than it says, and the card's own rows already say it.
@@ -1245,16 +1246,19 @@ an edge, pointing at nothing.
 ### Two maps: an entry's own, and the pinned one
 
 **An entry shows itself on a map of its own**, in its card, its preview and its page
-(`.own-map`, drawn by `entrymap.js`): close up first, as Wikipedia has it, and out one
-container at a time by the `−` under it. The line beside the buttons names what is shown,
+(`.own-map`, drawn by `entrymap.js`): within the nearest container first, in to the entry
+close up by the `+` under it, and out one container at a time by the `−`. The line beside the buttons names what is shown,
 the container and what it was zoomed out from ("Chukotka › Chukchi Peninsula"), and the
 tree below goes out with it: its top is the container the map has reached, and the whole
-chain is the tree's to show. It chooses nothing and remembers nothing. A name in its tree
-is a link like any other, and a shape on it does what its name does. A preview has the map
+chain is the tree's to show. It chooses nothing and remembers nothing. **A name in its tree
+is a step to that entry**: the card becomes the entry stepped to, where it stands, and on an
+entry's own page the link goes to the next one's page. A shape on the map does what its name does.
+The tree's links float no preview: resting on one lights the place on the map above. A preview has the map
 and the zoom and leaves the tree to the card.
 
 **A link to a place opens its entry**, as a link to anything does, and **the map button
-beside the entry's name puts it on the pinned map**, or takes it off. A click in the text used to
+beside the entry's name moves it to the pinned map**: the card goes as the place arrives.
+On the entry's own page no card can go, and there the button takes the place off again. A click in the text used to
 go to the pinned map first and open the entry only the second time, which was worth it while
 the card had no map; now the card answers "where is this" too. **The atlas's tree is the
 exception**, that page being for making a map: there a first click puts the place on the
@@ -1266,7 +1270,8 @@ separate act rather than a second meaning loaded onto the same click. An entity
 the atlas cannot draw has no map act to perform, so there its click opens the card at
 once; the composed map says which is which (`drawn`), off the store's own
 answer to whether the entity has an extent. The pinned map zooms as an entry's does, out
-through what holds everything on it, and a change of selection is a new map, close up.
+through what holds everything on it, and a change of selection is a new map, within the nearest
+place that holds it all.
 
 **A people goes out through the region that covers it.** No record says a people is inside
 anything, and its villages, like any places put on one map, may share no container, so `geomap.js`'s `around` takes the
@@ -1293,14 +1298,13 @@ is the whole point of being able to build one up, and dies with the tab rather
 than greeting you tomorrow with yesterday's map. Pins are `localStorage` for the
 opposite reason.
 
-### Close up first, and context when it is asked for
+### Within its container first, and close up when it is asked for
 
-**Close up, the frame is the box that holds what is selected, and nothing else.** It was
-briefly the first common ancestor's extent, on the old argument that a shape
-shown inside its container says where it *is*. That argument still holds, and the zoom
-is what carries it: each step out widens the frame to one more container. Framing on the ancestor by default meant every map of
-a village was a map of the peninsula with a dot on it: most of the picture spent
-on a question nobody had asked, and no way to ask the tighter one at all.
+**A map opens framed on the nearest container** (`WITHIN` in `geomap.js`), since where a place
+*is* is the first question: close up, a village is a dot on a coast nobody can name. `+` goes in
+to the box that holds what is selected and nothing else, and each `−` widens the frame by one
+more container. What nothing holds opens close up. A link-preview picture sets its own frame
+(`mapshot.mjs`).
 
 **The box on the page is one shape whatever the frame**, so that zooming moves no button
 from under the pointer, and it shows what lies beside the frame. Where that is past the box the coastline
@@ -1399,15 +1403,10 @@ right box and drew nothing inside it, under a caption naming an extent that was
 not there. The people's shapes are drawn in the context layer, not as the
 subject: they bound the subgroup without being a boundary anyone claimed for it.
 
-**What gets prefetched is wider than what is drawn**, and the fragment says so
-rather than the drawing implying it. Being on the map is a strong condition: the
-Omolon has a shape of its own and is still on no layer of the RFE's, because the
-descent stopped at the Kolyma above it, and Markova is a point, drawn only when
-chosen. Both are a click away. So `geo.relatives` — every
-ancestor and descendant at any depth — rides in the pane (`.warm`), and it warms
-that union with its own `data-ent`s when it loads, each id mapped to its card
-through the `path` `atlas.json` records for it. That is the whole of "an entry
-preloads its ancestors and descendants".
+**The map prefetches no cards.** It used to fetch the card of every ancestor and descendant
+of what was on it each time it was painted: 95 for Chukotka, 257 for the Russian Far East. A
+live server builds a card in about a quarter of a second, one after another, so the card a
+reader then clicked waited behind all of them (2027-01-01).
 
 **Resting on a link fetches its card, and resting longer floats it**
 (`static/js/edition.js`). Two behaviours over one fetch, memoised by URL — the one

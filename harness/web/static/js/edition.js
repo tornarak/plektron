@@ -203,7 +203,7 @@ function follow(card) {
 if (SIDE_BODY) for (const act of ['pointerdown', 'wheel', 'keydown'])
   SIDE_BODY.addEventListener(act, () => follow(null), {passive: true});
 
-/* An entry's map button puts its place on the map or takes it off. Off a map out of sight,
+/* An entry's map button puts its place on the map, or on its own page takes it off. Off a map out of sight,
    the press would seem to do nothing, so there it shows the map instead. Capture, to come
    before `map.js`. */
 if (SECONDARY) document.addEventListener('click', ev => {
@@ -425,11 +425,11 @@ return {show(name) {
      one carries no `data-fig` and its reason is on its `title`. */
   const PREVIEWED = 'a[data-ref], a.lex[data-key], a.fig[data-fig]';
 
-  /* The map's own tree, where a preview would cover the map the hover is already
-     lighting; and an entry's map button, whose answer is the pane and which has no fragment. */
+  /* A map's own tree, the pinned one's or an entry's, where a preview would cover the map
+     the hover is already lighting; and an entry's map button, whose answer is the pane and which has no fragment. */
   function unpreviewed(a) {
     /* Nor in the modal, which is above whatever would float. */
-    return !!a.closest('.map-tree, #modal') || a.classList.contains('mapref');
+    return !!a.closest('.map-tree, .own-tree, #modal') || a.classList.contains('mapref');
   }
 
   /* `link` is the one the pointer is asking about, `owner` the one the box on
@@ -534,7 +534,12 @@ return {show(name) {
       return;
     }
     const a = ev.target.closest(PREVIEWED);
-    if (!a || unpreviewed(a)) { linger(); return; }
+    if (!a || unpreviewed(a)) {
+      linger();
+      /* Fetched all the same, for the click. */
+      if (a?.closest('.own-tree')) tFetch = setTimeout(() => htmlFor(a).catch(() => {}), FETCH_MS);
+      return;
+    }
     /* `mouseover` fires again on an `<em>` or `.flag` inside the link, which must not
        restart the timers. */
     if (a === link) { keep(); return; }
@@ -721,6 +726,9 @@ function push(id, build) {
   return card;
 }
 
+/* A thumbtack, in the ink of its button. */
+const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v2l-1 1v6l4 3v2h-6v5l-1 2-1-2v-5H5v-2l4-3V5L8 4z"/></svg>`;
+
 /* Everything but the tools lives in `.body`, so that filling a card is one assignment
    and leaves no placeholder behind. */
 function card(id, title, meta, html, extra) {
@@ -728,20 +736,16 @@ function card(id, title, meta, html, extra) {
   el.className = 'card';
   el.dataset.id = id;
   el.innerHTML = `<div class="tools">
-      <button data-act="pin" title="keep this above the rest">pin</button>
+      <button data-act="pin" aria-pressed="false" title="keep this above the rest"
+        aria-label="pin">${PIN}</button>
       <button data-act="close" title="remove">×</button></div>
     <div class="body"><h4>${title}</h4>${
       meta ? `<div class="meta">${meta}</div>` : ''}${html}</div>`;
   if (extra) extra(el);
   el.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
-    if (b.dataset.act === 'close') { el.remove(); savePins(); }
-    if (b.dataset.act === 'pin') {
-      el.classList.toggle('pinned');
-      b.textContent = el.classList.contains('pinned') ? 'unpin' : 'pin';
-      if (el.classList.contains('pinned')) STACK.prepend(el);
-      savePins();
-    }
+    if (b.dataset.act === 'close') closeCard(el);
+    if (b.dataset.act === 'pin') togglePin(el);
   });
   return el;
 }
@@ -758,11 +762,36 @@ async function fill(id, url, title) {
   return c;
 }
 
-function togglePin(c) {
-  let pinned = c.classList.toggle('pinned');
-  c.querySelector('[data-act=pin]').textContent = pinned ? 'unpin' : 'pin';
+/* A step in an entry's own map tree: the card becomes the entry stepped to, where it stands
+   and pinned if it was. Where that entry has a card already, that one is raised instead. */
+async function replace(c, ref, href) {
+  const url = window.CARDS.partialOf(href);
+  if (c.dataset.src === url) return;
+  c.dataset.next = url;
+  const html = await window.CARDS.get(url);
+  if (c.dataset.next !== url || !c.isConnected) return;   // stepped again, or closed, meanwhile
+  if ([...STACK.children].some(o => o.dataset.src === url)) {
+    closeCard(c);
+    await fill('ent:' + ref, url, ref);
+    return;
+  }
+  c.dataset.id = 'ent:' + ref;
+  c.dataset.src = url;
+  c.querySelector('.tools .issue-flag')?.remove();         // it names the entry left
+  c.querySelector('.body').innerHTML = html;
   savePins();
-  return pinned;
+  c.scrollIntoView({block: 'nearest'});
+  entryMaps(c);
+}
+
+function closeCard(c) { c.remove(); savePins(); }
+
+function togglePin(c) {
+  const on = c.classList.toggle('pinned'), b = c.querySelector('[data-act=pin]');
+  b.setAttribute('aria-pressed', on);
+  b.title = on ? 'unpin' : 'keep this above the rest';
+  if (on) STACK.prepend(c);
+  savePins();
 }
 
 /* By the link's own address: `ref` names the card, `href` is where it lives. */
@@ -779,7 +808,7 @@ function toSidebar(href) {
   SIDEBAR.show('entities');
   return fill('at:' + url, url, '');
 }
-window.EDITION = {openEntity: (ref, href) => openEntity(ref, href),
+window.EDITION = {openEntity: (ref, href) => openEntity(ref, href), closeCard,
                   toSidebar: STACK && (href => toSidebar(href)),
                   openCard: href => openModal(window.CARDS.partialOf(href), href),
                   figureCard: (p, l, c) => figureCard(p, l, c)};
@@ -1103,6 +1132,13 @@ document.addEventListener('click', ev => {
   /* These open cards; on a page with no stack the link's own href goes to the same
      thing. */
   if (!STACK && ev.target.closest('a.ent, a.lex, a.yt, a.fig')) return;
+  /* On an entry's own page the page is the card, so a step in its map's tree is the next
+     entry's page. */
+  const step = ev.target.closest('.own-tree a.ent');
+  if (step?.closest('#primary')) {
+    if (step.pathname === location.pathname) ev.preventDefault();
+    return;
+  }
   /* Whatever it opens lands in the entities panel. Not on a ctrl/meta click, which is
      the browser's new tab and puts nothing here. */
   if (ev.target.closest('a.ent, a.lex, a.yt, a.fig') && !ev.ctrlKey && !ev.metaKey)
@@ -1120,6 +1156,8 @@ document.addEventListener('click', ev => {
      and its button is what puts it on the pinned one. Not in the atlas's own tree, which is
      for making a map (`map.js`). */
   if (a?.closest('.atlas-tree')) return;
+  const from = step?.closest('#stack > .card');
+  if (from) { ev.preventDefault(); replace(from, a.dataset.ref, a.href); return; }
   if (a) { ev.preventDefault(); openEntity(a.dataset.ref, a.href); return; }
   /* A `yt` link's href is outbound, and stays real for a middle-click and no script. */
   const y = ev.target.closest('a.yt');
@@ -1335,14 +1373,10 @@ document.addEventListener('keydown', ev => {
     if (ev.key == "ArrowRight" && next && next.href) { ev.preventDefault(); window.location = next.href; }
 })
 
-function repin(c) {
-  STACK.prepend(c);
-  togglePin(c);
-}
 for (const id of pins) {
   /* A card whose address does not answer is dropped, not left saying "loading…". */
   if (id && typeof id == 'object' && id.id && id.src) {
-    fill(id.id, id.src, id.id.slice(id.id.indexOf(':') + 1)).then(repin)
+    fill(id.id, id.src, id.id.slice(id.id.indexOf(':') + 1)).then(togglePin)
       .catch(() => { STACK.querySelector(`[data-id="${CSS.escape(id.id)}"]`)?.remove();
                      savePins(); });
     continue;

@@ -2,7 +2,7 @@
  * zoomed.
  *
  * **One map per sitting, and the sitting accumulates**: there is one pane, above the
- * stack, and the map button on an entry adds the entry to it. A link to a place opens the
+ * stack, and the map button on an entry's card moves the entry to it. A link to a place opens the
  * entry and leaves this alone. In the pane's tree and on its shapes a click adds a place
  * or takes it off; in the atlas's tree a first click adds it and a second opens its entry.
  *
@@ -16,7 +16,7 @@
  * on the page can light up its shape. Geometry cannot say it: two entities may share one
  * polygon.
  */
-import {paneHtml} from './geomap.js';
+import {WITHIN, paneHtml} from './geomap.js';
 import {composed, facts, legible} from './mapdata.js';
 
 {
@@ -33,8 +33,9 @@ import {composed, facts, legible} from './mapdata.js';
     hidden = new Set(got.hidden || []);
     dropped = new Set(got.dropped || []);
   } catch (e) {}
-  /* How far out it is zoomed. A change of selection is a new map, close up. */
-  let level = 0;
+  /* How far out it is zoomed. A change of selection is a new map, within what holds
+     it all. */
+  let level = WITHIN;
   /* Every change to the selection passes through here, so the atlas's marks follow it. */
   const save = () => {
     sessionStorage.setItem(
@@ -43,27 +44,6 @@ import {composed, facts, legible} from './mapdata.js';
   };
 
   let atlas = null;
-
-  /* Prefetches cards. Best-effort and silent: a failed one costs only the click. */
-  function warm(root) {
-    if (!window.CARDS) return;
-    /* `data-ent` is what is drawn, and not what is only there to be lit. `.warm` adds every
-       ancestor and descendant at any depth, which the drawing lacks: `member_shapes` stops
-       at the nearest descendant *with* a shape. */
-    const ids = new Set();
-    for (const el of root.querySelectorAll('g:not(.extents) > [data-ent], .pin:not(.quiet)'))
-      ids.add(el.dataset.ent);
-    for (const el of root.querySelectorAll('.warm[data-warm]'))
-      for (const id of el.dataset.warm.split(/\s+/)) ids.add(id);
-    ids.delete('');
-    /* The card's address is the atlas's `path` with `partial/` after the base, as
-       `CARDS.partialOf` has it. An id the atlas does not hold warms nothing. */
-    const ents = (atlas && atlas.entities) || {};
-    for (const id of ids) {
-      const path = ents[id] && ents[id].path;
-      if (path) window.CARDS.get(B + '/partial/' + path).catch(() => {});
-    }
-  }
 
   /* Hiding is a CSS rule, in a style element of its own that is replaced whole. The node
      stays in the tree, so it can be undone, and the frame stays where it is. */
@@ -106,14 +86,13 @@ import {composed, facts, legible} from './mapdata.js';
     p.hidden = false;
     legible(p);
     keepFolds(p);
-    warm(p);
     unpaint();
     return true;
   }
 
   /* The selection changed: the map of it, or none. */
   async function repaint() {
-    level = 0;
+    level = WITHIN;
     save();
     if (sel.length) await paint(); else { pane().hidden = true; clearHidden(); }
   }
@@ -198,6 +177,22 @@ import {composed, facts, legible} from './mapdata.js';
     return 'card';
   }
 
+  /* An entry's map button. **The entry moves**: its card in the stack goes as the place
+     arrives, and stays where the atlas cannot draw it. So there the button never takes a
+     place off. On the entry's own page nothing goes, and it toggles. */
+  async function toMap(ev, m) {
+    const ref = m.dataset.ref, card = m.closest('#stack > .card');
+    let what = 'map';
+    if (sel.includes(ref) && !m.closest('#primary')) {
+      hidden.delete(ref);
+      save();
+      await paint();
+    } else what = await subtreeClick(ev, ref);
+    if (what != 'map' || !card) return;
+    window.EDITION.closeCard(card);
+    pane().scrollIntoView({block: 'nearest'});
+  }
+
   function clearHidden() {
     hidden.clear();
     dropped.clear();
@@ -245,7 +240,7 @@ import {composed, facts, legible} from './mapdata.js';
     if (doc) return;
     /* `a.mapref` is "put this one on the map", on every page. */
     const m = ev.target.closest('a.mapref[data-ref]');
-    if (m) { ev.preventDefault(); subtreeClick(ev, m.dataset.ref); return; }
+    if (m) { ev.preventDefault(); toMap(ev, m); return; }
     /* The atlas's tree. */
     const t = ev.target.closest('.atlas-tree a.ent[data-ref]');
     if (t) {

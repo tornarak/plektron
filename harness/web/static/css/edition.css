@@ -280,7 +280,6 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
   #toc-toggle { min-height:2.75rem; font-size:.9rem; color:var(--fg);
     display:flex; align-items:center; justify-content:center }
   #stack .tools button, #map-pane .dismiss { min-width:2.5rem; min-height:2.5rem }
-  #map-pane h4, #map-pane .meta { padding-inline-end:2.6rem }
   #panel-contents :is(.toc-title, .page-no) { padding:.7rem 0 }
   /* The page ends above the bar, and what the keyboard reaches stops short of it. */
   main.cols:has(#secondary) ~ #site-foot { padding-bottom:calc(2rem + 2.75rem) }
@@ -292,13 +291,18 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
 @media print and (max-width:880px) { #secondary { display:none } }
 
 /* --- the map pane: one map per sitting, above the stack rather than in it --- */
-#map-pane{position:relative;background:var(--card);border:1px solid var(--rule);
-  padding:.6rem .75rem;margin-bottom:.6rem;
+/* Framed and headed as the one window here that is not a card. */
+#map-pane{background:var(--card);border:2px solid var(--fg);margin-bottom:.8rem;
   font-family:var(--ui);font-size:.85rem;line-height:1.5}
 #map-pane[hidden]{display:none}
-#map-pane .dismiss{position:absolute;top:.4rem;right:.5rem;z-index:1;
-  padding:.05rem .35rem;font-size:.7rem;line-height:1.4}
-#map-pane h4{margin:0 0 .3rem;font-size:.9rem;font-family:inherit}
+#map-pane .map-head{display:flex;align-items:center;justify-content:space-between;
+  padding:.2rem .4rem .2rem .75rem;background:var(--fg);color:var(--bg)}
+#map-pane .map-head h4{margin:0;font-size:1rem;font-family:inherit}
+#map-pane .dismiss{padding:.05rem .35rem;font-size:.8rem;line-height:1.4;
+  background:none;color:inherit;border:1px solid currentColor}
+#map-pane .dismiss:hover{background:var(--bg);color:var(--fg)}
+#map-pane .body{padding:.5rem .75rem .6rem}
+#map-pane .meta strong{color:var(--fg);font-size:.85rem}
 #map-pane .meta{color:var(--dim);font-size:.75rem;margin-bottom:.4rem}
 /* The bar wraps on a phone. A flex item does not shrink below its content, so a one-row
    bar would set a minimum width for the whole page. */
@@ -720,6 +724,11 @@ html.show-source .commentary .tr > .src { display:block }
 .crumbs [aria-current] { color:var(--fg) }
 .card .tools { float:right; display:flex; gap:.25rem }
 .card .tools button { padding:.05rem .35rem; font-size:.7rem; line-height:1.4 }
+.card .tools [data-act=pin] { display:inline-flex; align-items:center; justify-content:center }
+.card .tools [data-act=pin] svg { width:.85rem; height:.85rem; fill:none; stroke:currentColor;
+  stroke-width:2; stroke-linejoin:round }
+.card .tools [aria-pressed=true] { background:var(--pin); border-color:var(--pin); color:var(--bg) }
+.card .tools [aria-pressed=true] svg { fill:currentColor }
 /* No `white-space:pre-wrap` on a card: the records are hard-wrapped for editing. */
 .card table { font-size:.75rem; margin:.4rem 0 0 }
 .crop { position:relative; overflow:hidden; width:100%;

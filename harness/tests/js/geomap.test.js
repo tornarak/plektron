@@ -4,7 +4,7 @@
  * shape `edition_ui.atlas_data` emits. Whether that data is right is pytest's
  * question; these ask whether a selection is composed from it correctly. */
 import {describe, expect, test} from 'bun:test';
-import {Frame, PIN, compose, entryHtml, fixed, fmt, owned, paneHtml, project, render}
+import {Frame, PIN, WITHIN, compose, entryHtml, fixed, fmt, owned, paneHtml, project, render}
   from '../../web/static/js/geomap.js';
 
 const square = (w, s, e, n) => ({type: 'FeatureCollection', features: [{
@@ -21,7 +21,7 @@ const shape = sid => SHAPES[sid] || {};
 
 function ent(id, over = {}) {
   return {canonical: id.split(':')[1], cls: id.split(':')[0], parent: '',
-          ancestors: [], children: [], relatives: [], own: null, frame: null,
+          ancestors: [], children: [], own: null, frame: null,
           shapes: [], points: [], refs: [], members: [], extents: [],
           basis: {kind: 'framed'}, absent: '', ...over};
 }
@@ -32,15 +32,15 @@ const ATLAS = {geo_classes: ['place', 'land', 'water', 'river'], entities: {
   'land:sea': ent('land:sea', {own: [150, 50, 190, 75], children: ['river:big']}),
   'river:big': ent('river:big', {own: [160, 60, 180, 70], shapes: ['watershed:big'],
     parent: 'land:sea', ancestors: ['land:sea'],
-    children: ['place:v', 'place:w', 'river:small'], relatives: ['place:v', 'river:small'],
+    children: ['place:v', 'place:w', 'river:small'],
     members: [['river:small', 'watershed:small']],
     basis: {kind: 'shape', id: 'watershed:big', km2: '', source: 'x', more: 0}}),
   'river:small': ent('river:small', {own: [165, 62, 168, 64], shapes: ['watershed:small'],
-    parent: 'river:big', ancestors: ['river:big', 'land:sea'], relatives: ['river:big']}),
+    parent: 'river:big', ancestors: ['river:big', 'land:sea']}),
   'place:v': ent('place:v', {own: [171.5, 64.5, 172.5, 65.5], points: [[172, 65]],
-    parent: 'river:big', ancestors: ['river:big', 'land:sea'], relatives: ['river:big']}),
+    parent: 'river:big', ancestors: ['river:big', 'land:sea']}),
   'place:w': ent('place:w', {own: [173.5, 64.5, 174.5, 65.5], points: [[174, 65]],
-    parent: 'river:big', ancestors: ['river:big', 'land:sea'], relatives: ['river:big']}),
+    parent: 'river:big', ancestors: ['river:big', 'land:sea']}),
   'people:folk': ent('people:folk', {own: [171.5, 64.5, 172.5, 65.5], refs: ['place:v'],
     basis: {kind: 'transcluded', id: 'place:v', more: 0}}),
   'place:lost': ent('place:lost', {absent: 'sought and not found'}),
@@ -270,6 +270,20 @@ describe('composition', () => {
     expect(paneHtml(c, '/b')).toContain('Nothing to draw: no location is recorded');
     expect(paneHtml(c, '/b')).toContain('sought and not found');
     expect(paneHtml(compose(ATLAS, shape, ['place:nobody']), '/b')).toContain('No entry for');
+  });
+
+  test('a page opens its maps within the container, and close up where nothing holds the place', () => {
+    const at = ids => compose(ATLAS, shape, ids, new Set(), new Set(), WITHIN);
+    expect(vb(at(['place:v']))).toEqual(framed([160, 60, 180, 70]));
+    expect(vb(at(['land:sea']))).toEqual(framed([150, 50, 190, 75]));
+  });
+
+  test('the pane says what is on it, its heading being the template\'s', () => {
+    const one = paneHtml(compose(ATLAS, shape, ['river:big']), '/b', ATLAS);
+    expect(one).not.toContain('<h4>');
+    expect(one).toContain("<div class='meta'><strong>big</strong> · ");
+    const two = paneHtml(compose(ATLAS, shape, ['river:big', 'place:v']), '/b', ATLAS);
+    expect(two).toContain("<div class='meta'><strong>2 places</strong></div>");
   });
 
   test('the pane links each entry at the address the atlas records, under the base', () => {

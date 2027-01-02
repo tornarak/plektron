@@ -375,9 +375,9 @@ def link_button(row: str, assets: str = ASSETS) -> str:
 
 
 def map_button(ident: str, base: str, assets: str = ASSETS) -> str:
-    """The button that puts an entry on the map or takes it off, beside its name. `map.js`
+    """The button that puts an entry on the map, beside its name. `map.js`
     answers `a.mapref`; the address is the entry's own, for a page without the script."""
-    said = "show on the map, or take it off"
+    said = "show on the map"
     return (f"<a class='btn mark mapref' data-ref='{escape(ident)}' "
             f"href='{base}/{escape(addresses.entity(ident))}' title='{said}' "
             f"aria-label='{said}'><img src='{assets}/site/map.svg' alt=''></a>")
@@ -696,7 +696,6 @@ def atlas_data(root: Path, store: dict | None = None) -> dict:
             "parent": tree_parent(rec),
             "ancestors": [a for a in ancestors(i, store) if a in store],
             "children": [k for k in kids.get(i, []) if k in store],
-            "relatives": geo.relatives(i, store),
             "own": box(geo.extent_of(i, store, root) or rec["frame"]),
             "frame": box(rec["frame"]),
             "shapes": geo.geo_shapes(rec),

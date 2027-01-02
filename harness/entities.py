@@ -730,38 +730,10 @@ def children(store: dict) -> dict[str, list[str]]:
     return kids
 
 
-def relatives(ent_id: str, store: dict) -> list[str]:
-    """Every ancestor and every descendant, at any depth.
-
-    **Not the same set as what a map draws**: `geo.member_shapes` stops at the nearest
-    descendant *with* a shape.
-
-    Cycle-safe through `seen`: `check` gates acyclicity, but this runs inside a page
-    render, where a hang is worse than a wrong answer.
-    """
-    kids = children(store)
-    out, seen = [], {ent_id}
-
-    def down(ident: str) -> None:
-        for k in kids.get(ident, []):
-            if k in seen:
-                continue
-            seen.add(k)
-            out.append(k)
-            down(k)
-
-    down(ent_id)
-    up = store.get(ent_id, {}).get("within") or ""
-    while up and up not in seen:
-        seen.add(up)
-        out.append(up)
-        up = store.get(up, {}).get("within") or ""
-    return sorted(out)
-
-
 def ancestors(ent_id: str, store: dict) -> list[str]:
     """Every entity above this one, **nearest first** and never itself. Callers rely on
-    the order. Cycle-safe, as `relatives` is."""
+    the order. Cycle-safe through `seen`: `check` gates acyclicity, but this runs inside a
+    page render, where a hang is worse than a wrong answer."""
     out: list[str] = []
     seen = {ent_id}
     up = store.get(ent_id, {}).get("within") or ""

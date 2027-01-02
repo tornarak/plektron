@@ -1,9 +1,9 @@
-/* An entry's own map, in its card, its preview and its page: the entry close up, and out one
- * container at a time. It chooses nothing and remembers nothing; the map that gathers
+/* An entry's own map, in its card, its preview and its page: the entry within what holds it,
+ * in to the entry close up, and out one container at a time. It chooses nothing and remembers nothing; the map that gathers
  * places is `map.js`'s, and the button beside the entry's name puts it there.
  *
  * The server sends the place for it (`.own-map`, `_entity.html`), empty. */
-import {entryHtml} from './geomap.js';
+import {WITHIN, entryHtml} from './geomap.js';
 import {composed, facts, legible} from './mapdata.js';
 
 async function paint(el, level) {
@@ -22,7 +22,7 @@ async function paint(el, level) {
 
 /* Every map under `root` not drawn yet. Settles when they are. */
 export const draw = root =>
-  Promise.all([...root.querySelectorAll('.own-map:empty')].map(el => paint(el, 0)));
+  Promise.all([...root.querySelectorAll('.own-map:empty')].map(el => paint(el, WITHIN)));
 
 document.addEventListener('click', async ev => {
   const el = ev.target.closest('.own-map');

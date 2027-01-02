@@ -1,5 +1,5 @@
 {# The map pane: one map per sitting, above the stack rather than in it. It holds a
-   *selection*: the map button on an entry adds it (`map.js`), and a link never does. An
+   *selection*: the map button on an entry's card moves it here (`map.js`), and a link never does. An
    entry's own map is in its card (`_entity.html`).
 
    **Dismissal is "not this one", not a setting.** Nothing is stored: the × closes the
@@ -9,6 +9,7 @@
    Always shipped empty. `data-atlas` is where the facts are, and is how `edition build`
    finds the file to write. #}
 <div id='map-pane' hidden data-atlas='{{ base }}/geo/atlas.json'>
-  <button class='dismiss' title='close the map'>×</button>
+  <div class='map-head'><h4>Map</h4><button class='dismiss' title='close the map'
+    aria-label='close the map'>×</button></div>
   <div class='body'></div>
 </div>

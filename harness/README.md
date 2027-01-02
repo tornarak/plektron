@@ -422,7 +422,7 @@ edited.
 is chosen: a geographic class takes `<name>` carrying the type its class maps to,
 every other class takes a bare `<rs>`, and enclosing a span the page already
 marked `<name>` takes `<rs>` whatever the class. `validate` holds the other end,
-erroring on `#mz` at a `<name>` outside `GEO_CLASSES`. `children`/`relatives`/`roots` walk the tree — which is
+erroring on `#mz` at a `<name>` outside `GEO_CLASSES`. `children`/`ancestors`/`roots` walk the tree — which is
 containment in general and not the geography's: they read no coordinate and no
 shape, and they lived in `geo.py` until a caller wanting a people inside a
 people had to import the atlas to get one. `geo` re-exports the first two.
@@ -577,7 +577,7 @@ path carries the entity it belongs to (`owned`), because nothing about a path
 recovers it — and that is what a hover highlights on. Tested under bun.
 
 **`edition_ui.py`** — the reading view's domain layer; its routes are
-`harness/web/edition.py`. Two columns, a stack of entity/lexicon/scan cards under one map pane, the encyclopedia as a tree over the class, and its audit queue. A footnote marker is not a card — it keeps its href and jumps to the note at the foot, which is already on the page. An entry's card has a map of its own; the pinned map is not a card but the pane, and an entry's map button adds to it. A hover *is* a card, fetched early and floated pointer-inert, which is why it never competes with the stack. Serves every page in
+`harness/web/edition.py`. Two columns, a stack of entity/lexicon/scan cards under one map pane, the encyclopedia as a tree over the class, and its audit queue. A footnote marker is not a card — it keeps its href and jumps to the note at the foot, which is already on the page. An entry's card has a map of its own; the pinned map is not a card but the pane, and the map button on an entry's card moves the entry to it. A hover *is* a card, fetched early and floated pointer-inert, which is why it never competes with the stack. Serves every page in
 `tei/`; what is unsettled inside a page is marked span by span, on `@resp`.
 Writes `edition/entities/` on a click without `--commit`, as the other editors
 write their stores, and **rolls a write back if `entity check` fails on the

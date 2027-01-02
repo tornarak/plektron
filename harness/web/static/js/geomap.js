@@ -34,6 +34,9 @@ export const PIN = {r: 0.012, dx: 1.4, dy: 0.5, font: 2.2, flip: 0.72};
 /* Every viewBox is this many units on its longer side, so one decimal place is
    right at every zoom. */
 export const SPAN = 1000.0;
+/* How far out a map on a page opens: within the nearest container. `compose` stops at the
+   last step there is, so a place nothing holds opens close up. */
+export const WITHIN = 1;
 /* Margin, in longer sides of the map, before a ring is culled as off-frame: a ring whose
    vertices all sit outside can still cross it, and the page's box, which is not the
    frame's shape (`geomap.css`), shows what lies beside it. */
@@ -354,7 +357,7 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
   const E = atlas.entities, GEO = new Set(atlas.geo_classes);
   sel = uniq(sel);
   const out = {ident: sel[0] || '', rec: null, svg: '', parent: null, basis: {},
-               absent_note: '', warm: [], subjects: [], drawn: [], tree: [],
+               absent_note: '', subjects: [], drawn: [], tree: [],
                views: [], level: 0};
   let known = sel.filter(i => i in E);
   if (!known.length) return out;
@@ -368,9 +371,6 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
   const live = known.filter(i => !hidden.has(i));
   const boxes = Object.fromEntries(known.map(i => [i, E[i].own]));
   out.drawn = known.filter(i => boxes[i]);
-  /* The cards to prefetch: what a reader may open next, not only what is drawn. */
-  const warm = new Set(known.flatMap(i => [...E[i].relatives, ...E[i].refs]));
-  out.warm = [...warm].filter(w => !known.includes(w)).sort();
 
   const solo = known.length === 1 ? known[0] : '';
   const rec = solo ? {id: solo, ...E[solo]} : null;
@@ -560,27 +560,26 @@ export function entryHtml(ctx, base, atlas) {
 /* The pane's markup. Every string from the store goes through `esc`. */
 export function paneHtml(ctx, base, atlas) {
   const ref = addressed(base, atlas);
-  let h = '';
-  /* Whose cards to fetch, beyond the `data-ent`s below. */
-  if (ctx.warm.length) h += `<span hidden class='warm' data-warm='${esc(ctx.warm.join(' '))}'></span>`;
   /* What the map accepted, not what was asked for: a click opens the card when its place
      is not in here. */
-  h += `<span hidden class='drawn' data-drawn='${esc(ctx.drawn.join(' '))}' `
+  let h = `<span hidden class='drawn' data-drawn='${esc(ctx.drawn.join(' '))}' `
      + `data-sel='${esc(ctx.subjects.map(s => s.id).join(' '))}'></span>`;
   if (!ctx.subjects.length) return h + `<p>No entry for <code>${esc(ctx.ident)}</code>.</p>`;
   const rec = ctx.rec;
-  h += rec ? `<h4>${esc(rec.canonical)}</h4>` : `<h4>${ctx.subjects.length} places</h4>`;
+  /* The pane's heading is "Map" (`_pane.html`), so what is on it is said here. */
+  const said = [`<strong>${rec ? esc(rec.canonical) : `${ctx.subjects.length} places`}</strong>`];
   if (!ctx.svg) {
-    h += "<p class='meta'>" + (rec
+    h += `<p class='meta'>${said[0]}. ` + (rec
         ? 'Nothing to draw: no location is recorded for this or for anything beneath it.'
           + (ctx.absent_note ? ' ' + esc(ctx.absent_note) : '')
         : 'Nothing to draw: everything on this map is hidden, or has no location recorded.')
         + '</p>';
   } else {
-    if (rec) h += `<div class='meta'>${basisHtml(ctx.basis)}${ctx.parent
-        ? ` · inside <a class='ent' data-ref='${esc(ctx.parent.id)}' href='${esc(ref(ctx.parent.id))}'>`
-          + `${esc(ctx.parent.canonical)}</a>` : ''}</div>`;
-    h += ctx.svg + zoomHtml(ctx);
+    if (rec) said.push(basisHtml(ctx.basis));
+    if (rec && ctx.parent)
+      said.push(`inside <a class='ent' data-ref='${esc(ctx.parent.id)}' href='${esc(ref(ctx.parent.id))}'>`
+          + `${esc(ctx.parent.canonical)}</a>`);
+    h += `<div class='meta'>${said.filter(Boolean).join(' · ')}</div>` + ctx.svg + zoomHtml(ctx);
   }
   /* **The name toggles, the `¶` reads, the `●` paints.** */
   return h + treeHtml(ctx.tree, 'map-tree', (n, id) => {

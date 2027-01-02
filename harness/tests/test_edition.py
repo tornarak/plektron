@@ -2305,3 +2305,12 @@ def test_a_site_with_a_mark_is_a_button_and_the_rest_are_lines():
     assert "href='https://www.wikidata.org/wiki/Q10443'" in got and "aria-label='Wikidata'" in got
     assert "/site/wikidata.svg" in got and 'target="_blank"' in got.replace("'", '"')
     assert edition_ui.link_button("geonames:12") == edition_ui.link_button("doi:1/x") == ""
+
+
+def test_the_pinned_map_is_headed_map_and_asks_for_no_cards(server):
+    """Painting it once fetched a card for everything near what was on it, and the card a
+    reader clicked waited behind them."""
+    base, _ = server
+    body = get(base + "/page/1-021")
+    assert "<div class='map-head'><h4>Map</h4>" in body
+    assert "CARDS" not in (JS / "map.js").read_text(encoding="utf-8")

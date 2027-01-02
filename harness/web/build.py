@@ -114,7 +114,7 @@ def _derived(tree, base: str) -> list[str]:
     out = []
 
     def card(ident: str) -> str | None:
-        # `map.js` `warm` and `click`, through the atlas's `path`, which
+        # `map.js` `click`, through the atlas's `path`, which
         # `addresses.entity` wrote.
         try:
             return addresses.partial(f"{base}/{addresses.entity(ident)}", base)
@@ -137,8 +137,6 @@ def _derived(tree, base: str) -> list[str]:
             out.append(a["data-atlas"])
         if "data-ent" in a and a["data-ent"]:
             out.append(card(a["data-ent"]))
-        if " warm " in cls and "data-warm" in a:
-            out += [card(i) for i in a["data-warm"].split()]
         if "data-fig" in a:                                     # `edition.js` `openFigure`
             out += [f"{base}/fig/{p}.png" for p in a["data-fig"].split(",") if p]
         if "data-audio" in a:                                   # `edition.js`, the speak button

@@ -278,12 +278,6 @@ def geo_refs(rec: dict) -> list[str]:
     return _f(rec)
 
 
-def relatives(ent_id: str, store: dict) -> list[str]:
-    """Every ancestor and descendant. **`entities.relatives`**, re-exported."""
-    from .entities import relatives as _relatives
-    return _relatives(ent_id, store)
-
-
 def common_ancestors(idents, store: dict) -> list[str]:
     """What contains all of these, nearest first. **`entities.common_ancestors`**,
     re-exported."""
