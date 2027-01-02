@@ -57,10 +57,11 @@ For the sources:
 - An open question counts against every page it stands on, not only the first.
 - Counted on every build by the code that already answers each question (`corpus state`, `ruling open`), never
   a second count and never typed in. The live front page must not wait on a count.
-- A public book links, as now. One that is not public shows its cover, title, author, date and bars, and "In
-  progress": a little faded, its bars still in colour (the editor, 2027-01-02), with no link to anything the site
-  does not hold, and no text. The live server links every book.
-- A volume with no book in the workspace says "TBD".
+- The public books come first, whole, and link. The others follow under "In progress", a short row each: a small
+  cover, title, volume, author, date, and the stages side by side. They are a little faded, the bars still in colour
+  (the editor, 2027-01-02), with no link to anything the site does not hold, and no text. The live server links
+  every book.
+- The volumes with no book in the workspace are one line at the end, "TBD".
 - Full steps never publish a book: `publish` is still the editor's act.
 
 ## The build

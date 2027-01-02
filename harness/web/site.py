@@ -251,6 +251,18 @@ def _slots(ws: Path, texts: list[dict]) -> list[dict]:
     return rows
 
 
+def _shelves(ws: Path, texts: list[dict]) -> dict[str, list]:
+    """A workspace's texts in the order the landing page has them: `rows`, `_slots`' for the
+    books that are public; `going`, the others, each with the volume it is; and `blank`, the
+    volumes of the series no text here is of."""
+    rows = _slots(ws, texts)
+    return {"rows": [r for r in _slots(ws, [t for t in texts if t["public"]]) if r["texts"]],
+            "going": [{"vol": r["vol"] if t in r["texts"] else "",
+                       "part": r["part"] if t in r["texts"] else "", "text": t}
+                      for r in rows for t in [*r["texts"], *r["under"]] if not t["public"]],
+            "blank": [r for r in rows if not r["texts"]]}
+
+
 #: How much of a page's head is read to tell a page from a stub or a refusal.
 #: `_meta.html` puts the robots tag before the JSON-LD, well inside this.
 _HEAD_BYTES = 8192
@@ -403,9 +415,10 @@ def landing_html(repo: Path, texts: list[Path], counts: dict[Path, dict] | None 
             "progress": _stages(counts.get(root)),
         })
     for ws, group in groups.items():
-        group["rows"] = _slots(ws, group["texts"])
+        group |= _shelves(ws, group["texts"])
         # The notes at the foot go in the order of the page.
-        group["texts"] = [t for row in group["rows"] for t in [*row["texts"], *row["under"]]]
+        group["texts"] = [*(t for row in group["rows"] for t in [*row["texts"], *row["under"]]),
+                          *(row["text"] for row in group["going"])]
     text = prose.read_text(encoding="utf-8")
     # The site's address, where every published text's header agrees on one.
     origins = {stores.work(r)["origin"] for r in public} - {""}
@@ -455,6 +468,7 @@ def _landing(repo: Path, out: Path, published: list[Path], counts: dict[Path, di
     # The reading view's own sheet, so the theme's tokens are stated once.
     for name in ("edition.css", "landing.css"):
         shutil.copyfile(STATIC / "css" / name, css / name)
+    shutil.copytree(STATIC / "fonts", out / "static" / "fonts", dirs_exist_ok=True)
     marks = out / "static" / "site"
     marks.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(STATIC / "site" / "plektron.svg", marks / "plektron.svg")

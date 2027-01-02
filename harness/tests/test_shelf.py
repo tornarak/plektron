@@ -174,7 +174,7 @@ def test_the_front_page_has_every_book_and_says_which_is_not_public(two, shelf):
     c = at(shelf)
     text = c.get("/").text
     shown = {b: text[text.index(f'href="{site_base(b)}/"'):][:2500].partition("</li>")[0] for b in two}
-    assert "In progress" in shown[other] and "In progress" not in shown[one]
+    assert text.index(shown[one]) < text.index("In progress") < text.index(shown[other])
     assert "<h1>" in text
     ws = site_base(one).split("/")[1]
     for at_ws in (f"/{ws}", f"/{ws}/"):

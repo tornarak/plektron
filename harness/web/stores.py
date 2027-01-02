@@ -922,8 +922,9 @@ def _spellings(root: str, _key: bytes) -> bytes:
 @lru_cache(maxsize=MAXSIZE)
 def _occurrences(root: str, key: bytes, spelt: bytes) -> dict:
     r = Path(root)
-    return _on_disk(r, "mentions", "where each entry is named", key + spelt, lambda:
-                    entities.occurrences(sorted(load(r)), tei_html.readable(r), load(r), r))
+    return _on_disk(r, "mentions", "where each entry is named", key + spelt + b"+names", lambda:
+                    entities.occurrences([*sorted(load(r)), *contested(r)],
+                                         tei_html.readable(r), load(r), r))
 
 
 def occurrences(root: Path) -> dict:
@@ -1040,7 +1041,7 @@ def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
                            _translations(Path(root), Path(path)), Path(root),
                            _known(Path(root)), _counterparts(Path(root)),
                            load(Path(root)), glosses(Path(root)),
-                           _notes(Path(root), Path(path)))
+                           _notes(Path(root), Path(path)), entry_lines(Path(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -1052,6 +1053,33 @@ def cards(root: Path) -> dict:
     """The disambiguation cards' authored accounts (`entities.cards`). Their files
     sit in the entity store's tree, so its key covers them."""
     return _cards(str(root), _entity_key(root))
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _contested(root: str, _key: bytes) -> dict[str, dict]:
+    return entities.disambiguations(entities.alias_index(load(Path(root))))
+
+
+def contested(root: Path) -> dict[str, dict]:
+    """Every name more than one entry has, `entities.disambiguations`."""
+    return _contested(str(root), _entity_key(root))
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _entry_lines(root: str, _key: bytes) -> dict[str, str]:
+    from . import meta
+    store = load(Path(root))
+    out = {i: meta.entity_line(rec, store) for i, rec in store.items()}
+    for i, d in contested(Path(root)).items():
+        names = [store[m]["canonical"] for m in d["ids"]]
+        out[i] = f"One of {len(names)}: " + "; ".join(names)
+    return out
+
+
+def entry_lines(root: Path) -> dict[str, str]:
+    """`{id: what it is, in a line}` for every entry and every contested name: what a link
+    to it says when it is pointed at."""
+    return _entry_lines(str(root), _entity_key(root))
 
 
 def _counterparts(root: Path):
@@ -1168,7 +1196,8 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
                                       _translations(Path(root), Path(path)), Path(root),
                                       _known(Path(root)), _counterparts(Path(root)),
                                       load(Path(root)), glosses(Path(root)),
-                                      _notes(Path(root), Path(path))), root, base)
+                                      _notes(Path(root), Path(path)), entry_lines(Path(root))),
+                      root, base)
     return _cited(_render(str(path), page, key, str(root), base, flags), root, base)
 
 

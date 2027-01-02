@@ -249,6 +249,15 @@ def entity_description(rec: dict | None, store: dict | None = None) -> str:
     return clip(kind if gloss in ("", UNWRITTEN) else f"{kind}\n{gloss}")
 
 
+def entity_line(rec: dict, store: dict) -> str:
+    """An entry in one line, for a link's hover: its name, and the first sentence of its
+    gloss, or what kind of thing it is where none is written."""
+    gloss = " ".join(_named(_plain(rec.get("gloss") or ""), store).split())
+    said = (KINDS.get(rec["class"], rec["class"].capitalize()).lower()
+            if gloss in ("", UNWRITTEN) else lead(gloss))
+    return clip(f"{rec['canonical']}: {said}")
+
+
 _XREF = re.compile(r"\[\[([^\]]+)\]\]")
 #: A parenthesis of nothing but cross-references: the card's pointer to the entry
 #: just named, which in plain text only names it twice.

@@ -5,21 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plectrum Press</title>
 {% import "edition/_picture.html" as pic %}
-{% macro about(t) %}<div class="text-about">
+{% macro volume(row) %}Volume {{ row.vol }}{% if row.part %}, Part {{ row.part }}{% endif %}{% endmacro %}
+{% macro about(t, row=None) %}<div class="text-about">
       {% if t.url %}<a class="text-title" href="{{ t.url }}">{{ t.work.title }}</a>{% else
         %}<span class="text-title">{{ t.work.title }}</span>{% endif %}
-      {% if t.work.author or t.work.date %}<span class="text-by">{{ t.work.author }}{%
+      {% if t.work.author or t.work.date or (row and row.vol) %}<span class="text-by">{% if row and row.vol %}{{ volume(row) }}{{ ". " if t.work.author or t.work.date }}{% endif %}{{ t.work.author }}{%
         if t.work.author and t.work.date %}, {% endif %}{{ t.work.date }}</span>{% endif %}
-      {% if not t.public %}<span class="text-state">In progress</span>{% endif %}
       </div>{% endmacro %}
 {# How far a book has got: a bar a stage, and each part of it says what it is when it is
    pointed at, tapped or tabbed to. #}
 {% macro stages(t) %}{% if t.progress %}<ul class="stages">
-      {% for s in t.progress %}<li><span class="bar">{% for p in s.bar
+      {% for s in t.progress %}<li class="stage"><span class="bar">{% for p in s.bar
         %}<i class="by-{{ p.rank }}" style="width:{{ p.share }}%" tabindex="0"><span class="said">{{ p.said }}</span></i>{%
         endfor %}</span><span class="label">{{ s.title }}</span></li>
       {% endfor %}</ul>{% else %}<p class="stages">Counting its pages. Reload in a few minutes.</p>{% endif %}{% endmacro %}
 {% macro cover(t, img) %}{% if t.url %}<a href="{{ t.url }}">{{ img }}</a>{% else %}{{ img }}{% endif %}{% endmacro %}
+{# A small picture, its caption in the `alt` and the `title`, after what the picture shows. #}
+{% macro thumb(t) %}{% if t.image %}{% set shown = [t.image.alt, t.image.caption] | select | join(' ') %}{% set img %}<img src="{{ t.image.thumb }}"
+        alt="{{ shown or t.work.title }}"{% if shown %} title="{{ shown }}"{% endif %}>{% endset %}<div class="text-thumb">{{ cover(t, img) }}</div>{% endif %}{% endmacro %}
 {# A header's statement, and whose it is where it is not every book's. #}
 {% macro stated(s) %}<p>{% if s.books %}<span class="whose">{{ s.books | join(', ') }}:</span> {% endif %}{{ s.html | safe }}</p>{% endmacro %}
 {# `site._landing`'s; an absent field prints no tag. #}
@@ -51,27 +54,23 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
 {% for ws in workspaces %}
 <section id="{{ ws.name }}">
   <h2>{{ ws.title }}</h2>
-  <ol class="texts{% if ws.rows[0].vol %} numbered{% endif %}">
+  {% if ws.rows %}<ol class="texts{% if ws.rows[0].vol %} numbered{% endif %}">
   {% for row in ws.rows %}
-    <li{% if not row.texts %} class="blank"{% endif %}>
+    <li>
       {% if row.vol %}<div class="text-vol"><span class="visually-hidden">Volume </span>{{ row.vol }}{%
         if row.part %} <span class="text-part">Part {{ row.part }}</span>{% endif %}</div>{% endif %}
       <div class="text-slot">
-      {% if not row.texts %}<div class="text-none">TBD</div>{% endif %}
       {% for t in row.texts %}
-      <div class="text{% if not t.public %} text-draft{% endif %}">
+      <div class="text">
       {% if t.image %}{% set img %}<img src="{{ t.image.thumb }}"
         alt="{{ t.image.alt or t.image.caption or t.work.title }}">{% endset %}<figure class="text-cover">{{ cover(t, img) }}<figcaption>{{ pic.credit(t.image) }}</figcaption></figure>{% endif %}
       {{ about(t) }}
       {{ stages(t) }}
       </div>
       {% endfor %}
-      {# A smaller row. Its caption is in the `alt` and the `title`, after what the picture shows. #}
       {% for t in row.under %}
-      {% set shown = [t.image.alt, t.image.caption] | select | join(' ') if t.image else '' %}
-      <div class="text text-under{% if not t.public %} text-draft{% endif %}">
-      {% if t.image %}{% set img %}<img src="{{ t.image.thumb }}"
-        alt="{{ shown or t.work.title }}"{% if shown %} title="{{ shown }}"{% endif %}>{% endset %}<div class="text-thumb">{{ cover(t, img) }}</div>{% endif %}
+      <div class="text text-under">
+      {{ thumb(t) }}
       {{ about(t) }}
       {{ stages(t) }}
       </div>
@@ -79,7 +78,20 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
       </div>
     </li>
   {% endfor %}
-  </ol>
+  </ol>{% endif %}
+  {% if ws.going %}<h3>In progress</h3>
+  <ul class="going">
+  {% for row in ws.going %}
+    <li class="text text-draft">
+      {{ thumb(row.text) }}
+      <div class="going-about">
+      {{ about(row.text, row) }}
+      {{ stages(row.text) }}
+      </div>
+    </li>
+  {% endfor %}
+  </ul>{% endif %}
+  {% if ws.blank %}<p class="blank">TBD: volume{{ 's' if ws.blank | length > 1 }} {% for row in ws.blank %}{{ row.vol }}{% if row.part %} (Part {{ row.part }}){% endif %}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
 </section>
 {% endfor %}
 <section id="sources">

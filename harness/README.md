@@ -1205,8 +1205,9 @@ request bodies. Five things in it are load-bearing:
 **`harness/web/site.py`** — `site build`: every text whose `project.json` declares
 `publish` (`layout.publish`), built by `harness/web/build.py` at its own prefix, under
 a landing page from `harness/web/templates/site/index.html` and the prose in
-`site/landing.html`. That page sets a workspace's texts in the order of their series, a
-numbered grey box, *TBD*, for a volume with none here: `workspace.json` gives the `series` its
+`site/landing.html`. That page sets a workspace's public texts first, in the order of their
+series; then the others, a short row each, under "In progress"; then a line, *TBD*, of the
+volumes with no text here (`_shelves`). `workspace.json` gives the `series` its
 `title` and how many `volumes`, each text's header its volume and part, and `under`,
 `{stem: stem}`, sets a text of no volume small beneath another.
 Every text of a workspace that publishes one is there, one that is not published without a

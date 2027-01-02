@@ -160,3 +160,18 @@ def test_no_stylesheet_comment_ends_early():
     for p in sorted((WEB / "static" / "css").glob("*.css")):
         bare = re.sub(r"/\*.*?\*/", "", p.read_text("utf-8"), flags=re.S)
         assert "*/" not in bare and "/*" not in bare, p.name
+
+
+def test_the_letters_font_is_the_sites_own_and_comes_first():
+    assert re.search(r'--text:"Charis SIL",', EDITION)
+    faces = re.findall(r"url\(\.\./(fonts/[^)]+)\)", EDITION)
+    assert len(faces) == 4
+    for face in faces:
+        assert (WEB / "static" / face).read_bytes()[:4] == b"wOF2"
+    assert "SIL Open Font License" in (WEB / "static" / "fonts" / "ofl.txt").read_text("utf-8")
+
+
+def test_a_justified_line_is_stretched_between_words_only():
+    """Chromium opens a gap round U+02CA, the stress mark, under any other rule."""
+    for rule in re.findall(r"{[^{}]*text-align:\s*justify[^{}]*}", EDITION):
+        assert "text-justify:inter-word" in rule

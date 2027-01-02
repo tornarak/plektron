@@ -1399,6 +1399,34 @@ def test_an_entity_card_says_where_it_is_mentioned(server):
     assert "wintered at" in body                  # the window before it
 
 
+def test_a_name_two_entries_have_is_on_both_cards_apart_from_their_own_mentions(server):
+    base, root = server
+    for who in ("person:stepan", "source:his-book"):
+        entry(root, who, canonical=who, aliases=[("Krash", False)])
+    page(root, "1-030", "<pb n='2'/><p>From <rs ref='disambig:krash' resp='#mz'>Krash</rs> on.</p>")
+    for who in ("person/stepan", "source/his-book"):
+        body = get(f"{base}/entity/{who}")
+        assert "which may mean this or another entry, on 1 page(s):" in body
+        assert "<mark>Krash</mark>" in body and "not mentioned" in body
+    assert "may mean this" not in get(base + "/entity/place/markova")
+
+
+def test_a_link_says_what_it_leads_to_and_is_in_the_pages_order(server):
+    base, root = server
+    entry(root, "person:stepan", canonical="Stepan", aliases=[("Krash", False)],
+          gloss="A botanist. He wrote a book.")
+    entry(root, "source:his-book", canonical="His Book", aliases=[("Krash", False)],
+          gloss="(unwritten)")
+    page(root, "1-030", "<pb n='2'/><p><rs ref='person:stepan' resp='#mz'>Stepan</rs> and "
+                        "<rs ref='disambig:krash' resp='#mz'>Krash</rs> and "
+                        "<rs ref='source:his-book' resp='#llm'>it</rs>.</p>")
+    body = get(base + "/page/1-030")
+    assert 'title="Stepan: A botanist."' in body
+    assert 'title="One of 2: Stepan; His Book"' in body
+    assert 'title="His Book: source (proposed, not yet checked)"' in body
+    assert "by rule" not in body and not re.search(r"""tabindex=["']?[1-9]""", body)
+
+
 def test_no_mention_says_how_many_pages_it_looked_at(server):
     """A bare zero may only mean that few pages were available."""
     base, root = server

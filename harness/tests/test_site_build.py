@@ -538,8 +538,15 @@ def _rows(repo: Path, *names: str) -> list[tuple[str, list[str], list[str]]]:
     at = lambda el, cls: [a.get("href") for a in el.xpath(
         f'.//div[@class="{cls}"]//a[@class="text-title"]')]
     return [(" ".join("".join(li.xpath('.//div[@class="text-vol"]//text()')).split()),
-             ["TBD"] if li.xpath('.//div[@class="text-none"]') else at(li, "text"),
-             at(li, "text text-under")) for li in tree.xpath("//ol/li")]
+             at(li, "text"), at(li, "text text-under")) for li in tree.xpath("//ol/li")]
+
+
+def _said(repo: Path, where: str, *names: str) -> list[str]:
+    from lxml import html as LH
+
+    from harness.web.site import landing_html
+    tree = LH.fromstring(landing_html(repo, [repo / n for n in names]))
+    return [" ".join(el.text_content().split()) for el in tree.xpath(where)]
 
 
 def _workspace(repo: Path, **more) -> None:
@@ -556,10 +563,28 @@ def test_a_series_stands_in_its_order_with_its_gaps(repo):
     _workspace(repo, series=SERIES)
     assert _rows(repo, ONE, TWO) == [
         ("Volume I", [f"/{TWO}/"], []),
-        ("Volume II Part I", ["TBD"], []),
-        ("Volume II Part II", ["TBD"], []),
-        ("Volume II Part III", [f"/{ONE}/"], []),
-        ("Volume III", ["TBD"], [])]
+        ("Volume II Part III", [f"/{ONE}/"], [])]
+    assert _said(repo, '//p[@class="blank"]', ONE, TWO) == [
+        "TBD: volumes II (Part I), II (Part II), III"]
+
+
+def test_the_public_books_come_first_and_the_others_short_beneath(repo):
+    _in_series(repo / ONE, 1)
+    _in_series(repo / TWO, 2)
+    _workspace(repo, series=SERIES)
+    _publish(repo / ONE, None)
+    assert _rows(repo, ONE, TWO) == [("Volume II", [f"/{TWO}/"], [])]
+    going = _said(repo, '//ul[@class="going"]/li', ONE, TWO)
+    assert len(going) == 1 and "text-one" in going[0] and "Volume I" in going[0]
+    assert _said(repo, '//p[@class="blank"]', ONE, TWO) == ["TBD: volume III"]
+
+
+def test_a_public_book_set_under_one_that_is_not_stands_by_itself(repo):
+    _in_series(repo / ONE, 1)
+    _workspace(repo, series=SERIES | {"volumes": 1}, under={"two": "one"})
+    _publish(repo / ONE, None)
+    assert _rows(repo, ONE, TWO) == [("", [f"/{TWO}/"], [])]
+    assert len(_said(repo, '//ul[@class="going"]/li', ONE, TWO)) == 1
 
 
 def test_a_text_of_no_volume_stands_small_under_another(repo):
@@ -571,7 +596,7 @@ def test_a_text_of_no_volume_stands_small_under_another(repo):
     html = landing_html(repo, [repo / ONE, repo / TWO])
     assert 'alt="A plate." title="A plate."' in html and "<figcaption>" not in html
     # Where the one it goes under is not on the page, it comes after the series.
-    assert _rows(repo, TWO) == [("Volume I", ["TBD"], []), ("", [f"/{TWO}/"], [])]
+    assert _rows(repo, TWO) == [("", [f"/{TWO}/"], [])]
 
 
 def test_a_text_set_under_one_that_is_not_there_is_refused(repo):

@@ -3,6 +3,14 @@
 {% import "edition/_annotations.html" as ann %}
 {% import "edition/_picture.html" as pic %}
 {% import "edition/_crumbs.html" as crumbs %}
+{% macro mention(m) %}<li><a href='{{ base }}{{ pn[m.ref].url }}' title='{{ pn[m.ref].scan }}'>{{ pn[m.ref].said }}</a>
+    {%- if not static %}
+    {%- if m.linked %} <span class='dim'>{{ m.linked }} linked</span>{% endif %}
+    {%- if m.unlinked %} <span class='dim'>{{ m.unlinked }} unlinked</span>{% endif %}
+    {%- endif %}
+    {%- if m.before or m.match %}
+    <span>{{ m.before }}<mark>{{ m.match }}</mark>{{ m.after }}</span>
+    {%- else %} <span>{{ m.text }}</span>{% endif %}</li>{% endmacro %}
 {% if not rec %}
 <p>No entry for <code>{{ ident }}</code>.</p>
 {% else %}
@@ -69,15 +77,7 @@
 {# One line: the newline a wrap would put here lands in the rendered text. #}
 <div class='meta' title='{{ mentions.total }} time(s), on {{ mentions.pages }} of the {{ mentions.swept }} page(s) available'>on {{ mentions.pages }} page(s):</div>
 <ul class='lines'>{% for m in mentions.rows %}
-<li><a href='{{ base }}{{ pn[m.ref].url }}' title='{{ pn[m.ref].scan }}'>{{ pn[m.ref].said }}</a>
-    {%- if not static %}
-    {%- if m.linked %} <span class='dim'>{{ m.linked }} linked</span>{% endif %}
-    {%- if m.unlinked %} <span class='dim'>{{ m.unlinked }} unlinked</span>{% endif %}
-    {%- endif %}
-    {%- if m.before or m.match %}
-    <span>{{ m.before }}<mark>{{ m.match }}</mark>{{ m.after }}</span>
-    {%- else %} <span>{{ m.text }}</span>{% endif %}</li>
-{% endfor %}</ul>
+{{ mention(m) }}{% endfor %}</ul>
 {% if mentions.pages > mentions.rows | length %}
 <div class='meta'>and {{ mentions.pages - (mentions.rows | length) }} more page(s)</div>
 {% endif %}
@@ -85,6 +85,15 @@
 {# The title says how many pages were looked at: this is not "never mentioned". #}
 <p class='meta' title='on none of the {{ mentions.swept }} page(s) available'>not mentioned</p>
 {% endif %}
+{# A name other entries have too leads to its own card, and the page does not say which is meant. #}
+{% for w in perhaps %}
+<div class='meta perhaps'><a class='ent' data-ref='{{ w.id }}' href='{{ base }}/{{ addr.entity(w.id) }}'>{{ w.title }}</a>,
+which may mean this or another entry, on {{ w.pages }} {{ 'other ' if mentions.rows }}page(s):</div>
+<ul class='lines'>{% for m in w.rows %}{{ mention(m) }}{% endfor %}</ul>
+{% if w.pages > w.rows | length %}
+<div class='meta'>and {{ w.pages - (w.rows | length) }} more page(s)</div>
+{% endif %}
+{% endfor %}
 {{ ann.blocks(supplements) }}
 {% if not static %}
 <div class='ratify-row'>{% if rec.review != 'ed' %}<button data-entry='approve' data-id='{{ ident }}'

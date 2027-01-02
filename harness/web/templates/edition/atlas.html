@@ -7,11 +7,9 @@
 {% macro node(n) %}
 <li><a class='ent node' data-ref='{{ n.id }}'
        href='{{ base }}/{{ addr.entity(n.id) }}'>{{ n.canonical }}</a>
-{# Two pills: `cls` is what the thing is, `mark` how the atlas can draw it. `land · framed`
-   has no shape of its own and is boxed by what lies beneath; `place · point` is a keyed
-   coordinate. #}
+{# Two pills: `cls` is what the thing is, `mark` how the atlas can draw it (`MARKS`). #}
 <span class='pill cls' data-ref='{{ n.id }}'>{{ n.cls }}</span>
-<span class='pill'>{{ n.mark }}</span>
+<span class='pill' title='{{ n.mark[1] }}'>{{ n.mark[0] }}</span>
 {%- if n.children %}<ul>{% for k in n.children %}{{ node(k) }}{% endfor %}</ul>{% endif %}
 </li>
 {% endmacro %}

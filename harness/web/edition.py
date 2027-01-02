@@ -1496,10 +1496,11 @@ def _halves(el) -> list | None:
 
 def _inward(el, end: int) -> list:
     """`el` and what it holds at one end (0 its first, -1 its last), down through a
-    quotation and the frame round a proposed one to the paragraph a page turn can cut."""
+    quotation, the frame round a proposed one and the box a table scrolls in, to the
+    paragraph or table a page turn can cut."""
     path = [el]
-    while len(path[-1]) and (path[-1].tag == "blockquote" or "proposed-band"
-                             in (path[-1].get("class") or "").split()):
+    while len(path[-1]) and (path[-1].tag == "blockquote" or {"proposed-band", "table-scroll"}
+                             & set((path[-1].get("class") or "").split())):
         path.append(path[-1][end])
     return path
 
@@ -2254,7 +2255,7 @@ MENTIONS = 8
 SEARCH_HITS = 200
 
 
-def _mentions(ident: str, refs: list[str], root: Path) -> dict:
+def _mentions(ident: str, refs: list[str], root: Path, around: bool = False) -> dict:
     """One entity's mentions, out of the cached whole-store sweep, **by page**.
 
     **Filtered to `refs`, the page list the view is serving**, so a row never names a
@@ -2263,7 +2264,7 @@ def _mentions(ident: str, refs: list[str], root: Path) -> dict:
     The snippet prefers an *unlinked* hit, which carries the prose either side; a linked
     one's text is the form itself. `swept` is on the card because a bare zero cannot be
     told from "never mentioned": the page may not be generated, or the alias may be newer
-    than the last `tei generate`.
+    than the last `tei generate`. With `around` a linked one has its words either side too.
     """
     got = stores.occurrences(root).get(ident) or {"linked": [], "unlinked": []}
     keep = set(refs)
@@ -2280,6 +2281,8 @@ def _mentions(ident: str, refs: list[str], root: Path) -> dict:
                 row |= {k: r[k] for k in ("before", "match", "after")}
             elif kind == "linked" and not row["text"]:
                 row["text"] = r["text"]
+                if around:
+                    row |= {"before": r["before"], "match": r["text"], "after": r["after"]}
     rows = sorted(pages.values(), key=lambda r: r["ref"])
     # **`by_ref` is every page, and never truncated as `rows` is**: the contents panel
     # marks chapters off it, and an unmarked one reads as "not mentioned here".
@@ -2287,6 +2290,23 @@ def _mentions(ident: str, refs: list[str], root: Path) -> dict:
             "by_ref": {r["ref"]: r["linked"] + r["unlinked"] for r in rows},
             "total": sum(r["linked"] + r["unlinked"] for r in rows),
             "swept": len(refs)}
+
+
+def _perhaps(ident: str, refs: list[str], root: Path) -> list[dict]:
+    """The pages not among the entry's own with a name that may mean it or another: each links the name's card
+    (`disambiguations`), which has no mentions of its own. `{id, title, rows}` a name. Never
+    added to the entry's count, since the page does not say which is meant."""
+    held, own = stores.cards(root), _mentions(ident, refs, root)["by_ref"]
+    rest = [r for r in refs if r not in own]
+    out = []
+    for i, d in stores.contested(root).items():
+        if ident not in d["ids"]:
+            continue
+        got = _mentions(i, rest, root, around=True)
+        if got["rows"]:
+            card = held.get(i)
+            out.append({"id": i, "title": (card and card["title"]) or d["forms"][0], **got})
+    return out
 
 
 def _text_link_html(row: str, root: Path) -> str:
@@ -2398,6 +2418,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
         "kin_nodes": ui.kin_tree(ident, store),
         "trails": ui.entity_trails(ident, store, root, base),
         "mentions": _mentions(ident, refs, root),
+        "perhaps": _perhaps(ident, refs, root),
         **_ann_ctx(annots.for_entity(stores.annotations(root), ident), store, root, base),
     }
 
@@ -3078,6 +3099,15 @@ def geo_shape(request: Request, file: str):
                      media_type="application/json")
 
 
+#: How the atlas can draw an entry, in a reader's words, and what that means.
+MARKS = {
+    "shape": ("outline", "drawn with its own outline"),
+    "point": ("point", "a point: no source draws an outline for it"),
+    "transcluded": ("by its parts", "drawn with the outlines of other entries it covers"),
+    "framed": ("no outline", "the map shows the area of the places in it"),
+}
+
+
 @router.get("/atlas")
 def atlas(request: Request):
     root = _root(request)
@@ -3096,10 +3126,10 @@ def atlas(request: Request):
             "cls": rec["class"],
             # How the atlas knows where it is. `transcluded`: somebody wrote down other
             # entities as its extent. `framed`: a box computed from what lies beneath.
-            "mark": ("shape" if geo.geo_shapes(rec)
-                     else "point" if geo.geo_points(rec)
-                     else "transcluded" if geo.geo_refs(rec)
-                     else "framed"),
+            "mark": MARKS["shape" if geo.geo_shapes(rec)
+                          else "point" if geo.geo_points(rec)
+                          else "transcluded" if geo.geo_refs(rec)
+                          else "framed"],
             "children": [
                 node(k) for k in kids.get(ident, []) if geo.located(k, store, root)
             ],

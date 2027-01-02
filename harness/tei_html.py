@@ -363,9 +363,8 @@ RANK_NOTE = {
     "#gt": ("checked", "a person transcribed this from the scan"),
     "#llm": ("proposed", "a model read this off the page; not yet checked"),
     "#mz": (
-        "by rule",
-        "applied by rule from a list a person checked — the edition's list of "
-        "names, or the printed table of contents",
+        "automatic",
+        "filled in from a list a person checked, and not checked here",
     ),
 }
 UNSETTLED = ("#llm", "#mz")
@@ -541,14 +540,16 @@ class Renderer:
     bodies for the foot of the page, and the entity ids it may be asked for cards of."""
 
     def __init__(
-        self, ref: str, tabindex_offset: int = 2, titles: dict[str, dict] | None = None,
+        self, ref: str, titles: dict[str, dict] | None = None,
         base: str = BASE,
     ):
         self.ref = ref
         #: Where the reading view is mounted, which every link in the body names: the
         #: browser tools share one server, so a bare `/entity/…` would miss it.
         self.base = base
-        self.tabindex = tabindex_offset
+        #: `{entity id: what it is, in a line}` (`stores.entry_lines`), a link's hover. The
+        #: caller's cache names the entities.
+        self.named: Mapping[str, str] = {}
         #: `{source digest: English}` for a text that keeps a translation store
         #: (`translation.lookup`), None for one that keeps none. `render` sets it,
         #: and the caller's cache names the file among its inputs, as for `titles`.
@@ -912,6 +913,13 @@ class Renderer:
     def el_rs(self, el) -> str:
         return self._referring(el, "rs", "")
 
+    def _says(self, ref: str, resp: str | None, why: str) -> str:
+        """An entity link's hover: what it leads to. Of its rank only a model's is said,
+        which nobody has checked; the rest is in the classes."""
+        if (said := self.named.get(ref)) is None:
+            return why or ref
+        return f"{said} ({RANK_NOTE[PROPOSED][0]}, not yet checked)" if resp == PROPOSED else said
+
     def _referring(self, el, kind: str, typ: str) -> str:
         ref = el.get("ref") or ""
         cls, why = _rank_marks(el)
@@ -935,15 +943,13 @@ class Renderer:
             # Counted, not linked (`in_head`): the mention stays in `refs`.
             self.refs.append(ref)
             return f'<span class="{kind}" data-type="{escape(typ)}">{body}</span>'
-        self.tabindex += 1
-        tabindex = self.tabindex
         self.refs.append(ref)
         # A link, not a button: the JS intercepts it to fill the stack, and
         # middle-click still opens its URL.
         return (
-            f'<a class="{kind} ent{cls}" tabindex="{tabindex}" href="{escape(href)}" '
+            f'<a class="{kind} ent{cls}" href="{escape(href)}" '
             f'data-ref="{escape(ref)}" data-type="{escape(typ)}" '
-            f'title="{escape(why or ref)}">{body}</a>'
+            f'title="{escape(self._says(ref, el.get("resp"), why))}">{body}</a>'
         )
 
     def el_unclear(self, el) -> str:
@@ -1387,12 +1393,11 @@ class Renderer:
     def _english_name(self, p, forms: Mapping[str, str]) -> str:
         ref = p.of["ref"]
         cls, why = _rank_marks(p.of)
-        self.tabindex += 1
         self.refs.append(ref)
-        link = (f'<a class="rs ent{cls}" tabindex="{self.tabindex}" '
+        link = (f'<a class="rs ent{cls}" '
                 f'href="{escape(f"{self.base}/{addresses.entity(ref)}")}" '
                 f'data-ref="{escape(ref)}" data-type="" '
-                f'title="{escape(why)}">{escape(p.text)}</a>')
+                f'title="{escape(self._says(ref, p.of.get("resp"), why))}">{escape(p.text)}</a>')
         # A native form that is also a name keeps its counterpart, set after the link rather
         # than inside it: no anchor inside an anchor.
         if p.text in forms and self.counterparts:
@@ -1625,8 +1630,10 @@ class Renderer:
         grid = (f"<thead>{thead}</thead><tbody>{body}</tbody>" if thead else body)
         # A text beside its translation (`columns.structure`), which a narrow screen stacks.
         cls = "text columns" if el.get("type") == "columns" else "text"
-        return (f'<table class="{cls}">{''.join(head)}{grid}</table>'
-                f"{''.join(after)}")
+        table = f'<table class="{cls}">{''.join(head)}{grid}</table>'
+        if cls == "text":
+            table = f'<div class="table-scroll">{table}</div>'
+        return f"{table}{''.join(after)}"
 
     def el_sp(self, el) -> str:
         """A speech in a dialogue (a structure patch's): the speaker run in, as
@@ -1768,7 +1775,8 @@ def render(path: Path, titles: dict[str, dict] | None = None,
            known: set[str] | None = None,
            counterparts=None, entity_store=None,
            glosses: dict[str, str] | None = None,
-           notes: dict[str, list] | None = None) -> dict:
+           notes: dict[str, list] | None = None,
+           named: Mapping[str, str] | None = None) -> dict:
     """One page of `tei/` → `{html, notes, refs, figures, folio, ok}`.
 
     `flags=False` leaves out the comments `Renderer.comment` shows, which is what
@@ -1812,6 +1820,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r.translated_n = 0
     r.counterparts = counterparts
     r.entity_store = entity_store
+    r.named = named or {}
     r.known = known
     r.glosses = glosses or {}
     if text_root is not None:

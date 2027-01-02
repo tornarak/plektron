@@ -1,3 +1,13 @@
+/* Charis SIL draws every letter the books are transcribed in, which no system's own serif
+   does. Whole and unaltered: a subset may not keep the name (`fonts/ofl.txt`). */
+@font-face { font-family:"Charis SIL"; font-display:swap;
+  src:local("Charis SIL"), url(../fonts/charissil-regular.woff2) format("woff2") }
+@font-face { font-family:"Charis SIL"; font-display:swap; font-style:italic;
+  src:local("Charis SIL Italic"), url(../fonts/charissil-italic.woff2) format("woff2") }
+@font-face { font-family:"Charis SIL"; font-display:swap; font-weight:700;
+  src:local("Charis SIL Bold"), url(../fonts/charissil-bold.woff2) format("woff2") }
+@font-face { font-family:"Charis SIL"; font-display:swap; font-style:italic; font-weight:700;
+  src:local("Charis SIL Bold Italic"), url(../fonts/charissil-bolditalic.woff2) format("woff2") }
 :root {
   color-scheme: light;
   --bg:#eee8d5; --fg:#16140f; --dim:#463b28; --rule:#8c7f5e; --card:#f6f2e5;
@@ -11,7 +21,7 @@
   --flora:#506400; --abstract:#8f2496; --lex:#b8104e; --basin:#983426;
   --hi:#c8200a;
   --print:multiply;
-  --text:Charter,Georgia,"Times New Roman",serif; --ui:var(--text);
+  --text:"Charis SIL",Charter,Georgia,"Times New Roman",serif; --ui:var(--text);
   /* The paper and the board: tiling PNGs of one colour under varying alpha, declared
      here alone; the dark blocks below name a tile. ImageMagick 6, for each of
      light (seed 7, sigma .5, floor 60, cap 4, black), dark (11, .5, 60, 12, #7d5fb0)
@@ -319,7 +329,10 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
   #bar .bar-right input { width:100% }
 }
 /* --- the text --- */
-#primary p { hyphens: auto; margin:0 0 .35rem; text-align: justify; text-indent:1.4rem }
+/* `inter-word`: Chromium takes the stress mark U+02CA for a Chinese tone, and would stretch a
+   line on both sides of it, inside the word. */
+#primary p { hyphens: auto; margin:0 0 .35rem; text-align: justify; text-justify:inter-word;
+             text-indent:1.4rem }
 /* The class on the paragraph that opens a leaf is what the page's own witnesses said
    (`tei_html.page_opens`). Flush where the paragraph carries over, and flush where
    nothing witnessed it: most pages say `zone-opens: continued`, so an unwitnessed
@@ -442,6 +455,8 @@ td,th { border:1px solid var(--rule); padding:.2rem .5rem; text-align:left }
    caption in small capitals and the column headings (a patch's `role="label"` rows)
    bold over a double rule. Every other table on the site is the apparatus's. */
 table.text { margin:1.1rem auto }
+/* One wider than the page scrolls in its own box, so that the page does not. */
+.table-scroll { max-width:100%; overflow-x:auto }
 table.text caption { font-variant-caps:small-caps; font-weight:700;
   letter-spacing:.04em; text-align:center; padding-bottom:.45rem }
 table.text th { font-weight:700; text-align:center; vertical-align:bottom;

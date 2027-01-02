@@ -239,6 +239,9 @@ has one links to it at `#llm`. The card is derived from the claims.
 **A sense the store has no entry for is one the card leaves out**, so a contested form is
 curated against every line it stands on.
 
+**Each entry it can mean lists the card's pages too**, below its own mentions and never counted
+with them, as pages where the name may mean it or another (`web.edition._perhaps`).
+
 **A word whose meanings want explaining has a card file**, `edition/entities/disambig/SLUG.md`
 (`parse_card`): `- by:`, `- review:`, `- title:` (one of its forms), `- members:` (the entries
 it can mean, the usual sense first), `## forms`, a `| form | lang |` table, and `## gloss`, the
