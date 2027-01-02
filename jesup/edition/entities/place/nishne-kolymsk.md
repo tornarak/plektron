@@ -21,6 +21,7 @@
 | Нижнеколымск | ru | unprinted | | | |
 | {Umeke't-wui'wun} | ckt | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 | Dog Fortress | | yes | a name some documents give the town | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Lower Kolymsk | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
 
 ## aliases: chukchi-materials
 

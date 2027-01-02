@@ -22,6 +22,7 @@
 |---|---|---|---|---|---|
 | Sredne-Kolymsk | | yes | | | |
 | Kolymsk | | no | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Middle Kolymsk | | yes | | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
 
 ## aliases: chukchi-materials
 
