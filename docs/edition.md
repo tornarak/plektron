@@ -400,15 +400,15 @@ from the same rectangle, which is the property that was missing.
 inside a page is marked span by span, on its `@resp`.
 
 **What a model proposed is marked apart from what a rule applied.** `#mz` gets a
-dashed underline. `#llm` gets a dashed frame and a fill, because a reader who
+dashed underline. `#llm` gets a wavy underline and a fill, because a reader who
 cannot tell the two apart will trust a model's guess as much as a checked list.
 A band a model set is framed whole and badged *proposed*: a structure patch's
 elements share one frame by their `@source`, and a `rulings/band` block has
 a frame of its own. Ratifying the patch or the row removes the frame. **A
 language span is the exception**. It is titled with its language ("Chukchi-language
-text") and unframed at any rank, because no row-by-row review of the language
+text") and unmarked at any rank, because no row-by-row review of the language
 rulings is coming (`docs/decisions.md`, "A model's language ruling stands"). A link that rests on an
-entry or a spelling the editor has not approved is `#llm` (`entities.rank_of`), and is framed like
+entry or a spelling the editor has not approved is `#llm` (`entities.rank_of`), and is marked like
 any other.
 
 **What a reader is shown says nothing about how it was made.** No path, verb, field

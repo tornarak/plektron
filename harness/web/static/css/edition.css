@@ -71,7 +71,10 @@
 :root[data-theme="light"] { color-scheme: light }
 * { box-sizing:border-box }
 body { margin:0; background:var(--bg) var(--grain); color:var(--fg);
-  font:18px/1.4 var(--text); }
+  font:18px/1.3 var(--text); }
+/* A link's line is a text decoration and never a `border-bottom`, which sits under the
+   whole descender space of the face and runs into the next line of type. */
+a, .unsettled { text-underline-offset:.15em }
 a { color:var(--accent) }
 /* **Small capitals on the site's own words only.** Capital against small capital is a
    distinction in the notation (`keying_spec.md`), so they must never reach an element
@@ -519,9 +522,9 @@ table.text th:empty { background:none; border-top-color:transparent;
 [data-ref^="sky:"]                                 { --link:var(--abstract) }
 /* "One of these": no family of its own, so the body's secondary ink. */
 [data-ref^="disambig:"]                            { --link:var(--dim) }
-.ent { color:var(--link); text-decoration:none;
-  border-bottom:1px solid color-mix(in srgb,var(--link) 70%,transparent) }
-.ent:hover { border-bottom-color:var(--link);
+.ent { color:var(--link);
+  text-decoration:underline 1px color-mix(in srgb,var(--link) 70%,transparent) }
+.ent:hover { text-decoration-color:var(--link);
   background:color-mix(in srgb,var(--link) 8%,transparent) }
 /* A figure sets as its own block, and floats only when the box it was cut from left room
    beside it for a line of type: `[data-float]`, from `edition/_figure.html`.
@@ -604,14 +607,15 @@ a.pic img { cursor:pointer }
 .flag.question { background:color-mix(in srgb,var(--mark) 15%,transparent) }
 /* Two ranks short of a person's say, held apart because they are different witnesses.
    **By rule** (`#mz`): a dashed underline, being most of the links on any page.
-   **Proposed** (`#llm`), a model's ruling nobody has checked, is framed and filled, so
-   it never reads as a rule's output. A band (`.proposed-band`, a structure patch's
-   elements or one `rulings/band` block) is framed whole and badged; a span only
-   framed. A language span is neither: `tei_html.el_foreign` titles it with its
-   language. */
-.unsettled { border-bottom:1px dashed var(--mark) }
+   **Proposed** (`#llm`), a model's ruling nobody has checked, is filled, with a wavy
+   underline in running text, so it never reads as a rule's output. A frame there is as
+   tall as the face and cuts the lines above and below. A band (`.proposed-band`, a
+   structure patch's elements or one `rulings/band` block) is framed whole and badged. A
+   language span is neither: `tei_html.el_foreign` titles it with its language. */
+.unsettled { text-decoration:underline dashed 1px var(--mark) }
 .proposed { background:color-mix(in srgb,var(--mark) 12%,transparent);
   outline:1px dashed var(--mark); outline-offset:1px }
+.rank.proposed { outline:0; text-decoration:underline wavy 1px var(--mark) }
 .proposed-band { position:relative; margin:1.4rem 0;
   outline:1px dashed var(--mark); outline-offset:.45rem }
 .proposed-band::before { content:'proposed'; position:absolute; right:.4rem;
@@ -619,9 +623,9 @@ a.pic img { cursor:pointer }
   font-family:var(--ui); font-size:.68rem; letter-spacing:.05em;
   text-transform:uppercase; color:var(--mark); cursor:help }
 html.reader .flag { display:none }
-html.reader .unsettled { border-bottom-style:solid }
-/* Reader view drops the fill and the badge and keeps the frame: unchecked work must look
-   unchecked to anyone reading it. */
+html.reader .unsettled:not(.proposed) { text-decoration-style:solid }
+/* Reader view drops the fill and the badge and keeps the wavy line and the frame:
+   unchecked work must look unchecked to anyone reading it. */
 html.reader .proposed { background:none }
 html.reader .proposed-band::before { display:none }
 /* --- a notice about a whole page or listing ---
@@ -733,9 +737,9 @@ html.show-source .commentary .tr > .src { display:block }
 .crumbs + :is(h1,h4) { margin-top:.25rem }
 .crumbs ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap }
 .crumbs li + li::before { content:'›'; margin:0 .35em; color:var(--rule) }
-.crumbs a:not(.ent) { color:var(--dim); text-decoration:none;
-  border-bottom:1px solid color-mix(in srgb,var(--dim) 40%,transparent) }
-.crumbs a:not(.ent):hover { color:var(--fg); border-bottom-color:var(--fg) }
+.crumbs a:not(.ent) { color:var(--dim);
+  text-decoration:underline 1px color-mix(in srgb,var(--dim) 40%,transparent) }
+.crumbs a:not(.ent):hover { color:var(--fg); text-decoration-color:var(--fg) }
 .crumbs [aria-current] { color:var(--fg) }
 .card .tools { float:right; display:flex; gap:.25rem }
 .card .tools button { padding:.05rem .35rem; font-size:.7rem; line-height:1.4 }
@@ -769,14 +773,14 @@ html.show-source .commentary .tr > .src { display:block }
 /* Something that points at nothing: a wikilink to an absent entity, or an authority key
    `edition/authorities.json` does not hold. An anchor needs `a.ent.dangling`: it has to
    beat the family rules, or a broken link is painted as a sound one. */
-.dangling { color:var(--mark); border-bottom-style:dotted }
+.dangling { color:var(--mark); text-decoration-style:dotted }
 a.ent.dangling { --link:var(--mark) }
 /* A Tier-1 form. `--lex` sits in the widest gap the families leave on the wheel, between
    `--abstract` and `--pin`; the italic and the dotted rule carry the distinction where
    colour cannot. */
-a.lex { --link:var(--lex); color:var(--link); text-decoration:none;
-  border-bottom:1px dotted var(--link); font-style:italic }
-a.lex:hover { border-bottom-style:solid;
+a.lex { --link:var(--lex); color:var(--link);
+  text-decoration:underline dotted 1px var(--link); font-style:italic }
+a.lex:hover { text-decoration-style:solid;
   background:color-mix(in srgb,var(--link) 8%,transparent) }
 table.props { font-size:.75rem; margin:.4rem 0; border-collapse:collapse }
 table.props th { text-align:right; color:var(--dim); font-weight:400;
@@ -793,8 +797,8 @@ table.props .printed { font-style:italic }
 /* Opening a `geo:` point on somebody else's map: quiet, since the coordinate is the
    record. */
 a.maplink { font-size:.7rem; margin-left:.4rem; color:var(--dim);
-  text-decoration:none; border-bottom:1px dotted var(--rule) }
-a.maplink:hover { color:var(--accent); border-bottom-color:var(--accent) }
+  text-decoration:underline dotted 1px var(--rule) }
+a.maplink:hover { color:var(--accent); text-decoration-color:var(--accent) }
 :is(h1,h4).tier1 { font-style:italic; font-size:1.1rem }
 #empty { color:var(--dim); font-size:.85rem; font-family:var(--ui) }
 /* A label recedes from the name it stands beside, by size, weight and neutral ink. A
@@ -848,8 +852,8 @@ ul.tree a:is(.node,.lex)[data-by]::after { content:"  “" attr(data-by) "”"; 
 /* The glossary: the word, what it means, and its other forms, quieter. */
 .glossary .means { margin-left:.35rem }
 .glossary .others { font-size:.85rem; color:var(--dim); text-indent:-.8rem; padding-left:0 }
-.glossary .others a.lex { border-bottom-color:transparent }
-.glossary .others a.lex:hover { border-bottom-color:currentColor }
+.glossary .others a.lex { text-decoration-color:transparent }
+.glossary .others a.lex:hover { text-decoration-color:currentColor }
 /* A dictionary's page and no tree: its headings stand at the edge with its words. */
 ul.tree.glossary ul, ul.tree.glossary li { padding-left:0; border-left:0 }
 .glossary + p { margin-top:1.2rem; text-indent:0 }
@@ -897,9 +901,8 @@ ul.tree > li + li, ul.tree + ul.tree { margin-top:.6rem }
 ul.tree code.cls.empty { color:var(--dim) }
 /* A tree's node link takes its family colour off `data-ref`, so it declares no `--link`
    of its own (the family table above says why). */
-.node { color:var(--link); text-decoration:none;
-  border-bottom:1px solid transparent }
-a.node:hover { border-bottom-color:var(--link) }
+.node { color:var(--link); text-decoration:underline 1px transparent }
+a.node:hover { text-decoration-color:var(--link) }
 .ipa .val { font-family:"Charis SIL","Doulos SIL","Gentium Plus",serif;
   font-size:1.05rem; color:var(--dim) }
 button.speak { padding:.1rem .4rem; line-height:1.2 }
@@ -1076,9 +1079,8 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
   padding:.1rem 0 .1rem 3.2rem; position:relative }
 .run .page-no { margin-left:auto; font-variant-numeric:tabular-nums;
   white-space:nowrap; color:var(--dim) }
-.run a.page-no { color:inherit; text-decoration:none;
-  border-bottom:1px dotted var(--rule) }
-.run a.page-no:hover { border-bottom-color:currentColor }
+.run a.page-no { color:inherit; text-decoration:underline dotted 1px var(--rule) }
+.run a.page-no:hover { text-decoration-color:currentColor }
 
 /* The leaf mark: where the printed page turned, in the left margin so it never
    interrupts the list. A self-link, with its leaf's scan beside it. */
@@ -1299,8 +1301,8 @@ html.copying .leaf-at { display:none }
 .outline .page-no { float:right; clear:right; margin-left:.6rem; color:var(--dim);
   font-variant-numeric:tabular-nums; white-space:nowrap; font-size:.9em;
   text-decoration:none }
-.outline a.page-no { border-bottom:1px dotted var(--rule) }
-.outline a.page-no:hover { color:var(--fg); border-bottom-color:currentColor }
+.outline a.page-no { text-decoration:underline dotted 1px var(--rule) }
+.outline a.page-no:hover { color:var(--fg); text-decoration-color:currentColor }
 .outline .sections { list-style:none; margin:.15rem 0 0; padding-left:1.4rem;
   font-size:.92rem; clear:right }
 .outline .sections .sections { padding-left:1.1rem }
@@ -1387,10 +1389,10 @@ html.copying .leaf-at { display:none }
   padding:.5rem .9rem; font-family:var(--ui); font-size:.85rem;
   background:color-mix(in srgb, #000 55%, transparent); color:#f2efe9 }
 #lightbox-bar .nav { display:flex; gap:.6rem; align-items:center }
-#lightbox-bar a { color:inherit; text-decoration:none;
-  border-bottom:1px dotted currentColor; max-width:60vw;
+#lightbox-bar a { color:inherit;
+  text-decoration:underline dotted 1px currentColor; max-width:60vw;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-#lightbox-bar a:hover { border-bottom-style:solid }
+#lightbox-bar a:hover { text-decoration-style:solid }
 #lightbox-bar .count { font-variant-numeric:tabular-nums; opacity:.75 }
 #lightbox-bar button { background:transparent; color:inherit;
   border-color:color-mix(in srgb, #fff 35%, transparent);
@@ -1402,19 +1404,18 @@ html.copying .leaf-at { display:none }
    **Only the numeral is the link**, never the `Fig.` in front of it: `Figs. 214, 215,
    216` is three targets. An unresolved reference is not a link, and carries its reason
    as a title. */
-a.figref { color:inherit; text-decoration:none;
-  border-bottom:1px dotted var(--dim); cursor:pointer }
-a.figref:hover, a.figref:focus { color:var(--link); border-bottom-color:var(--link) }
-a.figref.unresolved { border-bottom-style:none; cursor:help; color:inherit }
+a.figref { color:inherit; text-decoration:underline dotted 1px var(--dim); cursor:pointer }
+a.figref:hover, a.figref:focus { color:var(--link); text-decoration-color:var(--link) }
+a.figref.unresolved { text-decoration:none; cursor:help; color:inherit }
 .reader a.figref.unresolved { cursor:default }
 
 /* A page or chapter cross-reference, `See p. 15.`, `See Chapter XII.`, set like a figure
    reference. No `unresolved` state: a folio always leads somewhere, to the leaf or to
    the route's own page saying which folios have a witness. */
-a.pageref, a.chapref { color:inherit; text-decoration:none;
-  border-bottom:1px dotted var(--dim); cursor:pointer }
+a.pageref, a.chapref { color:inherit;
+  text-decoration:underline dotted 1px var(--dim); cursor:pointer }
 a.pageref:hover, a.pageref:focus,
-a.chapref:hover, a.chapref:focus { color:var(--link); border-bottom-color:var(--link) }
+a.chapref:hover, a.chapref:focus { color:var(--link); text-decoration-color:var(--link) }
 
 /* The editor's own blocks, on a tinted ground so that a summary never reads as one more
    paragraph of the book. The tint is mixed into `--bg`, so it follows the theme;
@@ -1426,7 +1427,7 @@ aside.ann.notice { background:color-mix(in srgb, var(--warn) 9%, var(--bg)) }
 aside.ann.supplement { background:color-mix(in srgb, var(--info) 9%, var(--bg)) }
 aside.ann h5 { margin:0 0 .35rem; font-size:1.4em; font-weight:bold; text-align: center }
 aside.ann h5 a { color: var(--fg); text-decoration:none }
-aside.ann h5 a:hover { border-bottom-color:var(--link); color:var(--link) }
+aside.ann h5 a:hover { text-decoration-color:var(--link); color:var(--link) }
 aside.ann .summary p:first-child { margin-top:0 }
 aside.ann .summary p:last-child { margin-bottom:0 }
 aside.ann.notice { border-top:3px solid var(--warn) }
@@ -1459,10 +1460,9 @@ aside.ann.unplaced { background:none; border-left:3px dashed var(--dim); padding
   color:var(--dim); font-style:italic }
 
 /* A YouTube link, and the card it opens; its `href` still leads to YouTube. */
-a.yt { color:var(--link); text-decoration:none;
-  border-bottom:1px dotted var(--link); cursor:pointer }
+a.yt { color:var(--link); text-decoration:underline dotted 1px var(--link); cursor:pointer }
 a.yt::after { content:' ▸'; font-size:.85em; opacity:.7 }
-a.yt:hover, a.yt:focus { border-bottom-style:solid }
+a.yt:hover, a.yt:focus { text-decoration-style:solid }
 /* 16:9 at whatever width the card has. */
 .card .embed { position:relative; width:100%; padding-bottom:56.25%;
   margin:.4rem 0 0; background:#000; overflow:hidden }
