@@ -1,0 +1,17 @@
+{# The last save, and what taking it back does. `issues.js` opens it. #}
+<dialog class='issue-new issue-undo'{% if not x.refused %} data-commit='{{ x.commit }}'{% endif %}>
+<form>
+  <h4>Undo the last save</h4>
+  {% if x.refused %}<p>It cannot be undone here: {{ x.refused }}.</p>
+  {% else %}<p>Saved in <b>{{ called }}</b>, {{ x.made | replace("T", " ") }} ({{ x.what }}). This takes back:</p>
+  <ul class='undo-rows'>{% for r in x.rows %}
+    <li><b>{{ "issue" if r.table == "issue" else "reply" if r.table == "issue_note" else r.table | replace("_", " ") }} {{ r.row }}</b>, {{ r.did }}
+    {%- if r.was %}<br><span class='gone'>{{ r.was }}</span>{% endif %}
+    {%- if r.now %}<br><span class='new'>{{ r.now }}</span>{% endif %}</li>{% endfor %}</ul>
+  {% if pages %}<p>Built again: {{ pages | join(", ") }}.</p>{% endif %}
+  {% if x.pushed %}<p class='issue-warns'>This was pushed: the old text stays in the public history.</p>{% endif %}
+  <p class='issue-warns undo-unsent' hidden>This page is loaded again: answers on it that are not sent are lost.</p>{% endif %}
+  <p class='issue-wrong' role='alert' hidden></p>
+  <p>{% if not x.refused %}<button>undo it</button> {% endif %}<button type='button' data-issue='shut'>cancel</button></p>
+</form>
+</dialog>

@@ -3,5 +3,6 @@
 {% if rows %}
 <h4>Issues here <span class='dim'>{{ rows | length }} open</span></h4>
 <ul class='issues'>{% for x in rows %}{{ one.item(x) }}{% endfor %}</ul>
-<p class='meta'><a href='{{ base }}/issues' target='_blank'>all issues of the book</a></p>
+<p class='meta'><a href='{{ base }}/issues' target='_blank'>all issues of the book</a>
+  <button data-issue='undo'>undo last save…</button></p>
 {% endif %}

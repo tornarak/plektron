@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 
 from . import issues, layout
@@ -58,6 +59,12 @@ def _newest(d: Path) -> tuple[dict, str]:
         elif r["commit_hash"] not in gone:
             return r | {"head": log[0]["commit_hash"]}, _why_not(r)
     raise UndoError("everything lately saved is undone already")
+
+
+def _local(said: str) -> str:
+    """Dolt's time, which is UTC, by this machine's clock."""
+    at = datetime.fromisoformat(said[:19]).replace(tzinfo=UTC)
+    return at.astimezone().strftime("%Y-%m-%dT%H:%M:%S")
 
 
 def _why_not(r: dict) -> str:
@@ -163,7 +170,7 @@ def last(root: Path, keyed: bool = False) -> Last:
     if keyed:
         rows = [{k: as_keys(v, books[x["book"]]) for k, v in row.items()}
                 for row, x in zip(rows, moved, strict=True)]
-    return Last(commit=r["commit_hash"], made=r["date"][:19], pushed=pushed, refused=why,
+    return Last(commit=r["commit_hash"], made=_local(r["date"]), pushed=pushed, refused=why,
                 book=", ".join(dict.fromkeys(x["book"] for x in moved)), rows=rows,
                 what=r["message"].partition(f"\n{db.FILES}")[0],
                 pages=[] if why else _pages(books, moved))

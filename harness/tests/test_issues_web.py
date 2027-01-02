@@ -3,12 +3,15 @@ nothing of them."""
 from __future__ import annotations
 
 import filecmp
+import json
 import shutil
 
 import pytest
 
 from harness import issues as I
+from harness import undo
 from harness.tests.test_edition_exempt import _app
+from harness.tests.test_entities import entry
 from harness.tests.test_issues import book, filed  # noqa: F401
 from harness.web.build import build
 
@@ -98,5 +101,75 @@ def test_a_build_with_issues_open_is_the_same_bytes_as_one_with_none(book, tmp_p
     _, mismatch, errors = filecmp.cmpfiles(tmp_path / "none", tmp_path / "two", files[0],
                                            shallow=False)
     assert mismatch == [] and errors == []
+    for f in (tmp_path / "two").rglob("*"):
+        if f.is_file():
+            said = f.read_bytes()
+            assert b"partial/undo" not in said and b"issue/delete" not in said, f
     page = (tmp_path / "two" / "page" / "1-021" / "index.html").read_text(encoding="utf-8")
     assert "issue" not in page
+
+
+# --- taken back, and taken out --------------------------------------------------------------
+
+def shown(root, path="/partial/undo") -> str:
+    r = _app(root).get("/edition" + path)
+    assert r.status_code == 200
+    return r.text
+
+
+def test_the_last_save_is_shown_and_taken_back(book):  # noqa: F811
+    filed(book, "teh", "a <slip>")
+    last = undo.last(book)
+    html = shown(book)
+    assert f"data-commit='{last.commit}'" in html and "a &lt;slip&gt;" in html
+    assert "<b>one</b>" in html and "public" not in html
+    got = post(book, "/undo", commit=last.commit)
+    assert got.status_code == 200 and got.json()["undone"] == last.commit
+    assert I.load(book) == []
+
+
+def test_what_is_not_the_last_save_any_more_is_not_taken_back(book):  # noqa: F811
+    filed(book, "teh", "a slip")
+    seen = undo.last(book).commit
+    filed(book, "dog", "another")
+    r = post(book, "/undo", commit=seen)
+    assert r.status_code == 409 and "saved since" in r.text
+    assert len(I.load(book)) == 2
+
+
+def test_what_may_not_be_taken_back_says_why_and_offers_nothing(book):  # noqa: F811
+    filed(book, "teh", "theirs", by="model:a")
+    html = shown(book)
+    assert "model:a" in html and "data-commit" not in html
+
+
+def test_undo_is_offered_where_no_issue_is_open(book):  # noqa: F811
+    assert "data-issue='undo'" in shown(book, "/issues")
+    assert shown(book, "/partial/issues?refs=1-021").strip() == ""
+    filed(book, "teh", "a slip")
+    assert "data-issue='undo'" in shown(book, "/partial/issues?refs=1-021")
+
+
+def test_the_preview_names_the_other_book_the_last_save_was_in(book):  # noqa: F811
+    two = book.parent / "two"
+    two.mkdir()
+    (two / "project.json").write_text(json.dumps(
+        {"stem": "koryak", "prose_langs": ["en"], "native_langs": ["ckt"]}))
+    entry(two, "place:palana", review="ed", aliases=[("Palana", True)])
+    I.file(two, "entry", "place:palana", "odd", "ed")
+    assert "<b>two</b>" in shown(book)
+
+
+def test_an_issue_and_a_reply_are_deleted(book):  # noqa: F811
+    filed(book, "teh", "a slip")
+    I.reply(book, 1, "first", "ed")
+    I.reply(book, 1, "second", "ed")
+    html = shown(book, "/issues")
+    assert "data-issue='delete'" in html and "data-note='2'" in html
+    said = _app(book).get("/edition/issue/leaves", params={"id": 1, "note": 2}).json()["said"]
+    assert any("no trace" in x for x in said)
+    assert post(book, "/issue/delete", id=1, note=1).status_code == 200
+    assert [n["text"] for n in I.get(book, 1)["notes"]] == ["second"]
+    assert post(book, "/issue/delete", id=1, note=1).status_code == 409
+    assert post(book, "/issue/delete", id=1).status_code == 200 and I.load(book) == []
+    assert post(book, "/issue/delete", id=1).status_code == 409

@@ -15,12 +15,12 @@ from fastapi.responses import HTMLResponse
 from markupsafe import Markup, escape
 from pydantic import BaseModel
 
-from .. import addresses, apparatus, issue_looks
+from .. import addresses, apparatus, issue_looks, undo
 from .. import issues as I
 from ..names import one_look
 from ..refs import norm_ref
 from ..rulings import Malformed
-from ..rulings_db import DbError
+from ..rulings_db import DbError, books
 from . import stores, templates
 from .errors import fetched
 
@@ -269,6 +269,61 @@ def settle(request: Request, body: Settle):
         raise _refused(e) from None
     print(f"issue #{body.id}: {got['state']}")
     return {"id": got["id"], "state": got["state"]}
+
+
+class Gone(BaseModel):
+    id: int
+    #: The one reply that goes, by its number; the issue and all of them where unsaid.
+    note: int | None = None
+
+
+@router.get("/issue/leaves")
+def leaves(request: Request, id: int, note: int | None = None):
+    """What deleting it does not take away, for the form that asks."""
+    root = _root(request)
+    try:
+        return {"said": I.leaves(root, I.get(root, id), note)}
+    except WORDED as e:
+        raise _refused(e) from None
+
+
+@router.post("/issue/delete")
+@fetched
+def delete(request: Request, body: Gone):
+    root = _root(request)
+    try:
+        I.remove(root, body.id, body.note)
+    except WORDED as e:
+        raise _refused(e) from None
+    print(f"issue #{body.id}" + ("" if body.note is None else f": reply {body.note}") + " deleted")
+    return {"id": body.id}
+
+
+class Undo(BaseModel):
+    #: The save that was shown: another that came since is not taken back unseen.
+    commit: str
+
+
+@router.get("/partial/undo")
+def last_save(request: Request):
+    """The last save, whichever book's, and what taking it back does."""
+    root = _root(request)
+    x, at = undo.last(root), books(root)
+    return templates.TemplateResponse(request, "edition/_undo.html", {
+        "x": x, "called": ", ".join(stores.work(at[b])["short"] for b in x.book.split(", ") if b),
+        "pages": [stores.page_names_of(book)[ref].said for book, ref in x.pages]})
+
+
+@router.post("/undo")
+@fetched
+def take_back(request: Request, body: Undo):
+    try:
+        with _WRITING:                          # never between the two halves of an accept
+            got = undo.undo(_root(request), body.commit)
+    except (undo.UndoError, *WORDED) as e:
+        raise _refused(e) from None
+    print(f"undone: {got['what']}, {len(got['pages'])} page(s) built")
+    return got
 
 
 @router.post("/issue/accept")

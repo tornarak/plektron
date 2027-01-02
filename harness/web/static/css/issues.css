@@ -28,7 +28,13 @@
 .issue-acts { display:flex; flex-wrap:wrap; gap:.35rem; align-items:baseline; margin-top:.3rem }
 .issue-act label, .issue-new label { display:block; margin:.4rem 0 }
 .issue-act input, .issue-new :is(input, textarea) { width:100%; box-sizing:border-box; font:inherit; font-family:var(--text) }
-.issue-act[hidden], .issue-kind[hidden], .issue-warns[hidden] { display:none }
+.issue-act[hidden], .issue-act label[hidden], .issue-warns[hidden], .issue-leaves[hidden] { display:none }
+.issue-leaves p { margin:.3rem 0 }
+.note-delete { padding:0 .35em; font-size:.9em }
+.undo-rows { max-height:45vh; overflow:auto; padding-inline-start:1.1rem; overflow-wrap:anywhere }
+.undo-rows li { margin:.4rem 0 }
+.undo-rows .gone { background:#ff8c8c; color:#000 }
+.undo-rows .new { background:#78e178; color:#000 }
 .issue-wrong { color:var(--warn); font-weight:600; margin:.3rem 0 }
 .issue-warns, .issue-hint { font-size:.85em; margin:.3rem 0 }
 .issue-new { width:min(30rem, 92vw); background:var(--card); color:var(--fg); border:2px solid var(--fg); font-family:var(--ui) }

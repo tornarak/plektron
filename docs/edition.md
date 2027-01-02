@@ -1603,6 +1603,15 @@ only the mark that breaks a pattern, and whether a name wants a link is the sent
 nothing, and nobody settles an issue they filed. A round's own misses are counted by having pages
 read in full in a copy that holds no issue.
 
+**The last save is taken back, and an issue or a reply deleted** (`undo.py`, `issues.remove`):
+`undo last save…` on the book's list and under a page's issues, `delete…` on each issue, `×` on each
+reply; `ruling undo` and `issue delete` in a terminal. Both are the editor's alone. An undo shows
+what goes first, and is refused if something was saved since. Every press is one commit
+(`rulings_db.one_save`), so an undo takes back all of it, and a save not yet pushed leaves the
+history. It stops at an agent's save, and at one that wrote a file as well, a line's reading or a
+spelling, which git holds and it would leave half undone. A deletion is a new save: the text stays
+in the history, and the number is not used again.
+
 **The public site has none.** The marks, the panel and the buttons come from a script the static
 build leaves out, and a build with issues open is the same bytes as one with none
 (`test_issues_web.py`).

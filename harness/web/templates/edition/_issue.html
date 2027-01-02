@@ -22,7 +22,7 @@
   </div><div class='issue-said'>
   {% if listed and x.live and x.on == "words" %}<div class='issue-text' aria-label='the edition there'></div>{% endif %}
   {% if x.says %}<div class='issue-says'>{{ x.says }}</div>{% endif %}
-  {% for n in x.notes %}<div class='issue-note'><b>{{ "you" if n.by == "ed" else n.by | replace("model:", "") }}</b>: {{ n.text }}</div>{% endfor %}
+  {% for n in x.notes %}<div class='issue-note'><b>{{ "you" if n.by == "ed" else n.by | replace("model:", "") }}</b>: {{ n.text }} <button class='note-delete' data-issue='delete' data-note='{{ n.n }}' title='delete this reply' aria-label='delete this reply'>×</button></div>{% endfor %}
   {% if x.why %}<div class='issue-note'><b>{{ x.called }}</b>: {{ x.why }}</div>{% endif %}
   <div class='issue-acts'>
   {% if x.live %}
@@ -31,14 +31,16 @@
     <button data-issue='dismissed'>dismiss…</button>
   {% else %}<button data-issue='open'>open again</button>{% endif %}
     <button data-issue='reply'>reply…</button>
+    <button data-issue='delete'>delete…</button>
   </div>
   <form class='issue-act' hidden>
     {% if x.kinds %}<label class='issue-kind'>as a <select name='kind'>
       {%- if x.kind not in x.kinds %}<option value=''>choose…</option>{% endif %}
       {%- for k in x.kinds %}<option{% if k == x.kind %} selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>{% endif %}
-    <label><span class='issue-asks'></span>
+    <label class='issue-text-asked'><span class='issue-asks'></span>
     <input name='text' autocomplete='off' data-reads='{{ x.reads }}'></label>
     {% if x.warns %}<p class='issue-warns'>{{ x.warns }}</p>{% endif %}
+    <div class='issue-leaves' hidden></div>
     <p class='issue-wrong' role='alert' hidden></p>
     <button>do it</button> <button class='issue-only' value='here' hidden></button>
     <button type='button' data-issue='cancel'>cancel</button>

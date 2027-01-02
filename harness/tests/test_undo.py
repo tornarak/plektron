@@ -177,3 +177,15 @@ def test_the_command_says_that_what_was_pushed_stays_public(book, pushed, capsys
     pushed()
     assert main(["ruling", "undo", "--root", str(book)]) == 0
     assert "stays in the public history" in capsys.readouterr().err
+
+
+def test_the_time_is_the_editors_own(book, monkeypatch):  # noqa: F811
+    import time
+    monkeypatch.setenv("TZ", "Asia/Kamchatka")
+    time.tzset()
+    try:
+        made = filed(book, "teh", "a slip")["made"]
+        assert U.last(book).made[:16] == made[:16]
+    finally:
+        monkeypatch.undo()
+        time.tzset()

@@ -9,6 +9,7 @@
 {% block main %}
 <div id='primary' class='issues-page'>
 <h1>Issues</h1>
+<div><button data-issue='undo'>undo last save…</button></div>
 {% if not put %}<form class='issues-by' method='get' target='_self'>
   <label>Show <select name='state'>{% for k, v in show.items() %}<option value='{{ k }}'{% if k == asked.state %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
   <label>Kind <select name='kind'><option value=''>any</option>{% for k in kinds %}<option value='{{ k }}'{% if k == asked.kind %} selected{% endif %}>{{ "not sure" if k == "unsure" else k }}</option>{% endfor %}</select></label>

@@ -31,6 +31,11 @@ const got = async path => {
   t.innerHTML = await r.text();
   return t.content;
 };
+const got_json = async path => {
+  const r = await fetch(B + path), j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || r.statusText);
+  return j;
+};
 const wrong = (f, m) => { const w = f.querySelector('.issue-wrong'); w.textContent = m; w.hidden = !m; };
 
 // --- what is in view
@@ -308,12 +313,26 @@ if (refs.length === 1 && !marks().length)
 
 const ASKS = {accept: 'It should read', fixed: 'What was done', dismissed: 'Why it is no fault',
   reply: 'Say'};
-function act(li, what) {
+function act(li, what, note = '') {
   const f = li.querySelector('form.issue-act');
   f.hidden = false;
   f.dataset.act = what;
+  f.dataset.note = note;
+  const going = what === 'delete', left = f.querySelector('.issue-leaves');
+  f.querySelector('.issue-text-asked').hidden = going;
+  left.hidden = !going;
   unasked(f);
   wrong(f, '');
+  if (going) {
+    f.querySelector('button:not([data-issue])').textContent = note ? 'delete the reply' : 'delete the issue and its replies';
+    left.textContent = '…';
+    got_json(`/issue/leaves?id=${li.dataset.id}${note && `&note=${note}`}`).then(j => {
+      if (f.dataset.act !== 'delete' || f.dataset.note !== note) return;
+      left.replaceChildren(...j.said.map(x => Object.assign(document.createElement('p'), {textContent: x})));
+    }).catch(e => wrong(f, e.message));
+    for (const x of f.querySelectorAll('.issue-kind, .issue-warns')) x.hidden = true;
+    return;
+  }
   f.querySelector('.issue-asks').textContent = ASKS[what];
   for (const x of f.querySelectorAll('.issue-kind, .issue-warns')) x.hidden = what !== 'accept';
   const t = f.elements.text;
@@ -328,6 +347,43 @@ function unasked(f) {
   f.querySelector('button:not([data-issue])').textContent = 'do it';
 }
 document.addEventListener('input', ev => { const f = ev.target.closest('form.issue-act'); if (f) unasked(f); });
+/* One deleted, or a reply of it: the rest of the list keeps what is half written. */
+function removed(li, f) {
+  if (li.matches('#issues *')) return refresh();
+  if (!f.dataset.note) {
+    li.remove();
+    PRIMARY.dispatchEvent(new Event('issue-gone'));
+    return;
+  }
+  li.querySelector(`button[data-note="${f.dataset.note}"]`).closest('.issue-note').remove();
+  for (const x of li.querySelectorAll('button, input, select')) x.disabled = false;
+  f.hidden = true;
+}
+/* The last save, shown before it is taken back. */
+let UNDO = null;
+async function undoing(said = '') {
+  const html = await got('/partial/undo');
+  UNDO?.remove();
+  UNDO = html.querySelector('dialog');
+  document.body.append(UNDO);
+  wrong(UNDO, said);
+  const lost = UNDO.querySelector('.undo-unsent');
+  if (lost) lost.hidden = !document.querySelector('.issues-page');
+  UNDO.querySelector('form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const all = UNDO.querySelectorAll('button');
+    all.forEach(x => { x.disabled = true; });
+    try {
+      await post('/undo', {commit: UNDO.dataset.commit});
+      if (location.hash.startsWith('#issue-')) history.replaceState(null, '', location.pathname + location.search);
+      location.reload();
+    } catch (e) {
+      // What is shown may be out of date: it is asked for again, with what was wrong.
+      await undoing(e.message).catch(() => { all.forEach(x => { x.disabled = false; }); wrong(UNDO, e.message); });
+    }
+  });
+  UNDO.showModal();
+}
 /* A card of the list after its answer. One still open keeps its buttons. */
 function settled(li, j, f) {
   const over = ['fixed', 'dismissed'].includes(j.state), what = f.dataset.act;
@@ -379,10 +435,16 @@ document.addEventListener('click', ev => {
   if (b) {
     ev.preventDefault();
     if (b.dataset.issue === 'close') return FORM.close();
+    if (b.dataset.issue === 'shut') return UNDO.close();
+    if (b.dataset.issue === 'undo') {
+      b.disabled = true;
+      undoing().catch(e => alert(e.message)).finally(() => { b.disabled = false; });
+      return;
+    }
     const li = b.closest('.issue'), f = li.querySelector('form.issue-act');
     if (b.dataset.issue === 'cancel') f.hidden = true;
     else if (b.dataset.issue === 'open') done(li, f, () => post('/issue/settle', {id: +li.dataset.id, state: 'open'}));
-    else act(li, b.dataset.issue);
+    else act(li, b.dataset.issue, b.dataset.note);
     return;
   }
   const li = ev.target.closest('#issues .issue');
@@ -404,6 +466,15 @@ document.addEventListener('submit', ev => {
   const li = f.closest('.issue'), id = +li.dataset.id, text = f.elements.text.value, what = f.dataset.act,
     here = ev.submitter?.value === 'here';
   if (what === 'accept' && f.elements.kind && !f.elements.kind.value) return wrong(f, 'choose what kind it is');
+  if (what === 'delete') {
+    const note = f.dataset.note, all = [...li.querySelectorAll('button, input, select')];
+    all.forEach(x => { x.disabled = true; });
+    post('/issue/delete', note ? {id, note: +note} : {id}).then(() => removed(li, f)).catch(e => {
+      all.forEach(x => { x.disabled = false; });
+      wrong(f, e.message);
+    });
+    return;
+  }
   done(li, f, () => what === 'accept' ? post('/issue/accept', {id, reads: text, kind: f.elements.kind?.value || '',
       spelling: !here && !!f.dataset.spelling, here})
     : what === 'reply' ? post('/issue/reply', {id, text})
@@ -463,6 +534,7 @@ if (ALL) {
     b.disabled = !n;
   };
   PRIMARY.addEventListener('change', ev => { if (ev.target.closest('.issue-tick')) count(); });
+  PRIMARY.addEventListener('issue-gone', count);
   ALL.addEventListener('click', async ev => {
     const t = ev.target.closest('button');
     if (!t) return;
