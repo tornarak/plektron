@@ -266,6 +266,11 @@ def register(cli):
     by(p)
     commit(p, "take them out")
 
+    p = action(g, "undo", run_undo, section="The database",
+               help="the editor's: take back the last save, of whichever book, and build again "
+               "the pages it reached; without --commit, what that is")
+    commit(p, "take it back")
+
     p = action(g, "list", run_list, section="The database",
                help="this book's rows of one table; without a table, how many rows each has, by "
                "who made them and who has read them over")
@@ -362,6 +367,23 @@ def run_change(a) -> int:
 
 def run_withdraw(a) -> int:
     return _reported(a, db.withdraw(a.root, a.table, list(a.names), a.by, a.commit))
+
+
+def run_undo(a) -> int:
+    from .. import undo as U
+    was = U.last(a.root, keyed=True)
+    out(a, {"save": was.what, "book": was.book, "made": was.made, "pushed": was.pushed,
+            "pages": " ".join(ref for _, ref in was.pages), "refused": was.refused}, "last")
+    if was.rows:
+        out(a, was.rows, "takes back", heading=True)
+    if was.refused:
+        return 1
+    if was.pushed:
+        click.echo("this was pushed: the old text stays in the public history", err=True)
+    if a.commit:
+        got = U.undo(a.root, was.commit)
+        out(a, {"undone": got["what"], "built": " ".join(got["pages"])}, "undone", heading=True)
+    return 0
 
 
 def run_list(a) -> int:

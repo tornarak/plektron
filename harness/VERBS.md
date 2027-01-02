@@ -2137,6 +2137,16 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 --root --json --toon --pager
 ```
 
+### ruling undo
+**Does** takes back the last save of rulings or issues, all that one press or one command saved, and builds again the pages it reached. The books share one database, so it may be another book's: it says whose. **The editor's to run.**
+**Reads** the database, `edition/entities/`, the text. **Writes** the database and `tei/`, with `--commit`. **Exit** 0; 1 where it may not be taken back, and nothing is.
+**Note** a save that was not pushed leaves the history, as if it had never been. One that was pushed is undone by a new save, and its old text stays public. Run again, it goes one save further back.
+**Note** it stops at a save somebody else made, at a `pull`, at the database's upkeep, and at a save that also wrote a file, naming it: a line's reading, a block's English, a page's zones, a spelling added to an entry or an entry's new name.
+```
+--commit  take it back; report otherwise
+--root --json --toon --pager
+```
+
 ### ruling list [TABLE]
 **Does** this book's rows of one table, `row` being the name the other actions take. Without a TABLE, how many rows each table has by who made them (`by`) and who has read them over (`review`); one with none is not listed.
 **Reads** the database. **Writes** nothing. **Exit** 0.
